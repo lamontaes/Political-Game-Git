@@ -116301,6 +116301,110 @@
         "key": "threat"
       },
       "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.come-sit-down",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Come sit down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "talk",
+          "key": "quiet",
+          "after": "quiet:tired"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (everyday talk answers, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "quiet"
+      },
+      "elements": ["someone-at-home-answers-how-the-day-went"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.take-it-easy",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Take it easy.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "talk",
+          "key": "quiet",
+          "after": "quiet:tired"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (everyday talk answers, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "quiet"
+      },
+      "elements": ["someone-at-home-answers-how-the-day-went"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.glad-you-re-home",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Glad you're home.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "talk",
+          "key": "quiet",
+          "after": "quiet:miss"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (everyday talk answers, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "quiet"
+      },
+      "elements": ["someone-at-home-answers-how-the-day-went"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-sweet",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's sweet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "talk",
+          "key": "quiet",
+          "after": "quiet:miss"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (everyday talk answers, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "quiet"
+      },
+      "elements": ["someone-at-home-answers-how-the-day-went"]
     }
   ]
 }
