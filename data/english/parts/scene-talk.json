@@ -114861,6 +114861,61 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "thank",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["outgoing"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.your-family-looks-proud-of-you-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Your family looks proud of you. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
+          "requiresFacts": ["family-here", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-re-now-sworn-in-as-office-congratulations",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You're now sworn in as {office}. Congratulations.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
           "requiresFacts": ["office"]
         }
       ],
@@ -114875,10 +114930,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-congratulate.everyone-here-is-proud-of-you-you-re-sworn-in-as-office",
+      "key": "scene-talk.follow-congratulate.congratulations-i-ll-help-however-i-can-while-you-settle-in-as-office",
       "move": "follow-congratulate",
       "kind": "spoken",
-      "text": "Everyone here is proud of you. You're sworn in as {office}.",
+      "text": "Congratulations. I'll help however I can while you settle in as {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -114888,7 +114943,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "thank",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["outgoing", "office"]
         }
       ],
       "bearing": "solemn",
