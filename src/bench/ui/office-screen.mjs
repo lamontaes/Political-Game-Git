@@ -8,11 +8,69 @@ import {
   peopleSentence,
 } from "./strips.mjs";
 import { pager } from "./pager.mjs";
-import { moneyWords, dateWords } from "../../english/plain-words.mjs";
+import {
+  moneyWords,
+  dateWords,
+  capitalized,
+} from "../../english/plain-words.mjs";
 import { listRow } from "./list-row.mjs";
 import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { line, labeled } from "./text.mjs";
+
+/**
+ * A department-head meeting's row: the hours the engine kept as a number, said
+ * by count to the nearest half hour, and the head's name from the record
+ * (`withName`, empty when the record holds none). The controls file keeps
+ * the duration as a lowercase phrase; the row's first letter is capitalized here.
+ */
+export function meetRowWords(meet, act) {
+  const m = meet ?? {};
+  const hours = Math.round(Number(act.detail) * 2) / 2;
+  const duration =
+    hours === 0.5
+      ? m.half
+      : hours === 1
+        ? m.one
+        : (m.many ?? "").replace("{hours}", String(hours));
+  const said = (act.withName ? m.withName : m.withoutName)
+    .replace("{duration}", duration)
+    .replace("{name}", act.withName ?? "");
+  // The lines are phrases ("an hour"); the row starts with a capital.
+  return capitalized(said);
+}
+
+/**
+ * The name of an act on "What you have done": the English bank's for the acts a mayor or a member
+ * keeps (`actions`, served from the choice bank), and for a state officeholder's day the controls
+ * file's phrase (`stateActs`; a town act the bank does not name, `townActs`; kept lowercase so the
+ * line register counts no sentence there), said with a capital. An act with none reads no name.
+ */
+export function actHeading(kind, actions, stateActs, townActs) {
+  const named = actions?.[kind];
+  if (named) return named;
+  const phrase = stateActs?.[kind] ?? townActs?.[kind] ?? "";
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
+/**
+ * What an act's row says under its heading. A vote reads Yes, No or Abstained; a state officeholder's act
+ * keeps a short engine key (`attend:yes`, `office-hours:no`), said from the controls file's phrase with a
+ * capital, and reads nothing where no phrase is kept for a key, never the key (any other text it keeps);
+ * a town act's short key (`sign:yes`, `for`) is said from `townActDetail`, looked up by the act's kind
+ * and its key together, since `0` or `yes` mean different things for different kinds; every other act
+ * keeps its own text.
+ */
+export function actValue(act, words) {
+  if (act.kind === "vote") return words.votes?.[act.detail] ?? act.detail;
+  const town = words.townActDetail?.[act.kind]?.[act.detail];
+  if (town !== undefined) return town.charAt(0).toUpperCase() + town.slice(1);
+  if (!words.stateActs?.[act.kind]) return act.detail;
+  const phrase =
+    words.stateActDetail?.[act.detail] ??
+    (/^[a-z]+(:[a-z]+)?$/.test(act.detail) ? "" : act.detail);
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
 
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
@@ -202,10 +260,12 @@ export async function officeParts(ctx) {
             paged(
               v.acts.map((a) =>
                 ctx.row(
-                  `${dateWords(a.date)} · ${ctx.controls.actions?.[a.kind] ?? ""}`,
+                  `${dateWords(a.date)} · ${actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
                   a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
-                    : `${a.kind === "vote" ? (words.votes?.[a.detail] ?? a.detail) : a.detail}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
+                    : a.kind === "meet-department-head"
+                      ? meetRowWords(words.meet, a)
+                      : `${actValue(a, words)}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
                 ),
               ),
               {

@@ -154,7 +154,7 @@ try {
   );
   console.log("draft card:", chosen);
   assert.ok(chosen.today, "the draft card shows nothing in force today");
-  await page.locator(".draft-card input").fill("2");
+  await page.locator(".draft-card").getByLabel("The new amount").fill("2");
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/draft-card-filled.png` });
   await page
     .locator(".draft-card button", { hasText: /^Draft$/ })
