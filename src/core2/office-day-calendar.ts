@@ -1,11 +1,10 @@
 /**
  * When a local body meets (office play, OFFICE-LOCAL): a town council, a
  * township board or a county board sits on its own regular rule. How often it
- * meets rises with the people it serves, on one sliding curve for every body
- * (meetingsPerYearAtTenThousand, meetingsPopulationElasticity): the more
- * people, the more business reaches the body and the more often it sits, up
- * to once a week. The people are this world's own. Nothing is drawn: the same
- * body meets on the same days in every world with the same people.
+ * meets rises with the people it serves against the towns of its own state in
+ * this world's century: the smallest meets monthly, the largest weekly, and
+ * every body between on a sliding scale. Nothing is drawn: the same body
+ * meets on the same days in every world with the same people.
  *
  * A body whose meetings fall a week or less apart meets every week; one
  * meeting two weeks or less apart meets on the first and third such weekday;
@@ -18,6 +17,8 @@
 import bases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import rows from "./data/office-day/parameters.json" with { type: "json" };
 import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
+import { placeStateKey } from "./place-map";
+import { stateTownIds, townCentury } from "./town-century";
 import type { CoreAPI, Source } from "./types";
 
 const PARAMETERS = (
@@ -40,21 +41,61 @@ const BODY_KINDS: ReadonlySet<string> = new Set([
   "county-board",
 ]);
 
+/** A month and a week, as meetings a year: the least and most often a body sits. */
+const MONTHLY = 12;
+const WEEKLY = 52;
+
+const spans = new Map<
+  string,
+  { readonly low: number; readonly high: number }
+>();
+
+/** The fewest and most people any town in the state has in this world's century. */
+function stateTownSpan(
+  stateKey: string,
+  seed: string,
+): { readonly low: number; readonly high: number } | null {
+  const key = `${seed}|${stateKey}`;
+  const known = spans.get(key);
+  if (known) return known;
+  let low = Infinity;
+  let high = 0;
+  for (const id of stateTownIds(stateKey)) {
+    const people = townCentury(id, seed).population;
+    if (!(people > 0)) continue;
+    low = Math.min(low, people);
+    high = Math.max(high, people);
+  }
+  if (!(high > low)) return null;
+  const span = { low, high };
+  spans.set(key, span);
+  return span;
+}
+
 /**
- * Days between a body's regular meetings for the people it serves: meetings
- * a year rise with population to the elasticity's power from the count at
- * ten thousand people, at least one a month and at most one a week.
+ * Days between a body's regular meetings for the people it serves, against
+ * the towns of its own state in this world: the state's smallest town meets
+ * once a month, its largest once a week, and every body between them on a
+ * sliding scale by the logarithm of its people. A county serving more people
+ * than the largest town meets weekly.
  */
-export function meetingIntervalDays(people: number): number {
-  const perYear = Math.min(
-    52,
-    Math.max(
-      12,
-      officeDayParameter("meetingsPerYearAtTenThousand") *
-        (Math.max(1, people) / 10_000) **
-          officeDayParameter("meetingsPopulationElasticity"),
-    ),
-  );
+export function meetingIntervalDays(
+  people: number,
+  stateKey: string | null,
+  seed: string,
+): number {
+  const span = stateKey ? stateTownSpan(stateKey, seed) : null;
+  const along = span
+    ? Math.min(
+        1,
+        Math.max(
+          0,
+          Math.log(Math.max(1, people) / span.low) /
+            Math.log(span.high / span.low),
+        ),
+      )
+    : 0;
+  const perYear = MONTHLY * (WEEKLY / MONTHLY) ** along;
   return Math.round(365 / perYear);
 }
 
@@ -99,7 +140,11 @@ export function meetingRuleOf(
 ): MeetingRule | null {
   if (!office || !BODY_KINDS.has(office.kind) || office.seats < 2) return null;
   const people = bodyPopulation(api, office.kind, countyGeoid);
-  const intervalDays = meetingIntervalDays(people);
+  const intervalDays = meetingIntervalDays(
+    people,
+    placeStateKey(api.state.placeMetadata.placeKey),
+    api.state.seed,
+  );
   const county = office.kind === "county-board";
   return {
     officeId: office.id,
@@ -113,9 +158,9 @@ export function meetingRuleOf(
     source: {
       tag: "ESTIMATED",
       asOf: api.state.date,
-      citation: `A body serving ${people} people meets about every ${intervalDays} days: its meetings rise with the people it serves (meetingsPerYearAtTenThousand, meetingsPopulationElasticity)`,
+      citation: `A body serving ${people} people meets about every ${intervalDays} days: monthly for its state's smallest town in this world, weekly for its largest, and between by the logarithm of its people`,
       estimatedFrom:
-        "office-day parameters meetingsPerYearAtTenThousand and meetingsPopulationElasticity",
+        "the state's towns in this world's century (town-century.ts)",
     },
   };
 }

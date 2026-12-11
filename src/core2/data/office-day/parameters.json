@@ -25,22 +25,6 @@
       "source": "The weekday a body's regular meeting falls on, 0 Sunday to 6 Saturday, until the place's own rule is read: Tuesday, the day most of the cited councils and boards use. A place's recorded rule replaces it.",
       "spread": [1, 4]
     },
-    "meetingsPerYearAtTenThousand": {
-      "value": 26,
-      "tag": "ESTIMATED",
-      "role": "coefficient",
-      "source": "How many regular meetings a year a local body serving 10,000 people holds, the level of the curve that sets how often a body sits by the people it serves. Calibration only, a relationship fitted once (Dec 10, 2026) to published schedules: a California study counts about 24 meetings a year for an average city, and mid-sized Texas, California and Michigan bodies meet twice a month (Legislative Analyst Report, Meeting Schedules, City Councils, File No. 020037, San Francisco Board of Supervisors; Cupertino, Analysis of City Council Meetings 2017-2024, Feb 13, 2025). The game plays its own people, never those counts.",
-      "unit": "meetings a year",
-      "spread": [20, 32]
-    },
-    "meetingsPopulationElasticity": {
-      "value": 0.25,
-      "tag": "ESTIMATED",
-      "role": "coefficient",
-      "source": "How strongly a body's meetings rise with the people it serves: meetings a year move with population to this power, so a body of about 1,000 people meets monthly, one of 10,000 to about 120,000 twice a month and one of about 125,000 or more weekly. Calibration only, fitted once (Dec 10, 2026) to the same sources: 90% of the 20 largest California cities meet weekly (File No. 020037), while small towns and townships meet monthly (Willis, Texas city code Article III; the Lincoln, Arcada, Leighton, Frankenmuth and Douglass, Michigan township schedules).",
-      "unit": "power of population",
-      "spread": [0.15, 0.35]
-    },
     "agendaNoticeDays": {
       "value": 3,
       "tag": "ESTIMATED",
