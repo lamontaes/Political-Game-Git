@@ -3788,6 +3788,899 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
+      "key": "outline-theme.stand.term-limits-for-lawmakers-in-realm-name-bring-in-nurses-teachers",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Term limits for lawmakers in {realm-name} bring in nurses, teachers and shop owners who serve a while, then go home and live under the laws they wrote.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.incumbents-in-realm-name-have-the-name-the-money-and-the-friends",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Incumbents in {realm-name} have the name, the money and the friends. Term limits for lawmakers give a challenger a real open seat to run for.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-longer-the-same-lawmakers-stay-the-more-power-piles-up-in-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The longer the same lawmakers stay, the more power piles up in a few hands. Term limits for lawmakers in {realm-name} keep power moving.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.term-limits-push-lawmakers-out-just-as-they-learn-how-the-budget",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Term limits push lawmakers out just as they learn how the budget really works. People in {realm-name} can't afford to lose that knowledge every few years.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-term-limits-send-lawmakers-home-the-lobbyists-stay-in-realm",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When term limits send lawmakers home, the lobbyists stay. In {realm-name}, they'd become the ones who remember how everything works.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-voters-of-realm-name-already-have-a-term-limit-for-lawmakers",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The voters of {realm-name} already have a term limit for lawmakers. It's called an election, and they can use it on any lawmaker who stops earning their vote.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.under-term-limits-career-staff-in-the-agencies-of-realm-name-out",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Under term limits, career staff in the agencies of {realm-name} outlast every lawmaker who oversees them. Lawmakers end up weaker than the agencies they're meant to check.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-lawmakers-draw-their-own-district-lines-they-pick-their-vot",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When lawmakers draw their own district lines, they pick their voters before the voters pick them. An independent commission should draw the lines in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.an-independent-redistricting-commission-can-keep-communities-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An independent redistricting commission can keep communities and neighborhoods in {realm-name} whole instead of slicing them up to help whoever holds power.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.people-in-realm-name-trust-results-more-when-they-trust-the-map",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People in {realm-name} trust results more when they trust the map. An independent commission drawing district lines in the open earns that trust.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.drawing-district-lines-is-a-job-for-people-the-voters-of-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Drawing district lines is a job for people the voters of {realm-name} elected and can vote out. An independent commission answers to no one at the polls.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.whoever-picks-the-members-of-an-independent-redistricting-commis",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Whoever picks the members of an independent redistricting commission has views of their own. In {realm-name}, the bias doesn't go away; it moves to whoever picks.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.courts-can-already-throw-out-a-district-map-that-cheats-voters-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Courts can already throw out a district map that cheats voters. In {realm-name}, we don't need an independent redistricting commission to do what judges can do.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.an-independent-redistricting-commission-of-people-who-never-repr",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An independent redistricting commission of people who never represented anyone can miss what ties small communities in {realm-name} together. The lawmakers those communities elected already know them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.without-a-waiting-period-an-official-in-realm-name-could-leave-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Without a waiting period, an official in {realm-name} could leave office one week and lobby old colleagues the next. A ban on lobbying after leaving office stops that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.an-official-in-realm-name-eyeing-a-lobbying-job-may-serve-the-ne",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An official in {realm-name} eyeing a lobbying job may serve the next boss, not the voters. A ban on lobbying after leaving office puts that job off for a while.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-ban-on-lobbying-for-a-while-after-leaving-office-doesn-t-stop",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A ban on lobbying for a while after leaving office doesn't stop former officials in {realm-name} from earning a living. It stops them from cashing in on old friendships.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.voters-in-realm-name-feel-let-down-when-the-lawmaker-they-electe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Voters in {realm-name} feel let down when the lawmaker they elected comes back to lobby for a paying client. A ban on lobbying after leaving office makes that lawmaker wait.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-ban-on-lobbying-after-leaving-office-tells-former-officials-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A ban on lobbying after leaving office tells former officials in {realm-name} where they may work. Free people should be able to take the job they're offered.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.lawmakers-in-realm-name-vote-on-what-a-bill-does-not-on-who-s-as",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Lawmakers in {realm-name} vote on what a bill does, not on who's asking. A ban on lobbying after leaving office solves a problem we don't have.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
       "key": "outline-theme.stand.inaugural-i-see-it-differently-because",
       "move": "stand",
       "kind": "spoken",

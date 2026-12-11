@@ -3433,6 +3433,334 @@
       "issues": ["law:minimum-wage"]
     },
     {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-term-limits-for-lawmakers-in-realm-nam",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back term limits for lawmakers in {realm-name}, even when they send home someone I agree with.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-lawmaker-who-knows-the-job-will-end-has-no-seat-to-guard-term",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A lawmaker who knows the job will end has no seat to guard. Term limits in {realm-name} free lawmakers to vote their conscience.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-local.stand.fixing-roads-or-schools-can-take-years-under-term-limits-the-law",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Fixing roads or schools can take years. Under term limits, the lawmakers of {realm-name} who started the work could be gone before it's done.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-stand-behind-an-independent-commission-draw",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll stand behind an independent commission drawing district lines for {realm-name}, even when its map costs my own allies seats.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.an-independent-commission-should-draw-district-lines-for-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An independent commission should draw district lines for {realm-name} without party data, in public meetings anyone can watch.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.in-realm-name-an-independent-redistricting-commission-is-a-whole",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, an independent redistricting commission is a whole board, staff and budget for a job lawmakers can do themselves.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-a-ban-on-lobbying-after-leaving-office",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back a ban on lobbying after leaving office in {realm-name}, and I'll keep it myself when my time is up.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-local.stand.an-office-in-the-government-of-realm-name-is-a-public-trust-not",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An office in the government of {realm-name} is a public trust, not a step toward a lobbying paycheck. That's why I back a ban on lobbying after leaving office.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-local.stand.lobbyists-who-used-to-hold-office-get-their-calls-returned-first",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Lobbyists who used to hold office get their calls returned first. A ban on lobbying after leaving office in {realm-name} keeps them from jumping the line while old friends serve.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-informal",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-local.stand.former-officials-of-realm-name-know-how-government-works-a-ban-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Former officials of {realm-name} know how government works. A ban on lobbying after leaving office would keep that know-how from the schools, hospitals and charities that hire lobbyists.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
       "key": "outline-local.stand.people-in-work-full-time-and-still-need-a-second-job-i-d-raise-the-min",
       "move": "stand",
       "kind": "spoken",
