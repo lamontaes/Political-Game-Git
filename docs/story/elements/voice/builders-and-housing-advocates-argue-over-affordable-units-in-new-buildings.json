@@ -1,0 +1,37 @@
+{
+  "id": "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings",
+  "kind": "voice",
+  "summary": "Supporters say every new building should hold a few homes working people can afford; builders call the rule a tax on new housing that sends projects elsewhere and raises other rents.",
+  "realLife": "Pittsburgh City Council's public hearing on extending inclusionary zoning citywide, as reported by PublicSource (Sept 10, 2025): speakers for it talked about the housing crisis, keeping neighborhoods with good schools and transit open to working families, one clear rule instead of deal-by-deal haggling, and construction workers who can't afford the buildings they put up; builders and their allies said it works like a tax on new housing, that projects would move to the suburbs, that few units have been built where it already applies, that lenders won't back projects that don't pencil out, that other tenants pay through higher rent, and that the trades lose work when projects stop.",
+  "sources": [
+    "PublicSource, reporting on Pittsburgh City Council's public hearing on citywide inclusionary zoning (Sept 10, 2025)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against requiring affordable homes in new buildings, in a State of the State, an inaugural, a town address or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the set-aside homes are paid for by the other renters in the same building.",
+      "pulledBy": "stance-against on inclusionary-requirement",
+      "writesBack": "Voters weigh a few homes held for working families against higher rents for everyone else."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that builders get the zoning that makes their land worth building on, so a few homes in return is a fair trade.",
+      "pulledBy": "stance-for on inclusionary-requirement",
+      "writesBack": "Voters weigh what a builder owes the place that lets it build."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+  ]
+}
