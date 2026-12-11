@@ -609,7 +609,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   const mix = householdMixForJurisdiction(town, options.seed);
   const source = estimatedSource(
     startedAt,
-    `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}; Federal Reserve SCF 2022 Tables 1/6; src/core2/opening-upbringing.ts.`,
+    `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}; src/core2/starting-cash.ts; src/core2/opening-upbringing.ts.`,
     `Generated opening cohort at ${startedAt}; household mix from the town's own century (${mix.basis}), identities from existing Gazetteer/territory provider. This is not an observed census roster. Opening money is a household SCF reserve or labeled expense buffer, apportioned among adults; costs are CES categories plus a hypothetical HUD shelter budget, not observed bills.`,
   );
   stopgap("SG-P8-family-network-coverage");
@@ -1658,7 +1658,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
         : "not-held",
       livingCostSource: `${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}`,
       cashSource:
-        "Federal Reserve SCF 2022 tables 1/6, families holding transaction accounts; src/core2/starting-cash.ts. No-job household reserve is an explicit expense-buffer estimate.",
+        "The country tier's months of income kept on hand by pay fifth; src/core2/starting-cash.ts. No-job household reserve is an explicit expense-buffer estimate.",
       temporaryWorld:
         "The opening's draft (src/core2/opening-draft.ts): one person batch, one family-table batch and one town jobs batch; never advanced or returned.",
     },
