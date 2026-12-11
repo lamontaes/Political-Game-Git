@@ -115073,6 +115073,2269 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
+      "key": "scene-talk.narrate-narrate.name-crosses-the-street-to-catch-you",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} crosses the street to catch you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "narrate",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-waves-you-down-from-across-the-street",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} waves you down from across the street.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "narrate",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-catches-up-with-you-on-your-way-out",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} catches up with you on your way out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "narrate",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-has-read-the-story-about-bill-and-wants-a-word-with-you",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} has read the story about {bill} and wants a word with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["name", "bill", "cause-news.read"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "narrate",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-you-on-the-sidewalk-it-s-about-law",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops you on the sidewalk. It's about {law}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["name", "law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "narrate",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.open-greet.first-have-you-got-a-minute",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "{first}, have you got a minute?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["acquainted", "first"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "greet",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.open-greet.you-re-first-aren-t-you-i-won-t-keep-you-long",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "You're {first}, aren't you? I won't keep you long.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["stranger", "first"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "greet",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.open-greet.excuse-me-are-you-first-do-you-have-a-minute",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Excuse me, are you {first}? Do you have a minute?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["stranger", "first"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "greet",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-that-bill-passed-and-that-you-voted-for-it-i-d-like-to-know-why",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read that {bill} passed and that you voted for it. I'd like to know why.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill", "voted-yes", "bill-passed"],
+          "excludesFacts": ["cause-law.effect-learned"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-were-one-of-the-votes-that-passed-bill-tell-me-what-you-were-thinking",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You were one of the votes that passed {bill}. Tell me what you were thinking.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill", "voted-yes", "bill-passed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-that-bill-passed-and-that-you-voted-against-it-why",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read that {bill} passed and that you voted against it. Why?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill", "voted-no", "bill-passed"],
+          "excludesFacts": ["cause-law.effect-learned"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-voted-no-on-bill-and-it-passed-anyway-i-want-to-hear-your-side",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You voted no on {bill}, and it passed anyway. I want to hear your side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill", "voted-no", "bill-passed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-that-bill-failed-even-with-your-vote-what-happens-now",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read that {bill} failed, even with your vote. What happens now?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill", "voted-yes", "bill-failed"],
+          "excludesFacts": ["cause-law.effect-learned"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-that-you-voted-down-bill-i-d-like-to-hear-why",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read that you voted down {bill}. I'd like to hear why.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill", "voted-no", "bill-failed"],
+          "excludesFacts": ["cause-law.effect-learned"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-voted-against-bill-and-it-failed-some-of-us-were-counting-on-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You voted against {bill}, and it failed. Some of us were counting on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill", "voted-no", "bill-failed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-about-bill-what-does-it-mean-for-people-like-me",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read about {bill}. What does it mean for people like me?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["acted", "law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-that-the-new-law-about-law-took-effect-nobody-asked-people-like-me",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read that the new law about {law} took effect. Nobody asked people like me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["law", "in-force", "cause-news.read"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-found-out-what-the-law-about-law-means-for-my-household-i-want-to-know-who-dec",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I found out what the law about {law} means for my household. I want to know who decided it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["law", "in-force", "cause-law.effect-learned"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-found-out-what-the-law-about-law-means-for-my-household-and-you-voted-for-it-w",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I found out what the law about {law} means for my household, and you voted for it. Why?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": [
+            "law",
+            "in-force",
+            "cause-law.effect-learned",
+            "voted-yes"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-voted-against-the-law-about-law-and-it-passed-anyway-what-can-you-do-now",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You voted against the law about {law}, and it passed anyway. What can you do now?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["law", "in-force", "voted-no"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-voted-for-the-law-about-law-and-now-i-m-the-one-living-with-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You voted for the law about {law}, and now I'm the one living with it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["law", "in-force", "voted-yes"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-that-the-law-about-law-takes-effect-on-effective-what-does-it-mean-for-us",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read that the law about {law} takes effect on {effective}. What does it mean for us?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["law", "effective"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-keep-hearing-that-about-is-going-to-change-is-that-true",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I keep hearing that {about} is going to change. Is that true?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["about", "effective"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-that-the-rule-on-about-ended-on-ended-what-took-its-place",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read that the rule on {about} ended on {ended}. What took its place?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["about", "ended"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-saw-that-lawstate-has-a-law-about-law-does-that-apply-to-us-here-in-homestate",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I saw that {lawstate} has a law about {law}. Does that apply to us here in {homestate}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["law", "lawstate", "homestate"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": [
+        "pattern-b6-08-stopped-in-the-aisle-asked-at-the-door",
+        "resident-asks-about-law-from-another-state"
+      ]
+    },
+    {
+      "key": "scene-talk.state-tell.i-read-about-a-law-lawstate-just-passed-is-anyone-here-in-homestate-pushing-for",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I read about a law {lawstate} just passed. Is anyone here in {homestate} pushing for the same thing?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["lawstate", "homestate"],
+          "excludesFacts": ["law", "acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": [
+        "pattern-b6-08-stopped-in-the-aisle-asked-at-the-door",
+        "resident-asks-about-law-from-another-state"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-for-it-because-i-thought-it-was-right-for-place-i-still-do",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted for it because I thought it was right for {place}. I still do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-yes", "bill-passed", "place"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-for-it-because-people-in-place-asked-me-to",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted for it because people in {place} asked me to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-yes", "top-reason-people", "place"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-wrote-bill-i-thought-place-needed-it-and-i-still-do",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I wrote {bill}. I thought {place} needed it, and I still do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-yes", "wrote-bill", "bill", "place"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-against-it-i-didn-t-think-it-was-right-for-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted against it. I didn't think it was right for {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-no", "place"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-for-bill-because-i-believed-in-it-and-i-still-do",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted for {bill} because I believed in it, and I still do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": [
+            "voted-yes",
+            "bill-passed",
+            "top-reason-own-view",
+            "bill"
+          ],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-against-bill-because-i-didn-t-believe-in-it",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted against {bill} because I didn't believe in it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-no", "top-reason-own-view", "bill"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-no-but-bill-passed-anyway-one-vote-only-goes-so-far",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted no, but {bill} passed anyway. One vote only goes so far.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-no", "bill-passed", "bill"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.it-failed-so-bill-is-done-for-now-someone-would-have-to-bring-it-back",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It failed, so {bill} is done for now. Someone would have to bring it back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["bill", "bill-failed"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-won-t-promise-you-anything-on-bill-today",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I won't promise you anything on {bill} today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["acted", "law", "bill-failed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-didn-t-vote-on-the-law-about-law-it-stands-now-and-changing-it-would-take-a-ne",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I didn't vote on the law about {law}. It stands now, and changing it would take a new vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["law", "in-force"],
+          "excludesFacts": ["acted", "lawstate"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.nothing-changes-until-effective-that-s-the-day-it-takes-effect",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Nothing changes until {effective}. That's the day it takes effect.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["law", "effective"],
+          "excludesFacts": ["lawstate", "acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.the-rule-on-about-ended-on-ended-and-nothing-has-replaced-it",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "The rule on {about} ended on {ended}, and nothing has replaced it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["about", "ended"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.that-s-lawstate-s-law-it-doesn-t-apply-in-homestate",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That's {lawstate}'s law. It doesn't apply in {homestate}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["lawstate", "homestate"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": [
+        "pattern-b6-08-stopped-in-the-aisle-asked-at-the-door",
+        "resident-asks-about-law-from-another-state"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.tell-me-what-bill-means-for-you-and-i-ll-look-into-it",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Tell me what {bill} means for you, and I'll look into it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["law", "lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.give-me-your-number-i-ll-find-out-what-the-law-about-law-means-for-you-and-call",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Give me your number. I'll find out what the law about {law} means for you and call you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["law", "in-force"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-find-out-what-it-means-for-you-before-effective",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll find out what it means for you before {effective}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["effective"],
+          "excludesFacts": ["lawstate", "acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-find-out-if-anyone-wants-to-bring-that-law-to-homestate",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll find out if anyone wants to bring that law to {homestate}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["lawstate", "homestate"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": [
+        "pattern-b6-08-stopped-in-the-aisle-asked-at-the-door",
+        "resident-asks-about-law-from-another-state"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.tell-me-how-bill-affects-you-and-i-ll-take-another-look",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Tell me how {bill} affects you, and I'll take another look.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["acted", "bill"],
+          "excludesFacts": ["in-force", "lawstate", "ended", "bill-failed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-blame.i-wasn-t-the-only-vote-on-bill-it-took-a-majority-to-pass-it",
+      "move": "reply-blame",
+      "kind": "spoken",
+      "text": "I wasn't the only vote on {bill}. It took a majority to pass it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "blame",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-yes", "bill-passed", "bill"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "blame",
+        "key": "news-received"
+      },
+      "bearing": "guarded",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-blame.take-it-up-with-the-ones-who-voted-for-bill-i-didn-t",
+      "move": "reply-blame",
+      "kind": "spoken",
+      "text": "Take it up with the ones who voted for {bill}. I didn't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "blame",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-no", "bill-passed", "bill"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "blame",
+        "key": "news-received"
+      },
+      "bearing": "guarded",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-blame.i-voted-for-bill-ask-the-ones-who-voted-it-down",
+      "move": "reply-blame",
+      "kind": "spoken",
+      "text": "I voted for {bill}. Ask the ones who voted it down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "blame",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-yes", "bill-failed", "bill"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "blame",
+        "key": "news-received"
+      },
+      "bearing": "guarded",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-disagree.that-doesn-t-help-people-like-me-in-place",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "That doesn't help people like me in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["place"],
+          "excludesFacts": ["lawstate", "ended", "effective"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-disagree.you-could-have-voted-the-other-way-on-bill",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "You could have voted the other way on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-yes", "bill-passed", "bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-disagree.voting-no-on-bill-and-walking-away-isn-t-enough",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "Voting no on {bill} and walking away isn't enough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["voted-no", "bill-passed", "bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-disagree.somebody-decided-this",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "Somebody decided this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["law", "in-force"],
+          "excludesFacts": ["acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-read-up-on-the-law-about-law-myself",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll read up on the law about {law} myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["law"],
+          "excludesFacts": ["lawstate", "ended", "effective"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-accept.so-it-s-lawstate-s-law-not-ours-good-to-know",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "So it's {lawstate}'s law, not ours. Good to know.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["lawstate", "homestate"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": [
+        "pattern-b6-08-stopped-in-the-aisle-asked-at-the-door",
+        "resident-asks-about-law-from-another-state"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-wait-for-effective-and-see-what-it-does",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll wait for {effective} and see what it does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["effective"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-accept.so-the-rule-on-about-is-gone-i-ll-have-to-work-out-what-that-means-for-me",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "So the rule on {about} is gone. I'll have to work out what that means for me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "tell",
+          "requiresFacts": ["about", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-first-i-ll-hold-you-to-that",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you, {first}. I'll hold you to that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "promise",
+          "requiresFacts": ["first"],
+          "excludesFacts": ["effective", "lawstate"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thanks-i-ll-find-you-again-before-effective",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thanks. I'll find you again before {effective}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "promise",
+          "requiresFacts": ["effective"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-d-like-to-know-if-it-ever-comes-to-homestate",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'd like to know if it ever comes to {homestate}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "promise",
+          "requiresFacts": ["homestate", "lawstate"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": [
+        "pattern-b6-08-stopped-in-the-aisle-asked-at-the-door",
+        "resident-asks-about-law-from-another-state"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.when-exactly",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "When, exactly?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "promise",
+          "requiresFacts": ["law"],
+          "excludesFacts": ["lawstate", "ended", "effective"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-ll-believe-it-when-i-see-it-people-in-place-have-heard-promises-like-that-befo",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'll believe it when I see it. People in {place} have heard promises like that before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "promise",
+          "requiresFacts": ["bill", "place"],
+          "excludesFacts": ["law", "lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-what",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then what?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "promise",
+          "requiresFacts": ["law"],
+          "excludesFacts": ["lawstate", "ended", "effective"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-press.you-had-your-chance-when-you-voted-on-bill-what-will-you-do-now",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You had your chance when you voted on {bill}. What will you do now?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "promise",
+          "requiresFacts": ["acted", "bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-disagree.you-were-one-of-the-votes-for-bill-that-s-on-you-too",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "You were one of the votes for {bill}. That's on you too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "blame",
+          "requiresFacts": ["voted-yes", "bill"],
+          "excludesFacts": ["bill-failed"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-disagree.somebody-has-to-answer-for-the-law-about-law-you-re-the-one-i-can-find",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "Somebody has to answer for the law about {law}. You're the one I can find.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "blame",
+          "requiresFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.follow-disagree.somebody-has-to-answer-for-bill-you-re-the-one-i-can-find",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "Somebody has to answer for {bill}. You're the one I can find.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "blame",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-still-think-voting-for-bill-was-right",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I still think voting for {bill} was right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "disagree",
+          "requiresFacts": ["voted-yes", "bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-against-bill-and-i-d-do-it-again",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted against {bill}, and I'd do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "disagree",
+          "requiresFacts": ["voted-no", "bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.it-took-a-vote-to-pass-the-law-about-law-and-it-would-take-another-vote-to-chang",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It took a vote to pass the law about {law}, and it would take another vote to change it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "disagree",
+          "requiresFacts": ["law"],
+          "excludesFacts": ["acted", "lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-reread-the-law-about-law-with-your-point-in-mind",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll reread the law about {law} with your point in mind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "disagree",
+          "requiresFacts": ["law"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.then-i-ll-look-at-bill-again-and-get-back-to-you",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Then I'll look at {bill} again and get back to you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "disagree",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["law", "lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-can-t-change-the-law-about-law-by-myself-it-takes-a-majority",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I can't change the law about {law} by myself. It takes a majority.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "press",
+          "requiresFacts": ["law"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-can-t-undo-bill-by-myself-it-takes-a-majority",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I can't undo {bill} by myself. It takes a majority.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "press",
+          "requiresFacts": ["bill", "bill-passed"],
+          "excludesFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.you-ll-know-where-i-stand-on-the-law-about-law-by-the-end-of-the-week",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "You'll know where I stand on the law about {law} by the end of the week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "press",
+          "requiresFacts": ["law"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-call-you-this-week-about-bill-give-me-your-number-if-i-don-t-have-it",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll call you this week about {bill}. Give me your number if I don't have it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "press",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.if-the-law-about-law-makes-things-harder-for-you-find-me-again",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If the law about {law} makes things harder for you, find me again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "accept",
+          "requiresFacts": ["law", "in-force"],
+          "excludesFacts": ["lawstate", "ended"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-promise.if-bill-causes-you-trouble-find-me-again-i-ll-listen",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If {bill} causes you trouble, find me again. I'll listen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "accept",
+          "requiresFacts": ["bill", "bill-passed"],
+          "excludesFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-for-stopping-me-it-helps-to-hear-what-people-think-of-the-law-about-law",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for stopping me. It helps to hear what people think of the law about {law}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "accept",
+          "requiresFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "bearing": "warm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-stopping-me-about-bill-i-mean-that",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for stopping me about {bill}. I mean that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "after": "accept",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "bearing": "warm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.close-thank.thanks-for-hearing-me-out-first",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thanks for hearing me out, {first}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["first"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "bearing": "calm",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.close-warn.people-in-place-will-remember-how-you-voted",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "People in {place} will remember how you voted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["place", "acted"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "warn",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.close-press.i-ll-be-watching",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "I'll be watching.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
+      "key": "scene-talk.close-press.i-ll-be-watching-what-you-do-about-bill",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "I'll be watching what you do about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "law-reaches",
+          "key": "news-received",
+          "requiresFacts": ["bill"],
+          "excludesFacts": ["law"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (law-reaches lines, Dec 10)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "bearing": "braced",
+      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+    },
+    {
       "key": "scene-talk.reply-confront.what-does-that-have-to-do-with-filing-for-office",
       "move": "reply-confront",
       "kind": "spoken",
@@ -115915,6 +118178,2368 @@
         "key": "filed"
       },
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-room-goes-quiet-as-name-gets-ready-to-swear-you-in-as-office",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The room goes quiet as {name} gets ready to swear you in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-asks-everyone-to-stand-while-you-take-the-oath-as-office",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} asks everyone to stand while you take the oath as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.your-family-has-come-to-watch-name-swear-you-in",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "Your family has come to watch {name} swear you in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["family-here"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-people-you-will-serve-with-have-come-to-watch-name-give-you-the-oath",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The people you will serve with have come to watch {name} give you the oath.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["colleagues-here"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.your-family-is-here-and-so-are-the-people-you-will-serve-with-name-waits-for-you",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "Your family is here, and so are the people you will serve with. {name} waits for you at the front.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["family-here", "colleagues-here"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-held-the-seat-before-you-and-has-stayed-to-give-you-the-oath",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} held the seat before you and has stayed to give you the oath.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["outgoing"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "introduce-the-official-who-administers-the-oath",
+        "pattern-b41-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.good-to-see-you-first-come-and-stand-by-me",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Good to see you, {first}. Come and stand by me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["acquainted"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.first-it-s-good-to-see-you-up-here-ready",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "{first}, it's good to see you up here. Ready?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["acquainted"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.first-i-m-name-and-i-ll-be-giving-you-the-oath",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "{first}? I'm {name}, and I'll be giving you the oath.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["stranger"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.come-on-up-first-this-won-t-take-long",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Come on up, {first}. This won't take long.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.open-greet.you-take-over-from-me-today-first-i-hope-the-work-treats-you-well",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "You take over from me today, {first}. I hope the work treats you well.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["outgoing"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "honor"
+      },
+      "elements": ["introduce-the-official-who-administers-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.please-raise-your-right-hand-first-do-you-solemnly-swear-or-affirm-that-you-will",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Please raise your right hand, {first}. Do you solemnly swear or affirm that you will support the Constitution of the United States and the laws of {state}, and that you will faithfully discharge your duties as {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.raise-your-right-hand-do-you-swear-or-affirm-that-you-will-support-the-constitut",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Raise your right hand. Do you swear or affirm that you will support the Constitution of the United States and the laws of {state}, and that you will faithfully discharge your duties as {office}, to the best of your ability?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.please-raise-your-right-hand-first-do-you-solemnly-swear-or-affirm-that-you-will-2",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Please raise your right hand, {first}. Do you solemnly swear or affirm that you will support and defend the Constitution of the United States against all enemies, foreign and domestic, that you will bear true faith and allegiance to the same, that you take this obligation freely, without any mental reservation or purpose of evasion, and that you will well and faithfully discharge the duties of the office on which you are about to enter?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["level-federal"],
+          "excludesFacts": ["address"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.state-request.please-raise-your-right-hand-first-do-you-solemnly-swear-or-affirm-that-you-will-3",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Please raise your right hand, {first}. Do you solemnly swear or affirm that you will faithfully execute the office of President of the United States, and will to the best of your ability preserve, protect and defend the Constitution of the United States?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["level-federal", "address"],
+          "excludesFacts": ["state"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-do",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request"
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-do",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes, I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request"
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-do-the-people-of-place-can-hold-me-to-it",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I do. The people of {place} can hold me to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["place"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-do-and-i-ll-serve-as-office-the-way-i-said-i-would",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I do, and I'll serve as {office} the way I said I would.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-thank.i-do-thank-you-all-for-trusting-me-to-serve-as-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I do. Thank you all for trusting me to serve as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-thank.i-do-thank-you-name-and-thank-you-all-for-coming",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I do. Thank you, {name}, and thank you all for coming.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["acquainted"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "oath-in-its-real-form",
+        "introduce-the-official-who-administers-the-oath"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.repeat-after-you",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Repeat after you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-you-want-me-to-say-it-after-you-i-want-every-word-right-before-i-serve-as-off",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do you want me to say it after you? I want every word right before I serve as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.reply-ask.should-i-say-it-after-you-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Should I say it after you, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "request",
+          "requiresFacts": ["acquainted"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.follow-answer.yes-after-me-i-do-solemnly-swear-or-affirm-that-i-will-support-the-constitution",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Yes, after me. I do solemnly swear or affirm that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "ask",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.follow-answer.just-say-it-after-me-i-do-solemnly-swear-or-affirm-that-i-will-support-the-const",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just say it after me. I do solemnly swear or affirm that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "ask",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form", "oath-without-a-prompt-card"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-do-solemnly-swear-that-i-will-support-the-constitution-of-the-united-states-an",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I do solemnly swear that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-do-solemnly-affirm-that-i-will-support-the-constitution-of-the-united-states-a",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I do solemnly affirm that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-do-solemnly-swear-that-i-will-support-the-constitution-of-the-united-states-an",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I do solemnly swear that I will support the Constitution of the United States and the laws of {state}, and that I will faithfully discharge the duties of this office. I mean every word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "answer",
+          "requiresFacts": ["office", "state"],
+          "excludesFacts": ["level-federal"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.congratulations-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Congratulations. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "agree",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.then-it-s-done-you-ve-taken-the-oath-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Then it's done. You've taken the oath as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "agree",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.everyone-here-heard-you-say-it-good-luck-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Everyone here heard you say it. Good luck as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "promise",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.good-your-neighbors-in-place-will-be-glad-to-hear-it",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Good. Your neighbors in {place} will be glad to hear it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "promise",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.congratulations-on-taking-office-as-office-we-re-glad-to-have-you",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Congratulations on taking office as {office}. We're glad to have you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["outgoing"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.your-family-looks-proud-of-you-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Your family looks proud of you. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
+          "requiresFacts": ["family-here", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-re-now-sworn-in-as-office-congratulations",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You're now sworn in as {office}. Congratulations.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.congratulations-i-ll-help-however-i-can-while-you-settle-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Congratulations. I'll help however I can while you settle in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
+          "requiresFacts": ["outgoing", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.close-thank.go-and-see-your-family-good-luck-as-office",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Go and see your family. Good luck as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "outcome": "resolved",
+          "requiresFacts": ["family-here", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.close-thank.the-work-starts-now-good-luck-as-office",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "The work starts now. Good luck as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "outcome": "resolved",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.close-thank.please-sign-here-first-and-the-oath-goes-on-file-good-luck",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Please sign here, {first}, and the oath goes on file. Good luck.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "outcome": "resolved"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["oath-in-its-real-form"]
+    },
+    {
+      "key": "scene-talk.continue-offer.the-floor-is-yours-if-you-d-like-to-say-a-few-words-as-office",
+      "move": "continue-offer",
+      "kind": "spoken",
+      "text": "The floor is yours if you'd like to say a few words as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "offer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["address", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.continue-offer.please-go-ahead-first-say-a-few-words-if-you-d-like",
+      "move": "continue-offer",
+      "kind": "spoken",
+      "text": "Please go ahead, {first}. Say a few words if you'd like.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "offer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["address"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ran-for-office-to-stand-and-that-s-where-i-ll-start",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I ran for {office} to {stand}, and that's where I'll start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["stand", "office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-tell.my-first-job-as-office-is-to-stand",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "My first job as {office} is to {stand}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["stand", "office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.not-every-voter-picked-me-but-i-work-for-every-one-of-them-as-office",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Not every voter picked me, but I work for every one of them as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.reply-offer.if-something-goes-wrong-while-i-serve-as-office-come-and-tell-me",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "If something goes wrong while I serve as {office}, come and tell me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-first-people-will-hold-you-to-that",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you, {first}. People will hold you to that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "tell"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-first-that-matters-to-people-here",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you, {first}. That matters to people here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "comfort"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.follow-accept.thank-you-first-people-will-take-you-up-on-that",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank you, {first}. People will take you up on that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "offer"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (swearing-in lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-at-a-folding-table-with-a-stack-of-recall-petitions-and-your-name-is-pri",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is at a folding table with a stack of recall petitions, and your name is printed at the top of each one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": [
+        "a-recall-is-argued-at-the-petition-table",
+        "pattern-a07-a-neighbor-starts-a-recall"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-you-outside-holding-a-clipboard-with-a-recall-petition-on-it",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops you outside, holding a clipboard with a recall petition on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": [
+        "a-recall-is-argued-at-the-petition-table",
+        "pattern-a07-a-neighbor-starts-a-recall"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.outlet-printed-the-recall-notice-and-now-name-is-here-with-the-petition",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{outlet} printed the recall notice, and now {name} is here with the petition.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "outlet"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": [
+        "a-recall-is-argued-at-the-petition-table",
+        "pattern-c31-the-recall-against-you"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.a-few-people-are-signing-at-name-s-table-when-you-walk-up",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "A few people are signing at {name}'s table when you walk up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.you-voted-for-bill-enough-people-in-place-disagree-that-we-re-asking-them-to-rec",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "You voted for {bill}. Enough people in {place} disagree that we're asking them to recall you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.if-we-get-enough-signatures-the-voters-decide-whether-you-keep-your-seat-people",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "If we get enough signatures, the voters decide whether you keep your seat. People in {place} are already signing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.you-sit-on-body-for-us-and-too-many-of-us-think-you-stopped-listening",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "You sit on {body} for us, and too many of us think you stopped listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "body"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.people-in-place-are-tired-of-how-you-ve-done-the-job-the-petition-asks-for-a-vot",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "People in {place} are tired of how you've done the job. The petition asks for a vote on your seat.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-this-about-bill",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is this about {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.if-we-get-enough-signatures-the-voters-decide-whether-you-keep-your-seat-people",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.you-sit-on-body-for-us-and-too-many-of-us-think-you-stopped-listening",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.people-in-place-are-tired-of-how-you-ve-done-the-job-the-petition-asks-for-a-vot",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-ask.which-vote-is-this-about-tell-me-before-i-hear-it-from-someone-else-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Which vote is this about? Tell me before I hear it from someone else in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.if-we-get-enough-signatures-the-voters-decide-whether-you-keep-your-seat-people",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "body",
+            "place"
+          ]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.you-sit-on-body-for-us-and-too-many-of-us-think-you-stopped-listening",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "body",
+            "place"
+          ]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.people-in-place-are-tired-of-how-you-ve-done-the-job-the-petition-asks-for-a-vot",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "body",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-many-people-in-place-have-signed-so-far",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How many people in {place} have signed so far?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.a-recall-is-for-misconduct-and-i-haven-t-done-anything-wrong-i-voted-my-conscien",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "A recall is for misconduct, and I haven't done anything wrong. I voted my conscience on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.a-special-election-costs-money-and-people-in-place-help-pay-for-it-for-what",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "A special election costs money, and people in {place} help pay for it. For what?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-boast.go-ahead-and-collect-your-signatures-my-neighbors-in-place-know-my-record",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "Go ahead and collect your signatures. My neighbors in {place} know my record.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-boast.most-people-are-glad-i-voted-for-bill-good-luck-with-your-signatures",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "Most people are glad I voted for {bill}. Good luck with your signatures.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-answer.yes-you-voted-for-bill-and-the-people-signing-think-that-was-a-mistake",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Yes. You voted for {bill}, and the people signing think that was a mistake.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.is-this-about-bill",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-s-bill-you-voted-for-it-and-that-s-why-people-in-place-are-signing",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's {bill}. You voted for it, and that's why people in {place} are signing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.which-vote-is-this-about-tell-me-before-i-hear-it-from-someone-else-in-place",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "body",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-answer.enough-that-you-should-worry-we-ll-keep-going-door-to-door-in-place-until-the-de",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Enough that you should worry. We'll keep going door to door in {place} until the deadline.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.how-many-people-in-place-have-signed-so-far",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.let-the-voters-decide-that-people-in-place-want-the-chance",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Let the voters decide that. People in {place} want the chance.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.people-who-have-to-live-with-bill-would-say-otherwise",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "People who have to live with {bill} would say otherwise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.a-recall-is-for-misconduct-and-i-haven-t-done-anything-wrong-i-voted-my-conscien",
+          "requiresFacts": ["cause-recall-petition", "bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-boast.most-people-are-glad-i-voted-for-bill-good-luck-with-your-signatures",
+          "requiresFacts": ["cause-recall-petition", "bill"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.we-ll-see-how-many-people-in-place-agree-with-you",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "We'll see how many people in {place} agree with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "boast",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-and-i-d-do-it-again",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted for {bill} because I thought it was right for {place}, and I'd do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.yes-you-voted-for-bill-and-the-people-signing-think-that-was-a-mistake",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-put-my-side-in-writing-and-anyone-in-place-can-read-it-before-they-sign",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll put my side in writing, and anyone in {place} can read it before they sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "answer",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-that-hasn-t-changed",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted for {bill} because I thought it was right for {place}. That hasn't changed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.recalls-are-for-officials-who-break-the-law-not-ones-you-disagree-with-on-bill",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Recalls are for officials who break the law, not ones you disagree with on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.yes-you-voted-for-bill-and-the-people-signing-think-that-was-a-mistake",
+          "requiresFacts": ["cause-recall-petition", "bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.then-put-it-on-the-ballot-i-ll-make-my-case-to-the-voters-starting-with-my-neigh",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Then put it on the ballot. I'll make my case to the voters, starting with my neighbors in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-boast.people-in-place-know-my-work-and-i-ll-win-them-over-if-it-comes-to-a-vote",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "People in {place} know my work, and I'll win them over if it comes to a vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.collect-all-you-want-people-in-place-have-better-things-to-spend-public-money-on",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Collect all you want. People in {place} have better things to spend public money on than this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.it-s-bill-you-voted-for-it-and-that-s-why-people-in-place-are-signing",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.enough-that-you-should-worry-we-ll-keep-going-door-to-door-in-place-until-the-de",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.for-everyone-in-place-who-wants-a-say-in-who-holds-your-seat",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "For everyone in {place} who wants a say in who holds your seat.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.a-special-election-costs-money-and-people-in-place-help-pay-for-it-for-what",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.we-will-people-in-place-can-judge-your-record-for-themselves",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "We will. People in {place} can judge your record for themselves.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-boast.go-ahead-and-collect-your-signatures-my-neighbors-in-place-know-my-record",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.that-s-all-we-re-asking-plenty-of-people-in-place-want-that-vote",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's all we're asking. Plenty of people in {place} want that vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.then-put-it-on-the-ballot-i-ll-make-my-case-to-the-voters-starting-with-my-neigh",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.then-you-ll-have-to-make-your-case-to-people-in-place-sooner-than-you-planned",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Then you'll have to make your case to people in {place} sooner than you planned.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-boast.people-in-place-know-my-work-and-i-ll-win-them-over-if-it-comes-to-a-vote",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-people-in-place-should-hear-your-side-before-they-sign",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. People in {place} should hear your side before they sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-ll-put-my-side-in-writing-and-anyone-in-place-can-read-it-before-they-sign",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-tell-that-to-the-people-in-place-who-signed-some-of-them-might-liste",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. Tell that to the people in {place} who signed. Some of them might listen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-and-i-d-do-it-again",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-that-hasn-t-changed",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
     }
   ]
 }
