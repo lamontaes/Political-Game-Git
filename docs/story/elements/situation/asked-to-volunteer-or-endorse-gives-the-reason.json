@@ -1,0 +1,49 @@
+{
+  "id": "asked-to-volunteer-or-endorse-gives-the-reason",
+  "kind": "situation",
+  "summary": "A candidate asks someone to volunteer or to endorse them, and the person answers yes or no with the reason that decided it.",
+  "realLife": "People most often say they don't volunteer because they lack the time, and many say no one asked them; being asked by someone you know is how most people are drawn into a campaign. Local officials who are asked to endorse often say why: they back another candidate, they disagree on a named issue, or they stay out of endorsements as a rule.",
+  "sources": [
+    "Stanford Center on Longevity, three reasons people don't volunteer (lack of free time first; one in four say no one asked them): https://longevity.stanford.edu/three-reasons-why-people-dont-volunteer-and-what-can-be-done-about-it/",
+    "Lim, \"Mobilizing on the margin: how does interpersonal recruitment affect citizen participation in politics?\", Social Science Research 39(2), 2010: https://profiles.wustl.edu/en/publications/mobilizing-on-the-margin-how-does-interpersonal-recruitment-affec/",
+    "Axios Detroit, where the city council stands on the mayoral race (some members endorse, some stay out): https://www.axios.com/local/detroit/2025/06/13/detroit-mayor-race-city-council",
+    "Voice of San Diego, a council member explains declining to endorse a mayoral candidate over policy differences: https://voiceofsandiego.org/2012/10/22/why-ellis-wont-endorse-demaio-for-mayor/"
+  ],
+  "fits": ["campaign"],
+  "slots": [
+    "office",
+    "opponent",
+    "reason-family",
+    "reason-close",
+    "reason-liked",
+    "reason-work",
+    "employer",
+    "workplace",
+    "reason-cooled",
+    "reason-distant",
+    "agrees-on",
+    "agrees",
+    "disagrees-on",
+    "disagrees",
+    "backs",
+    "reason-declines"
+  ],
+  "gates": [],
+  "weights": {
+    "campaign": 1.0
+  },
+  "inGame": "campaignAnswer (src/director/campaign-answer.ts): volunteerWeighing and the endorsement row's reason, read from the same parts the campaign engine decided by",
+  "usedBy": ["campaign-answer"],
+  "turns": [
+    {
+      "turn": "A yes that says why: family, an old tie, or liking how the candidate goes about things",
+      "pull": "volunteerWeighing, the endorsement's reason",
+      "writes": "the yes with the person's own reason, and the race or rival where it helps"
+    },
+    {
+      "turn": "A no that says why: the hours at work, a tie gone cold, not knowing the candidate, a disagreement, or backing the rival",
+      "pull": "volunteerWeighing, the endorsement's reason",
+      "writes": "the no with the person's own reason, never a bare no"
+    }
+  ]
+}
