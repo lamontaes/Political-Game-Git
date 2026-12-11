@@ -116301,6 +116301,1300 @@
         "key": "threat"
       },
       "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-next-at-your-office-hours-and-takes-the-chair-across-from-your-desk",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is next at your office hours and takes the chair across from your desk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "set": "case-help",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-sits-down-across-from-you-holding-a-folder-with-both-hands",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} sits down across from you, holding a folder with both hands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "set": "case-help",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-waits-until-the-door-is-shut-before-sitting-down",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} waits until the door is shut before sitting down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "set": "case-help",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.open-greet.i-m-name-thanks-for-seeing-me",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "I'm {name}. Thanks for seeing me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.state-request.employer-let-me-go-since-ago-i-ve-applied-everywhere-i-can-think-of-and-my-savin",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "{employer} let me go {since} ago. I've applied everywhere I can think of, and my savings are {money-left}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": [
+            "case-looking-for-work",
+            "employer",
+            "since",
+            "money-left"
+          ]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.state-request.i-ve-been-out-of-work-a-while-now-and-my-savings-are-money-left-i-ll-take-whatev",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I've been out of work a while now, and my savings are {money-left}. I'll take whatever's out there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["case-looking-for-work", "money-left"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.state-request.i-need-work-i-look-every-day-and-what-i-saved-is-money-left",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I need work. I look every day, and what I saved is {money-left}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["case-looking-for-work", "money-left"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.state-request.my-pay-is-under-the-minimum-wage-somebody-told-me-agency-handles-that-but-i-don",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "My pay is under the minimum wage. Somebody told me {agency} handles that, but I don't know how to go about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["problem-wage", "agency"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-call-agency-myself-today-and-tell-them-your-case-is-coming",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll call {agency} myself today and tell them your case is coming.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-send-your-case-to-agency-today-with-a-note-from-me-asking-them-to-look-at-i",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll send your case to {agency} today with a note from me asking them to look at it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["problem-wage", "agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-call-agency-about-your-pay-myself-so-they-know-my-office-is-watching-it",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll call {agency} about your pay myself, so they know my office is watching it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["problem-wage", "agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-get-your-name-to-agency-today-and-ask-them-to-set-up-a-time-with-you",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll get your name to {agency} today and ask them to set up a time with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-ask.have-you-been-to-agency-yet-or-is-this-your-first-stop",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Have you been to {agency} yet, or is this your first stop?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-ask.before-i-call-agency-how-much-does-your-boss-pay-you-an-hour",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Before I call {agency}, how much does your boss pay you an hour?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["problem-wage", "agency", "pay", "floor"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-ask.before-i-call-agency-what-kind-of-work-are-you-looking-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Before I call {agency}, what kind of work are you looking for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-take-your-case-myself-you-ll-have-to-go-to-agency-on-your-own",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't take your case myself. You'll have to go to {agency} on your own.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "My office can't carry this one right now. Take it straight to {agency}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-offer.staffer-on-my-staff-handles-cases-like-this-and-will-take-yours-to-agency",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "{staffer} on my staff handles cases like this and will take yours to {agency}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency", "staffer"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-offer.sit-down-with-staffer-before-you-go-you-ll-sign-a-form-so-agency-can-talk-to-my",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Sit down with {staffer} before you go. You'll sign a form so {agency} can talk to my office about your case.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency", "staffer"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-offer.leave-your-number-at-the-desk-my-office-will-take-your-case-to-agency-and-call-y",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Leave your number at the desk. My office will take your case to {agency} and call you back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-offer.fill-out-a-form-at-the-front-desk-so-agency-can-talk-to-my-office-about-your-cas",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Fill out a form at the front desk so {agency} can talk to my office about your case.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-lie.my-office-already-sent-your-name-to-agency-last-week",
+      "move": "reply-lie",
+      "kind": "spoken",
+      "text": "My office already sent your name to {agency} last week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "lie",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "smooth",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "lie",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-lie.i-talked-to-agency-about-cases-like-yours-just-this-morning",
+      "move": "reply-lie",
+      "kind": "spoken",
+      "text": "I talked to {agency} about cases like yours just this morning.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "lie",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "smooth",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "lie",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-answer.not-yet-i-didn-t-know-where-to-find-agency",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Not yet. I didn't know where to find {agency}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.have-you-been-to-agency-yet-or-is-this-your-first-stop",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-answer.this-is-my-first-stop-i-figured-you-d-know-how-agency-works",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "This is my first stop. I figured you'd know how {agency} works.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.have-you-been-to-agency-yet-or-is-this-your-first-stop",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-answer.pay-an-hour-the-minimum-is-floor",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "{pay} an hour. The minimum is {floor}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.before-i-call-agency-how-much-does-your-boss-pay-you-an-hour",
+          "requiresFacts": ["pay", "floor"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-answer.anything-steady-in-place-i-ll-take-nights-if-i-have-to",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Anything steady in {place}. I'll take nights if I have to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.before-i-call-agency-what-kind-of-work-are-you-looking-for"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-keep-my-phone-on-until-i-hear-from-agency",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll keep my phone on until I hear from {agency}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-call-agency-myself-today-and-tell-them-your-case-is-coming",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-send-your-case-to-agency-today-with-a-note-from-me-asking-them-to-look-at-i",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-call-agency-about-your-pay-myself-so-they-know-my-office-is-watching-it",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-get-your-name-to-agency-today-and-ask-them-to-set-up-a-time-with-you",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.leave-your-number-at-the-desk-my-office-will-take-your-case-to-agency-and-call-y",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.fill-out-a-form-at-the-front-desk-so-agency-can-talk-to-my-office-about-your-cas",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "relieved",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-thank.okay-i-ll-sit-down-with-staffer-now",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. I'll sit down with {staffer} now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.staffer-on-my-staff-handles-cases-like-this-and-will-take-yours-to-agency",
+          "requiresFacts": ["staffer"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.sit-down-with-staffer-before-you-go-you-ll-sign-a-form-so-agency-can-talk-to-my",
+          "requiresFacts": ["staffer"]
+        }
+      ],
+      "bearing": "relieved",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-press.when-will-agency-call-me-i-can-t-wait-much-longer",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "When will {agency} call me? I can't wait much longer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-call-agency-myself-today-and-tell-them-your-case-is-coming",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-get-your-name-to-agency-today-and-ask-them-to-set-up-a-time-with-you",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.staffer-on-my-staff-handles-cases-like-this-and-will-take-yours-to-agency",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.sit-down-with-staffer-before-you-go-you-ll-sign-a-form-so-agency-can-talk-to-my",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.leave-your-number-at-the-desk-my-office-will-take-your-case-to-agency-and-call-y",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.fill-out-a-form-at-the-front-desk-so-agency-can-talk-to-my-office-about-your-cas",
+          "requiresFacts": ["case-looking-for-work", "agency"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-press.will-agency-tell-my-boss-it-came-from-me-i-can-t-lose-this-job",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Will {agency} tell my boss it came from me? I can't lose this job.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-send-your-case-to-agency-today-with-a-note-from-me-asking-them-to-look-at-i",
+          "requiresFacts": ["problem-wage", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-call-agency-about-your-pay-myself-so-they-know-my-office-is-watching-it",
+          "requiresFacts": ["problem-wage", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.staffer-on-my-staff-handles-cases-like-this-and-will-take-yours-to-agency",
+          "requiresFacts": ["problem-wage", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.sit-down-with-staffer-before-you-go-you-ll-sign-a-form-so-agency-can-talk-to-my",
+          "requiresFacts": ["problem-wage", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.leave-your-number-at-the-desk-my-office-will-take-your-case-to-agency-and-call-y",
+          "requiresFacts": ["problem-wage", "agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-offer.fill-out-a-form-at-the-front-desk-so-agency-can-talk-to-my-office-about-your-cas",
+          "requiresFacts": ["problem-wage", "agency"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-plea.i-came-here-because-i-didn-t-know-where-else-to-go-can-you-at-least-call-agency",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "I came here because I didn't know where else to go. Can you at least call {agency} for me?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-can-t-take-your-case-myself-you-ll-have-to-go-to-agency-on-your-own",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "plea",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-plea.please-if-i-go-to-agency-alone-i-m-at-the-back-of-the-line",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "Please. If I go to {agency} alone, I'm at the back of the line.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-can-t-take-your-case-myself-you-ll-have-to-go-to-agency-on-your-own",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "plea",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-go-to-agency-myself-in-the-morning",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll go to {agency} myself in the morning.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-can-t-take-your-case-myself-you-ll-have-to-go-to-agency-on-your-own",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "tired",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.follow-accept.alright-i-ll-find-agency-on-my-own",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'll find {agency} on my own.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-can-t-take-your-case-myself-you-ll-have-to-go-to-agency-on-your-own",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "tired",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.i-can-t-promise-when-i-ll-call-agency-while-you-re-still-here-and-ask",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I can't promise when. I'll call {agency} while you're still here and ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.follow-press.when-will-agency-call-me-i-can-t-wait-much-longer",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.i-m-sorry-i-can-t-make-agency-move-faster-but-i-can-ask-them-where-your-case-sta",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I'm sorry. I can't make {agency} move faster, but I can ask them where your case stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.follow-press.when-will-agency-call-me-i-can-t-wait-much-longer",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-lie.don-t-worry-you-ll-hear-from-agency-tomorrow",
+      "move": "reply-lie",
+      "kind": "spoken",
+      "text": "Don't worry. You'll hear from {agency} tomorrow.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "lie",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.follow-press.when-will-agency-call-me-i-can-t-wait-much-longer",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "smooth",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "lie",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.i-should-have-said-that-first-what-you-tell-agency-stays-private",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I should have said that first. What you tell {agency} stays private.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.follow-press.will-agency-tell-my-boss-it-came-from-me-i-can-t-lose-this-job",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "apologize",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-lie.i-already-checked-with-agency-and-they-won-t-say-a-word-to-your-boss",
+      "move": "reply-lie",
+      "kind": "spoken",
+      "text": "I already checked with {agency}, and they won't say a word to your boss.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "lie",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.follow-press.will-agency-tell-my-boss-it-came-from-me-i-can-t-lose-this-job",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "smooth",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "lie",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
+    },
+    {
+      "key": "scene-talk.reply-promise.okay-i-ll-call-agency-myself-while-you-re-sitting-here",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Okay. I'll call {agency} myself while you're sitting here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.follow-plea.i-came-here-because-i-didn-t-know-where-else-to-go-can-you-at-least-call-agency",
+          "requiresFacts": ["agency"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "set": "case-help",
+          "key": "favor-asked",
+          "after": "scene-talk.follow-plea.please-if-i-go-to-agency-alone-i-m-at-the-back-of-the-line",
+          "requiresFacts": ["agency"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (office hours case lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["a-constituent-brings-their-case-to-office-hours"]
     }
   ]
 }

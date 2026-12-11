@@ -1,0 +1,67 @@
+{
+  "id": "a-constituent-brings-their-case-to-office-hours",
+  "kind": "situation",
+  "summary": "At office hours a constituent brings the problem their own case holds, out of work with savings running down or paid under the minimum wage, and the official takes it up, hands it to staff, asks what they need to know, turns it away, or claims to have acted already.",
+  "realLife": "A Congressional Research Service guide to casework says offices help constituents with agencies by asking for information, urging prompt action and asking for another look, but cannot force an agency to hurry or decide in the constituent's favor; an agency usually needs the constituent's signed release before it will discuss their records with the office, and offices often ask people to get back in touch if they have not heard by a set date. The Labor Department's wage office tells workers that filing is free and confidential and asks them to bring the employer's name, the work they did, how and when they were paid, and pay stubs or their own record of hours. American Job Centers give job seekers free help looking for work.",
+  "sources": [
+    "https://www.everycrsreport.com/files/2023-04-13_RL33209_a779eac5fbdbfbea4f2d68365624a16b375b7ae9.html",
+    "https://DOL.GOV/sites/dolgov/files/WHD/legacy/files/HowToFileAComplaint-eng.pdf",
+    "https://cloudfront.careeronestop.org/LocalHelp/AmericanJobCenters/american-job-centers.aspx"
+  ],
+  "fits": ["office"],
+  "slots": [
+    "{name}",
+    "{place}",
+    "{agency}",
+    "{employer}",
+    "{since}",
+    "{money-left}",
+    "{pay}",
+    "{floor}",
+    "{other-cases}",
+    "{staffer}"
+  ],
+  "gates": [
+    "A constituent's case is open on the official's books, and the constituent comes to the official's office hours about it."
+  ],
+  "weights": [
+    "How long the constituent has been out of work and how their savings stand",
+    "How far their pay is under the minimum wage",
+    "How many other cases the official has open, and whether the official has staff"
+  ],
+  "usedBy": [],
+  "issues": ["law:minimum-wage", "law:unemployment-insurance"],
+  "inGame": "The office hours scene words the case-help move set from the case's own records: the problem, the office the case is referred to, the layoff, the savings, the pay and the floor, the official's other open cases and the aide who would take it. The scene's ending decides the case.",
+  "turns": [
+    {
+      "turn": "takes-it-up",
+      "what": "The official promises to send the case to the office that handles it, or to call that office while the constituent is still there.",
+      "pulledBy": "The player answers with a promise, or apologizes after being pressed.",
+      "writesBack": "The case is taken up and referred (the will-call ending)."
+    },
+    {
+      "turn": "hands-it-to-staff",
+      "what": "The official hands the case to an aide or the front desk, and the constituent signs a form so the office can speak for them.",
+      "pulledBy": "The player answers with an offer.",
+      "writesBack": "The case goes to a caseworker (the caseworker ending)."
+    },
+    {
+      "turn": "asks-first",
+      "what": "The official asks what kind of work the constituent wants or what they are paid before calling anyone, and the constituent answers.",
+      "pulledBy": "The player answers with a question.",
+      "writesBack": "The talk goes on to the player's next answer."
+    },
+    {
+      "turn": "turns-it-away",
+      "what": "The official says the office cannot carry the case and sends the constituent to the other office alone; the constituent pleads or accepts it.",
+      "pulledBy": "The player declines.",
+      "writesBack": "The case is turned away (the cant-help ending) unless the player gives in after the plea."
+    },
+    {
+      "turn": "claims-it-is-done",
+      "what": "The official says the office already sent the case or already spoke to the other office, which it did not.",
+      "pulledBy": "The player lies.",
+      "writesBack": "A promise the official never kept, or trust lost if the lie is caught."
+    }
+  ]
+}
