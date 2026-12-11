@@ -1,0 +1,55 @@
+{
+  "id": "a-visit-to-someone-held-or-sentenced",
+  "kind": "moment",
+  "summary": "Someone close to the player is in jail awaiting trial or in prison serving a sentence, and on a visit they ask for one real thing: help with bail, a lawyer, money on their account, or a child looked in on.",
+  "realLife": "Families carry much of the cost of a jail or prison stay. They put money on commissary and phone accounts so the person inside can buy soap and stamps and call home, and a Prison Policy Initiative estimate put what is spent on commissary and calls at about $2.9 billion a year. People held before trial because they cannot pay bail can wait many months; Vera told of a man held about 30 months who lost his job, his apartment, his car and time with his children before he was acquitted. More than half of the people held on bail they cannot pay are parents of minor children, and many say their arrest changed where their children lived.",
+  "sources": [
+    "https://www.themarshallproject.org/2019/12/17/the-hidden-cost-of-incarceration",
+    "https://www.vera.org/news/what-happens-when-people-cant-afford-bail",
+    "https://www.prisonpolicy.org/blog/2018/08/15/pretrial-parents/"
+  ],
+  "fits": ["visit", "jail", "prison", "family"],
+  "slots": [
+    "{name}",
+    "{place}",
+    "{bail}",
+    "{sentence}",
+    "{release}",
+    "{child}"
+  ],
+  "gates": [
+    "Someone close to the player has a held-before-trial or imprisoned record.",
+    "Bail is said only when the record gives it; the sentence and release date only when the sentence record gives them; a child only when the household has one."
+  ],
+  "weights": [
+    "Tie strength between the visitor and the person inside.",
+    "The visitor's money.",
+    "Whether the person inside has a child at home."
+  ],
+  "inGame": "The prison-visit scene type, caused by the held-before-trial and imprisoned records through custody facts.",
+  "usedBy": ["scene-talk: prison-visit"],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The visitor says no to what is asked, and the person inside presses once before the visit ends.",
+      "pulledBy": "Little money or a weak tie.",
+      "writesBack": "The visitor leaves promising only to come again."
+    },
+    {
+      "turn": "partial",
+      "what": "The visitor first asks how it works, then agrees to a smaller part of it.",
+      "pulledBy": "A visitor who has never dealt with a jail or prison.",
+      "writesBack": "The person inside answers and thanks them."
+    },
+    {
+      "turn": "late",
+      "what": "A visitor who said no comes around after being pressed.",
+      "pulledBy": "A strong tie.",
+      "writesBack": "The person inside thanks them and says they will pay them back."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.end-cash-bail",
+    "budget:corrections"
+  ]
+}

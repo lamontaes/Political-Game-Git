@@ -1,7 +1,6 @@
 {
   "about": "Scene kinds (situation types with a purpose) that can fire and had no lines in the bank on Dec 2, 2026: the Story writers' queue. tests/guards/english/scene-kinds-have-lines.test.ts fails for an empty kind not listed here, and for a listed kind that now has lines until it is taken off, so the list only shrinks.",
   "kinds": [
-    "prison-visit",
     "accusation",
     "warning",
     "lobby-remembers",
