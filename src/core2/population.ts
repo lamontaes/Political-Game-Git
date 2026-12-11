@@ -1106,7 +1106,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
           options.seed,
           undefined,
           countyGeoidByPerson,
-          undefined,
           startMinimumHourly ?? undefined,
           outsideLaborForceIds,
         );

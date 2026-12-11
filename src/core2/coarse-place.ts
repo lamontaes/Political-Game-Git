@@ -8,26 +8,22 @@
  * from them (`metResident`): the same person every time for the same world
  * seed, place and ordinal, with an age, a job and a wage the counts show.
  *
- * Estimate: the place's workers are the nation's employed by age pattern at
- * the world's own employment, scaled to the place. Age and job are drawn
+ * Estimate: the place's workers are the country tier's adult age bands, each
+ * at the share of it the world's own opening month employs, scaled to the
+ * place. Age and job are drawn
  * independently except that a role's minimum age is honored.
  */
 import { SeededRng } from "./kernel/rng";
 import { stableHash } from "./kernel/ids";
 import { corePlaceByKey } from "./place-lookup";
-import residentData from "./data/resident-employment.json" with { type: "json" };
-import type { ResidentEmploymentData } from "./opening-employment";
-
 import { parameter as p } from "./parameters";
 import { TOWN_WORKPLACES, type Role } from "./town-workplaces";
 import { townJobRate } from "./town-pay";
 import { startingMinimumHourlyAt } from "./laws-resolve";
 import { gameStartDate } from "./game-start";
-import { worldEmploymentFactor } from "./world-opening-scale";
+import { openingEmploymentBands } from "./world-opening-scale";
 import { placeReferencePopulation } from "./gov-rules/place-population";
 import { townWorkplaceWeights } from "./modules/jobs";
-
-const DEFAULT_RESIDENT_EMPLOYMENT: ResidentEmploymentData = residentData;
 
 /** Ages above the last row's start are drawn up to this age. */
 const oldestAge = () => p("coarsePlaceOldestWorkingAge");
@@ -68,43 +64,20 @@ export interface CoarsePlace {
 const cache = new Map<string, CoarsePlace | null>();
 
 function ageRowsOf(
-  data: ResidentEmploymentData,
   residents: number,
-  employment: number,
+  seed: string,
+  startedAt: string,
 ): { rows: CoarseAgeRow[]; basis: string } {
-  const list = data.nationalAgeRows;
-  const bands = list.map((row, index) => {
-    const next = list[index + 1];
-    const minAge = p(row.minimumAgeParameter);
-    const maxAge = row.maximumAgeParameter
-      ? p(row.maximumAgeParameter)
-      : next
-        ? p(next.minimumAgeParameter)
-        : oldestAge();
-    return { row, minAge, maxAge };
-  });
-  // The nation's employed by age, at the world's own employment, scaled to the place.
-  const total = bands.reduce(
-    (sum, { row }) =>
-      sum +
-      (row.nationalPopulationParameter
-        ? p(row.nationalPopulationParameter)
-        : 0),
-    0,
-  );
-  const share = total > 0 ? residents / total : 0;
   return {
-    rows: bands.map(({ row, minAge, maxAge }) => ({
-      id: row.id,
-      minAge,
-      maxAge,
-      workers:
-        (row.nationalEmployedParameter ? p(row.nationalEmployedParameter) : 0) *
-        share *
-        employment,
+    rows: openingEmploymentBands(seed, startedAt).map((band, index, all) => ({
+      id: band.id,
+      minAge: band.ages[0],
+      // The oldest band's workers are drawn up to the oldest working age.
+      maxAge: index === all.length - 1 ? oldestAge() : band.ages[1] + 1,
+      workers: residents * band.residentShare * band.employedShare,
     })),
     basis:
-      "national employed-by-age pattern at the world's own employment, scaled by the place's population",
+      "the country tier's adult age bands at the world's own opening employment, scaled by the place's population",
   };
 }
 
@@ -112,13 +85,11 @@ function ageRowsOf(
 export function coarsePlace(
   placeKey: string,
   seed: string,
-  data: ResidentEmploymentData = DEFAULT_RESIDENT_EMPLOYMENT,
 ): CoarsePlace | null {
   // Its jobs and pay are this world's (drawn from the seed), so the cache is per world.
   const cacheKey = `${seed}|${placeKey}`;
   const cached = cache.get(cacheKey);
-  if (cached !== undefined && data === DEFAULT_RESIDENT_EMPLOYMENT)
-    return cached;
+  if (cached !== undefined) return cached;
   const place = corePlaceByKey(placeKey);
   const geoid = place?.sourceGeoid;
   const residents = geoid
@@ -131,11 +102,7 @@ export function coarsePlace(
   const jurisdictionId = place.context.jurisdiction.id;
   // Built from the place's opening, before its own world runs.
   const startedAt = gameStartDate();
-  const { rows, basis } = ageRowsOf(
-    data,
-    residents,
-    worldEmploymentFactor(seed, startedAt),
-  );
+  const { rows, basis } = ageRowsOf(residents, seed, startedAt);
   const workers = rows.reduce((sum, row) => sum + row.workers, 0);
   const weights = townWorkplaceWeights(jurisdictionId, { seed, startedAt });
   const weightTotal = [...weights.values()].reduce(
@@ -176,7 +143,7 @@ export function coarsePlace(
     jobs,
     basis,
   };
-  if (data === DEFAULT_RESIDENT_EMPLOYMENT) cache.set(cacheKey, result);
+  cache.set(cacheKey, result);
   return result;
 }
 
