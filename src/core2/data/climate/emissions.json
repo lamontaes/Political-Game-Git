@@ -1,11 +1,5 @@
 {
   "about": "The country's and the world's yearly CO2, the base the climate engine's carbon laws move, and the path the rest of the world follows.",
-  "usEnergyCo2GtPerYear": {
-    "value": 4.789,
-    "tag": "SOURCED",
-    "source": "U.S. Energy Information Administration, U.S. energy-related carbon dioxide emissions, 2024 total 4,789 million metric tons (eia.gov/environment/emissions/carbon/).",
-    "role": "level"
-  },
   "landUseCo2GtPerYear": {
     "value": 4.2,
     "tag": "SOURCED",

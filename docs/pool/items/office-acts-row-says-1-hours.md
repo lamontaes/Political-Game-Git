@@ -5,10 +5,10 @@ area: play
 kind: bug
 priority: 3
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11444
 after:
 blocked-on:
 lead: play-first
@@ -18,6 +18,7 @@ root: none
 source: "Account lead T56, Nov 14, 2026, from the Words lead's read of #9126 and its Your office screens (screen absent-row.png)"
 checked:
 claimed-at:
+merged-at: 2026-12-11T00:05:26.901Z
 ---
 
 **What.** A meeting row in What you have done reads \"APRIL 5, 2025 · MEET · 1 hours\". The count is not pluralized and the word \"MEET\" is the act label, not a sentence. Seen: Politics, then Your office, in the screens at /mnt/project-files/t56/heber2/ (Potter Lake, Wisconsin, seed fb9b371a2c260c1e5bd2ea80924b870a320f30742d81a7daca8fe7535f0c943d).
