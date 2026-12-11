@@ -116460,10 +116460,10 @@
       "elements": ["pattern-b7-10-the-group-remembers"]
     },
     {
-      "key": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-there-will-be-other-votes-where-we-agree",
+      "key": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-i-ll-hear-your-members-out-before-every-vote-that-t",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "I know my vote on {bill} stung. There will be other votes where we agree.",
+      "text": "I know my vote on {bill} stung. I'll hear your members out before every vote that touches them.",
       "uses": [
         {
           "subject": "scene",
@@ -116654,7 +116654,7 @@
           "role": "asker",
           "purpose": "lobby-remembers",
           "key": "threat",
-          "after": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-there-will-be-other-votes-where-we-agree"
+          "after": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-i-ll-hear-your-members-out-before-every-vote-that-t"
         }
       ],
       "bearing": "guarded",
@@ -116707,7 +116707,7 @@
           "role": "asker",
           "purpose": "lobby-remembers",
           "key": "threat",
-          "after": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-there-will-be-other-votes-where-we-agree",
+          "after": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-i-ll-hear-your-members-out-before-every-vote-that-t",
           "requiresFacts": ["bill"]
         },
         {
@@ -116843,10 +116843,10 @@
       "elements": ["pattern-b7-10-the-group-remembers"]
     },
     {
-      "key": "scene-talk.reply-comfort.i-d-still-like-to-work-with-your-members-after-bill-i-mean-that",
+      "key": "scene-talk.reply-comfort.i-ll-keep-working-with-your-members-after-bill-you-have-my-word-on-that",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "I'd still like to work with your members after {bill}. I mean that.",
+      "text": "I'll keep working with your members after {bill}. You have my word on that.",
       "uses": [
         {
           "subject": "scene",
