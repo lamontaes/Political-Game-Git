@@ -113939,6 +113939,1010 @@
         "key": "filed"
       },
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-at-a-folding-table-with-a-stack-of-recall-petitions-and-your-name-is-pri",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is at a folding table with a stack of recall petitions, and your name is printed at the top of each one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": [
+        "a-recall-is-argued-at-the-petition-table",
+        "pattern-a07-a-neighbor-starts-a-recall"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-you-outside-holding-a-clipboard-with-a-recall-petition-on-it",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops you outside, holding a clipboard with a recall petition on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": [
+        "a-recall-is-argued-at-the-petition-table",
+        "pattern-a07-a-neighbor-starts-a-recall"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.outlet-printed-the-recall-notice-and-now-name-is-here-with-the-petition",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{outlet} printed the recall notice, and now {name} is here with the petition.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "outlet"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": [
+        "a-recall-is-argued-at-the-petition-table",
+        "pattern-c31-the-recall-against-you"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.a-few-people-are-signing-at-name-s-table-when-you-walk-up",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "A few people are signing at {name}'s table when you walk up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.you-voted-for-bill-enough-people-in-place-disagree-that-we-re-asking-them-to-rec",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "You voted for {bill}. Enough people in {place} disagree that we're asking them to recall you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.if-we-get-enough-signatures-the-voters-decide-whether-you-keep-your-seat-people",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "If we get enough signatures, the voters decide whether you keep your seat. People in {place} are already signing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.you-sit-on-body-for-us-and-too-many-of-us-think-you-stopped-listening",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "You sit on {body} for us, and too many of us think you stopped listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "body"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.state-confront.people-in-place-are-tired-of-how-you-ve-done-the-job-the-petition-asks-for-a-vot",
+      "move": "state-confront",
+      "kind": "spoken",
+      "text": "People in {place} are tired of how you've done the job. The petition asks for a vote on your seat.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-this-about-bill",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is this about {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.if-we-get-enough-signatures-the-voters-decide-whether-you-keep-your-seat-people",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.you-sit-on-body-for-us-and-too-many-of-us-think-you-stopped-listening",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.people-in-place-are-tired-of-how-you-ve-done-the-job-the-petition-asks-for-a-vot",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-ask.which-of-my-votes-is-this-about-i-ve-cast-a-lot-of-them-on-body",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Which of my votes is this about? I've cast a lot of them on {body}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.if-we-get-enough-signatures-the-voters-decide-whether-you-keep-your-seat-people",
+          "requiresFacts": ["cause-recall-petition", "body"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.you-sit-on-body-for-us-and-too-many-of-us-think-you-stopped-listening",
+          "requiresFacts": ["cause-recall-petition", "body"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.state-confront.people-in-place-are-tired-of-how-you-ve-done-the-job-the-petition-asks-for-a-vot",
+          "requiresFacts": ["cause-recall-petition", "body"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-many-people-in-place-have-signed-so-far",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How many people in {place} have signed so far?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.a-recall-is-for-misconduct-and-i-haven-t-done-anything-wrong-i-voted-my-conscien",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "A recall is for misconduct, and I haven't done anything wrong. I voted my conscience on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.a-special-election-costs-money-and-people-in-place-help-pay-for-it-for-what",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "A special election costs money, and people in {place} help pay for it. For what?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-boast.go-ahead-and-collect-your-signatures-my-neighbors-in-place-know-my-record",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "Go ahead and collect your signatures. My neighbors in {place} know my record.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-boast.most-people-are-glad-i-voted-for-bill-good-luck-with-your-signatures",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "Most people are glad I voted for {bill}. Good luck with your signatures.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-s-about-bill-you-voted-for-it-and-the-people-it-hurt-asked-you-not-to",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's about {bill}. You voted for it, and the people it hurt asked you not to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.is-this-about-bill",
+          "requiresFacts": ["cause-recall-petition", "bill", "voted-yes"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-isn-t-one-vote-it-s-how-you-ve-voted-on-body-since-you-got-there",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It isn't one vote. It's how you've voted on {body} since you got there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.which-of-my-votes-is-this-about-i-ve-cast-a-lot-of-them-on-body",
+          "requiresFacts": ["cause-recall-petition", "body"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-answer.enough-that-you-should-worry-we-ll-keep-going-door-to-door-in-place-until-the-de",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Enough that you should worry. We'll keep going door to door in {place} until the deadline.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.how-many-people-in-place-have-signed-so-far",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.let-the-voters-decide-that-people-in-place-want-the-chance",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Let the voters decide that. People in {place} want the chance.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.people-who-have-to-live-with-bill-would-say-otherwise",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "People who have to live with {bill} would say otherwise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.a-recall-is-for-misconduct-and-i-haven-t-done-anything-wrong-i-voted-my-conscien",
+          "requiresFacts": ["cause-recall-petition", "bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-boast.most-people-are-glad-i-voted-for-bill-good-luck-with-your-signatures",
+          "requiresFacts": ["cause-recall-petition", "bill"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.we-ll-see-how-many-people-in-place-agree-with-you",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "We'll see how many people in {place} agree with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "boast",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-and-i-d-do-it-again",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted for {bill} because I thought it was right for {place}, and I'd do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.it-s-about-bill-you-voted-for-it-and-the-people-it-hurt-asked-you-not-to",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-put-my-side-in-writing-and-anyone-in-place-can-read-it-before-they-sign",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll put my side in writing, and anyone in {place} can read it before they sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "answer",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-that-hasn-t-changed",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted for {bill} because I thought it was right for {place}. That hasn't changed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": [
+            "cause-recall-petition",
+            "bill",
+            "voted-yes",
+            "place"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.recalls-are-for-officials-who-break-the-law-not-ones-you-disagree-with-on-bill",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Recalls are for officials who break the law, not ones you disagree with on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.it-s-about-bill-you-voted-for-it-and-the-people-it-hurt-asked-you-not-to",
+          "requiresFacts": ["cause-recall-petition", "bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.then-put-it-on-the-ballot-i-ll-make-my-case-to-the-voters-starting-with-my-neigh",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Then put it on the ballot. I'll make my case to the voters, starting with my neighbors in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-boast.i-ve-won-over-people-in-place-before-and-i-ll-do-it-again",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "I've won over people in {place} before, and I'll do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "confront",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.reply-confront.collect-all-you-want-people-in-place-have-better-things-to-spend-public-money-on",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Collect all you want. People in {place} have better things to spend public money on than this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.it-isn-t-one-vote-it-s-how-you-ve-voted-on-body-since-you-got-there",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.enough-that-you-should-worry-we-ll-keep-going-door-to-door-in-place-until-the-de",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.for-everyone-in-place-who-wants-a-say-in-who-holds-your-seat",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "For everyone in {place} who wants a say in who holds your seat.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.a-special-election-costs-money-and-people-in-place-help-pay-for-it-for-what",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.we-will-people-in-place-can-judge-your-record-for-themselves",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "We will. People in {place} can judge your record for themselves.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-boast.go-ahead-and-collect-your-signatures-my-neighbors-in-place-know-my-record",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.that-s-all-we-re-asking-plenty-of-people-in-place-want-that-vote",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's all we're asking. Plenty of people in {place} want that vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-confront.then-put-it-on-the-ballot-i-ll-make-my-case-to-the-voters-starting-with-my-neigh",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-confront.then-you-ll-have-to-win-people-in-place-over-again-sooner-than-you-planned",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Then you'll have to win people in {place} over again, sooner than you planned.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-boast.i-ve-won-over-people-in-place-before-and-i-ll-do-it-again",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-people-in-place-should-hear-your-side-before-they-sign",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. People in {place} should hear your side before they sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-ll-put-my-side-in-writing-and-anyone-in-place-can-read-it-before-they-sign",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-tell-that-to-the-people-in-place-who-signed-some-of-them-might-liste",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. Tell that to the people in {place} who signed. Some of them might listen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-and-i-d-do-it-again",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "recall-confront",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-voted-for-bill-because-i-thought-it-was-right-for-place-that-hasn-t-changed",
+          "requiresFacts": ["cause-recall-petition", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (recall lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["a-recall-is-argued-at-the-petition-table"]
     }
   ]
 }
