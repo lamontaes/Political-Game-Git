@@ -1825,8 +1825,10 @@ export function recordDocket(
     pending,
     perMonth,
     residents,
-    waitDays:
+    // Whole days: a hearing falls on a day.
+    waitDays: Math.round(
       p(api, "courtWorkDays") + (pending / perMonth) * p(api, "daysPerMonth"),
+    ),
   };
   if (!api.state.modules.has(JUSTICE_MODULE_ID)) return row;
   table(api, "docket").put(row as unknown as ModuleRow);

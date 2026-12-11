@@ -1,0 +1,40 @@
+{
+  "id": "drivers-and-lawmakers-debate-per-mile-road-fees",
+  "kind": "voice",
+  "summary": "Drivers and state lawmakers clash over replacing the gas tax with a per-mile road usage charge.",
+  "realLife": "Washington State House Transportation Committee hearing on HB 1921 (Rep. Jake Fey, Feb 2025), U.S. House Transportation Subcommittee testimony by Reema Griffith (Oct 2023), NCSL Road Usage Charges Summit Report, and California Assembly Transportation Committee analysis of AB 1783 (Apr 2026). Supporters argued electric and hybrid vehicles wear down pavement while paying little at the pump; opponents warned a mileage fee punishes rural commuters, raises tracking privacy fears, and undercuts fuel-efficiency incentives.",
+  "sources": [
+    "Washington State House Transportation Committee hearing on HB 1921 road usage charge (Rep. Jake Fey, Feb 2025)",
+    "U.S. House Transportation and Infrastructure Subcommittee testimony by Reema Griffith, Washington State Transportation Commission (Oct 2023)",
+    "National Conference of State Legislatures (NCSL), Road Usage Charges Summit Report",
+    "California Assembly Transportation Committee analysis of AB 1783 mileage-based fee pilot (Apr 2026)"
+  ],
+  "inGame": "A candidate or governor takes a stand for or against replacing the state fuel tax with a per-mile road fee.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent warns that rural commuters who drive long distances to work and groceries take the hardest hit.",
+      "pulledBy": "stance-against on mileage-fee-replaces-fuel-tax",
+      "writesBack": "Voters in rural areas weigh the cost of a per-mile fee."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker stresses that every driver uses the same bridges and roads regardless of what powers the car.",
+      "pulledBy": "stance-for on mileage-fee-replaces-fuel-tax",
+      "writesBack": "Voters weigh fair road funding against privacy and commuter costs."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:transportation-infrastructure.mileage-fee-replaces-fuel-tax"
+  ]
+}
