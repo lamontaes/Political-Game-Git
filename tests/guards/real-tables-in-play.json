@@ -246,6 +246,11 @@
       "table": "src/core2/reference/place-county-relations.generated.ts",
       "kind": "map",
       "why": "Which county parts make up each place and their land area (home-distance, town-century); its population field is not read."
+    },
+    {
+      "table": "data/research/money/place-towns-acs-2024.json",
+      "kind": "map",
+      "why": "Which county subdivision (town or township) each place lies in, the one holding most of it first (township-governing-body-rules.ts). No count: a township board's seats read the world's century."
     }
   ],
   "stillRead": [
@@ -362,12 +367,6 @@
       "kind": "mixed",
       "deletedBy": "#11699",
       "why": "placeCounties is the map; Puerto Rico municipio ACS counts pick each municipio's seat band."
-    },
-    {
-      "table": "data/research/money/place-towns-acs-2024.json",
-      "kind": "mixed",
-      "deletedBy": null,
-      "why": "placeTowns is the map; townPopulation ACS counts pick the township board's seat band."
     },
     {
       "table": "data/research/money/public-budget-bases.json",
