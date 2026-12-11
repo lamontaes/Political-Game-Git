@@ -110807,33 +110807,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed",
-      "move": "reply-confront",
-      "kind": "spoken",
-      "text": "Is that your business? I'm here to file for {office}, not to be quizzed.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Elections (E8; Story to rewrite or replace)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "confront",
-        "key": "filed"
-      },
-      "bearing": "firm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.narrate-narrate.name-crosses-the-street-to-catch-you",
       "move": "narrate-narrate",
       "kind": "spoken",
@@ -113803,10 +113776,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.the-requirements-for-office-are-the-only-test-i-apply-past-that-the-voters-sort",
+      "key": "scene-talk.follow-refuse.the-requirements-for-office-are-the-only-test-i-apply-past-that-the-voters-decid",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "The requirements for {office} are the only test I apply. Past that, the voters sort it out on {vote-day}.",
+      "text": "The requirements for {office} are the only test I apply. Past that, the voters decide on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
@@ -113913,10 +113886,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-best-candidate-on-vote-day",
+      "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-one-voters-pick-on-vote-day",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright. Then I'll have to be the best candidate on {vote-day}.",
+      "text": "Alright. Then I'll have to be the one voters pick on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
