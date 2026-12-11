@@ -2364,8 +2364,9 @@ const decisions = new WeakMap<object, Map<string, TurnoutDecision>>();
  * their share at exactly always (Wyoming, seed tl-d: 20 voters above 0.68).
  */
 function onTheRolls(base: number, registeredShare: number): number {
-  const share = Math.max(0.01, registeredShare);
-  return base / (base + share * (1 - base));
+  if (base >= 1) return 1;
+  const odds = base / (1 - base) / Math.max(0.01, registeredShare);
+  return odds / (1 + odds);
 }
 
 /**
