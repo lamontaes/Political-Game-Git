@@ -4791,6 +4791,12 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "now": "defenseBoostPct in src/core2/gov-measures.ts reads the country tier's own defense dollars and output for each state",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real fiscal 2024 contracts and output by state are deleted."
     }
   ]
 }
