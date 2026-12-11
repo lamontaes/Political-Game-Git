@@ -3,7 +3,7 @@
  * patient's share, Medicaid's part (the treasuries), Medicare's whole part
  * (the federal treasury) and an employer plan's insurer's part (the outside
  * account where premiums went). West Union, Ohio (3984294, seed
- * ilt-west-union): Chen Family Clinic, 38 staff. Before, the clinic was paid
+ * ilt-west-union): the town's family clinic. Before, the clinic was paid
  * only the patient's share and Medicaid's part, about 28 percent of its
  * planned month; a state Medicaid cut now lowers its receipts, and a Medicare
  * line raise moves them only through patients who could not pay. Pinned place
@@ -24,7 +24,13 @@ import type { MedicalBillRow } from "../../../src/core2/medical-bills";
 
 const PLACE = "3984294";
 const SEED = "ilt-west-union";
-const DAYS = 95;
+/**
+ * Days played in each world. The clinic is paid on the month's turn (about
+ * days 31 and 61 from the start), so 45 days hold one whole month of bills
+ * and receipts: the same checks as 95 days, at about half the play, which
+ * keeps the file inside its 180-second limit.
+ */
+const DAYS = 45;
 
 function clinicReceipts(cut: boolean) {
   setBookkeeping(false);
@@ -47,9 +53,14 @@ function clinicReceipts(cut: boolean) {
       value: 0,
     });
   advanceCore(core, addDays(makeIsoDate(core.date), DAYS));
-  const clinic = [...c.organizations.values()].find(
-    (o) => o.name === "Chen Family Clinic",
-  )!;
+  // The town's clinic, found by what it is: its name is the world's.
+  const clinic = [...c.organizations.values()]
+    .filter(
+      (o) =>
+        o.placeId === world.placeId &&
+        c.finance.businesses.get(o.id)?.kindId === "clinic",
+    )
+    .sort((a, b) => a.id.localeCompare(b.id))[0]!;
   const rows = coreAPI(core)
     .moduleState(COVERAGE_MODULE_ID)
     .table("medicalBills")
@@ -77,7 +88,7 @@ describe("a seller is paid each payer's part", { timeout: 180_000 }, () => {
     expect(control.parts.medicaid).toBeGreaterThan(0);
     expect(control.parts.medicare).toBeGreaterThan(0);
     expect(control.parts.insurer).toBeGreaterThan(0);
-    // Its receipts in 95 days are well above the patient's share and Medicaid's part alone.
+    // Its receipts in 45 days are well above the patient's share and Medicaid's part alone.
     expect(control.sales).toBeGreaterThan(
       (control.parts.patient + control.parts.medicaid) * 3,
     );
