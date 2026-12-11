@@ -7,6 +7,7 @@ import { drawPlace } from "../golden-path/place";
 import { buildBenchWorld } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
 import { advanceCore } from "../../src/core2/life";
+import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { residentsRuntime } from "../../src/core2/modules/residents";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { coreAPI } from "../../src/core2/state";
@@ -41,10 +42,34 @@ import {
   type PledgeRow,
   type PollRow,
 } from "../../src/core2/modules/campaigns";
-import { advanceToFilingOpen } from "./gov-test-clock";
+import { advanceToNextFilingOpen } from "./gov-test-clock";
 import { townResidentsByCash } from "./resident-adults-test-kit";
 
 export const START = "2026-01-05";
+
+/**
+ * The world's own days, played with the debug bookkeeping off, as the filing
+ * wait plays them (tests/support/gov-test-clock.ts): bookkeeping only throws
+ * on a broken invariant and writes nothing the records read, so the days come
+ * out the same, and each place costs seconds, not minutes, to find out. A
+ * day of doors cost 0.7 s with it on and 0.15 s off at Chalan Kanoa II,
+ * Northern Mariana Islands, and Sunnyslope, Washington (Dec 11), and the word
+ * case draws up to 24 places of sixty days each inside a 15-minute limit.
+ * Bookkeeping is back on for everything a case then asserts.
+ */
+export function quietly<T>(run: () => T): T {
+  const previous = setBookkeeping(false);
+  try {
+    return run();
+  } finally {
+    setBookkeeping(previous);
+  }
+}
+
+/** The next day of the world, played quietly. */
+export function nextDay(core: CoreState): void {
+  quietly(() => advanceCore(core, addDays(makeIsoDate(core.date), 1)));
+}
 
 /**
  * Each case draws its places (owner, Nov 17: "be random with it"): a case that
@@ -112,10 +137,12 @@ export function world(place: DrawnPlace) {
   process.stdout.write(
     `incumbent-response: looking at ${place.name}, ${place.state} (${place.key}), place seed ${place.seed}\n`,
   );
-  const { core } = buildBenchWorld(place.seed, gameStartDate(), {
-    twoLevel: true,
-    placeKey: place.key,
-  });
+  const { core } = quietly(() =>
+    buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    }),
+  );
   return {
     core,
     api: coreAPI(core),
@@ -202,26 +229,27 @@ export type IncumbentRace = Exclude<ReturnType<typeof incumbentRace>, string>;
  * The race the case needs, waited for: a place's town elections open their
  * filing on the place's own calendar, so a world looked at on one day holds no
  * open contest in most places. The world is played to the next day a filing
- * opens (`advanceToFilingOpen`), a few openings at most, until a contest with
+ * window opens (`advanceToNextFilingOpen`), a few openings at most and none
+ * opening more than a year after the world's first day, until a contest with
  * a serving incumbent who can run again and a challenger who can file is
  * open; the reason of the last look, and the day reached, is returned where
  * none opens.
  */
 export function raceInPlace(w: { api: CoreAPI; core: CoreState }) {
+  const horizon = addDays(makeIsoDate(gameStartDate()), 365);
   let reason = "";
   for (let opening = 0; opening < 6; opening += 1) {
     const race = incumbentRace(w.api, w.core);
     if (typeof race !== "string") return race;
     reason = race;
     const before = w.core.date;
-    if (openContests(w.api).length) {
-      // Open, but not one that holds the case: the next opening may.
-      advanceCore(w.core, addDays(makeIsoDate(w.core.date), 1));
-      advanceToFilingOpen(w.core);
-    } else advanceToFilingOpen(w.core);
+    // Whether a window is open or not: one open now that holds nothing the
+    // case needs (a state race whose window runs for months) is passed for
+    // the next to open.
+    advanceToNextFilingOpen(w.core, horizon);
     if (w.core.date === before) break;
   }
-  return `${reason} (looked at each filing opening to ${w.core.date})`;
+  return `${reason} (looked at each filing window opening to ${w.core.date}, none later than ${horizon})`;
 }
 
 /**
@@ -502,7 +530,7 @@ export function wordOfDoors(
         takeCampaignDayChoice(api, race.challenger.id, "canvass", {
           world: true,
         });
-      advanceCore(core, addDays(makeIsoDate(core.date), 1));
+      nextDay(core);
       for (const [id, message] of canvassed()) evenings.set(id, message);
       word = wordOf();
     }
@@ -618,10 +646,12 @@ export function wordOfDoors(
 export function countedAtTheDoor() {
   const tried: string[] = [];
   for (const place of COUNTED_PLACES()) {
-    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: place.key,
-    });
+    const { core } = quietly(() =>
+      buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      }),
+    );
     const api = coreAPI(core);
     const w = {
       core,
@@ -649,9 +679,9 @@ export function countedAtTheDoor() {
       tried.push(`${w.where}: a petition circulates until ${due}`);
       continue;
     }
-    if (circulating()) advanceCore(core, addDays(makeIsoDate(due), 1));
-    while (circulating() && core.date <= limit)
-      advanceCore(core, addDays(makeIsoDate(core.date), 1));
+    if (circulating())
+      quietly(() => advanceCore(core, addDays(makeIsoDate(due), 1)));
+    while (circulating() && core.date <= limit) nextDay(core);
     const canvasses = (filingId: string) =>
       campaignDayChoices(api, filingId, true).find((c) => c.kind === "canvass")
         ?.available;
@@ -746,7 +776,7 @@ export function countedAtTheDoor() {
     const waitUntil = [addDays(makeIsoDate(core.date), 150), eve].sort()[0]!;
     let reading: ReturnType<typeof raceReading> = null;
     while (core.date < waitUntil && reading?.sourceKind !== "word") {
-      advanceCore(core, addDays(makeIsoDate(core.date), 1));
+      nextDay(core);
       reading = holder.alive
         ? raceReading(api, race.incumbent.id, holder, town)
         : null;
@@ -819,6 +849,6 @@ export function walkEvenings(
         ?.available
     )
       takeCampaignDayChoice(api, filingId, "canvass", { world: true });
-    if (i < evenings - 1) advanceCore(core, addDays(makeIsoDate(core.date), 1));
+    if (i < evenings - 1) nextDay(core);
   }
 }
