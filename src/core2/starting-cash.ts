@@ -3,8 +3,11 @@
  * day, from its own pay and its own living cost in this world. Every household
  * holds a cushion of its own outflows (`moneyBufferDays` of its living cost,
  * the rule a household with no pay already opened by), and a household whose
- * pay is more than its living cost also keeps what that leaves for
- * `openingSurplusMonths`. Its living cost is the one household-cost.ts charges
+ * pay is more than its living cost also holds what the month in hand leaves:
+ * the world opens with the month's pay paid and its cost not yet spent. What
+ * earlier months left is not counted yet (pool item
+ * world-opening-savings-read-from-household-record: savings carried from the
+ * household's own past). Its living cost is the one household-cost.ts charges
  * it in play, so the balance moves with this world's pay and prices.
  */
 import { parameter as p } from "./parameters";
@@ -21,8 +24,8 @@ export interface OpeningHousehold {
 /**
  * What a household with this pay in a year (dollars) keeps in its accounts in
  * this world, in dollars: its cushion of days of living cost, plus its monthly
- * pay less its monthly living cost, when that is more than nothing, times the
- * months of that surplus it opens with. Its living cost is the one the caller
+ * pay less its monthly living cost, when that is more than nothing (the month
+ * in hand). Its living cost is the one the caller
  * charges it in play; with none given, this world's everyday basket for a
  * household of its size (`householdDailyCostMinor`, no shelter), whose prices
  * are this world's own. Every opening cash reads this.
@@ -47,9 +50,7 @@ export function medianTransactionBalance(
   const surplus =
     pay / p("monthsPerYear") -
     (dailyCostUsd * p("daysPerMeanYear")) / p("monthsPerYear");
-  return surplus > p("zero")
-    ? cushion + surplus * p("openingSurplusMonths")
-    : cushion;
+  return surplus > p("zero") ? cushion + surplus : cushion;
 }
 
 /**

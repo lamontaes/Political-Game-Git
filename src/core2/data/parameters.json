@@ -8219,19 +8219,6 @@
     "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day.",
     "role": "coefficient"
   },
-  "openingSurplusMonths": {
-    "value": 2,
-    "tag": "TUNABLE",
-    "role": "opening",
-    "citation": "How many months of what a household's pay leaves over its own living cost it holds in its accounts on the world's first day, on top of its cushion of days of that cost (moneyBufferDays); starting-cash.ts. The pay and the living cost are the world's own (the household's jobs and household-cost.ts), so this sets only how strongly a household's monthly surplus moves its opening balance. A game choice, not a measured figure.",
-    "estimatedFrom": "Calibration only: with two months, the median full household at two drawn places opened with $9,159 (North Wantagh, New York, seed 347c650137af6565) and $23,371 (Ukiah, Oregon, seed 06a65c295172a39c), against $8,240 and $23,758 under the Survey of Consumer Finances 2022 table this replaces; the survey's median transaction-account balance among families holding one is $8,000 (Federal Reserve Bulletin, October 2023, Table 3).",
-    "spread": {
-      "low": 1,
-      "high": 4,
-      "unit": "months of a household's pay less its living cost",
-      "citation": "A game range, from one month of a household's surplus to four; not measured."
-    }
-  },
   "medianPayShareOfAverage": {
     "value": 0.723,
     "tag": "SOURCED",

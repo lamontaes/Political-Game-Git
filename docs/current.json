@@ -4794,9 +4794,9 @@
     },
     {
       "old": "data/research/money/scf-transaction-accounts-2022.json",
-      "now": "src/core2/starting-cash.ts: a household opens with a cushion of days of its own living cost plus months of what its own pay leaves over that cost (household-cost.ts and its jobs)",
+      "now": "src/core2/starting-cash.ts: a household opens with a cushion of days of its own living cost plus what its own pay leaves over that cost in the month in hand (household-cost.ts and its jobs)",
       "when": "2026-12-10",
-      "why": "Owner, Dec 7: no real figures in the game. The survey balances survive only as a calibration note on openingSurplusMonths and a check in tests."
+      "why": "Owner, Dec 7: no real figures in the game. No number is fitted to the survey; savings carried from earlier months wait on pool item world-opening-savings-read-from-household-record."
     },
     {
       "old": "scripts/research/export-scf-transaction-accounts.py",
