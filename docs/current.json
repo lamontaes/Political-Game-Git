@@ -4791,6 +4791,12 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/labor/cps-2024-employment-by-age.json",
+      "now": "statusAt in src/core2/jobs-elsewhere.ts reads the country tier's participation by age band and this world's unemployment",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real CPS 2024 employment and participation by age are deleted."
     }
   ]
 }

@@ -13,9 +13,11 @@
  * same facts as the pre-start spell's. Their relatives in town witness each.
  *
  * Who is working on day one is generation of who exists: each person's own
- * seeded line read against the CPS 2024 employment and participation rates
- * for their age, so the rates hold over everyone and nobody's line is a draw
- * of what they do. The opening's place along each pull is seeded the same
+ * seeded line read against the country tier's own rule for their age band
+ * (the share who work or look, `countryParticipation*`, and their state's
+ * unemployment in this world), so the rates hold over everyone and nobody's
+ * line is a draw of what they do. Under 18 the tier counts them as children:
+ * they start their working life at 18. The opening's place along each pull is seeded the same
  * way, as the moves engine spreads the town's.
  *
  * No firm is kept outside the town, so no employer is named
@@ -25,7 +27,10 @@
  */
 import { placeStateKey } from "./place-map";
 import jobRows from "./data/jobs/parameters.json" with { type: "json" };
-import epop from "../../data/research/labor/cps-2024-employment-by-age.json" with { type: "json" };
+import countryRows from "./data/country/parameters.json" with { type: "json" };
+import macroRows from "./data/macro/parameters.json" with { type: "json" };
+import { COUNTRY_AGE_BANDS } from "./country-model";
+import { ageBandOf } from "./counted-groups";
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { SeededRng } from "./kernel/rng";
 import {} from "./places";
@@ -56,11 +61,13 @@ const STATE_ROW = "lives-work:state";
 /** The nation's first-review rate, kept in the state row under this key. */
 const NATIONAL_KEY = "national";
 
-const CPS = epop as unknown as {
-  ageBands: readonly string[];
-  employedPctByAge: Readonly<Record<string, number>>;
-  laborForcePctByAge: Readonly<Record<string, number>>;
+/** The country tier's own parameters, read from its table (installed or not). */
+const COUNTRY_PARAMETERS = {
+  ...(countryRows as unknown as Readonly<Record<string, { value: number }>>),
+  ...(macroRows as unknown as Readonly<Record<string, { value: number }>>),
 };
+/** The tier's age bands as its parameter keys name them, in `COUNTRY_AGE_BANDS` order. */
+const BAND_KEYS = ["Age18To29", "Age30To44", "Age45To64", "Age65Plus"];
 
 type Status = "employed" | "looking" | "out" | "retired";
 
@@ -103,12 +110,33 @@ export function forgetWorkElsewhere(api: CoreAPI, personId: PersonId): void {
   table(api).remove(personId);
 }
 
-function bandOf(age: number): string | undefined {
-  for (const band of CPS.ageBands) {
-    const [low, high] = band.replace("+", "-").split("-");
-    if (age >= Number(low) && (!high || age <= Number(high))) return band;
-  }
-  return undefined;
+/** The country tier's age band for an age (its index), or -1 for a child. */
+function bandOf(age: number): number {
+  return (COUNTRY_AGE_BANDS as readonly string[]).indexOf(ageBandOf(age));
+}
+
+/** The share of an age band who work or look for work, by the country tier's own rule. */
+function participation(band: number): number {
+  return COUNTRY_PARAMETERS[`countryParticipation${BAND_KEYS[band]}`]!.value;
+}
+
+/**
+ * A state's unemployment as the lives elsewhere read it on day one: the rate
+ * kept at the run's first review, else the country tier's this month, else
+ * the nation's, else the rate people treat as normal in a world with no
+ * economy kept (`macroNaturalUnemploymentPct`). Kept at the first review, so
+ * a card opened later reads the same day one.
+ */
+function openingUnemployment(api: CoreAPI, usps: string | undefined): number {
+  const kept = (table(api).get(STATE_ROW) as unknown as StateRow | undefined)
+    ?.reference;
+  return (
+    (usps ? kept?.[usps] : undefined) ??
+    (usps ? stateUnemployment(api).get(usps) : undefined) ??
+    kept?.[NATIONAL_KEY] ??
+    nationalUnemployment(api) ??
+    COUNTRY_PARAMETERS.macroNaturalUnemploymentPct!.value
+  );
 }
 
 /** The state a person living elsewhere lives in, as a USPS code. */
@@ -232,7 +260,7 @@ export function regionalConditions(
   return workConditions(api).of(uspsOf(placeId));
 }
 
-/** Working, looking, out or retired at an age, from the person's own seeded line against CPS 2024 for that age. */
+/** Working, looking, out or retired at an age, from the person's own seeded line against the country tier's rule for that age. */
 function statusAt(
   api: CoreAPI,
   person: Readonly<PersonState>,
@@ -242,8 +270,9 @@ function statusAt(
   const line = rng.next();
   const band = bandOf(age);
   const hundred = api.parameter("percent");
-  const employed = band ? CPS.employedPctByAge[band]! / hundred : 0;
-  const inForce = band ? CPS.laborForcePctByAge[band]! / hundred : 0;
+  const inForce = band < 0 ? 0 : participation(band);
+  const employed =
+    inForce * (1 - openingUnemployment(api, uspsOf(person.placeId)) / hundred);
   const status: Status =
     line < employed
       ? "employed"
@@ -272,7 +301,7 @@ export function openingWorkStatus(
   );
 }
 
-/** Day one: working, looking or out, from the person's own seeded line against CPS 2024 for their age. */
+/** Day one: working, looking or out, from the person's own seeded line against the country tier's rule for their age. */
 function opening(
   api: CoreAPI,
   person: Readonly<PersonState>,
@@ -372,15 +401,15 @@ export function reviewWorkElsewhere(api: CoreAPI): void {
     p("daysPerMeanYear") / p("monthsPerYear") / p("pastWorkDaysPerQuarter");
   const retireAge = jobsParameter(api, "jobsEarliestRetirementAge");
   const retireYearly =
-    Math.log(
-      CPS.laborForcePctByAge["55-64"]! / CPS.laborForcePctByAge["65+"]!,
-    ) / jobsParameter(api, "livesRetirementBandSpanYears");
+    Math.log(participation(2) / participation(3)) /
+    jobsParameter(api, "livesRetirementBandSpanYears");
   for (const person of people) {
     const age = ageOnDate(
       makeIsoDate(person.birthDate),
       makeIsoDate(core.date),
     );
-    if (age < p("pastWorkYoungestAge")) continue;
+    // A child to the country tier: their working life starts at 18.
+    if (age < p("pastWorkYoungestAge") || bandOf(age) < 0) continue;
     const saved = table(api).get(person.id) as unknown as WorkRow | undefined;
     const row: WorkRow = saved ? { ...saved } : opening(api, person, age);
     const at = conditionsOf(uspsOf(person.placeId));
