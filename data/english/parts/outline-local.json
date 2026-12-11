@@ -4917,6 +4917,1345 @@
       "issues": ["none"]
     },
     {
+      "key": "outline-local.stand.our-town-can-t-print-money-when-the-bills-come-in-realm-name-pay",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our town can't print money. When the bills come in, {realm-name} pays them from what it takes in, and a budget rule keeps us honest.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-leave-whoever-comes-next-a-stack-of-bills-they-didn-t-ru",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't leave whoever comes next a stack of bills they didn't run up. Every year in {realm-name} should pay its own way.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-the-budget-balances-our-credit-stays-good-and-fixing-a-road",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When the budget balances, our credit stays good, and fixing a road or a building in {realm-name} costs less to borrow for.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.taxpayers-in-realm-name-should-be-able-to-look-at-the-budget-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Taxpayers in {realm-name} should be able to look at the budget and see that it adds up. A rule that it has to means they always can.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.spending-money-we-don-t-have-is-how-towns-end-up-raising-taxes-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Spending money we don't have is how towns end up raising taxes all at once. I'd rather keep {realm-name} steady.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-balanced-budget-makes-us-choose-in-realm-name-that-means-we-ta",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A balanced budget makes us choose. In {realm-name}, that means we talk about what matters most instead of putting it off.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.our-streets-and-buildings-don-t-stop-wearing-out-in-a-bad-year-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our streets and buildings don't stop wearing out in a bad year. A strict rule means we put off repairs in {realm-name} until they cost far more.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.one-bad-storm-can-wreck-a-year-s-budget-in-a-place-like-realm-na",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "One bad storm can wreck a year's budget in a place like {realm-name}. A strict rule would leave us cutting while we clean up.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.this-rule-sounds-good-on-paper-but-it-s-easy-to-balance-a-budget",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "This rule sounds good on paper, but it's easy to balance a budget by skipping what you owe. People in {realm-name} would just see the bill later.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.voters-in-realm-name-already-judge-every-budget-at-the-next-elec",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Voters in {realm-name} already judge every budget at the next election. We don't need a rule to do that job for them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.putting-this-in-writing-just-invites-a-lawsuit-every-time-somebo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Putting this in writing just invites a lawsuit every time somebody in {realm-name} thinks a number's off.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "budget-hawks-and-service-backers-argue-over-a-balanced-budget-rule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.balanced-operating-budget"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-pension-is-pay-that-public-workers-in-realm-name-already-earne",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A pension is pay that public workers in {realm-name} already earned. We owe them our share, on time.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-year-a-town-skips-its-pension-payment-the-bill-comes-back",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every year a town skips its pension payment, the bill comes back bigger. I won't leave that to the next mayor of {realm-name}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-place-that-keeps-its-pension-promises-can-hire-good-people-sho",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A place that keeps its pension promises can hire good people. Short the fund, and they'll go work somewhere other than {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.people-who-retired-from-working-for-realm-name-plan-their-lives",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People who retired from working for {realm-name} plan their lives around their pension check. We should make sure the money's there.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.paying-on-schedule-takes-the-pension-fight-off-the-table-every-b",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Paying on schedule takes the pension fight off the table every budget season, so {realm-name} can argue about everything else.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.our-pension-bill-grew-from-decisions-made-long-before-most-of-us",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our pension bill grew from decisions made long before most of us got here. Taxpayers in {realm-name} today shouldn't pay for all of it at once.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.raising-taxes-to-fill-the-pension-fund-on-somebody-else-s-schedu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Raising taxes to fill the pension fund on somebody else's schedule isn't something I'll ask people in {realm-name} to do.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.paying-the-pension-fund-first-means-fewer-people-working-for-rea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Paying the pension fund first means fewer people working for {realm-name} today. I'd rather keep the jobs and pay the fund as we can.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule"
+      ],
+      "issues": [
+        "question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+      ]
+    },
+    {
+      "key": "outline-local.stand.in-eviction-cases-the-landlord-almost-always-has-a-lawyer-and-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In eviction cases, the landlord almost always has a lawyer and the tenant almost never does. I want that to change in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-family-that-ends-up-without-a-home-costs-realm-name-more-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every family that ends up without a home costs {realm-name} more than a lawyer would have.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-lawyer-can-catch-a-mistake-in-the-notice-or-a-repair-the-landl",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A lawyer can catch a mistake in the notice or a repair the landlord never made. That's often enough to keep a family housed in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.kids-in-realm-name-shouldn-t-have-to-switch-schools-in-the-middl",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Kids in {realm-name} shouldn't have to switch schools in the middle of the year because their parents couldn't get help in court.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-nurturing", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.older-renters-in-realm-name-on-fixed-incomes-can-least-afford-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Older renters in {realm-name} on fixed incomes can least afford to lose a home, and they're the least likely to know their rights.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-devoted"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.with-a-lawyer-more-cases-end-in-a-payment-plan-instead-of-a-movi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "With a lawyer, more cases end in a payment plan instead of a moving truck. Landlords in {realm-name} get paid, and families stay put.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.plenty-of-landlords-in-realm-name-own-just-one-or-two-places-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Plenty of landlords in {realm-name} own just one or two places. They can't wait months for rent while a case drags on.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.paying-lawyers-for-every-eviction-would-come-straight-out-of-wha",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Paying lawyers for every eviction would come straight out of what we spend on everything else in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.most-evictions-in-realm-name-come-down-to-rent-that-went-unpaid",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Most evictions in {realm-name} come down to rent that went unpaid. A lawyer might slow the case, but that won't pay the rent.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.free-legal-help-is-already-stretched-thin-promising-a-lawyer-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Free legal help is already stretched thin. Promising a lawyer to every tenant in {realm-name} won't make more lawyers appear.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.it-s-not-the-job-of-government-in-realm-name-to-take-one-side-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "It's not the job of government in {realm-name} to take one side in a fight between a landlord and a tenant.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
+      "key": "outline-local.stand.make-evictions-harder-and-fewer-people-in-realm-name-will-rent-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Make evictions harder and fewer people in {realm-name} will rent out a spare room or a second home. That means fewer places to rent.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "tenants-and-landlords-argue-over-a-lawyer-in-eviction-court"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction"
+      ]
+    },
+    {
       "key": "outline-local.send-off.if-you-disagree-with-me-about-i-want-to-hear-it-before-the-vote",
       "move": "send-off",
       "kind": "spoken",
