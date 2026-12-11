@@ -27,6 +27,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { drawPlace, type DrawnPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { realPlaceOf } from "../../../src/core2/counted-groups";
 import { renewalParameter } from "../../../src/core2/births-parameters";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
@@ -195,12 +196,13 @@ function play(place: DrawnPlace, points: number) {
     plans.set(row.id, {
       id: row.id,
       coupleId: row.coupleId,
-      placeId: mother.placeId,
+      placeId: realPlaceOf(mother.placeId),
       date: row.date,
       agreed: row.agreed,
       // A couple whose home the web keeps no row for (a state seat's
-      // household) reads no web term, so the shift cannot reach them.
-      weight: read.has(`${mother.placeId}:${row.date}`)
+      // household) reads no web term, so the shift cannot reach them. A
+      // mother returned to the counts since stands at her town's counted tier.
+      weight: read.has(`${realPlaceOf(mother.placeId)}:${row.date}`)
         ? subjectWeight(LINK, {
             age: ageOnDate(mother.birthDate, row.date),
             sex: "female",
