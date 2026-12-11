@@ -1597,8 +1597,10 @@ function arrivals(
       // A newcomer household stands for as many as the one it resembles, and looks for a home like its.
       admitCountedHousehold(core, record, weight, template.id);
       const h = store.households[store.householdOf.get(record.household.id)!]!;
-      // Working-age newcomers share the place's unplaced workers at its rate.
-      rates ??= unplacedRates(residents, date);
+      // Working-age newcomers work at the place's rate: they bring no recorded
+      // job, so the place's share at work, in its own jobs or out of town, comes
+      // as unplaced workers until a town job hires them.
+      rates ??= workingRates(residents, date);
       h.unplacedWorkers = jobShare(residents, h, rates, date);
       // The pay of those workers joins the place's pool, as the leavers' came off it.
       bringUnplacedPay(core, record.household.id);
@@ -1867,7 +1869,7 @@ function admitToRooms(
   }
 }
 
-/** A newcomer household's share of its place's unplaced workers, at the place's rate. */
+/** A newcomer household's unplaced workers: its working-age members without a recorded job, at the place's rate (`workingRates`). */
 function jobShare(
   residents: ResidentsRuntime,
   h: CountedHousehold,
@@ -1922,6 +1924,49 @@ export function unplacedRates(
     [...open].map(([placeId, n]) => [
       placeId,
       n > 0 ? (workers.get(placeId) ?? 0) / n : 0,
+    ]),
+  );
+}
+
+/**
+ * Each place's working-age counted members at work, in a recorded job or as
+ * unplaced workers, per working-age member: people over people, as
+ * `unplacedRates`. A newcomer household brings no recorded job, so it is the
+ * whole of this share that it works at, not only the share of the place's
+ * free members working out of town: where the place's own jobs hold most of
+ * its workers, that share is small (New Canaan, Connecticut, 0.08 of its free
+ * members against 0.64 before the town's public workers were counted), and
+ * newcomers would arrive with next to no pay.
+ */
+export function workingRates(
+  residents: ResidentsRuntime,
+  date: string,
+): Map<PlaceId, number> {
+  const working = new Map<PlaceId, number>(),
+    of = new Map<PlaceId, number>();
+  const from = countedParameter("countedWorkingAgeFrom"),
+    below = countedParameter("countedWorkingAgeBelow");
+  const store = residents.store;
+  for (const h of store.liveHouseholds()) {
+    if (h.quarters) continue;
+    const weight = store.weightOf(h);
+    let n = 0;
+    for (const m of store.countedMembers(h)) {
+      const a = ageOn(store.born[m]!, date);
+      if (a >= from && a < below) n++;
+    }
+    const jobs = h.jobs.filter((j) => j.endsAt === undefined).length;
+    working.set(
+      h.placeId,
+      (working.get(h.placeId) ?? 0) +
+        Math.min(n, jobs + h.unplacedWorkers) * weight,
+    );
+    of.set(h.placeId, (of.get(h.placeId) ?? 0) + n * weight);
+  }
+  return new Map(
+    [...of].map(([placeId, n]) => [
+      placeId,
+      n > 0 ? (working.get(placeId) ?? 0) / n : 0,
     ]),
   );
 }
