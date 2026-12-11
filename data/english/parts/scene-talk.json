@@ -116434,10 +116434,10 @@
       "elements": ["a-constituent-brings-their-case-to-office-hours"]
     },
     {
-      "key": "scene-talk.state-request.i-ve-been-out-of-work-a-while-now-and-my-savings-are-money-left-i-need-to-find-a",
+      "key": "scene-talk.state-request.i-ve-been-out-of-work-a-while-now-and-my-savings-are-money-left-i-ll-take-whatev",
       "move": "state-request",
       "kind": "spoken",
-      "text": "I've been out of work a while now, and my savings are {money-left}. I need to find a job.",
+      "text": "I've been out of work a while now, and my savings are {money-left}. I'll take whatever's out there.",
       "uses": [
         {
           "subject": "scene",
@@ -116486,10 +116486,10 @@
       "elements": ["a-constituent-brings-their-case-to-office-hours"]
     },
     {
-      "key": "scene-talk.state-request.my-pay-is-under-the-minimum-wage-somebody-told-me-agency-handles-that-and-i-didn",
+      "key": "scene-talk.state-request.my-pay-is-under-the-minimum-wage-somebody-told-me-agency-handles-that-but-i-don",
       "move": "state-request",
       "kind": "spoken",
-      "text": "My pay is under the minimum wage. Somebody told me {agency} handles that, and I didn't know where to start.",
+      "text": "My pay is under the minimum wage. Somebody told me {agency} handles that, but I don't know how to go about it.",
       "uses": [
         {
           "subject": "scene",
@@ -116564,10 +116564,10 @@
       "elements": ["a-constituent-brings-their-case-to-office-hours"]
     },
     {
-      "key": "scene-talk.reply-promise.i-ll-ask-agency-to-look-at-your-pay-and-i-ll-make-sure-they-know-i-asked",
+      "key": "scene-talk.reply-promise.i-ll-call-agency-about-your-pay-myself-so-they-know-my-office-is-watching-it",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll ask {agency} to look at your pay, and I'll make sure they know I asked.",
+      "text": "I'll call {agency} about your pay myself, so they know my office is watching it.",
       "uses": [
         {
           "subject": "scene",
@@ -116733,32 +116733,6 @@
           "set": "case-help",
           "key": "favor-asked",
           "requiresFacts": ["agency"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story (office hours case lines, Dec 11)",
-      "date": "2026-12-11",
-      "tag": {
-        "move": "decline",
-        "key": "favor-asked"
-      },
-      "elements": ["a-constituent-brings-their-case-to-office-hours"]
-    },
-    {
-      "key": "scene-talk.reply-decline.i-have-other-cases-open-right-now-and-i-can-t-take-one-more-go-to-agency",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "I have {other-cases} open right now, and I can't take one more. Go to {agency}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "set": "case-help",
-          "key": "favor-asked",
-          "requiresFacts": ["agency", "other-cases"]
         }
       ],
       "bearing": "firm",
@@ -116955,10 +116929,10 @@
       "elements": ["a-constituent-brings-their-case-to-office-hours"]
     },
     {
-      "key": "scene-talk.follow-answer.this-is-my-first-stop-i-came-to-you-before-agency",
+      "key": "scene-talk.follow-answer.this-is-my-first-stop-i-figured-you-d-know-how-agency-works",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "This is my first stop. I came to you before {agency}.",
+      "text": "This is my first stop. I figured you'd know how {agency} works.",
       "uses": [
         {
           "subject": "scene",
@@ -117067,7 +117041,7 @@
           "role": "asker",
           "set": "case-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-promise.i-ll-ask-agency-to-look-at-your-pay-and-i-ll-make-sure-they-know-i-asked",
+          "after": "scene-talk.reply-promise.i-ll-call-agency-about-your-pay-myself-so-they-know-my-office-is-watching-it",
           "requiresFacts": ["agency"]
         },
         {
@@ -117248,7 +117222,7 @@
           "role": "asker",
           "set": "case-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-promise.i-ll-ask-agency-to-look-at-your-pay-and-i-ll-make-sure-they-know-i-asked",
+          "after": "scene-talk.reply-promise.i-ll-call-agency-about-your-pay-myself-so-they-know-my-office-is-watching-it",
           "requiresFacts": ["problem-wage", "agency"]
         },
         {
@@ -117327,16 +117301,6 @@
           "key": "favor-asked",
           "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
           "requiresFacts": ["agency"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "set": "case-help",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-decline.i-have-other-cases-open-right-now-and-i-can-t-take-one-more-go-to-agency",
-          "requiresFacts": ["agency"]
         }
       ],
       "bearing": "anxious",
@@ -117373,16 +117337,6 @@
           "set": "case-help",
           "key": "favor-asked",
           "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
-          "requiresFacts": ["agency"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "set": "case-help",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-decline.i-have-other-cases-open-right-now-and-i-can-t-take-one-more-go-to-agency",
           "requiresFacts": ["agency"]
         }
       ],
@@ -117421,16 +117375,6 @@
           "key": "favor-asked",
           "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
           "requiresFacts": ["agency"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "set": "case-help",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-decline.i-have-other-cases-open-right-now-and-i-can-t-take-one-more-go-to-agency",
-          "requiresFacts": ["agency"]
         }
       ],
       "bearing": "tired",
@@ -117468,16 +117412,6 @@
           "key": "favor-asked",
           "after": "scene-talk.reply-decline.my-office-can-t-carry-this-one-right-now-take-it-straight-to-agency",
           "requiresFacts": ["agency"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "set": "case-help",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-decline.i-have-other-cases-open-right-now-and-i-can-t-take-one-more-go-to-agency",
-          "requiresFacts": ["agency"]
         }
       ],
       "bearing": "tired",
@@ -117491,10 +117425,10 @@
       "elements": ["a-constituent-brings-their-case-to-office-hours"]
     },
     {
-      "key": "scene-talk.reply-apologize.you-re-right-i-can-t-promise-when-i-ll-call-agency-while-you-re-still-here",
+      "key": "scene-talk.reply-apologize.i-can-t-promise-when-i-ll-call-agency-while-you-re-still-here-and-ask",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "You're right, I can't promise when. I'll call {agency} while you're still here.",
+      "text": "I can't promise when. I'll call {agency} while you're still here and ask.",
       "uses": [
         {
           "subject": "scene",
