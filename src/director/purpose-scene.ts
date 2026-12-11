@@ -155,6 +155,7 @@ import { bargainFacts } from "./bargain-facts";
 import bargainReasons from "./data/bargain-reasons.json" with { type: "json" };
 import { voteStandFacts } from "./vote-stand-facts";
 import { custodyFacts } from "./custody-facts";
+import { bribeCrimeFacts } from "./crime-facts";
 import { meetingFacts } from "./meeting-facts";
 import { quarrelFacts } from "./quarrel-facts";
 import { lastDayFacts } from "./last-day-facts";
@@ -1108,6 +1109,14 @@ function composeBinding(
   // SG-WORDS-prison-visit-limits-fixed
   for (const [key, fact] of Object.entries(
     custodyFacts(core, record, askerId, askedId),
+  ))
+    facts[key] = fact;
+  // The bribe a complaint or a case is about (corruption.ts): the sum, the
+  // day it was offered, who offered it and to whom, whether it was taken and
+  // the vote or contract it was for (crime-facts.ts), for the accusation and
+  // the visit to someone held or serving for it.
+  for (const [key, fact] of Object.entries(
+    bribeCrimeFacts(core, record, askerId, askedId, sayPerson),
   ))
     facts[key] = fact;
   // A first meeting or a tie that grew (the jobs, school and parties engines'
