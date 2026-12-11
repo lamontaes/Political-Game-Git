@@ -177,20 +177,41 @@ describe("M3-10 recalls", () => {
     // A place drawn from all 56, in a state whose places have a recall.
     const tried: string[] = [];
     let checked = false;
+    // Why a state's places can start no recall from an ordinance vote, read
+    // from the rule the recall engine reads (`recallRule`, `weighOrdinance`
+    // in src/core2/modules/recalls.ts), or null where one can.
+    const noRecallLaw = (state: string) => {
+      const rule = resolveMunicipalRecallRule(state.replace(/^US-/, ""));
+      if (!rule.circulationDays) return "no recall law for its places";
+      if (rule.groundsRequired === true)
+        return "a recall only for cause, and an ordinance vote is none";
+      return null;
+    };
+    // A town with a government of its own, so it has a council to vote an
+    // ordinance, as the case above draws (read before any world is built).
+    const ownGovernment = (key: string) =>
+      governmentUnitsForPlace(key).some((u) => u.unitType === "municipality");
     for (let attempt = 0; attempt < 6 && !checked; attempt += 1) {
-      let drawn = drawPlace(seed, `recall-base:${attempt}:0`);
+      let drawn = drawPlace(seed, `recall-base:${attempt}:0`, ownGovernment);
       for (
         let redraw = 1;
-        redraw < 60 &&
-        !resolveMunicipalRecallRule(drawn.state.replace(/^US-/, ""))
-          .circulationDays;
+        redraw < 60 && noRecallLaw(drawn.state);
         redraw += 1
-      )
-        drawn = drawPlace(seed, `recall-base:${attempt}:${redraw}`);
+      ) {
+        tried.push(`${drawn.state} ${drawn.key} (${noRecallLaw(drawn.state)})`);
+        drawn = drawPlace(
+          seed,
+          `recall-base:${attempt}:${redraw}`,
+          ownGovernment,
+        );
+      }
       const key = drawn.key;
-      tried.push(`${drawn.state} ${key} seed ${seed}:${attempt}`);
-      if (!resolveMunicipalRecallRule(drawn.state.slice(3)).circulationDays)
+      const place = `${drawn.state} ${key} seed ${seed}:${attempt}`;
+      const lawless = noRecallLaw(drawn.state);
+      if (lawless) {
+        tried.push(`${place} (${lawless})`);
         continue;
+      }
       const { core } = buildBenchWorld(`${seed}:${attempt}`, gameStartDate(), {
         twoLevel: true,
         placeKey: key,
@@ -200,7 +221,12 @@ describe("M3-10 recalls", () => {
       const council = townSeats(api).find(
         (s) => s.office.kind === "council" && s.holder?.personId,
       );
-      if (!council) continue;
+      if (!council) {
+        tried.push(`${place} (no council seat held by a person)`);
+        continue;
+      }
+      let drafts = 0;
+      let passed = false;
       const divisive = [...PLATFORM_QUESTIONS].sort(
         (a, b) =>
           Math.abs(personStance(1, b)) - Math.abs(personStance(1, a)) ||
@@ -212,14 +238,21 @@ describe("M3-10 recalls", () => {
           sponsorId: council.holder!.personId!,
           provisions: [{ kind: "policy-question", question, value: 1 }],
         });
+        drafts += 1;
         if (bill.status === "blocked") continue;
         const voted = holdVote(api, bill.id);
-        if (["enacted", "signed", "overridden"].includes(voted.status)) break;
+        passed = ["enacted", "signed", "overridden"].includes(voted.status);
+        if (passed) break;
       }
       advanceCore(core, after(api.state.date, 31));
       const recall = recallsOf(api)[0];
       const rule = recallRule(api);
-      if (!recall || !rule) continue;
+      if (!recall || !rule) {
+        tried.push(
+          `${place} (${passed ? "no recall within 31 days of the ordinance" : `no ordinance passed in ${drafts} drafts`})`,
+        );
+        continue;
+      }
       const town = lawChain(api).townPlaceId;
       const counted = countedVoters(api).filter((c) => c.placeId === town);
       expect(counted.length, `${key}: counted voters`).toBeGreaterThan(0);
@@ -269,9 +302,12 @@ describe("M3-10 recalls", () => {
           status: settled.status,
         }),
       );
+      process.stdout.write(
+        `recalls (counted signers): used ${place}, recall ${recall.id}; passed over ${tried.length}: ${tried.join("; ")}\n`,
+      );
       checked = true;
     }
-    expect(checked, `no recall started in ${tried.join(", ")}`).toBe(true);
+    expect(checked, `no recall started in ${tried.join("; ")}`).toBe(true);
   };
   // Each case builds and plays whole bench worlds; the why of every decision
   // in them is play's bookkeeping, which they do not read, so it is off and
