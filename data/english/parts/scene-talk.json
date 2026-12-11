@@ -116561,10 +116561,10 @@
       "elements": ["pattern-b7-07-the-witness-in-the-hall"]
     },
     {
-      "key": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you-name",
+      "key": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "So {bill} would mean a raise for you, {name}?",
+      "text": "So {bill} would mean a raise for you?",
       "uses": [
         {
           "subject": "scene",
@@ -116625,10 +116625,10 @@
       "elements": ["pattern-b7-07-the-witness-in-the-hall"]
     },
     {
-      "key": "scene-talk.reply-disagree.i-hear-you-name-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
+      "key": "scene-talk.reply-disagree.i-see-why-you-came-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I hear you, {name}. I'm just not sure {bill} is the right way to get there.",
+      "text": "I see why you came. I'm just not sure {bill} is the right way to get there.",
       "uses": [
         {
           "subject": "scene",
@@ -116716,7 +116716,7 @@
           "role": "asker",
           "purpose": "witness-stake",
           "key": "honor",
-          "after": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you-name",
+          "after": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you",
           "requiresFacts": [
             "witness-for",
             "life-paid-under-the-floor",
@@ -116748,7 +116748,7 @@
           "role": "asker",
           "purpose": "witness-stake",
           "key": "honor",
-          "after": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you-name",
+          "after": "scene-talk.reply-ask.so-bill-would-mean-a-raise-for-you",
           "requiresFacts": [
             "witness-for",
             "life-paid-under-the-floor",
@@ -116795,7 +116795,7 @@
           "role": "asker",
           "purpose": "witness-stake",
           "key": "honor",
-          "after": "scene-talk.reply-disagree.i-hear-you-name-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
+          "after": "scene-talk.reply-disagree.i-see-why-you-came-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
           "requiresFacts": [
             "witness-for",
             "life-paid-under-the-floor",
@@ -116837,7 +116837,7 @@
           "role": "asker",
           "purpose": "witness-stake",
           "key": "honor",
-          "after": "scene-talk.reply-disagree.i-hear-you-name-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
+          "after": "scene-talk.reply-disagree.i-see-why-you-came-i-m-just-not-sure-bill-is-the-right-way-to-get-there",
           "requiresFacts": ["witness-for", "life-paid-under-the-floor", "bill"]
         }
       ],
@@ -116973,10 +116973,10 @@
       "elements": ["pattern-b7-07-the-witness-in-the-hall"]
     },
     {
-      "key": "scene-talk.follow-accept.all-right-thank-you-for-hearing-me-out-on-bill-anyway",
+      "key": "scene-talk.follow-accept.alright-thank-you-for-hearing-me-out-on-bill-anyway",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "All right. Thank you for hearing me out on {bill}, anyway.",
+      "text": "Alright. Thank you for hearing me out on {bill}, anyway.",
       "uses": [
         {
           "subject": "scene",
