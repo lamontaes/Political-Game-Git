@@ -12,6 +12,7 @@ import {
   amountSeries,
   amountSession,
   type CenturyAmount,
+  type PartyPositions,
   type SessionChamber,
 } from "../../../src/core2/electorate-century-laws";
 import {
@@ -29,6 +30,13 @@ import "../../../src/core2/modules/laws";
 
 const RUN = `century-amounts:${Date.now()}`;
 
+// Where this test's two parties stand and how widely their members spread: a left party and a
+// right party an even distance from the center (test data, not any real Congress).
+const parties: PartyPositions = {
+  [-1]: { position: -0.5, spread: 0.15 },
+  [1]: { position: 0.5, spread: 0.15 },
+};
+
 const chamber = (lean: number, side: number): SessionChamber => ({
   chamber: "test",
   body: "legislature",
@@ -43,10 +51,26 @@ describe("the century sets a world's law amounts", () => {
 
   it("raises an amount only part of the way, and as far as the most reluctant chamber goes", () => {
     const left = new Map<string, CenturyAmount>();
-    amountSession("US-ZZ", 1930, [chamber(-0.6, -1)], -1, [wage], left);
+    amountSession(
+      "US-ZZ",
+      1930,
+      [chamber(-0.6, -1)],
+      -1,
+      [wage],
+      left,
+      parties,
+    );
     const once = left.get("US-ZZ|minimum-wage")!.share;
     expect(once).toBeGreaterThan(0);
-    amountSession("US-ZZ", 1932, [chamber(-0.6, -1)], -1, [wage], left);
+    amountSession(
+      "US-ZZ",
+      1932,
+      [chamber(-0.6, -1)],
+      -1,
+      [wage],
+      left,
+      parties,
+    );
     const twice = left.get("US-ZZ|minimum-wage")!.share;
     // Two sessions go further than one, by less than the first went.
     expect(twice).toBeGreaterThan(once);
@@ -71,6 +95,7 @@ describe("the century sets a world's law amounts", () => {
       -1,
       [wage],
       split,
+      parties,
     );
     const held = split.get("US-ZZ|minimum-wage")!.share;
     expect(held).toBeGreaterThan(0);
@@ -83,15 +108,32 @@ describe("the century sets a world's law amounts", () => {
       -1,
       [wage],
       blocked,
+      parties,
     );
     expect(blocked.get("US-ZZ|minimum-wage")!.share).toBe(0);
   });
 
   it("never cuts a minimum wage by law: it only falls behind pay", () => {
     const amounts = new Map<string, CenturyAmount>();
-    amountSession("US-ZZ", 1930, [chamber(-0.6, -1)], -1, [wage], amounts);
+    amountSession(
+      "US-ZZ",
+      1930,
+      [chamber(-0.6, -1)],
+      -1,
+      [wage],
+      amounts,
+      parties,
+    );
     const set = amounts.get("US-ZZ|minimum-wage")!;
-    amountSession("US-ZZ", 1940, [chamber(0.9, 1)], 1, [wage], amounts);
+    amountSession(
+      "US-ZZ",
+      1940,
+      [chamber(0.9, 1)],
+      1,
+      [wage],
+      amounts,
+      parties,
+    );
     const after = amounts.get("US-ZZ|minimum-wage")!;
     expect(after.share).toBeCloseTo(
       set.share * (1 - wage.erosionPerYear.value) ** 10,
