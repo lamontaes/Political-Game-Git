@@ -338,9 +338,6 @@ function runTown(geoid: string, seed: string): TownCentury {
     "arrivalsPerForeignBornShare",
     "arrivalsPerPull",
     "arrivalsPerSize",
-    "bornOtherStateShare1925",
-    "bornOtherStateSpread1925",
-    "bornOtherStateTurnoverPerYear",
     "mostArrivalShare",
     "childBands",
     "foreignBornShare1925",
@@ -401,17 +398,9 @@ function runTown(geoid: string, seed: string): TownCentury {
     );
   foreignBorn = Math.min(foreignBorn, size0 * k.mostForeignBornShare);
   let noncitizens = foreignBorn * k.noncitizenShareOfForeignBorn1925;
-  // 1925's people born in another state: the country's share, each town's
-  // own spread from the seed, never more than the people not born abroad.
-  let bornOtherState = Math.min(
-    size0 - foreignBorn,
-    size0 *
-      k.bornOtherStateShare1925 *
-      Math.exp(
-        k.bornOtherStateSpread1925 *
-          seededNormal(seed, `town-century:born-other-state:${geoid}`),
-      ),
-  );
+  // People born in another state: none counted in 1925. The century makes
+  // them from its own moves, and those alive in 1925 are gone by day one.
+  let bornOtherState = 0;
   // The town's own pull on movers and arrivals (its setting, its harbor or
   // crossroads): generation of what the place is, fixed for the century.
   const pull =
@@ -520,21 +509,16 @@ function runTown(geoid: string, seed: string): TownCentury {
     );
     foreignBorn = Math.min(foreignBorn, after);
     noncitizens = Math.min(noncitizens, foreignBorn);
-    // Born in another state: they die and move away with the town; each
-    // year some of the town's people leave for another state and people
-    // born in another state take their place, and of the town's own net
-    // movers in, the share who come across a state line. Children born in
-    // the town are born here.
-    const turnover = k.bornOtherStateTurnoverPerYear * year.movePull;
+    // Born in another state: they die and move away with the town, and of
+    // the town's own net movers in, the share who come across a state line.
+    // Children born in the town are born here.
     bornOtherState = Math.max(
       k.zero,
       Math.min(
         after - foreignBorn,
         bornOtherState *
           (k.one - adultDeathShare) *
-          (netMoves < 0 ? keepShare : 1) *
-          (k.one - turnover) +
-          total * turnover +
+          (netMoves < 0 ? keepShare : 1) +
           Math.max(0, netMoves) * interstateShare,
       ),
     );

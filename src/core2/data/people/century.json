@@ -175,24 +175,6 @@
       "citation": "How far a town's 1925 other share sits from the country's, as a spread of its logarithm: calibrated against how unevenly each group lived across counties in the 1920 and 1930 Census (Gibson and Jung, 2002; Census county tables).",
       "role": "opening"
     },
-    "bornOtherStateShare1925": {
-      "value": 0.2,
-      "tag": "ESTIMATED",
-      "citation": "The country's share of people born in another state in 1925, as the town century starts it: calibrated against the 1920 and 1930 Census state-of-birth tables, where about a fifth of the people lived outside the state they were born in.",
-      "role": "opening"
-    },
-    "bornOtherStateSpread1925": {
-      "value": 0.5,
-      "tag": "TUNABLE",
-      "citation": "How far a town's 1925 share born in another state sits from the country's, as a spread of its logarithm: set by hand, wider than none because frontier and older towns differed.",
-      "role": "opening"
-    },
-    "bornOtherStateTurnoverPerYear": {
-      "value": 0.007,
-      "tag": "ESTIMATED",
-      "citation": "The share of a town's people a year, in a year of ordinary moves, who leave for another state and whose place is taken by someone born in another state. Fewer than all movers between states, because many who move are going home or moving again: calibrated so the century's day-one share born in another state comes near the 26 to 27 percent the American Community Survey counts (2019-2023, table B05002).",
-      "role": "coefficient"
-    },
     "foreignBornShare1925": {
       "value": 0.13,
       "tag": "ESTIMATED",
