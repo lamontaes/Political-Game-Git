@@ -27,7 +27,9 @@
     "offense": "The offense the justice engine's record names: bribery.",
     "parent": "Who the partner is to the people the line is told to, from the child's other-parent record, said only when the record holds it: on someone else's card \"your father\" or \"the children's mother\"; in the first person, on the player's own card, \"my children's father\" or \"my daughter's mother\".",
     "seat": "The office said as the seat a person holds in it, from the office record's seat count: \"a council member\" for one seat of several, \"mayor\" for the only one.",
-    "then": "The stretch of life the sentence's record fell in, said as people say it (\"in their forties\", \"as a child\"), from the person's age on the record's date; left empty where the birth is unknown."
+    "then": "The stretch of life the sentence's record fell in, said as people say it (\"in their forties\", \"as a child\"), from the person's age on the record's date; left empty where the birth is unknown.",
+    "from": "The first year they held the office, from their term records.",
+    "to": "The last year they held the office, from their term records."
   },
   "maxWords": 24,
   "parts": [
@@ -5173,56 +5175,182 @@
     {
       "key": "person-history.summary.office.run",
       "move": "summary",
-      "text": "Has held the seat of {seat} since {year}, and won every vote.",
+      "text": "Has served as {seat} since {year}, winning every race for it.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.office.run.you",
       "move": "summary",
-      "text": "You have held the seat of {seat} since {year}, and won every vote.",
+      "text": "You have served as {seat} since {year}, winning every race for it.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.office.run.first",
       "move": "summary",
-      "text": "I have held the seat of {seat} since {year}, and won every vote.",
+      "text": "I have served as {seat} since {year}, winning every race for it.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.one.place",
+      "move": "summary",
+      "text": "Has served {place} as {seat} since {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.one.place.you",
+      "move": "summary",
+      "text": "You have served {place} as {seat} since {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.one.place.first",
+      "move": "summary",
+      "text": "I have served {place} as {seat} since {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.run.place",
+      "move": "summary",
+      "text": "Has served {place} as {seat} since {year}, winning every race for the office.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.run.place.you",
+      "move": "summary",
+      "text": "You have served {place} as {seat} since {year}, winning every race for the office.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.office.run.place.first",
+      "move": "summary",
+      "text": "I have served {place} as {seat} since {year}, winning every race for the office.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.year",
+      "move": "summary",
+      "text": "Served {place} as {seat} in {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.year.you",
+      "move": "summary",
+      "text": "You served {place} as {seat} in {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.year.first",
+      "move": "summary",
+      "text": "I served {place} as {seat} in {year}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.years",
+      "move": "summary",
+      "text": "Served {place} as {seat} from {from} to {to}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.years.you",
+      "move": "summary",
+      "text": "You served {place} as {seat} from {from} to {to}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
+    },
+    {
+      "key": "person-history.summary.held.years.first",
+      "move": "summary",
+      "text": "I served {place} as {seat} from {from} to {to}.",
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.office.one",
       "move": "summary",
-      "text": "Has held the seat of {seat} since {year}.",
+      "text": "Has served as {seat} since {year}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.office.one.you",
       "move": "summary",
-      "text": "You have held the seat of {seat} since {year}.",
+      "text": "You have served as {seat} since {year}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.office.one.first",
       "move": "summary",
-      "text": "I have held the seat of {seat} since {year}.",
+      "text": "I have served as {seat} since {year}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.before.vice-president",
@@ -5263,110 +5391,122 @@
     {
       "key": "person-history.summary.work.title.for",
       "move": "summary",
-      "text": "Holds the job of {title} for {employer}.",
+      "text": "Works as {title} for {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.title.for.you",
       "move": "summary",
-      "text": "You hold the job of {title} for {employer}.",
+      "text": "You work as {title} for {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.title.for.first",
       "move": "summary",
-      "text": "I hold the job of {title} for {employer}.",
+      "text": "I work as {title} for {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.employer.for",
       "move": "summary",
-      "text": "Is employed by {employer}.",
+      "text": "Works for {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.employer.for.you",
       "move": "summary",
-      "text": "You are employed by {employer}.",
+      "text": "You work for {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.employer.for.first",
       "move": "summary",
-      "text": "I am employed by {employer}.",
+      "text": "I work for {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.title",
       "move": "summary",
-      "text": "Holds the job of {title} at {employer}.",
+      "text": "Works as {title} at {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.title.you",
       "move": "summary",
-      "text": "You hold the job of {title} at {employer}.",
+      "text": "You work as {title} at {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.title.first",
       "move": "summary",
-      "text": "I hold the job of {title} at {employer}.",
+      "text": "I work as {title} at {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.employer",
       "move": "summary",
-      "text": "Is employed at {employer}.",
+      "text": "Works at {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.employer.you",
       "move": "summary",
-      "text": "You are employed at {employer}.",
+      "text": "You work at {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.employer.first",
       "move": "summary",
-      "text": "I am employed at {employer}.",
+      "text": "I work at {employer}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.work.outside",
@@ -5452,56 +5592,62 @@
     {
       "key": "person-history.summary.born.place",
       "move": "summary",
-      "text": "Was born in {place}, in {year}.",
+      "text": "Was born in {year} in {place}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.born.place.you",
       "move": "summary",
-      "text": "You were born in {place}, in {year}.",
+      "text": "You were born in {year} in {place}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.born.place.first",
       "move": "summary",
-      "text": "I was born in {place}, in {year}.",
+      "text": "I was born in {year} in {place}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.born.year",
       "move": "summary",
-      "text": "Was born in the year {year}.",
+      "text": "Was born in {year}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.born.year.you",
       "move": "summary",
-      "text": "You were born in the year {year}.",
+      "text": "You were born in {year}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.born.year.first",
       "move": "summary",
-      "text": "I was born in the year {year}.",
+      "text": "I was born in {year}.",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-card-says-the-office-the-job-and-the-birth-plainly"]
     },
     {
       "key": "person-history.summary.no-work.earner.you",
