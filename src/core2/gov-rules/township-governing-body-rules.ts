@@ -226,6 +226,9 @@ export function townshipBoardTerm(
  */
 export function boardGoverningBodyRules(
   unit: GovernmentUnitIdentity,
+  seed?: string,
 ): CountyGoverningBodyRules | null {
-  return countyGoverningBodyRules(unit) ?? townshipGoverningBodyRules(unit);
+  return (
+    countyGoverningBodyRules(unit, seed) ?? townshipGoverningBodyRules(unit)
+  );
 }

@@ -408,9 +408,10 @@ function islandVacancyLaw(
 function boardOffices(
   unit: GovernmentUnitIdentity,
   level: "county" | "township",
+  seed: string,
 ): OfficeInput[] {
   const offices: OfficeInput[] = [];
-  const board = boardGoverningBodyRules(unit);
+  const board = boardGoverningBodyRules(unit, seed);
   const schedule = scheduleByState.get(unit.stateUsps);
   // A county's term from its state's schedule; a town's or township's from
   // its state's statute (`townshipBoardTerm`), with whether its seats take
@@ -483,7 +484,8 @@ function boardOffices(
 }
 
 /** Every local office whose seats cover the place; the town's size, which
- * decides how a large city's mayor is chosen, is the world's own (seed). */
+ * decides how a large city's mayor is chosen, and a municipio's, which sets
+ * its assembly's seats, are the world's own (seed). */
 export function localOfficesForPlace(
   placeKey: string,
   seed: string,
@@ -494,9 +496,9 @@ export function localOfficesForPlace(
     ...units.municipal.flatMap((unit) => cityOffices(unit, seed)),
     ...units.townships
       .slice(0, 1)
-      .flatMap((unit) => boardOffices(unit, "township")),
+      .flatMap((unit) => boardOffices(unit, "township", seed)),
     ...units.counties
       .slice(0, 1)
-      .flatMap((unit) => boardOffices(unit, "county")),
+      .flatMap((unit) => boardOffices(unit, "county", seed)),
   ];
 }
