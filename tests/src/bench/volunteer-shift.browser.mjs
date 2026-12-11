@@ -13,7 +13,7 @@ import { devModeOn, devEveryoneSaysYes } from "../../support/dev-setup.mjs";
 const shots = process.argv[2];
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const browser = await chromium.launch({
-  executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
+  executablePath: process.env.BENCH_BROWSER || undefined,
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(60000);
@@ -64,9 +64,20 @@ try {
     `Asked ${asked.length}, ${asked.filter((a) => a.yes).length} said yes, ${result.volunteers} volunteers`,
   );
   assert.ok(asked.length > 0, "nobody was asked");
-  // The scene: one person per Continue, in the order asked, then the total.
+  // The scene: one person per Continue, in the order asked, then the total. Everyone asked has
+  // their own words, a no as much as a yes: campaignAnswer words a decline as it words an agree,
+  // and main's screen drew each one asked with their line. A silent one fails here by name.
+  assert.deepEqual(
+    asked
+      .filter((a) => !a.line)
+      .map((a) => `${a.name} (${a.yes ? "yes" : "no"})`),
+    [],
+    "asked, with nothing to say",
+  );
+  const heard = asked.filter((a) => a.line);
+  assert.ok(heard.length > 0, "nobody was heard");
   const said = [];
-  for (let i = 0; i <= asked.length; i += 1) {
+  for (let i = 0; i <= heard.length; i += 1) {
     await page.locator("#talk:visible").waitFor();
     await page.waitForTimeout(900);
     said.push({
@@ -77,17 +88,34 @@ try {
       await page.screenshot({
         path: `${shots}/volunteers-${i + 1}-1440x900.png`,
       });
-    if (i < asked.length) await page.locator("#talk-next").click();
+    if (i < heard.length) await page.locator("#talk-next").click();
   }
-  for (const [at, answer] of asked.entries()) {
+  assert.ok(
+    said.every((step) => step.text),
+    "a speech block with nothing in it",
+  );
+  for (const [at, answer] of heard.entries()) {
     assert.equal(said[at].text, answer.line, `ask ${at + 1}`);
     assert.equal(said[at].who, answer.name, `who ${at + 1}`);
+    // The name is the speaker label above the line, never narrated inside it
+    // (campaign-asks-spoken.test.ts keeps the family name out of the line).
     assert.ok(
-      !/undefined|\{/.test(answer.line) && answer.line.includes(answer.name),
+      !/undefined|\{/.test(answer.line) && !answer.line.includes(answer.name),
       answer.line,
     );
   }
-  assert.match(said.at(-1).text, /said yes/, "no total after the last ask");
+  // Each yes is named again before the count, in the Campaign bank's own words.
+  assert.deepEqual(
+    heard
+      .filter((a) => a.yes && !(a.said && said.at(-1).text.includes(a.said)))
+      .map((a) => a.name),
+    [],
+    "said yes, and not named before the count",
+  );
+  // The total is the campaign record's count, worded, with no "asked N, M said yes" counter.
+  console.log("total block:", JSON.stringify(said.at(-1).text));
+  assert.match(said.at(-1).text, /volunteer/, "no total after the last ask");
+  assert.doesNotMatch(said.at(-1).text, /Asked \d+/, "a counter line");
   assert.deepEqual(errors, []);
   console.log("volunteer shift: pass");
 } finally {

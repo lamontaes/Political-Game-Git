@@ -326,6 +326,9 @@ const screenContext = {
   get volunteerCount() {
     return volunteerCount;
   },
+  get endorsementCount() {
+    return endorsementCount;
+  },
   get voteWords() {
     return voteWords;
   },
@@ -2211,6 +2214,12 @@ function stackRight(columns) {
 }
 
 /** The campaign record's count of volunteers, worded (one count for every line that shows it). */
+/** The campaign record's count of endorsements, worded (as the volunteers' is). */
+function endorsementCount(n) {
+  return n === 1
+    ? controls.campaignEndorsements.one
+    : controls.campaignEndorsements.other.replace("{n}", String(n));
+}
 function volunteerCount(n) {
   return n === 1
     ? controls.campaignVolunteers.one
@@ -2235,7 +2244,10 @@ let speechState = null;
  * the last the total in the narrator's voice. An evening of donor calls and a
  * volunteer shift are this.
  */
-function playAsks({ asked, summary, scene }) {
+function playAsks({ asked: answers, summary, scene, said = [] }) {
+  // Someone with nothing worded to say is not drawn as an empty speech; the count after them
+  // is the record's.
+  const asked = answers.filter((answer) => answer.line);
   closeSheet();
   renderTalk(undefined);
   if (scene) {
@@ -2257,8 +2269,11 @@ function playAsks({ asked, summary, scene }) {
       return;
     }
     setWho(null, null);
+    // Who said yes, then the campaign's count.
     fillTalk({
-      lines: [talkLine({ kind: "speech narration", text: summary })],
+      lines: [...said, summary].map((text) =>
+        talkLine({ kind: "speech narration", text }),
+      ),
       replies: [],
     });
   };
@@ -2664,7 +2679,32 @@ function fitLifeStory(facts) {
  */
 function endStoryOnWholeLine(facts) {
   const body = facts.querySelector('[data-life="1"] .secbody');
-  if (!body) return;
+  if (body) endOnWholeLine(body);
+}
+/**
+ * A page of running text that scrolls in its own box (a journal chapter, the patch notes) ends on its
+ * last whole line too, measured as the story's is; the box is measured again when the page changes
+ * and once its faces and pictures are in.
+ */
+function endPagesOnWholeLine(root) {
+  const pages = () =>
+    root.querySelectorAll(
+      ".roster-screen:is(.journal, .patch-notes) > .roster-page",
+    );
+  const fit = () => {
+    for (const page of pages()) endOnWholeLine(page);
+  };
+  document.fonts?.ready.then(() => requestAnimationFrame(fit));
+  for (const page of pages())
+    for (const image of page.querySelectorAll("img"))
+      if (!image.complete)
+        image.addEventListener("load", () => requestAnimationFrame(fit), {
+          once: true,
+        });
+  requestAnimationFrame(fit);
+}
+/** A box that scrolls is cut back to the foot of the last line it shows whole. */
+function endOnWholeLine(body) {
   body.style.maxHeight = "";
   body.scrollTop = 0;
   const layoutRoom = body.clientHeight;
@@ -5930,6 +5970,7 @@ async function openSheet(tab) {
   show("sheet", true);
   $("game").classList.add("sheet-open");
   fitPagers($("sheet-body"));
+  endPagesOnWholeLine($("sheet-body"));
 }
 /**
  * No menu scrolls (owner, Oct 29; Lane 4, path 11): once a sheet is on
@@ -6098,9 +6139,10 @@ function closeSheet() {
 }
 $("sheet-close").addEventListener("click", closeSheet);
 // A roster screen's next page is fitted like a sheet just opened (its lists, the panel's height).
-$("sheet-body").addEventListener("roster-page", (event) =>
-  fitPagers(event.target),
-);
+$("sheet-body").addEventListener("roster-page", (event) => {
+  fitPagers(event.target);
+  endPagesOnWholeLine($("sheet-body"));
+});
 document.addEventListener("fullscreenchange", () => {
   const checkbox = document.querySelector('[data-testid="options-fullscreen"]');
   if (checkbox) checkbox.checked = Boolean(document.fullscreenElement);
@@ -6110,6 +6152,7 @@ fitUiScale();
 window.addEventListener("resize", fitUiScale);
 window.addEventListener("resize", () => {
   if (!$("person").hidden) endStoryOnWholeLine($("person-facts"));
+  if (!$("sheet").hidden) endPagesOnWholeLine($("sheet-body"));
 });
 
 // A dock that comes into view under a resting pointer (the click that began the

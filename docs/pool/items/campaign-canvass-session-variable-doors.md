@@ -5,18 +5,19 @@ area: elections
 kind: feature
 priority: 1
 size: M
-status: claimed
+status: open
 standard: 2
-claimed-by: claude/pt-board-canvass-session
+claimed-by:
 pr:
 blocked-on:
 source: The owner's grading page, Nov 24 (docs/coordination/grading/2026-11-24-page-1-verbatim.md and 2026-11-24-page-1-rows.md on claude/cto-playtest-nov23, rows P45 to P52, order 6); the CTO's 20:39Z line on #9750 (7143874990), routed by the Coordinator to Board mock (lane 8)
-claimed-at: 2026-11-24T20:55:00.000Z
+claimed-at:
 after:
 lead: governing
 model: opus
 effort: high
 root: none
+branch: claude/pt-board-canvass-session
 ---
 
 **What.** The owner, Nov 24: "you might get 50 signatures. You might not even have a scene. You might get 32 and have 2 scenes ... it's just variable" (P46), and "after 2 hours, you come across a man mowing his lawn, you reach out and extend your hand" (P47). Today a canvass shift gives at most one porch scene, and its narration says the clock: "Late in the morning on January 21st, you knock, and Frederick" (P45, scene 6.1). Seen: on Politics, Campaign, a day of knocking on doors spends its hours at the doors, gathers what the doors give, and stages no scene, one, or several, one for each door with a reason, each opening on how far into the session it is and what the player sees there, never the clock.
@@ -48,3 +49,5 @@ root: none
 **Lines needed, for Story.** A session's opening and closing narration with a `{session-hours}` slot and a door's `{scene-detail}` slot. The player's introduction. The door answers.
 
 **Notes.** Filed by Board mock (lane 8), Nov 24. Related, not twins: director-canvass-meets-people-where-they-are (meeting a voter away from their door) and director-producer-canvass-visit (done: the single porch scene this replaces).
+
+Released by next (2026-12-11): no push to claude/pt-board-canvass-session since 2026-12-01 18:11 UTC, more than twice its 3-hour time box. Continue on branch claude/pt-board-canvass-session.

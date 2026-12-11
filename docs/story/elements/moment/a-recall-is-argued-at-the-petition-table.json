@@ -1,0 +1,32 @@
+{
+  "id": "a-recall-is-argued-at-the-petition-table",
+  "kind": "moment",
+  "summary": "The people carrying a recall petition and the official it names meet face to face: the petitioners name the vote they hold against the official, and the official asks what it says, answers for the vote, calls it a waste of a special election, or dares them to get the signatures.",
+  "realLife": "A recall starts with a filed notice that names the official and gives the reasons, served on the official and printed in a local paper; in California the official may file an answer of up to 200 words within seven days (Elections Code 11020 and 11023). Volunteers then gather signatures at tables outside stores, where shoppers and officials sometimes argue with them. In a 2025 recall of a Mesa, Arizona council member, the backers named three of her council votes; she answered that a recall was meant for misconduct, not votes, defended one vote she would not apologize for, and pointed to her past wins, while a colleague called the recall a waste of taxpayer money. If enough valid signatures come in, the body calls a special election and voters decide whether the official keeps the seat.",
+  "sources": [
+    "https://ballotpedia.org/Laws_governing_recall_in_California",
+    "https://california.public.law/codes/ca_elec_code_section_11023",
+    "https://www.yahoo.com/news/mesa-recall-effort-spills-council-141500041.html",
+    "https://columbian.com/news/2023/sep/20/yakima-mayors-911-call-over-signature-gatherers-sparks-online-outrage"
+  ],
+  "inGame": "recall scene (purpose recall-confront): the organizer's confront and answers, and the official's ask, confront, boast and tell replies, from the recalls engine's recall-petition record and the bill it names.",
+  "fits": ["office", "campaign", "journal"],
+  "slots": ["{name}", "{place}", "{bill}", "{law}", "{body}", "{outlet}"],
+  "gates": [
+    "The player holds a city or county seat, and the recalls engine writes recall-petition naming them."
+  ],
+  "weights": [
+    "Whether the petition names a vote (the bill) or a story in the paper.",
+    "How the official voted on it."
+  ],
+  "usedBy": [],
+  "turns": [
+    {
+      "turn": "partial",
+      "what": "The official answers for the vote instead of dismissing the petition, and the organizer agrees to put that answer in front of signers.",
+      "pulledBy": "The official tells the organizer why they voted as they did.",
+      "writesBack": "The recalls engine reads the reply as an answer, which weighs against signing (campaigns/recall-answers.json)."
+    }
+  ],
+  "issues": ["none"]
+}

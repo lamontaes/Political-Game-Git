@@ -47,7 +47,6 @@ import { parameter } from "./parameters";
 import { treasuryParameter } from "./budgets-treasury";
 import { countryOpened } from "./macro-reads";
 import { allCountryStates } from "./macro-reads";
-import type { CountryState } from "./country-model";
 
 export { GOV_MEASURES };
 
@@ -347,39 +346,32 @@ export function snapMaximumChangePct(
     : null;
 }
 
-/** The federal budget line the defense money is paid from. */
+/** The federal budget line the defense contracts are paid from. */
 const DEFENSE_LINE = "nationalDefense";
-/**
- * The country tier's sector whose jobs the defense line follows into a state:
- * defense money lands where the bases and their uniformed and civilian staff
- * are, counted as government jobs (the count #11625's federal-stakes.json (new)
- * names for the line).
- */
-const DEFENSE_JOBS = "government";
-
-/** A state's government jobs in the country tier as it stands. */
-function defenseJobs(state: CountryState): number {
-  return state.sectors.find((row) => row.sector === DEFENSE_JOBS)?.jobs ?? 0;
-}
 
 /**
- * The extra defense money a state draws, as a percent of what it produces
- * (`federal.defense-boost-pct`), from this world: the federal government's
- * national defense line in force above its base, in dollars, reaches the
- * states in the share of the nation's government jobs each holds in the
- * country tier, set against the state's own output there (a year of what its
- * sectors sold). Null where the federal budget or the tier is not recorded.
- * The record is the federal budget row the line stands on.
+ * The extra defense contracts a state draws, as a percent of what it
+ * produces (`federal.defense-boost-pct`): the federal government's national
+ * defense line in force above its base, as a share of what is in force, times
+ * the defense dollars the country tier sent the state last month over what
+ * its sectors sold that month. The state's share of the line is this world's
+ * own (the tier shares each line by its stake in it), and so is its output.
+ * Null where the federal budget is not recorded, the line is zero, or the
+ * tier has not stepped a month. The record is the federal budget row the
+ * line stands on.
  */
 export function defenseBoostPct(
   api: CoreAPI,
   stateKey: string,
 ): { value: number; recordId: string | null } | null {
-  if (!api.state.modules.has(BUDGETS_MODULE_ID) || !countryOpened(api))
-    return null;
-  const states = allCountryStates(api);
-  const state = states.find((row) => row.key === stateKey);
-  if (!state) return null;
+  if (!api.state.modules.has(BUDGETS_MODULE_ID)) return null;
+  const state = allCountryStates(api).find((row) => row.key === stateKey);
+  const month = state?.whatMoved.at(-1);
+  if (!state || !month) return null;
+  const sold = state.sectors.reduce((sum, row) => sum + row.sales, 0);
+  const defense =
+    month.federal.lines.find((row) => row.line === DEFENSE_LINE)?.dollars ?? 0;
+  if (sold <= 0) return null;
   const date = api.state.date;
   const us = governments(api).find((gov) => gov.level === "federal");
   const budget = us
@@ -390,17 +382,10 @@ export function defenseBoostPct(
     : undefined;
   if (!us || !budget) return null;
   const base = lineWithoutBills(api, us, budget.fiscalYear, DEFENSE_LINE);
-  if (!base) return null;
-  const addedMinor = (budget.spendingMinor[DEFENSE_LINE] ?? 0) - base;
-  let nationJobs = 0;
-  for (const row of states) nationJobs += defenseJobs(row);
-  let sold = 0;
-  for (const row of state.sectors) sold += row.sales;
-  const outputMinor =
-    sold * treasuryParameter("monthsPerYear") * parameter("minorPerDollar");
-  if (nationJobs <= 0 || outputMinor <= 0) return null;
+  const inForce = budget.spendingMinor[DEFENSE_LINE] ?? 0;
+  if (!base || inForce <= 0) return null;
   return {
-    value: ((addedMinor * defenseJobs(state)) / nationJobs / outputMinor) * 100,
+    value: (((inForce - base) / inForce) * defense * 100) / sold,
     recordId: budget.id,
   };
 }
