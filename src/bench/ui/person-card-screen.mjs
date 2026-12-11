@@ -83,19 +83,29 @@ export async function personCardNode(
         }))
         .concat(
           known.positions.map((p) => ({
-            label: ctx.policyLabel(p.question),
+            label: p.said ?? ctx.policyLabel(p.question),
             value: p.position > 0 ? (stance.for ?? "") : (stance.against ?? ""),
           })),
         )
     : [];
-  const people = peopleSentence(
-    (c.colleagues ?? []).map((k) => ({
+  // Their family from their own records, then the colleagues they serve with
+  // (owner, Nov 23, P26: "who he's married to, if he's married").
+  const people = peopleSentence([
+    ...(c.family ?? []).map((k) => ({
+      name: k.name,
+      relation: k.relation,
+      onOpen: () => openOther({ personId: k.personId }),
+    })),
+    ...(c.colleagues ?? []).map((k) => ({
       name: k.name,
       relation: k.office,
       onOpen: () => openOther({ personId: k.personId }),
     })),
-  );
+  ]);
   const firstColumn = [
+    // Who they are, told from their records: the offices they have held with
+    // where and when, their work and where they were born (owner, Nov 7, row
+    // 54: the card in your words, never a sheet of facts; Nov 23, P17, P23).
     ...(c.summary?.length
       ? [
           stripSection(
