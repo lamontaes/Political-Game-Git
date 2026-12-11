@@ -2,9 +2,9 @@
  * The kept leans in a played world (calibration audit, family 6): after the world's first
  * general election, places outside the town hold leans their own results moved, each
  * toward or away from the party that held the seat by its state's jobs against the
- * nation's, and the next count reads those leans, not the published 2024 map. On main
- * every count read the 2024 map again. A place is drawn from all 56; set
- * LEANS_PLAYED_SEED to replay a run.
+ * nation's, and the next count reads those leans, not the opening map the century left (a count
+ * that read the opening map again would keep no place's own move). A place is drawn from all 56;
+ * set LEANS_PLAYED_SEED to replay a run.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -25,9 +25,16 @@ import {
   VOTING_MODULE_ID,
 } from "../../../src/core2/modules/voting";
 import type { LeanRow } from "../../../src/core2/place-leans";
+import { placeState } from "../../../src/core2/place-map";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.LEANS_PLAYED_SEED ?? randomBytes(8).toString("hex");
+
+/** A county place's state (its postal code), by the place map; undefined for any other place. */
+const countyState = (placeId: string): string | undefined =>
+  placeId.startsWith("county:")
+    ? placeState(placeId)?.id.replace(/^US-/, "")
+    : undefined;
 
 it("carries each counted place's own move into its lean, and the next count reads it", () => {
   setBookkeeping(false);
@@ -74,7 +81,7 @@ it("carries each counted place's own move into its lean, and the next count read
     );
     // One contest counted it: it moved toward the side that held the seat where its state's
     // jobs did better than the nation's over the year, and away where they did worse.
-    const usps = /^county:([A-Z]{2})\|/.exec(row.placeId)?.[1];
+    const usps = countyState(row.placeId);
     const race = row.last ? races.get(row.last.contestId) : undefined;
     const side = partySide(race?.incumbentParty ?? null);
     if (!usps || !race || !side || row.day!.contests !== 1) continue;
@@ -103,7 +110,7 @@ it("carries each counted place's own move into its lean, and the next count read
   const elsewhere = moved
     .map((row) => ({
       row,
-      usps: /^county:([A-Z]{2})\|/.exec(row.placeId)?.[1],
+      usps: countyState(row.placeId),
     }))
     .filter(({ usps }) => usps && `US-${usps}` !== place.state)
     .sort(
@@ -122,21 +129,21 @@ it("carries each counted place's own move into its lean, and the next count read
   expect(counted.length, `${where}: ${usps} was not counted`).toBeGreaterThan(
     0,
   );
-  const published = new Map(
+  const opening = new Map(
     statePlaces(usps, core.seed).map((row) => [row.id, row.rightShare]),
   );
   let off = 0;
   for (const row of counted) {
     const kept = before.get(row.placeId);
-    const said = `${where}, ${row.placeId}: counted on ${String(row.rightShare)}, kept ${String(kept)}, published ${String(published.get(row.placeId))}`;
-    expect(row.rightShare, said).toBe(kept ?? published.get(row.placeId));
-    if (row.rightShare !== published.get(row.placeId)) off += 1;
+    const said = `${where}, ${row.placeId}: counted on ${String(row.rightShare)}, kept ${String(kept)}, opening ${String(opening.get(row.placeId))}`;
+    expect(row.rightShare, said).toBe(kept ?? opening.get(row.placeId));
+    if (row.rightShare !== opening.get(row.placeId)) off += 1;
   }
   process.stderr.write(
-    `${where}: ${usps} counted for the electors on ${String(counted.length)} counties, ${String(off)} of them off the published map\n`,
+    `${where}: ${usps} counted for the electors on ${String(counted.length)} counties, ${String(off)} of them off the opening map\n`,
   );
   expect(
     off,
-    `${where}: every county of ${usps} was counted on the published map`,
+    `${where}: every county of ${usps} was counted on the opening map`,
   ).toBeGreaterThan(0);
 }, 2_400_000);

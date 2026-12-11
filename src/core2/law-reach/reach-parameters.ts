@@ -17,10 +17,6 @@ interface ParameterRow {
 
 export const table = parameters as unknown as {
   parameters: Record<string, ParameterRow>;
-  povertyGuidelineByState: Record<
-    string,
-    { firstPerson: number; perAddedPerson: number }
-  >;
   graduatedSchedules: Record<
     "state" | "local",
     {

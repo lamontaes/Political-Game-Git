@@ -81,10 +81,10 @@
     "kind": "partial-model",
     "file": "src/core2/past-military.ts",
     "whatItFakes": "Every veteran served one first term of the same length (pastServiceYears, four years) from the day their schooling ended: no draft-era two-year service, no officer after college, no career of twenty years, no branch, no deployment, and no Reserve or Guard.",
-    "why": "Gap sheet, Nov 12, row 4: no past held military service. The ACS share says who served; how long and where needs its own research.",
+    "why": "Gap sheet, Nov 12, row 4: no past held military service. Who served comes from the world's pull to enlist in the year they came of age (past-work.ts worldEnlistmentPull); how long and where needs its own research. The world's century has no wars or draft, so every cohort serves at volunteer-era strength.",
     "addedBy": "opus-lr (Life records builder)",
     "addedAt": "2026-11-12",
-    "replacement": "Service length and branch by cohort from the VA's National Survey of Veterans or the Defense Manpower Data Center's separations, with draft-era terms for those born before 1953, read against the person's traits.",
+    "replacement": "Service length and branch by cohort, with a draft or war-era pull from the world's own history, read against the person's traits; the VA's National Survey of Veterans or the Defense Manpower Data Center's separations calibrate the strengths.",
     "status": "open"
   },
   {
@@ -224,7 +224,7 @@
     "id": "SG-HIST-century-local-leans",
     "kind": "partial-model",
     "file": "src/core2/electorate-century.ts",
-    "whatItFakes": "The played town's own offices (its mayor, council and county) stand where their state stands, moved by a seeded shift of the district spread, and are counted as a two-side race, not at the town's or county's own presidential vote or as the nonpartisan contests most of them are.",
+    "whatItFakes": "The played town's own offices (its mayor, council and county) stand where their state stands, moved by a seeded shift of the district spread, and are counted as a two-side race, not at the town's or county's own presidential vote or as the nonpartisan contests most of them are. A seat's electorate in a past year is day one's scaled by the place's people that year (placeGrowth), not that year's own adult citizens.",
     "why": "The century runs states and districts only; a town's and a county's own vote history is not read into it, and a local seat carries no party label (a by-party body's day-one parties come from the town's lean, townBodyParties).",
     "addedBy": "Past and Day One (claude/relaxed-darwin-g3rxyw-century-local)",
     "addedAt": "2026-11-27",
@@ -405,6 +405,28 @@
     "addedBy": "claude/real-figures-3c-taxes",
     "addedAt": "2026-12-07",
     "replacement": "The catalog gains a state sales tax question with its party stances, and the century's legislatures vote the rate on it.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-county-sizes",
+    "kind": "uncalibrated-tunable",
+    "file": "src/core2/electorate-places.ts",
+    "whatItFakes": "A county's eligible voters are the adult citizens of the map's towns under it, each town counted whole in the county the map puts it under; people who live outside every town on the map are not counted, and a town across two counties counts only in one.",
+    "why": "The world keeps people by town, not by county; the real 2024 county votes that sized counties before were deleted (owner, Dec 7: no real figures).",
+    "addedBy": "Past elections from the century (claude/project-thread-3rl6y0)",
+    "addedAt": "2026-12-09",
+    "replacement": "Each county's people read from the country tier's own people by county as the world's population moves (the states' people, family 5), with the towns' share of each county from the world's own generation.",
+    "status": "open"
+  },
+  {
+    "id": "SG-HIST-century-county-leans",
+    "kind": "uncalibrated-tunable",
+    "file": "src/core2/electorate-places.ts",
+    "whatItFakes": "Each county stands apart from its state by one seeded opening shift within centuryCountyLeanSpread, the same in every year, rather than by a lean the century carried county by county from 1925.",
+    "why": "The century counts states and districts, not counties; the real 2024 county votes that placed counties before were deleted (owner, Dec 7: no real figures).",
+    "addedBy": "Past elections from the century (claude/project-thread-3rl6y0)",
+    "addedAt": "2026-12-09",
+    "replacement": "Counties counted in the century like districts, each carrying its own lean from 1925.",
     "status": "open"
   },
   {

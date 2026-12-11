@@ -4,12 +4,12 @@
  * registration at the old address until the person registers again. The
  * rule that fills the record in is one for both tiers of the population:
  *
- * - Whether a person registers at all, apart from what the state does for
- *   them, comes from the share of their kind who are on the rolls in the
- *   real survey (CPS, November 2024, citizens by state and age band), spread
- *   over the town's people from their own id, as a person's starting carry
- *   is (`openingVoterCarry`). A state with automatic registration registers
- *   a person when their address changes or they turn 18.
+ * - Everyone registers in the end; who is off the rolls on a day is who is
+ *   still waiting. A state with automatic registration registers a person
+ *   when their address changes or they turn 18. No share is set from outside
+ *   the world: how many of a town's citizens are on the rolls is what these
+ *   waits leave, read once at the opening (`keepRollShare`) so turnout
+ *   can weigh the people on the rolls against it.
  * - How long they wait after a move, or after turning 18, comes from their
  *   own sense of duty: the median wait times e to the minus the slope times
  *   duty. A named person registers on the day the wait ends. A counted
@@ -24,16 +24,14 @@
  * (`decideTurnout`), the polling place (`pollingPlaceOf`) and the day's
  * record of who was turned away or registered at the polls.
  */
-import { addDays, ageInYears, daysBetween, makeIsoDate } from "./kernel/dates";
+import { addDays, daysBetween, makeIsoDate } from "./kernel/dates";
 import { campaignParameter } from "./campaign-data";
-import { cpsAgeBand, cpsRegistered } from "./electorate-places";
 import { dwellingMovedIn } from "./housing-reads";
 import {
   PERSON_MOVED_IN,
   PERSON_MOVED_WITHIN,
   preStartHistory,
 } from "./past-module";
-import { openingVoterCarry } from "./turnout";
 import type { ModuleRow } from "./module-data";
 import type { CoreAPI, CoreState, PersonState } from "./types";
 
@@ -53,8 +51,6 @@ export interface RegistrationRow {
   readonly lastAddress: string;
   /** For a registration at a past address: the day the person moved, from which their wait to register again runs. */
   readonly staleSince: string | null;
-  /** Whether this person registers at all unless the state does it for them. */
-  readonly willing: boolean;
 }
 
 /** The mean of `1 - 2^(-t / lag)` over the days of a year: the share of a year's new movers on the rolls. */
@@ -102,7 +98,7 @@ export interface CountedRegistrationInputs {
 
 /**
  * The share of a counted record's people on the rolls is
- * `(1 - kept off) * a + b`: `a` the part that registers by their own
+ * `a + b`: `a` the part that registers by their own
  * choice, `b` the part the state registers (automatic registration at a
  * move or at 18).
  */
@@ -124,18 +120,13 @@ export function countedParts(input: CountedRegistrationInputs): {
     : { a: 1 - moved * (1 - firstYearShare(wait, input.deadlineDays)), b: 0 };
 }
 
-/** A person's own place, 0 to 1, among those who keep off the rolls (seeded from their id, as a starting carry is). */
-export function keepsOffRolls(personId: string): number {
-  return openingVoterCarry(`registration:${personId}`);
-}
-
 /** The first day a person is registered who waits from `since`. */
 export function registeredOn(since: string, duty: number): string {
   return addDays(makeIsoDate(since), Math.round(registrationWait(duty)));
 }
 
 /** Days from one date to a later one (0 when not later). */
-export function daysSince(from: string, to: string): number {
+function daysSince(from: string, to: string): number {
   return Math.max(0, daysBetween(makeIsoDate(from), makeIsoDate(to)));
 }
 
@@ -153,7 +144,7 @@ export interface RegistrationDeps {
   readonly adults: () => readonly PersonState[];
   /** A voter's sense of duty (the turnout scale's duty term). */
   readonly dutyOf: (person: PersonState) => number;
-  /** The town's state (its two-letter postal code), for the survey's rates. */
+  /** The town's state (its two-letter postal code), for its share on the rolls. */
   readonly usps: string;
   readonly automatic: () => boolean;
 }
@@ -172,16 +163,6 @@ export function addressKeyOf(api: CoreAPI, person: PersonState): string {
   return `${person.householdId}@${dwellingMovedIn(api, person.householdId) ?? ""}`;
 }
 
-/** When a named person's wait to register runs from: the later of the day they turned 18 and their last move on record. */
-export function waitAnchor(
-  api: CoreAPI,
-  person: PersonState,
-): { readonly anchor: string; readonly grown: string } {
-  const grown = adultOn(person.birthDate, api.parameter("votingAge"));
-  const moved = lastMoveOf(api, person);
-  return { anchor: moved && moved > grown ? moved : grown, grown };
-}
-
 /** The last day a named person changed homes that the records hold (before the start or in play). */
 function lastMoveOf(api: CoreAPI, person: PersonState): string | undefined {
   const core = api.state as CoreState;
@@ -193,61 +174,26 @@ function lastMoveOf(api: CoreAPI, person: PersonState): string | undefined {
   return last;
 }
 
-/** The share of an age band's citizens on the rolls: the survey's, by the town's state. */
-function surveyShare(usps: string, age: number): number {
-  const band = cpsAgeBand(age);
-  return cpsRegistered(usps, band) ?? cpsRegistered(usps) ?? 0.7;
-}
-
-/** One person or counted record the opening roll holds, for finding the part of each age band that keeps off the rolls. */
-export interface RollEntry {
-  readonly age: number;
-  readonly weight: number;
-  readonly inputs: CountedRegistrationInputs;
-}
-
 /**
- * Find, once and keep, the part of each age band that keeps off the rolls
- * so that the roll's expected share on them is the survey's for that band
- * (the people who moved lately are the ones the rule has waiting, so the
- * part that keeps off the rolls is what the survey leaves over).
+ * Keep, once, the share of the town's adult citizens on the rolls on the day
+ * the records were first brought up: what the waits after moves and after
+ * turning 18 left, read from the records themselves. Turnout weighs a voter
+ * on the rolls against this share, so the people off them lower the turnout
+ * the century set by no more than they are.
  */
-export function ensureKeptOff(
-  deps: RegistrationDeps,
-  roll: () => readonly RollEntry[],
-): void {
-  if (deps.table("registrationBase").get("registration-base")) return;
-  const bands = new Map<
-    string,
-    { w: number; a: number; b: number; age: number }
-  >();
-  for (const p of roll()) {
-    const key = cpsAgeBand(p.age) ?? "all";
-    const { a, b } = countedParts(p.inputs);
-    const sum = bands.get(key) ?? { w: 0, a: 0, b: 0, age: p.age };
-    sum.w += p.weight;
-    sum.a += p.weight * a;
-    sum.b += p.weight * b;
-    bands.set(key, sum);
-  }
-  const off: Record<string, number> = {};
-  for (const [key, sum] of bands) {
-    const survey = surveyShare(deps.usps, sum.age);
-    // The share on the rolls is (1 - off) * a + b; set it to the survey's.
-    const willing = (survey - sum.b / sum.w) / (sum.a / sum.w || 1);
-    off[key] = Math.min(0.7, Math.max(0, 1 - willing));
-  }
+export function keepRollShare(deps: RegistrationDeps, share: number): void {
+  if (rollShareOf(deps) !== null) return;
   deps.table("registrationBase").put({
     id: "registration-base",
-    off,
+    share,
   } as unknown as ModuleRow);
 }
 
-/** The part of a person's age band that keeps off the rolls (zero for a band the opening roll did not hold). */
-export function keptOffOf(deps: RegistrationDeps, age: number): number {
+/** The share kept by `keepRollShare`, or null before the records were first read. */
+export function rollShareOf(deps: RegistrationDeps): number | null {
   const row = deps.table("registrationBase").get("registration-base") as
-    { readonly off: Readonly<Record<string, number>> } | undefined;
-  return row?.off[cpsAgeBand(age) ?? "all"] ?? 0;
+    { readonly share: number } | undefined;
+  return typeof row?.share === "number" ? row.share : null;
 }
 
 /** The record of one named person, read (never written). */
@@ -281,15 +227,18 @@ const reviewed = new WeakMap<object, string>();
  * Bring every named adult's registration up to the day: a person never seen
  * gets the record the world already has them in (a mover whose wait has not
  * run out is still at the old address; the share who keep off the rolls
- * are the survey's), and a person seen before is checked for a move and for
+ * are what the world's share leaves over), and a person seen before is checked for a move and for
  * their wait ending. A person is registered on the day their wait ended, not
  * the day this runs.
  */
 export function reviewRegistrations(deps: RegistrationDeps): void {
   const { api } = deps;
   const date = api.state.date;
-  if (reviewed.get(api.state) === date) return;
-  reviewed.set(api.state, date);
+  // Once a day, and again the same day when someone new is filled in, so a
+  // person met after the first reading has their record before it is read.
+  const seen = `${date}|${api.state.people.size}`;
+  if (reviewed.get(api.state) === seen) return;
+  reviewed.set(api.state, seen);
   const rows = deps.table("registrations");
   const adultAge = api.parameter("votingAge");
   const automatic = deps.automatic();
@@ -329,7 +278,7 @@ export function reviewRegistrations(deps: RegistrationDeps): void {
     }
     const waiting = next.registered
       ? next.staleSince !== null && next.addressKey !== key
-      : next.willing;
+      : true;
     if (waiting) {
       const due = registeredOn(
         next.staleSince ?? next.since,
@@ -361,14 +310,10 @@ function startRow(
   const grown = adultOn(person.birthDate, adultAge);
   const moved = lastMoveOf(api, person);
   const anchor = moved && moved > grown ? moved : grown;
-  const age = ageInYears(person.birthDate, date);
-  const off = keptOffOf(deps, age);
-  const willing = keepsOffRolls(person.id) >= off;
   const base = {
     id: idOf(person.id),
     personId: person.id,
     lastAddress: key,
-    willing,
   };
   if (automatic && daysSince(anchor, date) < 365)
     return {
@@ -377,15 +322,6 @@ function startRow(
       addressKey: key,
       since: anchor,
       how: "automatic",
-      staleSince: null,
-    };
-  if (!willing)
-    return {
-      ...base,
-      registered: false,
-      addressKey: null,
-      since: anchor,
-      how: "none",
       staleSince: null,
     };
   const due = registeredOn(anchor, deps.dutyOf(person));

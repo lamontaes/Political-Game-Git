@@ -10,6 +10,7 @@ import { BUSINESS_MODULE_ID } from "../business-module-id";
 import { placeStateKey } from "../place-map";
 import { coreStateKeyOfPlaceholderId } from "../place-lookup";
 import { sinceOpeningIndex } from "../tax-index";
+import { povertyLineDollars } from "./poverty-line";
 import {
   countedJob,
   countedParameter,
@@ -86,6 +87,8 @@ export interface HouseholdFacts {
   /** The part of `incomeDollars` that is retirement benefits, not wages. */
   readonly retirementDollars?: number;
   readonly ages: readonly number[];
+  /** The world's own poverty line for this household's size, children and eldest member, dollars a year (poverty-line.ts). */
+  readonly povertyLineDollars: number;
   /** Real households this counted row stands for (absent means one). */
   readonly scale?: number;
   /** The group-quarters type of its room; absent for a household. */
@@ -97,8 +100,6 @@ export interface TownFacts {
   readonly households: ReadonlyMap<string, HouseholdFacts>;
   /** Residents the town's records count, modeled (named plus counted). */
   readonly modeled: number;
-  /** How far this world's prices have moved since it opened, read once when the day's facts are built. */
-  readonly priceIndex: number;
 }
 
 /** Each day's facts by the places read (their ids joined), so a pass reads each set once a day. */
@@ -173,6 +174,7 @@ export function placesFacts(
   const date = makeIsoDate(core.date);
   const days = reachParameter("daysPerYear");
   const cents = reachParameter("centsPerDollar");
+  const priceIndex = sinceOpeningIndex(api, "prices");
   const residents: ResidentFacts[] = [];
   const households = new Map<string, HouseholdFacts>();
   const jobIncome = (jobs: Iterable<JobInput>) => {
@@ -275,6 +277,7 @@ export function placesFacts(
         ? { retirementDollars: retirementMinor / cents }
         : {}),
       ages,
+      povertyLineDollars: povertyLineDollars(core, ages, priceIndex),
       ...(core.households.get(householdId)?.quarters
         ? { quarters: core.households.get(householdId)!.quarters }
         : {}),
@@ -337,6 +340,7 @@ export function placesFacts(
             ? { retirementDollars: h.retirementMinorYear / cents }
             : {}),
           ages,
+          povertyLineDollars: povertyLineDollars(core, ages, priceIndex),
           ...(scale !== 1 ? { scale } : {}),
           ...(h.quarters ? { quarters: h.quarters } : {}),
         });
@@ -346,37 +350,15 @@ export function placesFacts(
     residents,
     households,
     modeled: residents.reduce((n, r) => n + (r.scale ?? 1), 0),
-    priceIndex: sinceOpeningIndex(api, "prices"),
   };
   day.byPlaces.set(key, facts);
   return facts;
-}
-
-/**
- * The poverty line for a household of `size` in the town's state. The table is
- * written in 2026 dollars; `priceIndex` (the day's facts' `priceIndex`) moves
- * it with this world's own prices since it opened, 1 on day one.
- * stopgapId: SG-WORLD-tax-index-january
- */
-export function povertyLineDollars(
-  stateKey: string,
-  size: number,
-  priceIndex = 1,
-): number {
-  const row = table.povertyGuidelineByState[stateKey];
-  const first =
-    row?.firstPerson ?? reachParameter("povertyGuidelineFirstPersonDollars");
-  const added =
-    row?.perAddedPerson ??
-    reachParameter("povertyGuidelinePerAddedPersonDollars");
-  return (first + added * Math.max(0, size - 1)) * priceIndex;
 }
 
 /** The residents a selector reaches, in id order. */
 export function selectResidents(
   facts: TownFacts,
   selector: PeopleSelector,
-  stateKey: string,
 ): ResidentFacts[] {
   const p = (key: string | undefined) =>
     key === undefined ? undefined : reachParameter(key);
@@ -416,9 +398,7 @@ export function selectResidents(
       continue;
     if (
       incomeShare !== undefined &&
-      household.incomeDollars >=
-        incomeShare *
-          povertyLineDollars(stateKey, household.size, facts.priceIndex)
+      household.incomeDollars >= incomeShare * household.povertyLineDollars
     )
       continue;
     if (

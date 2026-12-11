@@ -37,16 +37,6 @@
       "source": "How often a policy in force re-checks who it reaches (ages, income and work hours change). Monthly matches the monthly eligibility reporting most benefit programs use (7 CFR 273.12; 42 CFR 435.916 allows changes reported any time).",
       "spread": [1, 3]
     },
-    "povertyGuidelineFirstPersonDollars": {
-      "value": 15650,
-      "tag": "SOURCED",
-      "source": "HHS 2025 poverty guidelines, 48 contiguous states and D.C., one person (90 FR 5917, Jan. 17, 2025). Alaska and Hawaii use their own rows (povertyGuidelineByState)."
-    },
-    "povertyGuidelinePerAddedPersonDollars": {
-      "value": 5500,
-      "tag": "SOURCED",
-      "source": "HHS 2025 poverty guidelines, each additional person, 48 contiguous states and D.C. (90 FR 5917)."
-    },
     "medicaidExpansionIncomeShare": {
       "value": 1.38,
       "tag": "SOURCED",
@@ -443,16 +433,6 @@
       "tag": "ESTIMATED",
       "source": "About 5.6 million veterans drawing compensation or pension (VA Annual Benefits Report, fiscal year 2023) out of about 18 million veterans (ACS 2024, B21001): about three in ten. Each veteran in town is paid this share of the average benefit; nobody is picked. Spread: the states' range of the recipient share.",
       "spread": [0.22, 0.42]
-    }
-  },
-  "povertyGuidelineByState": {
-    "US-AK": {
-      "firstPerson": 19550,
-      "perAddedPerson": 6880
-    },
-    "US-HI": {
-      "firstPerson": 17990,
-      "perAddedPerson": 6330
     }
   },
   "graduatedSchedules": {

@@ -2,8 +2,8 @@
  * Elections in the two-level world: the town's counted residents vote from
  * their own records (they see party labels on the ballot, no campaign reached
  * them), the rest of the district or state votes on the same engine at a
- * coarser level from its real 2024 vote, and no candidate wins every vote
- * for want of named supporters.
+ * coarser level from where the century from 1925 left it, and no candidate
+ * wins every vote for want of named supporters.
  */
 import { describe, expect, it } from "vitest";
 import { govReport } from "../../../scripts/core2/gov-test-report";
@@ -36,7 +36,7 @@ import { partySide } from "../../../src/core2/party-sides";
 import { partiesHere } from "../../../src/core2/modules/parties";
 import { countedChoice, countedResidents } from "../../../src/core2/electorate";
 import { electorateParameter } from "../../../src/core2/electorate-inputs";
-import calibration from "../../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
+import { stateRightShare } from "../../../src/core2/electorate-places";
 
 const START = "2026-10-20";
 /**
@@ -55,17 +55,6 @@ const CASES = [
   { seed: "tl-b", state: "US-KS", key: "2061875", limit: 20_000 },
   { seed: "tl-d", state: "US-WY", key: "5684852", limit: 20_000 },
 ] as const;
-const presidential = new Map(
-  (
-    calibration as unknown as {
-      presidentialByState: {
-        stateUsps: string;
-        democraticTwoPartyShare: number;
-      }[];
-    }
-  ).presidentialByState.map((s) => [s.stateUsps, s.democraticTwoPartyShare]),
-);
-
 /**
  * One named place played through election day: every contest decided on
  * November 3 checked, and how many of them had both parties on the ballot.
@@ -221,11 +210,13 @@ function playTo({ seed, state, key }: (typeof CASES)[number]) {
     }
     const share = r / (r + d);
     if (contest.family === "statewideExecutive") {
-      const real = 1 - presidential.get(state.slice(3))!;
+      // Where the century's last count left the state: its county places'
+      // Republican share.
+      const lean = stateRightShare(state.slice(3), seed)!;
       // The state's result follows the state, not the town's sample.
       expect(
-        Math.abs(share - real),
-        `${contest.title}: ${state} ${key}, seed ${seed}, share ${share.toFixed(3)} against the state's ${real.toFixed(3)}`,
+        Math.abs(share - lean),
+        `${contest.title}: ${state} ${key}, seed ${seed}, share ${share.toFixed(3)} against the state's ${lean.toFixed(3)}`,
       ).toBeLessThan(0.15);
     }
     report.push(

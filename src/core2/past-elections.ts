@@ -4,12 +4,14 @@
  *
  * Each is a result record with the winner (the holder) and the strongest
  * challenger, their votes and shares, turnout, and the town's voter groups'
- * split. Real anchors hold where the research has them: the November 2024
- * presidential and House results and each senator's last election (Clerk of
- * the House), drifted a little per world. Elsewhere the winner's share sits
- * inside the tenure table's spread for that kind of office, and the ballots
- * come from the state's 2024 presidential total, the county's, or the town's
- * voter groups, scaled for a midterm or a local election.
+ * split. Every figure is the world's own (owner, Dec 7: "no real figures in
+ * my game"): a race the century from 1925 counted (the presidency, Congress,
+ * the statewide offices and legislatures it runs; electorate-century.ts)
+ * keeps its share and votes cast. Elsewhere the winner's share sits inside
+ * the tenure table's spread for that kind of office, and the ballots are the
+ * world's own voters at the turnout of the century's last count: the
+ * nation's, the state's, a district's or the county's, or the town's voter
+ * groups, scaled for a midterm or a local election.
  *
  * Each group's share for the winner follows its lean against the two
  * candidates' (no group is assigned a vote), centered so a town-wide race
@@ -18,16 +20,22 @@
  * where the record engine marks them kept or broken by the prior term's votes
  * and the voting engine weighs them.
  */
-import countyVotes from "./data/county-presidential-2024.json" with { type: "json" };
-import { centuryRace, centurySeatRace } from "./modules/elections";
+import {
+  centuryDistrictEligible,
+  centuryPresidency,
+  centuryRace,
+  centurySeatRace,
+  centuryStateEligible,
+  centuryStateTurnout,
+  statePlaces,
+} from "./modules/elections";
+import { governmentUnit } from "./reference/government-units";
 import tenure from "./data/offices/tenure.json" with { type: "json" };
-import territoryBallots from "../../data/research/elections/territory-ballots.json" with { type: "json" };
 import { novemberGeneralElectionDay, partySide } from "./modules/offices";
 import { countedResidents, questionAxis } from "./modules/campaigns";
 import { CAMPAIGNS_MODULE_ID, type PromiseRow } from "./modules/campaigns";
 import { leanOf } from "./modules/legislature";
 import {
-  CORPUS,
   worldWinnerShare,
   type TermRow,
   recordTermElection,
@@ -54,7 +62,11 @@ import {
   type PastElectionRow,
 } from "./past-module";
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
-import { cpsAgeBand, cpsTurnout } from "./modules/elections";
+import {
+  citizenShareOf,
+  voterAgeBand,
+  worldTurnout,
+} from "./modules/elections";
 import { viewOf } from "./modules/views-reads";
 import { worldLevel } from "./world-draw";
 import viewsData from "./data/views/views.json" with { type: "json" };
@@ -65,10 +77,6 @@ const viewsLeanMax = (): number =>
   (viewsData as unknown as { parameters: Record<string, { value: number }> })
     .parameters.leanMax!.value;
 
-const COUNTY = countyVotes as unknown as {
-  byStateCounty: Readonly<Record<string, readonly [number, number]>>;
-  citation: string;
-};
 const TENURE = (
   tenure as unknown as { parameters: Record<string, { value: number }> }
 ).parameters;
@@ -107,16 +115,51 @@ function averageShare(office: PastOffice): number {
   return TENURE[key]!.value;
 }
 
-/** Ballots in the state in the presidential year. */
+/**
+ * The state's (or territory's) two-party ballots in a presidential year: the
+ * world's own eligible voters at the turnout of the century's last count (a
+ * territory's, its delegate race's). 0 where the century counted nothing there.
+ */
 function stateBallots(town: PastTown): number {
-  return (
-    CORPUS.presidentialByState.find((r) => r.stateUsps === town.usps)
-      ?.totalVotes ?? 0
-  );
+  const turnout = centuryStateTurnout(town.seed, town.usps);
+  return turnout === undefined
+    ? 0
+    : centuryStateEligible(town.seed, town.usps) * turnout;
 }
 
 /**
- * The town's voters by the census age bands the electorate engine reads, on
+ * A district's ballots in a presidential year: its eligible voters as the
+ * century sizes them at the state's turnout, or undefined where the century
+ * has no such district.
+ */
+function districtBallots(
+  town: PastTown,
+  district:
+    | { readonly usps: string; readonly houseCode: string }
+    | { readonly seatId: string },
+): number | undefined {
+  const eligible = centuryDistrictEligible(town.seed, district);
+  const turnout = centuryStateTurnout(town.seed, town.usps);
+  return eligible === undefined || turnout === undefined
+    ? undefined
+    : eligible * turnout;
+}
+
+/**
+ * A county's ballots in a presidential year: its row among the state's places
+ * (electorate-places.ts), the world's adult citizens in the county area at the
+ * state's turnout. Undefined where the county area is not one of them.
+ */
+function countyBallots(town: PastTown, office: PastOffice): number | undefined {
+  const geoid = governmentUnit(office.jurisdiction)?.countyGeoid;
+  if (!geoid) return undefined;
+  return statePlaces(town.usps, town.seed).find(
+    (place) => place.id === `county:${geoid}`,
+  )?.votes;
+}
+
+/**
+ * The town's voters by the age bands the electorate engine reads, on
  * a date: its counted residents and its full people old enough to vote, and
  * each band's lean from the full people's own views where the town has them.
  */
@@ -147,7 +190,7 @@ function townBands(
   const count = (birthDate: string, lean: number | null, weight = 1) => {
     const age = ageOnDate(makeIsoDate(birthDate), at);
     if (age < voting) return;
-    const band = cpsAgeBand(age);
+    const band = voterAgeBand(age);
     if (!band) return;
     const row = counts.get(band) ?? { adults: 0, lean: 0, leans: 0 };
     row.adults += weight;
@@ -167,22 +210,27 @@ function townBands(
     const view = viewOf(api, id);
     count(person.birthDate, view ? view.lean / leanMax : null);
   }
-  const all = cpsTurnout(town.usps);
-  const citizens = all?.citizenShare ?? 1;
+  // Adults at the town's own citizen share, at its state's century turnout.
+  const turnout =
+    worldTurnout(town.seed, town.usps) *
+    citizenShareOf(
+      api.state.placeMetadata.placeKey as string | undefined,
+      town.usps,
+      town.seed,
+    );
   const rows = [...counts]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([band, row]) => ({
       band,
       adults: row.adults,
-      turnout:
-        (cpsTurnout(town.usps, band)?.turnout ?? all?.turnout ?? 0) * citizens,
+      turnout,
       lean: row.leans ? row.lean / row.leans : 0,
     }));
   byDate.set(date, rows);
   return rows;
 }
 
-/** The town's ballots in a presidential year (CPS November 2024 turnout by age). */
+/** The town's ballots in a presidential year: its adult citizens at its state's turnout in this world's century (electorate-places.ts `worldTurnout`). */
 function townBallots(api: CoreAPI, town: PastTown, date: string): number {
   return townBands(api, town, date).reduce(
     (sum, b) => sum + b.adults * b.turnout,
@@ -225,50 +273,36 @@ function electorateBallots(
   api: CoreAPI,
   town: PastTown,
   office: PastOffice,
-  seat: { readonly district: string | null },
+  seat: { readonly id: string; readonly district: string | null },
   date: string,
 ): number {
-  // A territory casts no presidential vote: the ballots its own election
-  // office reported stand for its electorate instead.
-  const reported = stateBallots(town);
-  const own = reported
-    ? undefined
-    : (
-        territoryBallots.places as Record<
-          string,
-          { delegate?: { ballots: number }; governor?: { ballots: number } }
-        >
-      )[town.usps];
-  // A territory's delegate race counts the delegate ballots; every
-  // territory-wide office and its legislature count the ballots of its
-  // general election (the governor's race, or where the data hold none, the
-  // delegate's, which is on the same ballot). Where neither total is in the
-  // data, the town's ballots stand in.
-  const general = own?.governor?.ballots ?? own?.delegate?.ballots;
-  const territory =
-    office.level === "federal" && office.kind.startsWith("us-house")
-      ? own?.delegate?.ballots
-      : office.level === "state"
-        ? general
-        : undefined;
-  if (!reported && !territory) api.stopgap("SG-CORE-past-territory-ballots");
-  const state = reported || territory || townBallots(api, town, date);
+  // A territory casts no presidential vote: the century counts its delegate
+  // race instead (centuryStateTurnout). Where the century counted nothing in
+  // the place, the town's own ballots stand in.
+  const state = stateBallots(town) || townBallots(api, town, date);
   switch (office.level) {
     case "federal":
       if (office.kind.startsWith("us-house"))
-        return state / Math.max(1, office.seats);
+        return (
+          districtBallots(town, {
+            usps: town.usps,
+            houseCode: seat.district ?? "0",
+          }) ?? state / Math.max(1, office.seats)
+        );
       if (office.kind === "us-senate") return state;
-      return CORPUS.presidentialByState.reduce((s, r) => s + r.totalVotes, 0);
+      // The nation's two-party ballots in the century's last presidential count.
+      return centuryPresidency(town.seed, town.opening)?.votes ?? state;
     case "state":
       // An at-large seat is elected by the whole state or territory; a
-      // district seat by its share of it.
+      // district seat by its share of it, as the century sizes the district.
       return office.kind.startsWith("legislature-") &&
         !/large/i.test(seat.district ?? "")
-        ? state / Math.max(1, office.seats)
+        ? (districtBallots(town, { seatId: seat.id }) ??
+            state / Math.max(1, office.seats))
         : state;
     case "county": {
-      const row = COUNTY.byStateCounty[`${town.usps}|${office.governmentName}`];
-      const county = row ? row[0] + row[1] : townBallots(api, town, date);
+      const county =
+        countyBallots(town, office) ?? townBallots(api, town, date);
       return office.districted ? county / Math.max(1, office.seats) : county;
     }
     default:
@@ -599,7 +633,7 @@ export function buildPriorElections(
             : {
                 tag: "ESTIMATED",
                 citation:
-                  "src/core2/data/offices/tenure.json winner shares within pastWinnerShareSpread; ballots from the state's or county's 2024 presidential total or the town's voter groups, scaled by pastMidtermTurnoutRatio or pastLocalTurnoutRatio",
+                  "src/core2/data/offices/tenure.json winner shares within pastWinnerShareSpread; ballots from this world's own voters at the turnout of the century's last count (the nation's, the state's, the district's or the county's; src/core2/electorate-century.ts, src/core2/electorate-places.ts) or the town's voter groups, scaled by pastMidtermTurnoutRatio or pastLocalTurnoutRatio",
               },
         };
         out.push(row);

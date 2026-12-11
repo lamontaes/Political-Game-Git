@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeIsoDate } from "../../../src/core2/kernel/dates";
-import moverRates from "../../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
+import { movingRatesByBand } from "../../../src/core2/world-base-rates";
 import {
   buildOpeningKin,
   type KinHouseholdInput,
@@ -21,7 +21,7 @@ describe("filling in one household gets the same kin as the whole town", () => {
     startedAt: makeIsoDate("2021-01-01"),
     townId: "town",
     countyId: "county",
-    departurePerYearByAge: moverRates.national.departurePerYearByAge,
+    departurePerYearByAge: movingRatesByBand("leaving"),
     name: ({ stableKey }: { stableKey: string }) => ({
       givenName: stableKey,
       familyName: "Family",

@@ -160,7 +160,6 @@ function build(options: {
     const reached = selectResidents(
       townFacts(api, town),
       groupBPolicy(Q(options.playerReachedBy))!.people!,
-      lawChain(api).stateKey,
     );
     // A law that reaches children (preschool) reaches their homes: an adult
     // of a home with a reached child is a player the law reaches too.
@@ -186,22 +185,20 @@ function build(options: {
       );
     if (!reachedIds.includes(player.id)) open(reachedIds[0]!);
   }
-  const stateKey = lawChain(api).stateKey;
   const facts = townFacts(api, town);
   const covers = (law: string) =>
-    selectResidents(facts, groupBPolicy(Q(law))!.people!, stateKey).filter(
+    selectResidents(facts, groupBPolicy(Q(law))!.people!).filter(
       (r) => r.named,
     );
   // The welfare time-limit case needs a household head, named or counted,
   // the assistance work requirement reaches and the welfare line pays.
   const workReached = new Set(
-    selectResidents(facts, WELFARE_WORK_RULE, stateKey).map((r) => r.id),
+    selectResidents(facts, WELFARE_WORK_RULE).map((r) => r.id),
   );
-  const timeLimitHeads = selectResidents(
-    facts,
-    { incomeBelowPovertyShare: "assistanceIncomeShare", householdHead: true },
-    stateKey,
-  ).filter((h) => workReached.has(h.id));
+  const timeLimitHeads = selectResidents(facts, {
+    incomeBelowPovertyShare: "assistanceIncomeShare",
+    householdHead: true,
+  }).filter((h) => workReached.has(h.id));
   const stateGov = governments(api).find((g) => g.level === "state");
   const inTown = (org: string) => core.organizations.get(org)?.placeId === town;
   const has: Record<Need, boolean> = {
@@ -457,23 +454,18 @@ function assistanceWorkCase(): void {
         r.key === `benefit|${key}` &&
         !accounts.obligation(r.obligationId)?.endedAt,
     );
-  const stateKey = lawChain(api).stateKey;
   /** The heads the welfare line pays and which of them the requirement reaches, as the town stands now. */
   const standing = () => {
     // Re-read the town as it stands today: nudge the line and put it back.
     amend(gov, "welfareAndMedicaid", -1);
     amend(gov, "welfareAndMedicaid", 1);
     const facts = townFacts(api, town);
-    const heads = selectResidents(
-      facts,
-      {
-        incomeBelowPovertyShare: "assistanceIncomeShare",
-        householdHead: true,
-      },
-      stateKey,
-    );
+    const heads = selectResidents(facts, {
+      incomeBelowPovertyShare: "assistanceIncomeShare",
+      householdHead: true,
+    });
     const reachedIds = new Set(
-      selectResidents(facts, WELFARE_WORK_RULE, stateKey).map((r) => r.id),
+      selectResidents(facts, WELFARE_WORK_RULE).map((r) => r.id),
     );
     const rows = open();
     const named = rows.filter((r) => api.state.people.has(r.recipientId));
@@ -1188,7 +1180,6 @@ describe("law reach, group B: Medicaid expansion and its work requirement", () =
   it("Medicaid expansion keeps each covered adult's coverage by person id, named and counted, with no payment to the adult; the work requirement ends it for those it reaches, and a repeal ends it", () => {
     const expand = Q("health-human-services.expand-medicaid-eligibility");
     const work = Q("health-human-services.medicaid-work-requirement");
-    const stateKey = lawChain(api).stateKey;
     const open = () =>
       table<{ key: string; personId: string; to: string | null }>(
         "coverage",
@@ -1197,7 +1188,6 @@ describe("law reach, group B: Medicaid expansion and its work requirement", () =
     const eligible = selectResidents(
       townFacts(api, town),
       groupBPolicy(expand)!.people!,
-      stateKey,
     );
     expect(
       eligible.filter((r) => r.named).length,
@@ -1228,11 +1218,9 @@ describe("law reach, group B: Medicaid expansion and its work requirement", () =
     const coveredBefore = new Set(open().map((r) => r.personId));
     enact(work, 1, "state");
     const ended = new Set(
-      selectResidents(
-        townFacts(api, town),
-        groupBPolicy(work)!.people!,
-        stateKey,
-      ).map((r) => r.id),
+      selectResidents(townFacts(api, town), groupBPolicy(work)!.people!).map(
+        (r) => r.id,
+      ),
     );
     expect(
       [...ended].some((id) => coveredBefore.has(id)),
@@ -1278,19 +1266,13 @@ describe("law reach, group B: universal preschool", () => {
     );
     enact(key, 1, "state");
     const facts = townFacts(api, town);
-    const children = selectResidents(
-      facts,
-      groupBPolicy(key)!.people!,
-      lawChain(api).stateKey,
-    ).filter((r) => r.named);
+    const children = selectResidents(facts, groupBPolicy(key)!.people!).filter(
+      (r) => r.named,
+    );
     const rows = open();
     // A town with no child of the ages the law covers pays nothing; otherwise
     // every such child's household is paid, named or through the counts.
-    const everyChild = selectResidents(
-      facts,
-      groupBPolicy(key)!.people!,
-      lawChain(api).stateKey,
-    );
+    const everyChild = selectResidents(facts, groupBPolicy(key)!.people!);
     expect(
       everyChild.length,
       `${where} preschool-age children`,

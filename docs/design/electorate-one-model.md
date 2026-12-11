@@ -6,9 +6,9 @@
 
 **Inputs that survive, and where each number comes from.**
 
-- CPS November 2024 voting table 4c (`data/source/census-voting-registration`): state citizen turnout and citizen share by age band. Turnout is a check: the counted turnout in a presidential race is tested against it (tolerance `countedTurnoutTolerance`, TUNABLE). The state's all-ages citizen turnout also sizes a coarse place's eligible voters from its 2024 votes.
+- CPS November 2024 voting table 4c (`data/source/census-voting-registration` (removed)): state citizen turnout and citizen share by age band. Turnout is a check: the counted turnout in a presidential race is tested against it (tolerance `countedTurnoutTolerance`, TUNABLE). The state's all-ages citizen turnout also sizes a coarse place's eligible voters from its 2024 votes.
 - The town's citizen share of adults, as its own century from 1925 left it (`src/core2/town-century.ts`): counted votes are scaled by it, as they are by the felony-barred share.
-- 2024 presidential vote by county (`data/county-presidential-2024.json`), the Clerk of the House's 2024 House and state results and the 2024 delegate races: each place's lean (its right share, which places its people on the lean order) and its size. Tested: with the opening's inputs, a state's count lands near its 2024 share (tolerance `stateShareTolerance`, TUNABLE).
+- 2024 presidential vote by county (the 2024 county presidential table (deleted Dec 9, 2026)), the Clerk of the House's 2024 House and state results and the 2024 delegate races: each place's lean (its right share, which places its people on the lean order) and its size. Tested: with the opening's inputs, a state's count lands near its 2024 share (tolerance `stateShareTolerance`, TUNABLE).
 - Candidate standing (`electorate-inputs.ts`): incumbency, experience, scandal, campaign spending, the officeholder's record, the national economy, the midterm penalty, the town's jobs and crime. Sized in research vote-share units and turned into appeal on the lean scale (on the uniform lean order a candidate's appeal moves a quarter of itself in vote share).
 - Custom world politics settings (`worldSettings`): the lean shift moves the town's lean; the turnout setting scales the cost of voting.
 

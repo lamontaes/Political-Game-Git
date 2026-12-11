@@ -25,8 +25,10 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../../src/bench/world";
 import { setBookkeeping } from "../../../../src/core2/bookkeeping";
-import { cpsRegistered } from "../../../../src/core2/electorate-places";
-import { addressKeyOf } from "../../../../src/core2/electorate-registration";
+import {
+  addressKeyOf,
+  rollShareOf,
+} from "../../../../src/core2/electorate-registration";
 import { gameStartDate } from "../../../../src/core2/game-start";
 import {
   addDays,
@@ -192,18 +194,18 @@ describe("voter registration (pinned places, fixed seeds)", () => {
     const where = "Sherrodsville, Ohio (3972242), seed reg-pin-oh";
     const { core, api } = worldAt("3972242", "reg-pin-oh");
     expect(automaticRegistrationInForce(api), where).toBe(false);
-    // In motion: some named adults are off the rolls, and the town's share on them is near the survey's.
+    // In motion: some named adults are off the rolls, and the town's share on them is near what its opening roll's own waits left.
     const rows = rowsOf<Registration>(api, "registrations");
     expect(rows.length, where).toBeGreaterThan(20);
     expect(
       rows.some((r) => !r.registered),
       `${where}: someone is not registered`,
     ).toBe(true);
-    const survey = cpsRegistered("OH")!;
+    const opening = rollShareOf(reviewVoterRegistrations(api));
     const share = registeredShareOfRoll(api);
     expect(
-      Math.abs(share - survey),
-      `${where}: ${share} against ${survey}`,
+      Math.abs(share - opening),
+      `${where}: ${share} against ${opening}`,
     ).toBeLessThan(0.08);
     // A precinct is kept: another household's arrival moves nobody's.
     const homes = [

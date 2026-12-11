@@ -8,7 +8,7 @@
  * month, times what holds it (a home owned, children at home) and pushes it
  * (an eviction), its region's unemployment against its state's, and the
  * outcome web; the rest of its own state is one more destination, weighed
- * with the other states by size, draw and pull (the after-tax income each
+ * with the other states by size and pull (the after-tax income each
  * offers in real terms, its unemployment against home's), so how many stay
  * in their state comes from the weighing, never a published share. Nothing
  * is rolled and nothing is scaled back to a published rate: the expected
@@ -154,8 +154,8 @@ export interface Runtime {
   states: Map<string, CoarsePlace>;
   /** Each state's movers this month by the tier's own rule: the share of each coarse band leaving for another state, and the share of its leavers each state takes. */
   flows: Map<string, { leaving: number[]; toShare: Map<string, number> }>;
-  /** Each state's size times its draw (the tier's place constant, fitted once at the opening): its weight as a destination. */
-  draw: Map<string, number>;
+  /** Each state's size, its share of the tier's adults: its weight as a destination before the pull. */
+  size: Map<string, number>;
   /** The share of the town's state living outside its counted places, fixed when the engine opens: none where the counted places are the whole jurisdiction (Washington, D.C.). */
   restShare: number;
   townState: string;
@@ -369,7 +369,7 @@ function viewStates(api: CoreAPI, rt: Runtime): void {
   const { states, flows } = countryFlowsIn(api);
   rt.states.clear();
   rt.flows.clear();
-  rt.draw.clear();
+  rt.size.clear();
   const adults = states.map((st) => st.cells.reduce((n, c) => n + c.people, 0));
   const total = adults.reduce((n, v) => n + v, 0) || 1;
   states.forEach((st, index) => {
@@ -390,7 +390,7 @@ function viewStates(api: CoreAPI, rt: Runtime): void {
         ),
       });
     }
-    rt.draw.set(st.usps, (adults[index]! / total) * st.draw);
+    rt.size.set(st.usps, adults[index]! / total);
   });
 }
 
@@ -404,7 +404,7 @@ export function runtimeOf(api: CoreAPI): Runtime | undefined {
   rt = {
     states: new Map(),
     flows: new Map(),
-    draw: new Map(),
+    size: new Map(),
     restShare: 1,
     townState: key.slice("US-".length),
     leave: new Map(),
@@ -578,9 +578,9 @@ interface DestinationWeighing {
 }
 
 /**
- * The one destination weighing: each other state by its size times its draw
- * (`attractOf`, the tier's place constant fitted once at the opening) times
- * its pull, and the rest of the home state by its own size and draw (none
+ * The one destination weighing: each other state by its size (`attractOf`,
+ * its share of the tier's adults) times its pull, and the rest of the home
+ * state by its own size (none
  * where the counted places are the whole jurisdiction: `remainder`) times
  * the near-home strength. In-state moves come out of this weighing, never a
  * published share.
@@ -651,7 +651,7 @@ function weighingFor(
       [...rt.states.keys()],
       home,
       (to) => pullBetween(api, rt, home, to, step, jobless, renter),
-      (usps) => rt.draw.get(usps) ?? 0,
+      (usps) => rt.size.get(usps) ?? 0,
       home === rt.townState ? rt.restShare : 1,
     );
     held.byKey.set(key, row);
@@ -795,7 +795,7 @@ function month(api: CoreAPI): void {
     tag: "ESTIMATED",
     asOf: date,
     citation:
-      "Moves from causes: the country tier's leaving by age band and its arrivals from abroad; each household's holds and pushes; its region's unemployment against its state's; the rest of its state weighed as one more destination with every other state (size, draw, the state income tax in force through the laws engine, BEA regional price parities, unemployment).",
+      "Moves from causes: the country tier's leaving by age band and its arrivals from abroad; each household's holds and pushes; its region's unemployment against its state's; the rest of its state weighed as one more destination with every other state (size, the state income tax in force through the laws engine, BEA regional price parities, unemployment).",
     estimatedFrom:
       "Each counted group's expected movers toward each place accrue monthly from its pull; a whole household moves when one is due.",
   };
@@ -864,7 +864,7 @@ function month(api: CoreAPI): void {
   };
   const webCache = new Map<string, number>();
   // What sets a household's leaving: each adult's own age sets their rate of
-  // leaving (ACS), and the household goes as one, at its adults' average,
+  // leaving (the tier's rate for the age), and the household goes as one, at its adults' average,
   // with its children. The outcome web's links land on it by its adults'
   // age, tenure, kind and income, as they land on a full person in town
   // (moves.ts): the same factors, once per kind of household this month.
@@ -980,9 +980,9 @@ function month(api: CoreAPI): void {
   // remainder to move to, and a leaver within the state lands in one of the
   // counted places again, so it is no departure. Where the remainder is the
   // whole state, the share is one and nothing changes.
-  // Where people go: each state's size times its draw, the tier's place
-  // constant fitted once at the opening, times the pull below.
-  const attractOf = (usps: string) => rt.draw.get(usps) ?? 0;
+  // Where people go: each state's size (its share of the tier's adults), times
+  // the pull below.
+  const attractOf = (usps: string) => rt.size.get(usps) ?? 0;
   const remainderShare = (home: string) =>
     home === rt.townState ? rt.restShare : 1;
   // Each state's share of the movers out of a home state and its pull at a

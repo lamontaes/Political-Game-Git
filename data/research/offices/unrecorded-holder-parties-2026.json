@@ -4,7 +4,7 @@
   "vintage": "Holders serving in October 2026 (territory legislatures as their pages give them; a vacant legislative seat: the member whose leaving vacated it in 2025 or 2026)",
   "table": "The party of each holder the game's rosters leave unrecorded (src/core2/modules/officials.ts unrecordedParty), by seat",
   "title": "Parties of unrecorded officeholders: territory governors and legislatures, offices elected without party labels, and vacant state legislative seats",
-  "universe": "Seats whose holder's party the game's rosters (data/research/offices/legislature-party-counts-2026.json, data/research/offices/statewide-executive-parties-2026.json, the NGA governor list in data/source/electoral-calibration-2024/corpus.json) do not record",
+  "universe": "Seats whose holder's party the game's rosters (data/research/offices/legislature-party-counts-2026.json, data/research/offices/statewide-executive-parties-2026.json, the National Governors Association governor list, since deleted: the century decides governors' sides) do not record",
   "geography": "All 56 places, keyed by postal-code jurisdiction; a place with no unrecorded holder has an empty seats table",
   "sourceUrl": "https://ballotpedia.org/State_legislative_vacancies,_2026",
   "retrievedOn": "2026-10-23",

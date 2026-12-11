@@ -170,8 +170,6 @@
 /tests/src/core2/elections-calendar.ts @lamontaes
 /src/core2/electorate*.ts @lamontaes
 /tests/src/core2/electorate*.ts @lamontaes
-/src/core2/legislative-district-results.ts @lamontaes
-/tests/src/core2/legislative-district-results.ts @lamontaes
 /src/core2/race-places.ts @lamontaes
 /tests/src/core2/race-places.ts @lamontaes
 /src/core2/place-leans.ts @lamontaes
@@ -250,7 +248,6 @@
 /tests/src/core2/held-over-seat.test.ts @lamontaes
 /tests/src/core2/interest-groups.test.ts @lamontaes
 /tests/src/core2/law-wiring-civic-web.test.ts @lamontaes
-/tests/src/core2/legislative-district-results.test.ts @lamontaes
 /tests/src/core2/legislature.test.ts @lamontaes
 /tests/src/core2/life-changes-told.test.ts @lamontaes
 /tests/src/core2/meetings-views.test.ts @lamontaes
@@ -457,7 +454,6 @@
 /tests/src/core2/official-pay-return.test.ts @lamontaes
 /tests/src/core2/official-salary-law.test.ts @lamontaes
 /tests/src/core2/official-salary-statewide.test.ts @lamontaes
-/tests/src/core2/official-salary-table.test.ts @lamontaes
 /tests/src/core2/officials.test.ts @lamontaes
 /tests/src/core2/recall-for-cause.test.ts @lamontaes
 /tests/src/core2/seat-winner-day.test.ts @lamontaes

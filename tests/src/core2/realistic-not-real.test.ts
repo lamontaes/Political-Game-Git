@@ -17,7 +17,6 @@
  */
 import { worldOffsetUnit } from "../../../src/core2/world-draw";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
@@ -44,10 +43,12 @@ import {
 import debtData from "../../../src/core2/data/budgets/federal-debt.json" with { type: "json" };
 import { WORLD_FEDERAL_DEBT } from "../../../src/core2/budget-world-base";
 import { worldFederalRevenueMinor } from "../../../src/core2/modules/budgets";
+import { stateStake } from "../../../src/core2/budget-stakes";
+import { allCountryStates } from "../../../src/core2/macro-reads";
 import {
-  publishedStateStake,
-  stateStake,
-} from "../../../src/core2/budget-stakes";
+  countryPeople,
+  type CountryState,
+} from "../../../src/core2/country-model";
 import { serviceChargeShares } from "../../../src/core2/budgets-service-charges";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { partyName } from "../../../src/core2/appointments";
@@ -78,19 +79,15 @@ import { hudRentRowFor } from "../../../src/core2/hud-rents";
 import {
   dollarsOfPayHours,
   worldEmploymentFactor,
+  worldOpeningScale,
 } from "../../../src/core2/world-opening-scale";
 import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 import { pastPriceRatio } from "../../../src/core2/housing-price-path";
 import { housingMacroParameter } from "../../../src/core2/modules/housing";
 import { publishedHomePriceRatio } from "../../../scripts/research/home-price-fit";
-import {
-  worldRateFactor,
-  type BaseRateTable,
-} from "../../../src/core2/world-base-rates";
-import unitPriceData from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
+import unitPriceData from "../../../src/core2/data/campaigns/unit-prices.json" with { type: "json" };
 import {
   CAMPAIGNS_MODULE_ID,
-  publishedUnitPrice,
   unitPrice,
 } from "../../../src/core2/modules/campaigns";
 import { schoolsAttended } from "../../../src/core2/past";
@@ -100,9 +97,14 @@ import {
   supportShare,
 } from "../../../src/core2/campaign-views";
 import supportData from "../../../data/research/campaigns/policy-support-2026.json" with { type: "json" };
-import electoralCorpus from "../../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import {
+  centuryStateShare,
+  centuryStateVote,
+} from "../../../src/core2/electorate-century";
+import {
+  choosesPresident,
   citizenShareOf,
+  congressStateKeys,
   stateRightShare,
   stateTwoPartyVotes,
 } from "../../../src/core2/electorate-places";
@@ -496,37 +498,6 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     );
   });
 
-  it("each world's moving table differs from the published one and from the other world (audit rows 32 to 36; college going comes from each graduate's own pull, college-from-causes.test.ts)", () => {
-    const tables: BaseRateTable[] = ["movers"];
-    for (const table of tables) {
-      const fa = worldRateFactor(coreAPI(a).state.seed, table);
-      const fb = worldRateFactor(coreAPI(b).state.seed, table);
-      expect(fa, `${where} ${table}`).not.toBe(1);
-      expect(fa, `${where} ${table}`).not.toBe(fb);
-    }
-  });
-
-  it("every play reader of those tables reads the world's factor", () => {
-    for (const file of [
-      // counted-moves.ts reads no ACS mover table since Pins family 29: its
-      // rates are the country tier's, its arrivals from abroad the tier's month.
-      // modules/moves.ts reads no world factor since F5 (Dec 7, 2026): a
-      // move's rate is its life stage's, the world draw retired.
-    ])
-      expect(
-        readFileSync(
-          new URL(
-            `./${file}`,
-            new URL(
-              "../../../src/core2/realistic-not-real.test.ts",
-              import.meta.url,
-            ).href,
-          ),
-          "utf8",
-        ),
-        file,
-      ).toContain("worldRateFactor(");
-  });
   it("household money: opening cash, living costs and goods, Social Security, the town bank, private schools (audit rows 14 to 18)", () => {
     // Row 14: a family's balance is the share a family at its standing
     // against this world's own average pay keeps, so the same pay stands
@@ -624,38 +595,20 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       apiB = coreAPI(b);
     // Row 26 (outlets per state) is gone: a town's outlets are made by its
     // own market (press worldOutletCounts), with no published count to differ from.
-    // Row 27: every price the market sets; what the Postal Service or a law sets stays as published.
-    const marketA: number[] = [],
-      marketB: number[] = [];
-    for (const [kind, row] of Object.entries(
-      (
-        unitPriceData as unknown as {
-          prices: Record<string, { setByLaw?: boolean }>;
-        }
-      ).prices,
-    ))
-      if (row.setByLaw) {
-        expect(unitPrice(apiA, kind), `${where} ${kind}`).toBe(
-          publishedUnitPrice(kind),
+    // Row 27: every unit price is its hours of the world's own opening pay,
+    // so two worlds price each unit in the ratio of their pay (to the cent).
+    const payA = worldOpeningScale(a.seed, a.startedAt).hourlyEarnings,
+      payB = worldOpeningScale(b.seed, b.startedAt).hourlyEarnings;
+    for (const [kind, row] of Object.entries(unitPriceData.prices)) {
+      for (const [api, pay] of [
+        [apiA, payA],
+        [apiB, payB],
+      ] as const)
+        expect(unitPrice(api, kind), `${where} price of ${kind}`).toBe(
+          Math.max(1, Math.round(row.value * pay * 100)),
         );
-        expect(unitPrice(apiB, kind), `${where} ${kind}`).toBe(
-          publishedUnitPrice(kind),
-        );
-      } else {
-        expect(
-          unitPrice(apiA, kind),
-          `${where} price of ${kind}: published`,
-        ).not.toBe(publishedUnitPrice(kind));
-        marketA.push(unitPrice(apiA, kind));
-        marketB.push(unitPrice(apiB, kind));
-      }
-    // A price rounds to the cent, so two worlds can share one small price
-    // (Branchville, Virginia, seed 709839a49d0953f4: a 16-cent mailer in both
-    // against 20 published); the market's prices differ as a whole.
-    expect(marketA.length, `${where} market prices`).toBeGreaterThan(0);
-    expect(marketA.join(), `${where} market prices: other world`).not.toBe(
-      marketB.join(),
-    );
+    }
+    expect(payA, `${where}: the two worlds' pay`).not.toBe(payB);
   });
   it("the federal debt, its holders, the payees' and charges' mixes and the states' federal stakes (audit rows 51 and 52)", () => {
     // What each holder held at the opening: its balance less what it lent since.
@@ -699,26 +652,56 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       cb = charges(b);
     for (const [id, share] of ca)
       if (cb.has(id)) expect(share, `${where} ${id}`).not.toBe(cb.get(id));
-    // The state's stake in each federal line it has one in.
+    // The state's stake in each federal line is its world's own: the count
+    // the line follows (its people 65 and over, its government jobs) per
+    // resident over the nation's, read from the country tier's states. No
+    // published stake is read; where the world's make-up differs, so do the
+    // two worlds' stakes.
     const stateKey = lawChain(coreAPI(a)).stateKey;
+    const over65 = (state: CountryState) =>
+      state.cells
+        .filter((cell) => cell.band === 3)
+        .reduce((n, cell) => n + cell.people, 0);
+    const government = (state: CountryState) =>
+      state.sectors.find((row) => row.sector === "government")?.jobs ?? 0;
+    const fromWorld = (
+      core: CoreState,
+      count: (state: CountryState) => number,
+    ) => {
+      const states = allCountryStates(coreAPI(core));
+      const own = states.find((state) => state.key === stateKey);
+      if (!own) return 1;
+      const nation =
+        states.reduce((n, state) => n + count(state), 0) /
+        states.reduce((n, state) => n + countryPeople(state), 0);
+      return count(own) / countryPeople(own) / nation;
+    };
     let stakes = 0;
-    for (const line of [
-      "nationalDefense",
-      "health",
-      "socialSecurity",
-      "medicare",
-      "transportation",
-    ]) {
+    for (const [line, count] of [
+      ["socialSecurity", over65],
+      ["medicare", over65],
+      ["nationalDefense", government],
+    ] as const) {
       const q = `budget-line:${line}`;
-      const real = publishedStateStake(stateKey, q);
-      if (real === 1) continue;
-      stakes += 1;
       const sa = stateStake(coreAPI(a), stateKey, q);
-      expect(sa, `${where} ${stateKey} ${q}`).not.toBe(real);
+      expect(sa, `${where} ${stateKey} ${q}`).toBeCloseTo(
+        fromWorld(a, count),
+        9,
+      );
+      expect(
+        stateStake(coreAPI(b), stateKey, q),
+        `${where} ${stateKey} ${q}`,
+      ).toBeCloseTo(fromWorld(b, count), 9);
+      if (Math.abs(sa - 1) < 1e-9) continue;
+      stakes += 1;
       expect(sa, `${where} ${stateKey} ${q}`).not.toBe(
         stateStake(coreAPI(b), stateKey, q),
       );
     }
+    expect(
+      stakes,
+      `${where} ${stateKey}: a stake its world sets apart from the nation`,
+    ).toBeGreaterThan(0);
     process.stdout.write(
       `TREASURY ${where}: ${da.size} debt holders, ${ca.size} charge shares, ${stakes} stakes\n`,
     );
@@ -855,30 +838,31 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     );
   });
 
-  it("the 2024 vote by state and county, its turnout, the town's citizen share and the contested map (audit row 42)", () => {
-    const states = (
-      electoralCorpus as unknown as {
-        presidentialByState: {
-          stateUsps: string;
-          totalsByParty: Record<string, number>;
-        }[];
-      }
-    ).presidentialByState;
+  it("the vote by state and county, its turnout, the town's citizen share and the contested map (audit row 42)", () => {
+    // No published vote is read (owner, Dec 7, 2026: "no real figures in my
+    // game"): each state's county places stand where the century's last count
+    // left the state and cast its count's votes, so the state's share and
+    // votes are the century's, and two worlds' centuries differ.
+    const states = congressStateKeys().filter(choosesPresident);
     expect(states.length, where).toBeGreaterThan(0);
-    for (const { stateUsps: usps, totalsByParty } of states) {
-      const dem = totalsByParty.democratic ?? 0,
-        rep = totalsByParty.republican ?? 0;
+    for (const stateKey of states) {
+      const usps = stateKey.slice(3);
       const shareA = stateRightShare(usps, a.seed)!,
         shareB = stateRightShare(usps, b.seed)!;
-      expect(shareA, `${where} row 42 ${usps} share`).not.toBeCloseTo(
-        rep / (dem + rep),
-        6,
+      expect(shareA, `${where} row 42 ${usps} share`).toBeCloseTo(
+        centuryStateShare(a.seed, usps)!,
+        9,
       );
       expect(shareA, `${where} row 42 ${usps} share`).not.toBe(shareB);
+      const votesA = stateTwoPartyVotes(usps, a.seed);
+      const counted = centuryStateVote(a.seed, stateKey)!.votes;
       expect(
-        stateTwoPartyVotes(usps, a.seed),
-        `${where} row 42 ${usps} votes`,
-      ).not.toBe(stateTwoPartyVotes(usps, b.seed));
+        Math.abs(votesA - counted) / counted,
+        `${where} row 42 ${usps} votes ${votesA} against the century's ${counted}`,
+      ).toBeLessThan(1e-9);
+      expect(votesA, `${where} row 42 ${usps} votes`).not.toBe(
+        stateTwoPartyVotes(usps, b.seed),
+      );
     }
     const usps = lawChain(coreAPI(a)).stateKey.slice(3);
     const placeKey = a.placeMetadata.placeKey as string | undefined;
@@ -888,8 +872,8 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       expect(citizensA, `${where} row 42 citizens`).not.toBe(
         citizenShareOf(placeKey, usps, b.seed),
       );
-    // The campaigns engine's starting town lean: the House district's 2024
-    // vote as each world's swing moved it.
+    // The campaigns engine's starting town lean: where each world's century
+    // left the town's House district.
     const townLean = (core: CoreState) =>
       (
         coreAPI(core)
@@ -908,7 +892,7 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
         .join(" ");
     expect(map(a.seed), `${where} row 42 contested map`).not.toBe(map(b.seed));
     process.stdout.write(
-      `VOTE-2024 ${where}: town lean ${leanA?.toFixed(4)} and ${leanB?.toFixed(4)}; ${usps} opens at ${stateRightShare(usps, a.seed)?.toFixed(4)} and ${stateRightShare(usps, b.seed)?.toFixed(4)} Republican; contested ${contestedStates2024(
+      `VOTE ${where}: town lean ${leanA?.toFixed(4)} and ${leanB?.toFixed(4)}; ${usps} opens at ${stateRightShare(usps, a.seed)?.toFixed(4)} and ${stateRightShare(usps, b.seed)?.toFixed(4)} Republican; contested ${contestedStates2024(
         a.seed,
       )
         .map((s) => s.usps)

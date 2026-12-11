@@ -84,16 +84,13 @@ import {
 } from "../laws-in-force";
 import {
   countedParts,
-  ensureKeptOff,
-  keptOffOf,
+  keepRollShare,
+  rollShareOf,
   addressKeyOf,
   onTheList,
   registrationRow,
   reviewRegistrations,
-  waitAnchor,
-  daysSince,
   type RegistrationDeps,
-  type RollEntry,
 } from "../electorate-registration";
 import { departureRateFor, withinCountyRateFor } from "./moves";
 import { dwellingMovedIn } from "./housing";
@@ -265,9 +262,7 @@ import {
   statePlaces,
   worldRoster,
   type ElectoratePlace,
-  cpsAgeBand,
-  cpsRegistered,
-  cpsTurnout,
+  worldTurnout,
 } from "../electorate-places";
 import {
   appealOfShare,
@@ -2293,10 +2288,11 @@ export function turnoutReasons(
 
 /**
  * A counted adult's habit: the same rule a named voter's own record feeds
- * (`habitOf`), given the record people like them have: their state's CPS
- * citizen turnout in November 2024 at their age band, over the November
- * elections their adult years held. It is their history before the start,
- * what they did then, not a figure the count is held to.
+ * (`habitOf`), given the record people like them have: their state's turnout
+ * as this world's century from 1925 left it (`worldTurnout`), over the
+ * November elections their adult years held, so the old carry more habit than
+ * the young. It is their history before the start, what they did then, not a
+ * figure the count is held to.
  */
 export function countedHabit(
   api: CoreAPI,
@@ -2305,11 +2301,7 @@ export function countedHabit(
 ): number {
   if (!voter.birthDate) return 0;
   const age = ageOnElection(voter.birthDate, date);
-  const rate = cpsTurnout(
-    town(api).stateKey.slice(3),
-    cpsAgeBand(age),
-  )?.turnout;
-  if (rate === undefined) return 0;
+  const rate = worldTurnout(api.state.seed, town(api).stateKey.slice(3));
   const elections = Math.max(
     0,
     Math.floor(
@@ -2334,8 +2326,8 @@ export interface TurnoutDecision extends TurnoutParts {
   readonly votes: boolean;
   /** The share of the voter's people on the rolls for the election (1 or 0 for a named person). */
   readonly registered: number;
-  /** The survey's registered share of citizens like them, which their propensity on the rolls is divided by. */
-  readonly surveyRegistered: number;
+  /** Their state's share of citizens on the rolls in this world, which their propensity on the rolls is divided by. */
+  readonly worldRegistered: number;
   /** The share of them who registered at the polls and voted. */
   readonly atPolls: number;
   /** The share of them who would have voted and were turned away for not being on the rolls. */
@@ -2433,13 +2425,13 @@ function decideTurnout(
       : null;
   // Registration: the turnout calibration is of the whole population, the
   // unregistered among it, so a voter on the rolls turns out at their
-  // propensity over the survey's registered share of people like them, and
+  // propensity over the town's own share on the rolls (`rollShareOf`), and
   // one not on them (an old address, never registered, after the deadline)
   // only where the state registers people at the polls, at a cost.
   const reg = registrationReading(api, voter, input.date, duty);
   const webFactor = web ? web.factor : 1;
   const base = Math.min(1, propensityOf(parts) * webFactor);
-  const onRolls = Math.min(1, base / Math.max(0.01, reg.surveyShare));
+  const onRolls = Math.min(1, base / Math.max(0.01, reg.worldShare));
   const atPolls = reg.sameDay
     ? Math.min(
         1,
@@ -2495,7 +2487,7 @@ function decideTurnout(
     propensity,
     votes,
     registered: reg.share,
-    surveyRegistered: reg.surveyShare,
+    worldRegistered: reg.worldShare,
     atPolls: named ? registeredAtPolls : (1 - reg.share) * atPolls,
     turnedAway: named
       ? turnedAway
@@ -2531,9 +2523,9 @@ export function fileStandingCandidates(api: CoreAPI, contestId: string): void {
 /** A contest's right two-party share: its places' votes-weighted lean, the town's own where none is counted. */
 export function contestRightShare(api: CoreAPI, contest: ContestRow): number {
   const { places } = basePlaces(api, contest);
-  const votes = places.reduce((s, p) => s + p.votes2024, 0);
+  const votes = places.reduce((s, p) => s + p.votes, 0);
   return votes
-    ? places.reduce((s, p) => s + p.votes2024 * p.rightShare, 0) / votes
+    ? places.reduce((s, p) => s + p.votes * p.rightShare, 0) / votes
     : (1 + townLean(api)) / 2;
 }
 
@@ -3556,58 +3548,12 @@ function registrationDeps(api: CoreAPI): RegistrationDeps {
   };
 }
 
-/** The opening roll's people, for the part of each age band that keeps off the rolls. */
-function registrationRoll(api: CoreAPI): readonly RollEntry[] {
-  const date = api.state.date;
-  const adultAge = api.parameter("votingAge");
-  const automatic = automaticRegistrationInForce(api);
-  const deadlineDays = campaignParameter("registrationDeadlineDays");
-  const { townPlaceId } = town(api);
-  const named = townAdults(api).map((person): RollEntry => {
-    const { anchor, grown } = waitAnchor(api, person);
-    const age = ageOn(person, date);
-    return {
-      age,
-      weight: 1,
-      inputs: {
-        duty: turnoutReasons(api, person, undefined, 0, true).duty,
-        yearsInPlace: Math.floor(daysSince(anchor, date) / 365),
-        yearsAdult: Math.floor(daysSince(grown, date) / 365),
-        moveRate: 0,
-        automatic,
-        deadlineDays,
-      },
-    };
-  });
-  const scale = countedScale(api);
-  const counted = countedVoters(api)
-    .filter((v) => v.placeId === townPlaceId && ageOn(v, date) >= adultAge)
-    .map((v): RollEntry => {
-      const age = ageOn(v, date);
-      return {
-        age,
-        weight: v.weight * scale,
-        inputs: {
-          duty: turnoutReasons(api, v, v.weeklyMinutes, 0, true).duty,
-          yearsInPlace: v.yearsInPlace,
-          yearsAdult: age - adultAge,
-          moveRate:
-            departureRateFor(townPlaceId, age) +
-            withinCountyRateFor(townPlaceId, age),
-          automatic,
-          deadlineDays,
-        },
-      };
-    });
-  return [...named, ...counted];
-}
-
 /** The registration records, found at the opening and brought up to the day. */
 function registrations(api: CoreAPI): RegistrationDeps {
   const deps = registrationDeps(api);
-  ensureKeptOff(deps, () => registrationRoll(api));
   reviewRegistrations(deps);
   assignPrecincts(api);
+  if (rollShareOf(deps) === null) keepRollShare(deps, rollShareNow(api, deps));
   return deps;
 }
 
@@ -3635,7 +3581,11 @@ export function reviewVoterRegistrations(api: CoreAPI): RegistrationDeps {
  * by their record, a counted record by the same rule at its weight.
  */
 export function registeredShareOfRoll(api: CoreAPI): number {
-  registrations(api);
+  return rollShareNow(api, registrations(api));
+}
+
+/** The share of the town's adult citizens on the rolls today, from records already brought up to the day. */
+function rollShareNow(api: CoreAPI, deps: RegistrationDeps): number {
   const date = api.state.date;
   const counted = new Map(countedVoters(api).map((c) => [c.id, c]));
   let people = 0,
@@ -3643,7 +3593,7 @@ export function registeredShareOfRoll(api: CoreAPI): number {
   for (const v of electorateRoll(api)) {
     const voter = api.state.people.get(v.id) ?? counted.get(v.id)!;
     const { duty } = turnoutReasons(api, voter, v.weeklyMinutes, 0, true);
-    const reading = registrationReading(api, voter, date, duty);
+    const reading = readingOf(api, deps, voter, date, duty);
     people += v.count;
     registered += v.count * reading.share;
   }
@@ -3676,8 +3626,8 @@ interface RegistrationReading {
   readonly share: number;
   /** Why a named person is not on the rolls. */
   readonly why: "on" | "old-address" | "not-registered" | "after-deadline";
-  /** The survey's registered share of citizens like them (the turnout calibration's), 0 to 1. */
-  readonly surveyShare: number;
+  /** The share of the town's citizens the opening roll had on the rolls (`rollShareOf`), 0 to 1. */
+  readonly worldShare: number;
   readonly sameDay: boolean;
 }
 
@@ -3688,7 +3638,17 @@ function registrationReading(
   date: string,
   duty: number,
 ): RegistrationReading {
-  const deps = registrations(api);
+  return readingOf(api, registrations(api), voter, date, duty);
+}
+
+/** The same reading, from records already brought up to the day. */
+function readingOf(
+  api: CoreAPI,
+  deps: RegistrationDeps,
+  voter: Readonly<Pick<PersonState, "id" | "traits">>,
+  date: string,
+  duty: number,
+): RegistrationReading {
   const sameDay = sameDayRegistrationInForce(api);
   const deadlineDays = sameDay
     ? 0
@@ -3697,13 +3657,11 @@ function registrationReading(
   const birthDate =
     (voter as { birthDate?: string }).birthDate ?? person?.birthDate;
   const age = birthDate ? ageOn({ birthDate }, date) : 40;
-  const usps = deps.usps;
-  const rate =
-    cpsRegistered(usps, cpsAgeBand(age)) ?? cpsRegistered(usps) ?? 0.7;
+  const rate = rollShareOf(deps) ?? 1;
   if (person) {
     const deadline = sameDay ? null : addDays(makeIsoDate(date), -deadlineDays);
     const why = onTheList(deps, person, deadline);
-    return { share: why === "on" ? 1 : 0, why, surveyShare: rate, sameDay };
+    return { share: why === "on" ? 1 : 0, why, worldShare: rate, sameDay };
   }
   const counted = voter as {
     readonly weight?: number;
@@ -3721,8 +3679,8 @@ function registrationReading(
     automatic: automaticRegistrationInForce(api),
     deadlineDays,
   });
-  const share = Math.min(1, Math.max(0, (1 - keptOffOf(deps, age)) * a + b));
-  return { share, why: "on", surveyShare: rate, sameDay };
+  const share = Math.min(1, Math.max(0, a + b));
+  return { share, why: "on", worldShare: rate, sameDay };
 }
 
 /**
@@ -3844,7 +3802,6 @@ export function registerToVote(api: CoreAPI, personId: string): boolean {
     how: "by-the-player",
     staleSince: null,
     lastAddress: key,
-    willing: true,
   } as unknown as ModuleRow);
   return true;
 }
@@ -4862,7 +4819,7 @@ function racePlaces(
             name: "the rest of the town",
             eligible: rest,
             rightShare: (1 + townLean(api)) / 2,
-            votes2024: 0,
+            votes: 0,
             source: `The town's population (${String(api.state.placeMetadata.referencePopulation)}) past its named and counted residents, at their adult and citizen shares`,
             inTown: true,
             local: true,
@@ -4908,7 +4865,7 @@ function publicReasons(
   const key = `${api.state.date}|${contest.id}|${filings.map((f) => f.id).join(",")}`;
   if (byKey.has(key)) return byKey.get(key)!;
   const { places } = basePlaces(api, contest);
-  const votes = places.reduce((s, p) => s + p.votes2024, 0);
+  const votes = places.reduce((s, p) => s + p.votes, 0);
   const right = contestRightShare(api, contest);
   const seat = contest.incumbentTermId
     ? (termById(api, contest.incumbentTermId) as unknown as TermRow | undefined)
@@ -6576,9 +6533,9 @@ export function electoralCollege(
             statePlaces(key.slice(3), api.state.seed),
           )
         : [];
-    const votes = places.reduce((s, b) => s + b.votes2024, 0);
+    const votes = places.reduce((s, b) => s + b.votes, 0);
     const lean = votes
-      ? places.reduce((s, b) => s + b.votes2024 * b.rightShare, 0) / votes
+      ? places.reduce((s, b) => s + b.votes * b.rightShare, 0) / votes
       : 0.5;
     const field = town?.inputs.length
       ? town.inputs
@@ -7103,9 +7060,8 @@ function worldRacePlaces(api: CoreAPI, race: Race): readonly ElectoratePlace[] {
   if (race.office === "us-house") {
     const place = housePlace(usps, race.code, api.state.seed);
     if (place) return [place];
-    // A delegate's seat with no House vote on record (a territory): the
-    // place at its 2024 delegate race's lean, sized by the votes it cast.
-    const delegate = statePlaces(usps, api.state.seed, 1)[0];
+    // A delegate's seat the century does not count: the whole territory.
+    const delegate = statePlaces(usps, api.state.seed)[0];
     return delegate ? [delegate] : [];
   }
   // A seat the whole state elects (a senator, a governor, an attorney
@@ -7387,9 +7343,9 @@ function decide(
   // Each place at the lean the world keeps for it: its own last result carried forward.
   const places = keptPlaces(api, race.usps, worldRacePlaces(api, race));
   const date = api.state.date;
-  const votesAt2024 = places.reduce((s, b) => s + b.votes2024, 0);
+  const votesAt2024 = places.reduce((s, b) => s + b.votes, 0);
   const lean = votesAt2024
-    ? places.reduce((s, b) => s + b.votes2024 * b.rightShare, 0) / votesAt2024
+    ? places.reduce((s, b) => s + b.votes * b.rightShare, 0) / votesAt2024
     : (places[0]?.rightShare ??
       0.5 + side * campaignParameter("legislativeSeatMargin"));
   const cycle = electionCycle(date);

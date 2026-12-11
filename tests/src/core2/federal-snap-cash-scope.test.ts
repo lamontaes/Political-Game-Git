@@ -74,13 +74,11 @@ it(`SNAP conditions do not end unrelated cash assistance: ${place.name}, replay 
     const workSelector = reach.policies[question].people as PeopleSelector;
     const openingFacts = townFacts(api, chain.townPlaceId);
     const openingWork = new Set(
-      selectResidents(openingFacts, workSelector, chain.stateKey).map(
-        (r) => r.id,
-      ),
+      selectResidents(openingFacts, workSelector).map((r) => r.id),
     );
     let fixturePersonId: string | undefined;
     const openingCandidates = new Set(
-      selectResidents(openingFacts, cashSelector, chain.stateKey)
+      selectResidents(openingFacts, cashSelector)
         .filter((r) => openingWork.has(r.id))
         .map((r) => r.id),
     );
@@ -166,11 +164,7 @@ it(`SNAP conditions do not end unrelated cash assistance: ${place.name}, replay 
     // Fund a positive cash program above the actual adopted line, including
     // worlds whose opening law has already cut that line below its base.
     const grantFacts = townFacts(api, chain.townPlaceId);
-    const grantHeads = selectResidents(
-      grantFacts,
-      cashSelector,
-      chain.stateKey,
-    );
+    const grantHeads = selectResidents(grantFacts, cashSelector);
     const share = townShare(api, government);
     expect(share).toBeGreaterThan(0);
     // In a tiny place the state's share of $10 million can round below one
@@ -193,7 +187,6 @@ it(`SNAP conditions do not end unrelated cash assistance: ${place.name}, replay 
         heads: selectResidents(
           townFacts(api, chain.townPlaceId),
           reach.budgetLines.welfareAndMedicaid.people as PeopleSelector,
-          chain.stateKey,
         ).length,
       }),
     );
@@ -230,13 +223,11 @@ it(`SNAP conditions do not end unrelated cash assistance: ${place.name}, replay 
       selectResidents(
         facts,
         reach.policies[question].people as PeopleSelector,
-        chain.stateKey,
       ).map((r) => r.id),
     );
     const cashHeads = selectResidents(
       facts,
       reach.budgetLines.welfareAndMedicaid.people as PeopleSelector,
-      chain.stateKey,
     );
     // A controlled three-month history, not fabricated payment receipts.
     for (const head of cashHeads)

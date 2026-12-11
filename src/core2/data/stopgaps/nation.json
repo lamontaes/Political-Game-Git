@@ -158,10 +158,10 @@
     "file": "src/core2/country-model.ts",
     "line": 1,
     "whatItFakes": "The nation's spending beyond the benefits the cells receive (its own purchases, aid to the states, interest) is one figure fitted so the federal books balance on day one, which then follows prices and sales. No budget is adopted and no deficit is run at the opening.",
-    "why": "The federal budget engine in the played world is the town's own chain's; the tier has no federal budget lines by state yet (data/research/federal/federal-spending-by-state-fy2024.json is not read).",
+    "why": "The federal budget engine in the played world is the town's own chain's; the tier has no federal budget lines by state yet.",
     "addedBy": "Fable",
     "addedAt": "2026-11-10",
-    "replacement": "Resolved (pool item core-country-tier-federal-budget-reaches-the-states, Nov 11, 2026): the fitted figure is deleted. The tier's federal ledger reads the federal budget in force line by line (federalSpendingReader in src/core2/country-law.ts), each line shared among the states by population times the world's stake in it (data/research/federal/federal-spending-by-state-fy2024.json) and sent where it pays (src/core2/data/country/federal-lines.json): household lines scale the cells' benefits, purchase lines are bought from the state's sectors, interest and aid abroad leave the cells. The nation now runs the deficit its budget gives. Shown in tests/golden-path/federal-dollar.node-test.ts.",
+    "replacement": "Resolved (pool item core-country-tier-federal-budget-reaches-the-states, Nov 11, 2026): the fitted figure is deleted. The tier's federal ledger reads the federal budget in force line by line (federalSpendingReader in src/core2/country-law.ts), each line shared among the states by population times the world's stake in it (Dec 9: the tier's own people and jobs, src/core2/data/country/federal-stakes.json; the FY2024 spending table is deleted) and sent where it pays (src/core2/data/country/federal-lines.json): household lines scale the cells' benefits, purchase lines are bought from the state's sectors, interest and aid abroad leave the cells. The nation now runs the deficit its budget gives. Shown in tests/golden-path/federal-dollar.node-test.ts.",
     "status": "resolved"
   },
   {

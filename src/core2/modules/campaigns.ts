@@ -41,7 +41,7 @@ import {
   termOfLean,
 } from "../trait-decisions";
 import { campaignDayOpen, takeCampaignDayChoice } from "../campaign-day";
-import unitPrices from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
+import unitPrices from "../data/campaigns/unit-prices.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import type {
   CoreAPI,
@@ -62,7 +62,7 @@ import {
   daysBetweenText as daysBetween,
 } from "../kernel/dates";
 import { townDistrict } from "./offices";
-import { worldLevel } from "../world-draw";
+import { dollarsOfPayHours } from "../world-opening-scale";
 import { basePlaces, wideElectorate } from "../race-places";
 import { logistic } from "../kernel/deterministic-math";
 import { OPENING_CARRY } from "../turnout";
@@ -2088,42 +2088,24 @@ function outsideSeller(api: CoreAPI): string {
   return account.id;
 }
 
-function priceRow(kind: string) {
-  const row = (
-    unitPrices as unknown as {
-      prices: Record<string, { priceMinorUnits: number; setByLaw?: boolean }>;
-    }
-  ).prices[kind];
-  if (!row) throw new Error(`No campaign unit price: ${kind}`);
-  return row;
-}
-
-/** A unit price as the campaign price research published it, in minor units: calibration for the world's draw and its checks, never read by play. */
-export function publishedUnitPrice(kind: string): number {
-  return priceRow(kind).priceMinorUnits;
-}
-
 /**
- * A unit price in this world, in minor units: the published market price
- * moved by the world's own draw (owner, Oct 27: realistic, not real), never
- * below one cent. A price the Postal Service or a law sets (postage, a
- * filing fee) stays as published.
+ * A unit price in this world, in minor units: the unit's hours of the world's
+ * own average pay at its opening (`src/core2/data/campaigns/unit-prices.json`; owner,
+ * Dec 7, 2026: "Every number comes from the world's own simulation"), never
+ * below one cent.
  */
 export function unitPrice(api: CoreAPI, kind: string): number {
-  const row = priceRow(kind);
-  return row.setByLaw
-    ? row.priceMinorUnits
-    : Math.max(
-        1,
-        Math.round(
-          worldLevel(
-            row.priceMinorUnits,
-            api.state.seed,
-            `campaign-world:price:${kind}`,
-            "campaignWorldUnitPriceSpreadShare",
-          ),
-        ),
-      );
+  const row = (
+    unitPrices.prices as unknown as Readonly<Record<string, { value: number }>>
+  )[kind];
+  if (!row) throw new Error(`No campaign unit price: ${kind}`);
+  return Math.max(
+    1,
+    Math.round(
+      dollarsOfPayHours(row.value, api.state.seed, api.state.startedAt) *
+        api.parameter("minorPerDollar"),
+    ),
+  );
 }
 
 type WorkSchedule = Readonly<{
@@ -3943,7 +3925,7 @@ export function circulatorShift(
     kind: "circulators",
     sellerId,
     amountMinor: total * price,
-    citation: `${total} petition signatures at the campaign-unit-prices petition-signature row`,
+    citation: `${total} petition signatures at the campaign unit price for a petition signature`,
   });
   signOutside(api, filingId, got);
   want = total;
@@ -5585,6 +5567,15 @@ function adOutlet(api: CoreAPI) {
   );
 }
 
+/** What reaching one person with an ad costs in this world, in minor units: an hour of the world's own average pay buys `adContactsPerPayHour` contacts. */
+export function adMinorPerContact(api: CoreAPI): number {
+  return (
+    (dollarsOfPayHours(1, api.state.seed, api.state.startedAt) *
+      api.parameter("minorPerDollar")) /
+    campaignParameter("adContactsPerPayHour")
+  );
+}
+
 /**
  * Whom ad time reaches and who sells it: the town's outlet and its
  * followers. Where no press is open there is no outlet to sell ad time and
@@ -5601,9 +5592,7 @@ export function adAudience(
 } | null {
   const outlet = adOutlet(api);
   if (!outlet) return null;
-  const contacts = Math.floor(
-    (amount / 1000) * campaignParameter("adContactsPerThousandMinor"),
-  );
+  const contacts = Math.floor(amount / adMinorPerContact(api));
   const full = outlet.followerIds
     .map((id) => api.state.people.get(id))
     .filter((p): p is PersonState => p !== undefined);
@@ -7474,18 +7463,18 @@ export function sendMail(
   );
   if (pieces <= 0) return [];
   // The printer is paid for the print and the Postal Service, never in town,
-  // for the postage (campaign-unit-prices mailer-print and postage rows).
+  // for the postage (the campaign unit prices for mailer-print and postage).
   spend(api, filingId, {
     kind: "mail",
     sellerId: seller(api, "mail"),
     amountMinor: pieces * printPerPiece,
-    citation: "Mailers at the campaign-unit-prices mailer-print row",
+    citation: "Mailers at the campaign unit price for a printed mailer",
   });
   spend(api, filingId, {
     kind: "mail",
     sellerId: outsideSeller(api),
     amountMinor: pieces * postagePerPiece,
-    citation: "Postage at the campaign-unit-prices postage row",
+    citation: "Postage at the campaign unit price for postage",
   });
   let cursor = campaign.mailCursor ?? 0;
   let counted = 0;
@@ -7546,8 +7535,8 @@ export function rentVenue(
     amountMinor: unitPrice(api, "event-venue"),
     citation:
       purpose === "forum"
-        ? "An evening's venue for a candidate's forum at the campaign-unit-prices event-venue row"
-        : "An evening's venue at the campaign-unit-prices event-venue row",
+        ? "An evening's venue for a candidate's forum at the campaign unit price for an evening's venue"
+        : "An evening's venue at the campaign unit price for an evening's venue",
   });
   return { sellerId, moneyId };
 }

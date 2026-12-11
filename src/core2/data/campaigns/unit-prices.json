@@ -1,0 +1,33 @@
+{
+  "about": "What a campaign pays for one unit of each thing it buys, in hours of the world's own average hourly pay at its opening (owner, Dec 7, 2026: \"no real figures in my game\"). campaigns.ts unitPrice reads these; the world's pay makes the dollars.",
+  "prices": {
+    "mailer-print": {
+      "value": 0.00529,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "unit": "hours of average hourly pay per unit",
+      "citation": "Printing one full-color campaign postcard in a run of a few thousand: about $0.20 a piece (2024 commercial bulk postcard price lists, PsPrint and Vistaprint; midpoint of $0.10 to $0.30). Calibration only (Dec 9, 2026): the published price over BLS CES average hourly earnings in 2026 ($37.81), so the price is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+    },
+    "postage": {
+      "value": 0.0193,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "unit": "hours of average hourly pay per unit",
+      "citation": "Mailing one letter-size piece: the Postal Service's $0.73 stamp (2024). Calibration only (Dec 9, 2026): the published price over BLS CES average hourly earnings in 2026 ($37.81), so the price is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+    },
+    "event-venue": {
+      "value": 7.934,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "unit": "hours of average hourly pay per unit",
+      "citation": "Renting a community hall, restaurant back room or lodge room for an evening: about $300 in small and mid-sized towns (municipal fee schedules and venue listings, 2024; midpoint of $150 to $500). Calibration only (Dec 9, 2026): the published price over BLS CES average hourly earnings in 2026 ($37.81), so the price is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+    },
+    "petition-signature": {
+      "value": 0.2367,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "unit": "hours of average hourly pay per unit",
+      "citation": "What a petition firm's circulators are paid per signature a campaign needs: $8.95 across the 38 statewide measures of 2020 that used paid gatherers (Ballotpedia, 'Ballot measure petition signature costs'). Calibration only (Dec 9, 2026): the published price over BLS CES average hourly earnings in 2026 ($37.81), so the price is this many hours of the world's own average pay at its opening; the game never plays the published dollars."
+    }
+  }
+}

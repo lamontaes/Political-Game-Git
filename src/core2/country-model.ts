@@ -107,8 +107,6 @@ export interface CountryRules {
   abroadChildShare: number;
   abroadShare: readonly number[];
   lowPayOverFloor: number;
-  placeFitPasses: number;
-  placeFitStep: number;
   unemploymentViewMonths: number;
 }
 
@@ -187,8 +185,6 @@ export function countryRules(p: MacroParameter): CountryRules {
       1 - bands("countryAbroadShare").reduce((sum, share) => sum + share, 0),
     abroadShare: bands("countryAbroadShare"),
     lowPayOverFloor: p("countryLowPayOverFloor"),
-    placeFitPasses: p("countryPlaceFitPasses"),
-    placeFitStep: p("countryPlaceFitStep"),
     unemploymentViewMonths: p("countryUnemploymentViewMonths"),
   };
 }
@@ -260,13 +256,9 @@ export interface CountryState {
   /** The share looking for work in each of the last few months, oldest first. */
   unemploymentMonths: number[];
   expectedInflation: number;
-  /** Fitted once at the opening, then fixed: what draws people here beyond pay and work, and what holds its own people. */
-  draw: number;
-  homeTie: number;
-  /** The share of each age band that leaves for another state in a year, at the opening. */
+  /** The share of each age band that would leave for another state in a year were everywhere else to look like home: the world's own moving rule, before the push. */
   leaveYear: number[];
-  arrivalsYear: number;
-  /** People arriving from abroad in a year, for each resident (the survey's rate, at the opening). */
+  /** People arriving from abroad in a year, for each resident (the world's own rate, before any law to admit more). */
   abroadYear: number;
   /** What firms paid out last month that this state's owners receive this month. */
   ownersIncome: number;
@@ -367,8 +359,11 @@ export interface CountryFederalMonth {
 
 /** The law in force, as the month needs it. The module reads the game's law rows; a test passes its own. */
 export interface CountryLaw {
-  /** The federal budget in force, line by line, as it reaches this state, dollars a year. */
-  federalSpendingYear(state: CountryState): readonly CountryFederalLine[];
+  /** The federal budget in force, line by line, as it reaches this state among all the tier's states, dollars a year. */
+  federalSpendingYear(
+    state: CountryState,
+    states: readonly CountryState[],
+  ): readonly CountryFederalLine[];
   /** What is withheld from one worker's year of pay, dollars a year: for the state, and for the nation (income and payroll taxes). */
   withheld(
     state: CountryState,
@@ -406,7 +401,6 @@ export interface CountryStateOpening {
   /** State and local spending, dollars a year. */
   budgetYear: number;
   leaveYear: readonly number[];
-  arrivalsYear: number;
   /** People arriving from abroad in a year, for each resident. */
   abroadYear: number;
 }
@@ -514,10 +508,11 @@ interface Incomes {
 function federalTo(
   law: CountryLaw,
   state: CountryState,
+  states: readonly CountryState[],
   to: CountryFederalDestination,
 ): number {
   let dollars = 0;
-  for (const line of law.federalSpendingYear(state))
+  for (const line of law.federalSpendingYear(state, states))
     if (line.to === to) dollars += line.dollarsYear;
   return dollars;
 }
@@ -526,10 +521,11 @@ function federalTo(
 function federalMonth(
   law: CountryLaw,
   state: CountryState,
+  states: readonly CountryState[],
   transfers: number,
   months: number,
 ): CountryFederalMonth {
-  const lines = law.federalSpendingYear(state);
+  const lines = law.federalSpendingYear(state, states);
   let purchases = 0,
     elsewhere = 0;
   for (const line of lines)
@@ -550,6 +546,7 @@ function federalMonth(
 /** Pay, the taxes the law withholds, and benefits for one state's cells this month. */
 function incomes(
   state: CountryState,
+  states: readonly CountryState[],
   law: CountryLaw,
   prices: number,
   rules: CountryRules,
@@ -564,7 +561,7 @@ function incomes(
   const scale = relative > 0 ? (wageBill * months) / relative : 0;
   const owners = ownersOf(state, rules) || 1;
   // Benefits follow the federal budget's household lines against the opening's.
-  const toHouseholds = federalTo(law, state, "households");
+  const toHouseholds = federalTo(law, state, states, "households");
   const benefits =
     state.federalHouseholdsAtOpening > TINY
       ? toHouseholds / state.federalHouseholdsAtOpening
@@ -649,7 +646,7 @@ function demands(
   rules: CountryRules,
   opening: boolean,
 ): Demands {
-  const got = incomes(state, law, tier.priceIndex, rules);
+  const got = incomes(state, tier.states, law, tier.priceIndex, rules);
   // Households hold back when the share out of work has been rising around them.
   const rising =
     Math.max(0, countryUnemployment(state) - state.unemploymentMonths[0]!) *
@@ -720,7 +717,7 @@ function demands(
   // A sector with no jobs left in the state (a played part has taken them all)
   // sells nothing to the budget: its dollars would pile up as sales no one is
   // there to make, and come back inflated with the part's books.
-  for (const line of law.federalSpendingYear(state))
+  for (const line of law.federalSpendingYear(state, tier.states))
     if (
       line.to !== "households" &&
       line.to !== "elsewhere" &&
@@ -736,7 +733,13 @@ function demands(
     invested,
     publicBudget,
     bySector,
-    federal: federalMonth(law, state, got.transfers, rules.monthsPerYear),
+    federal: federalMonth(
+      law,
+      state,
+      tier.states,
+      got.transfers,
+      rules.monthsPerYear,
+    ),
   };
 }
 
@@ -784,22 +787,21 @@ function offersOf(tier: CountryTier, law: CountryLaw): Offer[] {
 }
 
 interface Flows {
-  arrivals: number[];
   parts: { weights: number[]; total: number; leaving: number[] }[];
 }
 
 /**
- * Who leaves each state this month and where they go. A destination's weight is its size, its
- * draw, and how its pay after tax and prices and its chance of work compare with home. More
- * leave a state the better everywhere else looks from it.
+ * Who leaves each state this month and where they go. A destination's weight is its size and
+ * how its pay after tax and prices and its chance of work compare with home. More leave a state
+ * the better everywhere else looks from it, from the first month: nothing fits a state's
+ * leaving or arrivals to a published count, so a state whose own figures are worse than
+ * elsewhere's loses more of its people from day one.
  */
 function flowsOf(
   tier: CountryTier,
   offers: readonly Offer[],
   rules: CountryRules,
-  fitting: boolean,
 ): Flows {
-  const arrivals = tier.states.map(() => 0);
   const parts = tier.states.map((home, h) => {
     const better = tier.states.map((_, d) =>
       d === h
@@ -810,30 +812,20 @@ function flowsOf(
             (offers[h]!.unemployment - offers[d]!.unemployment) *
             100,
     );
-    const sizes = tier.states.map((dest, d) =>
-      d === h ? 0 : offers[d]!.share * dest.draw,
-    );
+    const sizes = tier.states.map((_, d) => (d === h ? 0 : offers[d]!.share));
     const weights = sizes.map((size, d) => size * Math.exp(better[d]!));
     const total = sum(weights);
     const even = sum(sizes);
     const advantage =
       even > 0 ? sum(sizes.map((size, d) => size * better[d]!)) / even : 0;
-    // While the place constants are being fitted, a state's own people leave at the survey's rate.
-    if (fitting) home.homeTie = Math.exp(-rules.movePushElasticity * advantage);
-    const push = Math.exp(rules.movePushElasticity * advantage) * home.homeTie;
+    const push = Math.exp(rules.movePushElasticity * advantage);
     const leaving = home.cells.map((cell) => {
       const monthly = (home.leaveYear[cell.band]! / rules.monthsPerYear) * push;
       return monthly / (1 + monthly);
     });
-    if (total > 0)
-      home.cells.forEach((cell, index) => {
-        const leavers = cell.people * leaving[index]!;
-        for (let d = 0; d < weights.length; d++)
-          if (weights[d]) arrivals[d]! += (leavers * weights[d]!) / total;
-      });
     return { weights, total, leaving };
   });
-  return { arrivals, parts };
+  return { parts };
 }
 
 /** One state's movers this month by the tier's own rule: the share of each age band that leaves for another state, and where they go. */
@@ -855,7 +847,7 @@ export function countryFlows(
   law: CountryLaw,
   rules: CountryRules,
 ): CountryFlow[] {
-  const { parts } = flowsOf(tier, offersOf(tier, law), rules, false);
+  const { parts } = flowsOf(tier, offersOf(tier, law), rules);
   return tier.states.map((home, h) => {
     const { weights, total, leaving } = parts[h]!;
     const leavingByBand = COUNTRY_AGE_BANDS.map(() => 0);
@@ -892,7 +884,7 @@ function moves(
   law: CountryLaw,
   rules: CountryRules,
 ): { moved: number; left: number[]; arrived: number[] } {
-  const { parts } = flowsOf(tier, offersOf(tier, law), rules, false);
+  const { parts } = flowsOf(tier, offersOf(tier, law), rules);
   const arriving = tier.states.map((state) =>
     state.cells.map(() => ({ people: 0, seekers: 0, cash: 0 })),
   );
@@ -1111,10 +1103,7 @@ export function openCountry(
         () => unemployment,
       ),
       expectedInflation: opening.expectedInflation,
-      draw: 1,
-      homeTie: 1,
       leaveYear: [...row.leaveYear],
-      arrivalsYear: row.arrivalsYear,
       abroadYear: row.abroadYear,
       ownersIncome: 0,
       federalHouseholdsAtOpening: 0,
@@ -1149,7 +1138,12 @@ export function openCountry(
   // The benefits the opening's federal budget pays each state's households: the cells' own
   // benefits are what those lines pay, and follow them from then on.
   for (const state of states)
-    state.federalHouseholdsAtOpening = federalTo(law, state, "households");
+    state.federalHouseholdsAtOpening = federalTo(
+      law,
+      state,
+      states,
+      "households",
+    );
   const tier: CountryTier = {
     id: "country",
     month: 0,
@@ -1171,8 +1165,7 @@ export function openCountry(
  * The opening's books. Each sector's sales and pay fix what its firms pay out; households spend
  * their fifth's share of income and hold its usual cash; what each sector sold beyond what the
  * cells want from it is its other buyers, and what they want beyond what it sold is bought
- * elsewhere from then on; each ledger's unmodeled lines are what balance its budget. Then each
- * state's place constants are fitted once, so that its arrivals at the opening are the survey's.
+ * elsewhere from then on; each ledger's unmodeled lines are what balance its budget.
  */
 function balanceOpening(
   tier: CountryTier,
@@ -1234,21 +1227,6 @@ function balanceOpening(
   tier.openingRealSales = sum(
     tier.states.map((state) => sum(state.sectors.map((row) => row.sales))),
   );
-  const offers = offersOf(tier, law);
-  for (let pass = 0; pass < rules.placeFitPasses; pass++) {
-    const { arrivals } = flowsOf(tier, offers, rules, true);
-    tier.states.forEach((state, index) => {
-      if (arrivals[index]! > 0)
-        state.draw *=
-          (state.arrivalsYear / months / arrivals[index]!) **
-          rules.placeFitStep;
-    });
-    // Only the constants' sizes against each other matter: their mean is kept at one.
-    const mean =
-      sum(tier.states.map((state) => state.draw)) / tier.states.length;
-    for (const state of tier.states) state.draw /= mean;
-  }
-  flowsOf(tier, offers, rules, true);
 }
 
 export interface CountryStep {

@@ -1,9 +1,10 @@
 /**
- * Do people leave at the ACS rates? In a played year of a drawn place, the
- * departures of full people and of counted groups (people leaving the town for
- * another county or state) against what the ACS rate for each resident's age
- * and state adds up to (data/research/migration/mover-rates-acs-2024.json,
- * the table the moves engines read). Pool item SG-P15-moves-weights.
+ * Do people leave at about the world's own rate? In a played year of a drawn
+ * place, the departures of full people and of counted groups (people leaving
+ * the town for another county or state) against what the world's own moving
+ * rule for each resident's age adds up to (world-base-rates.ts, before the
+ * tier's push from the state's own figures and each person's ties and
+ * pushes). Pool item SG-P15-moves-weights.
  * Run: node --import tsx scripts/core2-year/moves-rate-check.ts [seed ...]
  */
 import { randomBytes } from "node:crypto";
@@ -17,20 +18,12 @@ import { countedMoves } from "../../src/core2/modules/counted-moves";
 import { departuresSeen, watchDepartures } from "../../src/core2/modules/moves";
 import { coreAPI } from "../../src/core2/state";
 import { lawChain } from "../../src/core2/modules/laws";
-import rates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
+import {
+  movingBandOf,
+  movingRateOfBand,
+} from "../../src/core2/world-base-rates";
 import { drawPlace } from "./place";
 
-const BANDS = rates.ageBands as readonly string[];
-const bandOf = (age: number) => {
-  if (age < 18) return null;
-  for (const band of BANDS) {
-    if (band.endsWith("+"))
-      return age >= Number(band.slice(0, -1)) ? band : null;
-    const [lo, hi] = band.split("-").map(Number) as [number, number];
-    if (age >= lo && age <= hi) return band;
-  }
-  return null;
-};
 const ageOn = (born: string, date: string) =>
   Number(date.slice(0, 4)) - Number(born.slice(0, 4));
 
@@ -48,14 +41,6 @@ for (const seed of seeds) {
   const api = coreAPI(core);
   watchDepartures(core);
   const state = lawChain(api).stateKey;
-  const byState = (
-    rates.places as unknown as Record<
-      string,
-      { departurePerYearByAge: Record<string, number> }
-    >
-  )[state];
-  const table =
-    byState?.departurePerYearByAge ?? rates.national.departurePerYearByAge;
   const start = core.date;
   const ages: { age: number; weight: number }[] = [];
   for (const person of core.people.values())
@@ -66,10 +51,10 @@ for (const seed of seeds) {
   let expected = 0;
   const bandPeople: Record<string, number> = {};
   for (const { age, weight } of ages) {
-    const band = bandOf(age);
+    const band = movingBandOf(age);
     if (!band) continue;
     bandPeople[band] = (bandPeople[band] ?? 0) + weight;
-    expected += weight * ((table as Record<string, number>)[band] ?? 0);
+    expected += weight * movingRateOfBand("leaving", band);
   }
   advanceCore(core, addDays(makeIsoDate(start), 365));
   const full = departuresSeen(core).reduce(

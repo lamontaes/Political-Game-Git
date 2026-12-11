@@ -99,7 +99,7 @@
 - `src/core2/modules/office-day.ts` → `src/core2/player-stops-v1.ts` [clock-places]
 - `src/core2/modules/office-day.ts` → `src/core2/public-payroll.ts` [jobs-businesses]
 - `src/core2/modules/office-day.ts` → `src/core2/state-item-veto.ts` [bodies]
-- `src/core2/modules/officials.ts` → `src/core2/legislative-district-results.ts` [elections]
+- `src/core2/modules/officials.ts` → the legislative district results reader (deleted Dec 9, 2026) [elections]
 - `src/core2/modules/staff.ts` → `src/core2/campaign-views.ts` [elections]
 - `src/core2/modules/staff.ts` → `src/core2/public-payroll.ts` [jobs-businesses]
 - `src/core2/modules/succession.ts` → `src/core2/board-appointer.ts` [bodies]

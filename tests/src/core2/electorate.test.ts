@@ -1,11 +1,11 @@
 /**
  * The one electorate (owner, Oct 14, 2026): the town's counted residents
  * vote from their own records, and every place outside them is counted on
- * the same engine at a coarser level. The real 2024 figures are inputs and
- * checks, never a second decision path: the counted turnout in a
- * presidential year is checked against the state's CPS citizen turnout, and
- * each drawn state's count against its 2024 presidential share, each within
- * a TUNABLE tolerance (src/core2/data/electorate/parameters.json).
+ * the same engine at a coarser level. The checks are never a second decision
+ * path: the counted turnout in a presidential year is compared with the
+ * state's CPS citizen turnout, and each state's count is checked against
+ * where the century's last presidential count left it, within a TUNABLE
+ * tolerance (src/core2/data/electorate/parameters.json).
  */
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
@@ -32,7 +32,8 @@ import {
   type CountedFieldEntry,
 } from "../../../src/core2/electorate";
 import {
-  cpsTurnout,
+  choosesPresident,
+  worldTurnout,
   stateRightShare,
   statePlaces,
 } from "../../../src/core2/electorate-places";
@@ -129,37 +130,38 @@ describe(`the one electorate (seed ${seed})`, () => {
           name: "town",
           eligible: sample.length,
           rightShare: (1 + lean) / 2,
-          votes2024: 0,
+          votes: 0,
           source: "the town's counted adults",
         },
       ],
       typical,
     );
     const turnout = town.cast / sample.length;
-    const cps = cpsTurnout(usps)!;
+    const century = worldTurnout(api.state.seed, usps);
     const tolerance = electorateParameter("countedTurnoutTolerance");
     console.log(
-      `${where}: counted turnout ${turnout.toFixed(3)} against CPS ${cps.turnout.toFixed(3)} (tolerance ${tolerance})`,
+      `${where}: counted turnout ${turnout.toFixed(3)} against the century's ${century.toFixed(3)} (tolerance ${tolerance})`,
     );
-    // The CPS figure is a comparison, not a target (owner, Nov 8): the turnout is a share of
+    // The century's figure is a comparison, not a target (owner, Nov 8): the turnout is a share of
     // the town's counted adults, and a gap wider than the tolerance is reported without failing.
     expect(turnout, where).toBeGreaterThan(0);
     expect(turnout, where).toBeLessThanOrEqual(1);
-    if (Math.abs(turnout - cps.turnout) >= tolerance)
+    if (Math.abs(turnout - century) >= tolerance)
       console.warn(
-        `TURNOUT WARN ${where}: ${turnout.toFixed(3)} is ${(turnout - cps.turnout).toFixed(3)} from the CPS ${cps.turnout.toFixed(3)} (tolerance ${tolerance})`,
+        `TURNOUT WARN ${where}: ${turnout.toFixed(3)} is ${(turnout - century).toFixed(3)} from the century's ${century.toFixed(3)} (tolerance ${tolerance})`,
       );
   });
 
-  it("every state's count with the opening's inputs lands near its 2024 presidential share", () => {
+  it("every state's count with the opening's inputs lands near its last presidential share in the century", () => {
     const sample = electorateSample(api, PRESIDENTIAL, 0);
     const tolerance = electorateParameter("stateShareTolerance");
-    // Every state and D.C. that cast a 2024 presidential vote: one rule. The
-    // counted split (CTO, Nov 1, 22:10) must leave each one where 2024 put it.
+    // Every state and D.C. that chooses the President: one rule. The counted
+    // split (CTO, Nov 1, 22:10) must leave each one where the century's last
+    // count put it.
     const voting = states
       .map((s) => s.slice(3))
-      .filter((other) => stateRightShare(other, api.state.seed) !== null);
-    expect(voting.length, "states and D.C. with a 2024 vote").toBe(51);
+      .filter((other) => choosesPresident(`US-${other}`));
+    expect(voting.length, "states and D.C. that choose the President").toBe(51);
     for (const other of voting) {
       const counted = countPlaces(
         sample,
@@ -171,7 +173,7 @@ describe(`the one electorate (seed ${seed})`, () => {
       const share = r / (r + d);
       const real = stateRightShare(other, api.state.seed)!;
       process.stdout.write(
-        `${other}: counted R ${share.toFixed(3)} against this world's 2024 ${real.toFixed(3)} (tolerance ${tolerance}, sample from ${where}, seed ${seed})\n`,
+        `${other}: counted R ${share.toFixed(3)} against this world's century ${real.toFixed(3)} (tolerance ${tolerance}, sample from ${where}, seed ${seed})\n`,
       );
       expect(Math.abs(share - real), other).toBeLessThan(tolerance);
     }

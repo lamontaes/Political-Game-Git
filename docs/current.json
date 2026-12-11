@@ -4637,6 +4637,42 @@
       "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
     },
     {
+      "old": "src/core2/data/county-presidential-2024.json",
+      "now": "src/core2/electorate-places.ts statePlaces, housePlace, legislativePlace: the world's own adult citizens, leaning where the century from 1925 left them (src/core2/electorate-century.ts)",
+      "when": "2026-12-09",
+      "why": "No real figures (owner, Dec 7): past election results come from the century's own elections; real tables deleted, not gated."
+    },
+    {
+      "old": "data/research/elections/house-delegates-2024.json",
+      "now": "src/core2/electorate-places.ts statePlaces, housePlace, legislativePlace: the world's own adult citizens, leaning where the century from 1925 left them (src/core2/electorate-century.ts)",
+      "when": "2026-12-09",
+      "why": "No real figures (owner, Dec 7): past election results come from the century's own elections; real tables deleted, not gated."
+    },
+    {
+      "old": "data/research/elections/medsl-2024-legislative-district-results.json",
+      "now": "src/core2/electorate-places.ts statePlaces, housePlace, legislativePlace: the world's own adult citizens, leaning where the century from 1925 left them (src/core2/electorate-century.ts)",
+      "when": "2026-12-09",
+      "why": "No real figures (owner, Dec 7): past election results come from the century's own elections; real tables deleted, not gated."
+    },
+    {
+      "old": "src/core2/legislative-district-results.ts",
+      "now": "nothing stands in its place: it read data/research/elections/medsl-2024-legislative-district-results.json, deleted with it",
+      "when": "2026-12-09",
+      "why": "No real figures (owner, Dec 7): past election results come from the century's own elections; real tables deleted, not gated."
+    },
+    {
+      "old": "data/research/elections/territory-ballots.json",
+      "now": "src/core2/past-elections.ts electorateBallots: a territory's ballots at the turnout of its last delegate race in the century",
+      "when": "2026-12-09",
+      "why": "No real figures (owner, Dec 7): past election results come from the century's own elections; real tables deleted, not gated."
+    },
+    {
+      "old": "data/source/electoral-calibration-2024/",
+      "now": "src/core2/electorate-century.ts: the century's own counts; the calibration it gave is cited in src/core2/data/history/century.json",
+      "when": "2026-12-09",
+      "why": "No real figures (owner, Dec 7): past election results come from the century's own elections; real tables deleted, not gated."
+    },
+    {
       "old": "scripts/sameness/inputs/news-roll-call-six.jsonl",
       "now": "deleted with the news-roll-call kinds; the news address inputs stay in scripts/sameness/news-inputs.ts",
       "when": "2026-12-07",
@@ -4793,10 +4829,82 @@
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
     },
     {
-      "old": "data/research/local-government/council-meeting-intervals.json",
-      "now": "src/core2/office-day-calendar.ts meetingIntervalDays: a body meets more often as the people it serves grow, on one curve (office-day parameters meetingsPerYearAtTenThousand and meetingsPopulationElasticity)",
-      "when": "2026-12-10",
-      "why": "Owner, Dec 7: no real figures in the game. The band medians were real statistics; the curve keeps only how strongly population moves meetings."
+      "old": "data/research/offices/official-salaries-2026.json",
+      "now": "src/core2/data/offices/salary.json: each federal and state office's opening pay in hours of the world's own average pay, read by src/core2/modules/official-pay.ts openingOfficialSalary after the law in force",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/source/official-office-pay/facts.json",
+      "now": "src/core2/data/offices/salary.json (opening pay in hours of the world's own average pay) and the law in force (official-salary:<office>)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/source/official-office-pay/README.md",
+      "now": "src/core2/data/offices/salary.json",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "tests/src/core2/official-salary-table.test.ts",
+      "now": "tests/src/core2/official-salary-statewide.test.ts: every post is paid from its own world's pay",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/local-government/local-office-pay-2026.json",
+      "now": "src/core2/office-day-pay.ts seatPay: a local seat's hours and pay per hour by its body's population, times the world's own average pay (office-day parameters councilSeat*, mayorSeat*, countySeat*)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/campaign-reality/campaign-unit-prices.json",
+      "now": "src/core2/data/campaigns/unit-prices.json: a campaign's unit prices in hours of the world's own average pay, read by src/core2/modules/campaigns.ts unitPrice",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/migration/mover-rates-acs-2024.json",
+      "now": "src/core2/world-base-rates.ts movingRateAt: the world's moving rule by age (data/moves/parameters.json movesLeaving*, movesWithin*), each state's pressure from the country tier's own pay, prices and jobs, and countryAbroadArrivalsPerResidentYear",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "src/core2/data/past/veterans-acs-2024.json",
+      "now": "src/core2/past-work.ts worldEnlistmentPull and worldVeteranShare: who served from the world's own unemployment the year they came of age (data/past/parameters.json pastEnlistment*)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "src/core2/data/world-metrics/poverty-thresholds-2024.json",
+      "now": "src/core2/data/world-metrics/poverty-line.json and src/core2/law-reach/poverty-line.ts povertyThresholdMinor: the official method (a multiple of food spending) at the world's own pay",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/laws/poverty-guidelines-2026.json",
+      "now": "src/core2/law-reach/poverty-line.ts povertyThresholdMinor and povertyLineDollars: the world's own poverty line, which every means test reads",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/federal/federal-spending-by-state-fy2024.json",
+      "now": "src/core2/data/country/federal-stakes.json, read by lineStakes in src/core2/budget-stakes.ts: each state's stake and population from the country tier's own people and jobs",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/source/census-voting-registration",
+      "now": "src/core2/electorate-places.ts worldTurnout and worldRegisteredShare: each state's turnout and share on the rolls from the century's last count",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/money/population-2024.json",
+      "now": "removed; its only reader was scripts/research/federal-spending-by-state.py, deleted with the federal spending table",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7 and Dec 9 (\"Delete the rest\"): no real figures in the game."
     },
     {
       "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
@@ -4809,6 +4917,12 @@
       "now": "src/core2/town-century.ts (bornOtherStateShare) read by src/core2/person-birthplace.ts",
       "when": "2026-12-11",
       "why": "No real figures in play (owner, Dec 7): where a resident was born comes from the world's own century of moves from 1925, not the survey's shares."
+    },
+    {
+      "old": "data/research/local-government/council-meeting-intervals.json",
+      "now": "src/core2/office-day-calendar.ts meetingIntervalDays: a body meets more often as the people it serves grow, on one curve (office-day parameters meetingsPerYearAtTenThousand and meetingsPopulationElasticity)",
+      "when": "2026-12-10",
+      "why": "Owner, Dec 7: no real figures in the game. The band medians were real statistics; the curve keeps only how strongly population moves meetings."
     }
   ]
 }

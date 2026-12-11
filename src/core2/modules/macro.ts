@@ -42,7 +42,6 @@ import {
   startingLawReader,
 } from "../country-law";
 import { BUDGETS_MODULE_ID, budgetsOf, governments } from "./budgets";
-import { stateStake } from "../budgets-treasury";
 import {
   COUNTRY_AGE_BANDS,
   countryFlows,
@@ -326,12 +325,13 @@ function lawNow(
 
 /**
  * The federal budget in force on a day as it reaches each state, line by line: the budget the
- * game's Congress adopted (the budgets engine's rows), shared among the states by population and
- * this world's stake of each state in each line. None where the world keeps no budgets.
+ * game's Congress adopted (the budgets engine's rows), shared among the tier's states by their
+ * people and each state's stake in each line, read from the states' own make-up
+ * (`lineStakes`, budget-stakes.ts). None where the world keeps no budgets.
  */
 function federalOn(api: CoreAPI, date: string) {
   if (!(api.state as CoreState).modules.has(BUDGETS_MODULE_ID))
-    return federalSpendingReader(undefined, () => 1, 1);
+    return federalSpendingReader(undefined, 1);
   const nation = governments(api).find((gov) => gov.level === "federal");
   const budget = nation
     ? budgetsOf(api, nation.id)
@@ -339,11 +339,7 @@ function federalOn(api: CoreAPI, date: string) {
         .sort((a, b) => a.startsOn.localeCompare(b.startsOn))
         .at(-1)
     : undefined;
-  return federalSpendingReader(
-    budget,
-    (stateKey, line) => stateStake(api, stateKey, `budget-line:${line}`),
-    params(api)("minorPerDollar"),
-  );
+  return federalSpendingReader(budget, params(api)("minorPerDollar"));
 }
 
 /**

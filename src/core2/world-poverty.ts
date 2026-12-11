@@ -2,18 +2,20 @@
  * Who is poor, from incomes: every household in a place (the named people's
  * and the counted residents', each counted record standing for its weight)
  * has a yearly cash income (pay, recorded awards and the welfare line's cash
- * assistance) and a Census poverty
- * threshold for its size, its children and its eldest member. A person is
- * poor when their household's income is under its threshold. World-metrics
+ * assistance) and a poverty line for its size, its children and its eldest
+ * member, made the way the official measure is made (three times what it
+ * costs to feed the household) from this world's own pay and prices. A person is
+ * poor when their household's income is under its line. World-metrics
  * records the share monthly; the outcome web reads that record. Unemployment
  * compensation counts as income, as in the Census official measure (money
  * income, which lists unemployment compensation among its sources).
  */
-import thresholds from "./data/world-metrics/poverty-thresholds-2024.json" with { type: "json" };
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
 import { ageOn, type HouseholdKind } from "./counted-groups";
-import { assistanceIncomeByHousehold } from "./modules/laws";
 import {
+  assistanceIncomeByHousehold,
+  povertyChildren,
+  povertyThresholdMinor,
   ssiIncomeByHousehold,
   veteransIncomeByHousehold,
 } from "./modules/laws";
@@ -25,42 +27,6 @@ import { awardYearMinor, jobYearMinor } from "./household-income";
 import { coreAPI } from "./state";
 import { sinceOpeningIndex } from "./tax-index";
 import type { CoreState } from "./types";
-
-const T = thresholds as unknown as {
-  minorPerDollar: number;
-  adultAgeFrom: number;
-  elderAgeFrom: number;
-  onePerson: { under65: number; from65: number };
-  twoPeople: { under65: number[]; from65: number[] };
-  bySize: Record<string, number[]>;
-};
-
-/**
- * The official line, in minor units a year, for a household. The table is
- * written in its source year's dollars; `priceIndex` is how far this world's
- * own prices have moved since the world opened (`sinceOpeningIndex`, read once
- * per pass), 1 on day one, so the line moves with this world's economy.
- * stopgapId: SG-WORLD-tax-index-january
- */
-export function povertyThresholdMinor(
-  size: number,
-  children: number,
-  eldestAge: number,
-  priceIndex = 1,
-): number {
-  const elder = eldestAge >= T.elderAgeFrom;
-  const kids = Math.max(0, Math.min(children, size - 1));
-  let dollars: number;
-  if (size <= 1) dollars = elder ? T.onePerson.from65 : T.onePerson.under65;
-  else if (size === 2) {
-    const row = elder ? T.twoPeople.from65 : T.twoPeople.under65;
-    dollars = row[Math.min(kids, row.length - 1)]!;
-  } else {
-    const row = T.bySize[String(Math.min(size, 9))]!;
-    dollars = row[Math.min(kids, row.length - 1)]!;
-  }
-  return Math.round(dollars * T.minorPerDollar * priceIndex);
-}
 
 export interface HouseholdPoverty {
   readonly householdId: string;
@@ -174,10 +140,11 @@ export function householdPoverty(core: CoreState): HouseholdPoverty[] {
     // share of its place's workers' pay is a fraction of a worker, and a sum of
     // fractions is not a whole number of cents.
     const incomeMinor = Math.round(annualMinor);
-    const children = ages.filter((a) => a < T.adultAgeFrom).length;
+    const children = povertyChildren(ages);
     const eldestAge = Math.max(...ages);
     const adults = ages.length - children;
     const thresholdMinor = povertyThresholdMinor(
+      core,
       ages.length,
       children,
       eldestAge,

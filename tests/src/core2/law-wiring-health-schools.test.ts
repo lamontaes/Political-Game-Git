@@ -31,7 +31,6 @@ import {
 } from "../../../src/core2/law-reach/group-b-food-aid";
 import { jobsAt, source } from "../../../src/core2/law-reach/group-b-money";
 import {
-  povertyLineDollars,
   reachParameter,
   selectResidents,
   townFacts,
@@ -391,8 +390,7 @@ function lacking(core: CoreState): string | null {
     return "no covered teacher is paid under the teacher minimum";
   // The residents each law selects on.
   const facts = townFacts(api, chain.townPlaceId);
-  const who = (selector: PeopleSelector) =>
-    selectResidents(facts, selector, chain.stateKey);
+  const who = (selector: PeopleSelector) => selectResidents(facts, selector);
   const people = (key: string) => POLICY[key]!.people!;
   const ends = new Set(who(people(MEDICAID_WORK)).map((r) => r.id));
   const covered = who(people(EXPAND));
@@ -412,15 +410,7 @@ function lacking(core: CoreState): string | null {
   const drawers = allotment
     ? who({ householdHead: true }).filter((r) => {
         const h = facts.households.get(r.householdId);
-        return (
-          r.named &&
-          h &&
-          foodAidDollars(
-            h,
-            povertyLineDollars(chain.stateKey, h.size),
-            allotment,
-          ) > 0
-        );
+        return r.named && h && foodAidDollars(h, allotment) > 0;
       })
     : [];
   if (!drawers.length) return "no named household draws the food benefit";

@@ -1,6 +1,7 @@
 /**
  * Poverty is a result of incomes: every household's yearly pay and awards
- * against the Census line for its size, children and eldest member, counted
+ * against the line for its size, children and eldest member (the official
+ * measure's method at this world's own pay), counted
  * by weight. World-metrics records the share monthly and the outcome web
  * reads that record, so a link into poverty would count its cause twice.
  * Played in the bench world, in a place drawn from all 56 on a seed nobody
@@ -29,22 +30,111 @@ import {
 import { fileClaim, type ClaimRow } from "../../../src/core2/jobs-benefits";
 import { coreAPI } from "../../../src/core2/state";
 import type { JobInput } from "../../../src/core2/types";
+import basket from "../../../src/core2/data/living-costs/basket.json" with { type: "json" };
+import line from "../../../src/core2/data/world-metrics/poverty-line.json" with { type: "json" };
+import { worldOpeningScale } from "../../../src/core2/world-opening-scale";
 import {
   householdPoverty,
   povertyByPlace,
-  povertyThresholdMinor,
 } from "../../../src/core2/world-poverty";
+import {
+  povertyLineDollars,
+  povertyThresholdMinor,
+} from "../../../src/core2/law-reach/poverty-line";
 
 const seed = process.env.WEB_POVERTY_SEED || randomBytes(8).toString("hex");
 const firstPlace = drawPlace(seed, "web-poverty");
 
-describe("the Census poverty line", () => {
-  it("reads the 2024 table by size, children and the eldest member", () => {
-    expect(povertyThresholdMinor(1, 0, 40)).toBe(16320 * 100);
-    expect(povertyThresholdMinor(1, 0, 70)).toBe(15045 * 100);
-    expect(povertyThresholdMinor(2, 1, 35)).toBe(21621 * 100);
-    expect(povertyThresholdMinor(4, 2, 40)).toBe(31812 * 100);
-    expect(povertyThresholdMinor(12, 3, 40)).toBe(68102 * 100);
+describe(`the poverty line is made from this world's own prices (seed ${seed})`, () => {
+  const startedAt = gameStartDate();
+  const world = { seed, startedAt };
+  it("is the official measure's multiple of a year's food at this world's opening prices", () => {
+    const rows = line as Record<string, { value: number }>;
+    const food =
+      basket.categories.food.annualPriceUnitsBySize["1"] *
+      worldOpeningScale(seed, startedAt).priceIndex;
+    expect(povertyThresholdMinor(world, 1, 0, 40)).toBe(
+      Math.round(rows.povertyFoodMultiple!.value * food * 100),
+    );
+  });
+  it("rises with the household's size, eases for children and for an older householder", () => {
+    const bySize = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((size) =>
+      povertyThresholdMinor(world, size, 0, 40),
+    );
+    for (let i = 1; i < bySize.length; i += 1)
+      expect(bySize[i], `size ${i + 1} against ${i}`).toBeGreaterThan(
+        bySize[i - 1]!,
+      );
+    // Nine or more people share the last line.
+    expect(povertyThresholdMinor(world, 12, 0, 40)).toBe(bySize[8]);
+    expect(povertyThresholdMinor(world, 4, 2, 40)).toBeLessThan(bySize[3]!);
+    expect(povertyThresholdMinor(world, 1, 0, 70)).toBeLessThan(bySize[0]!);
+    expect(povertyThresholdMinor(world, 2, 0, 70)).toBeLessThan(bySize[1]!);
+    // A larger household has no separate older line.
+    expect(povertyThresholdMinor(world, 3, 0, 70)).toBe(bySize[2]);
+    // It moves with this world's prices since the opening (each line is rounded once).
+    expect(
+      Math.abs(
+        povertyThresholdMinor(world, 3, 1, 40, 1.1) -
+          povertyThresholdMinor(world, 3, 1, 40) * 1.1,
+      ),
+    ).toBeLessThanOrEqual(1);
+  });
+  it("differs between two worlds by their own pay", () => {
+    // Another world nobody chose whose century ended at another pay level.
+    let other = `${seed}-other`;
+    for (
+      let draw = 0;
+      draw < 20 &&
+      worldOpeningScale(other, startedAt).hourlyEarnings ===
+        worldOpeningScale(seed, startedAt).hourlyEarnings;
+      draw += 1
+    )
+      other = `${seed}-other-${draw}`;
+    const a = worldOpeningScale(seed, startedAt).hourlyEarnings;
+    const b = worldOpeningScale(other, startedAt).hourlyEarnings;
+    expect(b, `${seed} and ${other} opened at the same pay`).not.toBe(a);
+    for (const [size, kids, eldest] of [
+      [1, 0, 40],
+      [2, 0, 70],
+      [4, 2, 40],
+    ] as const) {
+      const here = povertyThresholdMinor(world, size, kids, eldest);
+      const there = povertyThresholdMinor(
+        { seed: other, startedAt },
+        size,
+        kids,
+        eldest,
+      );
+      expect(there > here, `${size} people, ${kids} children`).toBe(b > a);
+      expect(there / here).toBeCloseTo(b / a, 4);
+    }
+    // The means tests' line is the same line, read from the members' ages.
+    const ages = [44, 41, 9, 6];
+    const mine = povertyLineDollars(world, ages);
+    expect(mine).toBe(povertyThresholdMinor(world, 4, 2, 44) / 100);
+    const theirs = povertyLineDollars({ seed: other, startedAt }, ages);
+    expect(theirs > mine, "the means-test line follows the world's pay").toBe(
+      b > a,
+    );
+  });
+  it("is the one line the poverty measure and every means test read", () => {
+    // The same household, read by the line's ages helper and by its parts.
+    for (const ages of [[30], [72], [70, 68], [35, 33, 4], [50, 12, 10, 8, 3]])
+      expect(povertyLineDollars(world, ages, 1.05)).toBe(
+        povertyThresholdMinor(
+          world,
+          ages.length,
+          ages.filter(
+            (a) =>
+              a <
+              (line as Record<string, { value: number }>).povertyAdultAgeFrom!
+                .value,
+          ).length,
+          Math.max(...ages),
+          1.05,
+        ) / 100,
+      );
   });
 });
 

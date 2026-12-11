@@ -234,7 +234,7 @@
   "pastPresidentialElectionYear": {
     "value": 2024,
     "tag": "SOURCED",
-    "citation": "The presidential election the research holds: Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024 (data/source/electoral-calibration-2024/corpus.json)."
+    "citation": "The presidential election the research holds: Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024 (read once for calibration only; the real table is not in the game (owner, Dec 7, 2026))."
   },
   "pastDaysPerYear": {
     "value": 365.25,
@@ -360,6 +360,45 @@
       "high": 200,
       "unit": "people",
       "citation": "The legislature's own test world uses 200; the load-time budget favors fewer (the world takes about 0.6 s to build at 60)."
+    }
+  },
+  "pastEnlistmentAge": {
+    "value": 18,
+    "role": "coefficient",
+    "tag": "SOURCED",
+    "citation": "The age from which a person may enlist without a parent's consent, and so the year whose economy pulls them toward service: 10 U.S.C. 505(a) (https://www.law.cornell.edu/uscode/text/10/505), which allows enlistment at 17 only with a parent's consent."
+  },
+  "pastEnlistmentPullMale": {
+    "value": 0.075,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "A man's pull toward enlisting in the year he turns the enlistment age, when the world's unemployment that year stands at its own century's mean: the strength his own seeded line is read against (served when the pull reaches the line, so about 1 - e^-0.075, 7 percent, of a cohort in an ordinary year). Set so an ordinary year's cohort serves near the share of men from the volunteer years who are veterans (ACS 2024 one-year, table B21001: 7.25 percent of civilian men 35 to 54), a check and never a value the world reads. The century runs no war and no draft, so older cohorts serve at the same strength.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "Set by hand when the published veteran shares were deleted (owner, Dec 7, 2026: \"no real figures in my game\"); a fit by cohort against the volunteer-era shares is open."
+    }
+  },
+  "pastEnlistmentPullFemale": {
+    "value": 0.015,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "A woman's pull toward enlisting in the year she turns the enlistment age, when the world's unemployment that year stands at its own century's mean: the strength her own seeded line is read against (about 1.5 percent of a cohort in an ordinary year). Set so an ordinary year's cohort serves near the share of women from the volunteer years who are veterans (ACS 2024 one-year, table B21001: 1.51 percent of civilian women 35 to 54), a check and never a value the world reads.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "Set by hand when the published veteran shares were deleted (owner, Dec 7, 2026); a fit by cohort is open."
+    }
+  },
+  "pastEnlistmentUnemploymentElasticity": {
+    "value": 0.3,
+    "role": "coefficient",
+    "tag": "ESTIMATED",
+    "citation": "How strongly scarce jobs push young people toward enlisting: the pull to enlist moves as the world's unemployment that year over its century's mean, raised to this power, so a cohort that comes of age in a hard year enlists more.",
+    "estimatedFrom": "Studies of enlistment supply estimate the elasticity of enlistments with respect to civilian unemployment mostly between about 0.1 and 0.5 (National Research Council, Attitudes, Aptitudes, and Aspirations of American Youth: Implications for Military Recruitment, 2003, chapter on enlistment supply, https://www.nap.edu/read/10867/chapter/7; Dertouzos, 'Recruiter Incentives and Enlistment Supply', RAND, 1985; Warner, Simon and Payne, 'Enlistment Supply in the 1990s', 2001, https://apps.dtic.mil/sti/pdfs/ADA366417.pdf); 0.3 is the middle of that range.",
+    "spread": {
+      "low": 0.1,
+      "high": 0.5,
+      "unit": "elasticity of enlistment with respect to unemployment",
+      "citation": "The range of the reviewed estimates."
     }
   }
 }

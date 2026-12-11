@@ -170,14 +170,14 @@ export function wideElectorate(
         id: p.id,
         eligible: p.eligible * kept,
         rightShare: p.rightShare,
-        votes: p.votes2024 * kept,
+        votes: p.votes * kept,
       };
     });
     const eligible = places.reduce((n, p) => n + p.eligible, 0);
     if (eligible <= 0) return null;
     return {
       eligible,
-      votes: places.reduce((n, p) => n + p.votes2024, 0),
+      votes: places.reduce((n, p) => n + p.votes, 0),
       rightShare:
         places.reduce((n, p) => n + p.rightShare * p.eligible, 0) / eligible,
       outside: outside.filter((p) => p.eligible >= 1),

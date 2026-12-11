@@ -39,13 +39,12 @@ it("Medicaid serves nursing-home rooms, no program serves a cell, and assistance
       .get("town") as unknown as { townPlaceId: string }
   ).townPlaceId;
   const facts = townFacts(api, town);
-  const stateKey = "US-VT";
   const roomOf = new Map<string, string>();
   for (const h of residentsRuntime(core as CoreState)!.store.liveHouseholds())
     if (h.quarters) roomOf.set(h.id, h.quarters);
   const types = (selector: PeopleSelector) =>
     new Set(
-      selectResidents(facts, selector, stateKey)
+      selectResidents(facts, selector)
         .map((r) => roomOf.get(r.householdId))
         .filter((type) => type !== undefined),
     );

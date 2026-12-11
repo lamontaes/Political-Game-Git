@@ -90,11 +90,12 @@
       "source": "Share of a supporter's savings beyond their cushion of living costs (giftBudget) they give per unit of their reason to give, before the legal limit, beside the month's share in donationShareOfMonthPerWarmth; the outside donors' rule reads it on a typical donor's balance. Checked against typical small-donor gifts (FEC: most individual contributions under $200).",
       "spread": [0.002, 0.03]
     },
-    "adContactsPerThousandMinor": {
-      "value": 10,
+    "adContactsPerPayHour": {
+      "value": 37.8,
       "tag": "ESTIMATED",
-      "source": "Ten people reached per $10 of ad spending: digital and local broadcast cost per thousand impressions of about $10 to $30 (eMarketer 2024; AdImpact 2024 political CPMs), counting one person reached per several impressions.",
-      "spread": [3, 30]
+      "role": "coefficient",
+      "source": "People an ad reaches for each hour of the world's own average pay spent on it. Calibration only (Dec 9, 2026): about one person reached per dollar (digital and local broadcast cost per thousand impressions of about $10 to $30, eMarketer 2024 and AdImpact 2024 political CPMs, counting one person reached per several impressions) times BLS CES average hourly earnings in 2026 ($37.81); the world's pay makes the price.",
+      "spread": [11, 113]
     },
     "adWarmthWeight": {
       "value": 0.3,
@@ -829,8 +830,8 @@
     "legislativeSeatMargin": {
       "value": 0.12,
       "tag": "ESTIMATED",
-      "source": "How far a state legislative district without its own read result (a state the source lacks, a nonpartisan or unmatched district, or a seat one party did not contest) leans to its holder's party, in two-party share. Checked against the districts that do have a result: across the 3,182 Census state legislative districts matched to a contested 2024 race, the median distance of the Republican two-party share from one half is 0.121, with 10th to 90th percentiles of 0.025 to 0.271 (MIT Election Data and Science Lab, State Precinct-Level Returns 2024, doi:10.7910/DVN/DODOBJ; src/core2/legislative-district-results.ts). Districts with a result use their own vote, not this figure.",
-      "estimatedFrom": "median over contested districts of |Republican two-party share - 0.5| (data/research/elections/medsl-2024-legislative-district-results.json); uncontested seats lean further, so this understates them",
+      "source": "How far a state legislative district without its own read result (a state the source lacks, a nonpartisan or unmatched district, or a seat one party did not contest) leans to its holder's party, in two-party share. Checked against the districts that do have a result: across the 3,182 Census state legislative districts matched to a contested 2024 race, the median distance of the Republican two-party share from one half is 0.121, with 10th to 90th percentiles of 0.025 to 0.271 (MIT Election Data and Science Lab, State Precinct-Level Returns 2024, doi:10.7910/DVN/DODOBJ, read once for calibration only; the real table is not in the game (owner, Dec 7, 2026)). A district the century counts uses its own count, not this figure.",
+      "estimatedFrom": "median over contested districts of |Republican two-party share - 0.5| (MIT Election Data and Science Lab, State Precinct-Level Returns 2024, read for calibration only); uncontested seats lean further, so this understates them",
       "spread": [0.025, 0.271]
     },
     "primaryTurnoutCost": {
@@ -1107,13 +1108,13 @@
     "playerEventHours": {
       "value": 3,
       "tag": "TUNABLE",
-      "source": "Hours an evening event takes the candidate, setup and the room together. Checked against the evening venue rental in campaign-unit-prices (an evening).",
+      "source": "Hours an evening event takes the candidate, setup and the room together. Checked against an evening's venue rental (data/campaigns/unit-prices.json, event-venue).",
       "spread": [2, 5]
     },
     "playerForumHours": {
       "value": 3,
       "tag": "TUNABLE",
-      "source": "Hours a forum the candidate hosts takes them: setting up the rented room, an hour or two of residents' questions and the talk after. Checked against the meetings engine's questionsPerTownHall (a few questions, each answered at length) and the evening venue rental in campaign-unit-prices (an evening).",
+      "source": "Hours a forum the candidate hosts takes them: setting up the rented room, an hour or two of residents' questions and the talk after. Checked against the meetings engine's questionsPerTownHall (a few questions, each answered at length) and an evening's venue rental (data/campaigns/unit-prices.json, event-venue).",
       "spread": [2, 4]
     },
     "playerInterviewHours": {
