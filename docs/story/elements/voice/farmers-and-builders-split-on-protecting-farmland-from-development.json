@@ -1,0 +1,38 @@
+{
+  "id": "farmers-and-builders-split-on-protecting-farmland-from-development",
+  "kind": "voice",
+  "summary": "Farmers, land trusts, and housing advocates split over protecting farmland from development.",
+  "realLife": "New York State Legislature Joint Environmental Conservation Budget Hearing testimony by American Farmland Trust (Jan 28, 2025) and Maryland General Assembly Budget and Taxation Committee testimony on SB 424 land preservation by Rural Maryland Council and Valleys Planning Council (Feb 18, 2026). Supporters emphasized that paved topsoil never returns and preservation helps retiring farmers pass land to young growers; critics warned locking up rural acres restricts housing supply and limits what landowners can do with their own property.",
+  "sources": [
+    "New York State Legislature Joint Environmental Conservation Hearing on FY25-26 Budget, American Farmland Trust testimony (Jan 28, 2025)",
+    "Maryland General Assembly Budget and Taxation Committee testimony on SB 424, Rural Maryland Council and Valleys Planning Council (Feb 18, 2026)"
+  ],
+  "inGame": "A governor or candidate takes a stand for or against protecting farmland from development.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent warns locking up rural land from development pushes up home prices and restricts what farmers can do with their own acres.",
+      "pulledBy": "stance-against on protect-farmland-from-development",
+      "writesBack": "Voters weigh housing supply and landowner rights against open farmland."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker argues paved farmland is gone for good and preservation keeps working farms affordable for the next generation.",
+      "pulledBy": "stance-for on protect-farmland-from-development",
+      "writesBack": "Voters weigh local food security and rural character."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:agriculture-natural-resources.protect-farmland-from-development"
+  ]
+}
