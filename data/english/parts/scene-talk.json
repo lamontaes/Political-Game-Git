@@ -116588,6 +116588,581 @@
         "key": "routine"
       },
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.your-phone-rings-it-s-name-from-your-office-and-they-sound-worried",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "Your phone rings. It's {name} from your office, and they sound worried.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "protest-warning",
+          "key": "threat"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-calls-from-your-office-and-gets-straight-to-the-point",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} calls from your office and gets straight to the point.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "protest-warning",
+          "key": "threat"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.state-warn.a-group-is-organizing-over-cause-and-they-plan-to-show-up-at-your-next-public-ev",
+      "move": "state-warn",
+      "kind": "spoken",
+      "text": "A group is organizing over {cause}, and they plan to show up at your next public event. I think you should cancel it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "warn",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.state-warn.please-think-about-canceling-your-next-public-event-first-some-people-have-start",
+      "move": "state-warn",
+      "kind": "spoken",
+      "text": "Please think about canceling your next public event, {first}. Some people have started organizing, and they say they'll be there. I don't know yet what it's about.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "excludesFacts": ["cause"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "warn",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-people-have-every-right-to-show-up-and-talk-about-cause-and-i-ll-be-there",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No. People have every right to show up and talk about {cause}, and I'll be there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.a-group-is-organizing-over-cause-and-they-plan-to-show-up-at-your-next-public-ev",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "refuse",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.we-re-going-ahead",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "We're going ahead.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.a-group-is-organizing-over-cause-and-they-plan-to-show-up-at-your-next-public-ev"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.please-think-about-canceling-your-next-public-event-first-some-people-have-start"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "refuse",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-s-organizing-it",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who's organizing it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.a-group-is-organizing-over-cause-and-they-plan-to-show-up-at-your-next-public-ev"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.please-think-about-canceling-your-next-public-event-first-some-people-have-start"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-agree.call-it-off",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Call it off.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.a-group-is-organizing-over-cause-and-they-plan-to-show-up-at-your-next-public-ev"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.please-think-about-canceling-your-next-public-event-first-some-people-have-start"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-offer.i-ll-meet-them",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I'll meet them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.a-group-is-organizing-over-cause-and-they-plan-to-show-up-at-your-next-public-ev"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.state-warn.please-think-about-canceling-your-next-public-event-first-some-people-have-start"
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-few-people-right-here-in-place-started-it-from-what-i-hear-there-could-be-a-fe",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A few people right here in {place} started it, from what I hear. There could be a few dozen of them by the event.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.who-s-organizing-it",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-please-let-me-ask-for-a-couple-of-officers-at-the-door-first",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then please let me ask for a couple of officers at the door, {first}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-refuse.no-people-have-every-right-to-show-up-and-talk-about-cause-and-i-ll-be-there"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-refuse.we-re-going-ahead"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-refuse.we-re-still-going"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-arrange-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll arrange it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-offer.i-ll-meet-them"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-first-i-ll-let-people-know-it-s-off",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you, {first}. I'll let people know it's off.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-agree.call-it-off"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-agree.fine-cancel-it"
+        }
+      ],
+      "bearing": "relieved",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-officers",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No officers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.follow-press.then-please-let-me-ask-for-a-couple-of-officers-at-the-door-first"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "refuse",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.we-re-still-going",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "We're still going.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.a-few-people-right-here-in-place-started-it-from-what-i-hear-there-could-be-a-fe"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "refuse",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-cancel-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine, cancel it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.follow-press.then-please-let-me-ask-for-a-couple-of-officers-at-the-door-first"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.a-few-people-right-here-in-place-started-it-from-what-i-hear-there-could-be-a-fe"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.reply-offer.get-me-a-meeting-with-the-organizers-name",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Get me a meeting with the organizers, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.follow-press.then-please-let-me-ask-for-a-couple-of-officers-at-the-door-first"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.follow-answer.a-few-people-right-here-in-place-started-it-from-what-i-hear-there-could-be-a-fe"
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "offer",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.follow-accept.your-call-then",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Your call, then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-refuse.no-officers"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-m-on-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'm on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "protest-warning",
+          "key": "threat",
+          "after": "scene-talk.reply-offer.get-me-a-meeting-with-the-organizers-name"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (protest warning lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["an-aide-warns-of-a-protest-at-your-event"]
     }
   ]
 }

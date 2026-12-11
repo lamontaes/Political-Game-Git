@@ -1,0 +1,42 @@
+{
+  "id": "an-aide-warns-of-a-protest-at-your-event",
+  "kind": "moment",
+  "summary": "A group in town starts organizing, and one of the officeholder's own aides calls to warn that they plan to show up at the next public event and to suggest canceling it.",
+  "realLife": "In March 2025, after crowds confronted members of Congress at in-person town halls, the House Republicans' campaign chair told members to hold them by phone or online instead, saying in-person events could be taken over by organized activists. In Honolulu in May 2024, the mayor was asked at his own town hall why police were posted at his office; he said his staff had asked for it, and the city said staff who feel threatened can call police for added security.",
+  "sources": [
+    "https://www.axios.com/2025/03/04/house-republicans-town-halls-virtual",
+    "https://www.hawaiinewsnow.com/2024/05/29/sharp-critics-ask-tough-questions-mayors-town-hall-meeting/"
+  ],
+  "fits": ["office", "phone"],
+  "slots": ["{name}", "{first}", "{place}", "{cause}"],
+  "gates": [
+    "The player holds office, and a group starts organizing in town (the initiative.organizing-started record).",
+    "The cause is said only when the organizer's drive names a policy question."
+  ],
+  "weights": [
+    "How strongly the group feels about the cause.",
+    "How the aide and the player get along."
+  ],
+  "inGame": "The warning situation (purpose protest-warning), caused by the organizing-warning circumstance.",
+  "usedBy": ["scene-talk: protest-warning"],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The officeholder keeps the event, and the aide asks at least for officers at the door.",
+      "pulledBy": "An officeholder who would rather face the crowd.",
+      "writesBack": "The event goes ahead with officers there."
+    },
+    {
+      "turn": "partial",
+      "what": "The officeholder offers to meet the organizers before the event instead of canceling.",
+      "pulledBy": "A cause the officeholder wants to hear out.",
+      "writesBack": "A meeting with the organizers is set."
+    },
+    {
+      "turn": "late",
+      "what": "The event moves to a phone town hall so people can still call in.",
+      "pulledBy": "An officeholder who agrees to cancel.",
+      "writesBack": "The in-person event is canceled."
+    }
+  ]
+}
