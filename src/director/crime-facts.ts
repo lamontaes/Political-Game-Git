@@ -8,7 +8,7 @@
  * up").
  */
 import { CORRUPTION_MODULE_ID, wantedFacts } from "../core2/modules/corruption";
-import { JUSTICE_MODULE_ID, crimeRecord } from "../core2/modules/justice";
+import { caseCrimeIds, crimeRecord } from "../core2/modules/justice";
 import { LEGISLATURE_MODULE_ID, billOf } from "../core2/modules/legislature";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
@@ -30,18 +30,12 @@ export function crimeIdsOf(
 ): string[] {
   const said = record?.facts ?? {};
   if (said.crimeId) return [said.crimeId];
-  if (!core.modules.has(JUSTICE_MODULE_ID)) return [];
-  const justice = coreAPI(core as CoreState).moduleState(JUSTICE_MODULE_ID);
-  const sentence = said.sentenceId
-    ? (justice.table("sentences").get(said.sentenceId) as unknown as
-        { caseId: string } | undefined)
-    : undefined;
-  const caseId = said.caseId ?? sentence?.caseId;
-  const row = caseId
-    ? (justice.table("cases").get(caseId) as unknown as
-        { crimeIds: readonly string[] } | undefined)
-    : undefined;
-  return [...(row?.crimeIds ?? [])];
+  return [
+    ...caseCrimeIds(coreAPI(core as CoreState), {
+      caseId: said.caseId,
+      sentenceId: said.sentenceId,
+    }),
+  ];
 }
 
 /**
