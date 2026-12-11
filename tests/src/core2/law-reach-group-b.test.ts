@@ -117,6 +117,9 @@ type Need =
  * is built again with them as the player, so that a named resident is one of
  * them (drawn-place-tests, rule 3).
  */
+/** A drawn place that lacks what a case reads: the draw passes it over. */
+class PlaceLacks extends Error {}
+
 function build(options: {
   placeKey: string;
   need?: readonly Need[];
@@ -139,7 +142,8 @@ function build(options: {
     .filter((p) => year - Number(p.birthDate.slice(0, 4)) >= 18)
     .sort((a, b) => a.id.localeCompare(b.id));
   const player = adults.find((p) => p.jobId) ?? adults[0];
-  if (!player) throw new Error(`place ${key} at seed ${seed} has no adult`);
+  if (!player)
+    throw new PlaceLacks(`place ${key} at seed ${seed} has no adult`);
   const open = (playerId: string) => {
     core = createLifeCore(collapseToTwoLevels({ ...full, playerId }));
     openLaws(core);
@@ -177,7 +181,7 @@ function build(options: {
             .filter((id) => homes.has(homeOf.get(id) ?? ""))
     ).sort((a, b) => a.localeCompare(b));
     if (!reachedIds.length)
-      throw new Error(
+      throw new PlaceLacks(
         `place ${key} at seed ${seed} lacks a resident ${options.playerReachedBy} reaches`,
       );
     if (!reachedIds.includes(player.id)) open(reachedIds[0]!);
@@ -235,7 +239,7 @@ function build(options: {
   };
   const lacking = [...needs].filter((n) => !has[n]);
   if (lacking.length)
-    throw new Error(
+    throw new PlaceLacks(
       `place ${key} at seed ${seed} lacks ${lacking.join(", ")}: pin another place`,
     );
   const levels = new Set(governments(api).map((g) => g.level));
@@ -673,6 +677,9 @@ function drawnTown(
         );
         return;
       } catch (error) {
+        // Only a place without what the case reads is passed over; any other
+        // error is a fault in the build, and the case fails on it.
+        if (!(error instanceof PlaceLacks)) throw error;
         passed.push(
           `${drawn.name}, ${drawn.state} (${drawn.key}): ${(error as Error).message}`,
         );
