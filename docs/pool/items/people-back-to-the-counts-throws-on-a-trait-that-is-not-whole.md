@@ -5,7 +5,7 @@ area: people
 kind: bug
 priority: 1
 size: S
-status: open
+status: done
 claimed-by:
 pr: #8137
 blocked-on:
@@ -40,3 +40,5 @@ merged-at:
 Not seen in the game (2026-11-11, second-session-2): drawn seeds e1e4e434a7f2 and 0cb6ae68a2cd (jobs.test.ts, test world), seed e1e4e434a7f2,0cb6ae68a2cd, main c330c7fe: jobs.test.ts fails its layoff test at line 546: the job-lost fact has an extra jobChangeId, so the done-when 'passes on main' does not hold; the 240-day Watch replay was not reached
 
 **Notes (Reader, R50, Dec 5).** Evidence only, from Elections' E45 (#10703 comment 7441188322, read-only, main `3805450f21`); this item stays `open`. At Ashland, Illinois (seed `e44-party-a`), a read of all 1,471 people through dev mode's person route wrote 31 `person.recorded` records (the first `person.recorded:person_aea3e82836010ae2:2026-11-16`) and 23 more relationship rows, with the people count held at 1,480, and a build with no read wrote none. That fits this item's tell above: a read fills in a person who went back to the counts, through `personOrFillIn` and `recordEntry` in `src/core2/state.ts`; Reader did not read the reason on those 31 records. The effect Elections saw downstream, a party's asks to run, is filed as `elections-party-asks-follow-a-read-of-every-person-between-stops`.
+
+Dec 11 (Backlog, main at d97b8f43af): Already fixed on main: src/core2/counted-groups.ts line 260 keeps exact traits (`exactTraits`) for members whose traits are not small whole numbers, which `addMember` (line 373) fills.
