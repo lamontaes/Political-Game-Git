@@ -5,10 +5,10 @@ area: play
 kind: bug
 priority: 2
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #10534
 after:
 blocked-on:
 lead: screens
@@ -16,6 +16,7 @@ model: sonnet
 effort: medium
 root: none
 source: added with npm run pool -- add
+merged-at: 2026-12-11T04:23:29.974Z
 ---
 
 **What.** The owner's Nov 24 grading packet (Story lead's read, 7142205405 on #9750): the Volunteers and Endorsements results read "Asked 12, 5 said yes: 5 volunteers now" and "Endorsements: 12 / 12" with an empty speaker block, the Journal page repeats its date ("Monday, January 20 | 2025 | Monday, January 20"), and the first evening's News reads "Nothing from Greeley Register yet."
