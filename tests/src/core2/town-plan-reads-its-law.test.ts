@@ -12,7 +12,7 @@
  * property tax line than the twin's, and says which treasury months it was set from. A draw with no town
  * is passed over and named.
  */
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -22,7 +22,8 @@ import {
   treasuryMonthsOf,
   treasuryMonthsPerYear,
 } from "../../../src/core2/budgets-treasury";
-import { publishedPlacePopulation } from "../../../src/core2/gov-rules/place-population";
+import { placePopulation } from "../../../src/core2/gov-rules/place-population";
+import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
@@ -53,11 +54,17 @@ describe("a town's plan reads what its law raised", () => {
     try {
       for (let draw = 0; draw < DRAWS; draw += 1) {
         // A small town: the run is two worlds of two years each, and a city's takes most of an hour.
+        // The drawn place's world seed is the draw's own hash (drawPlace), and
+        // a town's size is the one that world makes.
+        const world = createHash("sha256")
+          .update(`${seed}:${draw}:town-plan-reads-its-law`)
+          .digest("hex");
         const place = drawPlace(
           `${seed}:${draw}`,
           "town-plan-reads-its-law",
           (key) => {
-            const people = publishedPlacePopulation(key);
+            const geoid = corePlaceByKey(key)?.sourceGeoid;
+            const people = geoid ? placePopulation(geoid, world) : null;
             return people !== null && people >= 300 && people <= 2500;
           },
         );
