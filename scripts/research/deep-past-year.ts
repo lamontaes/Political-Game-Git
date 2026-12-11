@@ -20,9 +20,9 @@ import { addDays, ageOnDate, makeIsoDate } from "../../src/core2/kernel/dates";
 import { corePlaceByJurisdictionId } from "../../src/core2/place-lookup";
 import { profileFor } from "../../src/core2/opening-profile";
 import type { PersonState } from "../../src/core2/types";
+import { bornInStateShare } from "../../src/core2/person-birthplace";
 import {
   attainment,
-  bornInState,
   checkDeepPastResearch,
   faith,
   partnerGap,
@@ -277,12 +277,17 @@ for (const [stage, key] of [
       const state = person ? stateOf(person.placeId) : undefined;
       return (
         s +
-        bornInState.places[state && bornInState.places[state] ? state : "US"]!
-          .bornWhereTheyLiveShare
+        (state
+          ? bornInStateShare({
+              seed: core.seed,
+              placeKey: undefined,
+              usps: state,
+            })
+          : 0)
       );
     }, 0) / Math.max(rows.length, 1);
   console.log(
-    `\nSchooling place (the school engine's run, history-past-moves): ${pct(local.length / Math.max(rows.length, 1))} of ${rows.length} elementary school records place school in the opening locality with no recorded move; ACS 2019-2023 B05002 puts the share of residents born in their own state at ${pct(expected)} for these people's states (${townState} ${pct(bornInState.places[townState]?.bornWhereTheyLiveShare ?? 0)}). Records: ${ids(local.map((c) => c.factId))}.`,
+    `\nSchooling place (the school engine's run, history-past-moves): ${pct(local.length / Math.max(rows.length, 1))} of ${rows.length} elementary school records place school in the opening locality with no recorded move; this world's own century puts the share of residents born in their own state at ${pct(expected)} for these people's states (${townState} ${pct(townState === "US" ? 0 : bornInStateShare({ seed: core.seed, placeKey: undefined, usps: townState }))}). Records: ${ids(local.map((c) => c.factId))}.`,
   );
 }
 
