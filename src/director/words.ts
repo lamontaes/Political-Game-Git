@@ -78,12 +78,30 @@ export function spokenDate(iso: string, today: string): string {
     today.slice(P.zero, today.indexOf("-"));
   const bare =
     sameYear || (iso >= today && iso < addMonths(today, P.monthsPerYear));
+  return monthDay(iso, !bare);
+}
+
+/** "March 17", or "March 17, 2026" with the year. */
+function monthDay(iso: string, withYear: boolean): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
-    ...(bare ? {} : { year: "numeric" as const }),
+    ...(withYear ? { year: "numeric" as const } : {}),
     timeZone: "UTC",
   });
+}
+
+/**
+ * A day ahead as a person says one they're counting toward (their release):
+ * the month and day for a day this year or next, the year only further off
+ * (the CTO, Dec 10, 11:55 p.m.: nobody says "the year for a date this year or
+ * next"). A day past is said as `spokenDate` says it.
+ */
+export function spokenDateNear(iso: string, today: string): string {
+  const year = (date: string) => Number(date.slice(P.zero, date.indexOf("-")));
+  if (iso < today || year(iso) > year(today) + P.one)
+    return spokenDate(iso, today);
+  return monthDay(iso, false);
 }
 
 /**
