@@ -111762,10 +111762,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-tell.i-haven-t-cast-a-vote-on-bill-and-i-won-t-promise-you-one-way-or-the-other",
+      "key": "scene-talk.reply-tell.i-won-t-promise-you-anything-on-bill-today",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I haven't cast a vote on {bill}, and I won't promise you one way or the other.",
+      "text": "I won't promise you anything on {bill} today.",
       "uses": [
         {
           "subject": "scene",
@@ -112130,34 +112130,6 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.reply-blame.i-didn-t-vote-on-the-law-about-law-take-it-up-with-the-people-who-did",
-      "move": "reply-blame",
-      "kind": "spoken",
-      "text": "I didn't vote on the law about {law}. Take it up with the people who did.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "blame",
-          "role": "asked",
-          "purpose": "law-reaches",
-          "key": "news-received",
-          "after": "tell",
-          "requiresFacts": ["law", "in-force"],
-          "excludesFacts": ["acted", "lawstate"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story (law-reaches lines, Dec 10)",
-      "date": "2026-12-10",
-      "tag": {
-        "move": "blame",
-        "key": "news-received"
-      },
-      "bearing": "guarded",
-      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
-    },
-    {
       "key": "scene-talk.follow-disagree.that-doesn-t-help-people-like-me-in-place",
       "move": "follow-disagree",
       "kind": "spoken",
@@ -112493,10 +112465,10 @@
       "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
     },
     {
-      "key": "scene-talk.follow-press.when-i-ve-heard-promises-like-that-before",
+      "key": "scene-talk.follow-press.i-ll-believe-it-when-i-see-it-people-in-place-have-heard-promises-like-that-befo",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "When? I've heard promises like that before.",
+      "text": "I'll believe it when I see it. People in {place} have heard promises like that before.",
       "uses": [
         {
           "subject": "scene",
