@@ -11,7 +11,7 @@
 import line from "../data/world-metrics/poverty-line.json" with { type: "json" };
 import basket from "../data/living-costs/basket.json" with { type: "json" };
 import { parameter, type Parameter } from "../parameters";
-import { dollarsOfPayHours } from "../world-opening-scale";
+import { dollarsOfPriceUnits } from "../world-opening-scale";
 import type { CoreState } from "../types";
 
 const LINE = line as unknown as Readonly<Record<string, Parameter>>;
@@ -28,8 +28,9 @@ const ONE_PERSON_FOOD_UNITS = (
 /**
  * The line, in minor units a year, for a household in this world. One
  * person's line is the official measure's multiple of a year's food, the
- * basket's food turned into hours of this world's own pay on its first day
- * (`dollarsOfPayHours`, the century's opening month); a household's size, its children and an older householder
+ * basket's food priced at this world's own price index on its first day
+ * (`dollarsOfPriceUnits`, the century's opening month), as living costs price
+ * the same basket; a household's size, its children and an older householder
  * move it by the measure's shape (src/core2/data/world-metrics/poverty-line.json,
  * ratios only). `priceIndex` is how far this world's prices have moved since
  * it opened (`sinceOpeningIndex`, read once per pass), 1 on day one, so the
@@ -49,10 +50,8 @@ export function povertyThresholdMinor(
     eldestAge >= at("povertyElderAgeFrom") &&
     kids === 0 &&
     size <= at("povertyElderMaxSize");
-  const onePerson = dollarsOfPayHours(
-    at("povertyFoodMultiple") *
-      ONE_PERSON_FOOD_UNITS *
-      at("povertyPayHoursPerPricePoint"),
+  const onePerson = dollarsOfPriceUnits(
+    at("povertyFoodMultiple") * ONE_PERSON_FOOD_UNITS,
     world.seed,
     world.startedAt,
   );

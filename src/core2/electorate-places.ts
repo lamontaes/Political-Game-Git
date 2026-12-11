@@ -111,18 +111,6 @@ export function worldTurnout(seed: string, usps: string): number {
 }
 
 /**
- * The share of a state's citizens on the rolls in this world: its century
- * turnout times the registered for each voter (`registeredPerVoter`, a
- * strength fitted on the survey, never its share), at most all of them.
- */
-export function worldRegisteredShare(seed: string, usps: string): number {
-  return Math.min(
-    1,
-    worldTurnout(seed, usps) * campaignParameter("registeredPerVoter"),
-  );
-}
-
-/**
  * The town's citizen share of adults, as its own century left it: who
  * arrived from abroad, who was born there and who naturalized
  * (`town-century.ts`). Outside a town, its state's towns together.

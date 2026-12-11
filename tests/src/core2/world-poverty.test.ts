@@ -45,15 +45,14 @@ import {
 const seed = process.env.WEB_POVERTY_SEED || randomBytes(8).toString("hex");
 const firstPlace = drawPlace(seed, "web-poverty");
 
-describe(`the poverty line is made from this world's own pay (seed ${seed})`, () => {
+describe(`the poverty line is made from this world's own prices (seed ${seed})`, () => {
   const startedAt = gameStartDate();
   const world = { seed, startedAt };
-  it("is the official measure's multiple of a year's food in hours of this world's opening pay", () => {
+  it("is the official measure's multiple of a year's food at this world's opening prices", () => {
     const rows = line as Record<string, { value: number }>;
     const food =
       basket.categories.food.annualPriceUnitsBySize["1"] *
-      rows.povertyPayHoursPerPricePoint!.value *
-      worldOpeningScale(seed, startedAt).hourlyEarnings;
+      worldOpeningScale(seed, startedAt).priceIndex;
     expect(povertyThresholdMinor(world, 1, 0, 40)).toBe(
       Math.round(rows.povertyFoodMultiple!.value * food * 100),
     );
