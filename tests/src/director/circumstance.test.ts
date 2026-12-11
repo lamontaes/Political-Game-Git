@@ -155,11 +155,32 @@ function playYear(
         },
         (_, step) => addDays(makeIsoDate(date), (row.afterDays ?? 0) + step),
       );
-    if (result) expect(window(result.date), moment.id).toContain(moment.date);
+    // A later day of the window is the engine's only where each morning
+    // before it went to another of the player's scenes: a kept row is offered
+    // each morning until it wins the day once.
+    const laterOnlyAfterOthers = (date: string) => {
+      for (const day of window(date)) {
+        if (day >= moment.date) break;
+        expect(
+          book.schedule.some(
+            (other) =>
+              other.date === day &&
+              other.momentId !== moment.id &&
+              other.outcome.startsWith("scene"),
+          ),
+          `${moment.id}: lands on ${moment.date}, and on ${day} the player had no other scene`,
+        ).toBe(true);
+      }
+    };
+    if (result) {
+      expect(window(result.date), moment.id).toContain(moment.date);
+      laterOnlyAfterOthers(result.date);
+    }
     if (record) {
       // Its record is the day's own, or a row's days after it (the morning
       // after the count), within the row's window.
       expect(window(record.date), moment.id).toContain(moment.date);
+      laterOnlyAfterOthers(record.date);
       if (!row.playerNamed)
         expect(record.personIds, moment.id).not.toContain(personId);
     }
