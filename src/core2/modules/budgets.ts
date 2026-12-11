@@ -89,6 +89,8 @@ import {
   closeTreasuries,
   treasuryMonthsOf,
   treasuryMonthsPerYear,
+  paidAtPlanMinor,
+  payerShareOfLine,
   notePublicPay,
   openOutsideAccountOf,
   sameGovernment,
@@ -1446,9 +1448,15 @@ function remitPropertyTax(api: CoreAPI, source: Source): void {
       const budget = budgetsOf(api, g.id)
         .filter((b) => b.startsOn <= api.state.date)
         .at(-1);
+      // What each government levies relative to the others is the published levy (the base row, per resident),
+      // not its re-set plan: a plan follows what the payers sent, so splitting the pot by the plan would shrink a
+      // government's share with each plan that fell short, and the shortfall would feed itself year on year.
       return {
         gov: g,
-        perResident: (budget?.revenueMinor.propertyTax ?? 0) / g.residents,
+        perResident: budget
+          ? (baseBudget(api, g, budget.fiscalYear).revenueMinor.propertyTax ??
+              0) / g.residents
+          : 0,
       };
     })
     .filter((l) => l.perResident > 0);
@@ -1628,6 +1636,49 @@ function collectionsOverBase(
     : undefined;
 }
 
+/**
+ * What each class of a government's own revenue brought in over the fiscal year before `fy`, over what its
+ * published lines expected of that class. A treasury is paid some lines at plan (the outside stand-in, the
+ * named installments, the tier, and the outside's part of a property, sales, income or payroll line), so those
+ * follow the plan they were paid against; the rest is what its own payers sent. Scaling every line by the one
+ * ratio of collections to the base would scale the lines paid at plan too, so a government whose payers send
+ * less than the published level would see its plan fall each year with them, not with its payers. Each class is
+ * set from its own receipts, so the own plan still totals last year's collections.
+ */
+function replanFactors(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  fy: number,
+): { readonly atPlan: number; readonly payers: number } | undefined {
+  const collected = collectedLastYear(api, gov, fy);
+  if (collected === undefined) return undefined;
+  const aid = aidRevenueLines();
+  let atPlanBase = 0;
+  let payersBase = 0;
+  for (const [line, v] of Object.entries(
+    baseBudget(api, gov, fy - 1).revenueMinor,
+  )) {
+    if (aid.has(line)) continue;
+    const share = payerShareOfLine(api, gov, line);
+    atPlanBase += v * (1 - share);
+    payersBase += v * share;
+  }
+  if (!(atPlanBase + payersBase > 0)) return undefined;
+  const atPlan = paidAtPlanMinor(
+    api,
+    gov,
+    `${fy - 1}-${gov.fiscalYearStart}`,
+    `${fy}-${gov.fiscalYearStart}`,
+  );
+  const whole = collected / (atPlanBase + payersBase);
+  const sent = collected - atPlan;
+  // A class with no published line, or receipts that cannot be told apart (what was paid at plan more than the
+  // treasury took in), leaves the whole ratio for both.
+  if (!(atPlanBase > 0) || !(payersBase > 0) || sent < 0)
+    return { atPlan: whole, payers: whole };
+  return { atPlan: atPlan / atPlanBase, payers: sent / payersBase };
+}
+
 /** Where each federal spending line's dollars go: to households (benefits), or elsewhere (interest to bondholders, purchases). */
 const FEDERAL_DESTINATION = federalLines.lines as Readonly<
   Record<string, string>
@@ -1781,12 +1832,31 @@ function legislatedBudget(
   // Aid other governments pay stays as its payer's budget and any law set it: it does not follow this
   // government's own collections, which would carry last year's aid (a law's included) into this year twice.
   const aid = aidRevenueLines();
-  const revenue = Object.fromEntries(
-    Object.entries(base.revenueMinor).map(([line, v]) => [
-      line,
-      aid.has(line) ? v : Math.round(v * (collected ?? 1)),
-    ]),
+  const factors = replanFactors(api, gov, fy);
+  const revenue: Record<string, number> = Object.fromEntries(
+    Object.entries(base.revenueMinor).map(([line, v]) => {
+      if (aid.has(line) || !factors) return [line, v];
+      const share = payerShareOfLine(api, gov, line);
+      return [
+        line,
+        Math.round(v * ((1 - share) * factors.atPlan + share * factors.payers)),
+      ];
+    }),
   );
+  // The own lines still total what the government collected (`collected` over the base, each line rounded
+  // once): the cents the class split rounds off land on the largest line, so only the mix moves.
+  if (factors && collected !== undefined) {
+    const own = Object.keys(revenue).filter((line) => !aid.has(line));
+    const target = own.reduce(
+      (sum, line) => sum + Math.round(base.revenueMinor[line]! * collected),
+      0,
+    );
+    const largest = own.reduce((a, b) => (revenue[b]! > revenue[a]! ? b : a));
+    revenue[largest] =
+      revenue[largest]! +
+      target -
+      own.reduce((sum, line) => sum + revenue[line]!, 0);
+  }
   const spending = { ...carried };
   for (const set of [enactedBudgetChanges(api, gov.id), changes])
     for (const [line, delta] of Object.entries(set))
