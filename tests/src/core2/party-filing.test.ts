@@ -7,6 +7,8 @@
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { advanceToFilingOpen } from "../../support/gov-test-clock";
+import { openLaws } from "../../../src/core2/modules/laws";
 import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
@@ -72,11 +74,18 @@ describe(`filing under a party (seed ${seed})`, () => {
           minimumPeople: 300,
         }),
       );
+      // The laws in force: the campaign engine reads them on the days the
+      // world plays to the first filing window.
+      openLaws(core);
       openOffices(core, place.seed, core.date);
       openElections(core);
       openCampaigns(core);
       openParties(core);
       openVoting(core);
+      // A place whose filing windows open after the start date has nothing
+      // to file for that day; the world plays to the first one, as a player
+      // there would wait for it.
+      advanceToFilingOpen(core);
       const api = coreAPI(core);
       const party = partiesHere(api)
         .filter((p) => p.side !== 0)
@@ -86,7 +95,7 @@ describe(`filing under a party (seed ${seed})`, () => {
         continue;
       }
       const contest = openContests(api).find(
-        (c) => c.filingDeadline >= START && c.level !== "federal",
+        (c) => c.filingDeadline >= core.date && c.level !== "federal",
       );
       if (!contest) {
         passedOver.push(`${where}: no local contest open for filing`);
