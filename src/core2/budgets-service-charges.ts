@@ -7,7 +7,7 @@
  * government's charges are paid by the people elsewhere who use its services
  * (revenue-payers.json), less what the town's households already paid. What the charges are for
  * follows what the government's own budget spends on each service
- * (`data/budgets/charges-by-service.json`).
+ * (`src/core2/data/budgets/charges-by-service.json`).
  *
  * Households pay by their living cost and businesses' own charges are inside
  * it (stopgap SG-GOV-service-charges-by-living-cost).
