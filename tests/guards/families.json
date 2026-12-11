@@ -1231,6 +1231,7 @@
         "tests/src/core2/relatives-distinct-names.test.ts",
         "tests/src/core2/renewal-snapshot.test.ts",
         "tests/src/core2/renewal.test.ts",
+        "tests/src/core2/rent-notice-referral.test.ts",
         "tests/src/core2/representative-sample.test.ts",
         "tests/src/core2/resting-stress.test.ts",
         "tests/src/core2/results-mode-life.test.ts",

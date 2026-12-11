@@ -17,6 +17,30 @@ const HOUSING = "housing";
 export const table = (api: CoreAPI, name: string) =>
   api.moduleState(HOUSING).table(name);
 
+/**
+ * An official took up a household's rent notice at office hours
+ * (constituent-cases.ts `resolve`): the open eviction case carries the
+ * referral, and the rent assistance engine (housing-assistance.ts
+ * `payRentAssistance`) serves a referred household first while its case stays
+ * open. A case already closed takes nothing.
+ */
+export function referRentNotice(
+  api: CoreAPI,
+  evictionCaseId: string,
+  referral: { caseId: string; officialId: string },
+): boolean {
+  if (!api.state.modules.has(HOUSING)) return false;
+  const row = table(api, "cases").get(evictionCaseId);
+  if (!row || row.open !== true) return false;
+  table(api, "cases").put({
+    ...row,
+    referredByCaseId: referral.caseId,
+    referredBy: referral.officialId,
+    referredOn: api.state.date,
+  });
+  return true;
+}
+
 /** A home a household sold that no buyer has taken yet. */
 export interface Listing {
   /** The `home-sale:` (or foreclosure sale) row that put it on the market. */

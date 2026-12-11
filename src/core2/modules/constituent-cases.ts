@@ -50,6 +50,7 @@ import {
   openEvictionCaseOf,
   type EvictionCaseRow,
 } from "../housing-reads";
+import { referRentNotice } from "../housing-writes";
 import { makeCase, SPEECH_MODULE_ID } from "./people";
 import problemQuestions from "../data/constituent-cases/problem-questions.json" with { type: "json" };
 import SCENE_ENDINGS from "../data/constituent-cases/scene-endings.json" with { type: "json" };
@@ -367,9 +368,11 @@ export function bringCases(api: CoreAPI): void {
   // by their id and decided by the same rule, and they are filled in only
   // when the official who hears it is the player, or the player opens them.
   if (local.length)
+    // The same order a full resident's problems are read in (`problemOf`):
+    // a rent notice before being out of work.
     for (const seeker of [
-      ...countedOutOfWork(api, town),
       ...countedWithRentNotice(api, town),
+      ...countedOutOfWork(api, town),
     ]) {
       if (recent(seeker.personId)) continue;
       if (
@@ -819,6 +822,15 @@ function resolve(
       officialId: row.officialId,
     });
     outcome = "referred-to-custody-review";
+  } else if (decision === "help" && row.problem === "rent-notice") {
+    // The rent assistance engine reads the referral on its next payment day:
+    // the household is served first while its notice stays open.
+    outcome = referRentNotice(api, String(row.facts.caseId), {
+      caseId: row.id,
+      officialId: row.officialId,
+    })
+      ? "referred-to-rent-assistance"
+      : "referred-notice-closed";
   } else if (decision === "help") {
     // The jobs engine reads the referral when an employer chooses among
     // applicants.
