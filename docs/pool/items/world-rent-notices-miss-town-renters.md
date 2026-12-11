@@ -5,11 +5,11 @@ area: world
 kind: bug
 priority: 1
 size: M
-status: claimed
+status: in-pr
 standard: 2
 root: none
 claimed-by: claude/rent-notices-own-place
-pr:
+pr: #11736
 after:
 blocked-on:
 lead: m0-m2
