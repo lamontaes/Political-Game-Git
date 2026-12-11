@@ -5,10 +5,10 @@ area: core
 kind: bug
 priority: 2
 size: M
-status: claimed
+status: in-pr
 standard: 2
 claimed-by: claude/mortgage-full-household-late
-pr:
+pr: #11732
 after:
 blocked-on:
 lead: long-game
