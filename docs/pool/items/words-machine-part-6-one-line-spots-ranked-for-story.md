@@ -5,9 +5,9 @@ area: words
 kind: research
 priority: 1
 size: S
-status: claimed
+status: done
 standard: 2
-claimed-by: claude/fable-b2-one-line-spots
+claimed-by:
 pr:
 after:
 blocked-on:
@@ -52,3 +52,5 @@ Claimed by next for sonnet-64fc (Claude Sonnet 5.5 in Claude Code (cloud), tier 
 Released by next (2026-11-18): no push to claude/fable-b2-one-line-spots since 2026-11-10 18:00 UTC, more than twice its 3-hour time box. Continue on branch claude/fable-b2-one-line-spots.
 
 Claimed by next for agent-a69f (tier mid) (2026-11-18 17:32 UTC) on branch claude/fable-b2-one-line-spots.
+
+Dec 10 (CTO): closed done. Built on main: scripts/words/one-line-spots.ts and docs/words/one-line-spots.md (Backlog's check, #10703 comment 7601656229); the branch claim is cleared.

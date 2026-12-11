@@ -282,6 +282,29 @@
         "lead": "OPUS-GOV"
       }
     },
+    "justice.low-level-arrests": {
+      "id": "justice.low-level-arrests",
+      "owner": "core2-public-safety-v1",
+      "unit": "rate",
+      "level": "place",
+      "denominator": "1,000 residents a year",
+      "cadence": "monthly",
+      "source": {
+        "tag": "SOURCED",
+        "citation": "The engine's own records in the played world."
+      },
+      "fold": "december",
+      "traceInputs": [],
+      "web": {
+        "record": "public-safety months.lowLevelRatePer1000 (minor arrests per 1,000 residents a year: each category's strength times the police hours the town's lines paid that month times the town's minor-offending weight per resident; the opening month's row holds the rate the line's officers make at the staff's hours a head)",
+        "module": "core2-public-safety-v1",
+        "table": "months",
+        "field": "lowLevelRatePer1000",
+        "unitScale": 1,
+        "ownsOutcome": false,
+        "lead": "OPUS-GOV"
+      }
+    },
     "police.officers-per-1000": {
       "id": "police.officers-per-1000",
       "owner": "core2-public-safety-v1",
@@ -340,7 +363,7 @@
       "fold": "december",
       "traceInputs": [],
       "web": {
-        "record": "the federal budget row's national defense line in force (the budgets module), above its base as a share of the base, times the state's fiscal 2024 defense contracts per resident over its output per resident (data/research/federal/defense-contracts-by-state-fy2024.json), as a percent of what the state produces",
+        "record": "the federal budget row's national defense line in force (the budgets module), above its base as a share of what is in force, times the defense dollars the country tier sent the state last month over what its sectors sold that month, as a percent of what the state produces",
         "reader": "defense-boost-pct",
         "field": "",
         "unitScale": 1,
@@ -361,7 +384,7 @@
       "fold": "december",
       "traceInputs": [],
       "web": {
-        "record": "the federal budget row in force (the budgets module): its outlays less its receipts, summed over its lines, against the base row for the same fiscal year (the Treasury's statement), as percentage points of what the nation produces (the states' BEA output, data/research/federal/defense-contracts-by-state-fy2024.json)",
+        "record": "the federal budget row in force (the budgets module): its outlays less its receipts, summed over its lines, against the base row for the same fiscal year (the Treasury's statement), as percentage points of what the nation produces (a year of what every state's sectors sold in the country tier)",
         "reader": "federal-deficit-change",
         "field": "",
         "unitScale": 1,

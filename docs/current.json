@@ -2291,6 +2291,18 @@
       "why": "The test drew a town placed in no district of either chamber; none exists, so it could not stage its case (Green main, World's vote)."
     },
     {
+      "old": "tests/src/director/last-day-played.test.ts",
+      "now": "removed; no file stands in its place: jobs happen in the background, so the scene it played is deleted",
+      "when": "2026-11-25",
+      "why": "The owner's Nov 24 ruling (CTO 7149991369 on #10377): job events stop the player for no talk. It was the last day at work's played test."
+    },
+    {
+      "old": "tests/src/director/favor-job-played.test.ts",
+      "now": "removed; no file stands in its place: jobs happen in the background, so the scene it played is deleted",
+      "when": "2026-11-25",
+      "why": "The owner's Nov 24 ruling (CTO 7149991369 on #10377): job events stop the player for no talk. It was the laid-off friend's call's played test."
+    },
+    {
       "old": "src/director/yearly-address.ts",
       "now": "src/director/opening-story.ts tellFederalAddress, written onto the federal engine's one joint-address record by src/core2/office-day-federal-president.ts deliverAddress through the module field addressTelling",
       "when": "2026-12-02",
@@ -4637,6 +4649,12 @@
       "why": "The news-roll-call and news-roll-call-headline outline kinds had no reader: nothing in the game asks the planner for either, so their lines in outline-news.json and these gate inputs were deleted. Owner, Dec 7: \"Kill everything the game doesn't use\"."
     },
     {
+      "old": "data/research/outcome-web/place-outcome-bases-2024.json",
+      "now": "src/core2/school-outcomes.ts, src/core2/death-cause.ts and src/core2/public-safety.ts: the school, police, arrest and youth firearm rates open at what each engine's own records make",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 7: no real figures in the game. The published levels survive only as a check in tests."
+    },
+    {
       "old": "data/budgets/treasury-spending.json",
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
@@ -4827,6 +4845,12 @@
       "now": "src/core2/data/world-metrics/poverty-line.json and src/core2/world-poverty.ts povertyThresholdMinor: the official method (a multiple of food spending) at the world's own pay",
       "when": "2026-12-09",
       "why": "Owner, Dec 7: no real figures in the game. The published level survives only as a fitted strength or a check in tests."
+    },
+    {
+      "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "now": "defenseBoostPct in src/core2/gov-measures.ts reads the country tier's own defense dollars and output for each state",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real fiscal 2024 contracts and output by state are deleted."
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "id": "ranchers-and-towns-debate-groundwater-pumping-limits",
+  "kind": "voice",
+  "summary": "Farmers, ranchers, and rural towns debate setting state limits on groundwater withdrawal.",
+  "realLife": "Texas Senate Committee on Water, Agriculture, and Rural Affairs Interim Report (Dec 2026), Montana Legislature groundwater debate (Feb 2025), U.S. House Agriculture Subcommittee water rights hearing testimony (Sept 2014), and U.S. Senate Agriculture Colorado Field Hearing (June 2024). Supporters warned unchecked industrial and subdivision pumping drains aquifers and leaves family wells dry; agricultural witnesses warned state withdrawal caps threaten adjudicated water rights, crops, and rural livelihoods.",
+  "sources": [
+    "Texas Senate Committee on Water, Agriculture, and Rural Affairs Interim Report to the 90th Legislature (Dec 1, 2026)",
+    "Montana Legislature public comment on groundwater development and basin limits (Feb 2025)",
+    "U.S. House Agriculture Subcommittee hearing testimony on Western farm and ranch water rights (Sept 10, 2014)",
+    "U.S. Senate Agriculture Committee Colorado Field Hearing testimony on irrigated agriculture (June 2024)"
+  ],
+  "inGame": "A governor or candidate takes a stand for or against limiting groundwater withdrawals.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent argues water rights are private property that farmers and ranchers depend on to keep crops and cattle alive.",
+      "pulledBy": "stance-against on limit-groundwater-withdrawal",
+      "writesBack": "Voters weigh farm output and property rights against aquifer depletion."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker warns unchecked pumping drains shared aquifers and leaves rural family wells dry.",
+      "pulledBy": "stance-for on limit-groundwater-withdrawal",
+      "writesBack": "Voters weigh long-term drinking water and basin protection."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:agriculture-natural-resources.limit-groundwater-withdrawal"
+  ]
+}
