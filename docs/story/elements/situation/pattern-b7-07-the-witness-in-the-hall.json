@@ -2,11 +2,12 @@
   "id": "pattern-b7-07-the-witness-in-the-hall",
   "kind": "situation",
   "summary": "The witness in the hall: A resident who testified catches the player in the hall and says what the bill would do to them.",
-  "realLife": "One life: A father drove to a statehouse to testify for a shield law protecting care for his son, compared his son's care to his late wife's cancer treatment, and asked the committee to advance the bill. The room applauded and several people thanked him afterward; the committee advanced the bill. Another: A seven-year-old girl and her parents testified in an almost eleven-hour Senate hearing against a bathroom bill, together for about six minutes. The committee gave a short thanks, the child's nerves gave way afterward, and the committee voted the bill out hours later, after the family had left. Another: A daughter told a Minnesota committee that surveillance video showed her father's death in an assisted living home and urged the bill, while an industry group's speaker said it was unclear whether facilities could meet its rules. The sponsors of the bills in both chambers spoke after.",
+  "realLife": "One life: A father drove to a statehouse to testify for a shield law protecting care for his son, compared his son's care to his late wife's cancer treatment, and asked the committee to advance the bill. The room applauded and several people thanked him afterward; the committee advanced the bill. Another: A seven-year-old girl and her parents testified in an almost eleven-hour Senate hearing against a bathroom bill, together for about six minutes. The committee gave a short thanks, the child's nerves gave way afterward, and the committee voted the bill out hours later, after the family had left. Another: A daughter told a Minnesota committee that surveillance video showed her father's death in an assisted living home and urged the bill, while an industry group's speaker said it was unclear whether facilities could meet its rules. The sponsors of the bills in both chambers spoke after. Another: A home care aide and mother of three told a state senate committee in Washington in 2015 that her hourly pay did not cover her family's needs, and that she skipped meals so her sons had enough to eat.",
   "sources": [
     "https://stephenthedad.substack.com/p/standing-up-testimony-confrontation",
     "https://www.texastribune.org/2017/07/22/transgender-girl-gets-her-two-minutes-bathroom-bill",
-    "https://fox9.com/news/lawmakers-blast-no-lift-policies-assisted-living-veterans-death-march-18"
+    "https://fox9.com/news/lawmakers-blast-no-lift-policies-assisted-living-veterans-death-march-18",
+    "https://www.tvw.org/blog/2015/03/push-to-raise-statewide-minimum-wage-heard-in-state-senate"
   ],
   "fits": ["journal", "news", "office"],
   "slots": ["the witness", "committee chair", "the sponsor", "the body"],
