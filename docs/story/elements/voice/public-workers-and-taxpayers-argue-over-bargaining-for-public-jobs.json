@@ -1,0 +1,41 @@
+{
+  "id": "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs",
+  "kind": "voice",
+  "summary": "Supporters of letting public workers bargain say teachers, nurses and road crews should have a say in the terms of the public's work, that bargaining lets teachers push for smaller classes as well as pay, that a fair contract keeps trained firefighters and officers from leaving, and that a contract forces no town to agree to anything; opponents say taxpayers pay every raise without a seat at the table, that contracts tie the hands of school boards and councils trying to balance budgets, and that pay by seniority makes it harder to reward the best teachers.",
+  "realLife": "Iowa lawmakers who limited public workers' bargaining to base wages said it gave local employers room in their budgets and returned control of spending to taxpayers, while hundreds spoke against it at a public hearing (AP via Washington Times, Feb 14, 2017). Nevada's 2015 overhaul was argued as restoring balance against local unions' burden on taxpayers, and attacked as punitive and expensive (Las Vegas Sun, May 26, 2015). Virginia teachers said a 2020 law letting local boards bargain would give them a voice on class size, counselors and pay, while others warned of cost and higher taxes (Education Week, Mar 2020). Colorado county commissioners said bargaining for county workers would add costs and cut services, while sponsors said it forced no commission to accept a contract (Colorado Sun, Apr 25, 2022). Utah lawmakers repealed their 2025 ban on public bargaining after unions gathered signatures for a referendum (KUER, Dec 9, 2025).",
+  "sources": [
+    "AP via Washington Times, on the Iowa Legislature's collective bargaining bill (Feb 14, 2017)",
+    "Las Vegas Sun, on a committee hearing on a bill overhauling public employee bargaining (May 26, 2015)",
+    "Education Week, on Virginia teachers nearing collective bargaining rights (Mar 2020)",
+    "Colorado Sun, on a bill to let county employees bargain collectively (Apr 25, 2022)",
+    "KUER, on Utah lawmakers repealing the ban on public union bargaining (Dec 9, 2025)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against letting public workers bargain together over their contracts, in a State of the State, an inaugural or a stump speech; where public workers already bargain, the stand is to keep that right or end it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says taxpayers pay every raise in a public contract and don't get a seat at the table.",
+      "pulledBy": "stance-against on public-sector-collective-bargaining",
+      "writesBack": "Voters weigh public workers' voice against taxpayers' control of the budget."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a contract forces no town to agree to anything; it only puts both sides at the same table.",
+      "pulledBy": "stance-for on public-sector-collective-bargaining",
+      "writesBack": "Voters weigh what a contract binds a town to."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+  ]
+}

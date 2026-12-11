@@ -9325,6 +9325,535 @@
       ]
     },
     {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-fight-to-put-a-price-on-carbon-pollution-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll fight to put a price on carbon pollution in {realm-name}, and to spend that money where the air is dirtiest.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-local.stand.every-ton-of-carbon-a-big-company-puts-into-the-air-over-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every ton of carbon a big company puts into the air over {realm-name} should come with a bill. I'll make sure it does.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-informal",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-local.stand.i-ll-fight-to-keep-the-price-on-carbon-in-realm-name-so-the-comp",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll fight to keep the price on carbon in {realm-name}, so the companies that pollute the most keep paying for it instead of you.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-local.stand.a-price-on-carbon-is-a-tax-on-your-commute-your-power-bill-and-y",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A price on carbon is a tax on your commute, your power bill and your groceries. I won't put that on families in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-work-to-repeal-the-price-on-carbon-in-realm",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll work to repeal the price on carbon in {realm-name} and leave that money in your pocket.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-local.stand.a-carbon-price-that-sends-jobs-and-paychecks-out-of-realm-name-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A carbon price that sends jobs and paychecks out of {realm-name} to places without one isn't a plan I'll back.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-fight-for-a-clean-air-plan-so-children-in-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll fight for a clean air plan so children in the parts of {realm-name} with the worst air can breathe easier outside.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-make-the-biggest-polluters-in-realm-name-clean-up-first-bef",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll make the biggest polluters in {realm-name} clean up first, before any family is asked to pay more to keep its car on the road.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-fight-to-keep-our-clean-air-plan-in-realm-name-because-no-f",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll fight to keep our clean air plan in {realm-name}, because no family living with the dirtiest air ever chose to breathe it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-duty-bound", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-want-clean-air-in-realm-name-as-much-as-anyone-but-i-won-t-mak",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want clean air in {realm-name} as much as anyone, but I won't make drivers pay for repairs they can't afford on the car they need for work.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-make-working-people-in-realm-name-pay-with-their-jobs-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't make working people in {realm-name} pay with their jobs to clean up air they didn't dirty.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-stand-with-the-teachers-nurses-and-bus-driv",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll stand with the teachers, nurses and bus drivers who work for the public in {realm-name} and fight for their right to bargain together.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-local.stand.the-people-who-keep-realm-name-running-deserve-a-voice-in-their",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The people who keep {realm-name} running deserve a voice in their own pay and their own safety on the job.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-protect-the-right-of-public-workers-in-realm-name-to-bargai",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll protect the right of public workers in {realm-name} to bargain together, and I'll make sure their contracts are posted for every taxpayer to read.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-local.stand.your-taxes-pay-public-salaries-in-realm-name-so-the-people-you-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Your taxes pay public salaries in {realm-name}, so the people you elect should set them in public, not in a closed-door deal with union leaders.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-work-to-end-collective-bargaining-for-publi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll work to end collective bargaining for public jobs in {realm-name}, so schools can pay their best teachers what they're worth.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-saddle-realm-name-with-union-contracts-that-lock-in-rais",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't saddle {realm-name} with union contracts that lock in raises for years, whatever happens to the budget.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
       "key": "outline-local.stand.renters-in-can-t-always-choose-their-own-internet-hookup-so-a-pr",
       "move": "stand",
       "kind": "spoken",

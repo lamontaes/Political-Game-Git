@@ -1,0 +1,41 @@
+{
+  "id": "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air",
+  "kind": "voice",
+  "summary": "Supporters of a clean air plan for the places whose air fails the federal health limit say children with asthma are kept indoors on the worst days, that the plants putting out the most should cut back first, that families downwind deserve the same air as everyone else, and that without a plan the federal government can hold back highway money; opponents say much of the bad air blows in from elsewhere, that new limits cost plant workers their jobs, and that emissions tests and repair bills fall on drivers who can least afford them.",
+  "realLife": "Colorado's air commission passed a Front Range ozone plan over objections that it left out limits on vehicles and oil and gas and kept missing the federal standard, while industry welcomed it (CPR News, Dec 19, 2022). Health researchers said ozone triggers asthma attacks and is hardest on children, older adults and outdoor workers, and that half or more of the region's ozone comes from outside the state (KFF Health News, Jul 11, 2022). Utah's air director and lawmakers said ozone blown in from elsewhere makes the federal standard hard to meet (Deseret News, May 15, 2024). Northeast Ohio drivers stayed in emissions tests after federal regulators rejected a state lawmaker's plan to replace them with self-certification (Spectrum News, Dec 12, 2025). In Bexar County, Texas, a council member sought to suspend new emissions testing over repair bills for working families and fixed-income seniors, while supporters said it finds polluting cars (Texas Public Radio, Dec 7, 2026).",
+  "sources": [
+    "CPR News, on the air commission's vote on the Front Range ozone plan (Dec 19, 2022)",
+    "KFF Health News, on gaps in Colorado's ozone legislation (Jul 11, 2022)",
+    "Deseret News via Yahoo News, \"'We've been dealt a tough hand': Utah struggling to meet national ozone air quality standards\" (May 15, 2024)",
+    "Spectrum News, on federal regulators rejecting an end to E-Check in Northeast Ohio (Dec 12, 2025)",
+    "Texas Public Radio, on new Bexar County emissions testing and the cost of repairs (Dec 7, 2026)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against a clean air plan that limits polluters where the air fails the federal health limit, in a State of the State, an inaugural or a stump speech; where such a plan is already in force, the stand is to keep it or repeal it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says much of the bad air blows in from elsewhere, so new limits on local plants cost jobs without clearing it.",
+      "pulledBy": "stance-against on clean-air-plan-for-polluted-counties",
+      "writesBack": "Voters weigh local jobs against cleaner air where it is worst."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that families living downwind of the plants deserve the same air as everyone else.",
+      "pulledBy": "stance-for on clean-air-plan-for-polluted-counties",
+      "writesBack": "Voters weigh who breathes the dirtiest air."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+  ]
+}

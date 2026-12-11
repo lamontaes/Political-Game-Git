@@ -9110,6 +9110,1189 @@
       ]
     },
     {
+      "key": "outline-theme.stand.right-now-the-biggest-polluters-in-realm-name-pay-nothing-for-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Right now, the biggest polluters in {realm-name} pay nothing for the carbon they put in the air. I want them paying for every ton of it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.a-price-on-carbon-pollution-would-bring-in-money-we-could-spend",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A price on carbon pollution would bring in money we could spend helping families in {realm-name} make their homes use less power and cut their energy bills.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.when-pollution-costs-a-company-money-it-finds-ways-to-make-less",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When pollution costs a company money, it finds ways to make less of it. That's the whole idea behind a price on carbon in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.any-one-place-can-call-its-share-of-carbon-pollution-too-small-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Any one place can call its share of carbon pollution too small to matter. If every place said that, nothing would change. I won't say it about {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.repealing-the-price-on-carbon-in-realm-name-wouldn-t-guarantee-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Repealing the price on carbon in {realm-name} wouldn't guarantee anyone a cheaper tank of gas. It would let the biggest polluters pollute for free again.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.a-price-on-carbon-shows-up-at-the-gas-pump-on-the-power-bill-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A price on carbon shows up at the gas pump, on the power bill and in the price of groceries brought into {realm-name}. Working families pay it first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.our-share-of-the-world-s-carbon-is-small-any-price-on-it-here-co",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our share of the world's carbon is small. Any price on it here costs families in {realm-name} plenty and does little to change the climate.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.put-a-price-on-carbon-and-some-employers-in-realm-name-would-mov",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Put a price on carbon, and some employers in {realm-name} would move to places that don't charge one. The jobs would leave, and the pollution would go on somewhere else.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.our-price-on-carbon-makes-life-in-realm-name-cost-more-for-famil",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our price on carbon makes life in {realm-name} cost more for families with no cleaner way to get to work. Send me a repeal, and I'll sign it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.price-carbon",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["drivers-and-climate-groups-argue-over-a-price-on-carbon"],
+      "issues": ["question:us-policy-positions:environment-energy.price-carbon"]
+    },
+    {
+      "key": "outline-theme.stand.on-the-worst-days-in-parts-of-realm-name-parents-keep-children-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "On the worst days in parts of {realm-name}, parents keep children with asthma indoors. A clean air plan for the dirtiest air would put limits on what causes it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.where-the-air-in-realm-name-fails-the-federal-health-limit-the-b",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Where the air in {realm-name} fails the federal health limit, the biggest sources of pollution should cut back first. That's what a clean air plan asks of them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-we-don-t-write-a-plan-to-clean-up-our-dirtiest-air-the-federa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we don't write a plan to clean up our dirtiest air, the federal government can hold back highway money from {realm-name}. I'd rather we do the work ourselves.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.our-clean-air-plan-limits-what-smokestacks-and-tailpipes-can-put",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our clean air plan limits what smokestacks and tailpipes can put into the dirtiest air in {realm-name}. Rolling it back would send that pollution into children's lungs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.clean-air-shouldn-t-depend-on-which-part-of-realm-name-you-live",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Clean air shouldn't depend on which part of {realm-name} you live in. Families downwind of the smokestacks deserve the same air as everyone else.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-our-bad-air-blows-in-from-somewhere-else-piling-new-limits",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When our bad air blows in from somewhere else, piling new limits on the plants in {realm-name} won't clear it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.in-realm-name-a-clean-air-plan-could-mean-new-emissions-rules-fo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, a clean air plan could mean new emissions rules for our cars, repair bills drivers can't afford, and costly limits on the businesses that employ our neighbors.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.every-new-pollution-limit-in-realm-name-has-a-cost-and-workers-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every new pollution limit in {realm-name} has a cost, and workers often pay it. I'd clean the air without closing the places people work.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.our-clean-air-plan-in-realm-name-costs-drivers-and-the-businesse",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our clean air plan in {realm-name} costs drivers and the businesses that hire our neighbors more than it buys in cleaner air. Let's rewrite it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-plant-owners-argue-over-a-plan-to-clean-the-dirtiest-air"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-air-plan-for-polluted-counties"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.teachers-nurses-and-road-crews-in-realm-name-do-the-public-s-wor",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Teachers, nurses and road crews in {realm-name} do the public's work, and they should have a say in the terms of it. Let public workers bargain together.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-people-who-teach-children-in-realm-name-know-what-a-classroo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The people who teach children in {realm-name} know what a classroom needs. When public workers bargain together, they can fight for smaller classes as well as their pay.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.we-spend-months-training-a-firefighter-or-a-corrections-officer",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We spend months training a firefighter or a corrections officer, then lose them to a better-paying job somewhere else. A fair contract keeps them serving {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.public-workers-in-realm-name-sit-down-with-their-employers-and-b",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public workers in {realm-name} sit down with their employers and bargain a contract. Taking that right away won't fix a budget. It will drive good people out of public jobs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.bargaining-doesn-t-hand-public-workers-in-realm-name-a-blank-che",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Bargaining doesn't hand public workers in {realm-name} a blank check. It makes the people who sign their paychecks sit down with them at the same table.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-public-workers-bargain-a-contract-taxpayers-in-realm-name-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When public workers bargain a contract, taxpayers in {realm-name} pay for every raise, and they don't get a seat at the table.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.union-contracts-for-public-workers-would-tie-the-hands-of-the-pe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Union contracts for public workers would tie the hands of the people who write budgets in {realm-name}, in lean years and good ones alike.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-great-teacher-in-realm-name-should-be-paid-like-one-a-union-co",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A great teacher in {realm-name} should be paid like one. A union contract that pays everyone by seniority makes that harder.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.public-worker-contracts-in-realm-name-take-choices-away-from-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public worker contracts in {realm-name} take choices away from the people you elected to run the government. I'm ready to sign a bill ending collective bargaining for public jobs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "public-workers-and-taxpayers-argue-over-bargaining-for-public-jobs"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.public-sector-collective-bargaining"
+      ]
+    },
+    {
       "key": "outline-theme.stand.public-broadband-sounds-neat-on-paper-yet-taxpayers-would-still-",
       "move": "stand",
       "kind": "spoken",
