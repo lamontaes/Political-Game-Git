@@ -84,6 +84,8 @@ export interface TownCentury {
   readonly originShares: readonly number[];
   /** Share of the town's people born abroad. */
   readonly foreignBornShare: number;
+  /** Share of the town's people born in another state or territory of the country. */
+  readonly bornOtherStateShare: number;
   /** Share of the town's adults who are citizens. */
   readonly adultCitizenShare: number;
   /** Adults (18 and over). */
@@ -327,6 +329,7 @@ export function townCentury(place: string, seed: string): TownCentury {
     ageBands: people.ageBands,
     originShares: Array.from(grown.origins!).map((n) => n / originTotal),
     foreignBornShare: people.foreignBornShare,
+    bornOtherStateShare: people.bornOtherStateShare,
     adultCitizenShare: people.adultCitizenShare,
     adults: people.adults,
     householdShares: householdSharesOf(people.ageBands, years),
@@ -388,6 +391,7 @@ function strengths<const N extends readonly string[]>(
 interface GrownTown {
   readonly bands: Float64Array;
   readonly foreignBorn: number;
+  readonly bornOtherState: number;
   readonly noncitizens: number;
   readonly origins: Float64Array | null;
   readonly populationByYear: number[] | null;
@@ -474,6 +478,9 @@ function runTown(geoid: string, seed: string, whole: boolean): GrownTown {
     );
   foreignBorn = Math.min(foreignBorn, size0 * mostForeignBornShare);
   let noncitizens = foreignBorn * k.noncitizenShareOfForeignBorn1925;
+  // People born in another state: none counted in 1925. The century makes
+  // them from its own moves, and those alive in 1925 are gone by day one.
+  let bornOtherState = 0;
   // The town's own pull on movers and arrivals (its setting, its harbor or
   // crossroads): generation of what the place is, fixed for the century.
   const pull =
@@ -497,6 +504,8 @@ function runTown(geoid: string, seed: string, whole: boolean): GrownTown {
   const originBirths = ORIGIN_BIRTHS.map((name) => c(name));
   const originArrivals = ORIGIN_ARRIVALS.map((name) => c(name));
   const birthWeights = new Float64Array(ORIGINS.length);
+  // Of the town's net movers, the share who cross a state line (the country tier's own strength).
+  const interstateShare = macroP("countryInterstateShareOfMoves");
 
   // The town's people and its women of mothering age (half of each band),
   // summed from the bands at the start of each year; each year's last pass
@@ -598,6 +607,19 @@ function runTown(geoid: string, seed: string, whole: boolean): GrownTown {
     );
     foreignBorn = Math.min(foreignBorn, after);
     noncitizens = Math.min(noncitizens, foreignBorn);
+    // Born in another state: they die and move away with the town, and of
+    // the town's own net movers in, the share who come across a state line.
+    // Children born in the town are born here.
+    bornOtherState = Math.max(
+      zero,
+      Math.min(
+        after - foreignBorn,
+        bornOtherState *
+          (one - adultDeathShare) *
+          (netMoves < 0 ? keepShare : 1) +
+          Math.max(0, netMoves) * interstateShare,
+      ),
+    );
     populationByYear?.push(after);
     total = nextTotal;
     mothers = nextMothers;
@@ -605,6 +627,7 @@ function runTown(geoid: string, seed: string, whole: boolean): GrownTown {
   return {
     bands,
     foreignBorn,
+    bornOtherState,
     noncitizens,
     origins,
     populationByYear,
@@ -619,6 +642,7 @@ function peopleOf(grown: GrownTown): {
   readonly ageBands: number[];
   readonly adults: number;
   readonly foreignBornShare: number;
+  readonly bornOtherStateShare: number;
   readonly adultCitizenShare: number;
 } {
   const one = c("one");
@@ -635,6 +659,10 @@ function peopleOf(grown: GrownTown): {
   adults += (ageBands[childBands - 1] ?? 0) * grown.adultShareOfBand15To19;
   adults = Math.round(adults);
   const foreignBornShare = Math.min(one, grown.foreignBorn / total);
+  const bornOtherStateShare = Math.min(
+    one - foreignBornShare,
+    grown.bornOtherState / total,
+  );
   const adultCitizenShare =
     adults > 0
       ? Math.min(
@@ -645,7 +673,14 @@ function peopleOf(grown: GrownTown): {
           ),
         )
       : one;
-  return { population, ageBands, adults, foreignBornShare, adultCitizenShare };
+  return {
+    population,
+    ageBands,
+    adults,
+    foreignBornShare,
+    bornOtherStateShare,
+    adultCitizenShare,
+  };
 }
 
 /** Whole counts in proportion to `parts`, summing to `total` (largest remainders). */
@@ -803,6 +838,7 @@ export interface PeopleSummary {
   /** In `ORIGINS` order, summing to 1. */
   readonly originShares: readonly number[];
   readonly foreignBornShare: number;
+  readonly bornOtherStateShare: number;
   readonly adultCitizenShare: number;
 }
 
@@ -821,6 +857,7 @@ export function stateTownsSummary(
   let population = 0;
   let adults = 0;
   let foreignBorn = 0;
+  let bornOtherState = 0;
   let citizens = 0;
   const origins = ORIGINS.map(() => 0);
   for (const id of ids) {
@@ -828,6 +865,7 @@ export function stateTownsSummary(
     population += town.population;
     adults += town.adults;
     foreignBorn += town.foreignBornShare * town.population;
+    bornOtherState += town.bornOtherStateShare * town.population;
     citizens += town.adultCitizenShare * town.adults;
     town.originShares.forEach((share, i) => {
       origins[i] = origins[i]! + share * town.population;
@@ -838,6 +876,7 @@ export function stateTownsSummary(
     adults,
     originShares: origins.map((n) => (population > 0 ? n / population : 0)),
     foreignBornShare: population > 0 ? foreignBorn / population : 0,
+    bornOtherStateShare: population > 0 ? bornOtherState / population : 0,
     adultCitizenShare: adults > 0 ? citizens / adults : 1,
   };
   if (summaries.size >= c("worldsKept") * c("statesAndTerritoriesKept"))

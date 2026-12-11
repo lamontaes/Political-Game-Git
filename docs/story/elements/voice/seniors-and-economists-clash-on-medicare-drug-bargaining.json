@@ -1,0 +1,36 @@
+{
+  "id": "seniors-and-economists-clash-on-medicare-drug-bargaining",
+  "kind": "voice",
+  "summary": "Lawmakers and witnesses debate letting Medicare bargain directly over prescription drug prices, weighing seniors rationing medicine against warnings about new drug research.",
+  "realLife": "In U.S. Senate Finance (Feb. 2022) and Senate HELP (Feb. 2024) hearings on prescription drug costs, witnesses pointed out that a handful of brand-name medicines without generic rivals drive most Medicare drug spending and force seniors to skip doses at the pharmacy counter. Economists and industry critics before House Ways and Means countered that government price setting risks discouraging investment in new treatments and pushing launch prices higher.",
+  "sources": [
+    "Written testimony of Amy Kapczynski, U.S. Senate Committee on Finance, Feb. 2, 2022: https://www.finance.senate.gov/wp-content/uploads/media/doc/Kapczynski%20Senate%20Testimony%20Final1.pdf",
+    "Written testimony of Peter Maybarduk, U.S. Senate HELP Committee, Feb. 8, 2024: https://www.help.senate.gov/download/02/08/2024/written-testimony-of-maybarduk_feb-8",
+    "Testimony on Lowering Drug Prices and Improving Medicare, House Ways and Means Committee (AEI): https://www.aei.org/research-products/testimony/testimony-on-lowering-drug-prices-and-improving-medicare/"
+  ],
+  "fits": ["speeches", "campaign", "office", "news"],
+  "slots": ["nation", "realm-name"],
+  "gates": ["stance-for", "stance-against"],
+  "weights": {
+    "inaugural": 0.6,
+    "state-of-the-union": 0.6,
+    "campaign-speech": 0.6
+  },
+  "usedBy": [],
+  "inGame": "policy:question:us-federal-positions:health.medicare-drug-price-negotiation in federal addresses and campaign speeches",
+  "turns": [
+    {
+      "way": "The speaker backs letting Medicare bargain on drug prices so seniors stop skipping doses or paying far more than patients abroad.",
+      "pulledBy": "stance-for",
+      "writes": "lower pharmacy bills for seniors and taxpayer savings"
+    },
+    {
+      "way": "The speaker opposes government price setting on medicines, warning it could dry up funding for the next generation of cures.",
+      "pulledBy": "stance-against",
+      "writes": "protecting medical research and speeding up generic competition instead"
+    }
+  ],
+  "issues": [
+    "question:us-federal-positions:health.medicare-drug-price-negotiation"
+  ]
+}

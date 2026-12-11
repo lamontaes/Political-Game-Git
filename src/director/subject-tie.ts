@@ -64,8 +64,6 @@ export const OWN_RECORD_KINDS: ReadonlySet<string> = new Set([
   "promise",
   "veto",
   "introduction",
-  "work-day",
-  "work-done",
   "death-news",
   "illness-news",
   "prison-news",
