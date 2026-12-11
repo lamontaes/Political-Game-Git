@@ -542,6 +542,7 @@
         "tests/src/core2/bank-deposits.test.ts",
         "tests/src/core2/bookkeeping.test.ts",
         "tests/src/core2/budgets.test.ts",
+        "tests/src/core2/town-plan-reads-its-law.test.ts",
         "tests/src/core2/business.test.ts",
         "tests/src/core2/contracts-bribe.test.ts",
         "tests/src/core2/contracts.test.ts",

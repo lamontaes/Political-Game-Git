@@ -1569,22 +1569,18 @@ export function baseBudget(
  * What a government collected over the fiscal year before `fy` (its own
  * receipts, borrowing left out), over the Census base's revenue for that
  * year: 1 until a whole year of its treasury's months is recorded. The nation,
- * every state and every county re-budget their revenue from it each year, so
- * the plan follows what the law in force actually brought in (owner, Nov 12:
- * budgeted revenue must move; `outside-budgets.ts` does the same for the other
- * states from the country tier's ledgers). Other governments hold 1.
+ * every state, every county and every town re-budget their revenue from it
+ * each year, so the plan follows what the law in force actually brought in
+ * (owner, Nov 12: budgeted revenue must move; `outside-budgets.ts` does the
+ * same for the other states from the country tier's ledgers). One rule at
+ * every level (owner, Oct 27): a town's property tax raise reaches its next
+ * plan the way a county's does.
  */
 function collectedLastYear(
   api: CoreAPI,
   gov: GovernmentRow,
   fy: number,
 ): number | undefined {
-  if (
-    gov.level !== "federal" &&
-    gov.level !== "state" &&
-    gov.level !== "county"
-  )
-    return undefined;
   const from = `${fy - 1}-${gov.fiscalYearStart}`;
   const to = `${fy}-${gov.fiscalYearStart}`;
   let collected = 0;
@@ -1640,7 +1636,7 @@ const FEDERAL_DESTINATION = federalLines.lines as Readonly<
 /**
  * How far a line's cost has moved since the budget it carries forward from was written. A federal line paid to
  * households moves with the people the country's households hold and the world's prices; net interest with the
- * debt owed and the yield on it; every other line with prices. A state's or county's lines move with what it
+ * debt owed and the yield on it; every other line with prices. A state's, county's or town's lines move with what it
  * collected last year over what its plan expected (a sliding scale, no threshold). Nothing here reads a
  * published level: every ratio is between two moments of this world.
  */
@@ -1692,18 +1688,17 @@ function carriedLines(
   if (!prior) return { spending: { ...published.spendingMinor }, collected };
   const drivers =
     gov.level === "federal" ? (own?.drivers ?? budgetDrivers(api)) : undefined;
-  // A state's or county's lines follow what it collected over the plan it spent against.
+  // A state's, county's or town's lines follow what it collected over the plan it spent against.
   const planned = ownRevenueMinor(prior.revenueMinor);
   const took = collectedLastYear(api, gov, fy);
   const receipts =
-    (gov.level === "state" || gov.level === "county") &&
+    gov.level !== "federal" &&
     prior.fiscalYear === fy - 1 &&
     took !== undefined &&
     planned > 0
       ? { over: took, under: planned }
       : undefined;
-  if (gov.level === "state" || gov.level === "county")
-    api.stopgap("SG-GOV-spending-vote-state-county");
+  if (gov.level !== "federal") api.stopgap("SG-GOV-spending-vote-state-county");
   const spending: Record<string, number> = {};
   // Each line is last year's times its ratios, rounded once to the cent from
   // the exact product (CTO, #9747 6991875920).

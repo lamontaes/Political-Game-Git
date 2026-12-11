@@ -161,7 +161,15 @@ export function groupWithholding(
   const out: Withheld[] = [];
   const kept: (typeof lines)[number][] = [];
   for (const line of lines) {
-    if (row.placeId !== town && line.level === "city") continue;
+    // A city's and a township's income tax reach the town's own workers only:
+    // a counted group elsewhere in the county lives under neither (Notre Dame,
+    // Indiana: the town's township tax taken from the whole county's pay paid
+    // its treasury about fifty times its plan).
+    if (
+      row.placeId !== town &&
+      (line.level === "city" || line.level === "township")
+    )
+      continue;
     const accountId = accounts.get(line.jurisdiction);
     if (!accountId) continue;
     kept.push(line);
