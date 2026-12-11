@@ -1498,10 +1498,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.too-many-families-in-realm-name-signed-up-with-a-supplier-and-wa",
+      "key": "outline-theme.stand.no-family-in-realm-name-should-have-to-read-a-power-contract-s-f",
       "move": "stand",
       "kind": "spoken",
-      "text": "Too many families in {realm-name} signed up with a supplier and watched their bill climb. It's time to end supplier choice and bring back one regulated price.",
+      "text": "No family in {realm-name} should have to read a power contract's fine print to keep the lights on. I'll ask lawmakers to end supplier choice.",
       "uses": [
         {
           "subject": "state-of-the-state",
