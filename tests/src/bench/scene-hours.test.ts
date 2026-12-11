@@ -17,8 +17,10 @@ import { BenchPlayer } from "../../../src/bench/player";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { parameter } from "../../../src/core2/parameters";
 import {
+  ELECTIONS_MODULE_ID,
   fileCandidacy,
   openContests,
+  type ContestRow,
 } from "../../../src/core2/modules/elections";
 import { PLATFORM_QUESTIONS } from "../../../src/core2/campaign-data";
 import { coreAPI } from "../../../src/core2/state";
@@ -33,7 +35,7 @@ import {
   OFFICE_DAY_MODULE_ID,
 } from "../../../src/core2/modules/office-day";
 import { meetingAdjourn } from "../../../src/bench/office";
-import { advanceToFilingOpen } from "../../support/gov-test-clock";
+import { advanceToRaceFiling } from "../../support/gov-test-clock";
 import directorJson from "../../../src/director/data/director.json" with { type: "json" };
 
 const runSeed =
@@ -56,10 +58,29 @@ it(
       { twoLevel: true, placeKey: place.key },
     );
     const api = coreAPI(core as CoreState);
-    // A local race, so the season's scenes come. A place whose filing windows
-    // open after the start date has nothing to file for that day; the world
-    // plays to the first one, as a player there would wait for it.
-    advanceToFilingOpen(core as CoreState);
+    // A local race, so the season's scenes come. A place whose local filing
+    // windows open after the start date has nothing to file for that day; the
+    // world plays to the first one, as a player there would wait for it.
+    const today = core.date;
+    const firstLocal = (
+      api
+        .moduleState(ELECTIONS_MODULE_ID)
+        .table("contests")
+        .rows() as unknown as ContestRow[]
+    )
+      .filter(
+        (c) =>
+          c.level !== "federal" &&
+          c.level !== "state" &&
+          c.filingOpens &&
+          c.filingDeadline >= today,
+      )
+      .sort(
+        (a, b) =>
+          a.filingOpens!.localeCompare(b.filingOpens!) ||
+          a.id.localeCompare(b.id),
+      )[0];
+    if (firstLocal) advanceToRaceFiling(core as CoreState, firstLocal);
     let race = "no local race took the player's filing";
     for (const contest of openContests(api)) {
       if (contest.level === "federal" || contest.level === "state") continue;
