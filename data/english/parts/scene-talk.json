@@ -110901,10 +110901,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes",
+      "key": "scene-talk.reply-agree.no-i-ve-never-run-before-and-office-is-the-first-thing-i-ve-filed-for",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes. I've run before, and I know what a race for {office} takes.",
+      "text": "No, I've never run before, and {office} is the first thing I've filed for.",
       "uses": [
         {
           "subject": "scene",
@@ -111066,10 +111066,10 @@
       "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
-      "key": "scene-talk.follow-thank.then-you-know-more-than-most-who-stand-at-this-counter-i-ll-keep-to-the-papers-f",
+      "key": "scene-talk.follow-thank.good-luck-with-the-race-for-office-if-any-step-trips-you-up-come-back-and-i-ll-go",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then you know more than most who stand at this counter. The rest of the race for {office} is yours.",
+      "text": "Good luck with the race for {office}. If any step trips you up, come back and I'll go through it.",
       "uses": [
         {
           "subject": "scene",
@@ -111661,10 +111661,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.alright-yes-i-ve-run-before-so-you-can-skip-the-basics-for-office",
+      "key": "scene-talk.reply-agree.alright-no-i-ve-never-run-for-anything-this-race-for-office-is-my-first",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright. Yes, I've run before, so you can skip the basics for {office}.",
+      "text": "Alright. No, I've never run for anything. This race for {office} is my first.",
       "uses": [
         {
           "subject": "scene",
