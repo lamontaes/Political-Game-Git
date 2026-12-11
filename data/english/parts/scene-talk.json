@@ -115273,6 +115273,1144 @@
         "key": "honor"
       },
       "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-brought-into-the-jail-s-visiting-room-and-sits-down-across-from-you",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is brought into the jail's visiting room and sits down across from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "requiresFacts": ["cause-justice.held-before-trial"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-into-the-visiting-room-in-prison-issue-clothes-and-sits-down-across-f",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes into the visiting room in prison-issue clothes and sits down across from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "requiresFacts": ["cause-justice.imprisoned"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-visit-has-a-time-limit-and-name-gets-right-to-what-they-need",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The visit has a time limit, and {name} gets right to what they need.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "prison-visit",
+          "key": "prison-visit"
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.state-request.my-bail-is-bail-and-i-don-t-have-it-with-help-i-could-wait-for-my-trial-at-home",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "My bail is {bail}, and I don't have it. With help, I could wait for my trial at home in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "requiresFacts": ["awaiting-trial", "bail", "place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.state-request.i-need-a-lawyer-who-ll-actually-come-see-me-before-my-trial-you-know-more-people",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I need a lawyer who'll actually come see me before my trial. You know more people than I do in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "requiresFacts": ["awaiting-trial", "place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.state-request.i-m-in-here-for-sentence-could-you-put-a-little-money-on-my-account-it-pays-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'm in here for {sentence}. Could you put a little money on my account? It pays for soap, stamps and phone calls.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "requiresFacts": ["cause-justice.imprisoned", "sentence"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.state-request.can-you-look-in-on-child-while-i-m-in-here-i-don-t-want-my-kid-thinking-i-forgot",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Can you look in on {child} while I'm in here? I don't want my kid thinking I forgot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "request",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-put-in-what-i-can-toward-your-bail-and-ask-people-from-place-for-the-rest",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll put in what I can toward your bail and ask people from {place} for the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.my-bail-is-bail-and-i-don-t-have-it-with-help-i-could-wait-for-my-trial-at-home",
+          "requiresFacts": ["bail", "place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-long-until-your-trial-if-nobody-from-place-can-raise-it",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How long until your trial if nobody from {place} can raise it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.my-bail-is-bail-and-i-don-t-have-it-with-help-i-could-wait-for-my-trial-at-home",
+          "requiresFacts": ["bail", "place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-cover-your-bail-i-m-sorry-i-ll-still-visit-and-i-ll-tell-people-from-pla",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't cover your bail. I'm sorry. I'll still visit, and I'll tell people from {place} how you're doing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.my-bail-is-bail-and-i-don-t-have-it-with-help-i-could-wait-for-my-trial-at-home",
+          "requiresFacts": ["bail", "place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-answer.nobody-in-here-will-tell-me-i-could-sit-here-for-months-waiting-on-trial-all-ove",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nobody in here will tell me. I could sit here for months waiting on trial, all over a bail of {bail}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-ask.how-long-until-your-trial-if-nobody-from-place-can-raise-it",
+          "requiresFacts": ["bail", "place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-ask-people-you-know-from-place-somebody-might-lend-it-and-i-ll-pay-back-eve",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then ask people you know from {place}. Somebody might lend it, and I'll pay back every cent.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-decline.i-can-t-cover-your-bail-i-m-sorry-i-ll-still-visit-and-i-ll-tell-people-from-pla",
+          "requiresFacts": ["bail", "place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-promise.then-i-ll-start-asking-people-from-place-today",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Then I'll start asking people from {place} today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-answer.nobody-in-here-will-tell-me-i-could-sit-here-for-months-waiting-on-trial-all-ove",
+          "requiresFacts": ["bail", "place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-ask-people-from-place-and-tell-you-who-can-help",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll ask people from {place} and tell you who can help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-press.then-ask-people-you-know-from-place-somebody-might-lend-it-and-i-ll-pay-back-eve",
+          "requiresFacts": ["bail", "place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-ask-friends-from-place-for-a-lawyer-tomorrow-and-find-one-who-ll-come-see-y",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll ask friends from {place} for a lawyer tomorrow and find one who'll come see you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.i-need-a-lawyer-who-ll-actually-come-see-me-before-my-trial-you-know-more-people",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-wouldn-t-know-who-to-call-you-d-do-better-asking-someone-from-place-who-s-been",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I wouldn't know who to call. You'd do better asking someone from {place} who's been through this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.i-need-a-lawyer-who-ll-actually-come-see-me-before-my-trial-you-know-more-people",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-press.you-don-t-need-to-know-anyone-from-place-just-make-the-calls-from-in-here-no-law",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You don't need to know anyone from {place}. Just make the calls. From in here, no lawyer will even pick up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-decline.i-wouldn-t-know-who-to-call-you-d-do-better-asking-someone-from-place-who-s-been",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-i-ll-ask-friends-from-place-for-names-and-make-the-calls-myself",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine. I'll ask friends from {place} for names and make the calls myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-press.you-don-t-need-to-know-anyone-from-place-just-make-the-calls-from-in-here-no-law",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-put-money-on-your-account-every-month-until-release",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll put money on your account every month until {release}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.i-m-in-here-for-sentence-could-you-put-a-little-money-on-my-account-it-pays-for",
+          "requiresFacts": ["release"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-do-i-get-money-onto-your-account-from-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How do I get money onto your account from {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.i-m-in-here-for-sentence-could-you-put-a-little-money-on-my-account-it-pays-for",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-send-money-right-now-i-ll-write-instead-and-tell-you-everything-going-on",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't send money right now. I'll write instead and tell you everything going on in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.i-m-in-here-for-sentence-could-you-put-a-little-money-on-my-account-it-pays-for",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-answer.ask-at-the-front-desk-on-your-way-out-they-ll-tell-you-how-and-you-can-send-it-f",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Ask at the front desk on your way out. They'll tell you how, and you can send it from {place} too. Even a little helps.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-ask.how-do-i-get-money-onto-your-account-from-place",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-press.letters-help-but-they-don-t-buy-soap-and-i-m-in-here-until-release",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Letters help, but they don't buy soap, and I'm in here until {release}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-decline.i-can-t-send-money-right-now-i-ll-write-instead-and-tell-you-everything-going-on",
+          "requiresFacts": ["release"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-put-something-on-before-i-leave-and-keep-it-up-until-release",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll put something on before I leave and keep it up until {release}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-answer.ask-at-the-front-desk-on-your-way-out-they-ll-tell-you-how-and-you-can-send-it-f",
+          "requiresFacts": ["release"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.you-re-right-i-ll-put-a-few-dollars-on-your-account-today-and-send-more-from-pla",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You're right. I'll put a few dollars on your account today and send more from {place} when I can.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-press.letters-help-but-they-don-t-buy-soap-and-i-m-in-here-until-release",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-look-in-on-child-every-week-and-bring-you-news-when-i-come",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll look in on {child} every week and bring you news when I come.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.can-you-look-in-on-child-while-i-m-in-here-i-don-t-want-my-kid-thinking-i-forgot",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "promise",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-s-taking-care-of-child-right-now",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who's taking care of {child} right now?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.can-you-look-in-on-child-while-i-m-in-here-i-don-t-want-my-kid-thinking-i-forgot",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "ask",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-that-i-d-only-let-child-down",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise that. I'd only let {child} down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.state-request.can-you-look-in-on-child-while-i-m-in-here-i-don-t-want-my-kid-thinking-i-forgot",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "decline",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-don-t-know-for-sure-and-that-s-what-keeps-me-up-at-night-please-look-in-on-chi",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I don't know for sure, and that's what keeps me up at night. Please look in on {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-ask.who-s-taking-care-of-child-right-now",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "answer",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-press.even-once-a-month-would-mean-something-to-child",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Even once a month would mean something to {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-decline.i-can-t-promise-that-i-d-only-let-child-down",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-look-in-on-child-this-week",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll look in on {child} this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-answer.i-don-t-know-for-sure-and-that-s-what-keeps-me-up-at-night-please-look-in-on-chi",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-once-a-month-then-i-ll-make-sure-child-sees-me",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. Once a month, then. I'll make sure {child} sees me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-press.even-once-a-month-would-mean-something-to-child",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "agree",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-leave.i-have-to-go-i-ll-ask-a-few-people-from-place-but-i-can-t-promise-i-ll-come-up-w",
+      "move": "reply-leave",
+      "kind": "spoken",
+      "text": "I have to go. I'll ask a few people from {place}, but I can't promise I'll come up with the bail.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "leave",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-press.then-ask-people-you-know-from-place-somebody-might-lend-it-and-i-ll-pay-back-eve",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "leave",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-leave.i-have-to-go-i-ll-send-what-i-can-from-place-but-i-can-t-promise-it-ll-be-much",
+      "move": "reply-leave",
+      "kind": "spoken",
+      "text": "I have to go. I'll send what I can from {place}, but I can't promise it'll be much.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "leave",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-press.letters-help-but-they-don-t-buy-soap-and-i-m-in-here-until-release",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "leave",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.reply-leave.i-have-to-go-i-ll-try-but-i-can-t-promise-i-ll-see-child-every-month",
+      "move": "reply-leave",
+      "kind": "spoken",
+      "text": "I have to go. I'll try, but I can't promise I'll see {child} every month.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "leave",
+          "role": "asked",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.follow-press.even-once-a-month-would-mean-something-to-child",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "leave",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-you-don-t-know-what-it-means-to-have-someone-from-place-still-on-my-si",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. You don't know what it means to have someone from {place} still on my side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.i-ll-put-in-what-i-can-toward-your-bail-and-ask-people-from-place-for-the-rest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-promise.i-ll-ask-friends-from-place-for-a-lawyer-tomorrow-and-find-one-who-ll-come-see-y",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-promise.i-ll-look-in-on-child-every-week-and-bring-you-news-when-i-come",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-promise.then-i-ll-start-asking-people-from-place-today",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.alright-i-ll-ask-people-from-place-and-tell-you-who-can-help",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.fine-i-ll-ask-friends-from-place-for-names-and-make-the-calls-myself",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.alright-i-ll-look-in-on-child-this-week",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.alright-once-a-month-then-i-ll-make-sure-child-sees-me",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-when-i-get-out-everybody-from-place-will-hear-what-you-did-for-me",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. When I get out, everybody from {place} will hear what you did for me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.i-ll-put-in-what-i-can-toward-your-bail-and-ask-people-from-place-for-the-rest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.i-ll-put-money-on-your-account-every-month-until-release",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.alright-i-ll-put-something-on-before-i-leave-and-keep-it-up-until-release",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-agree.you-re-right-i-ll-put-a-few-dollars-on-your-account-today-and-send-more-from-pla",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "thank",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-just-come-back-when-you-can-and-tell-everyone-from-place-i-said-hel",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. Just come back when you can, and tell everyone from {place} I said hello.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-leave.i-have-to-go-i-ll-ask-a-few-people-from-place-but-i-can-t-promise-i-ll-come-up-w",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-leave.i-have-to-go-i-ll-send-what-i-can-from-place-but-i-can-t-promise-it-ll-be-much",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "prison-visit",
+          "key": "prison-visit",
+          "after": "scene-talk.reply-leave.i-have-to-go-i-ll-try-but-i-can-t-promise-i-ll-see-child-every-month",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story (prison visit lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "prison-visit"
+      },
+      "elements": ["a-visit-to-someone-held-or-sentenced"]
     }
   ]
 }
