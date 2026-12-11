@@ -116369,6 +116369,687 @@
       "elements": ["a-recall-is-argued-at-the-petition-table"]
     },
     {
+      "key": "scene-talk.narrate-narrate.name-who-came-to-see-you-about-bill-before-the-vote-stops-you-in-the-hallway",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name}, who came to see you about {bill} before the vote, stops you in the hallway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-who-lobbied-you-on-bill-flags-you-down-two-days-after-the-vote",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name}, who lobbied you on {bill}, flags you down two days after the vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.state-warn.you-know-where-our-members-stood-on-bill-they-noticed-how-you-voted",
+      "move": "state-warn",
+      "kind": "spoken",
+      "text": "You know where our members stood on {bill}. They noticed how you voted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "warn",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.state-warn.i-won-t-pretend-our-members-were-happy-with-your-vote-on-bill-people-remember-th",
+      "move": "state-warn",
+      "kind": "spoken",
+      "text": "I won't pretend our members were happy with your vote on {bill}. People remember these things.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "warn",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.state-warn.you-voted-for-bill-after-we-asked-you-not-to-our-members-took-note",
+      "move": "state-warn",
+      "kind": "spoken",
+      "text": "You voted for {bill} after we asked you not to. Our members took note.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "requiresFacts": ["voted-yes"]
+        }
+      ],
+      "bearing": "blunt",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "warn",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-voted-the-way-i-thought-was-right-on-bill-i-d-do-it-again",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I voted the way I thought was right on {bill}. I'd do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "warn",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-heard-you-out-i-just-didn-t-agree-with-your-members-on-bill",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I heard you out. I just didn't agree with your members on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "warn",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-i-ll-hear-your-members-out-before-every-vote-that-t",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I know my vote on {bill} stung. I'll hear your members out before every vote that touches them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "warn",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.my-door-is-still-open-to-your-members-bill-won-t-be-the-last-thing-we-talk-about",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "My door is still open to your members. {bill} won't be the last thing we talk about.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "warn",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.if-that-s-meant-as-a-warning-about-bill-i-don-t-take-kindly-to-it",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "If that's meant as a warning about {bill}, I don't take kindly to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "warn",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "refuse",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.my-vote-on-bill-is-done-i-m-not-going-to-be-leaned-on-about-it",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "My vote on {bill} is done. I'm not going to be leaned on about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "warn",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "refuse",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-i-ll-tell-our-members-what-you-said-about-bill",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. I'll tell our members what you said about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-voted-the-way-i-thought-was-right-on-bill-i-d-do-it-again",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-heard-you-out-i-just-didn-t-agree-with-your-members-on-bill",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.follow-press.alright-just-know-our-members-will-have-bill-in-mind-when-the-next-vote-comes",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Alright. Just know our members will have {bill} in mind when the next vote comes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-voted-the-way-i-thought-was-right-on-bill-i-d-do-it-again",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-tell.i-heard-you-out-i-just-didn-t-agree-with-your-members-on-bill",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-hope-so",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I hope so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-i-ll-hear-your-members-out-before-every-vote-that-t"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-remember-that-when-the-next-measure-like-bill-comes-up",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll remember that when the next measure like {bill} comes up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-comfort.my-door-is-still-open-to-your-members-bill-won-t-be-the-last-thing-we-talk-about",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.follow-press.kind-words-are-fine-our-members-will-be-looking-at-how-you-vote-after-bill",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Kind words are fine. Our members will be looking at how you vote after {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-comfort.i-know-my-vote-on-bill-stung-i-ll-hear-your-members-out-before-every-vote-that-t",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-comfort.my-door-is-still-open-to-your-members-bill-won-t-be-the-last-thing-we-talk-about",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.follow-press.nobody-s-threatening-you-i-m-just-telling-you-how-bill-went-over-with-our-member",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Nobody's threatening you. I'm just telling you how {bill} went over with our members.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-refuse.if-that-s-meant-as-a-warning-about-bill-i-don-t-take-kindly-to-it",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.follow-press.nobody-s-leaning-on-you-i-m-just-telling-you-how-bill-went-over-with-our-members",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Nobody's leaning on you. I'm just telling you how {bill} went over with our members.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.reply-refuse.my-vote-on-bill-is-done-i-m-not-going-to-be-leaned-on-about-it",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-understand-i-still-stand-by-my-vote-on-bill",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I understand. I still stand by my vote on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.alright-just-know-our-members-will-have-bill-in-mind-when-the-next-vote-comes",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.kind-words-are-fine-our-members-will-be-looking-at-how-you-vote-after-bill",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.nobody-s-threatening-you-i-m-just-telling-you-how-bill-went-over-with-our-member",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.nobody-s-leaning-on-you-i-m-just-telling-you-how-bill-went-over-with-our-members",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-ll-keep-working-with-your-members-after-bill-you-have-my-word-on-that",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll keep working with your members after {bill}. You have my word on that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.alright-just-know-our-members-will-have-bill-in-mind-when-the-next-vote-comes",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.kind-words-are-fine-our-members-will-be-looking-at-how-you-vote-after-bill",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.nobody-s-threatening-you-i-m-just-telling-you-how-bill-went-over-with-our-member",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.nobody-s-leaning-on-you-i-m-just-telling-you-how-bill-went-over-with-our-members",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.then-we-ve-said-all-there-is-to-say-about-bill",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Then we've said all there is to say about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.alright-just-know-our-members-will-have-bill-in-mind-when-the-next-vote-comes",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.kind-words-are-fine-our-members-will-be-looking-at-how-you-vote-after-bill",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.nobody-s-threatening-you-i-m-just-telling-you-how-bill-went-over-with-our-member",
+          "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "lobby-remembers",
+          "key": "threat",
+          "after": "scene-talk.follow-press.nobody-s-leaning-on-you-i-m-just-telling-you-how-bill-went-over-with-our-members",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story (lobby remembers lines, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "refuse",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-10-the-group-remembers"]
+    },
+    {
       "key": "scene-talk.narrate-narrate.name-is-back-about-contract-and-this-time-asks-for-a-minute-instead-of-making-an",
       "move": "narrate-narrate",
       "kind": "spoken",
