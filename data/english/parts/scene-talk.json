@@ -116301,6 +116301,214 @@
         "key": "threat"
       },
       "elements": ["a-recall-is-argued-at-the-petition-table"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-back-about-contract-and-this-time-asks-for-a-minute-instead-of-making-an",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is back about {contract}, and this time asks for a minute instead of making an offer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-contract", "contract"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-back-about-contract-quieter-than-before-and-asks-you-to-hear-them-out",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes back about {contract}, quieter than before, and asks you to hear them out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-contract", "contract"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-and-this-time-asks-for-a-minute-instead-of-making-an-off",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is back about {bill}, and this time asks for a minute instead of making an offer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-back-about-bill-quieter-than-before-and-asks-you-to-hear-them-out",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes back about {bill}, quieter than before, and asks you to hear them out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.state-plea.please-first-i-need-your-vote-on-bill-without-it-i-could-lose-everything",
+      "move": "state-plea",
+      "kind": "spoken",
+      "text": "Please, {first}. I need your vote on {bill}. Without it, I could lose everything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "plea",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-m-sorry-but-i-can-t-vote-your-way-on-bill-i-hope-things-turn-around-for-you",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'm sorry, but I can't vote your way on {bill}. I hope things turn around for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "bribe-pressed.begging",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-by-about-contract-all-smiles-and-keeps-things-light-at-first",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops by about {contract}, all smiles, and keeps things light at first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.veiled",
+          "key": "threat",
+          "requiresFacts": ["favor-contract", "contract"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-by-about-bill-all-smiles-and-keeps-things-light-at-first",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stops by about {bill}, all smiles, and keeps things light at first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-pressed.veiled",
+          "key": "threat",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (bribe pressed variants, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "threat"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
     }
   ]
 }
