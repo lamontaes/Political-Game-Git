@@ -113886,10 +113886,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-best-candidate-on-vote-day",
+      "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-one-voters-pick-on-vote-day",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright. Then I'll have to be the best candidate on {vote-day}.",
+      "text": "Alright. Then I'll have to be the one voters pick on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
