@@ -43,10 +43,12 @@ import {
   filingOf,
   filingsInContest,
 } from "../core2/modules/elections";
+import { P } from "../core2/parameters";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { questionSaid } from "../english/question-names";
+import { fullName } from "../english/said-as";
 import { wordSceneMove, type Fact } from "../english/scene-talk-words";
 import { workplaceSaid } from "../english/workplace-words";
 import { officeSaid } from "./cause-facts";
@@ -153,18 +155,18 @@ function raceFacts(
       text: office.text,
       sourceRecordIds: [filing.id, filing.contestId],
     };
-  const rival = filingsInContest(api, filing.contestId)
+  const [rival] = filingsInContest(api, filing.contestId)
     .filter(
       (row) =>
         row.personId !== playerId &&
         row.status !== "withdrawn" &&
         row.status !== "short",
     )
-    .sort((a, b) => a.id.localeCompare(b.id))[0];
+    .sort((a, b) => a.id.localeCompare(b.id));
   const person = rival ? core.people.get(rival.personId as PersonId) : null;
   if (rival && person)
     facts.opponent = {
-      text: `${person.givenName} ${person.familyName}`,
+      text: fullName(person),
       sourceRecordIds: [filing.contestId, rival.id, person.id],
     };
   return facts;
@@ -197,9 +199,9 @@ function volunteerFacts(
     if (w.family) return named("reason-family");
     return named(w.closeness >= w.warmth ? "reason-close" : "reason-liked");
   }
-  if (w.workLoad >= Math.max(0, -w.warmth) && w.workLoad >= w.closeness) {
-    const hours = Math.round(w.mainJobMinutes / 60);
-    if (w.mainJobId && hours > 0)
+  if (w.workLoad >= Math.max(P.zero, -w.warmth) && w.workLoad >= w.closeness) {
+    const hours = Math.round(w.mainJobMinutes / P.minutesPerHour);
+    if (w.mainJobId && hours > P.zero)
       return {
         "reason-work": {
           text: `${hours} hours a week`,
@@ -208,7 +210,7 @@ function volunteerFacts(
         ...workFacts(core, w.mainJobId),
       };
   }
-  return named(w.warmth < 0 ? "reason-cooled" : "reason-distant");
+  return named(w.warmth < P.zero ? "reason-cooled" : "reason-distant");
 }
 
 /** The employer and the kind of place of a job, from the jobs engine's books. */
@@ -275,7 +277,7 @@ function endorseFacts(
       return filing && person
         ? {
             backs: {
-              text: `${person.givenName} ${person.familyName}`,
+              text: fullName(person),
               sourceRecordIds: [row.id, filing.id, person.id],
             },
           }
