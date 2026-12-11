@@ -300,6 +300,8 @@ function electionsParameter(key: string): number {
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-");
 
 export { VOTING_MODULE_ID };
+/** The counted electorate's party shares, for engines that count a vote by group (recalls). */
+export { countedShares } from "../electorate";
 
 /** One named person's vote, with its reasons. */
 export interface BallotRow {

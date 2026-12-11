@@ -40,6 +40,7 @@ import {
   officeById,
 } from "./offices";
 import {
+  countedShares,
   countedVoters,
   lastVotesAtLevel,
   mayVoteOn,
@@ -48,7 +49,6 @@ import {
 } from "./voting";
 import { NEWS_MODULE_ID, storiesHeard, type Story } from "./news";
 import { citizenShareOf } from "../electorate-places";
-import { countedShares } from "../electorate";
 import { electorateChange } from "../electorate-inputs";
 import recallBarData from "../data/campaigns/recall-bars.json" with { type: "json" };
 import recallAnswers from "../data/campaigns/recall-answers.json" with { type: "json" };
