@@ -5,10 +5,10 @@ area: laws
 kind: bug
 priority: 2
 size: S
-status: claimed
+status: in-pr
 standard: 2
 claimed-by: claude/staffing-unstaffed-employer
-pr:
+pr: 11673
 blocked-on:
 source: added with npm run pool -- add
 claimed-at: 2026-12-11T00:49:28.471Z
