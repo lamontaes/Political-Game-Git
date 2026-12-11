@@ -5,7 +5,7 @@ area: people
 kind: bug
 priority: 2
 size: S
-status: open
+status: merged
 claimed-by:
 pr:
 blocked-on:
@@ -50,3 +50,5 @@ Nov 11 (cause finder for Fable B): reproduced on main d64255aa in Euharlee (seed
 Claimed by next for sonnet-2698 (Claude Sonnet 5.5 in Claude Code (cloud session), tier mid) (2026-11-11 06:37 UTC) on branch claude/pool-people-cause-shared-daily-repeat.
 
 Released (2026-11-11): Did not reproduce: with the told-set rule removed, a played-world test (Euharlee, Georgia 1327988, seed life-2, and a drawn place, to May 1 2025, tellings keyed by teller, drive id and target) finds no teller telling the same person twice; the earlier repeat count keyed by drive id alone, which is shared across tellers (drive id is per topic). Branch claude/pool-people-cause-shared-daily-repeat holds the rule and test, unproven; needs the original probe's exact repeat (scored vs performed) before building. Continue on branch claude/pool-people-cause-shared-daily-repeat.
+
+Dec 10 (CTO): merged. Built on main (drive-target-untold, src/core2/modules/drives.ts line 2299, in share-cause's prerequisites; Backlog's check, #10703 comment 7601656229); waits for a second session to see it in the game.

@@ -5,10 +5,10 @@ area: world
 kind: bug
 priority: 1
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11386
 after:
 blocked-on:
 root: none
@@ -16,6 +16,7 @@ lead: money
 model: opus
 effort: medium
 source: "T54's count of Bastrop's counted coverage rows for #9657, Nov 16 04:45Z; Account lead's ruling 04:50Z (a defect of its own, given to the premiums thread)"
+merged-at: 2026-12-10T22:43:20.231Z
 ---
 
 **What.** At Bastrop LA (`npm run speed:year -- --seed c3 --place 2204685`, year 1, two-level), counted coverage opens at 10,726 policies. On the Train with #9645 (462642be), 57,505 counted policies end in the year and 49,101 start again. 52,510 of the ended ones ended with their last premium unpaid; 192 were holder changes and 27 premium changes. The new rows by review day run 10,726, 3,928, 80, 9,446, 451, 8,472, 396, 8,596, 578, 8,415, 375, 8,221, 362: about 8,400 households lose their plan one month and get it back the next. 2,322 policies are open at year end. With #9657 (be1b38c0), more households can pay and the counts are 31,483 ended (26,336 unpaid), 25,827 started again, and 5,070 open at year end; the cycle remains. Seen: the count script's output (rows of `countedCoverage` by household, in order).

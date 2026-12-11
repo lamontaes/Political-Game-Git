@@ -119,13 +119,7 @@
   "aboutVotes": "about {count} votes",
   "aboutMoney": "about ${count}",
   "clock": {
-    "about": "A time of day and a span of work hours as people say them in talk (\"I'm on at seven-thirty\", \"eight hours\"): the hour in words on a twelve-hour clock, the minutes rounded to the quarter hour, noon and midnight by name. Words composer, talk on ordinary days (Nov 12).",
-    "stepMinutes": {
-      "value": 15,
-      "tag": "TUNABLE",
-      "spread": [5, 30],
-      "checkedAgainst": "People give a shift's start to the quarter hour in speech (\"seven-thirty\", \"a quarter to nine\"); work slots in the work-spans engine start on the quarter hour or the hour."
-    },
+    "about": "Days from today as people say them in talk (\"today\", \"tomorrow\", \"in three days\"), with the numbers in words up to twelve. Words composer, talk on ordinary days (Nov 12).",
     "numbers": [
       "twelve",
       "one",
@@ -141,15 +135,6 @@
       "eleven",
       "twelve"
     ],
-    "quarters": {
-      "15": "{hour}-fifteen",
-      "30": "{hour}-thirty",
-      "45": "{hour}-forty-five"
-    },
-    "noon": "noon",
-    "midnight": "midnight",
-    "hour": "an hour",
-    "hours": "{count} hours",
     "days": {
       "0": "today",
       "1": "tomorrow",
