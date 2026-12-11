@@ -305,7 +305,7 @@
     {
       "table": "data/research/federal/defense-contracts-by-state-fy2024.json",
       "kind": "figure",
-      "deletedBy": null,
+      "deletedBy": "#11674",
       "why": "gov-measures defenseBoostPct scales by each state's real contracts per resident."
     },
     {

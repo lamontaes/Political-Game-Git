@@ -4797,6 +4797,12 @@
       "now": "src/core2/office-day-calendar.ts meetingIntervalDays: a body meets more often as the people it serves grow, on one curve (office-day parameters meetingsPerYearAtTenThousand and meetingsPopulationElasticity)",
       "when": "2026-12-10",
       "why": "Owner, Dec 7: no real figures in the game. The band medians were real statistics; the curve keeps only how strongly population moves meetings."
+    },
+    {
+      "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "now": "defenseBoostPct in src/core2/gov-measures.ts reads the country tier's own defense dollars and output for each state",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real fiscal 2024 contracts and output by state are deleted."
     }
   ]
 }
