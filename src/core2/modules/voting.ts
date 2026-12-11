@@ -120,6 +120,7 @@ import {
 import { workFromHome } from "../places";
 import { drawStateHome } from "../places";
 import { feelingBetween } from "../closeness";
+import { isDemoted } from "../counted-groups";
 import {
   decisionLean,
   decisionTraitWeight,
@@ -2375,7 +2376,11 @@ function decideTurnout(
   const key = `${input.date}|${voter.id}`;
   const hit = map.get(key);
   if (hit) return hit;
-  const named = api.state.people.has(voter.id);
+  // A person returned to the counts keeps their record but votes as one of
+  // the counted residents: their day is kept in the counted poll-day total,
+  // not as a named voter's row with no registration behind it.
+  const known = api.state.people.get(voter.id);
+  const named = !!known && !isDemoted(known);
   const { duty, cost, trait, lean } = turnoutReasons(
     api,
     voter,

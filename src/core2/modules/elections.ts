@@ -163,6 +163,7 @@ export {
   type CenturySeatRace,
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
+export type { PartyPositions, PartyStand } from "../electorate-century-laws";
 
 export interface ContestRow extends ElectionDates {
   readonly id: string;

@@ -66,8 +66,7 @@
   },
   "campaignVolunteers": {
     "one": "1 volunteer",
-    "other": "{n} volunteers",
-    "asked": "Asked {asked}, {yes} said yes: {volunteers} now"
+    "other": "{n} volunteers"
   },
   "campaignEndorsements": {
     "one": "1 endorsement",
@@ -582,10 +581,77 @@
     "fromApplicant": "Applied"
   },
   "officeStops": {
+    "stateActs": {
+      "floor-session": "attend the floor session",
+      "committee": "sit in committee",
+      "caucus": "meet with your caucus",
+      "district-office": "work the district office",
+      "interim-committee": "sit in an interim committee",
+      "state-of-the-state": "deliver the State of the State",
+      "executive-order": "sign an executive order",
+      "appointment": "appoint someone to a post",
+      "budget-proposal": "send a budget proposal",
+      "legislative-leaders": "meet the legislative leaders",
+      "clemency": "rule on a clemency request"
+    },
+    "stateActDetail": {
+      "attend:yes": "attended",
+      "attend:no": "stayed away",
+      "office-hours:yes": "held office hours",
+      "office-hours:no": "did not hold office hours",
+      "clemency:yes": "granted clemency",
+      "clemency:no": "turned down clemency",
+      "order:yes": "signed the order",
+      "order:revoke": "revoked the order",
+      "order:no": "set the order aside",
+      "appointment:yes": "appointed someone",
+      "appointment:no": "left the post open",
+      "address": "gave the address",
+      "budget": "sent the budget"
+    },
+    "townActs": {
+      "attend": "attend the meeting",
+      "item-veto": "veto items in a bill"
+    },
+    "townActDetail": {
+      "attend": {
+        "0": "nothing was on the agenda",
+        "attend:items": "items were on the agenda"
+      },
+      "speak": {
+        "for": "spoke for an item",
+        "against": "spoke against an item"
+      },
+      "sign": {
+        "sign:yes": "signed"
+      },
+      "veto": {
+        "veto:yes": "vetoed"
+      },
+      "item-veto": {
+        "item-veto:yes": "struck items from the bill"
+      },
+      "office-hours": {
+        "before-start": "before taking office"
+      },
+      "town-hall": {
+        "before-start": "before taking office"
+      },
+      "state-of-the-city": {
+        "before-start": "before taking office"
+      }
+    },
     "aYear": "a year",
     "nextMeeting": "next meeting",
     "ownChoice": "Decided for me",
     "adjourned": "Cast when you adjourned",
+    "meet": {
+      "half": "half an hour",
+      "one": "an hour",
+      "many": "{hours} hours",
+      "withName": "{duration} with {name}",
+      "withoutName": "{duration} with a department head"
+    },
     "votes": {
       "yes": "Yes",
       "no": "No",
@@ -816,9 +882,7 @@
     "title": "News",
     "nation": "Nation",
     "noStoryText": "The paper ran this story as a headline only; the full account has not come in.",
-    "nothingYet": "Nothing here yet.",
     "desk": "Around town",
-    "printedNothing": "Nothing from {name} yet.",
     "followsNone": "You don't follow a paper or a station.",
     "follow": "Follow",
     "unfollow": "Unfollow"
