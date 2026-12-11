@@ -35,6 +35,7 @@ it("Call donors names each person reached with their gift or why not, and the ra
   let refusals = 0;
   const seen: string[] = [];
   const placesTried: string[] = [];
+  const passedOver: string[] = [];
   for (let n = 0; n < MAX_PLACES; n++) {
     if (n >= PLACES && gifts > 0 && refusals > 0) break;
     const place = drawPlace(runSeed, `donor-calls:${n}`);
@@ -149,12 +150,19 @@ it("Call donors names each person reached with their gift or why not, and the ra
         `${where}; filing ${filing.id}, candidate ${candidate.id}; asked ${taken.calls.length}, gave ${taken.calls.filter((c) => c.givenMinor > 0).length}, raised ${sum}; first gift ${taken.calls.find((c) => c.givenMinor > 0)?.personId ?? "none"}`,
       );
     }
+    // A place whose local filing window is not open on the start date has
+    // nothing to file for that day and is passed over by name; the draw goes
+    // on, as playing each place to its window costs about two minutes.
+    if (!tried && !(gifts > 0 && refusals > 0))
+      passedOver.push(`${where}: no local race took a filing on ${core.date}`);
   }
-  process.stdout.write(`donor calls:\n${seen.join("\n")}\n`);
+  process.stdout.write(
+    `donor calls:\n${seen.join("\n")}\npassed over: ${passedOver.join("; ") || "none"}\n`,
+  );
   const triedList = `places tried (${placesTried.length}): ${placesTried.join("; ")}`;
   expect(
     seen.length,
-    "a candidate could call donors in a drawn place",
+    `a candidate could call donors in a drawn place; passed over: ${passedOver.join("; ")}`,
   ).toBeGreaterThan(0);
   expect(
     gifts,
