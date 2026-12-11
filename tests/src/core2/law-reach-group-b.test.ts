@@ -79,8 +79,6 @@ const START = "2026-01-05";
 const SEED = "0123";
 /** How many places a drawn case tries before it fails by name. */
 const DRAWS = 12;
-/** Abanda, Alabama: a child of preschool age, and the other subjects but a school job. */
-const PRESCHOOL_PLACE = "0100100";
 /** Acalanes Ridge, California: a school job, a private school, a paycheck, a highway line, a welfare household. */
 const MAIN_PLACE = "0600135";
 let seed = SEED;
@@ -114,7 +112,8 @@ type Need =
  * Builds the town a case runs in, once, at the place it names. A place that does
  * not hold the subject the case reads fails loudly with what it lacks; it is never
  * redrawn and never skipped. With `playerReachedBy`, the player is chosen from
- * the residents, named or counted, that law's people rule reaches, and the place
+ * the adults, named or counted, that law's people rule reaches (or, for a law
+ * that reaches children, the adults of their homes), and the place
  * is built again with them as the player, so that a named resident is one of
  * them (drawn-place-tests, rule 3).
  */
@@ -154,14 +153,29 @@ function build(options: {
   place = key;
   if (options.playerReachedBy) {
     const ids = new Set(adults.map((p) => p.id as string));
-    const reachedIds = selectResidents(
+    const reached = selectResidents(
       townFacts(api, town),
       groupBPolicy(Q(options.playerReachedBy))!.people!,
       lawChain(api).stateKey,
-    )
+    );
+    // A law that reaches children (preschool) reaches their homes: an adult
+    // of a home with a reached child is a player the law reaches too.
+    const homes = new Set(reached.map((r) => r.householdId as string));
+    const homeOf = new Map(
+      full.households.flatMap((h) =>
+        h.memberIds.map((id) => [id as string, h.id as string] as const),
+      ),
+    );
+    const reachedAdults = reached
       .map((r) => r.id as string)
-      .filter((id) => ids.has(id))
-      .sort((a, b) => a.localeCompare(b));
+      .filter((id) => ids.has(id));
+    const reachedIds = (
+      reachedAdults.length
+        ? reachedAdults
+        : adults
+            .map((p) => p.id as string)
+            .filter((id) => homes.has(homeOf.get(id) ?? ""))
+    ).sort((a, b) => a.localeCompare(b));
     if (!reachedIds.length)
       throw new Error(
         `place ${key} at seed ${seed} lacks a resident ${options.playerReachedBy} reaches`,
@@ -1230,7 +1244,10 @@ describe("law reach, group B: Medicaid expansion and its work requirement", () =
 
 describe("law reach, group B: universal preschool", () => {
   // Its own town, drawn for only the subjects these cases read, from all 56 and named in every failure.
-  beforeAll(() => build({ placeKey: PRESCHOOL_PLACE, need: ["preschool"] }));
+  drawnTown("law-reach-group-b-preschool", {
+    need: ["preschool"],
+    playerReachedBy: "education.universal-preschool",
+  });
 
   it("universal preschool has the state treasury pay the household of each 3- and 4-year-old a month at a time; a repeal ends it", () => {
     const key = Q("education.universal-preschool");
