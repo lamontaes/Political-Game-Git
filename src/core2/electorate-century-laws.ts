@@ -20,6 +20,7 @@ import {
 } from "./modules/officials";
 import { POLICY_QUESTIONS } from "./modules/laws";
 import amountTable from "./data/laws/century-amounts.json" with { type: "json" };
+import centuryData from "./data/history/century.json" with { type: "json" };
 
 /** A law the century's bodies enacted or repealed: the last change on one question at one place. */
 export interface CenturyLaw {
@@ -66,18 +67,54 @@ export function sessionQuestions(federal: boolean): readonly string[] {
   return federal ? questionLists.federal : questionLists.state;
 }
 
+/**
+ * Where a party stands on the members' left-right scale and how widely its members spread around
+ * it, both read from the seats it holds (`standOf`).
+ */
+export interface PartyStand {
+  readonly position: number;
+  readonly spread: number;
+}
+
 /** Where each side's party stands in Congress at a session, by side (the century's parties). */
-export type PartyPositions = Readonly<Record<number, number>>;
+export type PartyPositions = Readonly<Record<number, PartyStand>>;
+
+const CENTURY_PARAMS = (
+  centuryData as unknown as {
+    parameters: Record<string, { value: number }>;
+  }
+).parameters;
+
+/**
+ * Where a party stands from the seats its members hold (their seats' signed leans, -1 left to 1
+ * right): the mean of those leans put on the members' scale by `centuryPartyLeanScale`, and their
+ * spread put on it by `centuryMemberSpreadScale`. A party holding seats of every kind spreads
+ * widely; one left with only its safest seats sits tight. Never a target.
+ */
+export function standOf(leans: readonly number[]): PartyStand {
+  if (!leans.length) return { position: 0, spread: 0 };
+  const mean = leans.reduce((a, b) => a + b, 0) / leans.length;
+  const sd = Math.sqrt(
+    leans.reduce((a, b) => a + (b - mean) ** 2, 0) / leans.length,
+  );
+  return {
+    position: Math.max(
+      -1,
+      Math.min(1, mean * CENTURY_PARAMS["centuryPartyLeanScale"]!.value),
+    ),
+    spread: sd * CENTURY_PARAMS["centuryMemberSpreadScale"]!.value,
+  };
+}
 
 const leansRead = new WeakMap<
   SessionChamber,
-  { readonly positions: PartyPositions | undefined; readonly leans: number[] }
+  { readonly positions: PartyPositions; readonly leans: number[] }
 >();
 
 /** A chamber's members' leans, read once for a session's laws and its amounts alike. */
 function memberLeans(
   chamber: SessionChamber,
-  positions: PartyPositions | undefined,
+  positions: PartyPositions,
 ): number[] {
   const read = leansRead.get(chamber);
   if (read && read.positions === positions) return read.leans;
@@ -89,7 +126,7 @@ function memberLeans(
 /** Each member's lean on the voters' scale, sorted, from their party's position and their seat. */
 function chamberLeans(
   chamber: SessionChamber,
-  positions: PartyPositions | undefined,
+  positions: PartyPositions,
 ): number[] {
   const bySide = new Map<number, number[]>();
   for (const member of chamber.members)
@@ -109,12 +146,7 @@ function chamberLeans(
       const { mean, sd } = stats.get(member.side)!;
       const z = sd > 0 ? (member.lean - mean) / sd : 0;
       return stanceLean(
-        expectedIdeal(
-          member.side > 0 ? "republican" : "democratic",
-          chamber.body,
-          z,
-          positions?.[member.side],
-        ),
+        expectedIdeal(chamber.body, z, positions[member.side] ?? standOf([])),
       );
     })
     .sort((a, b) => a - b);
@@ -148,7 +180,8 @@ export function lawSession(
   executiveSide: number,
   questions: readonly string[],
   laws: Map<string, CenturyLaw>,
-  positions?: PartyPositions,
+  /** Where each side's party stands and spreads (the century's parties at the session). */
+  positions: PartyPositions,
   /**
    * Each question's support line as one pass of sessions has read it (the caller keeps it for
    * that pass, so it reads the support of each question once, not at every session).
@@ -158,12 +191,7 @@ export function lawSession(
   if (!chambers.length || chambers.some((c) => !c.members.length)) return;
   const leans = chambers.map((chamber) => memberLeans(chamber, positions));
   const executive = stanceLean(
-    expectedIdeal(
-      executiveSide > 0 ? "republican" : "democratic",
-      "executive",
-      0,
-      positions?.[executiveSide],
-    ),
+    expectedIdeal("executive", 0, positions[executiveSide] ?? standOf([])),
   );
   const override = campaignParameter("vetoOverrideShare");
   for (const question of questions) {
@@ -280,7 +308,12 @@ function idealShare(
   );
 }
 
-/** The share the member at a given rank would set, counting from the most willing (`raise`) or the least. */
+/**
+ * The share the member at a given rank would set, counting from the most willing (`raise`) or the
+ * least. A member's support is linear in their lean (`lawSession`), so the share they would set
+ * only rises or only falls along the leans, which come sorted (`memberLeans`): the member at the
+ * rank is found by their place in the chamber, without working out and sorting every member's.
+ */
 function shareAtRank(
   leans: readonly number[],
   row: AmountSeries,
@@ -289,10 +322,19 @@ function shareAtRank(
   raise: boolean,
   federal: boolean,
 ): number {
-  const shares = leans
-    .map((lean) => idealShare(lean, row, question, federal))
-    .sort((a, b) => (raise ? b - a : a - b));
-  return shares[Math.min(shares.length - 1, rank)]!;
+  const last = leans.length - 1;
+  const at = Math.min(last, rank);
+  const rising =
+    idealShare(leans[0]!, row, question, federal) <=
+    idealShare(leans[last]!, row, question, federal);
+  // The rank counted from the smallest share, then the member who sets it.
+  const fromSmallest = raise ? last - at : at;
+  return idealShare(
+    leans[rising ? fromSmallest : last - fromSmallest]!,
+    row,
+    question,
+    federal,
+  );
 }
 
 /**
@@ -308,17 +350,13 @@ export function amountSession(
   executiveSide: number,
   series: readonly AmountSeries[],
   amounts: Map<string, CenturyAmount>,
-  positions?: PartyPositions,
+  /** Where each side's party stands and spreads (the century's parties at the session). */
+  positions: PartyPositions,
 ): void {
   if (!chambers.length || chambers.some((c) => !c.members.length)) return;
   const leans = chambers.map((chamber) => memberLeans(chamber, positions));
   const executive = stanceLean(
-    expectedIdeal(
-      executiveSide > 0 ? "republican" : "democratic",
-      "executive",
-      0,
-      positions?.[executiveSide],
-    ),
+    expectedIdeal("executive", 0, positions[executiveSide] ?? standOf([])),
   );
   const override = campaignParameter("vetoOverrideShare");
   const step = AMOUNTS.stepShare.value;

@@ -220,7 +220,11 @@ export function problemOf(
   const floor = lawInForce(api, "minimum-wage").value;
   const jobs = [...(state.work.commitmentsByPerson.get(person.id) ?? [])]
     .map((id) => state.work.commitments.get(id))
-    .filter((c) => c && (c.endsAt === undefined || c.endsAt > date));
+    // A job they hold today: one hired to start later pays them nothing yet.
+    .filter(
+      (c) =>
+        c && c.startsAt <= date && (c.endsAt === undefined || c.endsAt > date),
+    );
   const under = jobs.find((c) => floor !== null && c!.hourlyMinor < floor);
   if (under && floor !== null)
     return {

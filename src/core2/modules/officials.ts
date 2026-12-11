@@ -52,6 +52,7 @@ import {
   worldRoster,
 } from "./elections";
 import { caseShift } from "./views";
+import type { PartyPositions, PartyStand } from "./elections";
 import { partyName, partySide } from "../party-sides";
 import { drawOfficialIdentity } from "../officials-identity";
 import {
@@ -327,16 +328,14 @@ function stateLeanOf(stateKey: string, seed: string): number {
   return century === undefined ? 0 : 2 * century - 1;
 }
 
-/** Where each side's party stands on day one, by side, in a world whose day one is the century's. */
-function partyPositionsOf(
-  seed: string,
-): Readonly<Record<number, number>> | undefined {
-  const parties = centuryParties(seed);
-  if (!parties) return undefined;
-  const out: Record<number, number> = {};
-  for (const party of parties) {
-    const at = party.positions.at(-1)?.position;
-    if (at !== undefined) out[party.side] = at;
+/** Where each side's party stands on day one and how widely its members spread, by side: the century's. */
+function partyPositionsOf(seed: string): PartyPositions {
+  const out: Record<number, PartyStand> = {};
+  for (const party of centuryParties(seed)) {
+    const at = party.positions.at(-1);
+    out[party.side] = at
+      ? { position: at.position, spread: at.spread }
+      : party.opening;
   }
   return out;
 }
@@ -767,10 +766,6 @@ function drawAll(
   const seats = all.map((spec) => {
     const lean = leans.get(spec.key)!;
     const group = stats.get(groupOf(spec))!;
-    // The roster's caucus belongs to the opening's holder only.
-    const roster = opening
-      ? OFFICIALS_DATA.independents.caucus[spec.seatId]
-      : undefined;
     const identity = identities.get(spec.key)!;
     const personId = spec.term
       ? `official:${spec.term.id}`
@@ -786,9 +781,8 @@ function drawAll(
           : (signed(spec) - group.mean) / group.sd,
       districtLean: lean.lean,
       leader: roles.has(spec.key),
-      ...(roster ? { caucus: roster } : {}),
       temperament: temperamentOf(api.state as CoreState, personId, identity),
-      ...(positions ? { partyPositions: positions } : {}),
+      partyPositions: positions,
     });
     return {
       spec,
@@ -1856,7 +1850,7 @@ function rankCandidates(
       districtLean: seatLeanNow,
       leader: false,
       temperament: temperamentOf(api.state as CoreState, id, identity),
-      ...(positions ? { partyPositions: positions } : {}),
+      partyPositions: positions,
     });
     return { id, identity, drawn };
   });

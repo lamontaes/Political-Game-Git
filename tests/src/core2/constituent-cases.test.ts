@@ -70,16 +70,27 @@ describe("M3-08 constituent cases", () => {
       );
       const api = coreAPI(core);
       // About one adult in five reaches an official in a year (Pew, 2018);
-      // two months gives a town a few problems brought.
-      advanceCore(core, ASKED);
+      // two months gives a town a few problems brought. Every case is a
+      // problem the resident's own records show on the day they bring it (a
+      // resident out of work may take a job the next day). A counted
+      // resident's case is kept by their id, and only being out of work
+      // reaches an official from the counts (`countedOutOfWork`).
+      while (core.date < ASKED) {
+        advanceCore(core, addDays(makeIsoDate(core.date), 1));
+        for (const c of allCases(api)) {
+          if (c.opened !== core.date) continue;
+          const person = core.people.get(c.personId);
+          if (!person) expect(c.problem, c.personId).toBe("looking-for-work");
+          else
+            expect(
+              problemOf(api, person)?.problem ?? c.problem,
+              c.personId,
+            ).toBe(c.problem);
+        }
+      }
       // The cases still open on the day: earlier ones the office has settled.
       const cases = allCases(api).filter((c) => c.status === "open");
       if (cases.length < 2) continue;
-      // Every case is a problem the resident's own records show.
-      for (const c of cases)
-        expect(
-          problemOf(api, core.people.get(c.personId)!)?.problem ?? c.problem,
-        ).toBe(c.problem);
       const [helped, declined] = [cases[0]!, cases[1]!];
       // Each official's desk holds their open cases, soonest deadline first.
       const desk = casesOpenFor(api, helped.officialId);
