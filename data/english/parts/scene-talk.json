@@ -112478,7 +112478,7 @@
           "purpose": "law-reaches",
           "key": "news-received",
           "after": "promise",
-          "requiresFacts": ["bill"],
+          "requiresFacts": ["bill", "place"],
           "excludesFacts": ["law", "lawstate", "ended"]
         }
       ],
