@@ -1,0 +1,38 @@
+{
+  "id": "commissions-and-lawmakers-argue-over-who-draws-district-lines",
+  "kind": "voice",
+  "summary": "Supporters say lawmakers who draw their own district lines pick their voters, that both parties do it when they can, and that an independent commission working in the open keeps towns whole and earns voters' trust; opponents say the job belongs to people voters can remove, that a commission's members bring their own bias, that courts already check unfair maps, and that a commission can miss what ties small communities together.",
+  "realLife": "A New Hampshire legislative hearing on a constitutional amendment for an independent redistricting panel (NHPR, Jan 22, 2019): supporters said whichever party holds the majority draws lines in its favor and both parties have done it, so a commission would restore confidence; opponents said courts already check unfair maps and the current system works well. Utah's independent commission presenting its maps to the legislature (KSL/Deseret News, Nov 1, 2021) adds commissioners saying they drew without partisan data and kept cities together for voters' trust, and lawmakers saying drawing the lines is their constitutional duty, that bias creeps in anyway, and that a commission can weigh cities over rural areas.",
+  "sources": [
+    "NHPR, \"Constitutional Amendment Would Create An Independent Redistricting Panel in N.H.\" (Jan 22, 2019)",
+    "KSL/Deseret News, \"'Good luck': Independent redistricting commission pitches its maps, but decision rests with Utah lawmakers\" (Nov 1, 2021)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against having an independent commission draw district lines, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:government-operations.independent-redistricting"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says nobody can vote out a commission that draws a bad map.",
+      "pulledBy": "stance-against on independent-redistricting",
+      "writesBack": "Voters weigh lines drawn at arm's length against lines drawn by people who answer at the polls."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the commission draws in public meetings anyone can watch.",
+      "pulledBy": "stance-for on independent-redistricting",
+      "writesBack": "Voters weigh open meetings against elected answerability."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:government-operations.independent-redistricting"
+  ]
+}
