@@ -4,7 +4,7 @@
     "eveningMeetingMinute": {
       "value": 1080,
       "tag": "ESTIMATED",
-      "source": "A city council or town board's regular meeting starts in the evening, about 6:00 p.m., so members who hold day jobs can sit (published meeting schedules cited in data/research/local-government/council-meeting-intervals.json: Cupertino, Waco, Willis, the Michigan townships meet at 6:00 to 7:00 p.m.).",
+      "source": "A city council or town board's regular meeting starts in the evening, about 6:00 p.m., so members who hold day jobs can sit (published meeting schedules: Cupertino, Waco, Willis, Texas and the Lincoln, Arcada, Leighton, Frankenmuth and Douglass, Michigan townships meet at 6:00 to 7:00 p.m.).",
       "spread": [960, 1170]
     },
     "daytimeMeetingMinute": {
