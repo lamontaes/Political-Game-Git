@@ -3865,6 +3865,334 @@
       "issues": ["law:minimum-wage"]
     },
     {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-term-limits-for-lawmakers-in-realm-nam",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back term limits for lawmakers in {realm-name}, even when they send home someone I agree with.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-lawmaker-who-knows-the-job-will-end-has-no-seat-to-guard-term",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A lawmaker who knows the job will end has no seat to guard. Term limits in {realm-name} free lawmakers to vote their conscience.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-local.stand.fixing-roads-or-schools-can-take-years-under-term-limits-the-law",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Fixing roads or schools can take years. Under term limits, the lawmakers of {realm-name} who started the work could be gone before it's done.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.legislative-term-limits",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "lawmakers-and-voters-argue-over-term-limits-for-legislators"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.legislative-term-limits"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-stand-behind-an-independent-commission-draw",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll stand behind an independent commission drawing district lines for {realm-name}, even when its map costs my own allies seats.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.an-independent-commission-should-draw-district-lines-for-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An independent commission should draw district lines for {realm-name} without party data, in public meetings anyone can watch.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.in-realm-name-an-independent-redistricting-commission-is-a-whole",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, an independent redistricting commission is a whole board, staff and budget for a job lawmakers can do themselves.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.independent-redistricting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "commissions-and-lawmakers-argue-over-who-draws-district-lines"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.independent-redistricting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-a-ban-on-lobbying-after-leaving-office",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back a ban on lobbying after leaving office in {realm-name}, and I'll keep it myself when my time is up.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-local.stand.an-office-in-the-government-of-realm-name-is-a-public-trust-not",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An office in the government of {realm-name} is a public trust, not a step toward a lobbying paycheck. That's why I back a ban on lobbying after leaving office.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-local.stand.lobbyists-who-used-to-hold-office-get-their-calls-returned-first",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Lobbyists who used to hold office get their calls returned first. A ban on lobbying after leaving office in {realm-name} keeps them from jumping the line while old friends serve.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-informal",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
+      "key": "outline-local.stand.former-officials-of-realm-name-know-how-government-works-a-ban-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Former officials of {realm-name} know how government works. A ban on lobbying after leaving office would keep that know-how from the schools, hospitals and charities that hire lobbyists.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "officials-and-watchdogs-argue-over-lobbying-after-leaving-office"
+      ],
+      "issues": [
+        "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+      ]
+    },
+    {
       "key": "outline-local.stand.people-in-work-full-time-and-still-need-a-second-job-i-d-raise-the-min",
       "move": "stand",
       "kind": "spoken",
@@ -6663,6 +6991,432 @@
       "date": "2026-12-10",
       "elements": [
         "residents-and-police-clash-over-government-facial-recognition"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-letting-your-local-government-set-a-hi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back letting your local government set a higher minimum wage, because the cost of living isn't the same everywhere in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-a-city-in-realm-name-votes-for-a-higher-minimum-wage-lawmak",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a city in {realm-name} votes for a higher minimum wage, lawmakers shouldn't take that raise away from its workers.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-duty-bound"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-want-one-minimum-wage-for-all-of-realm-name-so-a-worker-and-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want one minimum wage for all of {realm-name}, so a worker and an employer know the rule wherever they go.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.lawmakers-for-all-of-realm-name-answer-to-every-worker-and-emplo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Lawmakers for all of {realm-name} answer to every worker and employer. I'd keep the minimum wage decision with them, not with each city council.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-higher-minimum-wage-in-one-city-just-sends-jobs-to-the-next-on",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A higher minimum wage in one city just sends jobs to the next one over. I want the same minimum wage across all of {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-fight-for-a-cap-on-consumer-loan-rates-so-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll fight for a cap on consumer loan rates, so nobody in {realm-name} pays back a small loan many times over.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ve-heard-from-people-in-realm-name-who-borrowed-to-fix-a-car-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I've heard from people in {realm-name} who borrowed to fix a car and fell behind on rent paying it back. A cap on consumer loan rates would stop that.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-cap-on-consumer-loan-rates-puts-a-limit-in-writing-so-families",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A cap on consumer loan rates puts a limit in writing, so families in {realm-name} know the most a lender can charge them on a small loan.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-cap-on-consumer-loan-rates-sounds-kind-but-it-would-leave-peop",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A cap on consumer loan rates sounds kind, but it would leave people in {realm-name} with nowhere to borrow when an emergency comes.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.set-the-cap-on-consumer-loan-rates-too-low-and-small-loan-lender",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Set the cap on consumer loan rates too low and small-loan lenders leave {realm-name}. Then people borrow online from lenders who answer to nobody here.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-elect-me-i-ll-back-a-clean-electricity-standard-so-the-po",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you elect me, I'll back a clean electricity standard, so the power we use in {realm-name} keeps getting cleaner every year.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-clean-electricity-standard-means-cleaner-air-for-your-kids-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A clean electricity standard means cleaner air for your kids and power whose price doesn't swing with fuel. That's a good deal for {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-informal", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-local.stand.your-power-bill-in-realm-name-is-high-enough-i-won-t-back-a-clea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Your power bill in {realm-name} is high enough. I won't back a clean electricity standard that adds to it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-for-clean-power-but-a-clean-electricity-standard-with-deadli",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm for clean power, but a clean electricity standard with deadlines set by lawmakers could leave {realm-name} short of power when we need it most.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-ratepayers-argue-over-a-clean-electricity-standard"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.clean-electricity-standard"
       ]
     },
     {
