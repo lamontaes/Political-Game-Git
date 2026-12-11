@@ -18,10 +18,10 @@ import {
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
-import { moneySaid } from "../english/count-words";
+import { moneyExactSaid } from "../english/count-words";
 import { spanSaid } from "../english/span-words";
 import rulesFile from "./data/scene-talk-rules.json" with { type: "json" };
-import { spokenDate } from "./words";
+import { spokenDateNear } from "./words";
 
 /** The justice engine's record of a person set free at the end of a term. */
 const RELEASED_EVENT = "justice.released";
@@ -120,7 +120,7 @@ export function custodyFacts(
       sourceRecordIds: cited,
     };
     facts.release = {
-      text: spokenDate(said.releaseDate, core.date),
+      text: spokenDateNear(said.releaseDate, core.date),
       sourceRecordIds: cited,
     };
   }
@@ -128,7 +128,7 @@ export function custodyFacts(
     facts["awaiting-trial"] = { text: "yes", sourceRecordIds: cited };
     if (Number(said.bailMinor) > P.zero)
       facts.bail = {
-        text: moneySaid(Number(said.bailMinor)),
+        text: moneyExactSaid(Number(said.bailMinor)),
         sourceRecordIds: cited,
       };
   }

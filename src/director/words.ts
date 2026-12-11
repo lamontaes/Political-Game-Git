@@ -87,6 +87,23 @@ export function spokenDate(iso: string, today: string): string {
 }
 
 /**
+ * A day ahead as a person says one they're counting toward (their release):
+ * the month and day for a day this year or next, the year only further off
+ * (the CTO, Dec 10, 11:55 p.m.: nobody says "the year for a date this year or
+ * next"). A day past is said as `spokenDate` says it.
+ */
+export function spokenDateNear(iso: string, today: string): string {
+  const year = (date: string) => Number(date.slice(P.zero, date.indexOf("-")));
+  if (iso < today || year(iso) > year(today) + P.one)
+    return spokenDate(iso, today);
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/**
  * How long ago something happened, as people say it in passing ("yesterday",
  * "last week", "a few weeks ago"), never as a calendar date. The wording is
  * the row of `src/director/data/spoken-when.json` that covers the gap.

@@ -23,6 +23,22 @@ export function votesSaid(votes: number): string {
   return fill(data.aboutVotes, Math.round(count / step) * step);
 }
 
+/**
+ * A sum of money, given in cents, the way a person says a sum of their own that
+ * they know to the dollar (their bail): "$2,500", with the cents only when
+ * there are some (the CTO, Dec 10, 11:54 p.m.: "a person knows their own bail
+ * to the dollar").
+ */
+export function moneyExactSaid(minor: number): string {
+  const cents = Math.round(minor) % 100 !== 0;
+  return (Math.round(minor) / 100).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: cents ? 2 : 0,
+    maximumFractionDigits: cents ? 2 : 0,
+  });
+}
+
 /** A sum of money, given in cents, as people round it. */
 export function moneySaid(minor: number): string {
   const dollars = minor / 100;

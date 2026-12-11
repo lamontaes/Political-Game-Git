@@ -3748,7 +3748,9 @@ export function shortAfterSaid(
     const fact = facts[slot];
     if (!fact?.text) continue;
     const short = shortFormOf(slot, again, fact);
-    const tails = TAILS[slot];
+    // A place the scene is not set in (a jail visit, a letter) is never
+    // "here": said again it keeps its name (the CTO, Dec 10, 11:54 p.m.).
+    const tails = fact.elsewhere ? undefined : TAILS[slot];
     const phrases = PHRASES[slot];
     const said = (text: string) =>
       text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
