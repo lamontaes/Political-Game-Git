@@ -909,6 +909,7 @@
 /tests/src/core2/pay-by-quarter.test.ts @lamontaes
 /tests/src/core2/place-prices.test.ts @lamontaes
 /tests/src/core2/public-work-pay.test.ts @lamontaes
+/tests/src/core2/published-figures-move-nothing.test.ts @lamontaes
 /tests/src/core2/realistic-not-real.test.ts @lamontaes
 /tests/src/core2/regional.test.ts @lamontaes
 /tests/src/core2/retirement-onset-law.test.ts @lamontaes

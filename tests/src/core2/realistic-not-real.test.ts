@@ -6,6 +6,14 @@
  * docs/reports/real-statistics-in-play-2026-10-27.md; a statistic still copied
  * is listed in NOT_YET with the pool item that fixes it, and the list only
  * shrinks: a fix moves its row into the checks below.
+ *
+ * A value that differs from its published row can still be the published row
+ * moved by a draw (owner, Dec 7, 2026: "No real figures in my game. Every
+ * number comes from the world's own simulation, run from 1925"). Two checks
+ * hold the rest: tests/guards/real-tables-in-play.test.ts (the game reads no
+ * real table that no ruling keeps) and
+ * tests/src/core2/published-figures-move-nothing.test.ts (a changed published
+ * figure moves nothing in a played world).
  */
 import { worldOffsetUnit } from "../../../src/core2/world-draw";
 import { randomBytes } from "node:crypto";
@@ -107,7 +115,7 @@ import type { CoreState } from "../../../src/core2/types";
 
 /** Audit rows still copied, by the pool item that fixes each. */
 export const NOT_YET: Readonly<Record<string, readonly number[]>> = {
-  "world-disasters-from-conditions": [41],
+  "world-hazard-levels-own": [41],
 };
 // Drawn, each with its own two-world test: row 6 in housing-world.test.ts,
 // rows 39 and 40 in outcome-bases-world.test.ts, row 50 in

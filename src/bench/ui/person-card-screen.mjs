@@ -8,7 +8,7 @@ import {
   dotRows,
   stripScreen,
 } from "./strips.mjs";
-import { dateWords } from "../../english/plain-words.mjs";
+import { capitalized, dateWords } from "../../english/plain-words.mjs";
 import { devModeOn } from "./dev-setting.mjs";
 import { devMemorySection } from "./dev-memory.mjs";
 import { devRecordsSection } from "./dev-records.mjs";
@@ -34,7 +34,7 @@ export async function personCardNode(
     text.replace(/\{(\w+)\}/g, (_all, slot) => pronoun?.[slot] ?? "");
   const heading = (key, theyKey) =>
     pronoun ? fill(labels[key]) : labels[theyKey ?? key];
-  const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const capital = capitalized;
   const role = [
     c.relation && capital(c.relation),
     known?.party,
@@ -83,19 +83,29 @@ export async function personCardNode(
         }))
         .concat(
           known.positions.map((p) => ({
-            label: ctx.policyLabel(p.question),
+            label: p.said ?? ctx.policyLabel(p.question),
             value: p.position > 0 ? (stance.for ?? "") : (stance.against ?? ""),
           })),
         )
     : [];
-  const people = peopleSentence(
-    (c.colleagues ?? []).map((k) => ({
+  // Their family from their own records, then the colleagues they serve with
+  // (owner, Nov 23, P26: "who he's married to, if he's married").
+  const people = peopleSentence([
+    ...(c.family ?? []).map((k) => ({
+      name: k.name,
+      relation: k.relation,
+      onOpen: () => openOther({ personId: k.personId }),
+    })),
+    ...(c.colleagues ?? []).map((k) => ({
       name: k.name,
       relation: k.office,
       onOpen: () => openOther({ personId: k.personId }),
     })),
-  );
+  ]);
   const firstColumn = [
+    // Who they are, told from their records: the offices they have held with
+    // where and when, their work and where they were born (owner, Nov 7, row
+    // 54: the card in your words, never a sheet of facts; Nov 23, P17, P23).
     ...(c.summary?.length
       ? [
           stripSection(

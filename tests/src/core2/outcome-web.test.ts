@@ -16,7 +16,6 @@ import {
   worldCoreData,
 } from "../../../src/core2/modules/world";
 import {
-  awaitedRateOf,
   COVERAGE_DATA,
   coverageTable,
   linkCoverage,
@@ -28,6 +27,7 @@ import {
 } from "../../../src/core2/outcome-web-model";
 import { layOff } from "../../../src/core2/modules/jobs";
 import { coreAPI } from "../../../src/core2/state";
+import { deathCauseRate } from "../../../src/core2/death-cause";
 import { generatedOpening } from "../../../src/core2/generated-world";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 
@@ -367,15 +367,12 @@ describe(`the outcomes the web now produces, in a generated town (seed ${seed})`
     const api = coreAPI(core);
     const town = core.people.get(core.playerId!)!.placeId;
     const row = monthOf(api, town, `${Y}-03`);
-    const stateKey = place.stateJurisdictionKey ?? "";
     for (const outcome of ADDED_OUTCOMES) {
       const base = { value: row.bases[outcome]! };
       expect(Number.isFinite(base.value), outcome).toBe(true);
       if (openingOf(outcome) === "index") expect(base.value, outcome).toBe(100);
-      if (openingOf(outcome) === "awaited")
-        expect(base.value, outcome).toBe(
-          awaitedRateOf(outcome, stateKey).value,
-        );
+      if (openingOf(outcome) === "death-cause")
+        expect(base.value, outcome).toBe(deathCauseRate(outcome));
       const effects = Object.entries(row.effects)
         .filter(([key]) => link(key).to === outcome)
         .map(([, effect]) => effect);

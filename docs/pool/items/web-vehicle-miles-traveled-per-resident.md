@@ -19,7 +19,7 @@ claimed-at: 2026-10-25T16:32:07.552Z
 
 **Done when.** The mileage-fee row leaves outcome-research-gaps.json; links.json holds the sized link (status built) with source, anchor quote and range; coverage.json is regenerated; tests/src/core2/outcome-web.test.ts and tests/src/core2/law-wiring-prices.test.ts pass; and scripts/law-wiring/check.ts with matrix.ts grade its web link wired in the two audit towns of a played world (buildBenchWorld, seeds a91c03e7d2b84f10 and 5e27b0c4196fd3a8), with the month-row record id as evidence. **On screen.** Nothing yet: it would show on Politics → Budgets, and nothing there reads it.
 
-**Files.** data/research/outcome-web/place-outcome-bases-2024.json, data/research/outcome-web/links.json, src/core2/data/laws/outcome-research-gaps.json, src/core2/data/outcome-web/coverage.json, src/core2/modules/place-prices.ts
+**Files.** data/research/outcome-web/links.json, src/core2/data/laws/outcome-research-gaps.json, src/core2/data/outcome-web/coverage.json, src/core2/modules/place-prices.ts
 
 **Notes.** Found by the prices family helper (branch claude/laws-nine-links-prices), filed by the laws lead.
 
