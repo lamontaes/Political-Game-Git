@@ -355,21 +355,33 @@ jobs:
 
       # The campaign asks and the Journal in a played life, each on a seed it draws (CTO, Dec 11,
       # on #10534): everyone asked is heard, each yes is named before the count, and the
-      # Journal and papers say nothing twice.
+      # Journal and papers say nothing twice. Each saves its screens to the ui-look pictures.
       - name: Ask for endorsements in a played race
         if: always()
         timeout-minutes: 8
-        run: node tests/src/bench/endorsement-meeting.browser.mjs
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$UI_LOOK_SHOTS"
+          node tests/src/bench/endorsement-meeting.browser.mjs "$UI_LOOK_SHOTS"
 
       - name: Ask for volunteers in a played race
         if: always()
         timeout-minutes: 8
-        run: node tests/src/bench/volunteer-shift.browser.mjs
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$UI_LOOK_SHOTS"
+          node tests/src/bench/volunteer-shift.browser.mjs "$UI_LOOK_SHOTS"
 
       - name: Read the Journal and the papers once each
         if: always()
         timeout-minutes: 8
-        run: node tests/src/bench/journal-news-no-repeat.browser.mjs
+        env:
+          SHOT_DIR: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$SHOT_DIR"
+          node tests/src/bench/journal-news-no-repeat.browser.mjs
 
       # Pictures only: Your office from a seat, which a new game's player never holds. It asserts
       # nothing, and a stop here never fails the job.
