@@ -10,7 +10,6 @@ import partnerGapJson from "../../data/research/core/cps-asec-2023-partner-age-g
 import gradeByAgeJson from "../../data/research/core/cps-2024-grade-by-age.json" with { type: "json" };
 import classSizeJson from "../../data/research/core/nces-ntps-2021-class-size.json" with { type: "json" };
 import attainmentJson from "../../data/research/core/acs-2023-b15001-attainment-by-state.json" with { type: "json" };
-import bornInStateJson from "../../data/research/core/acs-2023-b05002-born-in-state.json" with { type: "json" };
 import faithJson from "../../data/research/core/pew-rls-2023-24-faith-by-state.json" with { type: "json" };
 import parametersJson from "../../src/core2/data/parameters.json" with { type: "json" };
 import partnershipJson from "../../src/core2/data/opening-partnership.json" with { type: "json" };
@@ -60,9 +59,6 @@ export const attainment = attainmentJson as unknown as {
     string,
     { tag: string; studyGroupShares: Record<string, Shares> }
   >;
-};
-export const bornInState = bornInStateJson as unknown as {
-  places: Record<string, { tag: string; bornWhereTheyLiveShare: number }>;
 };
 export const faith = faithJson as unknown as {
   places: Record<string, { tag: string; studyGroupShares: Shares }>;
@@ -216,11 +212,10 @@ export function checkDeepPastResearch(): string[] {
     Object.keys(attainment.places).length === 57,
     "The attainment file does not hold the 56 places and the nation.",
   );
-  for (const [name, places] of [
-    ["born-in-state", bornInState.places],
-    ["faith", faith.places],
-  ] as const)
-    expect(keys(places) === placeKeys, `The ${name} file covers other places.`);
+  expect(
+    keys(faith.places) === placeKeys,
+    "The faith file covers other places.",
+  );
   const sumsToOne = (shares: Shares) =>
     Math.abs(Object.values(shares).reduce((a, b) => a + b, 0) - 1) < 0.002;
   for (const [key, place] of Object.entries(attainment.places))
@@ -233,11 +228,6 @@ export function checkDeepPastResearch(): string[] {
     expect(
       sumsToOne(place.studyGroupShares),
       `Faith shares for ${key} do not add to 1.`,
-    );
-  for (const [key, place] of Object.entries(bornInState.places))
-    expect(
-      place.bornWhereTheyLiveShare > 0 && place.bornWhereTheyLiveShare < 1,
-      `Born-in-place share for ${key} is not a share.`,
     );
   return failures;
 }

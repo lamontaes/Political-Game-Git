@@ -1,4 +1,5 @@
 import {
+  openingEmploymentCohorts,
   openingEmploymentFromRecordedRoles,
   openingJobStart,
   openingTownJobs,
@@ -983,6 +984,26 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     createCharacterHistoryContextPeople(seedWorld, inputs),
     plans,
   );
+  const countyGeoidByPerson = new Map<string, string>();
+  // A place with no county of its own (an island area's) groups its workers
+  // under its state-equivalent.
+  const stateEquivalentRow = place.sourceGeoid?.slice(0, 2) || undefined;
+  for (const plan of plans) {
+    const county = counties.find(
+      (row) => row.place.context.jurisdiction.id === plan.countyId,
+    );
+    const geoid = county?.place.sourceGeoid ?? stateEquivalentRow;
+    if (geoid) for (const id of plan.ids) countyGeoidByPerson.set(id, geoid);
+  }
+  // The town's own jobs hire toward the employment the world has on its first
+  // day, the same cohorts the second pass fills toward.
+  const cohorts = openingEmploymentCohorts(
+    world,
+    options.seed,
+    countyGeoidByPerson,
+    undefined,
+    outsideLaborForceIds,
+  );
   openingTownJobs(
     world,
     {
@@ -990,6 +1011,13 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
       ...(place.sourceGeoid ? { sourceGeoid: place.sourceGeoid } : {}),
     },
     placeGovernmentOrganizations(place, startedAt),
+    {
+      employmentTarget: cohorts.employmentTarget,
+      cohortOf: cohorts.quotaByPerson,
+      cohortTargets: new Map(
+        [...cohorts.ageTargets].map(([key, row]) => [key, row.target]),
+      ),
+    },
     outsideLaborForceIds,
   );
   const employmentSource = estimatedSource(
@@ -1075,17 +1103,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     };
     jobs.push(job);
     jobByPerson.set(job.personId, job);
-  }
-  const countyGeoidByPerson = new Map<string, string>();
-  // A place with no county of its own (an island area's) groups its workers
-  // under its state-equivalent.
-  const stateEquivalentRow = place.sourceGeoid?.slice(0, 2) || undefined;
-  for (const plan of plans) {
-    const county = counties.find(
-      (row) => row.place.context.jurisdiction.id === plan.countyId,
-    );
-    const geoid = county?.place.sourceGeoid ?? stateEquivalentRow;
-    if (geoid) for (const id of plan.ids) countyGeoidByPerson.set(id, geoid);
   }
   const openingAllocation =
     options.openingEmployment === false

@@ -117,6 +117,7 @@ import {
 } from "../residents-reads";
 import {
   departingCash,
+  groupShareOf,
   openingUnplaced,
   regroupHousehold,
   schedule,
@@ -2652,8 +2653,16 @@ export function removeCountedPerson(
   if (!rt || m === undefined) return [];
   const store = rt.store;
   const h = store.households[store.household[m]!]!;
+  // The household's share of its group's money as it stands with them: their
+  // cash passes to the members who outlive them, so a household that the
+  // death moves to another group takes it all (below), not only its
+  // survivors' part. It moves once, when the death is done: a regroup partway
+  // (their away work shed first) left the household's money in a group it
+  // passed through (Dennis, Massachusetts, seed f090a903: a $3.5 million
+  // household kept $6,194 of it).
+  const groupShare = groupShareOf(rt, h);
   // Their share of the household's out-of-town workers dies with them.
-  leaveUnplacedWork(rt, h, m, core.date, false);
+  leaveUnplacedWork(rt, h, m, core.date, false, false);
   rt.regionalGains.delete(personId);
   dropCountedJobs(rt, countedJobIdsOf(rt, h.jobs, new Set([personId])));
   const awards = h.incomeContracts.filter(
@@ -2711,7 +2720,7 @@ export function removeCountedPerson(
       return { heirId: store.ids[member]! as PersonId, amountMinor };
     });
     store.liquid[m] = 0;
-    regroupHousehold(rt, h, core.date);
+    regroupHousehold(rt, h, core.date, groupShare);
     return paid.filter((row) => row.amountMinor > 0);
   }
   // The last of them: the home they owned is sold, as a full household's is
@@ -3487,6 +3496,8 @@ function shedUnplacedWorkers(
   h: CountedHousehold,
   workers: number,
   date: string,
+  /** False when the caller regroups the household itself once its change is done. */
+  regroup = true,
 ): boolean {
   const base = unplacedFlowOf(rt, h.placeId, !!h.quarters);
   const perWorker = unplacedPayPerWorkerBase(rt, h);
@@ -3501,7 +3512,7 @@ function shedUnplacedWorkers(
       Math.round((workers * rt.store.weightOf(h) * perWorker) / perYear),
   );
   h.unplacedWorkers -= workers;
-  regroupHousehold(rt, h, date);
+  if (regroup) regroupHousehold(rt, h, date);
   return true;
 }
 
@@ -3520,6 +3531,8 @@ function leaveUnplacedWork(
   m: number,
   date: string,
   leftAge: boolean,
+  /** False when the caller regroups the household itself once its change is done. */
+  regroup = true,
 ): void {
   if (h.gone || !(h.unplacedWorkers > 0)) return;
   const store = rt.store;
@@ -3540,7 +3553,7 @@ function leaveUnplacedWork(
     rt.regionalGains.set(store.ids[m]!, 0);
   const members = store.countedMembers(h).filter(open).length;
   if (members > 0)
-    shedUnplacedWorkers(rt, h, h.unplacedWorkers / members, date);
+    shedUnplacedWorkers(rt, h, h.unplacedWorkers / members, date, regroup);
 }
 
 /**
