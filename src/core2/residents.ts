@@ -36,7 +36,6 @@ import type {
   Source,
   WorkCommitmentInput,
 } from "./types";
-import schools from "./data/opening-public-schools.json" with { type: "json" };
 import { dollarsOfPayHours } from "./world-opening-scale";
 import { parameter } from "./parameters";
 import {
@@ -213,22 +212,31 @@ export function householdOutsideFlow(
 }
 
 /**
- * A public school district's teachers are counted workers like any town's:
- * the district's pay owner (the town government's) pays their wages through the
- * counts' payroll, so there is no reason to keep them, and their households,
- * as full people (the year of a dense town grew 36 s when #5044 kept them).
+ * A public employer's rank-and-file workers (a school district's teachers, a
+ * police department's officers, a post office's carriers) are counted workers
+ * like any employer's: the owner of the employer's pay authority pays their
+ * wages through the counts' payroll, as it pays its full workers' due pay, so
+ * there is no reason to keep them, and their households, as full people. Full
+ * people are the player and their circle, officials and other named people
+ * (owner, Oct 11, "Two-level population"; OWNER-DECISIONS.md, Oct 14,
+ * "Generated versus simulated people": "everyone else is counted until the
+ * player meets or clicks them"). Keeping a dense town's public workers full
+ * grew the year 36 s when #5044 kept teachers, and doubled M1-02 once the
+ * town's own jobs hired to the employment the world has.
  */
-export function isSchoolDistrict(org: {
-  classification?: string;
+export function isPublicPayEmployer(org: {
   publicPayAuthority?: unknown;
 }): boolean {
-  return (
-    !!org.publicPayAuthority &&
-    (org.classification ?? "").startsWith(schools.classification)
-  );
+  return !!org.publicPayAuthority;
 }
 
-/** Who stays a full person: the circle, whole households, and public workers. */
+/**
+ * Who stays a full person: the circle, people whose job is at an organization
+ * that is not an employer, a public organization's named staff (a clerk, an
+ * organizer), and whole households. Officeholders stay full through their
+ * serving terms (counted-demotion.ts); a public employer's other workers are
+ * counted (isPublicPayEmployer).
+ */
 export function fullPeople(input: CoreInput): Set<PersonId> {
   // The circle: the player, family and the people they know (coworkers they
   // haven't met are filled in when met). Without a player, the supplied focus.
@@ -241,12 +249,7 @@ export function fullPeople(input: CoreInput): Set<PersonId> {
   const organizations = new Map(input.organizations.map((o) => [o.id, o]));
   for (const job of input.jobs) {
     const employer = organizations.get(job.organizationId);
-    if (
-      employer &&
-      (employer.kind !== "employer" ||
-        (employer.publicPayAuthority && !isSchoolDistrict(employer)))
-    )
-      keep.add(job.personId);
+    if (employer && employer.kind !== "employer") keep.add(job.personId);
   }
   for (const org of input.publicOrganizations ?? [])
     for (const staff of org.staff ?? []) keep.add(staff.personId);
@@ -316,13 +319,13 @@ function collapseToTwoLevelsSetup(
     estimatedFrom:
       "Totals equal the full generated opening: people, cash, wages, retirement income and household purchases.",
   };
-  // A school district holds no cash: its counted teachers are paid by the pay
-  // owner of its authority (the town government's), as its full ones are.
+  // A public employer holds no cash: its counted workers are paid by the owner
+  // of its pay authority (its government's), as its full ones are.
   const organizationsById = new Map(input.organizations.map((o) => [o.id, o]));
   const payerOf = (organizationId: string) => {
     const org = organizationsById.get(organizationId);
     const owner =
-      org && isSchoolDistrict(org)
+      org && isPublicPayEmployer(org)
         ? org.publicPayAuthority?.ownerId
         : undefined;
     return owner && organizationsById.has(owner) ? owner : organizationId;
