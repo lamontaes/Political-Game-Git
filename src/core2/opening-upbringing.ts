@@ -33,7 +33,6 @@ import {
 import { parameter as p } from "./parameters";
 import type { Source } from "./types";
 import countryRows from "./data/country/parameters.json" with { type: "json" };
-import { COUNTRY_FIFTHS } from "./country-vital";
 
 type FamilyMoney = "secure" | "strained" | "severe-scarcity";
 type UpbringingPeriod = "early-childhood" | "adolescence";
@@ -49,9 +48,15 @@ function hashPosition(key: string): number {
   return Number.parseInt(stableHash(key).slice(-8), 16);
 }
 
-const BIRTH_LOG_PER_FIFTH = (
-  countryRows as unknown as Record<string, { value: number }>
-).countryBirthLogPerIncomeFifth!.value;
+const COUNTRY_ROWS = countryRows as unknown as Record<
+  string,
+  { value: number }
+>;
+const BIRTH_LOG_PER_FIFTH = COUNTRY_ROWS.countryBirthLogPerIncomeFifth!.value;
+/** The country tier's income fifths, one pay row each. */
+const COUNTRY_FIFTHS = Object.keys(COUNTRY_ROWS).filter((key) =>
+  /^countryPayRelativeFifth\d+$/.test(key),
+).length;
 
 /**
  * The income fifth a child was born into, by the country tier's own births:
