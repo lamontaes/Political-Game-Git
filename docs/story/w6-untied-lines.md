@@ -2,7 +2,7 @@
 
 Story, Nov 30. Train 4's lines whose ties the strict planted-row reader failed. The first list says something real and needs an element; delete a line from this file when its element is written. Text of no line was changed.
 
-**Real lines left with no tie, for the element writers (48), by bank/key:**
+**Real lines left with no tie, for the element writers (47), by bank/key:**
 
 - conversation/conversation.own-view-answer-agree.i-d-say-the-same-thing-to-if-it-came-up
 - conversation/conversation.own-view-answer-agree.i-d-tell-the-same-thing-myself
@@ -241,7 +241,6 @@ Story, Nov 30. Train 4's lines whose ties the strict planted-row reader failed. 
 - scene-talk/scene-talk.narrate-narrate.the-new-numbers-for-line-are-on-the-desk-between-you
 - scene-talk/scene-talk.narrate-narrate.the-post-has-come-with-the-cut-to-line-marked-on-a-page
 - scene-talk/scene-talk.narrate-narrate.the-post-stands-in-the-doorway-with-the-budget-page-for-line
-- scene-talk/scene-talk.narrate-narrate.you-are-session-hours-into-the-street-by-now-and-name-is-the-first-to-say-hello
 - scene-talk/scene-talk.narrate-narrate.you-are-session-hours-into-the-walk-when-name-answers-ask-support
 - scene-talk/scene-talk.narrate-narrate.you-have-been-walking-for-session-hours-when-name-answers-your-knock
 - scene-talk/scene-talk.narrate-narrate.you-have-only-just-started-when-name-opens-the-door-ask-support

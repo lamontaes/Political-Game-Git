@@ -83390,10 +83390,10 @@
       "elements": ["canvasser-checks-who-answered-against-the-walk-list"]
     },
     {
-      "key": "scene-talk.narrate-narrate.early-in-the-walk-name-is-the-first-to-answer",
+      "key": "scene-talk.narrate-narrate.early-in-the-walk-name-opens-the-door-and-gives-you-a-nod",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "Early in the walk, {name} is the first to answer.",
+      "text": "Early in the walk, {name} opens the door and gives you a nod.",
       "uses": [
         {
           "subject": "scene",
@@ -83528,10 +83528,10 @@
       "elements": ["canvasser-checks-who-answered-against-the-walk-list"]
     },
     {
-      "key": "scene-talk.narrate-narrate.you-are-session-hours-into-the-street-by-now-and-name-is-the-first-to-say-hello",
+      "key": "scene-talk.narrate-narrate.after-session-hours-of-knocking-name-opens-the-door-and-says-hello",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "You are {session-hours} into the street by now, and {name} is the first to say hello.",
+      "text": "After {session-hours} of knocking, {name} opens the door and says hello.",
       "uses": [
         {
           "subject": "scene",
@@ -83559,7 +83559,268 @@
       "tag": {
         "move": "narrate",
         "key": "door"
-      }
+      },
+      "elements": ["most-doors-on-a-list-stay-closed"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-waits-until-it-s-just-the-two-of-you-then-says-your-name-quietly",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} waits until it's just the two of you, then says your name quietly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "owed-apology.close",
+          "key": "routine"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-over-slower-than-usual-and-looks-more-hurt-than-angry",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes over, slower than usual, and looks more hurt than angry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "owed-apology.close",
+          "key": "routine"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-sits-down-across-from-you-and-takes-a-moment-before-saying-anything",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} sits down across from you and takes a moment before saying anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "owed-apology.close",
+          "key": "routine"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-opens-the-door-sees-it-s-you-and-breaks-into-a-smile",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} opens the door, sees it's you, and breaks into a smile.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-support.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-signature.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "door"
+      },
+      "elements": ["door-on-a-small-town-street"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-spots-you-through-the-window-and-has-the-door-open-before-you-reach-the-ste",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} spots you through the window and has the door open before you reach the step.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-support.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-signature.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "door"
+      },
+      "elements": ["door-on-a-small-town-street"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-answers-sees-who-it-is-and-steps-outside-to-talk",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} answers, sees who it is, and steps outside to talk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-support.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-signature.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "door"
+      },
+      "elements": ["door-on-a-small-town-street"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-you-said-no-once-and-name-hasn-t-let-it-go",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is back about {bill}. You said no once, and {name} hasn't let it go.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-offer.again",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-vote", "bill"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "pattern-b7-11-no-and-then-again",
+        "a-gift-comes-with-a-call-about-a-bill"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-back-about-contract-acting-as-if-your-last-answer-had-been-a-maybe",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is back about {contract}, acting as if your last answer had been a maybe.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-offer.again",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-contract", "contract"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-the-last-talk-ended-with-a-no-and-name-doesn-t-bring",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} asks to see you again. The last talk ended with a no, and {name} doesn't bring it up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-offer.again",
+          "key": "favor-asked"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
     },
     {
       "key": "scene-talk.reply-decline.not-yet-i-m-still-learning-what-the-party-stands-for-and-i-d-rather-join-a-committee-once-i-know",
