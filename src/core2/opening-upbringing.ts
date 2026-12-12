@@ -7,12 +7,12 @@
  * memberships, kinships and partnerships, and the jobs just written; it holds
  * no pay, schooling, moves, deaths, congregations or childhood records, so
  * every branch of the old projection that read those is constant here and is
- * not carried over: money is always the national child distribution's stable
- * sample for the person, caregiving is always the household's estimate, and
+ * not carried over: money is always the income fifth the country tier's births
+ * place the person in, caregiving is always the household's estimate, and
  * disruption, events, schooling and first jobs are always empty. What varies
  * by person, and is reproduced exactly: the recorded parents, the household's
  * adults, the sibling count (recorded for a child with parents, else the
- * national distribution's stable sample), the family pattern a grown resident
+ * recorded family they are matched to), the family pattern a grown resident
  * is matched to among the town's recorded families, and the money levels.
  *
  * Every trait value this writes is read in play by the people engine; the
@@ -32,7 +32,7 @@ import {
 } from "./trait-packs";
 import { parameter as p } from "./parameters";
 import type { Source } from "./types";
-import nationalDistributions from "../../data/research/upbringing/national-childhood-distributions.json" with { type: "json" };
+import countryRows from "./data/country/parameters.json" with { type: "json" };
 
 type FamilyMoney = "secure" | "strained" | "severe-scarcity";
 type UpbringingPeriod = "early-childhood" | "adolescence";
@@ -44,50 +44,63 @@ const MONEY_SIDE: Record<FamilyMoney, number> = {
   "severe-scarcity": -1,
 };
 
-/** Selects a stable, source-weighted estimate rather than making an outcome draw. */
-function weightedObservation<T>(
-  key: string,
-  rows: readonly { readonly value: T; readonly weight: number }[],
-): T {
-  const total = rows.reduce((sum, row) => sum + row.weight, 0);
-  let slot = Number.parseInt(stableHash(key).slice(-8), 16) % total;
-  for (const row of rows) {
-    if (slot < row.weight) return row.value;
-    slot -= row.weight;
-  }
-  return rows.at(-1)!.value;
-}
-
 function hashPosition(key: string): number {
   return Number.parseInt(stableHash(key).slice(-8), 16);
 }
 
+const COUNTRY_ROWS = countryRows as unknown as Record<
+  string,
+  { value: number }
+>;
+const BIRTH_LOG_PER_FIFTH = COUNTRY_ROWS.countryBirthLogPerIncomeFifth!.value;
+/** The country tier's income fifths, one pay row each. */
+const COUNTRY_FIFTHS = Object.keys(COUNTRY_ROWS).filter((key) =>
+  /^countryPayRelativeFifth\d+$/.test(key),
+).length;
+
+/**
+ * The income fifth a child was born into, by the country tier's own births:
+ * each fifth holds the same number of households, and a lower fifth has more
+ * children (`countryBirthLogPerIncomeFifth`, bandBirths in country-vital.ts),
+ * so a child's place along the births sets its fifth. Generation of who
+ * exists, read once from the person's stable key, never redrawn.
+ */
+function birthFifth(generationKey: string): number {
+  const weights = Array.from({ length: COUNTRY_FIFTHS }, (_, fifth) =>
+    Math.exp(BIRTH_LOG_PER_FIFTH * ((COUNTRY_FIFTHS - 1) / 2 - fifth)),
+  );
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  let slot =
+    (hashPosition(`${generationKey}:family-money`) / 0x1_0000_0000) * total;
+  for (const [fifth, weight] of weights.entries()) {
+    if (slot < weight) return fifth;
+    slot -= weight;
+  }
+  return COUNTRY_FIFTHS - 1;
+}
+
+/**
+ * The family money a child grew up with, from the fifth it was born into: the
+ * lowest fifths knew severe scarcity or strain (`upbringingScarcityFifths`,
+ * `upbringingStrainedFifths`), the rest were secure. The world moves nobody
+ * between fifths in childhood, so both periods share it.
+ */
 function estimatedMoney(
   generationKey: string,
   period: UpbringingPeriod,
 ): { readonly level: FamilyMoney; readonly note: string } {
-  const rows = nationalDistributions.familyIncome.periods[period];
-  const level = weightedObservation(
-    `${generationKey}:family-money:${period}`,
-    rows.map((row) => ({
-      value: row.level as FamilyMoney,
-      weight: Math.round(row.percent * p("upbringingPercentWeightScale")),
-    })),
-  );
+  const fifth = birthFifth(generationKey);
+  const scarce = p("upbringingScarcityFifths");
+  const level: FamilyMoney =
+    fifth < scarce
+      ? "severe-scarcity"
+      : fifth < scarce + p("upbringingStrainedFifths")
+        ? "strained"
+        : "secure";
   return {
     level,
-    note: `ESTIMATED FROM THE NATIONAL DISTRIBUTION: no household pay is recorded for this childhood period, so a stable sample for this person uses the ACS 2024 1-year B17024 U.S. child distribution for ${period}.`,
+    note: `ESTIMATED FROM THE WORLD'S BIRTHS: no household pay is recorded for ${period}, so this person's family money is the income fifth the country tier's births place them in (fifth ${fifth + 1} of ${COUNTRY_FIFTHS}).`,
   };
-}
-
-function estimatedSiblingCount(generationKey: string): number {
-  return weightedObservation(
-    `${generationKey}:childhood-siblings`,
-    nationalDistributions.siblings.categories.map((row) => ({
-      value: row.siblings,
-      weight: Math.round(row.percent * p("upbringingPercentWeightScale")),
-    })),
-  );
 }
 
 /** A recorded family: a child of the draft with recorded parents. */
@@ -337,12 +350,14 @@ function upbringingOf(
   const estimatedParentCount = own.parents.length
     ? null
     : (pattern?.parentIds.length ?? null);
-  const siblingCount =
-    recordedPattern?.siblingCount ??
-    estimatedSiblingCount(person.generationKey);
+  // Their own recorded family, else the world's recorded family picked for
+  // them; with no recorded family anywhere, none are counted.
+  const siblingCount = pattern?.siblingCount ?? 0;
   const siblingSourceKey = recordedPattern
     ? "recorded-family-sibling-count"
-    : "sipp-2009-p70-126-table-4";
+    : pattern
+      ? "world-recorded-family-sibling-count"
+      : "no-recorded-family";
   const money = (["early-childhood", "adolescence"] as const).map((period) => ({
     period,
     ...estimatedMoney(person.generationKey, period),
@@ -373,8 +388,8 @@ function upbringingOf(
       p("upbringingRiskOffset"),
   };
   const notes = [
-    `ESTIMATED FROM RECORDS AND PUBLIC DATA: available parents, household adults, payroll, place and congregation records are used first. Missing sibling counts use the national U.S. Census SIPP 2009 distribution and missing pay bands use ACS 2024 B17024; both are labeled estimates and sampled by the person's stable generation key. Caregiver availability uses recorded adults or a saved family pattern's parents per child. Cohort scope: ${cohortScope}; exact place/type/income first, same place next, then the game's recorded families. Current payroll takes priority; otherwise the existing BLS May 2025 place/occupation wage reader and recorded job tenure/hours supply a labeled pay proxy. Income contributors are retained in incomeSourcePersonIds. No relative, emotional treatment, faith or event is created.`,
-    `ESTIMATED FROM RECORDS AND NATIONAL DATA: siblings, congregation, household pay, caregivers per child, school-year moves and a parent's death are weighed smoothly; missing sibling counts use ${siblingSourceKey}, and missing pay bands use acs-2024-1yr-b17024-adolescence.`,
+    `ESTIMATED FROM RECORDS AND PUBLIC DATA: available parents, household adults, payroll, place and congregation records are used first. Missing sibling counts come from the world's own recorded families, and missing pay bands from the income fifth the country tier's births place the person in; both are labeled estimates read by the person's stable generation key. Caregiver availability uses recorded adults or a saved family pattern's parents per child. Cohort scope: ${cohortScope}; exact place/type/income first, same place next, then the game's recorded families. Current payroll takes priority; otherwise the existing BLS May 2025 place/occupation wage reader and recorded job tenure/hours supply a labeled pay proxy. Income contributors are retained in incomeSourcePersonIds. No relative, emotional treatment, faith or event is created.`,
+    `ESTIMATED FROM RECORDS AND THE WORLD: siblings, congregation, household pay, caregivers per child, school-year moves and a parent's death are weighed smoothly; missing sibling counts use ${siblingSourceKey}, and missing pay bands use the country tier's births by income fifth.`,
     ...money.map((row) => row.note),
   ];
   return {

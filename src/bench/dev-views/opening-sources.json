@@ -643,12 +643,7 @@
     },
     "src/core2/opening-upbringing.ts#hashPosition": {
       "made": "generation",
-      "what": "Upbringing, a hash (14 weights ported from the old engine)",
-      "replace": "The world's seeded unit keyed by the record's id"
-    },
-    "src/core2/opening-upbringing.ts#weightedObservation": {
-      "made": "generation",
-      "what": "Upbringing, a hash-weighted pick",
+      "what": "Upbringing, a hash: the recorded family a grown resident is matched to, and the income fifth the country tier's births place them in",
       "replace": "The world's seeded unit keyed by the record's id"
     },
     "src/core2/past-elections.ts#buildPriorElections": {
