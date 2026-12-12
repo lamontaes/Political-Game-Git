@@ -83588,10 +83588,10 @@
       "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-comes-over-slower-than-usual-and-looks-more-hurt-than-angry",
+      "key": "scene-talk.narrate-narrate.name-is-slower-to-speak-than-usual-and-looks-more-hurt-than-angry",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} comes over, slower than usual, and looks more hurt than angry.",
+      "text": "{name} is slower to speak than usual, and looks more hurt than angry.",
       "uses": [
         {
           "subject": "scene",
@@ -83743,10 +83743,10 @@
       "elements": ["door-on-a-small-town-street"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-you-said-no-once-and-the-offer-hasn-t-gone-away",
+      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-you-said-no-once-and-name-is-asking-again",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} is back about {bill}. You said no once, and the offer hasn't gone away.",
+      "text": "{name} is back about {bill}. You said no once, and {name} is asking again.",
       "uses": [
         {
           "subject": "scene",
@@ -83755,7 +83755,7 @@
           "role": "narrator",
           "purpose": "bribe-offer.again",
           "key": "favor-asked",
-          "requiresFacts": ["favor-vote", "bill"]
+          "requiresFacts": ["favor-vote", "bill", "refused-before"]
         }
       ],
       "bearing": "guarded",
@@ -83772,10 +83772,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-is-back-about-contract-acting-as-if-your-last-answer-had-been-a-maybe",
+      "key": "scene-talk.narrate-narrate.name-is-back-about-contract-acting-as-if-your-no-had-been-a-maybe",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} is back about {contract}, acting as if your last answer had been a maybe.",
+      "text": "{name} is back about {contract}, acting as if your no had been a maybe.",
       "uses": [
         {
           "subject": "scene",
@@ -83784,7 +83784,7 @@
           "role": "narrator",
           "purpose": "bribe-offer.again",
           "key": "favor-asked",
-          "requiresFacts": ["favor-contract", "contract"]
+          "requiresFacts": ["favor-contract", "contract", "refused-before"]
         }
       ],
       "bearing": "guarded",
@@ -83798,10 +83798,10 @@
       "elements": ["pattern-b7-11-no-and-then-again"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-the-last-talk-ended-with-a-no-and-the-envelope-is-bac",
+      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-you-said-no-before-and-name-brings-an-offer-anyway",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} asks to see you again. The last talk ended with a no, and the envelope is back anyway.",
+      "text": "{name} asks to see you again. You said no before, and {name} brings an offer anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -83809,7 +83809,8 @@
           "move": "narrate",
           "role": "narrator",
           "purpose": "bribe-offer.again",
-          "key": "favor-asked"
+          "key": "favor-asked",
+          "requiresFacts": ["refused-before"]
         }
       ],
       "bearing": "guarded",
