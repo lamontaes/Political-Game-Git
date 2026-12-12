@@ -136,7 +136,6 @@ function economyRuntimeDependencies() {
     "src/core2/reference/place-county-relations.generated.ts",
     "src/core2/reference/national-counties.generated.ts",
     "data/research/local-government/county-governing-bodies.json",
-    "data/research/money/place-population-acs-2024.json",
   ].map((path) => fileIdentity(resolve(root, path)));
 }
 

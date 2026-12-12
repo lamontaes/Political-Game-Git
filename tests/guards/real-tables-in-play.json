@@ -365,7 +365,7 @@
     {
       "table": "data/research/money/place-population-acs-2024.json",
       "kind": "mixed",
-      "deletedBy": null,
+      "deletedBy": "#11699",
       "why": "placeCounties is the map; Puerto Rico municipio ACS counts pick each municipio's seat band."
     },
     {
@@ -393,40 +393,22 @@
       "why": "budgets.ts sets each government's opening cash from real fund-balance shares."
     },
     {
-      "table": "data/research/offices/federal-executive-2026.json",
-      "kind": "figure",
-      "deletedBy": "#11612",
-      "why": "offices-state seats the opening federal executive from the real 2026 parties."
-    },
-    {
-      "table": "data/research/offices/legislature-party-counts-2026.json",
-      "kind": "figure",
-      "deletedBy": "#11612",
-      "why": "Real party counts seat opening holders by party."
-    },
-    {
       "table": "data/research/offices/official-salaries-2026.json",
       "kind": "figure",
       "deletedBy": "#11619",
       "why": "official-pay pays officeholders real 2026 salaries."
     },
     {
+      "table": "data/research/offices/seats-and-ballots.json",
+      "kind": "mixed",
+      "deletedBy": null,
+      "why": "Ballot labels and party names are law; districtSeats counts the members sitting on the 2026-10-12 Open States roster, so a vacancy that day lowers a district of several members."
+    },
+    {
       "table": "data/research/offices/senate-classes-2026.json",
       "kind": "mixed",
-      "deletedBy": "#11612",
-      "why": "Class and next election are law; party is a real 2026 holder party (#11612 strips the party field)."
-    },
-    {
-      "table": "data/research/offices/statewide-executive-parties-2026.json",
-      "kind": "figure",
-      "deletedBy": "#11612",
-      "why": "Real 2026 statewide holder parties seat opening holders."
-    },
-    {
-      "table": "data/research/offices/unrecorded-holder-parties-2026.json",
-      "kind": "figure",
-      "deletedBy": "#11612",
-      "why": "Real parties of territory and other holders seat opening holders."
+      "deletedBy": null,
+      "why": "Class and next election are law, and the party field is gone; special marks the appointed seats on the real 2026 ballot, a real-date fact."
     },
     {
       "table": "data/research/outcome-web/links.json",

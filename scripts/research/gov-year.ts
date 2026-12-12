@@ -10,8 +10,6 @@
  *   share who ever get local news from other residents.
  * - SG-GOV-justice-bribery-grade: the town's bribery range, and every bribery
  *   sentence of the year against it.
- * - SG-OFFICIALS-unrecorded-party: the officials whose party the rosters
- *   leave unrecorded, read or still estimated.
  *
  * Exits 1 when the news parameter rows no longer match the research files.
  * Run: node --import tsx scripts/research/gov-year.ts [seed]
@@ -27,7 +25,6 @@ import { coreAPI } from "../../src/core2/state";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { corePlaceByKey } from "../../src/core2/place-lookup";
 import { briberyRange } from "../../src/core2/justice-law";
-import { stateOffices } from "../../src/core2/offices-state";
 import { newsKey } from "../../src/core2/modules/news";
 import newsRows from "../../src/core2/data/news/parameters.json" with { type: "json" };
 
@@ -221,54 +218,4 @@ const investigations = justice.table("investigations").rows();
 const cases = justice.table("cases").rows();
 console.log(
   `  the year's bribery records: ${crimes.length} crimes${crimes[0] ? ` (e.g. ${crimes[0].id})` : ""}, ${investigations.length} investigations, ${cases.length} cases${cases[0] ? ` (e.g. ${cases[0].id}, ${cases[0].status})` : ""}`,
-);
-
-// 4. Officials whose party the rosters leave unrecorded.
-const holders = read(
-  "data/research/offices/unrecorded-holder-parties-2026.json",
-) as { places: Record<string, { seats: Record<string, unknown> }> };
-const researchSeats = Object.keys(holders.places[stateKey]?.seats ?? {});
-console.log(
-  `\nunrecorded-holder-parties-2026 holds ${researchSeats.length} seats for ${stateKey}${researchSeats.length ? ` (e.g. ${researchSeats[0]})` : ""}.`,
-);
-// Coverage over all 56 places (data only, not a played read): the seats the
-// rosters leave without a party, and how many the research reads.
-let unrecorded = 0,
-  covered = 0;
-for (const place of Object.keys(holders.places))
-  for (const office of stateOffices(place, "", core.date))
-    for (const seat of office.seats)
-      if (seat.party === null) {
-        unrecorded += 1;
-        if (holders.places[place]!.seats[seat.id]) covered += 1;
-      }
-console.log(
-  `  over all ${Object.keys(holders.places).length} places: ${unrecorded} seats have no roster party, ${covered} of them read by the research (the rest take the ticket rule or the estimate).`,
-);
-const officials = api
-  .moduleState("core2-officials-v1")
-  .table("officials")
-  .rows();
-const readIds = officials.filter((o) =>
-  String(o.partySource).startsWith("unrecorded-holder-parties-2026"),
-);
-const estimated = officials.filter((o) =>
-  String(o.partySource).startsWith("estimated"),
-);
-console.log(
-  `\nofficials: ${officials.length} seated; party read from unrecorded-holder-parties-2026 for ${readIds.length}${
-    readIds.length
-      ? ` (${readIds
-          .slice(0, 3)
-          .map((o) => `${o.id} ${o.seatId} ${o.party ?? "no party"}`)
-          .join("; ")})`
-      : ""
-  }; still the 2024-lean estimate for ${estimated.length}${
-    estimated.length
-      ? ` (${estimated
-          .slice(0, 3)
-          .map((o) => `${o.id} ${o.seatId}`)
-          .join("; ")})`
-      : ""
-  }.`,
 );

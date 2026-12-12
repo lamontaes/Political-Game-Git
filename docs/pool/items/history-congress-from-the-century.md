@@ -20,7 +20,7 @@ checked:
 ---
 
 **What.** Every world opens on the real 2026 roster of Congress, flipped seat by seat only where one swing carries a seat's 2024 vote across even. The owner ruled that day one is what a history from 1925 produced.
-Seen: every drawn world on main seats Congress from data/research/offices/legislature-party-counts-2026.json.
+Seen: every drawn world on main seats Congress from data/research/offices/legislature-party-counts-2026.json (removed).
 
 **Cause.** Found in code: src/core2/offices-state.ts lines 492 and 539 seat each senator and House member in the party of `legislature-party-counts-2026.json`, and src/core2/electorate-places.ts `worldRoster` and `heldInWorld` keep that roster unless the world's swing flips a seat's 2024 share; every engine's Congress (legislature.ts `congressMembers`, officials, parties, the President's desk) reads `worldRoster`.
 
