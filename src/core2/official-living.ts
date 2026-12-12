@@ -10,9 +10,9 @@
  * household at their pay spends when that is more: the basket leaves housing,
  * vehicles and insurance to other writers, and an official has none, so a
  * well-paid one would otherwise save most of their pay (a year of the played
- * world grew the median away-home owner's cash tenfold). The cash is what the
- * Survey of Consumer Finances says a family at their pay keeps in checking
- * and savings.
+ * world grew the median away-home owner's cash tenfold). The cash is what a
+ * household at their pay keeps on hand by the country tier's own rule
+ * (starting-cash.ts).
  */
 import { householdDailyCostMinor } from "./household-cost";
 import { hudStateRentRow } from "./hud-rents";
@@ -98,8 +98,8 @@ export function giveLivingCost(
       source: {
         tag: "ESTIMATED",
         asOf: api.state.date,
-        citation: `What a family at ${input.annualMinor} a year keeps in checking and savings (SCF 2022).`,
-        estimatedFrom: "scf-transaction-accounts-2022",
+        citation: `What a family at ${input.annualMinor} a year keeps on hand, by the country tier's own rule.`,
+        estimatedFrom: "country-tier-cash-months",
       },
     });
   }

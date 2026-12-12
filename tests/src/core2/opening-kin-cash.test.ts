@@ -65,11 +65,6 @@ it("every relatives' household with an adult opens with the survey's balance at 
       drawn.seed,
       startedAt,
       householdBalanceDraw(drawn.seed, id),
-      Math.max(
-        ...adults.map((person) =>
-          ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(startedAt)),
-        ),
-      ),
     ).reduce((n, cents) => n + cents, 0);
     expect(opened, `${detail}: ${id}`).toBeGreaterThan(0);
     expect(held, `${detail}: ${id}`).toBe(opened);
