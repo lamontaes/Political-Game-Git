@@ -82,11 +82,34 @@ describe("rent notices are weighed among each place's own late leases", () => {
           .moduleState("housing")
           .table("cases")
           .rows() as unknown as NoticeCase[];
-      // Where each household lived on the day its notice was served: a
-      // household can move after it (Mount Kisco, New York, seed 56a90f55…:
-      // one served at its own place on 2025-03-29 had moved to the town by
-      // the run's end, and its place then was not the one it was weighed in).
+      const broughtNow = () =>
+        (
+          api.moduleState(CASES_MODULE_ID).table("cases").rows() as unknown as {
+            id: string;
+            personId: string;
+            problem: string;
+            facts: { caseId?: string };
+          }[]
+        ).filter((row) => row.problem === "rent-notice");
+      /** The household a person lives in today, full or counted. */
+      const householdOf = (personId: string) => {
+        const store = residentsRuntime(core)?.store;
+        const member = store?.countedMember(personId);
+        return (
+          core.people.get(personId)?.householdId ??
+          (member === undefined
+            ? undefined
+            : store!.households[store!.household[member]!]!.id)
+        );
+      };
+      // Where each household lived on the day its notice was served, and the
+      // household a resident lived in on the day they brought one: people
+      // move after both (Mount Kisco, New York, seed 56a90f55…: a household
+      // served at its own place on 2025-03-29 lived in the town by the run's
+      // end; Camden, North Carolina, seed aa7c5cb6…: a resident who brought
+      // a notice on 2025-06-19 later moved to a household of their own).
       const servedAt = new Map<string, string | undefined>();
+      const broughtFrom = new Map<string, string | undefined>();
       let lateMonths = 0;
       for (let m = 0; m < MONTHS; m++) {
         for (let d = 0; d < 30; d++) {
@@ -99,6 +122,9 @@ describe("rent notices are weighed among each place's own late leases", () => {
                   ? town
                   : core.households.get(row.householdId)?.placeId,
               );
+          for (const row of broughtNow())
+            if (!broughtFrom.has(row.id))
+              broughtFrom.set(row.id, householdOf(row.personId));
         }
         if (townLate(core, town) > 0) lateMonths++;
       }
@@ -133,16 +159,9 @@ describe("rent notices are weighed among each place's own late leases", () => {
         inTown.length,
         `${where}: the town's renters were behind in ${lateMonths} of ${MONTHS} months, and ${cases.length} notices were served elsewhere`,
       ).toBeGreaterThan(0);
-      // A brought notice names a notice on the bringer's own household.
-      const store = residentsRuntime(core)?.store;
-      const brought = (
-        api.moduleState(CASES_MODULE_ID).table("cases").rows() as unknown as {
-          id: string;
-          personId: string;
-          problem: string;
-          facts: { caseId?: string };
-        }[]
-      ).filter((row) => row.problem === "rent-notice");
+      // A brought notice names a notice on the household the bringer lived
+      // in the day they brought it.
+      const brought = broughtNow();
       expect(
         brought.length,
         `${where}: ${inTown.length} notices served in town, none brought to office hours`,
@@ -150,13 +169,9 @@ describe("rent notices are weighed among each place's own late leases", () => {
       const byId = new Map(cases.map((row) => [row.id, row]));
       for (const row of brought) {
         const notice = byId.get(String(row.facts.caseId));
-        const member = store?.countedMember(row.personId);
-        const household =
-          core.people.get(row.personId)?.householdId ??
-          (member === undefined
-            ? undefined
-            : store!.households[store!.household[member]!]!.id);
-        expect(notice?.householdId, `${where}: ${row.id}`).toBe(household);
+        expect(notice?.householdId, `${where}: ${row.id}`).toBe(
+          broughtFrom.get(row.id),
+        );
       }
       const counted = inTown.filter((row) => row.counted).length;
       found = `${where}: ${inTown.length} notices in town (${counted} counted, ${inTown.length - counted} full) and ${cases.length - inTown.length} elsewhere through ${core.date}; ${brought.length} brought to office hours`;
