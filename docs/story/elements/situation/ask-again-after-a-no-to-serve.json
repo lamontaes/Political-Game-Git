@@ -1,0 +1,33 @@
+{
+  "id": "ask-again-after-a-no-to-serve",
+  "kind": "situation",
+  "summary": "The player asks someone to serve, on their ticket or in a post they fill, after that person has said no to them before.",
+  "realLife": "A presidential nominee went down a list for a running mate: one senator declined and suggested another name, a second said no and suggested the same name, and a third said he could not give up his honeymoon for a national campaign. Each no came first, and the asking went on to the next person or back to the same one.",
+  "sources": [
+    "Wikipedia, 1972 Democratic Party vice presidential candidate selection: https://en.wikipedia.org/wiki/1972_Democratic_Party_vice_presidential_candidate_selection",
+    "History News Network, how the nominee picked his running mate, in his own account: https://www.historynewsnetwork.org/article/53884"
+  ],
+  "fits": ["campaign", "office"],
+  "slots": ["office", "name"],
+  "gates": [
+    "A serve-asked record for the player's ticket or post.",
+    "An earlier talk between the player and {name} on the record."
+  ],
+  "weights": {
+    "serve-sought": 0.6
+  },
+  "inGame": "serve-asked record (askedBefore, noesBefore), scene reply records between the two (refused-before)",
+  "turns": [
+    {
+      "turn": "The no was about something else, and this ask is new to them",
+      "pull": "what they think of the post",
+      "writes": "writes a first answer on this post"
+    },
+    {
+      "turn": "The no was to this same post, and nothing has moved for them",
+      "pull": "the reason they gave before",
+      "writes": "writes the same no, said shorter"
+    }
+  ],
+  "usedBy": ["serve-sought"]
+}
