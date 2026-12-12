@@ -19,7 +19,7 @@ claimed-at:
 
 **Done when.** In buildBenchWorld for a drawn place and in a test over all 56 places, every legislative chamber whose member roster holds its legal number of members (vacant districts counted as empty seats) has exactly the legal size from data/research/offices/state-offices.json from stateOffices, and every roster member sits in exactly one seat, checked by a test in tests/src/core2/offices-state.test.ts naming the place and seat ids. The test checks at least one chamber and lists the four chambers whose roster data itself disagrees with the legal size, so a new disagreement fails it; those four wait on gov-legislature-roster-size-data.
 
-**Files.** src/core2/offices-state.ts, data/research/offices/legislature-party-counts-2026.json, data/research/offices/state-offices.json
+**Files.** src/core2/offices-state.ts, data/research/offices/seats-and-ballots.json, data/research/offices/state-offices.json
 
 **Notes.** TODO
 
