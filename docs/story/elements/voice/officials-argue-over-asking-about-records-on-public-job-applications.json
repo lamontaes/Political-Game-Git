@@ -1,0 +1,38 @@
+{
+  "id": "officials-argue-over-asking-about-records-on-public-job-applications",
+  "kind": "voice",
+  "summary": "Officials argue over whether public job applications should ask about a criminal record before the applicant is found qualified.",
+  "realLife": "At a 2014 Nebraska committee hearing on a bill to keep public employers from asking about criminal history until an applicant meets the job's minimum qualifications, supporters said the checkbox often ends an application before anyone looks at it, that steady work is how people leaving prison stay out, and that a past mistake should not define someone for life; the bill still let employers run checks later and left out law enforcement and jobs where law requires a check. In Michigan the same year, a small business group opposed a wider version, saying that waiting until late in hiring to learn of a record wastes the applicant's and the employer's time, adds cost, and makes the employer start over.",
+  "sources": [
+    "Nebraska Unicameral Update, Business and Labor committee hearing on LB932 (January 2014): https://update.legislature.ne.gov/?p=14292",
+    "Michigan Public, Group says Michigan business owners oppose 'Ban the Box' bill (April 2014): https://www.michiganpublic.org/politics-government/2014-04-10/group-says-michigan-business-owners-oppose-ban-the-box-bill"
+  ],
+  "inGame": "A governor, candidate or member takes a stand for or against barring state agencies from asking about criminal records on job applications.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the people hiring should know about a record from the start, and that asking late only wastes weeks.",
+      "pulledBy": "stance-against on ban-the-box-public-hiring",
+      "writesBack": "Voters weigh a fair look for people with records against knowing who the state hires."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter says the record can still be checked later in the hiring, so the rule moves the question rather than removing it.",
+      "pulledBy": "stance-for on ban-the-box-public-hiring",
+      "writesBack": "Voters weigh when the question is asked, not whether."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+  ]
+}
