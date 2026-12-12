@@ -8985,6 +8985,572 @@
       "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
     },
     {
+      "key": "outline-local.stand.people-say-high-earners-will-leave-realm-name-if-their-tax-rate",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People say high earners will leave {realm-name} if their tax rate goes up. Most have family, work and roots here, and they'll stay.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-analytical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-local.stand.under-my-plan-for-tax-rates-that-rise-with-income-nobody-in-real",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Under my plan for tax rates that rise with income, nobody in {realm-name} earning an ordinary paycheck would pay more. That's a promise I'll put in writing.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-local.stand.when-the-economy-grows-the-biggest-gains-go-to-the-top-tax-rates",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When the economy grows, the biggest gains go to the top. Tax rates that rise with income mean that growth helps pay for the schools and roads of {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-local.stand.rates-that-rise-with-income-follow-a-simple-idea-the-more-you-ea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Rates that rise with income follow a simple idea: the more you earn, the higher the rate on the top part of your pay. People in {realm-name} know that's fair.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-local.stand.with-tax-rates-that-rise-with-income-the-harder-you-work-in-real",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "With tax rates that rise with income, the harder you work in {realm-name}, the higher the rate on your next dollar.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-local.stand.when-the-top-tax-rate-climbs-people-who-start-businesses-can-tak",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When the top tax rate climbs, people who start businesses can take them somewhere else. I want them to stay and grow in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-local.stand.under-a-graduated-income-tax-retirees-in-realm-name-could-land-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Under a graduated income tax, retirees in {realm-name} could land in a higher bracket the year they sell the business or farm they built. That's no way to treat them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-local.stand.i-ve-met-people-in-realm-name-who-stopped-applying-for-public-jo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I've met people in {realm-name} who stopped applying for public jobs because of the criminal-record box on the form. I want them to apply again.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-local.stand.families-in-realm-name-pay-the-price-when-a-parent-can-t-find-wo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Families in {realm-name} pay the price when a parent can't find work after prison. Taking the record question off public job applications gives that parent a fair shot.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-nurturing",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-local.stand.plenty-of-us-made-mistakes-young-and-never-got-a-record-others-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Plenty of us made mistakes young and never got a record. Others in {realm-name} did, and one box on the form stops them from applying for public jobs.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-informal",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-local.stand.when-the-criminal-record-box-comes-off-public-job-applications-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When the criminal-record box comes off public job applications, some managers start guessing who has a record, and that can hurt applicants in {realm-name} who've never been in trouble.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-agency-in-realm-name-knows-its-own-jobs-best-let-each-one",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every agency in {realm-name} knows its own jobs best. Let each one decide when to ask about a criminal record, instead of one rule for every office.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-local.stand.taking-the-criminal-record-question-off-government-job-applicati",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Taking the criminal-record question off government job applications doesn't train anyone or open a single new job. I'd rather put our effort in {realm-name} into job training.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-fight-so-that-when-your-sentence-ends-in-realm-name-your-vo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll fight so that when your sentence ends in {realm-name}, your vote comes back, and your kids see you cast it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-local.stand.in-realm-name-your-vote-comes-back-when-your-sentence-ends-if-yo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, your vote comes back when your sentence ends. If you elect me, I'll keep that rule, so people coming home can take part from day one.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-local.stand.losing-the-vote-is-part-of-what-a-serious-crime-costs-if-it-come",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Losing the vote is part of what a serious crime costs. If it comes back the day a sentence ends, that cost means less in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-local.stand.restoring-the-vote-the-day-a-sentence-ends-isn-t-the-most-pressi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Restoring the vote the day a sentence ends isn't the most pressing thing facing {realm-name}. Let's get crime down and jobs up first.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-local.stand.some-limits-after-a-conviction-should-last-past-the-sentence-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some limits after a conviction should last past the sentence. In {realm-name}, I'd count the vote among them until a person shows they've changed.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
       "key": "outline-local.stand.a-per-mile-fee-ties-road-upkeep-in-directly-to-how-much-we-drive",
       "move": "stand",
       "kind": "spoken",
