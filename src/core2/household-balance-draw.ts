@@ -1,7 +1,7 @@
 /**
- * A household's own draw of savings against the survey's median for a family
- * like it (`medianTransactionBalance`, starting-cash.ts). Families alike in
- * income and age still hold very different balances (the Survey of Consumer
+ * A household's own draw of savings against the median for a family like it
+ * (`medianTransactionBalance`, starting-cash.ts). Families alike in income
+ * and age still hold very different balances (the Survey of Consumer
  * Finances' mean runs far above its median), so each household's balance is
  * its median times exp(σz), σ the survey's spread within an income group
  * (`countedSavingsSpreadLog`), z drawn once from the world's seed and the

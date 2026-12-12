@@ -254,8 +254,6 @@ export function withCountySample(
       input.seed,
       start,
       householdBalanceDraw(input.seed, home.id),
-      // The head is the household's oldest adult.
-      Math.max(...adultsHere.map((row) => ageInYears(row.birthDate, start))),
     );
     adultsHere.forEach((row, n) => {
       row.liquidMinor = cash[n]!;
