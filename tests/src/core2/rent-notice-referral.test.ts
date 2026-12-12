@@ -153,5 +153,7 @@ describe(`a rent notice an official helps with is served first by rent assistanc
     } finally {
       setBookkeeping(true);
     }
-  }, 1_800_000);
+    // Limit, measured (Dec 12): 24 draws took 29 to 70 s each, the slowest
+    // at South Daytona, Florida (1267325). Eight draws, doubled: 1,120 s.
+  }, 1_120_000);
 });
