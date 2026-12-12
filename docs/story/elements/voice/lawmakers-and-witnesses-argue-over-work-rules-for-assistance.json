@@ -1,0 +1,40 @@
+{
+  "id": "lawmakers-and-witnesses-argue-over-work-rules-for-assistance",
+  "kind": "voice",
+  "summary": "Lawmakers and witnesses argue over whether adults who can work should have to work or train to keep their public assistance.",
+  "realLife": "At a West Virginia Senate committee hearing (2025), a witness backing more work and training hours said a job gives a person community and hope, and stressed that parents of a dependent child are exempt. At a Wisconsin Assembly hearing, the Speaker framed it as the benefits of work against dependence on government, and an opponent asked for evidence that more required hours make people more successful. State lawmakers quoted by the National Conference of State Legislatures split the same way: one said the state has an obligation to prove eligibility and process applications correctly, and another said the people the rules reach already face barriers to work and are punished for being poor. At a U.S. House Agriculture Committee hearing, members on one side called work a positive force in people's lives, and members on the other warned the change would leave families hungry. Supporters speak of dignity, a bridge to a job and fairness to taxpayers. Opponents speak of paperwork, shifts that change week to week, no jobs or rides nearby, and help lost for a few short hours.",
+  "sources": [
+    "West Virginia Public Broadcasting, Senate moves to increase work, education requirements for SNAP recipients: https://wvpublic.org/story/government/senate-moves-to-increase-work-education-requirements-for-snap-recipients/",
+    "PBS Wisconsin, Here and Now, public assistance hearing: https://pbswisconsin.org/watch/here-and-now/public-assistance-hearing-wisconsin-vos-subeck",
+    "National Conference of State Legislatures, States weigh SNAP changes amid new federal rules: https://www.ncsl.org/state-legislatures-news/details/states-weigh-snap-changes-amid-new-federal-rules",
+    "FOX59, Debate over SNAP work requirement heats up: https://fox59.com/news/washington-dc-bureau/debate-over-snap-work-requirement-heats-up/amp/"
+  ],
+  "inGame": "A candidate, governor or member takes a stand for or against requiring adults of working age with no young child to work or train to keep their assistance.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says people whose shifts change every week, or who have no job or ride nearby, lose their help for a few short hours.",
+      "pulledBy": "stance-against on work-requirement-for-assistance",
+      "writesBack": "Voters weigh help lost to paperwork and short hours."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker backs the rule but stresses it spares parents of young children and people who can't work.",
+      "pulledBy": "stance-for on work-requirement-for-assistance",
+      "writesBack": "Voters weigh work and fairness against who is left out."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:health-human-services.work-requirement-for-assistance"
+  ]
+}

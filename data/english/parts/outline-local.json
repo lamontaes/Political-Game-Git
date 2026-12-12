@@ -12362,6 +12362,450 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-local.stand.assistance-in-should-be-a-bridge-to-a-job-so-adults-who-can-work",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Assistance in {realm-name} should be a bridge to a job, so adults who can work and have no small children should spend some hours working or training.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.adults-on-assistance-in-who-are-able-can-work-volunteer-or-train",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Adults on assistance in {realm-name} who are able can work, volunteer or train part of the week, and that's a fair thing to expect.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-work-rule-that-spares-parents-of-young-kids-and-people-who-can",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A work rule that spares parents of young kids and people who can't work is fair to the people who get help and to their neighbors in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-back-a-work-requirement-for-assistance-because-a-steady-job-do",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I back a work requirement for assistance because a steady job does more for a family in {realm-name} than a check ever will.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.folks-in-work-hard-for-what-they-have-and-they-expect-the-same-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Folks in {realm-name} work hard for what they have, and they expect the same effort from adults on assistance who are able to give it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.pairing-assistance-with-work-or-job-training-gets-people-in-back",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Pairing assistance with work or job training gets people in {realm-name} back on a schedule, and that schedule is often what lands the next job.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.someone-in-whose-hours-change-every-week-shouldn-t-lose-their-he",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Someone in {realm-name} whose hours change every week shouldn't lose their help because one slow month came up short.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.no-one-in-should-lose-their-help-because-they-couldn-t-find-enou",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No one in {realm-name} should lose their help because they couldn't find enough hours of work or a ride to get there.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-a-work-requirement-for-assistance-because-helping-pe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against a work requirement for assistance, because helping people in {realm-name} find work matters more than checking their timesheets.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-work-rule-sounds-simple-but-it-means-stacks-of-forms-and-the-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A work rule sounds simple, but it means stacks of forms, and the people it cuts off are often the ones struggling most in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.older-workers-in-who-lost-a-job-late-in-life-shouldn-t-lose-thei",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Older workers in {realm-name} who lost a job late in life shouldn't lose their help too because no one will hire them for enough hours.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
+    },
+    {
+      "key": "outline-local.stand.people-in-need-training-child-care-and-rides-to-get-to-work-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People in {realm-name} need training, child care and rides to get to work, and a work rule that cuts off their help gives them none of those.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.work-requirement-for-assistance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-witnesses-argue-over-work-rules-for-assistance"
+      ]
     }
   ]
 }
