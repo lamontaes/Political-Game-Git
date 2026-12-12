@@ -835,6 +835,36 @@ export function pointSectionFacts(
   return { ...withoutPointFacts(facts), ...Object.fromEntries(cited) };
 }
 
+/**
+ * The facts the text's own sections (those on no further point) are said
+ * with: the policy of a further point's own question stays with that point
+ * (`pointSectionFacts`). The text also cites those questions (the turn to the
+ * theme, the theme's name, the asks), and a line gated on one of them would
+ * play in the lead's paragraph beside the lead's side and law (the CTO, Dec
+ * 11, 9:35 PM, on #10703: an inaugural's opening sections held the policy of
+ * both later points' questions through `turn-to` and `asked`).
+ */
+export function leadSectionFacts(
+  facts: Readonly<Record<string, GroundedEnglishFact | undefined>>,
+  points: readonly TellingFacts[],
+): Record<string, GroundedEnglishFact | undefined> {
+  const later = new Set(
+    points.flatMap((point) =>
+      (point.about?.sourceRecordIds ?? []).filter((id) =>
+        id.startsWith("question:"),
+      ),
+    ),
+  );
+  return Object.fromEntries(
+    Object.entries(facts).filter(
+      ([key, row]) =>
+        !key.startsWith("policy:") ||
+        !row ||
+        !row.sourceRecordIds.every((id) => later.has(id)),
+    ),
+  );
+}
+
 /** One telling; `full` says every optional section and move that fits. */
 function tellOnce(input: TellingInput, full: boolean): Told | null {
   const row = outlineRow(input.kind);
@@ -848,7 +878,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
   // once a section is said, so a line that names the stand again ("If you
   // think I'm wrong about ...") comes only after the stand.
   const facts: Record<string, GroundedEnglishFact | undefined> =
-    withPolicyFacts(input.facts);
+    leadSectionFacts(withPolicyFacts(input.facts), input.points ?? []);
   const known: TellingInput = { ...input, facts };
   const draw = `${input.worldSeed}:${input.momentKey}`;
   for (const section of sectionsInOrder(row, input.traits, `${draw}/order`)) {

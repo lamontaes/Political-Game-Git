@@ -20,6 +20,7 @@ import {
 import { campaignSpeechTelling } from "../../../src/director/local-speeches";
 import { planSpeech } from "../../../src/director/speech-outline";
 import {
+  leadSectionFacts,
   pointSectionFacts,
   withPolicyFacts,
 } from "../../../src/english/outline-planner";
@@ -29,7 +30,9 @@ import {
 // be gated on is that point's own question, never the lead's or the one
 // before it, which the point's turn, theme name and figures also cite
 // (Woodland, Pennsylvania: a stump's second point played a lead-question line
-// beside its own side and law). A floor speech says one question and has no
+// beside its own side and law); and the text's own sections, the opening
+// story and a response's turn among them, are gated on the lead's question
+// alone (9:35 PM). A floor speech says one question and has no
 // further point. Drawn places, a seed the builder did not choose; each place
 // passed over is named with the kinds it gave no further point.
 const SEED = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
@@ -121,7 +124,9 @@ describe("a speech's further point", () => {
       try {
         const covered = new Map<string, string>();
         const passed: string[] = [];
+        let draws = 0;
         for (let n = 0; n < TRIES && covered.size < FURTHER.length; n += 1) {
+          draws = n + 1;
           const { where, out } = tellings(SEED, n);
           const missing: string[] = [];
           for (const [kind, telling] of out) {
@@ -136,6 +141,19 @@ describe("a speech's further point", () => {
               continue;
             }
             const text = withPolicyFacts(telling!.input.facts);
+            // The text's own sections are said with the lead's question's
+            // policy alone, though its turn, theme name and asks cite the
+            // further points' questions too (the CTO, Dec 11, 9:35 PM).
+            const lead = (
+              telling!.input.facts.about?.sourceRecordIds ?? []
+            ).filter((id) => id.startsWith("question:"));
+            expect(lead, `${kind} lead, ${where}`).toHaveLength(1);
+            expect(
+              Object.keys(leadSectionFacts(text, points))
+                .filter((key) => key.startsWith("policy:"))
+                .sort(),
+              `${kind} lead, ${where}`,
+            ).toEqual([policyOf(lead[0]!)]);
             for (const [at, point] of points.entries()) {
               const own = (point.about?.sourceRecordIds ?? []).filter((id) =>
                 id.startsWith("question:"),
@@ -158,8 +176,9 @@ describe("a speech's further point", () => {
           left,
           `no further point found; places passed over: ${passed.join("; ")}`,
         ).toEqual([]);
-        if (passed.length)
-          console.log(`places passed over: ${passed.join("; ")}`);
+        console.log(
+          `draws: ${draws}; places passed over: ${passed.join("; ") || "none"}`,
+        );
       } finally {
         setBookkeeping(was);
       }
