@@ -807,6 +807,34 @@ export function withoutPointFacts(
   );
 }
 
+/**
+ * The facts a section on a further point is said with: the text's own without
+ * those of its first point (`withoutPointFacts`), with the point's facts over
+ * them, and the policy of the point's own question alone, the one its stand
+ * (`about`) cites. A point's block also cites other questions (the turn from
+ * the point before, the theme's name, the figures), and a line gated on one of
+ * those questions' policy would play beside this point's side and law (the
+ * CTO, Dec 11, 8:28 PM, on #10703: Woodland, Pennsylvania, a stump's second
+ * point played a line gated on the lead question). A point with no stand
+ * cites no policy.
+ */
+export function pointSectionFacts(
+  facts: Readonly<Record<string, GroundedEnglishFact | undefined>>,
+  point: TellingFacts,
+): Record<string, GroundedEnglishFact | undefined> {
+  const own = new Set(
+    (point.about?.sourceRecordIds ?? []).filter((id) =>
+      id.startsWith("question:"),
+    ),
+  );
+  const cited = Object.entries(withPolicyFacts(point)).filter(
+    ([key, row]) =>
+      !key.startsWith("policy:") ||
+      (!!row && row.sourceRecordIds.every((id) => own.has(id))),
+  );
+  return { ...withoutPointFacts(facts), ...Object.fromEntries(cited) };
+}
+
 /** One telling; `full` says every optional section and move that fits. */
 function tellOnce(input: TellingInput, full: boolean): Told | null {
   const row = outlineRow(input.kind);
@@ -826,10 +854,9 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
   for (const section of sectionsInOrder(row, input.traits, `${draw}/order`)) {
     // A section on a further point reads that point's facts over the text's.
     const point = section.point ? input.points?.[section.point - 1] : undefined;
-    const own = point ? withPolicyFacts(point) : undefined;
-    if (section.point && !own) continue;
-    const here = own ? { ...withoutPointFacts(facts), ...own } : facts;
-    const knownHere: TellingInput = own ? { ...known, facts: here } : known;
+    if (section.point && !point) continue;
+    const here = point ? pointSectionFacts(facts, point) : facts;
+    const knownHere: TellingInput = point ? { ...known, facts: here } : known;
     if ((section.skipWhen ?? []).some((fact) => !!here[fact])) continue;
     if (!holds(here, section.when)) {
       if (section.required) return null;
