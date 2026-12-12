@@ -64,7 +64,8 @@ export function lastLayoff(
  * - `respond-in`: when the office decides it if nobody does sooner ("in
  *   seven days"), from the case's deadline;
  * - `employer` and `since` (a job seeker's last layoff), `money-left` (how
- *   their savings stand, in words), `pay` and `floor` (a wage complaint),
+ *   a job seeker's savings or a rent notice household's cash stand, in
+ *   words), `pay` and `floor` (a wage complaint),
  *   `owed` and `deadline` (a rent notice's back rent and the day it runs out);
  * - `other-cases`: the official's other open cases; `staffer`: the aide who
  *   would take the case, where the official has staff.
