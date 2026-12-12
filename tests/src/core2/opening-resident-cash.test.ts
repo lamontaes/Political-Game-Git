@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import scf from "../../../data/research/money/scf-transaction-accounts-2022.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -18,6 +17,14 @@ import { coreAPI } from "../../../src/core2/state";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(seed, "opening-resident-cash");
 const where = `${place.name}, seed ${seed}`;
+
+/**
+ * Calibration only: the lowest share of families holding a transaction
+ * account in any income group of the Survey of Consumer Finances 2022 (the
+ * lowest fifth of incomes, 0.9551; Federal Reserve, SCF 2022 historical
+ * tables, Table 6). The world makes every balance; this checks the share.
+ */
+const SURVEY_LOWEST_HOLDING_SHARE = 0.9551;
 
 it(`full households hold money as the Survey of Consumer Finances says, in ${place.name}, seed ${seed}`, () => {
   setBookkeeping(false);
@@ -56,9 +63,7 @@ it(`full households hold money as the Survey of Consumer Finances says, in ${pla
   // the spread: a town's mix of incomes and its young adults living with
   // their parents (0.15), and two standard errors of a sample of this many
   // households. A household counts if any adult holds.
-  const floor = Math.min(
-    ...scf.groups.map((group) => group.shareHoldingTransactionAccounts),
-  );
+  const floor = SURVEY_LOWEST_HOLDING_SHARE;
   const sampling = 2 * Math.sqrt((floor * (1 - floor)) / households.size);
   expect(
     share,

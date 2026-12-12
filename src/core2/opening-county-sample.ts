@@ -236,8 +236,9 @@ export function withCountySample(
     owner.looks = { ...(owner.looks ?? {}), ownedEmployerId: employerId };
   }
   // Cash: what a household at its pay keeps in its accounts in this world
-  // (the median transaction balance), shared among its adults; a household
-  // with no worker keeps that of one median earner.
+  // (what its pay leaves over this world's living cost for its size), shared
+  // among its adults; a household with no worker keeps that of one median
+  // earner.
   const earnings = placeEarningsOf(
     county.placeKey,
     input.seed,
@@ -254,8 +255,7 @@ export function withCountySample(
       input.seed,
       start,
       householdBalanceDraw(input.seed, home.id),
-      // The head is the household's oldest adult.
-      Math.max(...adultsHere.map((row) => ageInYears(row.birthDate, start))),
+      { size: home.memberIds.length },
     );
     adultsHere.forEach((row, n) => {
       row.liquidMinor = cash[n]!;
