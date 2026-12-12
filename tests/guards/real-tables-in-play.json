@@ -365,7 +365,7 @@
     {
       "table": "data/research/money/place-population-acs-2024.json",
       "kind": "mixed",
-      "deletedBy": null,
+      "deletedBy": "#11699",
       "why": "placeCounties is the map; Puerto Rico municipio ACS counts pick each municipio's seat band."
     },
     {
