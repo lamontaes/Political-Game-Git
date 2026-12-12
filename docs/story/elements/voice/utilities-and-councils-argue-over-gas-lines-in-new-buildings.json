@@ -1,0 +1,37 @@
+{
+  "id": "utilities-and-councils-argue-over-gas-lines-in-new-buildings",
+  "kind": "voice",
+  "summary": "Supporters say building new homes all-electric saves on bills and is safer and cleaner; the gas utility and its allies warn of higher costs, a strained power grid and lost choice.",
+  "realLife": "Chicago's proposed ordinance to keep gas out of most new buildings, as reported by CBS Chicago (Jan 24, 2024): backers said all-electric buildings cost less to run, are safer, cut pollution and leave existing stoves alone, with exemptions for some uses; the gas utility said the change would raise costs for customers and questioned whether electric heat holds up in extreme cold, and critics pointed out that much of the power grid still burns fossil fuel.",
+  "sources": [
+    "CBS News Chicago, reporting on the proposed Clean and Affordable Buildings Ordinance (Jan 24, 2024)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against banning gas hookups in new buildings, in a State of the State, an inaugural, a town address or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a gas stove still cooks dinner when a storm knocks out the power.",
+      "pulledBy": "stance-against on ban-new-gas-hookups",
+      "writesBack": "Voters weigh lower bills and cleaner air against what works in an outage."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the rule only covers buildings not yet built, and nobody's existing stove is touched.",
+      "pulledBy": "stance-for on ban-new-gas-hookups",
+      "writesBack": "Voters weigh who the rule reaches and when."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+  ]
+}
