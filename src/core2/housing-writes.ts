@@ -230,6 +230,12 @@ export function sellHome(
     readonly weight: number;
     readonly surplusAccountId?: string;
   },
+  /**
+   * Where a named household's surplus goes once the home sells, when it is
+   * not to stay with the payee: the outside account a household that moved
+   * away took its cash to.
+   */
+  leftTownAccountId?: string,
 ): HomeSale | undefined {
   if (!api.state.modules.has(HOUSING)) return undefined;
   const c = api.state as CoreState;
@@ -287,8 +293,8 @@ export function sellHome(
     homes: times,
     homesLeft: times,
     payeeId,
-    ...(counted?.surplusAccountId
-      ? { surplusAccountId: counted.surplusAccountId }
+    ...((counted?.surplusAccountId ?? leftTownAccountId)
+      ? { surplusAccountId: counted?.surplusAccountId ?? leftTownAccountId }
       : {}),
     homeValueMinor: dwelling.valueMinor ?? 0,
     ...(dwelling.priceLevel !== undefined

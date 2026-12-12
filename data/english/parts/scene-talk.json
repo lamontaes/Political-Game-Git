@@ -100684,7 +100684,7 @@
       "key": "scene-talk.narrate-returns-lead.in-places-have-reported-out-of-all-leader-is-margin-ahead-and-there-is-more-stil",
       "move": "narrate-returns-lead",
       "kind": "spoken",
-      "text": "{in} places have reported out of {all}. {leader} is {margin} ahead, and there is more still to count.",
+      "text": "Reports are in from {in} of {all} places. {leader} leads by {margin}, and there is more still to count.",
       "uses": [
         {
           "subject": "scene",
