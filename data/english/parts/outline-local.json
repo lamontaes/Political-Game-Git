@@ -9012,37 +9012,6 @@
       "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
     },
     {
-      "key": "outline-local.stand.under-my-plan-for-tax-rates-that-rise-with-income-people-in-real",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Under my plan for tax rates that rise with income, people in {realm-name} earning an ordinary paycheck would pay the lowest rate. That's a promise I'll put in writing.",
-      "uses": [
-        {
-          "subject": "campaign-speech",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-direct",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
-      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
-    },
-    {
       "key": "outline-local.stand.when-the-economy-grows-the-biggest-gains-go-to-the-top-tax-rates",
       "move": "stand",
       "kind": "spoken",
