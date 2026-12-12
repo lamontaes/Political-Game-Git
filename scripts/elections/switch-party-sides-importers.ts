@@ -1,6 +1,6 @@
 /**
  * Elections item 1, the caller switch: every `import` or `export ... from` of
- * partyName, partySide, nationalParty or caucusSide from appointments moves to
+ * partyName, partySide or nationalParty from appointments moves to
  * party-sides (the elections leaf file that holds them), so appointments.ts can
  * drop its re-export. Re-runnable: a file already switched is left alone.
  *
@@ -13,12 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-const MOVED = new Set([
-  "partyName",
-  "partySide",
-  "nationalParty",
-  "caucusSide",
-]);
+const MOVED = new Set(["partyName", "partySide", "nationalParty"]);
 const STATEMENT =
   /(import|export)(\s+type)?\s*\{([^}]*)\}\s*from\s*(["'])([^"']*\/appointments|\.\/appointments)\4;?/g;
 

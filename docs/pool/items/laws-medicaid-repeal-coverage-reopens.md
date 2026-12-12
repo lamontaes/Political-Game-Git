@@ -5,7 +5,7 @@ area: laws
 kind: bug
 priority: 2
 size: S
-status: open
+status: dropped
 standard: 2
 claimed-by:
 pr:
@@ -38,3 +38,5 @@ checked: fable 2026-11-10
 **Notes.** Nov 15 (Fable B, train at df168042e6): the same command with MORTALITY_WEB_SEED=m1 (Greenville, Rhode Island, 4431600) and the same temporary print. In the world where the test repeals the expansion, `recordCoverage` runs on the opening day and on February 1 with the starting law in force (197 covered), once on February 7, the day of the repeal, with the law off and nobody covered, and never again. In the twin with no repeal it runs on the 1st of every month to March 2026. person_045b0f46b2f66ee9 is among the covered in both worlds before the repeal. So neither of the two cases in What reopens on the train. The status is left for the lead to set.
 
 Oct 29 02:00 UTC (laws session): a second case. MORTALITY_WEB_SEED=m1, draw 0, Greenville, Rhode Island (4431600): after the test repeals the expansion, person_045b0f46b2f66ee9 (61) has coverage obligations reopened on 2025-07-01 and 2025-10-01 (reach-b:coverage:...expand-medicaid-eligibility:US-RI|person_045b0f46b2f66ee9:2025-07-01 and :2025-10-01, each with its +medicaid-match:US share). The person lives in the town itself, so the reopening is not about counted places.
+
+Dec 11 (Backlog, main at d97b8f43af): To drop, as its own Fix says: both seeds in What were replayed on Nov 15 and neither reopens (Notes above).

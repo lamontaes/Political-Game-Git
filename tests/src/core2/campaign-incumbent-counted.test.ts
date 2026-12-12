@@ -1,6 +1,7 @@
 // @vitest-environment node
 /**
  * Counted residents tell the incumbent's canvass by the same rule as full people (a case of campaign-incumbent-response.test.ts, in its own file so the shard runs it beside the others).
+ * Its race comes from the kit's finder (tests/support/campaign-incumbent-response-test-kit.ts), which waits for the next filing window, none later than a year after the world's first day, and passes over a place with none.
  */
 import { describe, expect, it } from "vitest";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";

@@ -257,6 +257,7 @@ export function boardGoverningBodyRules(
   seed?: string,
 ): CountyGoverningBodyRules | null {
   return (
-    countyGoverningBodyRules(unit) ?? townshipGoverningBodyRules(unit, seed)
+    countyGoverningBodyRules(unit, seed) ??
+    townshipGoverningBodyRules(unit, seed)
   );
 }
