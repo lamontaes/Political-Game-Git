@@ -682,1431 +682,6 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.stand.carrying-a-hidden-gun-in-public-is-a-serious-duty-i-want-everyon",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Carrying a hidden gun in public is a serious duty. I want everyone who carries one in {realm-name} to hold a permit and take the class that comes with it.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-direct",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.when-an-officer-in-realm-name-walks-up-to-a-stopped-car-a-carry",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "When an officer in {realm-name} walks up to a stopped car, a carry permit tells them the driver with a gun is allowed to have one.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.a-permit-asks-little-of-a-responsible-gun-owner-in-realm-name-a",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A permit asks little of a responsible gun owner in {realm-name}: a class, a background check and a card. That's a fair price for carrying a gun among strangers.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-fair-minded",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.everyone-licensed-to-carry-a-hidden-gun-in-realm-name-has-passed",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Everyone licensed to carry a hidden gun in {realm-name} has passed a check and taken a class. I won't throw out the permit that makes sure of it.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-assertive"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.carrying-a-gun-for-protection-is-a-right-not-a-favor-from-the-go",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Carrying a gun for protection is a right, not a favor from the government. A law-abiding adult in {realm-name} shouldn't have to pay for permission to exercise it.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.criminals-in-realm-name-don-t-stop-to-apply-for-a-permit-a-permi",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Criminals in {realm-name} don't stop to apply for a permit. A permit rule only puts paperwork and a fee between honest people and their own protection.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.today-a-law-abiding-adult-in-realm-name-has-to-ask-permission-to",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Today a law-abiding adult in {realm-name} has to ask permission to carry a gun for protection. I want to end that permit rule and trust our citizens.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.law-abiding-adults-in-realm-name-can-carry-a-gun-today-without-a",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Law-abiding adults in {realm-name} can carry a gun today without asking anyone's permission. I won't put a permit and a fee on a right they already have.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.i-want-realm-name-to-raise-the-age-to-buy-a-handgun-a-few-more-y",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I want {realm-name} to raise the age to buy a handgun. A few more years can carry a young person through a hard stretch without a pistol in reach.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-warm"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.most-young-adults-in-realm-name-would-never-misuse-a-gun-but-one",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Most young adults in {realm-name} would never misuse a gun. But one bad night after high school can end a life. Buying a handgun can wait a few years.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.waiting-a-few-more-years-to-buy-a-handgun-costs-a-young-adult-in",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Waiting a few more years to buy a handgun costs a young adult in {realm-name} very little. A young life lost can never be given back.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.a-young-person-in-realm-name-has-to-wait-a-few-more-years-to-buy",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A young person in {realm-name} has to wait a few more years to buy a handgun now. I'll keep that rule, because those years matter.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.a-young-adult-in-realm-name-can-vote-sign-a-lease-and-serve-in-u",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A young adult in {realm-name} can vote, sign a lease and serve in uniform. They should be able to buy a handgun to protect themselves too.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-direct",
-        "personality-v1:facet-fair-minded"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.a-young-woman-living-on-her-own-for-the-first-time-in-realm-name",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A young woman living on her own for the first time in {realm-name} deserves the same means to protect herself as anyone older.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.today-a-grown-adult-in-realm-name-has-to-wait-years-past-voting",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Today a grown adult in {realm-name} has to wait years past voting age to buy a handgun. I want to lower that age for law-abiding young adults.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.some-want-to-raise-the-age-to-buy-a-handgun-in-realm-name-that-w",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Some want to raise the age to buy a handgun in {realm-name}. That would punish law-abiding young adults for crimes they never committed.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.i-want-a-law-in-realm-name-that-holds-an-adult-responsible-when",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I want a law in {realm-name} that holds an adult responsible when a child gets hold of a gun that wasn't locked away.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-direct",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.it-takes-a-child-only-moments-to-find-an-unlocked-gun-in-a-drawe",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "It takes a child only moments to find an unlocked gun in a drawer. In {realm-name}, every gun in a home with children should be locked away.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.asking-gun-owners-in-realm-name-to-keep-guns-locked-away-from-ch",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Asking gun owners in {realm-name} to keep guns locked away from children is like asking parents to buckle a car seat. It protects kids and takes nothing away.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.the-law-in-realm-name-requires-guns-to-be-kept-away-from-childre",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "The law in {realm-name} requires guns to be kept away from children. I'll keep that law and make sure every gun owner knows about it.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.a-gun-locked-in-a-safe-can-t-protect-a-family-when-someone-break",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A gun locked in a safe can't protect a family when someone breaks in at night. How to store it should be each owner's call in {realm-name}.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.most-gun-owners-in-realm-name-already-keep-their-guns-away-from",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Most gun owners in {realm-name} already keep their guns away from their children. A storage law mostly punishes a grieving family after the worst has happened.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-skeptical"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.the-law-in-realm-name-tells-gun-owners-how-to-keep-a-gun-in-thei",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "The law in {realm-name} tells gun owners how to keep a gun in their own homes. I'd repeal that rule and leave it to families.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.some-want-realm-name-to-tell-gun-owners-how-to-store-guns-at-hom",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Some want {realm-name} to tell gun owners how to store guns at home. Teaching safety works better than a law that only acts once a child is hurt.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-skeptical"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
-      ],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.child-access-prevention"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.a-person-attacked-on-a-street-in-realm-name-has-to-retreat-if-th",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A person attacked on a street in {realm-name} has to retreat, if they safely can, before using deadly force. I want to remove that duty to retreat.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.nobody-facing-an-attacker-in-realm-name-should-have-to-stop-and",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Nobody facing an attacker in {realm-name} should have to stop and measure whether they could have run. The law should side with the person attacked.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.if-you-re-somewhere-you-have-every-right-to-be-in-realm-name-and",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "If you're somewhere you have every right to be in {realm-name} and someone threatens your life, you shouldn't have to turn your back on them.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.people-in-realm-name-don-t-have-to-run-before-defending-themselv",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "People in {realm-name} don't have to run before defending themselves anywhere they have a right to be. I'll keep it that way.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-assertive"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.when-a-person-can-safely-walk-away-from-a-fight-in-realm-name-th",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "When a person can safely walk away from a fight in {realm-name}, the law should ask them to. Too many arguments end with a gun when nobody steps back.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.prosecutors-in-realm-name-need-to-be-able-to-ask-whether-a-shoot",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Prosecutors in {realm-name} need to be able to ask whether a shooting could have been avoided. A stand-your-ground rule takes that question away.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-practical"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.today-in-realm-name-a-person-can-shoot-first-in-a-public-place-e",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Today in {realm-name}, a person can shoot first in a public place even when they could have walked away. I want the law to ask them to step back first.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.some-want-realm-name-to-drop-the-duty-to-retreat-i-d-keep-it-bec",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Some want {realm-name} to drop the duty to retreat. I'd keep it, because walking away when you safely can saves lives on both sides.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
-            "realm-name",
-            "law-not-in-force"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
-      "issues": [
-        "question:us-policy-positions:justice-public-safety.stand-your-ground"
-      ]
-    },
-    {
       "key": "outline-theme.answer.inaugural-my-answer-is-yes-because",
       "move": "answer",
       "kind": "spoken",
@@ -5487,6 +4062,1431 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["point-opens-on-a-claim"]
+    },
+    {
+      "key": "outline-theme.stand.carrying-a-hidden-gun-in-public-is-a-serious-duty-i-want-everyon",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Carrying a hidden gun in public is a serious duty. I want everyone who carries one in {realm-name} to hold a permit and take the class that comes with it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-an-officer-in-realm-name-walks-up-to-a-stopped-car-a-carry",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When an officer in {realm-name} walks up to a stopped car, a carry permit tells them the driver with a gun is allowed to have one.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-permit-asks-little-of-a-responsible-gun-owner-in-realm-name-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A permit asks little of a responsible gun owner in {realm-name}: a class, a background check and a card. That's a fair price for carrying a gun among strangers.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.everyone-licensed-to-carry-a-hidden-gun-in-realm-name-has-passed",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Everyone licensed to carry a hidden gun in {realm-name} has passed a check and taken a class. I won't throw out the permit that makes sure of it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.carrying-a-gun-for-protection-is-a-right-not-a-favor-from-the-go",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Carrying a gun for protection is a right, not a favor from the government. A law-abiding adult in {realm-name} shouldn't have to pay for permission to exercise it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.criminals-in-realm-name-don-t-stop-to-apply-for-a-permit-a-permi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Criminals in {realm-name} don't stop to apply for a permit. A permit rule only puts paperwork and a fee between honest people and their own protection.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.today-a-law-abiding-adult-in-realm-name-has-to-ask-permission-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Today a law-abiding adult in {realm-name} has to ask permission to carry a gun for protection. I want to end that permit rule and trust our citizens.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.law-abiding-adults-in-realm-name-can-carry-a-gun-today-without-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Law-abiding adults in {realm-name} can carry a gun today without asking anyone's permission. I won't put a permit and a fee on a right they already have.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-realm-name-to-raise-the-age-to-buy-a-handgun-a-few-more-y",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want {realm-name} to raise the age to buy a handgun. A few more years can carry a young person through a hard stretch without a pistol in reach.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.most-young-adults-in-realm-name-would-never-misuse-a-gun-but-one",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Most young adults in {realm-name} would never misuse a gun. But one bad night after high school can end a life. Buying a handgun can wait a few years.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.waiting-a-few-more-years-to-buy-a-handgun-costs-a-young-adult-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Waiting a few more years to buy a handgun costs a young adult in {realm-name} very little. A young life lost can never be given back.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-young-person-in-realm-name-has-to-wait-a-few-more-years-to-buy",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A young person in {realm-name} has to wait a few more years to buy a handgun now. I'll keep that rule, because those years matter.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-young-adult-in-realm-name-can-vote-sign-a-lease-and-serve-in-u",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A young adult in {realm-name} can vote, sign a lease and serve in uniform. They should be able to buy a handgun to protect themselves too.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-young-woman-living-on-her-own-for-the-first-time-in-realm-name",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A young woman living on her own for the first time in {realm-name} deserves the same means to protect herself as anyone older.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.today-a-grown-adult-in-realm-name-has-to-wait-years-past-voting",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Today a grown adult in {realm-name} has to wait years past voting age to buy a handgun. I want to lower that age for law-abiding young adults.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-to-raise-the-age-to-buy-a-handgun-in-realm-name-that-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want to raise the age to buy a handgun in {realm-name}. That would punish law-abiding young adults for crimes they never committed.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parents-and-young-gun-owners-argue-over-the-age-to-buy-a-handgun"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.raise-handgun-purchase-age"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-a-law-in-realm-name-that-holds-an-adult-responsible-when",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want a law in {realm-name} that holds an adult responsible when a child gets hold of a gun that wasn't locked away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.it-takes-a-child-only-moments-to-find-an-unlocked-gun-in-a-drawe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "It takes a child only moments to find an unlocked gun in a drawer. In {realm-name}, every gun in a home with children should be locked away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.asking-gun-owners-in-realm-name-to-keep-guns-locked-away-from-ch",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Asking gun owners in {realm-name} to keep guns locked away from children is like asking parents to buckle a car seat. It protects kids and takes nothing away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-law-in-realm-name-requires-guns-to-be-kept-away-from-childre",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The law in {realm-name} requires guns to be kept away from children. I'll keep that law and make sure every gun owner knows about it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-gun-locked-in-a-safe-can-t-protect-a-family-when-someone-break",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A gun locked in a safe can't protect a family when someone breaks in at night. How to store it should be each owner's call in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.most-gun-owners-in-realm-name-already-keep-their-guns-away-from",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Most gun owners in {realm-name} already keep their guns away from their children. A storage law mostly punishes a grieving family after the worst has happened.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-law-in-realm-name-tells-gun-owners-how-to-keep-a-gun-in-thei",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The law in {realm-name} tells gun owners how to keep a gun in their own homes. I'd repeal that rule and leave it to families.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-realm-name-to-tell-gun-owners-how-to-store-guns-at-hom",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want {realm-name} to tell gun owners how to store guns at home. Teaching safety works better than a law that only acts once a child is hurt.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.child-access-prevention"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-person-attacked-on-a-street-in-realm-name-has-to-retreat-if-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A person attacked on a street in {realm-name} has to retreat, if they safely can, before using deadly force. I want to remove that duty to retreat.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.nobody-facing-an-attacker-in-realm-name-should-have-to-stop-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Nobody facing an attacker in {realm-name} should have to stop and measure whether they could have run. The law should side with the person attacked.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-you-re-somewhere-you-have-every-right-to-be-in-realm-name-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you're somewhere you have every right to be in {realm-name} and someone threatens your life, you shouldn't have to turn your back on them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.people-in-realm-name-don-t-have-to-run-before-defending-themselv",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People in {realm-name} don't have to run before defending themselves anywhere they have a right to be. I'll keep it that way.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-a-person-can-safely-walk-away-from-a-fight-in-realm-name-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a person can safely walk away from a fight in {realm-name}, the law should ask them to. Too many arguments end with a gun when nobody steps back.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.prosecutors-in-realm-name-need-to-be-able-to-ask-whether-a-shoot",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Prosecutors in {realm-name} need to be able to ask whether a shooting could have been avoided. A stand-your-ground rule takes that question away.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.today-in-realm-name-a-person-can-shoot-first-in-a-public-place-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Today in {realm-name}, a person can shoot first in a public place even when they could have walked away. I want the law to ask them to step back first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-realm-name-to-drop-the-duty-to-retreat-i-d-keep-it-bec",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want {realm-name} to drop the duty to retreat. I'd keep it, because walking away when you safely can saves lives on both sides.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["prosecutors-and-gun-owners-argue-over-the-duty-to-retreat"],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.stand-your-ground"
+      ]
     },
     {
       "key": "outline-theme.stand.inaugural-that-s-why-i-m-pushing-for",
