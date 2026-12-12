@@ -1,0 +1,38 @@
+{
+  "id": "officials-argue-over-legal-cannabis-sales",
+  "kind": "voice",
+  "summary": "Officials argue over whether licensed stores should be allowed to sell cannabis to adults.",
+  "realLife": "At a 2023 New Hampshire Senate committee hearing on a bill to let adults buy cannabis and have it licensed and taxed much like alcohol, supporters said legal sales would take the market from criminals, that residents already buy it elsewhere so the state loses the revenue and the control, and that enforcement had fallen unequally; opponents said the costs to youth, families and communities would outweigh any tax, that lawmakers should prevent drug use amid addiction and mental health troubles, and that an illegal market would survive anyway. At a 2024 Hawaii Senate hearing, supporters said illegal sellers don't check IDs or test what they sell and that licensed businesses let the state see who sells what to whom, while the attorney general's office, police and health officials warned of impaired driving, harm to young people and an illegal market that keeps growing.",
+  "sources": [
+    "New Hampshire Public Radio, Senate committee hears testimony on marijuana legalization bill (April 2023): https://www.nhpr.org/politics/2023-04-21/senate-marijuana-legalization-bill-nh-hearing",
+    "Hawaii News Now, Recreational marijuana bill passes first legislative hurdle, but supporters face long road ahead (February 2024): https://www.hawaiinewsnow.com/2024/02/14/legal-recreational-marijuana-passes-first-hurdle-state-capitol/"
+  ],
+  "inGame": "A governor, candidate or member takes a stand for or against letting licensed stores sell cannabis to adults.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says legal stores harm young people and drivers and never drive out the illegal sellers.",
+      "pulledBy": "stance-against on legalize-cannabis-sales",
+      "writesBack": "Voters weigh a regulated market against what the drug costs."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter says licensing only works with rules as strict as those for alcohol.",
+      "pulledBy": "stance-for on legalize-cannabis-sales",
+      "writesBack": "Voters weigh how tight the rules on legal sales should be."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+  ]
+}

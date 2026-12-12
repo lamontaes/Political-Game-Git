@@ -12362,6 +12362,426 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-local.stand.i-want-adults-in-to-buy-cannabis-from-a-licensed-store-that-chec",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want adults in {realm-name} to buy cannabis from a licensed store that checks IDs, not from a dealer who sells to anyone.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.every-dollar-spent-on-cannabis-outside-the-law-in-is-a-dollar-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every dollar spent on cannabis outside the law in {realm-name} is a dollar that pays no tax and answers to no rule.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.i-stand-for-legal-licensed-cannabis-sales-in-with-the-same-kind",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I stand for legal, licensed cannabis sales in {realm-name}, with the same kind of rules we put on alcohol.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.police-in-have-better-things-to-do-than-chase-adults-over-cannab",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Police in {realm-name} have better things to do than chase adults over cannabis.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.legal-sales-let-test-what-s-sold-keep-it-away-from-kids-and-tax",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Legal sales let {realm-name} test what's sold, keep it away from kids and tax it, which no dealer will ever do.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.licensing-cannabis-stores-means-jobs-that-pay-taxes-in-in-place",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Licensing cannabis stores means jobs that pay taxes in {realm-name}, in place of a trade run by people who answer to no one.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-support-selling-cannabis-in-stores-in-because-it-sends-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't support selling cannabis in stores in {realm-name}, because it sends our kids the wrong message.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.selling-cannabis-in-stores-puts-more-impaired-drivers-on-the-roa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Selling cannabis in stores puts more impaired drivers on the roads of {realm-name}, and I'm not willing to take that risk.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.no-tax-on-cannabis-sales-pays-for-the-treatment-and-emergency-ro",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No tax on cannabis sales pays for the treatment and emergency room visits the drug brings to {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.licensed-stores-don-t-drive-out-illegal-sellers-who-undercut-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Licensed stores don't drive out illegal sellers, who undercut them on price, so {realm-name} ends up with the costs of both.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.parents-in-have-enough-to-worry-about-without-cannabis-for-sale",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Parents in {realm-name} have enough to worry about without cannabis for sale down the street.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
+    },
+    {
+      "key": "outline-local.stand.i-d-rather-put-its-effort-into-treatment-and-prevention-than-int",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd rather {realm-name} put its effort into treatment and prevention than into licensing cannabis stores.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-legal-cannabis-sales"]
     }
   ]
 }
