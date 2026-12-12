@@ -1,0 +1,39 @@
+{
+  "id": "sheriffs-and-gun-owners-argue-over-a-permit-to-carry-a-hidden-gun",
+  "kind": "voice",
+  "summary": "Supporters of a permit to carry a hidden gun say a permit means the carrier passed a check and took a class, that it tells an officer at a traffic stop the driver is allowed to be armed, and that a renewal is no burden for a responsible owner; opponents say carrying a gun for protection is a right the state shouldn't sell back, that criminals never apply for a permit, and that the fee and paperwork stand between honest people and their safety.",
+  "realLife": "At a West Virginia House hearing on carrying a hidden gun without a permit, a county commissioner and a police union leader said officers would no longer know whether an armed driver was allowed to have a gun, while a gun rights leader said the permit system takes away a right and lets sheriffs sell it back (MetroNews, Mar 5, 2015). At a Minnesota House committee hearing on ending the permit to carry, a police chief said it would drop the training requirement and a permit holder said renewals are no burden, while a gun rights advocate called carrying a Second Amendment issue (Minnesota House Session Daily, Mar 8, 2017). At a Texas Senate committee hearing, a gun rights advocate called getting a license a scavenger hunt, while a sheriff and a senator asked how police would tell who is legally carrying (Fox 4, Apr 29, 2021).",
+  "sources": [
+    "MetroNews, on the West Virginia House public hearing on carrying a concealed gun without a permit (Mar 5, 2015)",
+    "Minnesota House Session Daily, on the House committee hearing on HF188, which would end the permit to carry (Mar 8, 2017)",
+    "Fox 4, on the Texas Senate committee hearing on carrying a handgun without a license (Apr 29, 2021)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against requiring a permit to carry a hidden gun, in a State of the State, an inaugural or a stump speech; where a permit is already required, the stand is to keep it or end it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says criminals never apply for a permit, so the rule only burdens honest people.",
+      "pulledBy": "stance-against on permit-to-carry-concealed",
+      "writesBack": "Voters weigh a right to carry against knowing who is armed."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a permit tells an officer at a traffic stop the armed driver is allowed to carry.",
+      "pulledBy": "stance-for on permit-to-carry-concealed",
+      "writesBack": "Voters weigh what officers know when they walk up to a car."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.permit-to-carry-concealed"
+  ]
+}
