@@ -1,0 +1,38 @@
+{
+  "id": "riders-and-road-builders-argue-over-moving-highway-money-to-buses",
+  "kind": "voice",
+  "summary": "Transit riders and the agencies that serve them say buses are the only way some people get to work and the doctor; road-first lawmakers say drivers' money belongs on roads and bridges that are already falling behind.",
+  "realLife": "Oregon's 2025 transportation funding debate (OPB, May 8, 2025): a sponsor warned transit agencies would make major cuts without more money, rural transit managers said riders who are older, have low incomes or can't drive depend on buses to reach places like a dialysis clinic, and House Republicans proposed moving transit money to roads and bridges and said local governments should pay for transit. Pennsylvania's 2025 budget standoff (Spotlight PA, Jul 25, 2025): Senate Republicans would not add transit money without money for roads and bridges, the governor said it should be both, and a research group warned more of the state's roads and bridges were in poor condition.",
+  "sources": [
+    "OPB, Lillian Karabaic, \"Oregon's public transit could face cuts as lawmakers debate funding priorities\" (May 8, 2025)",
+    "Spotlight PA, road and transit funding in the 2025 Pennsylvania budget impasse (Jul 25, 2025)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against moving road money to buses and other transit.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "A road-first speaker points to a bridge school buses must drive around and says that comes before any new bus.",
+      "pulledBy": "stance-against on shift-highway-funds-to-transit",
+      "writesBack": "Voters weigh bridges and potholes against bus routes."
+    },
+    {
+      "turn": "partial",
+      "what": "A transit supporter says the people who can't drive still need to get to work and the doctor.",
+      "pulledBy": "stance-for on shift-highway-funds-to-transit",
+      "writesBack": "Voters weigh who the roads serve against who the buses serve."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+  ]
+}
