@@ -45,15 +45,20 @@ const START = "2026-10-20";
  * a race of both parties on Nov 3, 2026. tl-b's first draw, Utah 4923420, had
  * none and was passed over. Built directly, with no draw at run time.
  */
-// Each limit is near twice the case's slower time: alone, or beside
-// voting-winner-person, group-quarters-electorate and voter-groups on four
-// workers (Nov 16). tl-c 18.1 s and 23.2 s; tl-a 9.1 s and 9.7 s; tl-b
-// 10.0 s and 10.4 s; tl-d 9.8 s and 9.8 s.
+// Each limit is twice the case's slower time in CI, on main or on #11613
+// (CTO, Dec 10 5:46 PM on #10703): main's Heavy checks run 48637222562 and
+// #11613's unit (1) run 48657978461. Opening with the history from 1925 made
+// the cases slower than on Nov 16 (9 to 10 s locally); bringing them back is
+// pool item two-level-elections-opening-speed.
 const CASES = [
-  { seed: "tl-c", state: "US-VT", key: "5005725", limit: 45_000 },
-  { seed: "tl-a", state: "US-NM", key: "3546100", limit: 20_000 },
-  { seed: "tl-b", state: "US-KS", key: "2061875", limit: 20_000 },
-  { seed: "tl-d", state: "US-WY", key: "5684852", limit: 20_000 },
+  // 32.9 s on main, 36.5 s on #11613.
+  { seed: "tl-c", state: "US-VT", key: "5005725", limit: 73_000 },
+  // 23.0 s on main, 33.7 s on #11613.
+  { seed: "tl-a", state: "US-NM", key: "3546100", limit: 68_000 },
+  // 29.4 s on main, 31.4 s on #11613.
+  { seed: "tl-b", state: "US-KS", key: "2061875", limit: 63_000 },
+  // 20.6 s on main, 22.5 s on #11613.
+  { seed: "tl-d", state: "US-WY", key: "5684852", limit: 45_000 },
 ] as const;
 /**
  * One named place played through election day: every contest decided on
