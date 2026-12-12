@@ -1,0 +1,38 @@
+{
+  "id": "officials-argue-over-banning-gas-in-new-buildings",
+  "kind": "voice",
+  "summary": "Officials argue over whether new buildings should be barred from hooking up to natural gas.",
+  "realLife": "When the Eugene, Oregon council voted in 2023 to bar gas lines in new low-rise homes, supporters said it would cut emissions and the air hazards of gas stoves and called it the start of a change that would take decades, while a councilor who opposed it said it would discourage developers and should have gone to a public vote; the article also noted that buildings already standing make up more of the emissions than new ones. When the Santa Barbara, California council banned gas in new construction in 2021, speakers cited climate change, methane and the asthma risk to young children, while a taxpayers' group opposed it, a pool and spa trade asked for an exemption, and a former resident asked whether the power grid could carry the load.",
+  "sources": [
+    "OPB, Eugene becomes first city in Oregon to restrict natural gas in new residential construction (February 2023): https://www.opb.org/article/2023/02/07/eugene-becomes-first-city-in-oregon-to-restrict-natural-gas-in-new-residential-construction/",
+    "Santa Barbara Independent, Santa Barbara City Council bans natural gas in new construction (July 2021): https://www.independent.com/?p=327022"
+  ],
+  "inGame": "A governor, candidate or member takes a stand for or against barring natural gas hookups in new buildings.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the ban takes away a choice, raises the cost of building and leans on the power grid.",
+      "pulledBy": "stance-against on ban-new-gas-hookups",
+      "writesBack": "Voters weigh cleaner new buildings against cost, choice and the grid."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter says the rule leaves standing buildings alone and starts a change that takes decades.",
+      "pulledBy": "stance-for on ban-new-gas-hookups",
+      "writesBack": "Voters weigh how much one rule for new buildings can do."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+  ]
+}
