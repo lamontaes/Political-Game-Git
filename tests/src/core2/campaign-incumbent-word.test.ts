@@ -82,12 +82,21 @@ describe("word of a challenger's doors reaches the incumbent", () => {
     expectBestRival(api, reading, records, holder.id, race.contest.id, where);
     // The same incumbent on the same day, with and without the word.
     const pressed = rivalDay(api, filingId, holder, town);
-    // Without the word, the incumbent's own doors may already have told them
-    // the race (a reading from their doors rows opens by itself); then the
-    // step-up is the doors', never the word's. With the word, the reading is
-    // the word's. (Before the doors reading, nothing stepped up without the
-    // word; searched 500 drawn places for one where that still holds: none.)
-    expect(calm.steppedUp?.reading.sourceKind ?? "doors", where).toBe("doors");
+    // Without the word, the incumbent may already know the race two ways,
+    // and the calm day's step-up is one of them, never the word's: their own
+    // doors (a reading from their doors rows opens by itself), or someone in
+    // their own circle who said yes to the challenger and told them ("told").
+    // A circle reading must read exactly the yeses the word reads (Kingston,
+    // Georgia, Dec 11: a circle member's pledge to the challenger made the
+    // calm day step up on "told"). With the word, the reading is the word's.
+    // (Before the doors reading, nothing stepped up without the word;
+    // searched 500 drawn places for one where that still holds: none.)
+    const calmKind = calm.steppedUp?.reading.sourceKind ?? "doors";
+    expect(["doors", "told"], where).toContain(calmKind);
+    if (calmKind === "told")
+      expect(calm.steppedUp!.reading.toldPledgeIds, where).toEqual(
+        reading.toldPledgeIds,
+      );
     expect(pressed.steppedUp?.reading.sourceKind, where).toBe("word");
     expect(pressed.steppedUp?.reading.sourceRecordId, where).toBe(word.id);
     // The word walks them no fewer doors than their own doors' reading did:
