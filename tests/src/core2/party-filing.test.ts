@@ -46,9 +46,12 @@ const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 8;
 
 describe(`filing under a party (seed ${seed})`, () => {
-  // Limit: a drawn place takes about 10 s to build here (Dec 11, seed
-  // 7866e87ceee86dc0: three draws in 32 s, two passed over), so all eight
-  // draws take about 85 s; twice that is about 180 s.
+  // Limit, measured with the wait for the earliest local window (Dec 11):
+  // the case took 34 s at Jobos, Puerto Rico (seed f7503114be88362b) and
+  // 17 s at Kagman I, Northern Mariana Islands (seed f57477ad99ceb2c5); the
+  // longest wait seen (Oriental, North Carolina, to 2027-05-17) took about
+  // 28 s a draw. Eight long waits all passed over would take about 225 s,
+  // past this 180 s; that did not happen in 24 draws.
   it("refuses a party's label without membership, takes an independent, and takes the label after joining", () => {
     // A place needs a party, a local contest still open for filing and an
     // adult outside the party; a draw without one is passed over by name.
