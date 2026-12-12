@@ -10750,6 +10750,1005 @@
       "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
     },
     {
+      "key": "outline-theme.stand.in-realm-name-any-tax-on-what-people-earn-should-ask-the-least",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, any tax on what people earn should ask the least of a nurse and the most of a millionaire. The highest rate belongs on the highest incomes.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.tax-rates-that-rise-with-income-can-pay-for-the-schools-and-road",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Tax rates that rise with income can pay for the schools and roads of {realm-name} and ask the least of the families who earn the least.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.most-small-business-owners-in-realm-name-don-t-earn-what-the-big",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Most small business owners in {realm-name} don't earn what the biggest earners do. Rates that rise with income ask the most of the biggest earners, not of them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.a-graduated-income-tax-grows-with-you-it-asks-little-while-you-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A graduated income tax grows with you. It asks little while you're just starting to work, and more once you've made it in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.many-small-businesses-in-realm-name-would-pay-a-graduated-income",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Many small businesses in {realm-name} would pay a graduated income tax on their owners' returns. A higher top rate hits the people who create the jobs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.with-one-income-tax-rate-for-everyone-every-taxpayer-in-realm-na",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "With one income tax rate for everyone, every taxpayer in {realm-name} would pay the same share of each dollar. Nobody would get a special deal.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.brackets-let-lawmakers-raise-the-top-rate-first-and-come-back-fo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Brackets let lawmakers raise the top rate first and come back for everyone else later. I'd rather every taxpayer in {realm-name} stand together.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.tax-rates-that-rise-with-income-are-a-way-to-raise-more-money-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Tax rates that rise with income are a way to raise more money, and we don't need more in {realm-name}. We need to spend what we have more wisely.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.income-at-the-top-rises-and-falls-with-the-market-a-tax-that-lea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Income at the top rises and falls with the market. A tax that leans on top earners leaves the budget in {realm-name} short every bad year.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["tax-writers-argue-over-a-graduated-income-tax"],
+      "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
+    },
+    {
+      "key": "outline-theme.stand.when-we-take-the-criminal-record-question-off-our-own-job-applic",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When we take the criminal-record question off our own job applications in {realm-name}, we still check records before anyone is hired. We just meet the person first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-steady-job-keeps-people-from-going-back-to-prison-our-own-job",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A steady job keeps people from going back to prison. Our own job applications in {realm-name} shouldn't shut the door with a record question up front.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-we-ask-private-employers-to-give-people-with-a-record-a-fair",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we ask private employers to give people with a record a fair first look, the government of {realm-name} should take the question off its own applications first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-of-the-best-applicants-for-government-jobs-in-realm-name-ha",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some of the best applicants for government jobs in {realm-name} have a record they've moved beyond. Let's take the record question off our applications and give them a real look.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-public-jobs-take-workers-into-people-s-homes-or-put-them-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some public jobs take workers into people's homes or put them in charge of others' safety. Families in {realm-name} expect us to ask about records up front.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.interviewing-someone-whose-record-rules-them-out-for-the-job-was",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Interviewing someone whose record rules them out for the job wastes their time and ours. Asking about records up front is honest with everyone in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
+      ],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.voting-ties-people-back-to-their-community-that-s-what-we-want-f",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Voting ties people back to their community. That's what we want for everyone who has finished a sentence in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-finished-sentence-in-realm-name-should-mean-a-finished-sentenc",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A finished sentence in {realm-name} should mean a finished sentence. Keeping the vote from people after that adds a punishment no judge gave.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-rules-on-voting-after-prison-are-hard-to-follow-people-in-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When rules on voting after prison are hard to follow, people in {realm-name} who can vote stay home. Bringing the vote back when the sentence ends is one clear rule.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.we-ask-people-who-ve-finished-their-sentences-to-work-pay-taxes",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We ask people who've finished their sentences to work, pay taxes and raise their kids in {realm-name}. They should have a say in how those taxes are spent.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.finishing-a-sentence-is-a-start-not-the-finish-i-d-rather-see-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Finishing a sentence is a start, not the finish. I'd rather see a few years of a clean record before the vote comes back in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.someone-has-to-speak-for-the-victims-the-worst-crimes-in-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Someone has to speak for the victims. The worst crimes in {realm-name} shouldn't come with an automatic return of the vote.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.let-people-ask-to-have-their-vote-restored-and-show-how-they-ve",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Let people ask to have their vote restored and show how they've changed. A review in {realm-name} respects both the person and the victims.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.giving-the-vote-back-to-everyone-the-day-a-sentence-ends-is-a-se",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Giving the vote back to everyone the day a sentence ends is a serious change. I want the people of {realm-name} to have a full debate before we make it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+      ]
+    },
+    {
       "key": "outline-theme.stand.setting-up-a-whole-new-system-to-collect-per-mile-charges-in-was",
       "move": "stand",
       "kind": "spoken",
