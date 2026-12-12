@@ -10750,10 +10750,10 @@
       "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
     },
     {
-      "key": "outline-theme.stand.a-nurse-and-a-millionaire-in-realm-name-shouldn-t-pay-tax-at-the",
+      "key": "outline-theme.stand.in-realm-name-any-tax-on-what-people-earn-should-ask-the-least",
       "move": "stand",
       "kind": "spoken",
-      "text": "A nurse and a millionaire in {realm-name} shouldn't pay tax at the same rate on what they earn. Those who make the most can give a little more.",
+      "text": "In {realm-name}, any tax on what people earn should ask the least of a nurse and the most of a millionaire. The highest rate belongs on the highest incomes.",
       "uses": [
         {
           "subject": "state-of-the-state",
