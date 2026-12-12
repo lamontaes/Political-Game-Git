@@ -610,8 +610,8 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   const mix = householdMixForJurisdiction(town, options.seed);
   const source = estimatedSource(
     startedAt,
-    `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}; Federal Reserve SCF 2022 Tables 1/6; src/core2/opening-upbringing.ts.`,
-    `Generated opening cohort at ${startedAt}; household mix from the town's own century (${mix.basis}), identities from existing Gazetteer/territory provider. This is not an observed census roster. Opening money is a household SCF reserve or labeled expense buffer, apportioned among adults; costs are CES categories plus a hypothetical HUD shelter budget, not observed bills.`,
+    `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}; src/core2/starting-cash.ts; src/core2/opening-upbringing.ts.`,
+    `Generated opening cohort at ${startedAt}; household mix from the town's own century (${mix.basis}), identities from existing Gazetteer/territory provider. This is not an observed census roster. Opening money is what each household's pay leaves over its own living cost plus a cushion of that cost, apportioned among adults; costs are CES categories plus a hypothetical HUD shelter budget, not observed bills.`,
   );
   stopgap("SG-P8-family-network-coverage");
   const gaps = new Set<string>([
@@ -1442,8 +1442,9 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
       (sum, id) => sum + (jobByPerson.get(id)?.wageDailyMinor ?? p("zero")),
       p("zero"),
     );
-    // Its median balance (or, with no pay, its cushion of days) times its own
-    // savings draw, fixed by its id (household-balance-draw.ts).
+    // What its pay leaves over its own living cost (or, with no pay, its
+    // cushion of days) times its own savings draw, fixed by its id
+    // (household-balance-draw.ts).
     const draw = householdBalanceDraw(options.seed, plan.id);
     const reserve =
       dailyPay > p("zero")
@@ -1452,15 +1453,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
               medianTransactionBalance(
                 (dailyPay * p("daysPerMeanYear")) / p("minorPerDollar"),
                 { seed: options.seed, startedAt: options.startedAt },
-                // The head is the household's oldest adult.
-                Math.max(
-                  ...adults.map((id) =>
-                    ageOnDate(
-                      makeIsoDate(world.people[id]!.birthDate),
-                      startedAt,
-                    ),
-                  ),
-                ),
+                { dailyCostMinor: householdDailyCost },
               ) *
               p("minorPerDollar"),
           )
@@ -1684,7 +1677,7 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
         : "not-held",
       livingCostSource: `${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}`,
       cashSource:
-        "Federal Reserve SCF 2022 tables 1/6, families holding transaction accounts; src/core2/starting-cash.ts. No-job household reserve is an explicit expense-buffer estimate.",
+        "What each household's pay leaves over its own living cost for the months its flow carries into day one (src/core2/starting-cash.ts). No-job household reserve is an explicit expense-buffer estimate.",
       temporaryWorld:
         "The opening's draft (src/core2/opening-draft.ts): one person batch, one family-table batch and one town jobs batch; never advanced or returned.",
     },
@@ -2007,10 +2000,10 @@ function openingFamilies(input: OpeningFamilyInput): {
   const kinRent = hudRentRowFor(input.town, input.seed, startedAt);
   const kinBirth = new Map(kin.people.map((row) => [row.id, row.birthDate]));
   const kinLiving = new Map<string, number>();
-  // Its opening cash: the survey's median balance at one earner's pay, shared
-  // among its adults, by the rule the county's sampled households open by
-  // (a relative has no recorded job; its pay comes from the place's work once
-  // play starts).
+  // Its opening cash: what one earner's pay leaves over its own living cost,
+  // shared among its adults, by the rule the county's sampled households open
+  // by (a relative has no recorded job; its pay comes from the place's work
+  // once play starts).
   const kinCash = new Map<string, number>();
   for (const row of kin.households) {
     const adults = row.memberIds.filter(
@@ -2018,21 +2011,6 @@ function openingFamilies(input: OpeningFamilyInput): {
         ageOnDate(makeIsoDate(kinBirth.get(id)!), startedAt) >= p("votingAge"),
     );
     if (!adults.length) continue;
-    const cash = householdOpeningCash(
-      input.earnings,
-      p("zero"),
-      adults.length,
-      input.seed,
-      startedAt,
-      householdBalanceDraw(input.seed, row.id),
-      // The head is the household's oldest adult.
-      Math.max(
-        ...adults.map((id) =>
-          ageOnDate(makeIsoDate(kinBirth.get(id)!), startedAt),
-        ),
-      ),
-    );
-    adults.forEach((id, index) => kinCash.set(id, cash[index]!));
     const daily = householdDailyCostMinor({
       seed: input.seed,
       startedAt,
@@ -2040,6 +2018,16 @@ function openingFamilies(input: OpeningFamilyInput): {
       rent: kinRent,
       parameter: p,
     });
+    const cash = householdOpeningCash(
+      input.earnings,
+      p("zero"),
+      adults.length,
+      input.seed,
+      startedAt,
+      householdBalanceDraw(input.seed, row.id),
+      { dailyCostMinor: daily },
+    );
+    adults.forEach((id, index) => kinCash.set(id, cash[index]!));
     adults.forEach((id, index) =>
       kinLiving.set(
         id,

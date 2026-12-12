@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import scf from "../../../data/research/money/scf-transaction-accounts-2022.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -17,6 +16,14 @@ import { coreAPI } from "../../../src/core2/state";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(seed, "opening-adults-cash");
 const where = `${place.name}, seed ${seed}`;
+
+/**
+ * Calibration only: the lowest share of families holding a transaction
+ * account in any income group of the Survey of Consumer Finances 2022 (the
+ * lowest fifth of incomes, 0.9551; Federal Reserve, SCF 2022 historical
+ * tables, Table 6). The world makes every balance; this checks the share.
+ */
+const SURVEY_LOWEST_HOLDING_SHARE = 0.9551;
 
 /** Why an adult with nothing is not a resident left without a wallet, or null for a resident. */
 function explained(id: string, tier: string, inTown: boolean): string | null {
@@ -73,9 +80,7 @@ it(`every adult with no cash is a survey-sized share of residents or an explaine
   // the spread for young adults living with their parents (0.15) and two
   // standard errors of a sample of this many adults (as in
   // opening-resident-cash.test.ts, which holds the household view).
-  const floor = Math.min(
-    ...scf.groups.map((group) => group.shareHoldingTransactionAccounts),
-  );
+  const floor = SURVEY_LOWEST_HOLDING_SHARE;
   const sampling = 2 * Math.sqrt((floor * (1 - floor)) / residents);
   expect(
     residentsWithNothing / residents,
