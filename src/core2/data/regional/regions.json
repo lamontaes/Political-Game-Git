@@ -10,7 +10,7 @@
     "withheldCbpCells": "zero",
     "noCbpRows": "empty mix: the region follows the national mix",
     "governmentShare": "state public employment by the region's population share",
-    "missingCountyPopulation": "sum of the county's ACS 2024 place populations (data/research/money/place-population-acs-2024.json)",
+    "missingCountyPopulation": "Puerto Rico's municipios, which BEA leaves out, kept the sum of their ACS 2024 place populations from before that table was deleted (Dec 11, 2026); the regions' population field is still a published figure",
     "openingUnemployment": "the nation's rate in this world times the region's industry-mix weight over the people-weighted national mix weight (regionalSectorUnemploymentWeight* rows); a region with no mix reads the nation's rate",
     "openingPriceLevel": "100 times the region's income against the nation's, to the power regionalPriceIncomeElasticity, scaled so the people-weighted mean over all regions is 100",
     "openingPayAndJobs": "pay is the nation's hourly pay in this world times the region's income against the nation's; jobs are the nation's payroll jobs in this world times the region's share of the people"

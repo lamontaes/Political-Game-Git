@@ -36,4 +36,4 @@ branch: claude/project-thread-8fxsy5
 
 **Files.** src/core2/housing-construction.ts, src/core2/modules/housing.ts, tests/src/core2/housing-builders-start.test.ts (new)
 
-**Notes.** Released by next (2026-11-18): no push to claude/project-thread-8fxsy5 since 2026-11-15 23:43 UTC, more than twice its 2-hour time box. Continue on branch claude/project-thread-8fxsy5.
+**Notes.** Released by next (2026-11-18): no push to claude/project-thread-8fxsy5 since 2026-11-15 23:43 UTC, more than twice its 2-hour time box. Continue on branch claude/project-thread-8fxsy5. Dec 11 (Backlog, main at d97b8f43af): the fix is on main; #9558 (Builders start houses after the world opens) merged Nov 16 into a train that reached main, and `openingPriceLevel` (src/core2/housing-construction.ts 178) is the first kept month's price index. Its test, tests/src/core2/housing-builders-start.test.ts, is pinned to Wilton, Maine (seed 056520284c241460) and timed out in a cloud session today (145 s against its 60 s limit). It needs a drawn version and a CTO line before it can pass on main; a second session can still check the Done when in the game.
