@@ -1489,7 +1489,8 @@
         "src/core2/modules/news.ts",
         "src/core2/modules/press.ts",
         "src/core2/modules/news-listeners.ts",
-        "src/core2/press-conflict.ts"
+        "src/core2/press-conflict.ts",
+        "src/core2/press-newsroom.ts"
       ],
       "paths": [
         "src/core2/modules/news.ts",

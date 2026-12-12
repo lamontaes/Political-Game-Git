@@ -1554,8 +1554,8 @@ export function outletsHere(api: CoreAPI): readonly OutletRow[] {
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** The people who write the town's news (src/core2/newsroom.ts). */
-export { newsroomHere } from "../newsroom";
+/** The people who write the town's news (src/core2/press-newsroom.ts). */
+export { newsroomHere } from "../press-newsroom";
 
 /**
  * How a person says an outlet: what it is (a paper is read in, a television or
