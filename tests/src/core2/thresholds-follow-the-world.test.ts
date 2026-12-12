@@ -1,7 +1,7 @@
 /**
- * The four thresholds the game once read in a fixed year's dollars (the Census
- * poverty line, the HHS poverty guideline every means test reads, the income
- * fifth limits and the award a new retirement claim sets) stand as written on
+ * The four thresholds (the poverty line, made from this world's own pay,
+ * the HHS poverty guideline every means test reads, the income fifth limits
+ * and the award a new retirement claim sets) stand as the world opened on
  * day one and then move with this world's own prices or pay, read from the
  * economy's own months (SG-WORLD-tax-index-january). Played in a place drawn
  * from all 56 on a seed nobody chose.
@@ -11,7 +11,6 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import thresholds from "../../../src/core2/data/world-metrics/poverty-thresholds-2024.json" with { type: "json" };
 import COUNTED from "../../../src/core2/data/counted/parameters.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -74,21 +73,15 @@ describe("thresholds follow the world's own prices and pay", () => {
         award: retirementAwardMonthlyMinor(api, claimant, 1)!.monthlyMinor,
       });
 
-      // Day one: each threshold is its data file's own number.
-      const t = thresholds as unknown as {
-        minorPerDollar: number;
-        bySize: Record<string, number[]>;
-      };
-      expect(
-        povertyThresholdMinor(3, 1, 40),
-        `${where}: day-one poverty line is the table's`,
-      ).toBe(t.bySize["3"]![1]! * t.minorPerDollar);
+      // Day one: every household reads the line as this world opened it.
       const first = dayOne();
       for (const row of first.poverty)
         expect(
           row.thresholdMinor,
           `${where}: day-one household ${row.householdId} line`,
-        ).toBe(povertyThresholdMinor(row.size, row.children, row.eldestAge, 1));
+        ).toBe(
+          povertyThresholdMinor(core, row.size, row.children, row.eldestAge, 1),
+        );
       expect(
         sinceOpeningIndex(api, "prices"),
         `${where}: day-one price index`,
@@ -129,8 +122,13 @@ describe("thresholds follow the world's own prices and pay", () => {
         expect(
           near(
             row.thresholdMinor,
-            povertyThresholdMinor(row.size, row.children, row.eldestAge, 1) *
-              prices,
+            povertyThresholdMinor(
+              core,
+              row.size,
+              row.children,
+              row.eldestAge,
+              1,
+            ) * prices,
           ),
           `${where}: household ${row.householdId} line ${row.thresholdMinor} against base times ${prices}`,
         ).toBe(true);

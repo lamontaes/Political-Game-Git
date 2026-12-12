@@ -19,8 +19,9 @@
  * here end, they take the destination as their place (with their household,
  * or in a new one there when others stay), so the town's residents and voter
  * rolls no longer list them, and they are no longer simulated in town (the
- * same inactive tier as relatives who live elsewhere). The ACS rates check a
- * year's totals against the simulation, never set them.
+ * same inactive tier as relatives who live elsewhere). No published rate sets
+ * how many leave: the world's own base rule by age (world-base-rates.ts) and
+ * the tier's own rate for each state set how fast pulls build.
  *
  * Every life is simulated (owner, Nov 1, 2026: "EVERY. LIFE. IS. SIMULATED.
  * ... THIS IS LOW INTENSITY STUFF."): a relative or acquaintance who lives
@@ -41,7 +42,6 @@ import {
   corePlaceByJurisdictionId,
   coreStateJurisdiction,
 } from "../place-lookup";
-import moverRates from "../../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 import rows from "../data/moves/parameters.json" with { type: "json" };
 import { decisionFromScores, scoreOffers } from "../choice";
 import {
@@ -60,6 +60,12 @@ import {
   placeLeavingConditions,
 } from "./counted-moves";
 import { webReach } from "../outcome-web-reach";
+import {
+  type MovingAgeBand,
+  movingBandOf,
+  movingRateAt,
+  movingRateOfBand,
+} from "../world-base-rates";
 import { type Subject } from "../laws-in-force";
 import { registerModule } from "../state";
 import { isDemoted } from "../counted-groups";
@@ -95,18 +101,7 @@ const ELSEWHERE_STOPGAP = "SG-LIVES-elsewhere-not-into-town";
 const OWNER_STOPGAP = "SG-P15-moves-owners-stay";
 const TAX_STOPGAP = "SG-WEB-moves-full-tax-pull";
 
-type Rates = Readonly<Record<string, number>>;
-const RATES = moverRates as unknown as {
-  ageBands: readonly string[];
-  national: { departurePerYearByAge: Rates; withinCountyPerYearByAge: Rates };
-  places: Readonly<
-    Record<
-      string,
-      { departurePerYearByAge: Rates; withinCountyPerYearByAge?: Rates }
-    >
-  >;
-};
-/** Where no country tier runs (a world without the economy), the ACS rate stands in for its leaving rate. */
+/** Where no country tier runs (a world without the economy), the world's base rule by age stands in for the tier's leaving rate. */
 const NO_TIER_STOPGAP = "SG-LIVES-moves-no-tier-rate";
 
 /** The causes an event adds to the pull, by event kind. */
@@ -199,64 +194,34 @@ function ageOf(api: CoreAPI, person: Readonly<PersonState>): number {
   return ageOnDate(person.birthDate, api.state.date);
 }
 
-/** The ACS age band a person is in, or none below the youngest. */
-function bandOf(api: CoreAPI, person: Readonly<PersonState>): string | null {
-  return bandFor(ageOf(api, person));
-}
-
-/** The ACS age band an age is in, or none below the youngest. */
-function bandFor(age: number): string | null {
-  for (const band of RATES.ageBands) {
-    const [low, high] = band.replace("+", "-").split("-");
-    if (age >= Number(low) && (!high || age <= Number(high))) return band;
-  }
-  return null;
-}
-
-/** The ACS rate of leaving the county for this person's age band and state. */
-function lifeStageRate(
+/** The moving age band a person is in, or none below the youngest. */
+function bandOf(
   api: CoreAPI,
   person: Readonly<PersonState>,
-  band: string,
-): number {
-  return rateOf(person.placeId, band) ?? api.parameter("zero");
-}
-
-/** The share of a place's state's people in an ACS age band who leave their county in a year, else the nation's. */
-function rateOf(placeId: string, band: string): number | undefined {
-  const state = placeStateKey(placeId);
-  const byAge = ((state && RATES.places[state]) || RATES.national)
-    .departurePerYearByAge;
-  return byAge[band];
+): MovingAgeBand | null {
+  return movingBandOf(ageOf(api, person));
 }
 
 /**
- * The state a place is in: a town's or county's state, or the state itself
- * for someone recorded only at their state's level. Cached by place id.
+ * The world's own yearly rate of leaving the county at an age
+ * (world-base-rates.ts: its base propensity times the age's weight), for the
+ * run of the years before the start (src/core2/past-moves.ts) and the voter
+ * rolls. The place does not move it here: before the economy runs nothing in
+ * the world has set one place apart from another; in play the country tier's
+ * own rate for the person's state stands in its place (stageRate).
  */
-/**
- * The life-stage rate for an age in a place (the rule the monthly pull reads
- * in play), for the run of the years before the start (src/core2/past-moves.ts).
- */
-export function departureRateFor(placeId: string, age: number): number {
-  const band = bandFor(age);
-  return (band && rateOf(placeId, band)) || 0;
+export function departureRateFor(_placeId: string, age: number): number {
+  return movingRateAt("leaving", age);
 }
 
 /**
- * The share of a place's state's people of an age who move to another home
- * inside their county in a year (ACS 2024, B07401 "Moved within same
- * county"), else the nation's: the rate of the moves before the start that
- * never leave the county (src/core2/past-moves.ts).
+ * The world's own yearly rate of moving to another home inside the county at
+ * an age (world-base-rates.ts): the rate of the moves before the start that
+ * never leave the county (src/core2/past-moves.ts) and of the voter rolls'
+ * moved-within lines.
  */
-export function withinCountyRateFor(placeId: string, age: number): number {
-  const band = bandFor(age);
-  if (!band) return 0;
-  const state = placeStateKey(placeId);
-  const byAge =
-    (state && RATES.places[state]?.withinCountyPerYearByAge) ||
-    RATES.national.withinCountyPerYearByAge;
-  return byAge[band] ?? 0;
+export function withinCountyRateFor(_placeId: string, age: number): number {
+  return movingRateAt("within", age);
 }
 
 interface Kin {
@@ -528,12 +493,12 @@ function weighedAs(
  * A person's yearly rate of leaving their county at their stage of life, by
  * the counted tier's one rule (counted-moves.ts countedLeavingRate) and the
  * records it read; where no country tier runs (a world without the economy)
- * the ACS rate for their age and state stands in (registered stopgap).
+ * the world's base rule for their age stands in (registered stopgap).
  */
 function stageRate(
   api: CoreAPI,
   person: Readonly<PersonState>,
-  band: string,
+  band: MovingAgeBand,
 ): { rate: number; reads: string[] } {
   const { wages, renter } = weighedAs(api, person);
   const tier = countedLeavingRate(
@@ -551,7 +516,7 @@ function stageRate(
   // stopgapId: SG-LIVES-moves-no-tier-rate
   api.stopgap(NO_TIER_STOPGAP);
   return {
-    rate: lifeStageRate(api, person, band) * m(api, "movesLifeStageScale"),
+    rate: movingRateOfBand("leaving", band) * m(api, "movesLifeStageScale"),
     reads: [],
   };
 }

@@ -8,7 +8,7 @@
  * live follows the family: an adult who never left the county they grew up in
  * has parents nearby, siblings stay near the parents unless they moved away,
  * and grown children stay near the household unless they moved away. Whether
- * someone moved away is their state's ACS rate of leaving the county at each
+ * someone moved away is the world's own rate of leaving the county at each
  * adult age, read against their own seeded line, as survival is.
  *
  * Opening generation decides who exists; no draw here decides what anyone does.
@@ -76,7 +76,7 @@ export interface OpeningKinOptions {
   townId: string;
   countyId?: string;
   stateId?: string;
-  /** The state's yearly rate of leaving the county, by ACS age band ("18-19" ... "75+"). */
+  /** The world's yearly rate of leaving the county, by moving age band ("18-19" ... "75+"; world-base-rates.ts). */
   departurePerYearByAge: Readonly<Record<string, number>>;
   name: KinNamer;
   /**

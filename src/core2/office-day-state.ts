@@ -42,6 +42,7 @@ import { PLATFORM_QUESTIONS, campaignParameter } from "./campaign-data";
 import { lineForPost } from "./budgets-treasury";
 import { outsideGovernment } from "./outside-governments";
 import { stableHash, pairKey } from "./kernel/ids";
+import { dollarsOfPayHours } from "./world-opening-scale";
 import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
 import {
   appointStatePost,
@@ -175,45 +176,57 @@ function stateWeek(stateKey: string): StateWeekRow {
   return row;
 }
 
-export interface PerDiemRow {
-  readonly dailyMinor: number;
-  readonly basis:
-    "session-day" | "calendar-day-in-session" | "none" | "vouchered";
+interface PerDiemPlace {
+  readonly dailyPayHours: number;
+  readonly basis: PerDiemRow["basis"];
   readonly tag: "SOURCED" | "ESTIMATED";
-  readonly spreadMinor: number;
-  readonly note: string;
+  readonly spreadPayHours: number;
   readonly source: string;
   readonly estimatedFrom?: string;
 }
 const PER_DIEM = perDiemRows as unknown as {
-  asOf: string;
   sources: Record<string, { url: string; title: string }>;
-  places: Record<string, PerDiemRow>;
+  places: Record<string, PerDiemPlace>;
 };
 
-/** A place's legislators' per diem, with where the figure comes from. */
+export interface PerDiemRow {
+  /** The day's allowance in this world's dollars, in cents. */
+  readonly dailyMinor: number;
+  readonly basis:
+    "session-day" | "calendar-day-in-session" | "none" | "vouchered";
+  readonly tag: "SOURCED" | "ESTIMATED";
+  readonly estimatedFrom?: string;
+  readonly citation: string;
+}
+
+/**
+ * A place's legislators' per diem: the rule its legislature pays by, and the
+ * allowance in hours of this world's own average pay at its opening (owner,
+ * Dec 7, 2026: "Every number comes from the world's own simulation").
+ */
 export function perDiemOf(
   stateKey: string,
-  worldSeed = "",
-): (PerDiemRow & { readonly citation: string }) | null {
+  world: { readonly seed: string; readonly startedAt: string },
+): PerDiemRow | null {
   const row = PER_DIEM.places[stateKey];
   if (!row) return null;
   const source = PER_DIEM.sources[row.source];
   // Seeded generation of an estimated place fact, never a decision or payout roll.
   const position =
-    parseInt(stableHash(`${worldSeed}|${stateKey}|per-diem`).slice(0, 8), 16) /
+    parseInt(stableHash(`${world.seed}|${stateKey}|per-diem`).slice(0, 8), 16) /
     0x1_0000_0000;
-  const dailyMinor =
+  const hours =
     row.tag === "ESTIMATED"
-      ? Math.max(
-          0,
-          Math.round(row.dailyMinor + (2 * position - 1) * row.spreadMinor),
-        )
-      : row.dailyMinor;
+      ? Math.max(0, row.dailyPayHours + (2 * position - 1) * row.spreadPayHours)
+      : row.dailyPayHours;
   return {
-    ...row,
-    dailyMinor,
-    citation: `${stateKey} legislator per diem: ${source?.title ?? row.source} (${source?.url ?? "no url"})`,
+    basis: row.basis,
+    tag: row.tag,
+    ...(row.estimatedFrom ? { estimatedFrom: row.estimatedFrom } : {}),
+    dailyMinor: Math.round(
+      dollarsOfPayHours(hours, world.seed, world.startedAt) * 100,
+    ),
+    citation: `${stateKey} legislator per diem: ${Math.round(hours * 100) / 100} hours of this world's average pay a day, paid by ${row.basis} (${source?.title ?? row.source}, ${source?.url ?? "no url"}, calibration only)`,
   };
 }
 
@@ -1398,7 +1411,7 @@ export function perDiemPaidTo(
 function payPerDiem(api: CoreAPI): Record<string, number> {
   const paidByLine: Record<string, number> = {};
   const stateKey = lawChain(api).stateKey;
-  const rate = perDiemOf(stateKey, api.state.seed);
+  const rate = perDiemOf(stateKey, api.state);
   if (!rate || rate.basis === "none" || rate.dailyMinor <= 0) return paidByLine;
   const today = api.state.date;
   const firstOfLast = `${addDays(makeIsoDate(today), -1).slice(0, 7)}-01`;

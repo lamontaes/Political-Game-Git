@@ -172,12 +172,12 @@
     "id": "SG-LIVES-moves-no-tier-rate",
     "kind": "partial-model",
     "file": "src/core2/modules/moves.ts",
-    "line": 610,
-    "whatItFakes": "In a world whose economy does not run (no country tier: unit-test worlds built without the economy, never the played world), a full person's rate of leaving at their stage of life is the ACS 2024 rate for their age and state times the world's movers factor, where the played world reads the tier's own rate (counted-moves.ts countedLeavingRate).",
+    "line": 516,
+    "whatItFakes": "Without the country tier (unit-test worlds built without the economy, never the played world), a full person's yearly rate of leaving is the world's base moving rule by age (world-base-rates.ts movingRateAt) times movesLifeStageScale, without the tier's push from pay and jobs or the wage and tenure weighing, where the played world reads the tier's own rate (counted-moves.ts countedLeavingRate).",
     "why": "The leaving rule reads the country tier's rate for the person's state and age; a world built without the economy has no tier, and the moves tests built that way would otherwise send nobody away.",
     "addedBy": "Pins family 29 (Nov 17)",
     "addedAt": "2026-11-17",
-    "replacement": "Build the moves tests on worlds with the economy (the tier) and delete the ACS fallback, or give the tier a light form that runs without the economy.",
+    "replacement": "Build the moves tests on worlds with the economy (the tier) and delete the no-tier fallback, or give the tier a light form that runs without the economy.",
     "status": "open"
   },
   {

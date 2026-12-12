@@ -1,8 +1,9 @@
 // @vitest-environment node
 /**
- * The moves between states fit once and are held once (country-tier design,
- * "What is deleted": the monthly re-fit of arrivals to the Census is replaced
- * by place constants fitted at the opening; flows then follow causes; the
+ * The moves between states are held once and follow causes (country-tier
+ * design, "What is deleted": the monthly re-fit of arrivals to the Census is
+ * gone; since Dec 9, 2026 nothing is fitted to a published count at the
+ * opening either: flows follow each state's own figures in this world; the
  * tier is the one holder of every state's people). A drawn place from all 56;
  * set GOLDEN_PATH_SEED to reproduce the draw.
  */
@@ -103,7 +104,7 @@ describe("the moves between states fit once", () => {
   const place = drawTaxedPlace();
   const where = `${place.name} (${place.key}), seed ${place.seed}`;
 
-  it("the moves engine holds no state count of its own and the tier's draw is fitted once: after 3 months and after 14", () => {
+  it("the moves engine holds no state count of its own: after 3 months and after 14", () => {
     const first = build(place.seed, place.key);
     const api = coreAPI(first);
     const tierPeople = () =>
@@ -114,8 +115,10 @@ describe("the moves between states fit once", () => {
         ]),
       );
     monthsOn(first, 3);
-    const draw = new Map(allCountryStates(api).map((st) => [st.usps, st.draw]));
-    expect(draw.size, `${where}: states held`).toBeGreaterThan(50);
+    expect(
+      allCountryStates(api).length,
+      `${where}: states held`,
+    ).toBeGreaterThan(50);
     for (const months of [0, 11]) {
       monthsOn(first, months);
       // The people the moves engine reads are the tier's, as of its month's start.
@@ -128,8 +131,6 @@ describe("the moves between states fit once", () => {
         ).toBeLessThan(0.01);
       }
     }
-    for (const st of allCountryStates(api))
-      expect(st.draw, `${where}: ${st.usps} draw`).toBe(draw.get(st.usps));
   }, 900_000);
 
   it("a state that ends its income tax is no longer pulled back to the survey: its people differ from the twin's, and the pull toward it is stronger", () => {

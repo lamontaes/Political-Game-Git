@@ -1,10 +1,10 @@
 /**
  * Every move before the start (gap sheet, Nov 12, 2026, row 16): an adult
  * opened in a played world drawn from all 56 has a move to another home
- * inside their county at the ACS rate for their age and state, and can have
+ * inside their county at the world's own rate for their age, and can have
  * several; the move into the county stays one record, and no life tells one
  * move twice. Prints the town's share that moved within the county in the
- * year before the start beside the ACS share for the same people's ages.
+ * year before the start beside the world's share for the same people's ages.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -74,11 +74,11 @@ it(`a past holds moves inside the county, in ${where}`, () => {
     }
   }
   process.stdout.write(
-    `moves inside the county in ${where}: ${any} of ${adults.length} adults have one, ${several} have two or more; in the year before the start ${lastYear} moved against ${expected.toFixed(1)} by the ACS rate for their ages.\n`,
+    `moves inside the county in ${where}: ${any} of ${adults.length} adults have one, ${several} have two or more; in the year before the start ${lastYear} moved against ${expected.toFixed(1)} by the world's own rate for their ages.\n`,
   );
   expect(any, `someone moved inside the county, ${where}`).toBeGreaterThan(0);
   expect(several, `someone moved more than once, ${where}`).toBeGreaterThan(0);
-  // The year before: within three standard deviations of the ACS count.
+  // The year before: within three standard deviations of the world's own count.
   const sd = Math.sqrt(expected);
   expect(Math.abs(lastYear - expected), where).toBeLessThanOrEqual(3 * sd + 1);
 }, 1_800_000);

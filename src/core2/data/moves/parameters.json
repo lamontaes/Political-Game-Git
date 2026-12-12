@@ -2,12 +2,12 @@
   "movesLifeStageScale": {
     "value": 1,
     "tag": "TUNABLE",
-    "citation": "Scales a full person's rate of leaving at their stage of life (the counted tier's rule for their state, age, pay and tenure: counted-moves.ts countedLeavingRate) into their monthly pull to leave. Nothing scales a town back to a published rate: a full person's pushes (what their home costs, a hardship's stress, kin moving away) and holds (a home owned, children, kin, a job, their temperament) set how far they sit from it. At 1 a drawn town's departures land near the ACS 2024 rate for its adults' ages and state (src/core2/moves.test.ts reports the comparison), because the pushes about offset the holds; the counted households, which carry only the owner and children holds, read their own fitted scale (countedMovesUnheldScale).",
+    "citation": "Scales a full person's rate of leaving at their stage of life (the counted tier's rule for their state, age, pay and tenure: counted-moves.ts countedLeavingRate) into their monthly pull to leave. Nothing scales a town back to a published rate: a full person's pushes (what their home costs, a hardship's stress, kin moving away) and holds (a home owned, children, kin, a job, their temperament) set how far they sit from it. At 1 a drawn town's departures land near the world's own rate for its adults' ages (world-base-rates.ts; scripts/core2-year/moves-rate-check.ts reports the comparison), because the pushes about offset the holds; the counted households, which carry only the owner and children holds, read their own fitted scale (countedMovesUnheldScale).",
     "spread": {
       "low": 0.5,
       "high": 3,
-      "unit": "multiple of the ACS departure rate",
-      "citation": "Checked range, not a measure: the year run (scripts/research/core-parameters-year.ts) reports a town's departures against the ACS 2024 rate for its adults' ages and state (data/research/migration/mover-rates-acs-2024.json)."
+      "unit": "multiple of the world's own leaving rate",
+      "citation": "Checked range, not a measure: the year run (scripts/research/core-parameters-year.ts) reports a town's departures against the world's own leaving rate for its adults' ages (world-base-rates.ts)."
     },
     "stopgapId": "SG-P15-moves-weights"
   },
@@ -184,7 +184,7 @@
   "movesUnemploymentGapWeight": {
     "value": 0.043,
     "tag": "ESTIMATED",
-    "citation": "How much each point of the region's unemployment above the nation's, beyond the gap it opened with, speeds everyone's pull to leave (and each point below slows it), as a share of the rate on the log scale. Net out-migration of about 0.25% of the population a year per point of relative unemployment (Blanchard and Katz 1992, BPEA; the regional engine's regionalMigrationPerUnemploymentPoint) over adults' county departure rate of about 5.8% a year (ACS 2024, data/research/migration/mover-rates-acs-2024.json): 0.25 / 5.8 = 0.043.",
+    "citation": "How much each point of the region's unemployment above the nation's, beyond the gap it opened with, speeds everyone's pull to leave (and each point below slows it), as a share of the rate on the log scale. Net out-migration of about 0.25% of the population a year per point of relative unemployment (Blanchard and Katz 1992, BPEA; the regional engine's regionalMigrationPerUnemploymentPoint) over adults' county departure rate of about 5.8% a year (ACS 2024 one-year B07401, computed once offline as the scale this strength is read on): 0.25 / 5.8 = 0.043.",
     "estimatedFrom": "Blanchard and Katz 1992; Dao, Furceri and Loungani 2017 put the migration response at a quarter to a half of a local shock; spread 0.02 to 0.09",
     "spread": {
       "low": 0.02,
@@ -217,5 +217,207 @@
       "citation": "Checked range, not a measure: from half a year to two years of savings drawn down."
     },
     "stopgapId": "SG-P15-moves-weights"
+  },
+  "movesLeavingPeakPerYear": {
+    "value": 0.146,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "The world's base propensity to leave one's county in a year at the age most likely to (the leaving age weight of one): world-base-rates.ts movingRateAt multiplies it by the age's weight. It is the rate before anything in the world moves it: the country tier's push from each state's own pay, prices and work against everywhere else (country-model.ts flowsOf), a region's work against its state's (movesUnemploymentGapWeight) and each person's ties and pushes (moves.ts) set where any place and person sits. Calibrated, not copied: set so that a world's national totals land near the published ACS 2024 national rate of moving to another county at ages 18 and 19 (B07401, 14.6%), which is a check a run is compared against, never a value a place shows.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "Set Dec 9, 2026 when the per-state ACS mover table was deleted (owner, Dec 7: no real figures in the game); not yet fitted across drawn worlds' national totals."
+    }
+  },
+  "movesWithinPeakPerYear": {
+    "value": 0.127,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "The world's base propensity to move to another home inside one's county in a year at the age most likely to (the within-county age weight of one): world-base-rates.ts movingRateAt multiplies it by the age's weight. The past's moves pass (past-moves.ts), the opening's years in place (opening-tenure.ts) and the voter rolls' moved-within lines read it. Calibrated, not copied: set so that a world's totals land near the published ACS 2024 national rate of moving within the same county at ages 20 to 24 (B07401, 12.7%), a check a run is compared against, never a value a place shows.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "Set Dec 9, 2026 when the per-state ACS mover table was deleted (owner, Dec 7: no real figures in the game); not yet fitted across drawn worlds' national totals."
+    }
+  },
+  "movesLeavingAgeWeight18To19": {
+    "value": 1.0,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 18 to 19 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight20To24": {
+    "value": 0.854,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 20 to 24 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight25To29": {
+    "value": 0.75,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 25 to 29 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight30To34": {
+    "value": 0.511,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 30 to 34 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight35To39": {
+    "value": 0.383,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 35 to 39 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight40To44": {
+    "value": 0.29,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 40 to 44 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight45To49": {
+    "value": 0.236,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 45 to 49 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight50To54": {
+    "value": 0.219,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 50 to 54 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight55To59": {
+    "value": 0.208,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 55 to 59 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight60To64": {
+    "value": 0.192,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 60 to 64 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight65To69": {
+    "value": 0.165,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 65 to 69 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight70To74": {
+    "value": 0.145,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 70 to 74 moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesLeavingAgeWeight75Plus": {
+    "value": 0.161,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 75 and over moves a person to leave their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesLeavingPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight18To19": {
+    "value": 0.594,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 18 to 19 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight20To24": {
+    "value": 1.0,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 20 to 24 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight25To29": {
+    "value": 0.949,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 25 to 29 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight30To34": {
+    "value": 0.719,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 30 to 34 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight35To39": {
+    "value": 0.541,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 35 to 39 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight40To44": {
+    "value": 0.425,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 40 to 44 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight45To49": {
+    "value": 0.354,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 45 to 49 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight50To54": {
+    "value": 0.304,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 50 to 54 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight55To59": {
+    "value": 0.272,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 55 to 59 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight60To64": {
+    "value": 0.249,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 60 to 64 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight65To69": {
+    "value": 0.216,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 65 to 69 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight70To74": {
+    "value": 0.194,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 70 to 74 moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
+  },
+  "movesWithinAgeWeight75Plus": {
+    "value": 0.258,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How strongly being 75 and over moves a person to move to another home inside their county in a year, against the age most likely to (one): the age shape of moving, a relationship and not a rate. world-base-rates.ts movingRateAt multiplies the world's base propensity (movesWithinPeakPerYear) by it.",
+    "estimatedFrom": "Computed once offline from the national columns of ACS 2024 one-year table B07401 (Geographical Mobility in the Past Year by Age for Residence 1 Year Ago, 50 states and D.C. pooled; https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b07401.dat), as a shape only: each band's movers over the band's people, divided by the peak band's. No state's or place's own figures are kept; the level is the world's (world-base-rates.ts)."
   }
 }

@@ -23,6 +23,7 @@ import {
   BOARD,
 } from "../../../src/core2/central-bank-board";
 import { medianTransactionBalance } from "../../../src/core2/starting-cash";
+import { dollarsOfPayHours } from "../../../src/core2/world-opening-scale";
 import { parameter } from "../../../src/core2/parameters";
 import type { CoreInput, CoreModule, Source } from "../../../src/core2/types";
 import { allCountryStates } from "../../../src/core2/macro-reads";
@@ -352,10 +353,10 @@ describe("the board", () => {
     const board = generateBoard({ seed, startedAt: "2021-01-01" }, p);
     expect(board.people).toHaveLength(19);
     const expected = Math.round(
-      medianTransactionBalance(BOARD.memberPay.annualDollars, {
-        seed,
-        startedAt: "2021-01-01",
-      }) * 100,
+      medianTransactionBalance(
+        dollarsOfPayHours(BOARD.memberPay.annualPayHours, seed, "2021-01-01"),
+        { seed, startedAt: "2021-01-01" },
+      ) * 100,
     );
     for (const person of board.people)
       expect(person.liquidMinor, `${person.id} (seed ${seed})`).toBe(expected);

@@ -1,10 +1,13 @@
 /**
- * The country tier's day one, from the figures the repository already holds: each state's people,
- * jobs by sector and surveyed moves. A state's budget is its own taxes on its own pay
+ * The country tier's day one, from the figures the repository already holds: each state's people
+ * and jobs by sector. A state's budget is its own taxes on its own pay
  * (`budget-world-base.ts`). The share out of work, pay and prices are the
  * world's own opening figures (the regional rows, already moved by the world's draw), passed in.
+ * How many leave a state starts from the world's own moving rule by age (world-base-rates.ts),
+ * alike in every state; the tier's own push from each state's pay, prices and work against
+ * everywhere else (country-model.ts) sets how far each state's leaving sits from it, from the
+ * first month.
  */
-import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 import {
   COUNTRY_SECTORS,
   type CountryOpening,
@@ -15,26 +18,15 @@ import type { MacroParameter } from "./macro-model";
 import { worldStateAndLocalSpendingPerResident } from "./budgets-reads";
 import type { LawInForceAnswer } from "./laws-in-force";
 import { REGIONS, REGION_STATES } from "./regional-model";
+import { type MovingAgeBand, movingRateOfBand } from "./world-base-rates";
 
-/** The survey's age bands that make up each of the tier's four. */
-const MOVE_BANDS = [
+/** The moving rule's age bands that make up each of the tier's four. */
+const MOVE_BANDS: readonly (readonly MovingAgeBand[])[] = [
   ["18-19", "20-24", "25-29"],
   ["30-34", "35-39", "40-44"],
   ["45-49", "50-54", "55-59", "60-64"],
   ["65-69", "70-74", "75+"],
-] as const;
-
-interface MoverPlace {
-  departurePerYearByAge: Record<string, number>;
-  /** Newcomers from another county, state or abroad, for each resident. */
-  arrivalsPerResidentPerYear: number;
-  abroadPerResidentPerYear: number;
-}
-type MoverLines = Partial<MoverPlace>;
-const MOVERS = moverRates as unknown as {
-  national: MoverPlace;
-  places: Record<string, MoverLines>;
-};
+];
 
 /** What a state's figures were at the world's opening month, by state FIPS. */
 export interface StateOpeningFigures {
@@ -60,6 +52,16 @@ export function countryOpening(
 ): CountryOpening {
   const hundred = p("macroHundred");
   const interstate = p("countryInterstateShareOfMoves");
+  // The share of each of the tier's bands that leaves for another state in a year: the world's
+  // own rate of leaving the county at the band's ages, the part that leaves the state. The same
+  // in every state at the opening; the tier's push from each state's own figures moves it.
+  const leaveYear = MOVE_BANDS.map(
+    (ages) =>
+      (ages.reduce((sum, age) => sum + movingRateOfBand("leaving", age), 0) /
+        ages.length) *
+      interstate,
+  );
+  const abroadYear = p("countryAbroadArrivalsPerResidentYear");
   // The nation's payroll jobs over its people: the workers a resident's taxes are paid on.
   const nationPeople = Object.values(REGION_STATES).reduce(
     (sum, state) => sum + state.population,
@@ -100,8 +102,6 @@ export function countryOpening(
           propertyTaxPercent: read("property-tax").value,
         },
       );
-      // A place the survey gives no line for takes the nation's.
-      const movers = { ...MOVERS.national, ...MOVERS.places[key] };
       return {
         key,
         fips,
@@ -112,27 +112,8 @@ export function countryOpening(
         priceLevel: own.priceLevelPct / hundred,
         mix,
         budgetYear: perHead * state.population,
-        leaveYear: MOVE_BANDS.map(
-          (ages) =>
-            (ages.reduce(
-              (sum, age) =>
-                sum +
-                (movers.departurePerYearByAge[age] ??
-                  MOVERS.national.departurePerYearByAge[age]!),
-              0,
-            ) /
-              ages.length) *
-            interstate,
-        ),
-        // Arrivals from other states only: those from abroad are a flow into the nation.
-        arrivalsYear:
-          Math.max(
-            0,
-            movers.arrivalsPerResidentPerYear - movers.abroadPerResidentPerYear,
-          ) *
-          interstate *
-          state.population,
-        abroadYear: movers.abroadPerResidentPerYear,
+        leaveYear,
+        abroadYear,
       };
     },
   );

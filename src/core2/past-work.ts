@@ -24,10 +24,8 @@
  * (`pastWorkFor`), read against the openings the full people left.
  */
 import { addDays, ageOnDate, daysBetween, makeIsoDate } from "./kernel/dates";
-import veterans from "./data/past/veterans-acs-2024.json" with { type: "json" };
 import { profileFor } from "./trait-decisions";
 import { countedHeadcountOf } from "./counted-job-heads";
-import { placeStateKey } from "./place-map";
 import { SeededRng } from "./kernel/rng";
 import {
   kindergartenYear,
@@ -56,6 +54,8 @@ import { openingWorkStatus } from "./modules/jobs";
 import { registerWorldMapPart } from "./snapshot";
 import { stopgap } from "./stopgaps";
 import { dollarsOfPayHours } from "./world-opening-scale";
+import { centuryMonths, MACRO_PARAMETERS } from "./macro-model";
+import { parameter } from "./parameters";
 import { coreAPI } from "./state";
 import type {
   CoreAPI,
@@ -69,6 +69,7 @@ import {
   PAST_WORK_SPELL,
   findPerQuarter,
   layoffPerQuarter,
+  pastParameter,
   quitPerQuarter,
   workAgeFactor,
   workLeans,
@@ -319,38 +320,114 @@ export function schoolingEndsOf(
     ),
   );
 }
-const VETERANS = veterans as unknown as {
-  ageBands: string[];
-  national: { shareByAge: Record<string, Record<string, number>> };
-  places: Record<
-    string,
-    { shareByAge: Record<string, Record<string, number>> }
-  >;
-};
+/** The world's unemployment in each year of its own century, and the century's mean (percent). */
+interface CenturyUnemployment {
+  readonly firstYear: number;
+  readonly byYear: readonly number[];
+  readonly mean: number;
+}
+const centuryUnemployment = new Map<string, CenturyUnemployment>();
 
-/** The share of civilians of a sex and age in a place's state who are veterans (ACS 2024, B21001), else the nation's. */
-export function veteranShare(
-  placeId: string,
-  sex: string,
-  age: number,
+function unemploymentOfCentury(
+  world: Pick<CoreState, "seed" | "startedAt">,
+): CenturyUnemployment {
+  const key = `${world.seed}|${world.startedAt}`;
+  let kept = centuryUnemployment.get(key);
+  if (!kept) {
+    // The macro tables first, then the core's own (the lookup the world's opening scale makes).
+    const p = (name: string) =>
+      MACRO_PARAMETERS[name]?.value ?? parameter(name);
+    const months = centuryMonths(world.startedAt, world.seed, p);
+    const sums = new Map<number, { sum: number; n: number }>();
+    let total = 0;
+    for (const month of months) {
+      const year = Number(month.month.slice(0, 4));
+      const at = sums.get(year) ?? { sum: 0, n: 0 };
+      at.sum += month.unemploymentPct;
+      at.n += 1;
+      sums.set(year, at);
+      total += month.unemploymentPct;
+    }
+    const years = [...sums.keys()].sort((a, b) => a - b);
+    kept = {
+      firstYear: years[0]!,
+      byYear: years.map((year) => sums.get(year)!.sum / sums.get(year)!.n),
+      mean: total / months.length,
+    };
+    centuryUnemployment.set(key, kept);
+  }
+  return kept;
+}
+
+/**
+ * The pull toward enlisting of someone of a sex who comes of age when the
+ * world's unemployment stands at `unemploymentPct` against its century's
+ * mean: the sex's own strength, raised as jobs grow scarce (studies of
+ * enlistment supply: enlistments rise with civilian unemployment). A
+ * strength their own seeded line is read against, never a share of anyone.
+ */
+export function enlistmentPull(
+  sex: "female" | "male",
+  unemploymentPct: number,
+  meanUnemploymentPct: number,
 ): number {
-  const band = VETERANS.ageBands.find((row) => {
-    const [low, high] = row.replace("+", "-").split("-");
-    return age >= Number(low) && (!high || age <= Number(high));
-  });
-  if (!band) return 0;
-  const state = placeStateKey(placeId);
-  const byAge =
-    (state && VETERANS.places[state]?.shareByAge[sex]) ||
-    VETERANS.national.shareByAge[sex];
-  return byAge?.[band] ?? 0;
+  const base = pastParameter(
+    null,
+    sex === "male" ? "pastEnlistmentPullMale" : "pastEnlistmentPullFemale",
+  );
+  if (!(unemploymentPct > 0) || !(meanUnemploymentPct > 0)) return base;
+  return (
+    base *
+    (unemploymentPct / meanUnemploymentPct) **
+      pastParameter(null, "pastEnlistmentUnemploymentElasticity")
+  );
+}
+
+/**
+ * The pull toward enlisting of someone of this sex born on this day, from the
+ * world's own century: its unemployment in the year they reach the enlistment
+ * age (the century's first year for anyone who came of age before it began),
+ * against the century's mean. Zero for someone who could not have enlisted
+ * and served a year before the start, since the start's people are civilians.
+ */
+export function worldEnlistmentPull(
+  world: Pick<CoreState, "seed" | "startedAt">,
+  sex: string,
+  birthDate: string,
+): number {
+  if (sex !== "female" && sex !== "male") return 0;
+  const age = pastParameter(null, "pastEnlistmentAge");
+  const year = parameter("daysPerMeanYear");
+  // Of age, and a year served, by the day before the start.
+  const comesOfAge = addDays(makeIsoDate(birthDate), Math.round(age * year));
+  if (
+    addDays(comesOfAge, Math.round(year)) >
+    addDays(makeIsoDate(world.startedAt), -1)
+  )
+    return 0;
+  const century = unemploymentOfCentury(world);
+  const index = Math.min(
+    century.byYear.length - 1,
+    Math.max(0, Number(comesOfAge.slice(0, 4)) - century.firstYear),
+  );
+  return enlistmentPull(sex, century.byYear[index]!, century.mean);
+}
+
+/** The share of a cohort of this sex and birth day who served, made by the world's own century (the chance a seeded line falls under its pull). */
+export function worldVeteranShare(
+  world: Pick<CoreState, "seed" | "startedAt">,
+  sex: string,
+  birthDate: string,
+): number {
+  return 1 - Math.exp(-worldEnlistmentPull(world, sex, birthDate));
 }
 
 /**
  * Whether a person was generated as one who served before the start: the
- * share of civilians their sex and age in their state who are veterans (ACS
- * 2024, B21001) against their own seeded line. Seeded generation of who
- * existed, read the same way for a named person and a counted member.
+ * world's pull to enlist in the year they came of age (`worldEnlistmentPull`,
+ * read from the world's own unemployment that year) against their own seeded
+ * line. Seeded generation of who existed, read the same way for a named
+ * person and a counted member.
  */
 export function servedAtGeneration(
   core: Pick<CoreState, "seed" | "startedAt">,
@@ -361,28 +438,27 @@ export function servedAtGeneration(
     readonly looks?: Readonly<Record<string, string>>;
   },
 ): boolean {
-  const sex = person.looks?.gender;
-  if (sex !== "female" && sex !== "male") return false;
-  const age = ageOnDate(
-    makeIsoDate(person.birthDate),
-    makeIsoDate(core.startedAt),
+  const pull = worldEnlistmentPull(
+    core,
+    String(person.looks?.gender),
+    person.birthDate,
   );
-  const share = veteranShare(person.placeId, sex, age);
-  // The pull of the share against the person's own seeded line: who served
-  // is generated with who existed, as the past's other passes make it.
+  if (!(pull > 0)) return false;
+  // The pull against the person's own seeded line: who served is generated
+  // with who existed, as the past's other passes make it.
   const line = -Math.log(
     1 - new SeededRng(core.seed).fork(`past-service:${person.id}`).next(),
   );
-  return -Math.log(1 - share) >= line;
+  return pull >= line;
 }
 
 /**
  * A person's service before the start (gap sheet, Nov 12, 2026, row 4), if
- * they served: the share of civilians their sex and age in their state who
- * are veterans (ACS 2024, B21001), against their own seeded line, says
- * whether; they enlisted the day their schooling ended and served a first
- * term (`pastServiceYears`), discharged before the start, since the share
- * counts civilians. Seeded generation of who existed; no roll decides what
+ * they served: the world's pull to enlist in the year they came of age,
+ * against their own seeded line, says whether (`servedAtGeneration`); they
+ * enlisted the day their schooling ended and served a first term
+ * (`pastServiceYears`), discharged before the start, since the start's
+ * people are civilians. Seeded generation of who existed; no roll decides what
  * anyone does. The work pass starts their first civilian job after it.
  */
 export function serviceOf(

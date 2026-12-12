@@ -5,8 +5,8 @@
  * parent living outside it, else a recorded birthplace outside it. When they
  * came is run by the moves engine's own rule, a year at a step: from the
  * year they were grown, their pull to leave where they were builds by the
- * share of people their age in their state who leave a county in a year
- * (ACS 2024, the moves engine's own rate, handed in by the people engine),
+ * world's own share of people their age who leave a county in a year
+ * (the moves engine's own rate, world-base-rates.ts, handed in by the people engine),
  * held back while
  * they have children at home, and they move on the day it reaches one whole
  * move (`movesStayPull`). Someone whose pull would not reach it before the
@@ -78,7 +78,7 @@ function tenureScaleIn(core: CoreState, on: IsoDate) {
   );
 }
 
-/** The moves engine's life-stage rate: the share of people of an age in a place's state who leave their county in a year (src/core2/modules/moves.ts `departureRateFor`). */
+/** The moves engine's life-stage rate: the world's share of people of an age who leave their county in a year (src/core2/modules/moves.ts `departureRateFor`). */
 export type DepartureRate = (placeId: string, age: number) => number;
 
 /**
@@ -312,7 +312,7 @@ function moveRecords(
         tag: "ESTIMATED",
         asOf: core.date,
         citation:
-          "The moves engine's life-stage rate (ACS 2024 county leaving by age and state, data/research/migration/mover-rates-acs-2024.json), held back by children at home (movesChildrenHold), to one whole move (movesStayPull).",
+          "The moves engine's life-stage rate (the world's own rate of leaving the county by age: world-base-rates.ts, movesLeavingPeakPerYear and the leaving age weights), held back by children at home (movesChildrenHold), to one whole move (movesStayPull).",
         estimatedFrom:
           "Whether they came from the person's family and birthplace records; when, from the yearly run of that pull from the year they were grown.",
       },
@@ -466,9 +466,9 @@ function cameOnce(
 /**
  * The moves to another home inside the county before the start (gap sheet,
  * Nov 12, 2026, row 16: a past held at most one move). Each year from the
- * year they were grown, the share of people their age in their state who
- * moved within their county that year (ACS 2024, B07401, the moves engine's
- * `withinCountyRateFor`) builds a pull against their own seeded line; a pull
+ * year they were grown, the world's own share of people their age who move
+ * within their county in a year (the moves engine's `withinCountyRateFor`,
+ * world-base-rates.ts) builds a pull against their own seeded line; a pull
  * that reaches it is a move on the day it does, and a new line begins. The county is
  * the one they lived in that year: their origin's before they came, the
  * town's after (`arrived`). Seeded generation of what happened before the
@@ -504,6 +504,7 @@ function withinRecords(
     let count = 0;
     let line = lineOf(count);
     const grainedYears = new Set<string>();
+    const movedOn = new Set<string>();
     let pull = 0;
     for (let age = grown; ; age += 1) {
       const from = addDays(born, Math.round(age * daysPerYear));
@@ -533,6 +534,10 @@ function withinRecords(
           if (grainedYears.has(date.slice(0, 4))) continue;
           grainedYears.add(date.slice(0, 4));
         }
+        // A day holds one move: a seeded line short enough that the next
+        // move would land on the day of the last one is that same move.
+        if (movedOn.has(date)) continue;
+        movedOn.add(date);
         // The county is the one they lived in on the move's own day: a year
         // counted from a birthday by mean years can start a day before an
         // arrival told on that birthday, and a move after they came is in
@@ -572,7 +577,7 @@ function withinRecords(
             tag: "ESTIMATED",
             asOf: core.date,
             citation:
-              "ACS 2024 B07401, moved within the same county by age and state (data/research/migration/mover-rates-acs-2024.json, withinCountyPerYearByAge).",
+              "The world's own rate of moving to another home inside the county by age (world-base-rates.ts, movesWithinPeakPerYear and the within-county age weights).",
             estimatedFrom:
               "The person's own seeded line against that yearly share, from the year they were grown, in the county they lived in that year.",
           },

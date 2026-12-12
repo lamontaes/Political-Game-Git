@@ -26,7 +26,11 @@ import { retellingsOf, SPEECH_HEARD } from "../../src/core2/modules/speech";
 import { PAST_MODULE_ID } from "../../src/core2/past-module";
 import type { EntityId } from "../../src/core2/kernel/brands";
 import type { PersonState } from "../../src/core2/types";
-import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
+import {
+  type MovingAgeBand,
+  movingBandOf,
+  movingRateOfBand,
+} from "../../src/core2/world-base-rates";
 import pew from "../../data/research/core/pew-2006-family-contact.json" with { type: "json" };
 import laws from "../../data/research/core/state-law-adoption-dates-2025.json" with { type: "json" };
 import cps from "../../data/research/core/cps-asec-2023-mobility.json" with { type: "json" };
@@ -66,7 +70,7 @@ interface Start {
   kin: number;
   job: boolean;
   tier: string;
-  band: string;
+  band: MovingAgeBand;
   state: string;
 }
 const start = new Map<string, Start>();
@@ -75,11 +79,7 @@ for (const person of core.people.values()) {
   if (!inTown(person) || !isAdult(person, opening)) continue;
   const holds = holdsOf(api, person);
   const age = ageOnDate(person.birthDate, opening);
-  const band =
-    moverRates.ageBands.find((row) => {
-      const [low, high] = row.replace("+", "-").split("-");
-      return age >= Number(low) && (!high || age <= Number(high));
-    }) ?? "75+";
+  const band = movingBandOf(age) ?? "75+";
   start.set(person.id, {
     owner: holds.owner! > 0,
     children: holds.children! > 0,
@@ -266,24 +266,18 @@ console.log(
   `  ${crimes.filter((row) => row.offered).length} offered by ${offerers.size} people (${pct(offerers.size, adultsAtEnd)} of ${adultsAtEnd} adults), ${crimes.filter((row) => row.taken).length} taken${crimes[0] ? ` (e.g. ${crimes[0].id})` : ""}`,
 );
 
-// 6. Moves: departures against the ACS rate, holds as rate ratios, causes.
+// 6. Moves: departures against the world's own rate by age, holds as rate ratios, causes.
 const departures = departuresSeen(core).filter(
   (row) => row.fromPlaceId === world.placeId,
 );
 const left = new Map<string, string>();
 for (const row of departures)
   for (const id of row.withIds) if (start.has(id)) left.set(id, row.id);
-const rates = moverRates as unknown as {
-  national: { departurePerYearByAge: Record<string, number> };
-  places: Record<string, { departurePerYearByAge: Record<string, number> }>;
-};
 let expected = 0;
 for (const row of start.values())
-  expected += (rates.places[row.state] ?? rates.national).departurePerYearByAge[
-    row.band
-  ]!;
+  expected += movingRateOfBand("leaving", row.band);
 console.log(
-  `\nmovesLifeStageScale ${moveRows.movesLifeStageScale.value}: ${start.size} adults in town on day one; ACS 2024 rates for their ages and state give ${fixed(expected, 1)} leavers a year (${pct(expected, start.size)}); ${left.size} left (${pct(left.size, start.size)}) in ${departures.length} departures${departures[0] ? ` (e.g. ${departures[0].id})` : ""}`,
+  `\nmovesLifeStageScale ${moveRows.movesLifeStageScale.value}: ${start.size} adults in town on day one; the world's own rates for their ages give ${fixed(expected, 1)} leavers a year (${pct(expected, start.size)}); ${left.size} left (${pct(left.size, start.size)}) in ${departures.length} departures${departures[0] ? ` (e.g. ${departures[0].id})` : ""}`,
 );
 const ratio = (flag: (row: Start) => boolean) => {
   const rows = [...start.entries()];

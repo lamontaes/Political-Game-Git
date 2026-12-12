@@ -13,7 +13,7 @@ source: added with npm run pool -- add
 claimed-at: 2026-10-17T16:03:57.373Z
 ---
 
-**What.** `src/core2/modules/official-pay.ts` imported `OFFICE_PAY_META` from the old engine's `src/simulation/office-pay.generated.ts` to cite each sourced salary. Those 122 citations are the facts in `data/source/official-office-pay/facts.json` word for word, so the module now reads that file and imports nothing from `src/simulation`.
+**What.** `src/core2/modules/official-pay.ts` imported `OFFICE_PAY_META` from the old engine's `src/simulation/office-pay.generated.ts` to cite each sourced salary. Those 122 citations are the facts in `src/core2/data/offices/salary.json` word for word, so the module now reads that file and imports nothing from `src/simulation`.
 
 **Rules.** Replace, never layer: the module keeps one source of the citations. The old engine's own reader (`src/simulation/office-pay.ts`) keeps the generated file until the old engine is deleted (core-delete-old-engine).
 

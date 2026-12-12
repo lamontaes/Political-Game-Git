@@ -51,6 +51,118 @@
       "tag": "TUNABLE",
       "source": "When a bill that passed reaches the executive's desk: the next working morning, 9:00 a.m., when the clerk's transmittal is read. The office's own signing deadline (the legislature engine) is unchanged.",
       "spread": [480, 720]
+    },
+    "councilSeatWeeklyHoursAtTenThousand": {
+      "value": 7.4,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How many hours a week a council or township board seat takes in a place of 10,000 people. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "hours a week",
+      "spread": [5, 10]
+    },
+    "councilSeatHoursPopulationElasticity": {
+      "value": 0.37,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How much a council seat's hours rise with the place's people: hours move with population to this power (3 hours a week near 1,000 people, about 30 near 500,000). Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "exponent",
+      "spread": [0.3, 0.45]
+    },
+    "councilSeatPayShareAtTenThousand": {
+      "value": 0.295,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "What an hour of a council seat's work pays against the world's average hourly pay, in a place of 10,000 people (small places pay a stipend, not a wage). Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "share of average hourly pay",
+      "spread": [0.2, 0.4]
+    },
+    "councilSeatPayPopulationElasticity": {
+      "value": 0.205,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How much a council seat's pay per hour rises with the place's people, as a power of population. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "exponent",
+      "spread": [0.15, 0.26]
+    },
+    "mayorSeatWeeklyHoursAtTenThousand": {
+      "value": 11.5,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How many hours a week a mayor's seat (or a county's elected executive) takes in a place of 10,000 people. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "hours a week",
+      "spread": [8, 15]
+    },
+    "mayorSeatHoursPopulationElasticity": {
+      "value": 0.33,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How much a mayor's hours rise with the place's people, as a power of population: a big city's mayor works full time. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "exponent",
+      "spread": [0.27, 0.39]
+    },
+    "mayorSeatPayShareAtTenThousand": {
+      "value": 0.354,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "What an hour of a mayor's work pays against the world's average hourly pay, in a place of 10,000 people. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "share of average hourly pay",
+      "spread": [0.25, 0.45]
+    },
+    "mayorSeatPayPopulationElasticity": {
+      "value": 0.308,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How much a mayor's pay per hour rises with the place's people, as a power of population. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "exponent",
+      "spread": [0.24, 0.37]
+    },
+    "countySeatWeeklyHoursAtTenThousand": {
+      "value": 11.4,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How many hours a week a county board seat takes in a county of 10,000 people. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "hours a week",
+      "spread": [8, 15]
+    },
+    "countySeatHoursPopulationElasticity": {
+      "value": 0.31,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How much a county board seat's hours rise with the county's people, as a power of population. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "exponent",
+      "spread": [0.25, 0.37]
+    },
+    "countySeatPayShareAtTenThousand": {
+      "value": 0.89,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "What an hour of a county board member's work pays against the world's average hourly pay, in a county of 10,000 people: counties pay their boards close to a working wage. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "share of average hourly pay",
+      "spread": [0.7, 1.1]
+    },
+    "countySeatPayPopulationElasticity": {
+      "value": 0.08,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How much a county board seat's pay per hour rises with the county's people, as a power of population. Calibration only, a relationship fitted once (Dec 9, 2026) to the removed band table of typical local pay and hours (ICMA 2018 council and mayor pay surveys, Pew's large-city comparison and published local ordinances); the game plays the world's own pay, never those dollars.",
+      "unit": "exponent",
+      "spread": [0.03, 0.13]
+    },
+    "localSeatPaySpreadShare": {
+      "value": 0.8,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How far one seat's pay sits from its place's size line, either way, as a share: places of one size pay very differently (some councils pay nothing). Each seat in a world takes one fixed position in it. From the removed table's own ranges, half the band's low-to-high over its value, averaged.",
+      "unit": "share",
+      "spread": [0.6, 0.9]
+    },
+    "localSeatHoursSpreadShare": {
+      "value": 0.6,
+      "tag": "ESTIMATED",
+      "role": "coefficient",
+      "source": "How far one seat's weekly hours sit from its place's size line, either way, as a share. From the removed table's hour ranges.",
+      "unit": "share",
+      "spread": [0.4, 0.7]
     }
   }
 }

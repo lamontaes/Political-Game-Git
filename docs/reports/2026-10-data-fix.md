@@ -10,7 +10,7 @@ The game now receives an anonymous electoral calibration projection and independ
 
 **Measured:** The salary exporter reads 122 official facts with URLs, locators and reference periods. It reads no CSG salary capture or derivative. The generation entry point is `scripts/source/regional-money/export-office-pay.ts:70` (removed).
 
-**Measured:** The replacement contains 51 governor, 29 legislator and 42 trial-court judge salaries. Historical reference periods vary; this is calibration data, not a complete current-pay register. The fact journal explains that scope in `data/source/official-office-pay/facts.json:4`.
+**Measured:** The replacement contains 51 governor, 29 legislator and 42 trial-court judge salaries. Historical reference periods vary; this is calibration data, not a complete current-pay register. The fact journal explains that scope in `src/core2/data/offices/salary.json:4`.
 
 **Measured:** Of the 146 former direct salary rows, 99 amounts remain unchanged. Twenty rows now use a different official amount, 27 use the existing estimate, and three previously absent governor rows now have official facts. Every changed or omitted row appears in `docs/reports/2026-10-data-fix-salary-diff.json:4` (removed).
 

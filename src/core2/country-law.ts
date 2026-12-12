@@ -19,14 +19,10 @@ import { withholdingFor } from "./budgets-treasury";
 import type { LawInForceAnswer } from "./laws-in-force";
 import { resolveLawInForce } from "./laws-resolve";
 import { stateOpeningLawRows } from "./modules/laws-reads";
-import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 
 /** The federal position whose law admits more immigrants (the moves research's own series). */
 const ADMIT_MORE_IMMIGRANTS =
   "us-federal-positions:immigration.admit-more-immigrants";
-const MOVER_RATES = moverRates as unknown as {
-  national: { admitMoreImmigrantsLaw: { shareOfArrivalsFromAbroad: number } };
-};
 
 const DAYS_PER_YEAR = 365;
 const WEEKS_PER_YEAR = 52;
@@ -190,12 +186,11 @@ export function countryLaw(
       );
       return weekly * WEEKS_PER_YEAR;
     },
-    // While Congress's law to admit more immigrants stands, more come: the
-    // researched extra admissions as a share of today's arrivals from abroad.
+    // While Congress's law to admit more immigrants stands, more come: by how
+    // much such a law raises arrivals from abroad (a relationship row).
     abroadFactor: (state) =>
       law(state, ADMIT_MORE_IMMIGRANTS).value === 1
-        ? 1 +
-          MOVER_RATES.national.admitMoreImmigrantsLaw.shareOfArrivalsFromAbroad
+        ? 1 + parameter("countryAdmitMoreImmigrantsAbroadRise")
         : 1,
   };
 }
