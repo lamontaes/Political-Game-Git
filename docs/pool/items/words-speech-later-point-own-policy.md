@@ -5,10 +5,10 @@ area: words
 kind: bug
 priority: 1
 size: S
-status: claimed
+status: in-pr
 standard: 2
 claimed-by: backlog
-pr:
+pr: 11747
 after:
 blocked-on:
 lead: words
