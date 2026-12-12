@@ -5,7 +5,7 @@ area: world
 kind: bug
 priority: 1
 size: S
-status: open
+status: done
 standard: 2
 claimed-by: red-main
 pr:
@@ -34,3 +34,5 @@ Seen: the unit job of #9825 at Pleasant Hill, Missouri.
 **Waits on.** Nothing.
 
 **Files.** tests/src/core2/jobs-counted-retire-claim.test.ts
+
+**Notes.** Dec 11 (Backlog, main at d97b8f43af): Already fixed on main: tests/src/core2/jobs-counted-retire-claim.test.ts line 102 passes over a retiree whose claim ended `household-left`.

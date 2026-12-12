@@ -533,6 +533,7 @@
 /tests/src/core2/bank-deposits.test.ts @lamontaes
 /tests/src/core2/bookkeeping.test.ts @lamontaes
 /tests/src/core2/budgets.test.ts @lamontaes
+/tests/src/core2/town-income-tax-own-workers.test.ts @lamontaes
 /tests/src/core2/business.test.ts @lamontaes
 /tests/src/core2/contracts-bribe.test.ts @lamontaes
 /tests/src/core2/contracts.test.ts @lamontaes
@@ -1459,6 +1460,7 @@
 /tests/src/core2/public-post-pay-matches-schedule.test.ts @lamontaes
 /tests/src/core2/rehour-job.test.ts @lamontaes
 /tests/src/core2/relationship-decision-detail.test.ts @lamontaes
+/tests/src/core2/residents-restore-month.test.ts @lamontaes
 /tests/src/core2/results-mode-pay-prices-jobs.test.ts @lamontaes
 /tests/src/core2/results-mode.test.ts @lamontaes
 /tests/src/core2/saved-trace-v1.test.ts @lamontaes
