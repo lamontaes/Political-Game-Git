@@ -1249,6 +1249,17 @@ export function runDesk(
       item.subjectIds.some((id) => servesLocally(api, id))
     )
       return followers.length + ctx.countedFollowers(outlet);
+    // A report that an official living in town took a bribe (the corruption
+    // engine names the official it was offered to) is the town's business in
+    // the same way: it reached the wire and went unprinted behind laws and
+    // town halls, so nobody who knew the official read it (Meeteetse,
+    // Wyoming, and four more of eight drawn towns, seed f54fcb0fe1c46cd2).
+    if (
+      item.kind === "scandal.reported" &&
+      typeof item.facts?.officialId === "string" &&
+      inTown(item.facts.officialId)
+    )
+      return followers.length + ctx.countedFollowers(outlet);
     // The month's police log and the school year's results are the whole
     // town's, as a law in force is: every follower, named or counted.
     if (TOWN_WIDE_BRIEFS.has(item.kind))

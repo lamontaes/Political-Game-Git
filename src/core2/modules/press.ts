@@ -5796,6 +5796,31 @@ export interface ExposedFinding {
   readonly ownFirm?: boolean;
 }
 
+/**
+ * A bribe taken, by its crime record: who paid and what the money was for,
+ * the bill or the contract award. A paper's exposure names it (above), and so
+ * does a reader's story of the report (news.ts reads a story that names the
+ * crime and the official), so the one who read it can ask about the same
+ * thing. Null when the record is gone.
+ */
+export function bribeFinding(
+  api: CoreAPI,
+  crimeId: string,
+): ExposedFinding | null {
+  if (!api.state.modules.has(CORRUPTION_MODULE_ID)) return null;
+  const crime = crimeRecord(api, crimeId);
+  if (!crime) return null;
+  const wanted = wantedFacts(crime.subjectId);
+  return {
+    found: "bribe",
+    recordId: crime.id,
+    briberId: crime.offererId,
+    ...(wanted.billId ? { billId: wanted.billId } : {}),
+    ...(wanted.contractId ? { contractId: wanted.contractId } : {}),
+    ...(wanted.contractLine ? { contractLine: wanted.contractLine } : {}),
+  };
+}
+
 /** The finding an exposure's facts name; null when its record is gone. */
 export function exposedFinding(
   api: CoreAPI,
@@ -5804,21 +5829,8 @@ export function exposedFinding(
   const key = (prefix: string) =>
     Object.keys(said).find((row) => row.startsWith(prefix));
   const crimeKey = key("crime:");
-  if (crimeKey && said[crimeKey] === "bribe-taken") {
-    if (!api.state.modules.has(CORRUPTION_MODULE_ID)) return null;
-    const crimeId = crimeKey.slice("crime:".length);
-    const crime = crimeRecord(api, crimeId);
-    if (!crime) return null;
-    const wanted = wantedFacts(crime.subjectId);
-    return {
-      found: "bribe",
-      recordId: crime.id,
-      briberId: crime.offererId,
-      ...(wanted.billId ? { billId: wanted.billId } : {}),
-      ...(wanted.contractId ? { contractId: wanted.contractId } : {}),
-      ...(wanted.contractLine ? { contractLine: wanted.contractLine } : {}),
-    };
-  }
+  if (crimeKey && said[crimeKey] === "bribe-taken")
+    return bribeFinding(api, crimeKey.slice("crime:".length));
   const awardKey = key("award:");
   if (awardKey && said[awardKey] === "conflict-of-interest") {
     const awardId = awardKey.slice("award:".length);
