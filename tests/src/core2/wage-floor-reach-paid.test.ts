@@ -93,17 +93,29 @@ describe(`a minimum wage's reach in a played world (seed ${seed})`, () => {
         toMinor: number;
         lawId: string;
       }[];
-      // Full workers raised by this law who hold only the raised job.
+      // Full workers raised by this law whose only job, ever, is the raised
+      // job, still open: a pay record is the person's, not the job's, so a
+      // job that ended or a new one would put pay the law did not raise in
+      // the paydays counted. (Seed da98001620b5c03d, Hancock, Wisconsin:
+      // person_7bc24e596c49bf81's raised job ended on Feb 19 and a county
+      // job at more than the floor started on Feb 20; the old check kept
+      // them, as only one job was open on the day.)
       const commitments = [...core.work.commitments.values()];
+      const onlyTheRaisedJob = (personId: string, jobId: string) => {
+        const held = commitments.filter((c) => c.personId === personId);
+        return (
+          held.length === 1 &&
+          held[0]!.jobId === jobId &&
+          held[0]!.endsAt === undefined &&
+          core.jobs.get(jobId)?.endsAt === undefined
+        );
+      };
       const workers = raises
         .filter((r) => r.lawId === law!.id && r.toMinor === floor)
         .filter(
           (r) =>
-            commitments.filter(
-              (c) =>
-                c.personId === r.personId &&
-                (c.endsAt === undefined || c.endsAt > core.date),
-            ).length === 1 && core.jobs.get(r.jobId)?.hourlyMinor === floor,
+            onlyTheRaisedJob(r.personId, r.jobId) &&
+            core.jobs.get(r.jobId)?.hourlyMinor === floor,
         );
       const counted = lawRows().filter(
         (r) => r.key === "minimum-wage" && r.target === "group",
@@ -156,8 +168,11 @@ describe(`a minimum wage's reach in a played world (seed ${seed})`, () => {
           );
         }
       }
+      // Still only the raised job at the month's end: no job ended or began
+      // that month to put other pay in the paydays.
       const checked = workers.filter(
         (w) =>
+          onlyTheRaisedJob(w.personId, w.jobId) &&
           core.jobs.get(w.jobId)?.hourlyMinor === floor &&
           gross(w.personId) > 0,
       );
