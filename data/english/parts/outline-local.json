@@ -12362,6 +12362,450 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-local.stand.i-want-to-keep-money-set-aside-so-one-bad-year-doesn-t-mean-layo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want {realm-name} to keep money set aside, so one bad year doesn't mean layoffs or a tax increase.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-set-reserve-lets-pay-for-disaster-cleanup-or-an-expense-nobody",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A set reserve lets {realm-name} pay for disaster cleanup or an expense nobody planned for without borrowing first.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-family-i-know-tries-to-keep-something-in-the-bank-and-shou",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every family I know tries to keep something in the bank, and {realm-name} should do the same with the public's money.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.keeping-a-reserve-is-how-gets-through-a-slow-year-without-cuttin",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Keeping a reserve is how {realm-name} gets through a slow year without cutting the services people count on.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-back-a-minimum-reserve-because-it-keeps-the-next-big-expens",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll back a minimum reserve because it keeps the next big expense in {realm-name} from landing on taxpayers all at once.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-floor-on-s-savings-keeps-the-good-years-from-turning-into-spen",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A floor on {realm-name}'s savings keeps the good years from turning into spending sprees that the bad years have to pay for.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.the-money-holds-should-match-what-it-plans-to-do-next-year-not-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The money {realm-name} holds should match what it plans to do next year, not sit in an account for something that may never come.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-a-required-reserve-because-it-leaves-s-tax-dollars-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against a required reserve, because it leaves {realm-name}'s tax dollars sitting in the bank when they could be put to work.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-collects-more-than-it-needs-the-answer-is-a-smaller-tax-bill",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If {realm-name} collects more than it needs, the answer is a smaller tax bill, not a bigger savings account.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.savings-are-fine-but-a-fixed-rule-takes-the-choice-away-from-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Savings are fine, but a fixed rule takes the choice away from the people {realm-name} elects to make it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-reserve-rule-sounds-careful-but-it-can-leave-saving-money-whil",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A reserve rule sounds careful, but it can leave {realm-name} saving money while repairs pile up.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
+    },
+    {
+      "key": "outline-local.stand.let-s-keep-enough-on-hand-for-an-emergency-in-and-put-the-rest-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Let's keep enough on hand for an emergency in {realm-name} and put the rest to work, instead of locking away a fixed share every year.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.minimum-reserve-balance",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-how-much-a-government-must-keep-in-reserve"
+      ]
     }
   ]
 }
