@@ -1,6 +1,6 @@
 /**
  * A town's and a township's income tax reach the town's own counted workers only (pool item
- * gov-town-plan-vs-payers; CTO, Dec 11, 8:32 PM: the township fix lands on its own). A counted
+ * gov-township-income-tax-own-workers; CTO, Dec 11, 8:32 PM: the township fix lands on its own). A counted
  * group elsewhere in the county lives under neither, so payday withholds its county's, state's
  * and nation's taxes and never the town's or the township's. Before this, a township's income tax
  * was taken from every counted group in the county (at Notre Dame, Indiana its treasury took about
