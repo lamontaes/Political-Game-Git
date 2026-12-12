@@ -83528,10 +83528,10 @@
       "elements": ["canvasser-checks-who-answered-against-the-walk-list"]
     },
     {
-      "key": "scene-talk.narrate-narrate.after-session-hours-of-knocking-name-opens-the-door-and-says-hello",
+      "key": "scene-talk.narrate-narrate.session-hours-into-your-walk-name-opens-the-door-and-says-hello",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "After {session-hours} of knocking, {name} opens the door and says hello.",
+      "text": "{session-hours} into your walk, {name} opens the door and says hello.",
       "uses": [
         {
           "subject": "scene",
@@ -83743,10 +83743,10 @@
       "elements": ["door-on-a-small-town-street"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-you-said-no-once-and-name-hasn-t-let-it-go",
+      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-you-said-no-once-and-the-offer-hasn-t-gone-away",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} is back about {bill}. You said no once, and {name} hasn't let it go.",
+      "text": "{name} is back about {bill}. You said no once, and the offer hasn't gone away.",
       "uses": [
         {
           "subject": "scene",
@@ -83798,10 +83798,10 @@
       "elements": ["pattern-b7-11-no-and-then-again"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-the-last-talk-ended-with-a-no-and-name-doesn-t-bring",
+      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-the-last-talk-ended-with-a-no-and-the-envelope-is-bac",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} asks to see you again. The last talk ended with a no, and {name} doesn't bring it up.",
+      "text": "{name} asks to see you again. The last talk ended with a no, and the envelope is back anyway.",
       "uses": [
         {
           "subject": "scene",
