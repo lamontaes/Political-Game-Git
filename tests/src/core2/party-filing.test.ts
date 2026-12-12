@@ -165,9 +165,10 @@ describe(`filing under a party (seed ${seed})`, () => {
   // sends (/api/party/join), in a new life at a drawn place, and the year is
   // played; everyone who joined as an act, the player among them, must be on
   // the party's roll at its end.
-  // Limit: the file took 157 s alone and 157 s beside another played-world
-  // file (Nov 16, Train c0f54ca0), nearly all of it the played year; twice
-  // the slower is about 320 s.
+  // Limit: twice the slowest drawn case measured (the CTO, Dec 11, 10:48
+  // AM, on #10703), nearly all of it the played year. Measured in a
+  // cloud session on Dec 11: Island Park, Idaho (1640600), 405 s at seed
+  // 5321c4a1218ba92e; Horine, Missouri, 53 s. Twice 405 s is 810 s.
   it("holds everyone who joined as an act in the party's membership, in a played year", async () => {
     setBookkeeping(false);
     try {
@@ -234,5 +235,5 @@ describe(`filing under a party (seed ${seed})`, () => {
     } finally {
       setBookkeeping(true);
     }
-  }, 320_000);
+  }, 810_000);
 });
