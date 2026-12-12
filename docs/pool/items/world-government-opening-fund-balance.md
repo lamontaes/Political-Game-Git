@@ -23,3 +23,5 @@ claimed-at:
 **Files.** src/core2/budgets-treasury.ts, src/core2/modules/budgets.ts, data/research (new government finance table)
 
 **Notes.** Filed by the laws lead, Oct 26. Stopgap `SG-WORLD-government-opening-fund-balance` marks the test fixture until this is built.
+
+**Notes (gov-money, Dec 10).** The copied fund-balance table is deleted and `SG-WORLD-government-opening-fund-balance` resolved: each treasury opens with what its own monthly close keeps (openTreasury in src/core2/modules/budgets.ts).
