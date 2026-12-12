@@ -106,6 +106,33 @@ export function evictionCases(api: CoreAPI): readonly EvictionCaseRow[] {
   return housing(api).table("cases").rows() as unknown as EvictionCaseRow[];
 }
 
+/** A household's open eviction case, if its landlord has served one and it is not yet closed. */
+export function openEvictionCaseOf(
+  api: CoreAPI,
+  householdId: string,
+): EvictionCaseRow | undefined {
+  if (!kept(api, HOUSING_ID)) return undefined;
+  return (
+    housing(api)
+      .table("cases")
+      .query("byHousehold", [householdId]) as unknown as EvictionCaseRow[]
+  ).find((row) => row.open === true);
+}
+
+/** Every open eviction case on a counted household, oldest notice first. */
+export function openCountedEvictionCases(
+  api: CoreAPI,
+): readonly EvictionCaseRow[] {
+  if (!kept(api, HOUSING_ID)) return [];
+  return (
+    housing(api)
+      .table("cases")
+      .query("byOpen", [true]) as unknown as EvictionCaseRow[]
+  )
+    .filter((row) => row.counted === true)
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
 /** The latest count of people without a home at a place, if the homeless count has counted it. */
 export function homelessCountOf(
   api: CoreAPI,

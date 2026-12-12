@@ -19,6 +19,7 @@ import { OFFICES_MODULE_ID } from "../core2/modules/offices";
 import { policeLogWhy } from "../core2/modules/press";
 import { residentsRuntime } from "../core2/modules/residents";
 import { fullLifeStake } from "../core2/modules/views";
+import { caseWeighingOf } from "../core2/modules/constituent-cases";
 import { raceById, VOTING_MODULE_ID } from "../core2/modules/voting";
 import { ELECTIONS_MODULE_ID } from "../core2/modules/elections";
 
@@ -1051,6 +1052,15 @@ function reverseLinks(
       });
     }
   }
+  // A resident, full or counted: why they would or would not bring a
+  // problem to office hours today, as the cases engine weighs it.
+  if (found.kind === "person" || found.kind === "counted-person")
+    out.push({
+      id: `${id}#office-hours`,
+      kind: "reason",
+      via: "constituent-cases.bring-case",
+      value: caseWeighingOf(coreAPI(core), id),
+    });
   // A person: their views, job, household and the director's moments.
   if (found.kind === "person") {
     for (const stance of rowsOf(core, "views", "stances"))

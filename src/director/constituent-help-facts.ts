@@ -58,12 +58,15 @@ export function lastLayoff(
  * What the constituent's case on the office's books says (constituent-cases.ts
  * CaseRow), for the moves of the case-help set (data/english/scene-move-sets.json):
  *
- * - `problem-work` / `problem-wage`: the problem the case was opened for;
+ * - `problem-work` / `problem-wage` / `problem-rent`: the problem the case
+ *   was opened for;
  * - `agency`: the office the official refers it to by taking it up;
  * - `respond-in`: when the office decides it if nobody does sooner ("in
  *   seven days"), from the case's deadline;
  * - `employer` and `since` (a job seeker's last layoff), `money-left` (how
- *   their savings stand, in words), `pay` and `floor` (a wage complaint);
+ *   a job seeker's savings or a rent notice household's cash stand, in
+ *   words), `pay` and `floor` (a wage complaint),
+ *   `owed` and `deadline` (a rent notice's back rent and the day it runs out);
  * - `other-cases`: the official's other open cases; `staffer`: the aide who
  *   would take the case, where the official has staff.
  *
@@ -84,7 +87,11 @@ export function caseFacts(
   const ids = [caseId];
   const said = (text: string) => ({ text, sourceRecordIds: ids });
   facts[
-    row.problem === "paid-under-minimum-wage" ? "problem-wage" : "problem-work"
+    row.problem === "paid-under-minimum-wage"
+      ? "problem-wage"
+      : row.problem === "rent-notice"
+        ? "problem-rent"
+        : "problem-work"
   ] = said("yes");
   const agency = (rules.agencyByProblem.value as Record<string, string>)[
     row.problem
@@ -98,6 +105,26 @@ export function caseFacts(
     const floor = Number(row.facts.floorMinor ?? P.zero);
     if (hourly > P.zero) facts.pay = said(dollars(hourly));
     if (floor > P.zero) facts.floor = said(dollars(floor));
+  } else if (row.problem === "rent-notice") {
+    // The notice the case was brought for: the back rent it names, to the
+    // dollar, and the day it runs out, from the case's own facts.
+    const ids_ = [caseId, String(row.facts.caseId ?? "")].filter(Boolean);
+    const owed = Number(row.facts.owedMinor ?? P.zero);
+    if (owed > P.zero)
+      facts.owed = {
+        text: dollars(Math.round(owed / P.minorPerDollar) * P.minorPerDollar),
+        sourceRecordIds: ids_,
+      };
+    const cureBy = String(row.facts.cureBy ?? "");
+    if (cureBy)
+      facts.deadline = {
+        text: spokenDate(cureBy, cause.date),
+        sourceRecordIds: ids_,
+      };
+    const band = rules.moneyLeft.value.find(
+      (row_) => row.severity >= row_.atLeast,
+    );
+    if (band && row.severity > P.zero) facts["money-left"] = said(band.said);
   } else {
     const loss = lastLayoff(core, askerId, cause.date);
     const org = loss ? core.organizations.get(loss.organizationId) : undefined;

@@ -1188,6 +1188,7 @@
 /tests/src/core2/home-price-level.test.ts @lamontaes
 /tests/src/core2/home-sale-outside-lender.test.ts @lamontaes
 /tests/src/core2/home-sale.test.ts @lamontaes
+/tests/src/core2/housing-notices-own-place.test.ts @lamontaes
 /tests/src/core2/income-award-follows-person.test.ts @lamontaes
 /tests/src/core2/integrity-traits-played.traits.test.ts @lamontaes
 /tests/src/core2/journal-facade.test.ts @lamontaes
@@ -1250,6 +1251,7 @@
 /tests/src/core2/relatives-distinct-names.test.ts @lamontaes
 /tests/src/core2/renewal-snapshot.test.ts @lamontaes
 /tests/src/core2/renewal.test.ts @lamontaes
+/tests/src/core2/rent-notice-referral.test.ts @lamontaes
 /tests/src/core2/representative-sample.test.ts @lamontaes
 /tests/src/core2/resting-stress.test.ts @lamontaes
 /tests/src/core2/results-mode-life.test.ts @lamontaes
