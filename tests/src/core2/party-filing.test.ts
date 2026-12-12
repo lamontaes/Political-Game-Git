@@ -7,7 +7,7 @@
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { advanceToFilingOpen } from "../../support/gov-test-clock";
+import { advanceToRaceFiling } from "../../support/gov-test-clock";
 import { openLaws } from "../../../src/core2/modules/laws";
 import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
@@ -15,8 +15,10 @@ import { coreAPI } from "../../../src/core2/state";
 import { openOffices } from "../../../src/core2/modules/offices";
 import {
   checkEligibility,
+  ELECTIONS_MODULE_ID,
   openContests,
   openElections,
+  type ContestRow,
 } from "../../../src/core2/modules/elections";
 import { openCampaigns } from "../../../src/core2/modules/campaigns";
 import {
@@ -37,8 +39,8 @@ import {
 } from "../../../src/core2/modules/parties";
 
 const START = "2026-01-05";
-// Both cases draw their place from all 56 (the owner on the pins of Nov 13
-// to 16: "be random with it"). Seed from GOLDEN_PATH_SEED, random when
+// Both cases draw their place from all 56 (the owner, Sept 28, "Random
+// places": "be random with it"). Seed from GOLDEN_PATH_SEED, random when
 // unset; draw k plays `${seed}:${k}`, and every place passed over is named.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 8;
@@ -82,11 +84,32 @@ describe(`filing under a party (seed ${seed})`, () => {
       openCampaigns(core);
       openParties(core);
       openVoting(core);
-      // A place whose filing windows open after the start date has nothing
-      // to file for that day; the world plays to the first one, as a player
-      // there would wait for it.
-      advanceToFilingOpen(core);
+      // A place whose local filing windows open after the start date has
+      // nothing to file for that day; the world plays to the earliest local
+      // window whose deadline hasn't passed, as a player there would wait for
+      // it. A federal window open first is not waited on (it is not the
+      // contest this case files for).
       const api = coreAPI(core);
+      const race = (
+        api
+          .moduleState(ELECTIONS_MODULE_ID)
+          .table("contests")
+          .rows() as unknown as ContestRow[]
+      )
+        .filter((c) => c.level !== "federal" && c.filingDeadline >= core.date)
+        .sort(
+          (a, b) =>
+            (a.filingOpens ?? core.date).localeCompare(
+              b.filingOpens ?? core.date,
+            ) ||
+            a.filingDeadline.localeCompare(b.filingDeadline) ||
+            a.id.localeCompare(b.id),
+        )[0];
+      if (!race) {
+        passedOver.push(`${where}: no local contest with filing still ahead`);
+        continue;
+      }
+      advanceToRaceFiling(core, race);
       const party = partiesHere(api)
         .filter((p) => p.side !== 0)
         .sort((a, b) => b.share - a.share)[0];
@@ -94,11 +117,11 @@ describe(`filing under a party (seed ${seed})`, () => {
         passedOver.push(`${where}: no party to file under`);
         continue;
       }
-      const contest = openContests(api).find(
-        (c) => c.filingDeadline >= core.date && c.level !== "federal",
-      );
+      const contest = openContests(api).find((c) => c.id === race.id);
       if (!contest) {
-        passedOver.push(`${where}: no local contest open for filing`);
+        passedOver.push(
+          `${where}: ${race.id} not open for filing on ${core.date}`,
+        );
         continue;
       }
       const outsider = [...core.people.values()]
