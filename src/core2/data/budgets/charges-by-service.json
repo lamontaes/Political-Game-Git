@@ -1,0 +1,39 @@
+{
+  "about": "What a government's charges and fees are for (src/core2/budgets-service-charges.ts): each service's charges follow what the government's own budget spends on the lines that run it, times how strongly that spending brings in charges. The strengths are relative (the strongest is 1) and are the only figures here; every level the world shows comes from its own budgets (owner, Nov 16 and Dec 6, 2026).",
+  "calibration": "Calibration only: Census Bureau 2022 Census of Governments, state and local finances by item code (current charges, grouped by service), each service's national share of charges over the share of spending its lines take in world-base.json's mixes (local: county and city weighted by their charges). The published table was deleted once these strengths were taken (owner, Dec 7, 2026: \"No real figures in my game\").",
+  "lines": {
+    "education": ["schools", "higherEducation"],
+    "hospitals": ["healthAndHospitals"],
+    "highways-and-tolls": ["highways"],
+    "airports-ports-and-parking": ["otherPrograms"],
+    "parks-and-recreation": ["parks"],
+    "sewerage-and-solid-waste": ["otherPrograms"],
+    "housing-and-community-development": ["housing"],
+    "natural-resources": ["naturalResources"],
+    "other-charges": ["otherPrograms"]
+  },
+  "strength": {
+    "state": {
+      "education": 0.595157,
+      "hospitals": 1,
+      "highways-and-tolls": 0.205757,
+      "airports-ports-and-parking": 0.085164,
+      "parks-and-recreation": 0.596619,
+      "sewerage-and-solid-waste": 0.023389,
+      "housing-and-community-development": 0.161463,
+      "natural-resources": 0.269414,
+      "other-charges": 0.437094
+    },
+    "local": {
+      "education": 0.042081,
+      "hospitals": 1,
+      "highways-and-tolls": 0.238226,
+      "airports-ports-and-parking": 0.200833,
+      "parks-and-recreation": 0.437936,
+      "sewerage-and-solid-waste": 0.60104,
+      "housing-and-community-development": 0.242668,
+      "natural-resources": 0.386208,
+      "other-charges": 0.468403
+    }
+  }
+}
