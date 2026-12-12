@@ -104,7 +104,17 @@ it(
     const seen: string[] = [];
     for (let week = 0; week < 26; week++) {
       let packet = player.advance("week").packet;
-      for (let guard = 0; packet.kind !== "complete" && guard < 400; guard++) {
+      for (let guard = 0; guard < 400; guard++) {
+        // A voter who reached the polls leaves them; leaving settles the
+        // clock at that morning, where the day's story stops come (at
+        // Nashville, Michigan, run seed 087b1f88…, a candidate's newspaper
+        // interview stopped election morning, 2025-11-04 at 7:00, and the
+        // next week threw "Answer the open choice or stop first").
+        if (packet.kind === "complete" && player.pollingPlace) {
+          player.leavePolls();
+          packet = player.packet!;
+        }
+        if (packet.kind === "complete") break;
         if (packet.kind === "stop") {
           for (const row of packet.stop.modules) {
             if (row.moduleId !== "p13-story-director") continue;
@@ -156,7 +166,6 @@ it(
           }).packet;
         } else break;
       }
-      if (player.pollingPlace) player.leavePolls();
     }
     // The proof, by place, seed and record id (the runner keeps no console).
     writeFileSync(

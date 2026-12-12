@@ -13,13 +13,15 @@ import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import { openLaws } from "../../../src/core2/modules/laws";
-import { advanceToFilingOpen } from "../../support/gov-test-clock";
+import { advanceToRaceFiling } from "../../support/gov-test-clock";
 import { openOffices } from "../../../src/core2/modules/offices";
 import {
   ballot,
   fileCandidacy,
+  ELECTIONS_MODULE_ID,
   openContests,
   openElections,
+  type ContestRow,
   type FilingRow,
 } from "../../../src/core2/modules/elections";
 import {
@@ -168,10 +170,33 @@ describe("M2-08 parties", () => {
       4 * error,
     );
     // Two members of the same party file for one seat; its primary picks one.
-    // A place whose filing windows open after the start date has nothing to
-    // file for that day; the world plays to the first one, as a player there
-    // would wait for it.
-    advanceToFilingOpen(core);
+    // A place whose primaries' filing windows open after the start date has
+    // nothing to file for that day; the world plays to the first window of a
+    // contest with a primary still ahead, as a player there would wait for
+    // it, when that window opens within the year. A place with none within
+    // the year (its next primary filing is for the following cycle) is named
+    // below and its primary checks are not reached.
+    const yearOn = `${Number(core.date.slice(0, 4)) + 1}${core.date.slice(4)}`;
+    const firstPrimary = (
+      api
+        .moduleState(ELECTIONS_MODULE_ID)
+        .table("contests")
+        .rows() as unknown as ContestRow[]
+    )
+      .filter(
+        (c) =>
+          c.primaryDate &&
+          c.primaryDate > core.date &&
+          c.filingOpens &&
+          c.filingOpens <= yearOn &&
+          c.filingDeadline >= core.date,
+      )
+      .sort(
+        (a, b) =>
+          a.filingOpens!.localeCompare(b.filingOpens!) ||
+          a.id.localeCompare(b.id),
+      )[0];
+    if (firstPrimary) advanceToRaceFiling(core, firstPrimary);
     const party = parties
       .filter((p) => p.side !== 0)
       .sort((a, b) => b.share - a.share)[0]!;
@@ -208,7 +233,7 @@ describe("M2-08 parties", () => {
       }
     }
     process.stdout.write(
-      `PARTIES primary ${place} seed ${seed}: ${primaryContest ?? "no contest two members could file for"} on ${core.date}, ${party.name} nominates by ${party.nominationMethod}\n`,
+      `PARTIES primary ${place} seed ${seed}: ${primaryContest ?? (firstPrimary ? "no contest two members could file for" : "no primary whose filing opens within the year")} on ${core.date}, ${party.name} nominates by ${party.nominationMethod}\n`,
     );
     if (primaryContest && party.nominationMethod === "party-primary") {
       const first = ballot(api, primaryContest).find(
@@ -262,5 +287,9 @@ describe("M2-08 parties", () => {
         ),
       }),
     );
-  });
+    // Limit, measured with the wait for the first primary within the year
+    // (Dec 12): the slowest run took 19.8 s at Mississippi (2842280, seed
+    // probe-allstates-1), whose first primary filing opens 2026-10-26; eight
+    // fresh seeds took 11.4 to 15.2 s. One draw, doubled: 40 s.
+  }, 40_000);
 });
