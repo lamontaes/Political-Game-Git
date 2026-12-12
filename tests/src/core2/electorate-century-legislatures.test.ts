@@ -7,7 +7,7 @@
  * names it and its seed.
  */
 import { describe, expect, it } from "vitest";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { partySide } from "../../../src/core2/appointments";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -88,10 +88,18 @@ describe("the century elects day one's state legislatures", () => {
     for (let i = 0; worlds < 3 && i < 12; i += 1) {
       const place = drawPlace(`${RUN}:${i}`, "history-legislatures");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
-      const world = buildBenchWorld(place.seed, gameStartDate(), {
-        twoLevel: true,
-        placeKey: place.key,
-      });
+      // A town whose adults all live in group quarters has no one to play: a new game passes over it.
+      let world: ReturnType<typeof buildBenchWorld>;
+      try {
+        world = buildBenchWorld(place.seed, gameStartDate(), {
+          twoLevel: true,
+          placeKey: place.key,
+        });
+      } catch (error) {
+        if (!(error instanceof NoPlayerHereError)) throw error;
+        passed.push(`${where}: no one to play (every adult in group quarters)`);
+        continue;
+      }
       const century = centuryOf(place.seed, gameStartDate());
       const legislatures = centuryLegislatures(place.seed, gameStartDate());
       const mine = [...legislatures.values()].filter((seat) => !seat.hidden);
