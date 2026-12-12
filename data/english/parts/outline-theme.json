@@ -3598,10 +3598,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.every-dollar-we-borrow-to-cover-this-year-s-bills-is-a-dollar-ou",
+      "key": "outline-theme.stand.any-dollar-borrowed-to-cover-this-years-bills-is-a-dollar-our-ki",
       "move": "stand",
       "kind": "spoken",
-      "text": "Every dollar we borrow to cover this year's bills is a dollar our kids in {realm-name} pay back with interest.",
+      "text": "Any dollar borrowed to cover this year's bills is a dollar our kids in {realm-name} would pay back with interest.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -3718,10 +3718,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.spending-that-isn-t-paid-for-is-a-promise-nobody-has-kept-yet-a",
+      "key": "outline-theme.stand.spending-that-isnt-paid-for-is-a-bill-left-for-later-a-balanced",
       "move": "stand",
       "kind": "spoken",
-      "text": "Spending that isn't paid for is a promise nobody has kept yet. A balanced budget means everything we promise in {realm-name} is paid for when we promise it.",
+      "text": "Spending that isn't paid for is a bill left for later. A balanced budget means each year in {realm-name} covers what it spends.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -3991,10 +3991,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-budget-can-balance-on-paper-and-still-skip-the-pension-payment",
+      "key": "outline-theme.stand.a-budget-can-balance-on-paper-and-still-put-off-every-repair-our",
       "move": "stand",
       "kind": "spoken",
-      "text": "A budget can balance on paper and still skip the pension payment and put off every repair. Balance alone doesn't leave {realm-name} better off.",
+      "text": "A budget can balance on paper and still put off every repair our roads and buildings need. Balance alone doesn't leave {realm-name} better off.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -4295,10 +4295,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.when-money-s-tight-i-d-rather-put-it-into-services-people-in-rea",
+      "key": "outline-theme.stand.when-moneys-tight-id-rather-put-it-into-services-people-in-realm",
       "move": "stand",
       "kind": "spoken",
-      "text": "When money's tight, I'd rather put it into services people in {realm-name} use this year than into a pension fund that's still paying every check.",
+      "text": "When money's tight, I'd rather put it into services people in {realm-name} use this year than into a pension fund whose checks still go out.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -4338,10 +4338,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-pension-payment-fixed-by-law-leaves-realm-name-nothing-to-bend",
+      "key": "outline-theme.stand.a-pension-payment-set-by-formula-gives-realm-name-nothing-to-ben",
       "move": "stand",
       "kind": "spoken",
-      "text": "A pension payment fixed by law leaves {realm-name} nothing to bend in a hard year. Let us pay more in good years and less in bad ones.",
+      "text": "A pension payment set by formula gives {realm-name} nothing to bend in a hard year. I'd rather pay more in good years and less in bad ones.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -4384,10 +4384,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.the-pension-fund-s-own-guesses-about-the-market-have-been-wrong",
+      "key": "outline-theme.stand.the-pension-funds-own-guesses-about-the-market-have-been-wrong",
       "move": "stand",
       "kind": "spoken",
-      "text": "The pension fund's own guesses about the market have been wrong before. I won't lock {realm-name} into paying on numbers that may not hold.",
+      "text": "The pension fund's own guesses about the market have been wrong before. We shouldn't bind {realm-name} to pay on numbers that may not hold.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -4430,10 +4430,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.paying-the-pension-fund-on-a-rigid-schedule-means-raising-taxes",
+      "key": "outline-theme.stand.in-a-hard-year-paying-the-pension-fund-on-a-rigid-schedule-can",
       "move": "stand",
       "kind": "spoken",
-      "text": "Paying the pension fund on a rigid schedule means raising taxes in {realm-name} to do it. That's a choice voters should make, not a formula.",
+      "text": "In a hard year, paying the pension fund on a rigid schedule can mean raising taxes in {realm-name}. Voters should make that choice, not a formula.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -4516,10 +4516,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.fix-how-pensions-are-earned-first-paying-more-into-a-plan-whose",
+      "key": "outline-theme.stand.fix-how-pensions-are-earned-first-a-payment-schedule-set-on-tod",
       "move": "stand",
       "kind": "spoken",
-      "text": "Fix how pensions are earned first. Paying more into a plan whose promises keep growing just digs {realm-name} in deeper.",
+      "text": "Fix how pensions are earned first. A payment schedule set on today's promises locks {realm-name} into paying for them, whatever they cost.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -4572,7 +4572,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -4584,7 +4585,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -4974,7 +4976,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -4986,7 +4989,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }

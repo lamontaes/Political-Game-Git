@@ -2784,10 +2784,10 @@
       "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
-      "key": "outline-local.stand.our-town-can-t-print-money-when-the-bills-come-in-realm-name-pay",
+      "key": "outline-local.stand.local-government-cant-print-money-when-the-bills-come-in-realm-n",
       "move": "stand",
       "kind": "spoken",
-      "text": "Our town can't print money. When the bills come in, {realm-name} pays them from what it takes in, and a budget rule keeps us honest.",
+      "text": "Local government can't print money. When the bills come in, {realm-name} should pay them from what it takes in, and a budget rule keeps us honest.",
       "uses": [
         {
           "subject": "town-address",
@@ -2953,10 +2953,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.spending-money-we-don-t-have-is-how-towns-end-up-raising-taxes-a",
+      "key": "outline-local.stand.spending-money-we-dont-have-leaves-a-bill-someone-pays-later-id",
       "move": "stand",
       "kind": "spoken",
-      "text": "Spending money we don't have is how towns end up raising taxes all at once. I'd rather keep {realm-name} steady.",
+      "text": "Spending money we don't have leaves a bill someone pays later. I'd rather {realm-name} pay its way each year and stay steady.",
       "uses": [
         {
           "subject": "town-address",
@@ -3206,7 +3206,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -3218,7 +3219,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -3285,10 +3287,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.every-year-a-town-skips-its-pension-payment-the-bill-comes-back",
+      "key": "outline-local.stand.every-year-a-government-skips-its-pension-payment-the-bill-come",
       "move": "stand",
       "kind": "spoken",
-      "text": "Every year a town skips its pension payment, the bill comes back bigger. I won't leave that to the next mayor of {realm-name}.",
+      "text": "Every year a government skips its pension payment, the bill comes back bigger. I won't leave that to whoever leads {realm-name} next.",
       "uses": [
         {
           "subject": "town-address",
@@ -3448,10 +3450,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.our-pension-bill-grew-from-decisions-made-long-before-most-of-us",
+      "key": "outline-local.stand.if-the-pension-fund-falls-short-that-gap-covers-promises-made-ov",
       "move": "stand",
       "kind": "spoken",
-      "text": "Our pension bill grew from decisions made long before most of us got here. Taxpayers in {realm-name} today shouldn't pay for all of it at once.",
+      "text": "If the pension fund falls short, that gap covers promises made over many years. Taxpayers in {realm-name} today shouldn't carry all of it.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -3540,10 +3542,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.paying-the-pension-fund-first-means-fewer-people-working-for-rea",
+      "key": "outline-local.stand.in-a-lean-year-paying-the-pension-fund-first-can-mean-fewer-peop",
       "move": "stand",
       "kind": "spoken",
-      "text": "Paying the pension fund first means fewer people working for {realm-name} today. I'd rather keep the jobs and pay the fund as we can.",
+      "text": "In a lean year, paying the pension fund first can mean fewer people working for {realm-name}. I'd rather keep the jobs and pay as we can.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -3599,7 +3601,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -3611,7 +3614,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -3915,7 +3919,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -3927,7 +3932,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -4001,7 +4007,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -4013,7 +4020,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.right-to-counsel-in-eviction",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
