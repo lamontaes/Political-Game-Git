@@ -28,7 +28,7 @@ export function schoolsOf(core: CoreState, personId: string) {
   return (
     schoolsAttended(core, personId)
       // A school with no record of its own (a place the world does not
-      // keep) has no name to show (SG-HIST-school-elsewhere-unnamed).
+      // keep) has no name to show.
       .flatMap((row) =>
         row.name
           ? [

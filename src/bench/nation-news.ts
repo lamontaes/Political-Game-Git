@@ -11,7 +11,7 @@
  * `state-reach.json`) times one plus the reader's ties to that state (family
  * there, work there, a state next door) clears `nationNewsReachBar`. Moving
  * away from a state is not yet a tie: the person keeps no record of where
- * they came from (SG-WORDS-nation-no-moved-from-tie).
+ * they came from.
  */
 import reach from "../core2/data/places/state-reach.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../core2/kernel/dates";

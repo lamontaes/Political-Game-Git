@@ -1,6 +1,6 @@
 /**
  * A state's tie rule that depends on the race's size reads the statute's own
- * line from the state's row (SG-GOV-tie-race-size): at or below the line the
+ * line from the state's row: at or below the line the
  * small-race method settles the tie, above it the state's usual method. The
  * states with such a rule come from the data, not from this file; the place
  * is drawn from the first of them and printed with the seed.

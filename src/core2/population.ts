@@ -375,11 +375,9 @@ function groupQuartersSample(
  * What the opening leaves for later wherever a type of group quarters
  * opens: the engines that read room records as households, one marker each.
  */
-function groupQuartersStopgaps(type: GroupQuartersType): void {
+function groupQuartersStopgaps(): void {
   stopgap("SG-GQ-crime-exposure");
   stopgap("SG-GQ-home-backdrop");
-  if (type === "juvenile") stopgap("SG-GQ-juvenile-school");
-  if (type === "military") stopgap("SG-GQ-military-pay");
 }
 
 function estimatedSource(
@@ -613,7 +611,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     `${HOUSEHOLD_MIX_META.source} ${TOWN_RESIDENTS_VERSION}; ${place.context.jurisdiction.provenance.source ?? "recorded locality identity"}; ${LIVING_COSTS_SOURCE}; ${FAIR_RENT_SOURCE}; Federal Reserve SCF 2022 Tables 1/6; src/core2/opening-upbringing.ts.`,
     `Generated opening cohort at ${startedAt}; household mix from the town's own century (${mix.basis}), identities from existing Gazetteer/territory provider. This is not an observed census roster. Opening money is a household SCF reserve or labeled expense buffer, apportioned among adults; costs are CES categories plus a hypothetical HUD shelter budget, not observed bills.`,
   );
-  stopgap("SG-P8-family-network-coverage");
   const gaps = new Set<string>([
     `Opening vintage: ${startedAt} household and population estimates are calibrated from the latest source vintages, which calibrate the world without dating it.`,
     "Deep past: schools, faith, losses, earlier residences and earlier jobs are absent unless the canonical opening generator establishes them; no event inferred from a trait.",
@@ -904,11 +901,10 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
   // resident of group quarters never stands in for the player.
   const roomMembers = p("groupQuartersRoomMembers");
   for (const [type, count] of quartersSample) {
-    groupQuartersStopgaps(type);
+    groupQuartersStopgaps();
     // Each age band and sex holds its share of the type's residents, whole
     // by largest remainder, and their ages spread evenly across the band:
     // who lives here is generated, never rolled.
-    stopgap("SG-GQ-ages-by-type");
     const profile = groupQuartersProfileOf(type);
     const shares = profile.ages.reduce(
       (sum, [, , share]) => sum + share!,
@@ -999,7 +995,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     const geoid = county?.place.sourceGeoid ?? stateEquivalentRow;
     if (geoid) for (const id of plan.ids) countyGeoidByPerson.set(id, geoid);
   }
-  stopgap("SG-P8-authored-job-mix");
   // The town's own jobs hire toward the employment the world has on its first
   // day, the same cohorts the second pass fills toward.
   const cohorts = openingEmploymentCohorts(
@@ -1210,7 +1205,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
           source: publicOwner.identitySource,
         });
       } else if (!profile.publicGovernmentIdentity && department) {
-        stopgap("SG-WORLD-department-government");
         publicPayIdentities.push({
           organizationId: organization.id,
           identity: department.identity,
@@ -1413,7 +1407,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     const profile = plan.quarters
       ? groupQuartersProfileOf(plan.quarters)
       : undefined;
-    if (profile) stopgap("SG-GQ-institution-costs");
     const costs = profile
       ? {
           monthlyMinor: profile.institutional
@@ -2002,8 +1995,7 @@ function openingFamilies(input: OpeningFamilyInput): {
   // households earn (unplaced pay) and must spend; with no cost they were a
   // one-way source of money (Ripley, TN: 18,650 counted households, $352
   // million a year of pay, no spending).
-  // stopgapId: SG-P15-kin-living-cost-region: the region and shelter row are the town's, not the relative's own place's.
-  stopgap("SG-P15-kin-living-cost-region");
+  // The region and shelter row are the town's, not the relative's own place's.
   const kinRent = hudRentRowFor(input.town, input.seed, startedAt);
   const kinBirth = new Map(kin.people.map((row) => [row.id, row.birthDate]));
   const kinLiving = new Map<string, number>();

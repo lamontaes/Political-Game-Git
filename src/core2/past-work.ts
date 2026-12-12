@@ -204,7 +204,6 @@ function monthOn(months: readonly Conditions[], date: string): Conditions {
 
 /** The town's businesses, their founding dates (the business pass) and openings a quarter. */
 function firmsOf(api: CoreAPI): Firm[] {
-  stopgap("SG-HIST-past-work-day-one-town");
   const c = api.state as CoreState;
   const p = (key: string) => api.parameter(key);
   const founded = new Map(
@@ -596,7 +595,6 @@ export function runPastWork(
   const p = (key: string) => api.parameter(key);
   const months = conditionsOf(c);
   if (!months.length) return [];
-  if (before) stopgap("SG-PEOPLE-whole-past-first-month-economy");
   const mean =
     months.reduce((sum, row) => sum + row.unemploymentPct, 0) / months.length;
   const latestEarnings = [...months]
@@ -671,7 +669,7 @@ export function runPastWork(
       : day;
   };
   // The economy pass's record in force on a date; before its first month
-  // the first month stands (SG-PEOPLE-whole-past-first-month-economy).
+  // the first month stands.
   const causeOn = (date: string) => monthOn(months, date).recordId;
   // Pay then: the employer's going rate (else the person's own on day one),
   // moved back by the national hourly earnings of the month.

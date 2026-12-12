@@ -48,8 +48,6 @@ import { corePlaceByKey } from "./place-lookup";
 import { RESIDENTS_KIND } from "./residents-constants";
 export { RESIDENTS_KIND };
 
-export const RESIDENTS_STOPGAP = "SG-CORE-residents-cadence";
-
 export type ResidentFlowKind =
   "wages" | "retirement" | "purchase" | "outside-sales" | "outside-costs";
 
@@ -296,7 +294,6 @@ function collapseToTwoLevelsSetup(
   input: CoreInput,
   options: CollapseOptions = {},
 ) {
-  stopgap(RESIDENTS_STOPGAP);
   const keep = new Set(options.keep ?? fullPeople(input));
   const start = makeIsoDate(input.startedAt);
   const peopleById = new Map(input.people.map((row) => [row.id, row]));
@@ -861,7 +858,6 @@ function collapseToTwoLevelsUnplaced(
           input.seed,
         )
       : 0;
-  if (quartersShare > 0) stopgap("SG-GQ-place-earnings-blend");
   const median = placeEarnings
     ? quartersShare > 0
       ? (1 - quartersShare) * placeEarnings * 100 +

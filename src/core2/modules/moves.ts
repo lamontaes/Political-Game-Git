@@ -92,8 +92,6 @@ export const MOVES_PARAMETERS = rows as unknown as Readonly<
 export { MOVED_AWAY_EVENT };
 const STOPGAP = "SG-P15-moves-weights";
 const ELSEWHERE_STOPGAP = "SG-LIVES-elsewhere-not-into-town";
-const OWNER_STOPGAP = "SG-P15-moves-owners-stay";
-const TAX_STOPGAP = "SG-WEB-moves-full-tax-pull";
 
 type Rates = Readonly<Record<string, number>>;
 const RATES = moverRates as unknown as {
@@ -1182,7 +1180,6 @@ function webLeavingFor(
   const held = cache.rows.get(key);
   if (held) return held;
   const subject: Subject = { age, tenure, householdKind };
-  api.stopgap(TAX_STOPGAP);
   const leaving = webReach(
     api,
     person.placeId,
@@ -1393,10 +1390,8 @@ function decide(api: CoreAPI, person: Readonly<PersonState>): Departure | null {
     going.length > api.parameter("one") &&
     ownsWithMortgage(api.state as CoreState, person.householdId) &&
     !wholeHouseholdGoes(api.state as CoreState, person.householdId, going)
-  ) {
-    api.stopgap(OWNER_STOPGAP);
+  )
     return null;
-  }
   // An officeholder in the household leaves only for a recorded cause (an
   // event's pull), never on a partner's stage of life alone.
   const seated = officeholderIds(api);

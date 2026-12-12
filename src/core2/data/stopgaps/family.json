@@ -12,33 +12,5 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
-    "id": "SG-FAMILY-birth-bonus-not-paid",
-    "kind": "missing-mechanic",
-    "file": "src/core2/births-plan.ts",
-    "line": 227,
-    "whatItFakes": "A birth bonus's effect on births (baby-bonus-to-births) moves nothing: nothing in the game pays a household a bonus for a birth (no law question, bill-catalog policy or budget line does; the child-care assistance topic is unsupported and holds no policy), so the cause, program.birth-bonus-dollars, has no value in any place.",
-    "why": "Milligan's estimate holds around Quebec's own schedule, by parity and in Canadian dollars, so no per-dollar size carries over to a game bill of another amount.",
-    "addedBy": "effects-web family 1 (laws lead), from the family helper's commit e68fb4fa8b",
-    "addedAt": "2026-10-29",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: A birth-bonus bill that pays each household on a birth; the link is then sized from that amount through Milligan's benefit elasticity (0.107) and read where births are decided (src/core2/births-plan.ts and src/core2/births-counted.ts already read the web's births.rate factor).",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
-    "id": "SG-FAMILY-marriage-not-recorded",
-    "kind": "missing-engine",
-    "file": "src/core2/modules/renewal.ts",
-    "line": 620,
-    "whatItFakes": "Marriage equality's effect on same-sex marriages (marriage-equality-to-marriages) moves nothing: it is national law since 2015 that no place differs on (the CTO's ruling of Oct 29), no marriage law is read when two people marry, and nothing counts same-sex marriages by place because no person carries an orientation record and a partner met in play is always of the other sex (SG-LIVES-partner-same-sex). Weddings themselves now happen in play (partnerships.ts).",
-    "why": "How marriage works in play is not yet decided (OWNER-DECISIONS.md, Marriage and children), and no engine decides who partners or marries.",
-    "addedBy": "effects-web family 1 (laws lead), from the family helper's commit e68fb4fa8b",
-    "addedAt": "2026-10-29",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Once adults carry an orientation record and partnering reads it, partnerships.ts counts same-sex marriages by place from its own wedding records, and the link takes a size in that count's unit.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in-triage"
   }
 ]

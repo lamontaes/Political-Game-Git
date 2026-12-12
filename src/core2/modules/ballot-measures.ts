@@ -214,8 +214,6 @@ function countMeasure(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   }
   // The rest of the state: lean bands around the state's 2024 lean, sized by
   // its 2024 vote, each band voting its own view of the question.
-  // stopgapId: SG-GOV-measure-groups-stand-in
-  api.stopgap("SG-GOV-measure-groups-stand-in");
   // This world's 2024 in the state: its votes cast and its two-party lean.
   const usps = measure.stateKey.slice(3);
   const cast = stateTwoPartyVotes(usps, api.state.seed);

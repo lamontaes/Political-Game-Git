@@ -616,9 +616,6 @@ export function stateDay(
     if (authority && GOVERNOR_DECIDES_CLEMENCY.includes(authority)) {
       const next = clemencyDue(api, office.personId, office.stateKey, date);
       if (next) add("clemency", next.id, estimated("clemencyReviewWeekday"));
-    } else if (authority) {
-      // stopgapId: SG-GOV-clemency-boards
-      api.stopgap("SG-GOV-clemency-boards");
     }
   }
   const first = firstWindow(office.stateKey, year);

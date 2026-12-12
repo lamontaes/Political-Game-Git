@@ -5414,8 +5414,6 @@ function dischargePetition(
     rule.kind === "majority" || !rule.numerator || !rule.denominator
       ? Math.floor(seated / 2) + 1
       : Math.ceil((seated * rule.numerator) / rule.denominator - 1e-9);
-  // stopgapId: SG-GOV-discharge-no-wait
-  api.stopgap("SG-GOV-discharge-no-wait");
   const signers = members(api, chamber)
     .map(memberKey)
     .filter((key) => {

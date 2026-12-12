@@ -212,7 +212,6 @@ async function checkForUpdates() {
       },
       ...(process.platform === "darwin"
         ? {
-            // stopgapId: SG-PLAY-desktop-update-dialog-text
             installNote:
               "When you quit, the new version replaces this one in the same folder and opens. Your saves stay where they are.",
           }

@@ -600,7 +600,6 @@
       "proposal": "Keep open and unbound until a separately sourced population marriage-history target or a valid aggregate population calibration harness exists.",
       "calibrationRange": null,
       "calibrated": false,
-      "openStopgapId": "SG-P8-param-marriageReferenceAge",
       "reviewNote": "Structural reference only. The developer target catalog explains the source-linked observations, measurement gap, and non-applicability where relevant; no expected facts are injected into P8."
     },
     {
