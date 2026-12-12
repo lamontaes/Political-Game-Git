@@ -32,6 +32,7 @@ import {
 import { addDays, makeIsoDate } from "../kernel/dates";
 import type { CoreAPI, CoreEventInput, CoreModule, CoreState } from "../types";
 import { countryStateByKey } from "../macro-reads";
+import { stateTownsSummary } from "../town-century";
 
 export const OUTSIDE_BUDGETS_MODULE_ID = "outside-budgets";
 const RUN_KIND = "outside-budgets";
@@ -39,15 +40,10 @@ const RUN_KIND = "outside-budgets";
 export interface StateBase {
   readonly name: string;
   readonly fiscalYearStart: string;
-  readonly population2024?: number;
-  readonly puertoRicoPopulation2025?: number;
-  readonly islandAreaPopulation2020?: number;
 }
-export const residentsOf = (base: StateBase) =>
-  base.population2024 ??
-  base.puertoRicoPopulation2025 ??
-  base.islandAreaPopulation2020 ??
-  0;
+/** A state's or territory's people in this world: its towns' centuries summed. */
+export const residentsOf = (stateKey: string, seed: string) =>
+  stateTownsSummary(stateKey, seed)?.population ?? 0;
 export const STATES = (
   budgetBases as unknown as { places: Record<string, StateBase> }
 ).places;
@@ -148,7 +144,11 @@ const sum = (lines: Readonly<Record<string, number>>) =>
   Object.values(lines).reduce((n, v) => n + v, 0);
 
 /** The state's government row for the budget engine's base (no treasury: a result, not a payer). */
-function government(stateKey: string, base: StateBase): GovernmentRow {
+function government(
+  stateKey: string,
+  base: StateBase,
+  seed: string,
+): GovernmentRow {
   return {
     id: stateKey,
     level: "state",
@@ -156,7 +156,7 @@ function government(stateKey: string, base: StateBase): GovernmentRow {
     organizationId: "",
     jurisdictionId: stateJurisdictionId(stateKey) ?? stateKey,
     fiscalYearStart: base.fiscalYearStart,
-    residents: residentsOf(base),
+    residents: residentsOf(stateKey, seed),
     base: "state",
   };
 }
@@ -175,7 +175,7 @@ function worldBaseFor(
 ): BudgetRow {
   return worldBaseBudgetFor(
     api,
-    government(stateKey, base),
+    government(stateKey, base, api.state.seed),
     stateKey,
     fiscalYear,
     api.state.date,
@@ -239,7 +239,11 @@ function run(api: CoreAPI, opening: boolean): void {
   for (const [stateKey, base] of Object.entries(STATES).sort((a, b) =>
     a[0].localeCompare(b[0]),
   )) {
-    if (stateKey === town || !base.fiscalYearStart || !residentsOf(base))
+    if (
+      stateKey === town ||
+      !base.fiscalYearStart ||
+      !residentsOf(stateKey, api.state.seed)
+    )
       continue;
     // A new fiscal year starts this month in this state, or the world is
     // opening and every state has the year it is in.

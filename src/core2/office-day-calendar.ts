@@ -14,11 +14,10 @@
  * their own ordinances from this same rule, so a body has one set of meeting
  * dates.
  */
-import bases from "../../data/research/money/public-budget-bases.json" with { type: "json" };
 import rows from "./data/office-day/parameters.json" with { type: "json" };
 import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
 import { placeStateKey } from "./place-map";
-import { stateTownIds, townCentury } from "./town-century";
+import { countyCentury, stateTownIds, townCentury } from "./town-century";
 import type { CoreAPI, Source } from "./types";
 
 const PARAMETERS = (
@@ -29,10 +28,6 @@ export function officeDayParameter(key: string): number {
   if (!row) throw new Error(`Unknown office-day parameter: ${key}`);
   return row.value;
 }
-
-const COUNTY_PEOPLE = (
-  bases as unknown as { countyPopulation2024: Record<string, number> }
-).countyPopulation2024;
 
 /** The local office kinds that meet as a body. */
 const BODY_KINDS: ReadonlySet<string> = new Set([
@@ -111,7 +106,7 @@ export interface MeetingRule {
   readonly source: Source;
 }
 
-/** The population a seat's size band reads: the county's for a county office, the town's otherwise. */
+/** The population a seat's size band reads: the county's century for a county office, the town's otherwise. */
 export function bodyPopulation(
   api: CoreAPI,
   kind: string,
@@ -119,7 +114,9 @@ export function bodyPopulation(
 ): number {
   const town = Number(api.state.placeMetadata.referencePopulation);
   if (kind.startsWith("county-")) {
-    const people = countyGeoid ? COUNTY_PEOPLE[countyGeoid] : undefined;
+    const people = countyGeoid
+      ? countyCentury(countyGeoid, api.state.seed)
+      : undefined;
     if (people) return people;
   }
   return Number.isFinite(town) && town > 0 ? town : api.state.people.size;

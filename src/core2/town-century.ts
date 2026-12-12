@@ -734,6 +734,27 @@ export interface PeopleSummary {
 
 const summaries = new Map<string, PeopleSummary>();
 
+/** Every state's and territory's key that has towns on the map. */
+export function stateKeysWithTowns(): readonly string[] {
+  stateTownIds("");
+  return [...townsByState!.keys()];
+}
+
+const nations = new Map<string, number>();
+
+/** The nation's people in this world: every state's and territory's towns summed. */
+export function nationCentury(seed: string): number {
+  const known = nations.get(seed);
+  if (known !== undefined) return known;
+  let people = 0;
+  for (const key of stateKeysWithTowns())
+    people += stateTownsSummary(key, seed)?.population ?? 0;
+  if (nations.size >= c("worldsKept"))
+    nations.delete(nations.keys().next().value!);
+  nations.set(seed, people);
+  return people;
+}
+
 /** A state's towns summed: its people, origins, share born abroad and citizen share of adults. Null for a key with no towns on the map. */
 export function stateTownsSummary(
   stateKey: string,

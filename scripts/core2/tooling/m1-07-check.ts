@@ -36,6 +36,7 @@ import {
   localFiscalYearStart,
 } from "../../../src/core2/modules/budgets";
 import { buildPlayedWorld, monthsAfter, playYear } from "./m1-played-year";
+import { nationCentury } from "../../../src/core2/town-century";
 
 const world = buildPlayedWorld();
 const { api, core } = world;
@@ -222,25 +223,8 @@ const sum = (record: Readonly<Record<string, number>>, keys?: string[]) =>
 const perResidentFigures: Record<string, unknown> = {};
 const unchecked: string[] = [];
 const spread = core.data.parameters.budgetWorldLineSpreadShare?.value ?? 0.06;
-// The nation's residents, as the budgets count them: every place's residents in its row.
-const usPopulation = Object.values(
-  budgetBases.places as unknown as Record<
-    string,
-    {
-      population2024?: number;
-      puertoRicoPopulation2025?: number;
-      islandAreaPopulation2020?: number;
-    }
-  >,
-).reduce(
-  (n, place) =>
-    n +
-    (place.population2024 ??
-      place.puertoRicoPopulation2025 ??
-      place.islandAreaPopulation2020 ??
-      0),
-  0,
-);
+// The nation's residents, as the budgets count them: every state's and territory's towns in this world.
+const usPopulation = nationCentury(api.state.seed);
 const levelFigures: Record<string, unknown> = {};
 for (const gov of govs) {
   const rows = budgetsOf(api, gov.id)

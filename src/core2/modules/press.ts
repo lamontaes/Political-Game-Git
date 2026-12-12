@@ -15,7 +15,6 @@
  * decide for themselves, with a recorded cause, and the story is a public
  * record the news carries.
  */
-import bases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import rows from "../data/press/parameters.json" with { type: "json" };
 import countyPoints from "../data/places/county-points.json" with { type: "json" };
 import briefs from "../data/press/briefs.json" with { type: "json" };
@@ -169,6 +168,7 @@ import {
 export { PRESS_STORY_EVENT } from "../press-desk";
 /** A story a paper ran on an official's hidden act: a bribe taken, or a vote for a firm they or their family own. */
 export const PRESS_EXPOSED = "press.exposed";
+import { countyCentury, stateTownsSummary } from "../town-century";
 import { newsKey, storiesHeard, type Story } from "./news";
 import type { CountedNewsModule } from "./news-listeners";
 
@@ -348,18 +348,6 @@ export function pressParameter(key: string): number {
   if (!row) throw new Error(`Unknown press parameter: ${key}`);
   return row.value;
 }
-
-const BASES = bases as unknown as {
-  places: Record<
-    string,
-    {
-      population2024?: number;
-      puertoRicoPopulation2025?: number;
-      islandAreaPopulation2020?: number;
-    }
-  >;
-  countyPopulation2024: Record<string, number>;
-};
 
 const LOCAL_KINDS: ReadonlySet<string> = new Set(KINDS);
 const logistic = (x: number): number => 1 / (1 + Math.exp(-x));
@@ -913,7 +901,7 @@ function openOfKind(api: CoreAPI, kind: string): number {
  * The people in the town's market, its county: the world's own counted people
  * in every place its residents live (the town and its county as the world
  * grew them), or, in a world that counts none beyond the town, the county's
- * recorded population (the population the world opened with), never fewer
+ * people as this world's century made them (`countyCentury`), never fewer
  * than the town's. A place with no county is in its territory's market.
  */
 export function marketPeople(api: CoreAPI): number {
@@ -929,17 +917,12 @@ export function marketPeople(api: CoreAPI): number {
   if (!county) {
     // A place with no county of record (an island area's towns) is in its
     // territory's market: one paper serves the island, not each town.
-    const base = BASES.places[chain.stateKey];
     const territory =
-      base?.population2024 ??
-      base?.puertoRicoPopulation2025 ??
-      base?.islandAreaPopulation2020 ??
-      0;
+      stateTownsSummary(chain.stateKey, api.state.seed)?.population ?? 0;
     return Math.max(territory, counted, town);
   }
   if (counted > town) return counted;
-  const recorded = BASES.countyPopulation2024[county] ?? 0;
-  return Math.max(recorded, counted, town);
+  return Math.max(countyCentury(county, api.state.seed), counted, town);
 }
 
 const POINTS = (
@@ -966,8 +949,8 @@ function milesBetween(
 /**
  * The people a television station's signal reaches from the town's county:
  * every county whose interior point on the map lies within the signal's
- * reach (`televisionSignalMiles`), the town's own included, at its recorded
- * population, and never fewer than the world counts in the town's market
+ * reach (`televisionSignalMiles`), the town's own included, at its people in
+ * this world (`countyCentury`), and never fewer than the world counts in the town's market
  * (`marketPeople`). A county the map gives no point reaches no one beyond
  * its market.
  */
@@ -982,7 +965,7 @@ function signalPeople(api: CoreAPI): number {
       const reach = pressParameter("televisionSignalMiles");
       for (const [geoid, point] of Object.entries(POINTS))
         if (milesBetween(here, point) <= reach)
-          reached += BASES.countyPopulation2024[geoid] ?? 0;
+          reached += countyCentury(geoid, api.state.seed);
     }
     signalCache.set(api.state, reached);
   }
@@ -2021,20 +2004,13 @@ function peopleAt(api: CoreAPI, level: WireLevel): number {
   if (level === "nation") return Number.POSITIVE_INFINITY;
   const chain = lawChain(api);
   if (level === "state") {
-    const base = BASES.places[chain.stateKey];
     return Math.max(
       town,
-      base?.population2024 ??
-        base?.puertoRicoPopulation2025 ??
-        base?.islandAreaPopulation2020 ??
-        town,
+      stateTownsSummary(chain.stateKey, api.state.seed)?.population ?? town,
     );
   }
   const county = chain.countyGeoids[0];
-  return Math.max(
-    town,
-    (county ? BASES.countyPopulation2024[county] : undefined) ?? town,
-  );
+  return Math.max(town, county ? countyCentury(county, api.state.seed) : town);
 }
 
 /** The level whose people an office answers to. */

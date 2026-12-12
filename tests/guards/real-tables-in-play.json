@@ -178,6 +178,11 @@
       "why": "Statutory township boards, seats and terms."
     },
     {
+      "table": "data/research/money/public-budget-bases.json",
+      "kind": "law",
+      "why": "Names are the map; each place's fiscal year start and budget cycle are the law that sets its budget calendar (budgets.ts, outside-budgets.ts). Its population counts were deleted: every place's people come from the century."
+    },
+    {
       "table": "data/research/offices/presidential-succession.json",
       "kind": "law",
       "why": "The constitutional and statutory line of succession."
@@ -367,12 +372,6 @@
       "kind": "mixed",
       "deletedBy": "#11699",
       "why": "placeCounties is the map; Puerto Rico municipio ACS counts pick each municipio's seat band."
-    },
-    {
-      "table": "data/research/money/public-budget-bases.json",
-      "kind": "mixed",
-      "deletedBy": null,
-      "why": "Names are the map and fiscal years are law; population2024 and countyPopulation2024 set budget scale and meeting intervals."
     },
     {
       "table": "data/research/money/scf-transaction-accounts-2022.json",

@@ -1277,7 +1277,7 @@ function seatLocalFilingOfficers(api: CoreAPI, worldSeed: string): void {
     // An office the data gives as a rule is the body the rule points to for
     // this town, or the office without a county where the game cannot know it.
     const body = describesByRule(office)
-      ? ruleOfficeBody(office, family, lawChain(api).placeKey)
+      ? ruleOfficeBody(office, family, lawChain(api).placeKey, api.state.seed)
       : null;
     seatDrawnOfficer(api, worldSeed, {
       government: townPlaceId,
@@ -1311,8 +1311,8 @@ function seatRuleFilingOfficers(api: CoreAPI, worldSeed: string): void {
   for (const family of ["usHouse", "stateLegislative"] as const) {
     const office = filingRequirements(stateKey, family).filedWith;
     if (!describesByRule(office)) continue;
-    const county = ruleOfficeCounty(office, family, placeKey);
-    const body = ruleOfficeBody(office, family, placeKey);
+    const county = ruleOfficeCounty(office, family, placeKey, api.state.seed);
+    const body = ruleOfficeBody(office, family, placeKey, api.state.seed);
     seatDrawnOfficer(api, worldSeed, {
       government: stateKey,
       post: `${RULE_FILING_OFFICER_POST}:${county ?? "unknown"}`,
