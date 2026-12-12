@@ -1554,19 +1554,8 @@ export function outletsHere(api: CoreAPI): readonly OutletRow[] {
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/**
- * The people who write the town's news: each outlet's head and reporters. A
- * campaign does not ask them for money or evenings, as the press that covers
- * a race does not work for it.
- */
-export function newsroomHere(api: CoreAPI): ReadonlySet<string> {
-  const people = new Set<string>();
-  for (const outlet of outletsHere(api)) {
-    if (outlet.headId) people.add(outlet.headId);
-    for (const id of outlet.reporterIds ?? []) people.add(id);
-  }
-  return people;
-}
+/** The people who write the town's news (src/core2/newsroom.ts). */
+export { newsroomHere } from "../newsroom";
 
 /**
  * How a person says an outlet: what it is (a paper is read in, a television or

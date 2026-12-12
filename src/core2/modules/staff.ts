@@ -16,7 +16,7 @@
  * constituent case in the official's office.
  */
 import { townLean } from "./campaigns";
-import { newsroomHere } from "./press";
+import { newsroomHere } from "../newsroom";
 import { ownersOfOpenBusinesses } from "./business";
 import { workedToday } from "./jobs";
 import {
