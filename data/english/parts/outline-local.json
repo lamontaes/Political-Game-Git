@@ -9012,10 +9012,10 @@
       "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
     },
     {
-      "key": "outline-local.stand.under-my-plan-for-tax-rates-that-rise-with-income-nobody-in-real",
+      "key": "outline-local.stand.under-my-plan-for-tax-rates-that-rise-with-income-people-in-real",
       "move": "stand",
       "kind": "spoken",
-      "text": "Under my plan for tax rates that rise with income, nobody in {realm-name} earning an ordinary paycheck would pay more. That's a promise I'll put in writing.",
+      "text": "Under my plan for tax rates that rise with income, people in {realm-name} earning an ordinary paycheck would pay the lowest rate. That's a promise I'll put in writing.",
       "uses": [
         {
           "subject": "campaign-speech",
