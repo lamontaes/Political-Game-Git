@@ -14498,10 +14498,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.most-people-in-realm-name-get-everywhere-they-go-by-car-the-gas",
+      "key": "outline-theme.stand.most-people-in-realm-name-get-everywhere-they-go-by-car-what-th",
       "move": "stand",
       "kind": "spoken",
-      "text": "Most people in {realm-name} get everywhere they go by car. The gas tax they pay should fix the roads they drive on.",
+      "text": "Most people in {realm-name} get everywhere they go by car. What they pay to use the roads should fix the roads they drive on.",
       "uses": [
         {
           "subject": "state-of-the-state",

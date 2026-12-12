@@ -12364,10 +12364,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.our-public-works-crew-in-realm-name-pulls-cans-out-of-the-creek",
+      "key": "outline-local.stand.town-crews-across-realm-name-pull-cans-out-of-creeks-every-spri",
       "move": "stand",
       "kind": "spoken",
-      "text": "Our public works crew in {realm-name} pulls cans out of the creek every spring. A deposit would bring most of them back before they got there.",
+      "text": "Town crews across {realm-name} pull cans out of creeks every spring. A deposit would bring most of them back before they got there.",
       "uses": [
         {
           "subject": "town-address",
@@ -12397,10 +12397,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.every-bottle-that-goes-back-to-the-store-is-one-realm-name-doesn",
+      "key": "outline-local.stand.every-bottle-that-goes-back-to-the-store-is-one-the-towns-of-rea",
       "move": "stand",
       "kind": "spoken",
-      "text": "Every bottle that goes back to the store is one {realm-name} doesn't pay to truck to the landfill. That's money back in our budget.",
+      "text": "Every bottle that goes back to the store is one the towns of {realm-name} don't pay to truck to the landfill. That's money back in local budgets.",
       "uses": [
         {
           "subject": "town-address",
@@ -12429,10 +12429,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.a-return-center-would-bring-a-few-jobs-to-realm-name-and-a-place",
+      "key": "outline-local.stand.return-centers-would-bring-jobs-to-towns-across-realm-name-and-g",
       "move": "stand",
       "kind": "spoken",
-      "text": "A return center would bring a few jobs to {realm-name}, and a place where anyone can turn a bag of empties into cash.",
+      "text": "Return centers would bring jobs to towns across {realm-name}, and give anyone a place to turn a bag of empties into cash.",
       "uses": [
         {
           "subject": "town-address",
@@ -12693,10 +12693,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.our-recycling-pickup-already-takes-bottles-a-deposit-pulls-out-t",
+      "key": "outline-local.stand.most-towns-in-realm-name-already-pick-up-bottles-for-recycling-a",
       "move": "stand",
       "kind": "spoken",
-      "text": "Our recycling pickup already takes bottles. A deposit pulls out the cans worth money and leaves {realm-name} paying to haul the rest.",
+      "text": "Most towns in {realm-name} already pick up bottles for recycling. A deposit pulls out the cans worth money and leaves the towns paying to haul the rest.",
       "uses": [
         {
           "subject": "town-address",
@@ -12768,10 +12768,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.the-litter-here-comes-from-a-handful-of-people-i-d-put-an-office",
+      "key": "outline-local.stand.most-of-the-litter-in-realm-name-comes-from-a-careless-few-id-ra",
       "move": "stand",
       "kind": "spoken",
-      "text": "The litter here comes from a handful of people. I'd put an officer out writing litter tickets before I'd charge every family in {realm-name} at the register.",
+      "text": "Most of the litter in {realm-name} comes from a careless few. I'd rather fine them than add a deposit to every family's grocery bill.",
       "uses": [
         {
           "subject": "town-address",
@@ -13290,10 +13290,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.a-bus-down-our-main-road-would-get-people-in-realm-name-to-the-g",
+      "key": "outline-local.stand.a-bus-down-the-main-road-in-more-towns-across-realm-name-would-g",
       "move": "stand",
       "kind": "spoken",
-      "text": "A bus down our main road would get people in {realm-name} to the grocery store and the clinic without begging a neighbor for a ride.",
+      "text": "A bus down the main road in more towns across {realm-name} would get people to the grocery store and the clinic without begging a neighbor for a ride.",
       "uses": [
         {
           "subject": "town-address",
@@ -13368,7 +13368,7 @@
       "key": "outline-local.stand.teenagers-in-realm-name-could-get-to-a-first-job-or-a-night-clas",
       "move": "stand",
       "kind": "spoken",
-      "text": "Teenagers in {realm-name} could get to a first job or a night class on their own if a bus ran past the high school.",
+      "text": "Teenagers in {realm-name} could get to a first job or a night class on their own if a bus ran past their high school.",
       "uses": [
         {
           "subject": "town-address",
@@ -13397,10 +13397,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.we-keep-paving-lots-downtown-in-realm-name-for-cars-that-sit-the",
+      "key": "outline-local.stand.towns-across-realm-name-keep-paving-downtown-lots-for-cars-that",
       "move": "stand",
       "kind": "spoken",
-      "text": "We keep paving lots downtown in {realm-name} for cars that sit there all day. A bus would free up that land for something better.",
+      "text": "Towns across {realm-name} keep paving downtown lots for cars that sit there all day. A bus would free up that land for something better.",
       "uses": [
         {
           "subject": "town-address",
@@ -13475,10 +13475,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.shift-workers-in-realm-name-finish-at-midnight-a-late-bus-is-how",
+      "key": "outline-local.stand.plenty-of-shift-workers-in-realm-name-finish-at-midnight-a-late",
       "move": "stand",
       "kind": "spoken",
-      "text": "Shift workers in {realm-name} finish at midnight. A late bus is how they get home without paying for a cab they can't afford.",
+      "text": "Plenty of shift workers in {realm-name} finish at midnight. A late bus would get them home without a cab fare they can't afford.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -13518,10 +13518,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.people-in-realm-name-want-the-potholes-on-their-own-street-fille",
+      "key": "outline-local.stand.people-in-realm-name-want-the-potholes-on-their-own-roads-filled",
       "move": "stand",
       "kind": "spoken",
-      "text": "People in {realm-name} want the potholes on their own street filled before we buy a single new bus.",
+      "text": "People in {realm-name} want the potholes on their own roads filled before the state buys a single new bus.",
       "uses": [
         {
           "subject": "town-address",
