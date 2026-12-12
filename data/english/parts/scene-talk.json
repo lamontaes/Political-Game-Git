@@ -106491,33 +106491,6 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-take-it",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "You take it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["won"],
-          "excludesFacts": ["several"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
       "key": "scene-talk.narrate-returns-mine.the-seat-for-office-is-yours",
       "move": "narrate-returns-mine",
       "kind": "spoken",
