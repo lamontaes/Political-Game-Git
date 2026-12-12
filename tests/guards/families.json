@@ -510,6 +510,7 @@
         "tests/src/core2/staff-counted-employed.test.ts",
         "tests/src/core2/staff-never-hires-the-player.test.ts",
         "tests/src/core2/staff-no-unpaid-aide.test.ts",
+        "tests/src/core2/staff-not-from-newsroom.test.ts",
         "tests/src/core2/staff-paid-every-place.test.ts",
         "tests/src/core2/staff.test.ts",
         "src/core2/office-day-*.ts",
