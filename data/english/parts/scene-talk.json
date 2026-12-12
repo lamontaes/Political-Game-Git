@@ -106491,10 +106491,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.the-seat-for-office-is-yours",
+      "key": "scene-talk.narrate-returns-mine.you-re-the-winner",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "The seat for {office} is yours.",
+      "text": "You're the winner.",
       "uses": [
         {
           "subject": "scene",
