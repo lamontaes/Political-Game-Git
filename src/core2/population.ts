@@ -1006,7 +1006,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     world,
     options.seed,
     countyGeoidByPerson,
-    undefined,
     outsideLaborForceIds,
   );
   openingTownJobs(
@@ -1123,7 +1122,6 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
           options.seed,
           undefined,
           countyGeoidByPerson,
-          undefined,
           startMinimumHourly ?? undefined,
           outsideLaborForceIds,
         );

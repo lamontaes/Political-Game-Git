@@ -22,7 +22,7 @@ checked: fable 2026-11-10
 
 **What.** Source the numbers behind residents' employment. Each row below is a registered stopgap whose replacement waits on sourced or estimated data. For each row, find a public source with a year and a unit, record the figure as a SOURCED or ESTIMATED parameter row with a citation and a spread, put the research file under data/research/people/ with a reader, and resolve the stopgap row. Where a row's replacement is a mechanic rather than a number, source what that mechanic will read and leave the mechanic to the area's builder, naming the pool item in the PR. Only the employment-proxy row remains here. The cadence and district-placement rows moved to research-residents-cadence-sourced and research-residents-district-placement-sourced and are left out of the list below, and research-residents-employment-island-areas holds the island areas' own employment-by-age tables. The earlier pull request delivered only the county observations (src/core2/data/resident-employment-counties.json). The employment proxy uses national CPS age ratios where county ACS cells are missing or suppressed.
 
-- `SG-P8-resident-employment-proxy` in src/core2/data/resident-employment.json: Uses national pre-opening CPS age ratios and a tunable local scale when actual county ACS cells are unavailable. Replacement: Valid county B23001 civilian employed/resident-age observations, suppression/MOE handling and territorial equivalents. (parameter rows: src/core2/data/parameters.json:openingMissingCountyEmploymentScale)
+- `SG-P8-resident-employment-proxy` in src/core2/data/resident-employment.json (removed): Uses national pre-opening CPS age ratios and a tunable local scale when actual county ACS cells are unavailable. Replacement: Valid county B23001 civilian employed/resident-age observations, suppression/MOE handling and territorial equivalents. (parameter rows: src/core2/data/parameters.json:openingMissingCountyEmploymentScale)
 
 **Cause.** Design: each stopgap row named below is still open in its family file under src/core2/data/stopgaps/ and waits on sourced data. The rule is AGENTS.md "Placeholders" (every shortcut registered, every number tagged SOURCED, ESTIMATED or TUNABLE), and the research is in docs/research/pool-feeder-oct20/research-residents-sourced-parameters.md.
 
@@ -36,7 +36,7 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/data/resident-employment.json, src/core2/modules/residents.ts, src/core2/residents.ts, src/core2/data/parameters.json, src/core2/data/stopgaps/p8.json, data/research/people/
+**Files.** src/core2/world-opening-scale.ts, src/core2/opening-employment.ts, src/core2/modules/residents.ts, src/core2/residents.ts, src/core2/data/parameters.json, src/core2/data/stopgaps/p8.json, data/research/people/
 
 **Notes.** Folded from: people-stopgap-resident-employment-missing-local-observation, people-stopgap-residents-aggregate-cadence, people-stopgap-residents-assumed-data. Rows that are not numbers (missing mechanics in law reach, for example) stay registered; this item sources what they will read.
 

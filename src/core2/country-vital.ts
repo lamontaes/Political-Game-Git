@@ -13,8 +13,24 @@ type Strength = (key: string) => number;
 /** Income fifths in each band. */
 export const COUNTRY_FIFTHS = 5;
 
+/** The country tier's adult age bands, youngest first. */
+export const COUNTRY_AGE_BANDS = [
+  "18-29",
+  "30-44",
+  "45-64",
+  "65-plus",
+] as const;
+
+/** Each band's suffix on the tier's parameter names (`countryParticipationAge18To29`), in band order. */
+export const COUNTRY_BAND_KEYS = [
+  "Age18To29",
+  "Age30To44",
+  "Age45To64",
+  "Age65Plus",
+] as const;
+
 /** The first and last age each band holds (the oldest runs to the end of the mortality curve). */
-const BAND_AGES: readonly (readonly [number, number])[] = [
+export const COUNTRY_BAND_AGES: readonly (readonly [number, number])[] = [
   [18, 29],
   [30, 44],
   [45, 64],
@@ -32,7 +48,7 @@ export function bandBirths(p: Strength): number[][] {
   const center = p("countryBirthAgeCenter");
   const spread = p("countryBirthAgeSpread");
   const perFifth = p("countryBirthLogPerIncomeFifth");
-  return BAND_AGES.map(([from, to]) => {
+  return COUNTRY_BAND_AGES.map(([from, to]) => {
     let shape = 0;
     for (let age = from; age <= to; age += 1) {
       const d = (age + 0.5 - center) / spread;
@@ -61,7 +77,7 @@ export function bandDeaths(p: Strength): number[][] {
   const at30 = p("countryDeathAt30PerYear");
   const climb = p("countryDeathLogPerYearOfAge");
   const perFifth = p("countryDeathLogPerIncomeFifth");
-  return BAND_AGES.map(([from, to]) => {
+  return COUNTRY_BAND_AGES.map(([from, to]) => {
     let living = 1;
     let dying = 0;
     let lived = 0;

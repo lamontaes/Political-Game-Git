@@ -1,6 +1,5 @@
 import openingEmploymentData from "./data/opening-employment.json" with { type: "json" };
 import { partTimeShare } from "./shares";
-import residentData from "./data/resident-employment.json" with { type: "json" };
 import {
   addDays,
   ageOnDate,
@@ -41,7 +40,7 @@ import type {
 import { parameter as p } from "./parameters";
 import { openingTenureYears } from "./opening-job-tenure";
 import { stopgap } from "./stopgaps";
-import { worldEmploymentFactor } from "./world-opening-scale";
+import { openingEmploymentBand } from "./world-opening-scale";
 import type { JobInput, Source } from "./types";
 
 function estimatedSource(
@@ -110,60 +109,28 @@ export function openingJobStart(input: {
     .at(-p("one"))!;
 }
 
-export interface EmploymentAgeRow {
-  id: string;
-  minimumAgeParameter: string;
-  maximumAgeParameter?: string;
-  nationalPopulationParameter?: string;
-  nationalEmployedParameter?: string;
-}
-export interface ResidentEmploymentData {
-  nationalAgeRows: readonly EmploymentAgeRow[];
-  missingCountyScaleParameter: string;
-  stopgapId: string;
-  source: { citation: string; asOf: string };
-}
-export const DEFAULT_RESIDENT_EMPLOYMENT: ResidentEmploymentData = residentData;
-const inAgeRow = (age: number, row: EmploymentAgeRow) =>
-  age >= p(row.minimumAgeParameter) &&
-  (!row.maximumAgeParameter || age < p(row.maximumAgeParameter));
-
 /**
- * The share of an age band employed in this world on its first day: the measured age pattern
- * (CPS, calibration only) times how much of its labor force this world's own economy employs
- * against the measured year (`worldEmploymentFactor`). Every place reads the nation's pattern
- * (stopgap `SG-P8-resident-employment-proxy`) until the world's regional economy gives a place its
- * own (owner, Dec 7, 2026: "Real pay, jobs... come from the world").
+ * The share of an age band employed in this world on its first day: the country tier's own rule
+ * for how much of the band works, at the employment this world's own century reached
+ * (`openingEmploymentBand`). Every place reads the nation's band (stopgap
+ * `SG-P8-resident-employment-proxy`) until the world's regional economy gives a place its own
+ * (owner, Dec 7, 2026: "Real pay, jobs... come from the world"). Undefined under the first adult
+ * band: nobody under 18 opens with a job.
  */
 export function residentEmploymentRate(
   age: number,
   world: { seed: string; startedAt: string },
-  data: ResidentEmploymentData = DEFAULT_RESIDENT_EMPLOYMENT,
 ): { rate: number; basis: string; ageId: string; source: string } | undefined {
-  const row = data.nationalAgeRows.find((entry) => inAgeRow(age, entry));
-  if (!row?.nationalPopulationParameter || !row.nationalEmployedParameter)
-    return undefined;
   // stopgapId: SG-P8-resident-employment-proxy
   stopgap("SG-P8-resident-employment-proxy");
-  if (data.stopgapId !== "SG-P8-resident-employment-proxy")
-    stopgap(data.stopgapId);
-  const population = p(row.nationalPopulationParameter),
-    employed = p(row.nationalEmployedParameter);
-  if (population <= p("zero") || employed < p("zero") || employed > population)
-    throw new Error("Invalid resident employment source counts.");
-  const scale = p(data.missingCountyScaleParameter);
-  if (!Number.isFinite(scale) || scale < p("zero"))
-    throw new Error("Invalid resident employment proxy scale.");
+  const band = openingEmploymentBand(age, world.seed, world.startedAt);
+  if (!band) return undefined;
   return {
-    rate: Math.min(
-      p("one"),
-      (employed / population) *
-        scale *
-        worldEmploymentFactor(world.seed, world.startedAt),
-    ),
+    rate: band.employedShare,
     basis: "national-age-pattern-at-the-world's-own-employment",
-    ageId: row.id,
-    source: data.source.citation,
+    ageId: band.id,
+    source:
+      "The country tier's participation by age band, at the world's opening-month employment",
   };
 }
 
@@ -259,7 +226,6 @@ export function openingEmploymentCohorts(
   world: World,
   seed: string,
   countyGeoidByPerson: ReadonlyMap<string, string> = new Map(),
-  rateData: ResidentEmploymentData = DEFAULT_RESIDENT_EMPLOYMENT,
   outsideLaborForce: ReadonlySet<string> = new Set(),
 ): {
   ageTargets: Map<string, OpeningEmploymentCohort>;
@@ -283,11 +249,10 @@ export function openingEmploymentCohorts(
     // noninstitutional population already.
     if (outsideLaborForce.has(resident.personId)) continue;
     const county = countyGeoidByPerson.get(resident.personId);
-    const rate = residentEmploymentRate(
-      resident.age,
-      { seed, startedAt: world.currentDate },
-      rateData,
-    );
+    const rate = residentEmploymentRate(resident.age, {
+      seed,
+      startedAt: world.currentDate,
+    });
     if (!rate) continue;
     const key = `${county ?? "missing-county"}:${rate.ageId}`;
     const row = ageTargets.get(key) ?? {
@@ -326,7 +291,6 @@ export function openingEmploymentFromRecordedRoles(
   seed: string,
   data: OpeningEmploymentData = openingEmploymentData,
   countyGeoidByPerson: ReadonlyMap<string, string> = new Map(),
-  rateData: ResidentEmploymentData = DEFAULT_RESIDENT_EMPLOYMENT,
   /** The minimum wage in force on the start date, dollars an hour; the table's rate when omitted. */
   minimumHourly?: number,
   /**
@@ -370,7 +334,6 @@ export function openingEmploymentFromRecordedRoles(
       world,
       seed,
       countyGeoidByPerson,
-      rateData,
       outsideLaborForce,
     );
 

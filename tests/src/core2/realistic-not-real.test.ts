@@ -58,7 +58,6 @@ import { REGIONAL_MODULE_ID } from "../../../src/core2/modules/regional";
 import { type RegionMonth } from "../../../src/core2/regional-model";
 import { coreAPI } from "../../../src/core2/state";
 import {
-  DEFAULT_RESIDENT_EMPLOYMENT,
   residentEmploymentRate,
   type OpeningEmploymentAllocation,
 } from "../../../src/core2/opening-employment";
@@ -77,7 +76,7 @@ import {
 import { hudRentRowFor } from "../../../src/core2/hud-rents";
 import {
   dollarsOfPayHours,
-  worldEmploymentFactor,
+  openingEmploymentBands,
 } from "../../../src/core2/world-opening-scale";
 import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 import { pastPriceRatio } from "../../../src/core2/housing-price-path";
@@ -427,26 +426,23 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     const worldA = { seed: a.seed, startedAt: a.startedAt },
       worldB = { seed: b.seed, startedAt: b.startedAt };
     // Row 10: every age band's employed share, read from the opening's
-    // receipt, is the nation's age pattern at this world's own employment.
+    // receipt, is the country tier's band at this world's own employment.
     const receipt = JSON.parse(
       a.placeMetadata!.openingEmploymentReceipt!,
     ) as OpeningEmploymentAllocation["receipt"];
     expect(receipt.ageTargets.length, where).toBeGreaterThan(0);
     for (const row of receipt.ageTargets) {
       const ageId = row.key.split(":").at(-1)!;
-      const def = DEFAULT_RESIDENT_EMPLOYMENT.nationalAgeRows.find(
-        (r) => r.id === ageId,
-      )!;
-      const age = parameter(def.minimumAgeParameter);
+      const age = Number.parseInt(ageId, 10);
       expect(row.rate, `${where} employed share ${row.key}`).toBeCloseTo(
         residentEmploymentRate(age, worldA)!.rate,
         12,
       );
     }
     expect(
-      worldEmploymentFactor(a.seed, a.startedAt),
+      openingEmploymentBands(a.seed, a.startedAt)[0]!.employedShare,
       `${where} employment: other world`,
-    ).not.toBe(worldEmploymentFactor(b.seed, b.startedAt));
+    ).not.toBe(openingEmploymentBands(b.seed, b.startedAt)[0]!.employedShare);
     // Row 11: pay for every occupation is its place against average pay
     // times the world's own average pay, so two worlds pay differently.
     const payA: number[] = [],
