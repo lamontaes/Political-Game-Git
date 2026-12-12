@@ -14,6 +14,7 @@ import {
 import {
   knockDoors,
   openCampaigns,
+  townLean,
 } from "../../../src/core2/modules/campaigns";
 import { personLean, personStance } from "../../../src/core2/campaign-views";
 import { PLATFORM_QUESTIONS } from "../../../src/core2/campaign-data";
@@ -68,8 +69,12 @@ describe(`door knocking warmth balance (seed ${seed})`, () => {
       // there would wait for it.
       advanceToFilingOpen(core);
       const api = coreAPI(core);
+      // The median voter as the campaign engine reads every voter: by the
+      // town's own lean. Read with a lean of 0, a town far to one side put
+      // the platform far from its voters (Washington, District of Columbia,
+      // seed ed103fcafd706f31: 39 cooler and 12 warmer of 51).
       const leans = [...core.people.values()]
-        .map((p) => personLean(core.people, p, 0))
+        .map((p) => personLean(core.people, p, townLean(api)))
         .sort((a, b) => a - b);
       const median = leans[Math.floor(leans.length / 2)]!;
       const platform = PLATFORM_QUESTIONS.slice(0, 4).map(
