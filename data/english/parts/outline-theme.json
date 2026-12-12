@@ -13310,6 +13310,450 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-theme.stand.some-of-what-spends-on-highways-should-go-to-buses-and-trains-so",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some of what {realm-name} spends on highways should go to buses and trains, so people who can't drive, or can't afford to, can still get to work.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.every-new-lane-fills-up-again-and-moving-some-highway-money-to-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every new lane fills up again, and moving some highway money to transit gives people in {realm-name} another way to get where they're going.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.road-projects-work-better-when-people-have-another-way-to-travel",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Road projects work better when people have another way to travel, so I want part of {realm-name}'s highway money going to transit.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-put-some-of-its-highway-money-into-transit-because-a-b",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want {realm-name} to put some of its highway money into transit, because a bus that comes often does more for a worker without a car than a wider road.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.people-in-who-don-t-drive-young-and-old-count-too-and-a-share-of",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People in {realm-name} who don't drive, young and old, count too, and a share of our transportation money should serve them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.shifting-part-of-the-highway-budget-to-transit-is-how-gets-more",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Shifting part of the highway budget to transit is how {realm-name} gets more people moving without paving more land.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.highway-money-in-should-fix-the-roads-and-bridges-people-drive-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Highway money in {realm-name} should fix the roads and bridges people drive every day, not pay for buses many of them will never ride.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.i-m-against-moving-highway-funds-to-transit-because-a-road-in-ba",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against moving highway funds to transit, because a road in bad shape costs every driver in {realm-name} money and time.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.drivers-pay-for-the-roads-every-time-they-fill-the-tank-and-that",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Drivers pay for the roads every time they fill the tank, and that money in {realm-name} should go back into the roads.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.trucks-on-s-highways-carry-what-its-businesses-make-and-sell-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Trucks on {realm-name}'s highways carry what its businesses make and sell, and taking money from those roads hurts those businesses.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.transit-has-its-place-but-it-shouldn-t-come-out-of-the-money-nee",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Transit has its place, but it shouldn't come out of the money {realm-name} needs to keep its roads safe.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
+    },
+    {
+      "key": "outline-theme.stand.road-money-in-should-go-first-to-keeping-the-roads-we-have-in-go",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Road money in {realm-name} should go first to keeping the roads we have in good repair, and transit should be paid for some other way.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-moving-road-money-to-transit"]
     }
   ]
 }

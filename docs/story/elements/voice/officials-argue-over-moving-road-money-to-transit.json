@@ -1,0 +1,38 @@
+{
+  "id": "officials-argue-over-moving-road-money-to-transit",
+  "kind": "voice",
+  "summary": "Governors, council members and candidates argue over whether part of the money for highways and roads should go to buses and trains instead.",
+  "realLife": "In Charlotte's 2023 council debate over a transportation plan, one member said that road projects fail without transit, because drivers need another way to go, and tied it to getting trips out of cars with one person in them. Others pushed to spend on roads sooner to win over state lawmakers, and asked what voters would get for their money. When Phoenix's council voted in 2018 to study moving voter-approved transit money to road repair, supporters treated worn roads as the more urgent need. Critics said the council would be overriding the voters and putting bus service, rail and safer walking and biking routes at risk. Supporters of transit speak of people who can't drive, of lanes that fill up again, and of moving more people without more pavement. Supporters of roads speak of drivers who pay at the pump, of trucks and businesses that ship, and of repairs that come first.",
+  "sources": [
+    "WFAE, Charlotte tweaks transit plan to spend sooner on roads, but city council is still divided (Jan 2023): https://www.wfae.org/politics/2023-01-30/charlotte-tweaks-transit-plan-to-spend-sooner-on-roads-but-city-council-is-still-divided",
+    "Streetsblog USA, Phoenix City Council moves to hijack transit money for roads (Aug 2018): https://usa.streetsblog.org/2018/08/31/phoenix-city-council-moves-to-hijack-transit-money-for-roads"
+  ],
+  "inGame": "A candidate, governor or member takes a stand for or against moving part of the highway and road budget to transit.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "A road backer says drivers pay for the roads and the money should keep them in repair.",
+      "pulledBy": "stance-against on shift-highway-funds-to-transit",
+      "writesBack": "Voters weigh road repair against a way to travel without a car."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker grants that transit has its place but wants it paid for on its own, not out of road money.",
+      "pulledBy": "stance-against on shift-highway-funds-to-transit",
+      "writesBack": "Voters weigh where transit money should come from."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+  ]
+}
