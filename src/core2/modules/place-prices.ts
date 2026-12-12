@@ -100,8 +100,8 @@ const worldGoodsBySeed = new Map<
  * real figures in my game"). The data hold relationships: spending, fares and
  * prices in points of the price index and the average household's income in
  * hours of average pay (src/core2/data/prices/goods.json), so each amount is
- * this world's own price index or pay on its first day times its
- * relationship. What each household uses (trips, miles, the share
+ * this world's own pay on its first day times its relationship (a price point
+ * through `payHoursPerPricePoint`). What each household uses (trips, miles, the share
  * subscribing, containers, vehicles) is what its own pay buys at its own
  * prices: a spending relationship in hours of pay over a unit's cost in points
  * of the price index. What law sets, the fuel tax per gallon, is the law's.

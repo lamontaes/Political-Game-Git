@@ -86,15 +86,23 @@ export function dollarsOfPayHours(
 }
 
 /**
- * Dollars in this world for a figure the game holds against the price index (a basket of goods
- * measured as index points): the same relationship for things priced like goods, not like work.
+ * Dollars in this world for a figure the game holds in points of the price index (a basket of
+ * goods measured as index points when it was surveyed). A point is turned into hours of the
+ * nation's average pay by the one relationship the survey month gives (`payHoursPerPricePoint`,
+ * what a point of prices cost in hours of work then), and those hours into dollars at this
+ * world's own pay on its first day. The world's own price index is not the scale: it runs from 100
+ * in 1925, so a point of the published index is not a point of the world's.
  */
 export function dollarsOfPriceUnits(
   units: number,
   seed: string,
   startedAt: string,
 ): number {
-  return units * worldOpeningScale(seed, startedAt).priceIndex;
+  return dollarsOfPayHours(
+    units * parameter("payHoursPerPricePoint"),
+    seed,
+    startedAt,
+  );
 }
 
 /**
