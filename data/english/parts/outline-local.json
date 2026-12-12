@@ -6602,7 +6602,7 @@
       "key": "outline-local.stand.plumbers-and-gas-suppliers-who-work-in-realm-name-make-part-of-t",
       "move": "stand",
       "kind": "spoken",
-      "text": "Plumbers and gas suppliers who work in {realm-name} make part of their living off new buildings. This rule starts cutting into that work.",
+      "text": "Plumbers and gas suppliers who work in {realm-name} make part of their living off new buildings. This rule would cut into that work.",
       "uses": [
         {
           "subject": "campaign-speech",

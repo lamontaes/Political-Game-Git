@@ -8093,52 +8093,6 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-kitchen-that-goes-electric-in-realm-name-is-only-as-clean-as-t",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A kitchen that goes electric in {realm-name} is only as clean as the plant feeding it. Banning the gas line doesn't make that plant any cleaner.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-skeptical"
-      ],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
-      ],
-      "issues": [
-        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
-      ]
-    },
-    {
       "key": "outline-theme.stand.parks-always-lose-when-money-s-tight-in-realm-name-setting-aside",
       "move": "stand",
       "kind": "spoken",
