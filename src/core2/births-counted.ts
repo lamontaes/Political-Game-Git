@@ -1339,7 +1339,7 @@ function applyCountedPlaceExposure(
           source: {
             tag: "ESTIMATED",
             asOf: date,
-            citation: `The trip to the nearest provider, ${decision.miles} miles, from the per-place table read by providerMiles.`,
+            citation: `The trip to the nearest provider, ${decision.miles} miles, from the map and the states' laws in force, read by providerMiles.`,
             estimatedFrom: "renewalTravelCostPerMileMinor",
           },
         });
