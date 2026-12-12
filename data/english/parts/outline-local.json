@@ -12362,6 +12362,426 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-local.stand.i-want-new-homes-in-built-all-electric-so-families-aren-t-paying",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want new homes in {realm-name} built all-electric, so families aren't paying to rip out gas lines twenty years from now.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.kids-shouldn-t-breathe-gas-fumes-in-their-own-kitchens-and-new-h",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Kids shouldn't breathe gas fumes in their own kitchens, and new homes in {realm-name} can be built with no gas lines at all.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.i-stand-for-new-buildings-in-that-run-on-electricity-from-day-on",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I stand for new buildings in {realm-name} that run on electricity from day one.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.building-a-home-without-gas-costs-less-than-switching-it-over-la",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Building a home without gas costs less than switching it over later, and I want {realm-name} to spare families that expense.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.a-rule-for-new-buildings-only-leaves-every-gas-stove-already-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A rule for new buildings only leaves every gas stove already in {realm-name} right where it is.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.heat-pumps-heat-and-cool-a-home-on-one-system-and-new-buildings",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Heat pumps heat and cool a home on one system, and new buildings in {realm-name} should come with them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.i-won-t-tell-the-next-family-who-builds-in-how-to-heat-their-hom",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I won't tell the next family who builds in {realm-name} how to heat their home or cook their dinner.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.making-a-new-building-go-all-electric-can-raise-what-it-costs-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Making a new building go all-electric can raise what it costs to build, and in {realm-name} that cost lands on buyers and renters.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.when-the-power-goes-out-a-gas-stove-still-cooks-a-meal-and-i-wan",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When the power goes out, a gas stove still cooks a meal, and I want families who build in {realm-name} to have that choice.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.restaurants-cook-with-gas-for-a-reason-and-i-don-t-want-new-ones",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Restaurants cook with gas for a reason, and I don't want new ones in {realm-name} told they can't.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.a-gas-ban-only-works-if-the-grid-can-carry-the-load-and-nobody-h",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A gas ban only works if the grid can carry the load, and nobody has shown me that the grid in {realm-name} can.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
+    },
+    {
+      "key": "outline-local.stand.a-ban-on-new-hookups-leaves-every-gas-furnace-already-running-un",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A ban on new hookups leaves every gas furnace already running untouched, so the next family to build in {realm-name} pays for little gain.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-banning-gas-in-new-buildings"]
     }
   ]
 }
