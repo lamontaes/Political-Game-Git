@@ -731,7 +731,7 @@ function openTreasury(
  * world's seed, its size between the floor share of the spread and the whole
  * spread named by `spreadKey`. The same factor every year, so a base year and
  * its successors agree. Budget lines, the federal debt and its holders, the
- * payees of a line and the states' federal stakes
+ * payees of a line, the service charges' mix and the states' federal stakes
  * all move by it.
  */
 export function budgetWorldFactor(

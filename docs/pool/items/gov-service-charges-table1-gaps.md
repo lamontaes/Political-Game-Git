@@ -15,11 +15,11 @@ claimed-at: 2026-10-20T11:07:14.365Z
 
 **What.** Ten state-and-local rows in the 2022 service-charge export differ from Census Table 1 (22slsstab1.xlsx) by more than 10 percent. Find the item codes that explain each gap, or record that Table 1 uses a rule the item-code file does not carry.
 
-**Rules.** Read only `data/source/government-finances/census-tables/` and the technical documentation. No place named in logic. Any code added to `scripts/research/export-service-charges-2022.py` (removed) is sourced by its documentation line.
+**Rules.** Read only `data/source/government-finances/census-tables/` and the technical documentation. No place named in logic. Any code added to `scripts/research/export-service-charges-2022.py` is sourced by its documentation line.
 
 **Done when.** Each of the ten rows below matches Table 1 within 10 percent, or the item says why no item-code sum can.
 
-**Files.** `data/source/government-finances/census-tables/`.
+**Files.** `scripts/research/export-service-charges-2022.py`, `data/source/government-finances/census-tables/`.
 
 **Notes.** The gaps (item codes against Table 1):
 

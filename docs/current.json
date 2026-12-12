@@ -4799,18 +4799,6 @@
       "why": "Each treasury now opens holding what its own monthly close keeps (openTreasury), from the world's opening budget and payroll, not copied fund balances."
     },
     {
-      "old": "data/research/money/service-charges-2022.json",
-      "now": "src/core2/data/budgets/service-charge-recovery.json",
-      "when": "2026-12-10",
-      "why": "A government's charges by service now follow its own spending in force, line by line, times how much of a dollar spent on each service comes back as charges (one national strength per service), not each state's copied mix."
-    },
-    {
-      "old": "scripts/research/export-service-charges-2022.py",
-      "now": "scripts/research/export-service-charge-recovery.py",
-      "when": "2026-12-10",
-      "why": "The export now writes the national strength by which a line's spending moves its service's charges, not each state's charges mix."
-    },
-    {
       "old": "tests/src/bench/savings-estimate.browser.mjs",
       "now": "removed; nothing replaces it",
       "when": "2026-12-10",
