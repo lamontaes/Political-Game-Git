@@ -86545,10 +86545,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.you-ran-unopposed-for-office-and-won",
+      "key": "scene-talk.narrate-returns-unopposed.you-ran-unopposed-for-office",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "You ran unopposed for {office} and won.",
+      "text": "You ran unopposed for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -86563,7 +86563,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB7 round 4, one-seat nights)",
-      "date": "2026-12-05",
+      "date": "2026-12-11",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -86571,10 +86571,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.your-term-begins-on-takes-office",
+      "key": "scene-talk.narrate-returns-mine.you-won-and-your-term-begins-on-takes-office",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "Your term begins on {takes-office}.",
+      "text": "You won, and your term begins on {takes-office}.",
       "uses": [
         {
           "subject": "scene",
@@ -86590,7 +86590,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB7 round 4, one-seat nights)",
-      "date": "2026-12-05",
+      "date": "2026-12-11",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -100665,10 +100665,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.the-race-for-office-is-decided-and-you-won-it",
+      "key": "scene-talk.narrate-returns-call.every-ballot-in-the-race-for-office-is-counted",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "The race for {office} is decided, and you won it.",
+      "text": "Every ballot in the race for {office} is counted.",
       "uses": [
         {
           "subject": "scene",
@@ -100684,7 +100684,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB7 round 4, one-seat nights)",
-      "date": "2026-12-05",
+      "date": "2026-12-11",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -100755,10 +100755,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.nobody-filed-against-you-for-office-so-the-seat-is-yours",
+      "key": "scene-talk.narrate-returns-unopposed.nobody-filed-against-you-for-office",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "Nobody filed against you for {office}, so the seat is yours.",
+      "text": "Nobody filed against you for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -100773,7 +100773,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB7 round 4, one-seat nights)",
-      "date": "2026-12-05",
+      "date": "2026-12-11",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -106476,32 +106476,6 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["won"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.you-take-it",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "You take it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
           "requiresFacts": ["won"],
           "excludesFacts": ["several"]
         }
@@ -106517,10 +106491,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-re-in",
+      "key": "scene-talk.narrate-returns-mine.the-seat-for-office-is-yours",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "You're in.",
+      "text": "The seat for {office} is yours.",
       "uses": [
         {
           "subject": "scene",
@@ -106529,12 +106503,13 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["won", "several"]
+          "requiresFacts": ["won"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story (a race for several seats)",
+      "author": "Story (W2, the filing counter)",
       "date": "2026-12-11",
       "tag": {
         "move": "narrate",
