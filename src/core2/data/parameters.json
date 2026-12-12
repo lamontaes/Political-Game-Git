@@ -7599,10 +7599,29 @@
       "citation": "Checked by whether young children's records stay sparse, not measured."
     }
   },
-  "upbringingPercentWeightScale": {
-    "value": 10,
-    "tag": "SOURCED",
-    "citation": "Unit conversion: a published percent to whole tenths, so a stable sample weighs each category by its share to one decimal."
+  "upbringingScarcityFifths": {
+    "value": 1,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How many of the lowest income fifths a child is born into count as severe scarcity growing up: the poorest fifth, whose households the country tier pays a quarter of the middle (countryPayRelativeFifth1).",
+    "spread": {
+      "low": 0,
+      "high": 2,
+      "unit": "income fifths",
+      "citation": "Checked against the share of children growing up poor (Census ACS B17024, 2024), never read as a value."
+    }
+  },
+  "upbringingStrainedFifths": {
+    "value": 1,
+    "role": "coefficient",
+    "tag": "TUNABLE",
+    "citation": "How many income fifths above the scarce ones a child is born into count as strained growing up: the second fifth, paid half the middle (countryPayRelativeFifth2).",
+    "spread": {
+      "low": 0,
+      "high": 2,
+      "unit": "income fifths",
+      "citation": "Checked against the share of children in households below twice the poverty line (Census ACS B17024, 2024), never read as a value."
+    }
   },
   "worldPolicySupportSpreadShare": {
     "value": 0.12,
