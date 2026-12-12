@@ -1,0 +1,37 @@
+{
+  "id": "officials-argue-over-how-much-a-government-must-keep-in-reserve",
+  "kind": "voice",
+  "summary": "Governors, council members and candidates argue over whether a government must keep a set share of its spending in reserve.",
+  "realLife": "In the Minot, North Dakota council's 2025 standoff over a cash reserve policy, a member backing a higher floor said it gives the city flexibility while keeping the decisions in the council's hands, and spoke of being a careful steward. An opponent said the money the city holds should match what it wants to do next year, and others said the city already held plenty and any extra should go back to taxpayers. Pew's review of 2025 state of the state speeches found governors calling rainy day funds a last resort for disasters and deep recessions, crediting rebuilt balances to prudent decisions, and calling a large fund vital to getting through an economic crisis. In Cincinnati's 2025 budget debate, officials said reserves cushion a downturn and spare the city sudden layoffs and cuts, while critics said the city budgets too conservatively and the money should be put to work or returned to residents now.",
+  "sources": [
+    "Minot Daily News, City council stalemates over policy on cash reserves (June 2025): https://www.minotdailynews.com/news/local-news/2025/06/city-council-stalemates-over-policy-on-cash-reserves/",
+    "Pew, Governors Address Fiscal Challenges in 2025 State of the State Speeches: https://www.pew.org/en/research-and-analysis/articles/2025/05/12/governors-address-fiscal-challenges-in-2025-state-of-the-state-speeches",
+    "WVXU, Is Cincinnati too conservative with its budget? (Dec 2025): https://www.wvxu.org/politics/2025-12-08/is-cincinnati-too-conservative-with-its-budget"
+  ],
+  "inGame": "A candidate, governor or member takes a stand for or against requiring the government to keep a set share of its spending in reserve.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:fiscal.minimum-reserve-balance"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says money held back should match next year's plans, and anything more belongs back with the taxpayers.",
+      "pulledBy": "stance-against on minimum-reserve-balance",
+      "writesBack": "Voters weigh savings against repairs, services and their tax bill."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker wants savings for an emergency but not a fixed share locked away every year.",
+      "pulledBy": "stance-against on minimum-reserve-balance",
+      "writesBack": "Voters weigh a formula against the judgment of the people they elect."
+    }
+  ],
+  "issues": ["question:us-policy-positions:fiscal.minimum-reserve-balance"]
+}
