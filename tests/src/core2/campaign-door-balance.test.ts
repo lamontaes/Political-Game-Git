@@ -14,10 +14,12 @@ import {
 import {
   knockDoors,
   openCampaigns,
+  townLean,
 } from "../../../src/core2/modules/campaigns";
 import { personLean, personStance } from "../../../src/core2/campaign-views";
 import { PLATFORM_QUESTIONS } from "../../../src/core2/campaign-data";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { advanceToFilingOpen } from "../../support/gov-test-clock";
 
 // Field experiments find door-to-door persuasion near zero on average
 // (Kalla and Broockman 2018; rapportWeight cites it). A month of knocking by a
@@ -32,6 +34,7 @@ const SOCIABILITY = "people-mind-v1:sociability";
 describe(`door knocking warmth balance (seed ${seed})`, () => {
   it("cools no more voters than it warms, in three drawn places", () => {
     const checked: string[] = [];
+    const passedOver: string[] = [];
     for (let i = 0; i < 12 && checked.length < 3; i += 1) {
       const place = drawPlace(`${seed}:${i}`, "door-balance");
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
@@ -61,9 +64,17 @@ describe(`door knocking warmth balance (seed ${seed})`, () => {
       openOffices(core, place.seed, core.date);
       openElections(core);
       openCampaigns(core);
+      // A place whose filing windows open after the start date has nothing
+      // to file for that day; the world plays to the first one, as a player
+      // there would wait for it.
+      advanceToFilingOpen(core);
       const api = coreAPI(core);
+      // The median voter as the campaign engine reads every voter: by the
+      // town's own lean. Read with a lean of 0, a town far to one side put
+      // the platform far from its voters (Washington, District of Columbia,
+      // seed ed103fcafd706f31: 39 cooler and 12 warmer of 51).
       const leans = [...core.people.values()]
-        .map((p) => personLean(core.people, p, 0))
+        .map((p) => personLean(core.people, p, townLean(api)))
         .sort((a, b) => a - b);
       const median = leans[Math.floor(leans.length / 2)]!;
       const platform = PLATFORM_QUESTIONS.slice(0, 4).map(
@@ -85,13 +96,19 @@ describe(`door knocking warmth balance (seed ${seed})`, () => {
         filing = r.filing;
         break;
       }
-      if (!filing) continue;
+      if (!filing) {
+        passedOver.push(`${where}: no contest ${player.id} could file for`);
+        continue;
+      }
       const met = knockDoors(api, {
         filingId: filing.id,
         canvasserId: player.id,
         hours: 12,
       });
-      if (met.length < 30) continue;
+      if (met.length < 30) {
+        passedOver.push(`${where}: ${met.length} doors reached, fewer than 30`);
+        continue;
+      }
       const warmer = met.filter((c) => c.warmthAfter > c.warmthBefore).length;
       const cooler = met.filter((c) => c.warmthAfter < c.warmthBefore).length;
       expect(
@@ -102,6 +119,12 @@ describe(`door knocking warmth balance (seed ${seed})`, () => {
         `${where}: ${warmer} warmer, ${cooler} cooler of ${met.length}`,
       );
     }
-    expect(checked.length, "places with enough doors").toBe(3);
+    process.stdout.write(
+      `door balance: ${checked.join("; ")}; passed over: ${passedOver.join("; ") || "none"}\n`,
+    );
+    expect(
+      checked.length,
+      `places with enough doors; passed over: ${passedOver.join("; ")}`,
+    ).toBe(3);
   }, 900_000);
 });

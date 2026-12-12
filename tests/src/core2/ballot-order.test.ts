@@ -18,6 +18,8 @@ import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import { openOffices } from "../../../src/core2/modules/offices";
+import { openLaws } from "../../../src/core2/modules/laws";
+import { advanceToFilingOpen } from "../../support/gov-test-clock";
 import {
   ballot,
   fileCandidacy,
@@ -146,11 +148,18 @@ describe(`ballot order by the law of the place (${where})`, () => {
           minimumPeople: 300,
         }),
       );
+      // The laws in force: the campaign engine reads them on the days the
+      // world plays to the first filing window.
+      openLaws(core);
       openOffices(core, seed, core.date);
       openElections(core);
       openCampaigns(core);
       openParties(core);
       openVoting(core);
+      // A place whose filing windows open after the start date has nothing
+      // to file for that day; the world plays to the first one, as a player
+      // there would wait for it.
+      advanceToFilingOpen(core);
       const api = coreAPI(core);
       const party = partiesHere(api)
         .filter((p) => p.side !== 0)
@@ -173,7 +182,7 @@ describe(`ballot order by the law of the place (${where})`, () => {
         )
         .sort();
       for (const contest of openContests(api).filter(
-        (c) => c.primaryDate && c.primaryDate > "2026-01-05",
+        (c) => c.primaryDate && c.primaryDate > core.date,
       )) {
         const filed = members
           .slice(0, 2)
@@ -237,6 +246,9 @@ describe(`ballot order by the law of the place (${where})`, () => {
               votes[f.personId] ?? 0,
               `${where} ${contest.id}`,
             ).toBeGreaterThan(0);
+        process.stdout.write(
+          `ballot order primary: ${where} ${contest.id} on ${core.date}; passed over: ${tried.join("; ") || "none"}\n`,
+        );
         return;
       }
       tried.push(`${where}: no primary with two candidates to hold`);
