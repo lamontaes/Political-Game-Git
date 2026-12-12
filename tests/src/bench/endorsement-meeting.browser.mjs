@@ -1,4 +1,4 @@
-/* global process, URL, URLSearchParams, console, document */
+/* global process, URL, console, document */
 // Asking for endorsements is a scene (owner: every campaign act is a scene): the
 // campaign office with the player at it, each person asked the next Continue
 // with what they said, then the total; the campaign record's volunteer count
@@ -6,7 +6,10 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { chooseTrailAct } from "../../support/trail-act.mjs";
-import { fileWhenFilingOpens } from "../../support/start-life.mjs";
+import {
+  fileWhenFilingOpens,
+  newLifeWithARace,
+} from "../../support/start-life.mjs";
 import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 
 const shots = process.argv[2];
@@ -28,13 +31,8 @@ try {
     birthMonth: 6,
     birthDay: 15,
   });
-  const seed =
-    process.env.SEED ??
-    (await (await page.request.get(`${base}/api/seed`)).json()).seed;
-  await page.request.post(
-    `${base}/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
-    { timeout: 300000 },
-  );
+  // A town with a race to file for within the two years the check waits.
+  const seed = await newLifeWithARace(page, base, person);
   await page.reload();
   await page.locator("#front-continue").click();
   await page.waitForFunction(() =>

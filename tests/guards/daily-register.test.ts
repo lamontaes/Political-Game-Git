@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../scripts/core2-year/place";
-import { buildBenchWorld } from "../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
 import { worldRecords } from "../../src/core2/snapshot";
 import { coreAPI } from "../../src/core2/state";
@@ -56,11 +56,27 @@ export const needsApproval = (entry: Entry): boolean =>
   entry.section === "steps" || /^grows\b/i.test(entry.cells[0] ?? "");
 
 describe("the daily register", () => {
-  const place = drawPlace(seed, "daily-register");
-  const world = buildBenchWorld(place.seed, gameStartDate(), {
-    twoLevel: true,
-    placeKey: place.key,
-  });
+  // A town whose adults all live in group quarters has no one to play: a new
+  // game passes over it, so the guard draws again and names it.
+  const passedOver: string[] = [];
+  let world: ReturnType<typeof buildBenchWorld> | undefined;
+  let place = drawPlace(seed, "daily-register");
+  for (let draw = 0; draw < 8 && !world; draw += 1) {
+    place = drawPlace(draw ? `${seed}:${draw}` : seed, "daily-register");
+    try {
+      world = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+    } catch (error) {
+      if (!(error instanceof NoPlayerHereError)) throw error;
+      passedOver.push(`${place.name} (${place.key})`);
+    }
+  }
+  if (!world)
+    throw new Error(`No drawn place had a player: ${passedOver.join("; ")}`);
+  if (passedOver.length)
+    process.stdout.write(`passed over ${passedOver.join("; ")}\n`);
   const core = world.core;
   // The law reach engines register the first time one of their laws acts in
   // a world, and since each world's laws are its own (Dec 9, 2026) a drawn
