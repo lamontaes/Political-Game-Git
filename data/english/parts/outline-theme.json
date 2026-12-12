@@ -12631,7 +12631,7 @@
       "key": "outline-theme.stand.the-people-who-pay-for-medicaid-in-realm-name-include-plenty-who",
       "move": "stand",
       "kind": "spoken",
-      "text": "The people who pay for Medicaid in {realm-name} include plenty who are struggling themselves. They deserve to know the help comes with something asked in return.",
+      "text": "The people who pay for Medicaid in {realm-name} include plenty who are struggling themselves. They deserve a program that asks something in return.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13273,7 +13273,7 @@
       "key": "outline-theme.stand.people-in-realm-name-move-for-work-for-school-and-for-family-and",
       "move": "stand",
       "kind": "spoken",
-      "text": "People in {realm-name} move for work, for school and for family, and many don't know they have to register again. Let them register and vote on the same day.",
+      "text": "People in {realm-name} move for work, for school and for family, and their registration doesn't always follow them. Let them register and vote on the same day.",
       "uses": [
         {
           "subject": "state-of-the-state",
