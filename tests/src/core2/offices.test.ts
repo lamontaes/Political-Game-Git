@@ -22,7 +22,7 @@ import {
   type TermRow,
   type VacancyRow,
 } from "../../../src/core2/modules/offices";
-import partyCounts from "../../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
+import seatsAndBallots from "../../../data/research/offices/seats-and-ballots.json" with { type: "json" };
 import { isRealOfficeholderName } from "../../../src/core2/officials-names";
 import {
   searchCorePlaces,
@@ -363,16 +363,21 @@ describe("M2-01 offices and seats, every level", () => {
     // drawn from the data, never named in the test.
     const lettered = Object.entries(
       (
-        partyCounts as unknown as {
+        seatsAndBallots as unknown as {
           places: Record<
             string,
-            Record<string, { seatParties?: Record<string, string[]> }>
+            {
+              chambers?: Record<
+                string,
+                { districtSeats: Record<string, number> }
+              >;
+            }
           >;
         }
       ).places,
-    ).flatMap(([state, chambers]) =>
-      Object.entries(chambers).flatMap(([chamber, row]) => {
-        const names = Object.keys(row.seatParties ?? {});
+    ).flatMap(([state, place]) =>
+      Object.entries(place.chambers ?? {}).flatMap(([chamber, row]) => {
+        const names = Object.keys(row.districtSeats);
         const numbers = new Set(
           names.flatMap((name) => {
             const match = /^0*(\d+)[A-Za-z]$/.exec(name);
@@ -422,10 +427,28 @@ describe("M2-01 offices and seats, every level", () => {
   }, 120_000);
 
   it("another state's chambers seat what the researched table says, no state named in the test", () => {
-    type Row = { members: number; districts: number };
-    const table = (
-      partyCounts as unknown as { places: Record<string, Record<string, Row>> }
+    type Row = { districtSeats: Record<string, number> };
+    const places = (
+      seatsAndBallots as unknown as {
+        places: Record<string, { chambers?: Record<string, Row> }>;
+      }
     ).places;
+    const table = Object.fromEntries(
+      Object.entries(places).map(([state, place]) => [
+        state,
+        Object.fromEntries(
+          Object.entries(place.chambers ?? {}).map(([chamber, row]) => [
+            chamber,
+            {
+              members: Object.values(row.districtSeats).reduce(
+                (n, m) => n + m,
+                0,
+              ),
+            },
+          ]),
+        ),
+      ]),
+    ) as Record<string, Record<string, { members: number }>>;
     const researched = Object.keys(table)
       .filter((state) => Object.keys(table[state]!).length > 0)
       .sort();
