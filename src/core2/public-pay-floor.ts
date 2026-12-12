@@ -16,6 +16,7 @@
 import data from "./data/laws/public-pay-floor.json" with { type: "json" };
 import { addDays, makeIsoDate } from "./kernel/dates";
 import { appliedOn, lawApplied, lawNoLongerApplies } from "./law-reach/applied";
+import { notePayRaise } from "./law-reach/raised-pay";
 import { jobsAt } from "./law-reach/group-b-money";
 import { reachParameter } from "./law-reach/reach-parameters";
 import { BUDGETS_MODULE_ID, governments } from "./modules/budgets";
@@ -230,6 +231,21 @@ export function holdPublicPay(
         toMinor: to,
         lawId: floor.lawId,
       });
+      // The raise is money on the paydays that pay it (law-reach/raised-pay.ts).
+      notePayRaise(api, {
+        key: PUBLIC_PAY_FLOOR,
+        lawId: floor.lawId,
+        jobId: job.id,
+        ...(core.jobs.has(job.id)
+          ? { targetId: job.personId, target: "person" as const }
+          : {
+              targetId: `${job.organizationId}:counted-staff`,
+              target: "group" as const,
+              employerId: job.organizationId,
+            }),
+        engine: LAWS_MODULE_ID,
+        addedHourlyMinor: to - hourly,
+      });
     }
     const what = to > hourly ? "raised-to-pay-floor" : "held-at-pay-floor";
     if (core.jobs.has(job.id)) {
@@ -318,6 +334,20 @@ export function holdTeacherPay(
         fromMinor: hourly,
         toMinor: to,
         lawId: floor.lawId,
+      });
+      notePayRaise(api, {
+        key: TEACHER_FLOOR,
+        lawId: floor.lawId,
+        jobId: job.id,
+        ...(core.jobs.has(job.id)
+          ? { targetId: job.personId, target: "person" as const }
+          : {
+              targetId: `${job.organizationId}:counted-teachers`,
+              target: "group" as const,
+              employerId: job.organizationId,
+            }),
+        engine: LAWS_MODULE_ID,
+        addedHourlyMinor: to - hourly,
       });
     }
     if (core.jobs.has(job.id)) {
