@@ -100,7 +100,6 @@ import {
   senateClassNext,
   townBodyParties,
   townRightShare,
-  worldSeatParty,
 } from "./elections";
 
 /** A House seat's district code from its id (`seat:<state>:us-house:<district>`), null at large. */
@@ -111,7 +110,15 @@ function seatDistrict(seatId: string): string | null {
 // A screen reads which district a town votes in through this entry.
 // Another state's offices as plain definitions (titles, seats), for a view
 // that names them without creating them in the world.
-export { federalOffices, stateOffices, townDistrict } from "../offices-state";
+export {
+  federalOffices,
+  partisanBallot,
+  placeSideLabel,
+  senateSeats,
+  stateOffices,
+  townDistrict,
+} from "../offices-state";
+import { partisanBallot } from "../offices-state";
 import { drawOfficialIdentity } from "../officials-identity";
 import { seededFineUnit, seededUnit } from "../seeded";
 import tenure from "../data/offices/tenure.json" with { type: "json" };
@@ -120,7 +127,6 @@ import { LAWS_MODULE_ID, stateLawInForce } from "./laws-reads";
 import reachA from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
 import { isRealOfficeholderName } from "../officials-names";
 import { pressConflict } from "../press-conflict";
-import { researchedHolderParty } from "../offices-holder-parties";
 import {
   OFFICES_MODULE_ID,
   OFFICIALS_ID,
@@ -1023,8 +1029,10 @@ export function seatTerm(api: CoreAPI, input: SeatTermInput): TermRow {
 
 /**
  * The offices with each seat held by the party that holds it in this world: the party the
- * century before day one left in it where the century runs the seat (electorate-century.ts: the
- * presidency and Congress so far), else the seat's own record moved by the world's swing. A
+ * century before day one left in it (electorate-century.ts: the presidency, Congress, the
+ * statewide offices and the legislatures elected on party ballots). A seat the century does not
+ * run holds no party: an office elected without party labels, or one the century has not
+ * reached yet (the officials engine estimates its holder's, SG-OFFICIALS-unrecorded-party). A
  * Senate seat the century runs is up in its own class's next year.
  */
 function worldParties(
@@ -1041,9 +1049,7 @@ function worldParties(
           : undefined;
       return {
         ...seat,
-        party:
-          centurySeatParty(seed, date, entry.office, seat) ??
-          worldSeatParty(seed, entry.office, seat),
+        party: centurySeatParty(seed, date, entry.office, seat) ?? null,
         ...(member
           ? { electionYear: senateClassNext(member.senateClass, date) }
           : {}),
@@ -1441,16 +1447,14 @@ function seatOutsideOffices(
     const seats = entry.seats.map((s) => ({ ...s, coversTown: false }));
     putOffice(api, { ...entry, office, seats });
     if (office.firstTermStart && office.firstTermStart > date) continue;
-    for (const listed of seats) {
-      // A holder the roster names no party for sits in the party the
-      // research reads for the seat (none for an office elected without
-      // party labels), with its source.
-      const read =
-        listed.party === null
-          ? researchedHolderParty(office.jurisdiction, listed.id, reached)
-          : undefined;
-      const seat = read ? { ...listed, ...read } : listed;
-      if (seat.party === null && !read) unread = true;
+    for (const seat of seats) {
+      // A seat elected on a party ballot the century did not seat a party in
+      // sits with no party until the century reaches it.
+      if (
+        seat.party === null &&
+        partisanBallot(office.jurisdiction, office.kind)
+      )
+        unread = true;
       // Another place's holder's earlier terms of the seat wait until they
       // are met or opened (owner, Nov 5: "generate on demand"; `openPastTerms`).
       pastTerms(
@@ -1464,7 +1468,7 @@ function seatOutsideOffices(
     }
   }
   if (unread) {
-    // stopgapId: SG-GOV-outside-seat-party-unread (another place's holder whose party neither the roster nor the research reads sits with no party)
+    // stopgapId: SG-GOV-outside-seat-party-unread (another place's holder of a seat on a party ballot the century did not seat a party in sits with no party)
     api.stopgap("SG-GOV-outside-seat-party-unread");
   }
 }
@@ -1534,7 +1538,7 @@ function emitInauguration(
     source: {
       tag: "SOURCED",
       citation:
-        "U.S. Const. amend. XX, § 1 (the president's and vice president's terms begin at noon on January 20); data/research/offices/federal-executive-2026.json",
+        "U.S. Const. amend. XX, § 1 (the president's and vice president's terms begin at noon on January 20); the party the world's elections from 1925 seated (src/core2/electorate-century.ts)",
       asOf: date,
     },
     publicRecord: true,

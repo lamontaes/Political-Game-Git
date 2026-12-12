@@ -314,7 +314,12 @@ jobs:
           # The baseline is compared with main's, so main's history is needed.
           fetch-depth: 0
           filter: blob:none
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # The steps below come from main's workflow, so they run on what main becomes: the
+          # pull request merged into its base (GitHub's merge commit), as the guards do. On the
+          # branch's own head, a browser step main added after the branch was cut ran the
+          # branch's older files and turned every older pull request red (CTO, Dec 10 11:54 PM,
+          # on #10703: journal-news-no-repeat not found, volunteer-shift's old dev-setup).
+          ref: ${{ github.sha }}
 
       - name: Use Node 22
         uses: actions/setup-node@v7
