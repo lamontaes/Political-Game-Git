@@ -10391,7 +10391,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10403,7 +10404,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10419,10 +10421,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.right-now-every-town-in-realm-name-pays-to-haul-away-bottles-it",
+      "key": "outline-theme.stand.right-now-every-town-in-realm-name-pays-to-haul-away-empties-it",
       "move": "stand",
       "kind": "spoken",
-      "text": "Right now every town in {realm-name} pays to haul away bottles it never sold. A deposit puts that cost back on the companies that make them.",
+      "text": "Right now every town in {realm-name} pays to haul away empties it had no part in selling. A deposit puts that cost back on the companies that fill them.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -10432,7 +10434,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10492,10 +10495,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.the-deposits-people-never-claim-shouldn-t-sit-with-the-bottlers",
+      "key": "outline-theme.stand.in-realm-name-the-deposits-people-never-claim-should-pay-to-cle",
       "move": "stand",
       "kind": "spoken",
-      "text": "The deposits people never claim shouldn't sit with the bottlers. In {realm-name}, I want that money going to clean up our creeks and parks.",
+      "text": "In {realm-name}, the deposits people never claim should pay to clean up our creeks and parks. I'll make sure the law says so.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -10549,7 +10552,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10561,7 +10565,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10593,7 +10598,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10605,54 +10611,14 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
       ],
       "after": ["today", "contrast"],
       "lean": ["personality-v1:facet-warm", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": ["towns-and-grocers-argue-over-a-bottle-deposit"],
-      "issues": [
-        "question:us-policy-positions:environment-energy.bottle-deposit"
-      ]
-    },
-    {
-      "key": "outline-theme.stand.every-bottle-nobody-returns-is-money-the-government-keeps-in-rea",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Every bottle nobody returns is money the government keeps. In {realm-name}, that's a tax with a deposit's name on it.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
       "origin": "authored",
       "author": "Story",
       "date": "2026-12-11",
@@ -10675,7 +10641,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10687,7 +10654,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10757,7 +10725,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10769,7 +10738,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10801,7 +10771,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10813,7 +10784,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10845,7 +10817,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10857,7 +10830,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10889,7 +10863,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10901,7 +10876,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10932,7 +10908,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10953,10 +10930,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.if-you-own-your-lot-in-realm-name-you-ought-to-be-able-to-build",
+      "key": "outline-theme.stand.it-s-your-land-if-you-own-a-lot-in-realm-name-a-zoning-rule-sho",
       "move": "stand",
       "kind": "spoken",
-      "text": "If you own your lot in {realm-name}, you ought to be able to build a second home on it for your mother or your grown kid.",
+      "text": "It's your land. If you own a lot in {realm-name}, a zoning rule shouldn't stop you from building a duplex on it.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -10966,7 +10943,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10978,7 +10956,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11012,7 +10991,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11024,7 +11004,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11132,7 +11113,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11199,49 +11181,6 @@
       ]
     },
     {
-      "key": "outline-theme.stand.this-isn-t-for-young-families-it-s-for-the-developers-who-ll-buy",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "This isn't for young families. It's for the developers who'll buy up houses in {realm-name} and split them into rentals.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "neighbors-and-housing-advocates-argue-over-duplexes-on-single-family-streets"
-      ],
-      "issues": [
-        "question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones"
-      ]
-    },
-    {
       "key": "outline-theme.stand.changing-the-zoning-map-won-t-make-one-home-in-realm-name-cheape",
       "move": "stand",
       "kind": "spoken",
@@ -11255,7 +11194,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11267,7 +11207,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11298,7 +11239,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11310,7 +11252,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11556,7 +11499,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11712,7 +11656,7 @@
       "key": "outline-theme.stand.we-ve-got-bridges-in-realm-name-that-school-buses-have-to-drive",
       "move": "stand",
       "kind": "spoken",
-      "text": "We've got bridges in {realm-name} that school buses have to drive around because they can't carry the weight. That's where this money goes first.",
+      "text": "We've got bridges in {realm-name} that school buses have to drive around because they can't carry the weight. Highway money should fix those first.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -11845,7 +11789,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }

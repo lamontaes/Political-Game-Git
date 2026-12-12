@@ -11152,7 +11152,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11216,7 +11217,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11277,7 +11279,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11289,7 +11292,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11318,7 +11322,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11330,7 +11335,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11391,7 +11397,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11403,7 +11410,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11492,10 +11500,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.older-people-in-realm-name-aren-t-going-to-haul-bags-of-empties",
+      "key": "outline-local.stand.every-fundraiser-and-ballgame-stand-in-realm-name-sells-drinks",
       "move": "stand",
       "kind": "spoken",
-      "text": "Older people in {realm-name} aren't going to haul bags of empties to a return center. They'll just lose the money.",
+      "text": "Every fundraiser and ballgame stand in {realm-name} sells drinks in cans. A deposit puts a new charge on the booth that's raising money for the team.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11505,7 +11513,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11517,7 +11526,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11546,7 +11556,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.bottle-deposit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11575,7 +11586,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11587,7 +11599,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11605,10 +11618,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.more-homes-on-the-streets-we-already-have-means-more-people-shar",
+      "key": "outline-local.stand.when-more-homes-go-up-on-the-streets-we-already-have-more-people",
       "move": "stand",
       "kind": "spoken",
-      "text": "More homes on the streets we already have means more people sharing the cost of the pipes {realm-name} already laid.",
+      "text": "When more homes go up on the streets we already have, more people share the cost of the pipes {realm-name} already laid.",
       "uses": [
         {
           "subject": "town-address",
@@ -11652,7 +11665,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11664,7 +11678,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11716,10 +11731,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.let-a-homeowner-in-realm-name-rent-out-the-apartment-over-the-ga",
+      "key": "outline-local.stand.a-homeowner-in-realm-name-could-turn-a-big-old-house-into-a-dupl",
       "move": "stand",
       "kind": "spoken",
-      "text": "Let a homeowner in {realm-name} rent out the apartment over the garage and put that rent toward the mortgage.",
+      "text": "A homeowner in {realm-name} could turn a big old house into a duplex and put the rent from the second unit toward the mortgage.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11729,7 +11744,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11741,7 +11757,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11852,7 +11869,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11864,7 +11882,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11895,7 +11914,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11907,7 +11927,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -12012,7 +12033,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -12024,7 +12046,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -12055,7 +12078,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -12129,7 +12153,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -12160,7 +12185,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -12280,7 +12306,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -12311,7 +12338,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -12323,7 +12351,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -12446,7 +12475,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -12458,7 +12488,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
