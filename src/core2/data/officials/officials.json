@@ -258,47 +258,35 @@
     }
   },
   "president": {
-    "about": "The small record a sitting President carries into the opening: the home state, the office held before, the 2024 election won, and the states the campaign reached. Who the President is (the home state, the office before, the day of each visit) is drawn once from the world's seed; which states were contested comes from the real 2024 map. Nothing here is a campaign: these are past facts the opening's address and screens read.",
-    "electionDay": {
-      "value": "2024-11-05",
-      "tag": "SOURCED",
-      "source": "Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024."
-    },
-    "campaignFrom": {
-      "value": "2024-09-02",
-      "tag": "SOURCED",
-      "source": "Labor Day 2024, the customary start of the general-election campaign (Holbrook 1996, Do Campaigns Matter?)."
-    },
-    "contestedMargin": {
-      "value": 0.029,
-      "tag": "TUNABLE",
-      "source": "How close to even a state's 2024 two-party presidential vote was for the campaigns to contest it. Checked against the seven states both 2024 campaigns treated as battlegrounds (Arizona, Georgia, Michigan, Nevada, North Carolina, Pennsylvania, Wisconsin; Cook Political Report, 2024 Electoral College ratings): 0.029 keeps all seven and adds New Hampshire and Minnesota, which both campaigns also visited (AP campaign travel tracker, 2024).",
-      "spread": [0.02, 0.05]
-    },
+    "about": "The small record a sitting President carries into the opening: the home state, the office held before, the last presidential election won, and the states the campaign reached. The election, its year and day, its map and the office before come from the world's own century (src/core2/electorate-century.ts); the home state among the states the party carried, and each visit's day, are drawn once from the world's seed. Nothing here is a campaign: these are past facts the opening's address and screens read.",
     "priorOffice": {
-      "about": "The last office the President held before the presidency, in the shares the Presidents from 1901 to 2021 held them: 8 Vice Presidents (T. Roosevelt, Coolidge, Truman, Johnson, Nixon, Ford, G. H. W. Bush, Biden), 6 governors (Wilson, F. Roosevelt, Carter, Reagan, Clinton, G. W. Bush), 3 senators (Harding, Kennedy, Obama), 2 cabinet secretaries (Taft, Hoover) and 2 with no prior elected or appointed civil office (Eisenhower, Trump). The governor and senator served the President's home state.",
-      "tag": "ESTIMATED",
-      "source": "Miller Center, University of Virginia, presidential biographies (millercenter.org/president), counted 2026-10-14.",
-      "shares": {
+      "about": "The offices a President can come to the presidency from, and how strongly holding each leads there. Which one this world's President held comes from the century's record of their first win (officials-president.ts priorOfficeOf): the offices their party held going into it, each weighed by its strength.",
+      "titles": {
+        "vice-president": "Vice President",
+        "governor": "Governor",
+        "us-senate": "U.S. Senator"
+      },
+      "strength": {
         "vice-president": {
           "value": 8,
-          "title": "Vice President"
+          "tag": "ESTIMATED",
+          "source": "Presidents per seat of the office they held last, 1901 to 2021: 8 Presidents had been Vice President, one seat (Miller Center, University of Virginia, presidential biographies, millercenter.org/president, counted 2026-10-14). A strength of a relationship, how strongly holding the office leads to the presidency, never a share of Presidents.",
+          "spread": [4, 12],
+          "role": "coefficient"
         },
         "governor": {
-          "value": 6,
-          "title": "Governor"
+          "value": 0.125,
+          "tag": "ESTIMATED",
+          "source": "Presidents per seat of the office they held last, 1901 to 2021: 6 Presidents had been governors, of about 48 governorships (Miller Center, as above).",
+          "spread": [0.06, 0.2],
+          "role": "coefficient"
         },
         "us-senate": {
-          "value": 3,
-          "title": "U.S. Senator"
-        },
-        "cabinet": {
-          "value": 2,
-          "title": "Cabinet Secretary"
-        },
-        "none": {
-          "value": 2,
-          "title": null
+          "value": 0.031,
+          "tag": "ESTIMATED",
+          "source": "Presidents per seat of the office they held last, 1901 to 2021: 3 Presidents had been senators, of about 96 Senate seats (Miller Center, as above).",
+          "spread": [0.015, 0.05],
+          "role": "coefficient"
         }
       }
     }
