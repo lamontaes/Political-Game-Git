@@ -8986,7 +8986,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:fiscal.graduated-income-tax",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -9033,10 +9034,10 @@
       "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
     },
     {
-      "key": "outline-local.stand.rates-that-rise-with-income-are-how-the-federal-income-tax-alrea",
+      "key": "outline-local.stand.rates-that-rise-with-income-follow-a-simple-idea-the-more-you-ea",
       "move": "stand",
       "kind": "spoken",
-      "text": "Rates that rise with income are how the federal income tax already works. People in {realm-name} understand it, and it's fair.",
+      "text": "Rates that rise with income follow a simple idea: the more you earn, the higher the rate on the top part of your pay. People in {realm-name} know that's fair.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -9160,7 +9161,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -9225,7 +9227,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -9358,7 +9361,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -9376,10 +9380,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.when-the-vote-comes-back-only-after-a-hearing-people-who-can-t-a",
+      "key": "outline-local.stand.in-realm-name-your-vote-comes-back-when-your-sentence-ends-if-yo",
       "move": "stand",
       "kind": "spoken",
-      "text": "When the vote comes back only after a hearing, people who can't afford a lawyer wait longest. Restoring it when a sentence ends treats everyone in {realm-name} the same.",
+      "text": "In {realm-name}, your vote comes back when your sentence ends. If you elect me, I'll keep that rule, so people coming home can take part from day one.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -9389,7 +9393,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-in-force"
           ],
           "excludesFacts": []
         }
@@ -9454,7 +9459,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -9472,10 +9478,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.we-already-keep-limits-on-people-after-a-conviction-from-owning",
+      "key": "outline-local.stand.some-limits-after-a-conviction-should-last-past-the-sentence-in",
       "move": "stand",
       "kind": "spoken",
-      "text": "We already keep limits on people after a conviction, from owning guns to holding certain licenses. The vote deserves the same care in {realm-name}.",
+      "text": "Some limits after a conviction should last past the sentence. In {realm-name}, I'd count the vote among them until a person shows they've changed.",
       "uses": [
         {
           "subject": "campaign-speech",

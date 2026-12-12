@@ -10772,10 +10772,10 @@
       "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
     },
     {
-      "key": "outline-theme.stand.most-small-business-owners-in-realm-name-would-sit-well-below-th",
+      "key": "outline-theme.stand.most-small-business-owners-in-realm-name-don-t-earn-what-the-big",
       "move": "stand",
       "kind": "spoken",
-      "text": "Most small business owners in {realm-name} would sit well below the top tax bracket. Rates that rise with income ask the most of the biggest earners, not of them.",
+      "text": "Most small business owners in {realm-name} don't earn what the biggest earners do. Rates that rise with income ask the most of the biggest earners, not of them.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -10866,7 +10866,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:fiscal.graduated-income-tax",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -10878,7 +10879,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:fiscal.graduated-income-tax",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -10895,7 +10897,7 @@
       "key": "outline-theme.stand.with-one-income-tax-rate-for-everyone-every-taxpayer-in-realm-na",
       "move": "stand",
       "kind": "spoken",
-      "text": "With one income tax rate for everyone, every taxpayer in {realm-name} would pay the same share of each dollar. Nobody gets a special deal.",
+      "text": "With one income tax rate for everyone, every taxpayer in {realm-name} would pay the same share of each dollar. Nobody would get a special deal.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -10905,7 +10907,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:fiscal.graduated-income-tax",
-            "realm-name"
+            "realm-name",
+            "law-in-force"
           ],
           "excludesFacts": []
         },
@@ -10917,7 +10920,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:fiscal.graduated-income-tax",
-            "realm-name"
+            "realm-name",
+            "law-in-force"
           ],
           "excludesFacts": []
         }
@@ -11064,7 +11068,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11076,7 +11081,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11153,7 +11159,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11165,7 +11172,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11199,7 +11207,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11211,7 +11220,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11318,49 +11328,6 @@
       ]
     },
     {
-      "key": "outline-theme.stand.our-own-hiring-managers-in-realm-name-already-look-at-the-whole",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "Our own hiring managers in {realm-name} already look at the whole person. A criminal-record question on our applications doesn't stop anyone from getting a fair look.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-against",
-            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "job-seekers-and-agencies-argue-over-asking-about-records-on-public-job-applications"
-      ],
-      "issues": [
-        "question:us-policy-positions:labor-workforce.ban-the-box-public-hiring"
-      ]
-    },
-    {
       "key": "outline-theme.stand.voting-ties-people-back-to-their-community-that-s-what-we-want-f",
       "move": "stand",
       "kind": "spoken",
@@ -11407,7 +11374,7 @@
       "key": "outline-theme.stand.a-finished-sentence-in-realm-name-should-mean-a-finished-sentenc",
       "move": "stand",
       "kind": "spoken",
-      "text": "A finished sentence in {realm-name} should mean a finished sentence. Making people wait to vote after that adds a punishment no judge gave.",
+      "text": "A finished sentence in {realm-name} should mean a finished sentence. Keeping the vote from people after that adds a punishment no judge gave.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -11417,7 +11384,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11429,7 +11397,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11460,7 +11429,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11472,7 +11442,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -11684,7 +11655,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -11696,7 +11668,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
