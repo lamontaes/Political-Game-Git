@@ -5681,7 +5681,7 @@
       "key": "outline-local.stand.older-folks-in-realm-name-who-want-something-smaller-than-the-fa",
       "move": "stand",
       "kind": "spoken",
-      "text": "Older folks in {realm-name} who want something smaller than the family house have nowhere affordable to go. New buildings can hold a few homes for them.",
+      "text": "Older folks in {realm-name} who want something smaller than the family house find few affordable places to go. New buildings can hold a few homes for them.",
       "uses": [
         {
           "subject": "town-address",
@@ -5746,10 +5746,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.nurses-aides-line-cooks-and-bus-drivers-can-t-afford-what-s-goin",
+      "key": "outline-local.stand.nurses-aides-line-cooks-and-bus-drivers-cant-afford-most-of-what",
       "move": "stand",
       "kind": "spoken",
-      "text": "Nurses' aides, line cooks and bus drivers can't afford what's going up in {realm-name}. Every new building should have room for them.",
+      "text": "Nurses' aides, line cooks and bus drivers can't afford most of what's going up in {realm-name}. Every new building should have room for them.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -5838,7 +5838,7 @@
       "key": "outline-local.stand.young-people-who-grow-up-in-realm-name-should-be-able-to-rent-th",
       "move": "stand",
       "kind": "spoken",
-      "text": "Young people who grow up in {realm-name} should be able to rent their first place here, not in some other town.",
+      "text": "Young people who grow up in {realm-name} should be able to rent their first place here without having to move away.",
       "uses": [
         {
           "subject": "town-address",
@@ -5866,10 +5866,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.we-set-the-rule-once-in-writing-and-every-builder-in-realm-name",
+      "key": "outline-local.stand.set-the-rule-once-in-writing-and-every-builder-in-realm-name-kn",
       "move": "stand",
       "kind": "spoken",
-      "text": "We set the rule once, in writing, and every builder in {realm-name} knows it before they buy the land. No surprises and no special deals.",
+      "text": "Set the rule once, in writing, and every builder in {realm-name} knows it before buying the land. No surprises and no special deals.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -5955,10 +5955,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.somebody-in-realm-name-pays-for-those-set-aside-homes-and-it-s-t",
+      "key": "outline-local.stand.every-set-aside-home-a-rule-like-this-requires-in-realm-name-ha",
       "move": "stand",
       "kind": "spoken",
-      "text": "Somebody in {realm-name} pays for those set-aside homes, and it's the renters next door in the same building. That isn't fair to them.",
+      "text": "Every set-aside home a rule like this requires in {realm-name} has to be paid for somewhere, and the cost tends to land on other buyers and renters. That isn't fair.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6001,10 +6001,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.in-realm-name-a-family-that-wins-one-of-those-homes-is-set-a-fam",
+      "key": "outline-local.stand.under-this-rule-a-family-in-realm-name-that-wins-a-set-aside-hom",
       "move": "stand",
       "kind": "spoken",
-      "text": "In {realm-name}, a family that wins one of those homes is set. A family that misses the cutoff by a few dollars gets nothing.",
+      "text": "Under this rule, a family in {realm-name} that wins a set-aside home is set, and one that misses the cutoff by a few dollars gets nothing.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6057,7 +6057,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -6069,7 +6070,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -6136,10 +6138,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.a-small-builder-putting-up-a-few-homes-can-t-carry-what-a-big-co",
+      "key": "outline-local.stand.a-small-builder-putting-up-a-few-homes-cant-carry-what-a-big-com",
       "move": "stand",
       "kind": "spoken",
-      "text": "A small builder putting up a few homes can't carry what a big company can. This rule hands every project in {realm-name} to the big ones.",
+      "text": "A small builder putting up a few homes can't carry what a big company can. This rule tilts projects in {realm-name} toward the big ones.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6309,7 +6311,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -6321,7 +6324,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -6355,7 +6359,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -6367,7 +6372,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -6428,10 +6434,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.our-builders-in-realm-name-have-to-price-every-new-home-against",
+      "key": "outline-local.stand.our-builders-in-realm-name-compete-with-builders-just-down-the",
       "move": "stand",
       "kind": "spoken",
-      "text": "Our builders in {realm-name} have to price every new home against what the next town over charges. This puts us behind.",
+      "text": "Our builders in {realm-name} compete with builders just down the road. Any cost we add here that they don't pay puts us behind.",
       "uses": [
         {
           "subject": "town-address",
@@ -6459,10 +6465,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.ask-the-restaurant-owners-in-realm-name-what-they-d-cook-on-with",
+      "key": "outline-local.stand.ask-restaurant-owners-in-realm-name-whether-theyd-open-in-a-new",
       "move": "stand",
       "kind": "spoken",
-      "text": "Ask the restaurant owners in {realm-name} what they'd cook on without gas. Most of them would tell you they wouldn't open here.",
+      "text": "Ask restaurant owners in {realm-name} whether they'd open in a new building with no gas line. Plenty would tell you they'd look somewhere else.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -6558,7 +6564,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -6570,7 +6577,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -6604,7 +6612,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -6616,7 +6625,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -6736,7 +6746,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7058,10 +7069,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.a-park-tax-hits-renters-too-through-their-rent-families-in-realm",
+      "key": "outline-local.stand.money-locked-away-for-parks-has-to-come-from-somewhere-and-famil",
       "move": "stand",
       "kind": "spoken",
-      "text": "A park tax hits renters too, through their rent. Families in {realm-name} are stretched enough.",
+      "text": "Money locked away for parks has to come from somewhere, and families in {realm-name} feel it in every other service. They're stretched enough.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7114,7 +7125,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7126,7 +7138,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7157,7 +7170,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7169,7 +7183,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }

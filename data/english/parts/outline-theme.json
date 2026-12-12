@@ -7170,7 +7170,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7182,7 +7183,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7216,7 +7218,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7228,7 +7231,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7335,7 +7339,7 @@
       "key": "outline-theme.stand.make-every-new-building-in-realm-name-rent-some-homes-at-a-loss",
       "move": "stand",
       "kind": "spoken",
-      "text": "Make every new building in {realm-name} rent some homes at a loss, and whoever owns it just raises the rent on everybody else.",
+      "text": "Make every new building in {realm-name} rent some homes at a loss, and the owner has to make up that loss somewhere.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -7431,7 +7435,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7443,7 +7448,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7781,7 +7787,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7793,7 +7800,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7873,7 +7881,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7885,7 +7894,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7949,10 +7959,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.our-power-lines-barely-carry-the-load-on-the-worst-days-of-the-y",
+      "key": "outline-theme.stand.move-every-new-buildings-heat-and-cooking-onto-the-power-lines-a",
       "move": "stand",
       "kind": "spoken",
-      "text": "Our power lines barely carry the load on the worst days of the year as it is. Put every new building on them and see what happens in {realm-name}.",
+      "text": "Move every new building's heat and cooking onto the power lines, and {realm-name} had better be sure those lines hold up on the worst days.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -7962,7 +7972,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -7974,7 +7985,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -8081,10 +8093,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.plenty-of-our-electricity-is-still-made-by-burning-fuel-moving-t",
+      "key": "outline-theme.stand.a-kitchen-that-goes-electric-in-realm-name-is-only-as-clean-as-t",
       "move": "stand",
       "kind": "spoken",
-      "text": "Plenty of our electricity is still made by burning fuel. Moving the flame from a kitchen in {realm-name} to a power plant doesn't clean anything up.",
+      "text": "A kitchen that goes electric in {realm-name} is only as clean as the plant feeding it. Banning the gas line doesn't make that plant any cleaner.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -8140,7 +8152,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -8152,7 +8165,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -8216,10 +8230,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-park-is-the-one-place-in-realm-name-anybody-can-go-without-pay",
+      "key": "outline-theme.stand.parks-are-one-of-the-few-places-in-realm-name-anybody-can-enjoy",
       "move": "stand",
       "kind": "spoken",
-      "text": "A park is the one place in {realm-name} anybody can go without paying a thing. That's worth paying for on purpose.",
+      "text": "Parks are one of the few places in {realm-name} anybody can enjoy without spending much. That's worth paying for on purpose.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -8425,10 +8439,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.retirees-on-fixed-incomes-in-realm-name-shouldn-t-be-squeezed-by",
+      "key": "outline-theme.stand.retirees-on-fixed-incomes-in-realm-name-count-on-services-that-c",
       "move": "stand",
       "kind": "spoken",
-      "text": "Retirees on fixed incomes in {realm-name} shouldn't be squeezed by a new tax for ballfields.",
+      "text": "Retirees on fixed incomes in {realm-name} count on services that can't slip. Locking money away for parks leaves less for them.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -8438,7 +8452,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -8450,7 +8465,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
