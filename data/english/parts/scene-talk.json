@@ -5800,7 +5800,7 @@
       "key": "scene-talk.state-press.the-bids-are-still-open-and-so-am-i-this-is-still-for-your-trouble",
       "move": "state-press",
       "kind": "spoken",
-      "text": "The bids on {contract} are still open, and so is my offer. This is still for your trouble.",
+      "text": "The bids on {contract} aren't settled yet, and I've brought another offer.",
       "uses": [
         {
           "subject": "scene",
@@ -5819,7 +5819,8 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      }
+      },
+      "elements": ["name-the-favor-before-making-the-offer"]
     },
     {
       "key": "scene-talk.state-plea.everything-i-have-rides-on-that-contract-take-this-and-please-let-it-c",
@@ -14491,7 +14492,7 @@
       "key": "scene-talk.narrate-narrate.first-said-no-the-last-time-you-brought-a-bill-on-said-you-ask-again",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "{first} said no the last time you brought a bill on {said}. You ask again.",
+      "text": "{first} has turned you down before. You ask about your bill on {said} anyway.",
       "origin": "authored",
       "author": "Words lead (Nov 15), second ask of the same person",
       "date": "2026-11-15",
@@ -14507,15 +14508,16 @@
           "role": "narrator",
           "purpose": "cosponsor-ask",
           "key": "bill-sign-on",
-          "requiresFacts": ["asked-before", "said"]
+          "requiresFacts": ["asked-before", "said", "refused-before"]
         }
-      ]
+      ],
+      "elements": ["pattern-b7-03-your-name-beside-mine"]
     },
     {
       "key": "scene-talk.narrate-narrate.you-ve-asked-first-to-sign-on-to-a-bill-on-said-before-the-answer-was-no",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "You've asked {first} to sign on to a bill on {said} before. The answer was no.",
+      "text": "You've asked {first} for something before. Now it's your bill on {said}.",
       "origin": "authored",
       "author": "Words lead (Nov 15), second ask of the same person",
       "date": "2026-11-15",
@@ -14531,15 +14533,17 @@
           "role": "narrator",
           "purpose": "cosponsor-ask",
           "key": "bill-sign-on",
-          "requiresFacts": ["asked-before", "said"]
+          "requiresFacts": ["asked-before", "said"],
+          "excludesFacts": ["refused-before"]
         }
-      ]
+      ],
+      "elements": ["pattern-b7-03-your-name-beside-mine"]
     },
     {
       "key": "scene-talk.state-request.i-m-asking-you-again-on-said-will-you-sign-on-this-time",
       "move": "state-request",
       "kind": "spoken",
-      "text": "I'm asking you again on {said}. Will you sign on this time?",
+      "text": "I'm back with a bill on {said}. Will you sign on?",
       "origin": "authored",
       "author": "Words lead (Nov 15), second ask of the same person",
       "date": "2026-11-15",
@@ -14557,7 +14561,8 @@
           "key": "bill-sign-on",
           "requiresFacts": ["asked-before", "said"]
         }
-      ]
+      ],
+      "elements": ["pattern-b7-03-your-name-beside-mine"]
     },
     {
       "key": "scene-talk.narrate-narrate.the-vote-on-bill-is-tomorrow-first-voted-against-your-last-bill-on-said",
@@ -14587,7 +14592,7 @@
       "key": "scene-talk.narrate-narrate.name-turned-you-down-for-office-once-you-ask-again",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "{name} turned you down for {office} once. You ask again.",
+      "text": "{name} has turned you down before. Still, you ask them to serve as {office}.",
       "origin": "authored",
       "author": "Words lead (Nov 15), second ask of the same person",
       "date": "2026-11-15",
@@ -14603,10 +14608,37 @@
           "role": "narrator",
           "purpose": "ask-to-serve",
           "key": "serve-asked",
-          "requiresFacts": ["asked-before"],
+          "requiresFacts": ["asked-before", "refused-before"],
           "excludesFacts": ["asked-more-than-once"]
         }
-      ]
+      ],
+      "elements": ["ask-again-after-a-no-to-serve"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-ve-asked-name-for-something-before-now-you-ask-them-to-serve-as-office",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "You've asked {name} for something before. Now you ask them to serve as {office}.",
+      "origin": "authored",
+      "author": "Story (Fable), CTO's read of #11753, Dec 12",
+      "date": "2026-12-12",
+      "tag": {
+        "move": "narrate",
+        "key": "serve-asked"
+      },
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-to-serve",
+          "key": "serve-asked",
+          "requiresFacts": ["asked-before"],
+          "excludesFacts": ["asked-more-than-once", "refused-before"]
+        }
+      ],
+      "elements": ["ask-again-after-a-no-to-serve"]
     },
     {
       "key": "scene-talk.narrate-narrate.name-has-already-said-no-to-office-and-said-it-again-you-ask-anyway",
@@ -15554,7 +15586,7 @@
       "key": "scene-talk.open-greet.i-know-you-said-no-i-m-back-about-wanted",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "I know you said no. I'm back about {wanted}.",
+      "text": "I know you've said no before. Hear me out on {wanted}.",
       "uses": [
         {
           "subject": "scene",
@@ -15563,7 +15595,7 @@
           "role": "asker",
           "purpose": "bribe-offer.again",
           "key": "favor-asked",
-          "requiresFacts": ["wanted"]
+          "requiresFacts": ["wanted", "refused-before"]
         }
       ],
       "bearing": "guarded",
@@ -15573,7 +15605,35 @@
       "tag": {
         "move": "greet",
         "key": "favor-asked"
-      }
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.open-greet.it-s-me-again-i-m-here-about-wanted",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "It's me again. I'm here about {wanted}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "bribe-offer.again",
+          "key": "favor-asked",
+          "requiresFacts": ["wanted"],
+          "excludesFacts": ["refused-before"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (Fable), CTO's read of #11753, Dec 12",
+      "date": "2026-12-12",
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
+      "elements": ["name-the-favor-before-making-the-offer"]
     },
     {
       "key": "scene-talk.open-greet.please-just-hear-me-out-about-wanted",
@@ -15729,7 +15789,7 @@
       "key": "scene-talk.state-press.bill-is-still-coming-and-so-is-my-offer-same-envelope",
       "move": "state-press",
       "kind": "spoken",
-      "text": "{bill} is still coming, and so is my offer. Same envelope.",
+      "text": "{bill} is coming up, and I have another offer for you.",
       "uses": [
         {
           "subject": "scene",
@@ -15748,7 +15808,8 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      }
+      },
+      "elements": ["name-the-favor-before-making-the-offer"]
     },
     {
       "key": "scene-talk.state-plea.everything-i-have-rides-on-bill-take-this-and-please-vote-with-me",
@@ -16086,7 +16147,7 @@
       "key": "scene-talk.reply-refuse.you-heard-me-last-time-bill-is-still-a-no",
       "move": "reply-refuse",
       "kind": "spoken",
-      "text": "You heard me last time. {bill} is still a no.",
+      "text": "My vote on {bill} isn't for sale. Not now, not later.",
       "uses": [
         {
           "subject": "scene",
@@ -16112,7 +16173,7 @@
       "key": "scene-talk.reply-refuse.you-heard-me-last-time-contract-is-still-a-no",
       "move": "reply-refuse",
       "kind": "spoken",
-      "text": "You heard me last time. {contract} is still a no.",
+      "text": "I won't take money over {contract}. Not now, not later.",
       "uses": [
         {
           "subject": "scene",
@@ -77093,7 +77154,7 @@
       "key": "scene-talk.narrate-narrate.name-looks-up-as-you-come-in-and-does-not-smile",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} looks up as you come in and does not smile.",
+      "text": "{name} meets your eyes and does not smile.",
       "uses": [
         {
           "subject": "scene",
@@ -77117,7 +77178,7 @@
       "key": "scene-talk.narrate-narrate.name-sets-down-what-they-were-doing-and-turns-to-face-you",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} sets down what they were doing and turns to face you.",
+      "text": "{name} folds their arms and holds your gaze.",
       "uses": [
         {
           "subject": "scene",
@@ -83390,10 +83451,10 @@
       "elements": ["canvasser-checks-who-answered-against-the-walk-list"]
     },
     {
-      "key": "scene-talk.narrate-narrate.early-in-the-walk-name-is-the-first-to-answer",
+      "key": "scene-talk.narrate-narrate.early-in-the-walk-name-opens-the-door-and-gives-you-a-nod",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "Early in the walk, {name} is the first to answer.",
+      "text": "Early in the walk, {name} opens the door and gives you a nod.",
       "uses": [
         {
           "subject": "scene",
@@ -83528,10 +83589,10 @@
       "elements": ["canvasser-checks-who-answered-against-the-walk-list"]
     },
     {
-      "key": "scene-talk.narrate-narrate.you-are-session-hours-into-the-street-by-now-and-name-is-the-first-to-say-hello",
+      "key": "scene-talk.narrate-narrate.session-hours-into-your-walk-name-opens-the-door-and-says-hello",
       "move": "narrate-narrate",
       "kind": "written",
-      "text": "You are {session-hours} into the street by now, and {name} is the first to say hello.",
+      "text": "{session-hours} into your walk, {name} opens the door and says hello.",
       "uses": [
         {
           "subject": "scene",
@@ -83559,7 +83620,269 @@
       "tag": {
         "move": "narrate",
         "key": "door"
-      }
+      },
+      "elements": ["most-doors-on-a-list-stay-closed"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-catches-your-eye-then-says-your-name-quietly",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} catches your eye, then says your name quietly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "owed-apology.close",
+          "key": "routine"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-slower-to-speak-than-usual-and-looks-more-hurt-than-angry",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is slower to speak than usual, and looks more hurt than angry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "owed-apology.close",
+          "key": "routine"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-looks-at-you-for-a-moment-before-saying-anything",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} looks at you for a moment before saying anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "owed-apology.close",
+          "key": "routine"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-opens-the-door-sees-it-s-you-and-breaks-into-a-smile",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} opens the door, sees it's you, and breaks into a smile.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-support.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-signature.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "door"
+      },
+      "elements": ["door-on-a-small-town-street"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-spots-you-through-the-window-and-has-the-door-open-before-you-reach-the-ste",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} spots you through the window and has the door open before you reach the step.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-support.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-signature.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "door"
+      },
+      "elements": ["door-on-a-small-town-street"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-answers-sees-who-it-is-and-steps-outside-to-talk",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} answers, sees who it is, and steps outside to talk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-support.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        },
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-signature.knows-you",
+          "key": "door",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "door"
+      },
+      "elements": ["door-on-a-small-town-street"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-makes-another-offer-for-your-vote-on-bill-though-you-ve-said-no-before",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} makes another offer for your vote on {bill}, though you've said no before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-offer.again",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-vote", "bill", "refused-before"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "pattern-b7-11-no-and-then-again",
+        "a-gift-comes-with-a-call-about-a-bill"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.there-s-a-new-offer-from-name-about-contract-though-you-ve-said-no-before",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "There's a new offer from {name}, about {contract}, though you've said no before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-offer.again",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-contract", "contract", "refused-before"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-and-makes-an-offer-though-you-said-no-before",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} asks to see you again and makes an offer, though you said no before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "bribe-offer.again",
+          "key": "favor-asked",
+          "requiresFacts": ["refused-before"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story (spot openings for the circumstance change, Dec 11)",
+      "date": "2026-12-11",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["pattern-b7-11-no-and-then-again"]
     },
     {
       "key": "scene-talk.reply-decline.not-yet-i-m-still-learning-what-the-party-stands-for-and-i-d-rather-join-a-committee-once-i-know",
