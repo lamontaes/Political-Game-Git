@@ -286,3 +286,23 @@ it(`a police department hires toward the staff its line pays for (seed ${seed})`
     setBookkeeping(true);
   }
 }, 2_400_000);
+
+it(`a world that opens on the 5th writes its first patrol row the next month (seed ${seed})`, () => {
+  setBookkeeping(false);
+  try {
+    const place = drawPlace(`${seed}:fifth`, "police-patrol");
+    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    // The 5th is the day the month's row is written, so the world's first row is next month's.
+    const { core } = buildBenchWorld(place.seed, makeIsoDate("2026-03-05"), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const api = coreAPI(core);
+    const town = lawChain(api).townPlaceId;
+    advanceCore(core, makeIsoDate("2026-04-06"));
+    expect(patrolMonth(api, town, "2026-03"), where).toBeUndefined();
+    expect(patrolMonth(api, town, "2026-04"), where).toBeDefined();
+  } finally {
+    setBookkeeping(true);
+  }
+}, 600_000);
