@@ -9,7 +9,8 @@
  * match. Where the town has no such employer the funded positions stand on
  * the government's record.
  */
-import type { CoreAPI, CoreState } from "../types";
+import type { CoreAPI, CoreState, JobInput, OrganizationInput } from "../types";
+import { TOWN_WORKPLACES } from "../town-workplaces";
 import type { ModuleRow } from "../module-data";
 import type { PolicyHandler } from "./host";
 import { appliedOn, lawApplied, lawNoLongerApplies } from "./applied";
@@ -37,6 +38,7 @@ import {
   reachParameter,
   reachTable,
   REACH_A_MODULE_ID,
+  selectorGroup,
   specOf,
   STAFFING,
   tomorrow,
@@ -142,6 +144,7 @@ function paysPositions(
   change: Parameters<PolicyHandler>[1],
   governmentOrganizationId: string,
   added: number,
+  addedPayMinor: number,
   employed: boolean,
 ): void {
   const what = added > 0 ? "staff-funded" : "staff-cut";
@@ -152,7 +155,7 @@ function paysPositions(
   const held = appliedOn(api, change.key).find(
     (r) => r.targetId === governmentOrganizationId && r.lawId === change.lawId,
   );
-  const pay = -Math.round(added * reachParameter("publicPositionAnnualMinor"));
+  const pay = -Math.round(addedPayMinor);
   lawApplied(api, {
     key: change.key,
     lawId: change.lawId,
@@ -163,6 +166,94 @@ function paysPositions(
     count: Math.max(1, Math.round(Math.abs(added))),
     amountMinor: pay - (held?.amountMinor ?? 0),
   });
+}
+
+/**
+ * The job an employer with no staff of its own posts its openings from. First
+ * the government's own payroll for that work: the role held most often at the
+ * other public employers of its kind in this world (another town's public
+ * schools, a neighboring department). Where no such employer pays anyone, the
+ * kind's main role in the town's workplaces (a school's teacher, a police
+ * department's officer) as some other payroll in this world pays it (a private
+ * school's teacher). Within either, a job at the employer's own place comes
+ * first, then one at a government-run employer, then a named worker's job
+ * before a counted one's. Undefined where nobody in the world holds the role.
+ */
+export function roleTemplateJob(
+  api: CoreAPI,
+  organizationId: string,
+  group: string,
+): JobInput | undefined {
+  const state = api.state as CoreState;
+  const prefixes = selectorGroup(group);
+  const ofKind = (classification: string | undefined) =>
+    prefixes.some((prefix) => (classification ?? "").startsWith(prefix));
+  const placeId = state.organizations.get(organizationId)?.placeId;
+  const jobsAt = (keep: (org: OrganizationInput) => boolean) => {
+    const held: { job: JobInput; rank: string }[] = [];
+    for (const org of state.organizations.values()) {
+      if (org.id === organizationId || !keep(org)) continue;
+      const order = `${org.placeId === placeId ? 0 : 1}${org.governmentFacts ? 0 : 1}`;
+      for (const s of currentStaff(api, org.id)) {
+        const job = state.jobs.get(s.jobId);
+        if (job && job.hoursDaily > 0)
+          held.push({ job, rank: `${order}0${job.id}` });
+      }
+      for (const job of countedJobsOf(state, org.id))
+        if (job.hoursDaily > 0) held.push({ job, rank: `${order}1${job.id}` });
+    }
+    return held;
+  };
+  const roleOf = (job: JobInput) => job.occupationClassification ?? job.title;
+  const first = (
+    held: readonly { job: JobInput; rank: string }[],
+    role?: string,
+  ) =>
+    held
+      .filter(({ job }) => roleOf(job) === role)
+      .sort((a, b) => a.rank.localeCompare(b.rank))[0]?.job;
+  const publicKind = jobsAt((org) => ofKind(org.classification));
+  if (publicKind.length) {
+    const roles = new Map<string, number>();
+    for (const { job } of publicKind)
+      roles.set(roleOf(job), (roles.get(roleOf(job)) ?? 0) + 1);
+    const role = [...roles].sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+    )[0]![0];
+    return first(publicKind, role);
+  }
+  const role = TOWN_WORKPLACES.filter((w) =>
+    ofKind(w.existing ?? w.classification),
+  )
+    .flatMap((w) => w.roles)
+    .sort(
+      (a, b) => b.weight - a.weight || a.title.localeCompare(b.title),
+    )[0]?.occupation;
+  if (!role) return undefined;
+  return first(
+    jobsAt(() => true).filter(
+      ({ job }) => job.occupationClassification === role,
+    ),
+    role,
+  );
+}
+
+/**
+ * A year of the pay of the role an unstaffed employer would hire for
+ * (`roleTemplateJob`): its hourly pay over its working days; zero with no
+ * such role anywhere.
+ */
+function positionYearMinor(
+  api: CoreAPI,
+  organizationId: string,
+  group: string,
+): number {
+  const template = roleTemplateJob(api, organizationId, group);
+  return template
+    ? (template.hourlyMinor ?? 0) *
+        template.hoursDaily *
+        api.parameter("jobsDaysPerYear")
+    : 0;
 }
 
 export const staffing: PolicyHandler = (api, change) => {
@@ -185,26 +276,46 @@ export const staffing: PolicyHandler = (api, change) => {
   // was sized for, so a bill's raise or cut reaches the people it funds.
   const base = lineBeforeBill(api, gov, budget.fiscalYear, line);
   const employers = townOrganizations(api, rule.employers);
-  // An employer's staff grow with its line by the ratio of the line to what
-  // it began the year at, so a line that began at nothing has no ratio; with
-  // no such employer in the town, the positions are the added money over what
-  // a position costs, which a line that began at nothing has too.
-  if (base <= 0 && employers.length) return;
-  const ratio = base > 0 ? (budget.spendingMinor[line] ?? 0) / base : 1;
   const table = reachTable(api, "staffing");
   const funded = employers.length
     ? employers.map((o) => o.id)
     : [gov.organizationId];
+  // The staff each employer's line base funds this year (none where the town
+  // has no such employer).
+  const baseStaffOf = new Map(
+    funded.map((organizationId) => {
+      const held = staffingOf(api, change.key, organizationId, gov.id);
+      const inPlace = employers.length
+        ? currentStaff(api, organizationId).length +
+          countedStaffOf(api.state as CoreState, organizationId)
+        : 0;
+      return [
+        organizationId,
+        employers.length ? baseStaffFor(held, budget.fiscalYear, inPlace) : 0,
+      ] as const;
+    }),
+  );
+  // Employers with no paid staff at all (a school or town office the line pays
+  // for that opened with nobody on its payroll) have no staff to grow by a
+  // ratio: their positions are the money, as where the town has no employer,
+  // shared among them and priced at what the role is paid on another such
+  // public employer's payroll in this world.
+  const unstaffed =
+    employers.length > 0 &&
+    [...baseStaffOf.values()].every((staff) => staff === 0);
+  // An employer's staff grow with its line by the ratio of the line to what
+  // it began the year at, so a line that began at nothing has no ratio; with
+  // no such employer in the town, or none with staff, the positions are the
+  // added money over what a position costs, which a line that began at
+  // nothing has too.
+  if (base <= 0 && employers.length && !unstaffed) return;
+  const ratio = base > 0 ? (budget.spendingMinor[line] ?? 0) / base : 1;
+  const addedMoney = (budget.spendingMinor[line] ?? 0) - base;
   let added = 0;
+  let addedPayMinor = 0;
   for (const organizationId of funded) {
     const held = staffingOf(api, change.key, organizationId, gov.id);
-    const inPlace = employers.length
-      ? currentStaff(api, organizationId).length +
-        countedStaffOf(api.state as CoreState, organizationId)
-      : 0;
-    const baseStaff = employers.length
-      ? baseStaffFor(held, budget.fiscalYear, inPlace)
-      : 0;
+    const baseStaff = baseStaffOf.get(organizationId)!;
     // The base is counted today unless this year's first change counted it.
     const baseFrom =
       held && held.fiscalYear === budget.fiscalYear && held.baseFrom
@@ -212,10 +323,19 @@ export const staffing: PolicyHandler = (api, change) => {
         : api.state.date;
     // With no such employer in the town (a county jail elsewhere), the
     // government's record carries the positions the change funds or cuts.
-    const positions = employers.length
-      ? baseStaff * ratio
-      : ((budget.spendingMinor[line] ?? 0) - base) /
-        reachParameter("publicPositionAnnualMinor");
+    // An unstaffed employer's position costs a year of the role's pay; with no
+    // such role on any public payroll in the world, nobody could be hired for
+    // it, and the money funds no position.
+    const yearOfPay = unstaffed
+      ? positionYearMinor(api, organizationId, rule.employers)
+      : reachParameter("publicPositionAnnualMinor");
+    const positions = !employers.length
+      ? addedMoney / yearOfPay
+      : unstaffed
+        ? yearOfPay > 0
+          ? addedMoney / funded.length / yearOfPay
+          : 0
+        : baseStaff * ratio;
     const row: StaffingRow = {
       id: `${change.key}:${organizationId}:${gov.id}`,
       key: change.key,
@@ -251,6 +371,7 @@ export const staffing: PolicyHandler = (api, change) => {
       });
     else lawNoLongerApplies(api, change.key, organizationId);
     added += row.positions - baseStaff;
+    addedPayMinor += (row.positions - baseStaff) * yearOfPay;
     // Each government's row has its own hiring round; a round reads every
     // government's row at the employer, so a city's raise and a county's
     // change adopted on different days (or together) both stand.
@@ -269,7 +390,14 @@ export const staffing: PolicyHandler = (api, change) => {
         sourceRecordIds: [row.id],
       });
   }
-  paysPositions(api, change, gov.organizationId, added, employers.length > 0);
+  paysPositions(
+    api,
+    change,
+    gov.organizationId,
+    added,
+    addedPayMinor,
+    employers.length > 0,
+  );
 };
 
 /**
@@ -353,7 +481,15 @@ onReachCalendar(STAFFING_KIND, (api, work) => {
     // The line funds more positions than are held or posted: the employer
     // posts the rest, and the jobs engine's matching fills them from named and
     // counted seekers alike.
-    const template = staff[0]?.jobId ?? counted[0]?.id;
+    // An employer with nobody on staff copies the role from another public
+    // employer of its kind (`roleTemplateJob`).
+    const template =
+      staff[0]?.jobId ??
+      counted[0]?.id ??
+      (STAFFING[row.key]
+        ? roleTemplateJob(api, row.organizationId, STAFFING[row.key]!.employers)
+            ?.id
+        : undefined);
     if (template)
       posted = postFundedOpenings(api, {
         organizationId: row.organizationId,

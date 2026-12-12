@@ -24,7 +24,10 @@ import {
   STAFFING,
   townOrganizations,
 } from "../../../src/core2/law-reach/group-a-records";
-import { staffingOf } from "../../../src/core2/law-reach/group-a-staffing";
+import {
+  roleTemplateJob,
+  staffingOf,
+} from "../../../src/core2/law-reach/group-a-staffing";
 import { advanceCore } from "../../../src/core2/life";
 import { amendBudget, governments } from "../../../src/core2/modules/budgets";
 import {
@@ -216,3 +219,152 @@ for (const key of Object.keys(STAFFING))
     }
     throw new Error(`no drawn place had the pieces: ${tried.join("; ")}`);
   }, 3_600_000);
+
+/**
+ * An employer the line pays for that opened with nobody on staff (a school or
+ * town office with an empty payroll) has no staff to grow by a ratio, so a
+ * raise is the money over a year of the role's pay, as another public
+ * employer of its kind in this world pays it, or with none, as another
+ * payroll in this world pays the kind's main role. A raise of at least one
+ * such year posts an opening the jobs engine fills, recorded as the line's
+ * reach, and putting the line back lays that hire off. A place is drawn from
+ * all 56 on a seed nobody chose (the same STAFFING_LINE_SEED pins one); a
+ * place where every line's employer has staff, or nobody in the world holds
+ * the role, is passed over by name.
+ */
+it("an employer with no paid staff hires for a raised line and lets the hire go when it is put back", () => {
+  const tried: string[] = [];
+  for (let draw = 0; draw < 16; draw += 1) {
+    const place = drawPlace(`${seed}:unstaffed:${draw}`, "staffing-line");
+    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    let built: ReturnType<typeof buildBenchWorld>;
+    try {
+      built = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+    } catch (error) {
+      if (!(error instanceof NoPlayerHereError)) throw error;
+      tried.push(`${where}: ${error.message}`);
+      continue;
+    }
+    const { core } = built;
+    const api = coreAPI(core);
+    const onStaff = (organizationId: string) =>
+      currentStaff(api, organizationId).length +
+      countedJobsOf(core, organizationId).length;
+    const why: string[] = [];
+    const passOver = (reason: string) => {
+      why.push(reason);
+      return null;
+    };
+    const found = Object.keys(STAFFING)
+      .map((key) => {
+        const rule = STAFFING[key]!;
+        const employers = townOrganizations(api, rule.employers);
+        if (!employers.length) return passOver(`${key} has no employer`);
+        if (employers.some((o) => onStaff(o.id) > 0))
+          return passOver(`${key}'s employer has staff`);
+        const template = roleTemplateJob(api, employers[0]!.id, rule.employers);
+        if (!template)
+          return passOver(`nobody in the world holds ${key}'s role`);
+        const gov = rule.levels
+          .map((level) =>
+            governments(api).find(
+              (g) => g.level === level && budgetToday(api, g),
+            ),
+          )
+          .find((g) => g);
+        if (!gov) return passOver(`no government carries ${key}`);
+        return { key, employers, template, gov };
+      })
+      .find((x) => x);
+    if (!found) {
+      tried.push(`${where}: ${why.join(", ")}`);
+      continue;
+    }
+    const { key, employers, template, gov } = found;
+    const line = key.slice("budget-line:".length);
+    // At least one year of the role's pay for each unstaffed employer.
+    const raise = Math.ceil(
+      (template.hourlyMinor ?? 0) *
+        template.hoursDaily *
+        api.parameter("jobsDaysPerYear") *
+        employers.length,
+    );
+    const staff = () => employers.reduce((n, o) => n + onStaff(o.id), 0);
+    amendBudget(api, {
+      governmentId: gov.id,
+      line,
+      deltaMinor: raise,
+      measureId: `test:${line}:unstaffed-up`,
+    });
+    advanceCore(core, addDays(makeIsoDate(core.date), 1 + 7));
+    for (let week = 1; week < 12 && staff() === 0; week += 1)
+      advanceCore(core, addDays(makeIsoDate(core.date), 7));
+    const funded = employers.reduce(
+      (n, o) => n + Math.round(staffingOf(api, key, o.id, gov.id)!.positions),
+      0,
+    );
+    const hired = appliedOn(api, key).filter(
+      (r) => r.what === "hired-on-budget-line",
+    );
+    const up = staff();
+    const posted = employers.reduce(
+      (n, o) => n + fundedOpenings(api, o.id, key).length,
+      0,
+    );
+    const detail = `${where}: ${line} raised ${raise} at ${employers.map((o) => o.id).join(", ")} copying ${template.id} (${template.occupationClassification ?? template.title}); ${funded} funded, ${up} now, ${posted} still posted, hires ${hired.map((r) => `${r.id} (${r.target})`).join(", ")}`;
+    // The raise funds positions at an employer that had none, and posts them.
+    expect(funded, detail).toBeGreaterThan(0);
+    expect(up + posted, detail).toBe(funded);
+    if (up === 0) {
+      tried.push(`${where}: no seeker took a ${line} opening in 12 weeks`);
+      continue;
+    }
+    // Each hire is recorded as the line's reach and is the employer's worker now.
+    expect(hired.length, detail).toBe(up);
+    for (const row of hired)
+      expect(
+        employers.some((o) =>
+          row.target === "group"
+            ? countedJobsOf(core, o.id).some((j) => j.personId === row.targetId)
+            : currentStaff(api, o.id).some((s) => s.personId === row.targetId),
+        ),
+        `${detail}: ${row.id}`,
+      ).toBe(true);
+    // Back to the base: the hires are let go, each recorded, and nothing stays posted.
+    amendBudget(api, {
+      governmentId: gov.id,
+      line,
+      deltaMinor: -raise,
+      measureId: `test:${line}:unstaffed-base`,
+    });
+    advanceCore(core, addDays(makeIsoDate(core.date), 2));
+    const laidOff = appliedOn(api, key).filter(
+      (r) => r.what === "laid-off-budget-cut",
+    );
+    expect(staff(), detail).toBe(0);
+    expect(
+      employers.reduce((n, o) => n + fundedOpenings(api, o.id, key).length, 0),
+      detail,
+    ).toBe(0);
+    expect(
+      laidOff.map((r) => r.targetId).sort(),
+      `${detail}: laid off ${laidOff.map((r) => r.id).join(", ")}`,
+    ).toEqual(hired.map((r) => r.targetId).sort());
+    expect(
+      appliedOn(api, key)
+        .filter((r) => r.what === "hired-on-budget-line")
+        .map((r) => r.id),
+      detail,
+    ).toEqual([]);
+    process.stdout.write(
+      `UNSTAFFED LINE ${detail}; laid off ${laidOff.map((r) => r.id).join(", ")}; passed over: ${tried.join("; ") || "none"}\n`,
+    );
+    return;
+  }
+  throw new Error(
+    `no drawn place had an unstaffed employer: ${tried.join("; ")}`,
+  );
+}, 3_600_000);
