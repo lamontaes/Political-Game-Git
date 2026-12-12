@@ -1,0 +1,40 @@
+{
+  "id": "voters-and-election-workers-argue-over-registering-on-election-day",
+  "kind": "voice",
+  "summary": "Supporters of same-day registration say people who move for work, school or family don't know to register again, that a voter shouldn't lose their say over a deadline that passed before anyone paid attention, that new citizens, people in nursing homes and newcomers miss deadlines, and that more people taking part makes government work better; opponents say election workers need time to check a new registration before a ballot counts, that it means more poll workers, equipment and lines that local election offices pay for, that registering ahead isn't too much to ask, and that close races hanging on unchecked ballots hurt trust in the count.",
+  "realLife": "Kansas voting advocates told lawmakers that people who move a lot, mostly the young and the old, don't know to register again, and that ballots cast in the wrong place get thrown out (KMUW, Feb 19, 2019). Nevada election officials said they couldn't check a new registration in time, and that same-day registration would need more poll workers, equipment and technical staff and would delay close results (Nevada Independent, Mar 7, 2019). A Rhode Island committee heard that new citizens and people with disabilities miss early deadlines, and that the deadline left the state behind its neighbors (Brown Daily Herald, Apr 2024). A Montana committee hearing a bill to end Election Day registration heard of long lines at the election office and of voters who should register ahead, while others said it worked without fraud (KTVH, Jan 21, 2021).",
+  "sources": [
+    "KMUW, on voting advocates asking for Election Day registration in Kansas (Feb 19, 2019)",
+    "Nevada Independent, on election officials' concerns with same-day registration (Mar 7, 2019)",
+    "Brown Daily Herald, on a Rhode Island Senate committee holding a same-day registration bill (Apr 2024)",
+    "KTVH, on a Montana House committee hearing a bill to end Election Day registration (Jan 21, 2021)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against letting people register and vote on the same day, in a State of the State, an inaugural or a stump speech; where it is already law, the stand is to keep it or end it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:government-operations.same-day-voter-registration"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says election workers need time to check each new registration before a ballot counts.",
+      "pulledBy": "stance-against on same-day-voter-registration",
+      "writesBack": "Voters weigh access against a count they can trust."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that people who moved shouldn't lose their vote over a deadline they missed.",
+      "pulledBy": "stance-for on same-day-voter-registration",
+      "writesBack": "Voters weigh who a registration deadline leaves out."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:government-operations.same-day-voter-registration"
+  ]
+}
