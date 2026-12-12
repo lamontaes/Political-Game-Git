@@ -13310,6 +13310,474 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-theme.stand.when-new-apartments-go-up-in-some-of-them-should-be-within-reach",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When new apartments go up in {realm-name}, some of them should be within reach of the nurses, cooks and bus drivers who keep the place running.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.asking-every-large-new-housing-project-in-to-set-aside-some-affo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Asking every large new housing project in {realm-name} to set aside some affordable homes means growth makes room for working families too.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.builders-count-on-the-roads-water-lines-and-services-the-public",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Builders count on the roads, water lines and services the public provides, and asking them to include affordable homes in {realm-name} is a fair return.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.every-new-neighborhood-in-should-have-a-place-for-the-teacher-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every new neighborhood in {realm-name} should have a place for the teacher and the grocery clerk, not only for those who can pay top rent.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-people-who-grew-up-in-to-be-able-to-afford-a-home-here-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want people who grew up in {realm-name} to be able to afford a home here, and new buildings that set some homes aside help make that happen.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.requiring-affordable-homes-in-new-buildings-mixes-incomes-in-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Requiring affordable homes in new buildings mixes incomes in the same neighborhood, and {realm-name} is stronger when people of every income live side by side.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-mandate-on-every-new-building-raises-the-cost-of-building-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A mandate on every new building raises the cost of building, and in {realm-name} that can mean fewer homes built for anyone.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-a-building-must-rent-some-homes-for-less-the-developer-make",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a building must rent some homes for less, the developer makes it up on the rest, so a set-aside rule in {realm-name} raises rent for the tenants next door.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-rule-that-turns-a-few-lucky-families-into-winners-while-everyo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A rule that turns a few lucky families into winners while everyone else pays more isn't the answer to housing costs in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.if-wants-more-affordable-homes-the-surest-way-is-to-let-more-hom",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If {realm-name} wants more affordable homes, the surest way is to let more homes get built, not to require set-asides that make building harder.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.builders-weigh-costs-before-they-break-ground-and-a-set-aside-ru",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Builders weigh costs before they break ground, and a set-aside rule in {realm-name} can send them to places that ask less of them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.affordable-housing-is-a-public-goal-and-should-pay-for-it-openly",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Affordable housing is a public goal, and {realm-name} should pay for it openly instead of loading the cost onto new buildings and their tenants.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
     }
   ]
 }
