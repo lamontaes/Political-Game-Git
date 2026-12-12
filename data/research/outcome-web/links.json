@@ -513,7 +513,7 @@
       "shape": {
         "kind": "linear"
       },
-      "size": 4e-5,
+      "size": 0.00004,
       "per": "violent crime per 100,000 residents",
       "lagMonths": 0,
       "group": "families with children, higher incomes",
@@ -534,7 +534,7 @@
       },
       "notes": "Unsupported until a unit adapter exists: the study measures people leaving per added reported crime, but the game keeps violent crime per 100,000, not total reported crime per resident; see the research packet in researchSizing. The new core reads the cause from the victimization records (reported to police a year, per resident); the link still waits on a researched size and a unit adapter. Size by the paper's own conversion: the study counts all reported index crimes (violent and property, 'similar coefficients on both types') per resident and the game's cause is violent crime per 100,000 residents, so one more violent crime per 100,000 is one more reported crime per 100,000. 95% interval of the coefficient (0.063 to 2.297) gives the range. The paper measures a one-time loss over five years from a five-year rise in crime; the web applies it as a sustained rate while the level stays up, which overstates a level that stays high for many years. By schooling the relative response is nearly flat (Table 6a divided by Table 4 Goers: more than 12 years 1.54/0.413 = 3.7, 12 years 1.27/0.292 = 4.3, under 12 years 0.77/0.172 = 4.5), so no income moderator is added. Chain: the cause crime.violent is the web's own kept value today (moved by the crime links, e.g. unemployment and policing laws); it has no engine record, so the chain is law or unemployment -> crime.violent (web ledger) -> leaving (moves.ts and counted-moves.ts).",
       "readFrom": "crime.reported-per-capita",
-      "range": [2.1e-6, 7.8e-5],
+      "range": [0.0000021, 0.000078],
       "phaseInMonths": 60,
       "varies": [
         {
@@ -2836,7 +2836,7 @@
       "source": "Ferraz and Finan 2008 (QJE)",
       "moderator": {
         "measure": "press.local-outlets",
-        "effectAtFull": 1.0
+        "effectAtFull": 1
       },
       "from": "gov.corruption-exposed",
       "evidence": "researched",
@@ -3276,59 +3276,17 @@
         "kind": "linear"
       },
       "size": 0,
-      "sizeByPlace": {
-        "US-TN": {
-          "size": -0.0413,
-          "range": [-0.0432, -0.0338]
-        },
-        "US-FL": {
-          "size": -0.0352,
-          "range": [-0.0365, -0.0299]
-        },
-        "US-AL": {
-          "size": -0.0344,
-          "range": [-0.0359, -0.0282]
-        },
-        "US-AZ": {
-          "size": -0.0167,
-          "range": [-0.0174, -0.0141]
-        },
-        "US-MS": {
-          "size": -0.0159,
-          "range": [-0.0167, -0.013]
-        },
-        "US-KY": {
-          "size": -0.0161,
-          "range": [-0.0167, -0.0134]
-        },
-        "US-VA": {
-          "size": -0.021,
-          "range": [-0.0217, -0.0181]
-        },
-        "US-DE": {
-          "size": -0.0065,
-          "range": [-0.0068, -0.0055]
-        },
-        "US-WY": {
-          "size": -0.0051,
-          "range": [-0.0054, -0.0043]
-        },
-        "US-IA": {
-          "size": -0.0002,
-          "range": [-0.0002, -0.0002]
-        }
-      },
       "per": "law in force says yes (1) rather than no (0); zero where the place already restores the vote by the end of a sentence",
       "lagMonths": 0,
       "group": "people barred from voting after their sentence",
       "owner": "C",
-      "anchor": "Restoring the vote at the end of a sentence adds people to the voting-eligible population who vote less than others, so the eligible turnout rate falls while ballots rise. Each place's size is (1 + s x t / T) / (1 + s) - 1: s is its share of the voting-eligible population barred after their sentence, t = 0.14 the turnout of restored people (0.12 to 0.22 for the range) and T its 2024 turnout. In Tennessee the rate falls about 4% while ballots rise about 0.8 points of the old eligible population. The places that already restore by the end of a sentence (the rest of the states, D.C., the territories, and Arkansas, where Locked Out 2024 counts no one barred after the sentence, as Research 3 read it) have no one for the law to restore.",
+      "anchor": "Restoring the vote at the end of a sentence adds people to the voting-eligible population who vote less than others, so the eligible turnout rate falls while ballots rise. The size in each place is (1 + s x t / T) / (1 + s) - 1, where s is the share of the eligible population barred after their sentence, t the turnout of restored people (0.14; 0.12 to 0.22 in the research) and T the place turnout. The world computes it from its own records: the law reach (barredFromVoting) takes the people a restoration returns off the barred list, and each decides turnout from their own record, so no per-place size is kept here.",
       "source": "The Sentencing Project, Locked Out 2024 (post-sentence shares by state); Meredith and Morse, Florida restorations 2007 to 2011 (12 to 16% voted); Burch 2011 (about 22%); University of Florida Election Lab 2024 VEP turnout. Sized by Research 3, 9/29/2026, /mnt/project-files/research/law-effect-sizes/justice.json.",
       "evidence": "researched",
       "from": "law:us-policy-positions:justice-public-safety.restore-voting-after-sentence",
       "to": "voting.turnout-pct",
       "range": [0, 0],
-      "rangeSource": "The size is computed per place from the law and turnout data in this row's anchor (turnout of restored people 0.14, range 0.12 to 0.22); the national link size is 0 and the place sizes carry the spread. Range [0, 0] records the national zero.",
+      "rangeSource": "The link is carried by the law reach, so it never runs on the web; its national size is 0. The turnout of restored people (0.14, range 0.12 to 0.22) is the research strength behind the reach.",
       "carriedBy": "the law reach's eligibility (barredFromVoting and felonyDisenfranchisedShare in src/core2/law-reach/group-a-voting.ts), which takes the people a restoration law returns off the barred list, so they join the eligible voters and each decides turnout from their own record; the eligible turnout rate moves with them. The barred share is the state's (stopgap SG-GOV-REACH-A-convictions)",
       "notes": "The research gives no split by age or income beyond the size, so the link is unvaried."
     },
@@ -6157,7 +6115,7 @@
       "shape": {
         "kind": "linear"
       },
-      "size": 6.99e-5,
+      "size": 0.0000699,
       "per": "percent of what the place spends on natural resources",
       "lagMonths": 12,
       "group": "place",
@@ -6543,7 +6501,7 @@
       "evidence": "provisional",
       "from": "budget.higherEducation-added-pct",
       "to": "school.college-completion-pct",
-      "range": [6e-5, 0.00017],
+      "range": [0.00006, 0.00017],
       "rangeSource": "Deming and Walters Table 4 Panel C gives 4.6 percent at t + 2 and 4.5 at t + 3 with significance at the 5 and 10 percent levels and no reported interval; the range is half to one and a half times the size, the conversion to a stock being ours.",
       "phaseInMonths": 24,
       "phaseInSource": "Deming and Walters 2017, section 4.3: \"a 10 percent increase in total spending in year t leads to only a 2 percent increase in total awards in year t, but larger increases of 7.8, 9.4 and 6.4 percent in years t + 1 through t + 3\": the extra degrees build over about two years.",
@@ -6855,7 +6813,7 @@
       "shape": {
         "kind": "linear"
       },
-      "size": 2.0,
+      "size": 2,
       "per": "degree C",
       "lagMonths": 0,
       "group": "nation",

@@ -434,13 +434,7 @@ function knowing(link: WebLink): Point {
   };
 }
 
-function oneRule(link: WebLink): Point {
-  if (link.sizeByPlace)
-    return {
-      status: "partial",
-      evidence: `sizeByPlace for ${Object.keys(link.sizeByPlace).join(", ")}`,
-      why: "a per-place size in data (allowed), but places without one take the national size",
-    };
+function oneRule(): Point {
   return {
     status: "pass",
     evidence:
@@ -474,7 +468,7 @@ export function matrix(): {
       knockOn: knockOn(link),
       timing: timing(link),
       knowing: knowing(link),
-      oneRule: oneRule(link),
+      oneRule: oneRule(),
     };
     return {
       key: link.key,
