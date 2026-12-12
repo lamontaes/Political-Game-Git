@@ -1,0 +1,38 @@
+{
+  "id": "officials-argue-over-requiring-affordable-homes-in-new-buildings",
+  "kind": "voice",
+  "summary": "Officials argue over whether new housing should have to set aside homes that working families can afford.",
+  "realLife": "When the Worcester, Massachusetts council adopted inclusionary zoning in 2023, councilors who wanted a stronger rule said residents were leaving because they could no longer afford to stay and that developers keep building where such rules are strict, while the mayor and another councilor worried a stronger rule would slow building as interest rates and costs rose. Residents urged the council to choose residents over profits. At an Anaheim, California council vote in 2024, supporters called the mandate a first step and said developers should help their neighbors; one councilman said taxing the people who create housing won't produce more of it, a councilwoman said it put the cost on other residents, and a builders' group likened it to a lottery where a few win and most pay more.",
+  "sources": [
+    "GBH News, Worcester approves inclusionary zoning, but housing advocates say it doesn't go far enough (April 2023): https://www.wgbh.org/news/local/2023-04-12/worcester-approves-inclusionary-zoning-but-housing-advocates-say-it-doesnt-go-far-enough",
+    "Voice of OC, Anaheim inches closer to mandating affordable housing (October 2024): https://voiceofoc.org/2024/10/anaheim-inches-closer-to-mandating-affordable-housing/"
+  ],
+  "inGame": "A governor, candidate or member takes a stand for or against requiring new housing developments to include affordable homes.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the set-aside raises the cost of building and lands on other renters.",
+      "pulledBy": "stance-against on inclusionary-requirement",
+      "writesBack": "Voters weigh homes for working families against the cost of building."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter calls the requirement a first step that will not end high housing costs alone.",
+      "pulledBy": "stance-for on inclusionary-requirement",
+      "writesBack": "Voters weigh what one rule can do."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+  ]
+}

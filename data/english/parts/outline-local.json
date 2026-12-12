@@ -12362,6 +12362,450 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-local.stand.i-want-new-housing-in-to-include-homes-that-working-families-can",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want new housing in {realm-name} to include homes that working families can afford, not only ones at the top of the market.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-you-build-here-set-aside-some-homes-for-the-people-who-keep-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If you build here, set aside some homes for the people who keep {realm-name} running: the clerks, the aides, the cooks.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.young-people-who-grew-up-in-should-be-able-to-rent-in-the-place",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Young people who grew up in {realm-name} should be able to rent in the place they call home, and new buildings can help with that.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.asking-for-affordable-homes-in-new-buildings-is-how-grows-withou",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Asking for affordable homes in new buildings is how {realm-name} grows without pricing out the people who are already here.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-requirement-for-affordable-homes-in-new-buildings-means-the-pe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A requirement for affordable homes in new buildings means the people who pour the coffee in {realm-name} can live near where they work.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-stand-behind-a-rule-that-every-big-new-housing-project-in-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll stand behind a rule that every big new housing project in {realm-name} includes some homes priced for working families.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.requiring-affordable-units-adds-to-the-cost-of-every-new-buildin",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Requiring affordable units adds to the cost of every new building in {realm-name}, and that cost lands on everyone else who rents there.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-we-make-building-harder-in-we-ll-get-fewer-homes-and-fewer-ho",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we make building harder in {realm-name}, we'll get fewer homes, and fewer homes means higher rents for everyone.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-putting-the-cost-of-affordable-housing-on-whoever-bu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against putting the cost of affordable housing on whoever builds next in {realm-name}. If it's a public goal, the public should pay for it openly.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.under-a-set-aside-rule-in-a-few-families-win-a-below-market-apar",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Under a set-aside rule in {realm-name}, a few families win a below-market apartment and the other tenants in those buildings pay more for theirs. That's not fair.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.builders-have-a-choice-of-where-to-build-and-a-set-aside-rule-gi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Builders have a choice of where to build, and a set-aside rule gives them a reason to choose somewhere other than {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
+    },
+    {
+      "key": "outline-local.stand.let-s-get-more-homes-built-in-by-cutting-red-tape-and-speeding-u",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Let's get more homes built in {realm-name} by cutting red tape and speeding up permits, not by requiring set-asides.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-requiring-affordable-homes-in-new-buildings"
+      ]
     }
   ]
 }
