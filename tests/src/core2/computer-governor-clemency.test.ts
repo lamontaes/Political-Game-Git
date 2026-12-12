@@ -14,10 +14,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
-import {
-  chargeDecisionDays,
-  dispositionDays,
-} from "../../../src/core2/justice-law";
+import { chargeDecisionDays } from "../../../src/core2/justice-law";
 import { advanceCore } from "../../../src/core2/life";
 import { considerBribe } from "../../../src/core2/modules/corruption";
 import {
@@ -25,6 +22,7 @@ import {
   GOVERNOR_DECIDES_CLEMENCY,
 } from "../../../src/core2/modules/executive";
 import {
+  courtWaitDays,
   clemenciesOf,
   prisonersServing,
 } from "../../../src/core2/modules/justice";
@@ -43,9 +41,7 @@ const ATTEMPTS = 12;
 // Past the hearing of a case opened today: the charge decision, then the
 // state's time to disposition (pleas wait for it as trials do), then a month.
 const pastHearing = (api: CoreAPI) =>
-  chargeDecisionDays(api).days +
-  dispositionDays(api, lawChain(api).stateKey).days +
-  30;
+  chargeDecisionDays(api).days + courtWaitDays(api).days + 30;
 
 function playPlace(seed: string, skipped: string[]): string | null {
   const place = drawPlace(seed, "computer-clemency");

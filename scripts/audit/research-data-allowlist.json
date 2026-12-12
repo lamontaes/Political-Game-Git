@@ -46,6 +46,10 @@
       "reason": "The Bureau of Prisons' sentenced population by offense: the check the federal courts' stock is held to in tests/src/core2/federal-courts.test.ts. The federal courts engine makes its own stock from the nation's offending and the statutes (Dec 8, 2026), so no game code reads the table."
     },
     {
+      "file": "data/research/justice/ussc-federal-sentencing-fy2025.json",
+      "reason": "The Sentencing Commission's fiscal 2025 admissions by offense: the check the federal courts' yearly admissions are held to in tests/src/core2/federal-courts.test.ts. The reduce-mandatory-minimums factor computed once from its Quick Facts is a cited strength in src/core2/data/justice/federal-courts.json (Dec 10, 2026), so no game code reads the table."
+    },
+    {
       "file": "data/research/justice/money-bail-2026.json",
       "reason": "Raw source the game does not read directly: source cited by data/laws/justice/lw17-person-landings.json. Its only direct reader was the old engine, deleted Oct 28, 2026."
     },

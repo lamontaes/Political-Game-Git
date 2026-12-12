@@ -59,7 +59,6 @@ import {
   chargeDecisionDays,
   bribeProceedsForfeited,
   convictionForfeitsOffice,
-  dispositionDays,
   justiceParameter,
   partyOf,
   prominenceOf,
@@ -676,7 +675,6 @@ export function chargeDecision(api: CoreAPI, investigationId: string): void {
   const inv = table(api, "investigations").get(investigationId) as unknown as
     InvestigationRow | undefined;
   if (!inv || inv.status !== "open") return;
-  const stateKey = lawChain(api).stateKey;
   const living = inv.targets.filter(
     (t) => api.state.people.get(t.personId)?.alive,
   );
@@ -785,7 +783,7 @@ export function chargeDecision(api: CoreAPI, investigationId: string): void {
     // The plea is entered, or the trial opens, after the place's time to
     // disposition, which counts pleas and trials alike; the defendant waits
     // for that day at home on bail or in custody.
-    const days = dispositionDays(api, stateKey);
+    const days = courtWaitDays(api);
     const heard = addDays(api.state.date, days.days);
     const trialDate = pleads ? null : heard;
     const row: CaseRow = {
@@ -1781,6 +1779,90 @@ export function fileCountedCases(
     } satisfies CountedCaseRow as unknown as ModuleRow);
 }
 
+/** A month's court docket: the cases waiting on the court, the pace it decides them and the wait a case filed then faces. */
+export interface DocketRow {
+  readonly id: string;
+  readonly month: string;
+  readonly date: string;
+  /** Defendants charged and waiting: the counted cases' defendants and the named cases. */
+  readonly pending: number;
+  /** Defendants the court decides a month, from the residents it serves. */
+  readonly perMonth: number;
+  readonly residents: number;
+  readonly waitDays: number;
+}
+
+/**
+ * The court's docket this month, from the world's own cases: every defendant
+ * charged and waiting is ahead of a case filed now, and the court works
+ * through them at the pace its residents carry (courtCasesPerResidentMonth),
+ * so a case waits the court's own working time (courtWorkDays) plus the
+ * months the docket ahead of it takes. More arrests lengthen the wait; a
+ * shorter docket shortens it. Public safety records it each month, before it
+ * files that month's cases.
+ */
+export function recordDocket(
+  api: CoreAPI,
+  month: string,
+  residents: number,
+): DocketRow {
+  let pending = 0;
+  for (const c of countedCases(api, "charged"))
+    if (c.court === "adult") pending += c.count;
+  if (api.state.modules.has(JUSTICE_MODULE_ID))
+    pending += table(api, "cases").query("byKindStatus", [
+      "person",
+      "charged",
+    ]).length;
+  const perMonth = Math.max(
+    1,
+    residents * p(api, "courtCasesPerResidentMonth"),
+  );
+  const row: DocketRow = {
+    id: `docket:${month}`,
+    month,
+    date: api.state.date,
+    pending,
+    perMonth,
+    residents,
+    // Whole days: a hearing falls on a day.
+    waitDays: Math.round(
+      p(api, "courtWorkDays") + (pending / perMonth) * p(api, "daysPerMonth"),
+    ),
+  };
+  if (!api.state.modules.has(JUSTICE_MODULE_ID)) return row;
+  table(api, "docket").put(row as unknown as ModuleRow);
+  table(api, "cursor").put({
+    id: "docket:latest",
+    rowId: row.id,
+  } as unknown as ModuleRow);
+  return row;
+}
+
+/** Days from a felony filing to its disposition: the latest docket's wait, or the court's own working time before any docket is recorded. */
+export function courtWaitDays(api: CoreAPI): { days: number; source: Source } {
+  const at = api.state.modules.has(JUSTICE_MODULE_ID)
+    ? (
+        table(api, "cursor").get("docket:latest") as unknown as
+          { rowId: string } | undefined
+      )?.rowId
+    : undefined;
+  const row = at
+    ? (table(api, "docket").get(at) as unknown as DocketRow | undefined)
+    : undefined;
+  return {
+    days: row?.waitDays ?? p(api, "courtWorkDays"),
+    source: {
+      tag: "ESTIMATED",
+      citation: row
+        ? `${row.id}: ${Math.round(row.pending)} defendants waiting, ${Math.round(row.perMonth)} decided a month`
+        : "the court's own working time (courtWorkDays); no docket is recorded yet",
+      asOf: api.state.date,
+      estimatedFrom: "the court's docket",
+    },
+  };
+}
+
 /** The counted cases in one state of the docket: charged and waiting, or decided. */
 export function countedCases(
   api: CoreAPI,
@@ -1908,6 +1990,7 @@ export const JUSTICE_MODULE: CoreModule = {
     schemaVersion: 1,
     tables: {
       cursor: {},
+      docket: {},
       complaints: { indexes: { byCrime: { fields: ["crimeId"] } } },
       investigations: {
         indexes: {

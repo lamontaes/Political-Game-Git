@@ -44,7 +44,7 @@ import { fullHouseholdIncomes } from "../../../src/core2/counted-income-fifth";
 import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import unwired from "../../../src/core2/data/outcome-web/unwired.json" with { type: "json" };
 import { gameStartDate } from "../../../src/core2/game-start";
-import { briberyRange, dispositionDays } from "../../../src/core2/justice-law";
+import { briberyRange } from "../../../src/core2/justice-law";
 import {
   addDays,
   ageOnDate,
@@ -52,6 +52,7 @@ import {
 } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
+  courtWaitDays,
   chargeDecision,
   JUSTICE_MODULE_ID,
   type CaseRow,
@@ -314,10 +315,7 @@ function chargedWorld(
   }
   if (!cases.length) return "no parent was charged";
   // Past the hearing, and the morning the jobs end.
-  const through = addDays(
-    makeIsoDate(core.date),
-    dispositionDays(api, chain.stateKey).days + 3,
-  );
+  const through = addDays(makeIsoDate(core.date), courtWaitDays(api).days + 3);
   advanceCore(core, through);
   const incomes = fullHouseholdIncomes(core);
   const terms: Term[] = [];
