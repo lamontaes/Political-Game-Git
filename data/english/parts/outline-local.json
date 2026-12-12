@@ -2091,6 +2091,755 @@
       "elements": ["stump-platform-as-a-topic-by-topic-list"]
     },
     {
+      "key": "outline-local.stand.i-ll-push-to-make-cannabis-sales-legal-in-realm-name-with-licens",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push to make cannabis sales legal in {realm-name}, with licensed stores that card every buyer and a tax on every sale.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-protect-the-licensed-cannabis-shops-in-realm-name-and-the-j",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll protect the licensed cannabis shops in {realm-name} and the jobs and tax money that come with them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-d-rather-a-grown-adult-in-realm-name-buy-cannabis-from-a-licen",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd rather a grown adult in {realm-name} buy cannabis from a licensed store than from someone who also sells far worse.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-oppose-any-plan-to-open-cannabis-stores-in-realm-name-our-k",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll oppose any plan to open cannabis stores in {realm-name}. Our kids don't need one more thing for sale down the street.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-duty-bound"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-end-legal-cannabis-sales-in-realm-name-a-store-on-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to end legal cannabis sales in {realm-name}. A store on every corner sends our kids the wrong message.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-local.stand.ask-the-parents-in-realm-name-what-they-want-for-their-kids-easi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ask the parents in {realm-name} what they want for their kids. Easier access to cannabis isn't on anyone's list.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-push-for-a-right-to-work-law-in-realm-name-so-no-one-has-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push for a right-to-work law in {realm-name}, so no one has to pay a union just to keep their job.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-local.stand.union-dues-are-a-choice-in-realm-name-today-i-ll-keep-it-that-wa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Union dues are a choice in {realm-name} today. I'll keep it that way.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-local.stand.i-ve-met-workers-in-realm-name-who-were-told-to-pay-a-union-or-l",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I've met workers in {realm-name} who were told to pay a union or lose the job they'd just started. Nobody should have to buy their way into a paycheck.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-local.stand.i-ll-fight-any-right-to-work-law-in-realm-name-it-s-a-pay-cut-dr",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll fight any right-to-work law in {realm-name}. It's a pay cut dressed up as freedom.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-repeal-the-right-to-work-law-in-realm-name-so-every",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to repeal the right-to-work law in {realm-name}, so everyone who gets the union's raise pays a fair share of what it costs.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-local.stand.unions-in-realm-name-train-apprentices-and-keep-job-sites-safe-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Unions in {realm-name} train apprentices and keep job sites safe. Weakening them doesn't help a single worker.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-local.stand.i-ll-push-to-mail-every-voter-in-realm-name-a-ballot-so-working",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push to mail every voter in {realm-name} a ballot, so working parents and people without a car don't lose their say.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-protect-the-ballot-that-comes-in-the-mail-to-every-voter-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll protect the ballot that comes in the mail to every voter in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.election-workers-in-realm-name-can-run-a-mail-election-with-fewe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Election workers in {realm-name} can run a mail election with fewer things to go wrong on Election Day.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-oppose-any-plan-to-mail-a-ballot-to-every-voter-in-realm-na",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll oppose any plan to mail a ballot to every voter in {realm-name}. Our polling places work, and voters who can't get to one already have a way to vote.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-end-automatic-mail-ballots-in-realm-name-so-a-ballo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to end automatic mail ballots in {realm-name}, so a ballot goes out only to voters who ask.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-ballot-cast-in-realm-name-should-come-from-the-voter-it-wa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every ballot cast in {realm-name} should come from the voter it was meant for. That's easiest to know at the polls.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-push-for-a-law-in-realm-name-that-makes-companies-ask-befor",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push for a law in {realm-name} that makes companies ask before they sell your personal data.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-local.stand.your-personal-data-can-t-be-sold-in-realm-name-without-your-say",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Your personal data can't be sold in {realm-name} without your say. I'll defend that law.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-local.stand.nobody-in-realm-name-signed-up-to-have-their-phone-tell-stranger",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Nobody in {realm-name} signed up to have their phone tell strangers where they sleep at night.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-oppose-a-privacy-law-in-realm-name-that-buries-small-busine",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll oppose a privacy law in {realm-name} that buries small businesses in paperwork the big companies can easily afford.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-repeal-the-data-privacy-law-in-realm-name-and-lift",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to repeal the data privacy law in {realm-name} and lift the paperwork it put on small businesses.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-local.stand.loyalty-cards-and-store-discounts-in-realm-name-run-on-customer",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Loyalty cards and store discounts in {realm-name} run on customer data. A heavy privacy law can take those away.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
       "key": "outline-local.stand.i-m-against-any-to",
       "move": "stand",
       "kind": "spoken",

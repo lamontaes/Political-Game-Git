@@ -1,0 +1,35 @@
+{
+  "id": "union-members-and-employers-argue-over-making-union-dues-optional",
+  "kind": "voice",
+  "summary": "Supporters of a right-to-work law say no one should have to pay a union to keep a job, that a union serving its members well needn't fear the choice, and that employers deciding where to build look for it; opponents say a union bargains for every worker and everyone it covers should help pay, that the law is built to drain unions and lower pay, and that unions train apprentices and keep job sites safe.",
+  "realLife": "At a Montana House Business and Labor Committee hearing on a right-to-work bill, supporters said no one should be forced to pay a union to hold a job, spoke of a worker who lost a grocery job over a union initiation fee and pointed to stronger economies in right-to-work states, while union members, the state labor federation and two large union employers spoke of lower wages and benefits, unions' work on safety, apprenticeships and turnover, and called the bill a solution in search of a problem (KPAX, Feb 16, 2021).",
+  "sources": [
+    "KPAX, on the Montana House Business and Labor Committee hearing on a right-to-work bill (Feb 16, 2021)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against a right-to-work law that makes union dues optional, in a State of the State, an inaugural or a stump speech; where the law is already in force, the stand is to keep it or repeal it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:labor-workforce.right-to-work"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says everyone who gets the union's raise should help pay for winning it.",
+      "pulledBy": "stance-against on right to work",
+      "writesBack": "Voters weigh a worker's choice against a fair share of the cost."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a union doing right by its members has nothing to fear from a choice.",
+      "pulledBy": "stance-for on right to work",
+      "writesBack": "Voters weigh whether unions should earn their dues."
+    }
+  ],
+  "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+}
