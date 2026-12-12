@@ -1,8 +1,8 @@
 """Export the town governments that serve places with no government of their own.
 
 A census-designated place (Bethel, Connecticut; Falmouth's villages in
-Massachusetts) has no government of its own. Most are served by their county
-(scripts/research/export-acs-place-population.py). In a county area with no
+Massachusetts) has no government of its own. Most are served by their county.
+In a county area with no
 county government, the government that serves the place is the town it lies
 in: a New England town, which the Census Bureau's 2025 Government Units
 listing carries as a township whose place code is the town's county
@@ -37,7 +37,11 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PLACES = ROOT / "data/research/money/place-population-acs-2024.json"
+VINTAGE_2025 = (
+    ROOT
+    / "docs/research/chatgpt-answers/2026-09-23-cto-handoff-2230"
+    / "DATA-Census-Vintage-2025-places-50-states-DC.csv"
+)
 UNITS = ROOT / "src/core2/reference/government-units.generated.ts"
 OUT = ROOT / "data/research/money/place-towns-acs-2024.json"
 SOURCE = "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"
@@ -50,8 +54,35 @@ def unit_rows() -> list:
     return json.loads(literal.group(1).replace("\\'", "'"))
 
 
+def place_counties(path: str) -> dict[str, list[list]]:
+    """Each place the Vintage 2025 estimates leave out, by its county parts
+    (summary level 155), largest first."""
+    with VINTAGE_2025.open(newline="") as handle:
+        covered = {
+            row["geoid7"]
+            for row in csv.DictReader(handle)
+            if row["geography_type"] == "Census estimates-universe place"
+        }
+    places = set()
+    parts: dict[str, list[list]] = {}
+    with open(path, newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="|"):
+            geo = row["GEO_ID"]
+            if geo.startswith("1550000US"):
+                # State (2), place (5), county (3).
+                code = geo[len("1550000US") :]
+                parts.setdefault(code[:7], []).append([code[:2] + code[7:], int(row["B01003_E001"])])
+            elif geo.startswith("1600000US") and geo[len("1600000US") :] not in covered:
+                places.add(geo[len("1600000US") :])
+    return {
+        geoid: sorted(parts[geoid], key=lambda part: (-part[1], part[0]))
+        for geoid in places
+        if geoid in parts
+    }
+
+
 def main() -> None:
-    acs = json.loads(PLACES.read_text())
+    counties = place_counties(sys.argv[1])
     rows = unit_rows()
     governed = {row[4] for row in rows if row[2] == 1 and row[4]}
     # State FIPS codes of the states whose listing holds town or township
@@ -59,7 +90,7 @@ def main() -> None:
     township_states = {row[4][:2] for row in rows if row[2] == 3 and row[4]}
     places = {
         geoid
-        for geoid, parts in acs["placeCounties"].items()
+        for geoid, parts in counties.items()
         if parts
         and not geoid.startswith("72")
         and (parts[0][0] not in governed or geoid[:2] in township_states)
