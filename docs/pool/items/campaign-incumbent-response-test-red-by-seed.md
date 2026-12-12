@@ -5,9 +5,9 @@ area: elections
 kind: bug
 priority: 1
 size: S
-status: open
+status: claimed
 standard: 2
-claimed-by:
+claimed-by: claude/incumbent-response-draws
 pr:
 after:
 blocked-on:
@@ -16,6 +16,7 @@ model: opus
 effort: medium
 root: none
 source: added with npm run pool -- add
+claimed-at: 2026-12-11T12:07:37.385Z
 ---
 
 **What.** tests/src/core2/campaign-incumbent-response.test.ts fails on clean main with GOLDEN_PATH_SEED=ih1: its word test finds no drawn place in 24 draws. In 19 of those draws (ih1) and 14 (ih2) the reason is no open contest with a serving incumbent who can run again (none held), because the test's own world seats few town incumbents as full people; in most of the rest the word does not show the challenger ahead among the incumbent's circle. The test's three cases that wait on such a race, and the doors case PR #8516 adds, cannot pass, so the incumbent's reading of a race goes unchecked. Guards: an incumbent in a council race who comes home to campaign when a challenger gains on them.
