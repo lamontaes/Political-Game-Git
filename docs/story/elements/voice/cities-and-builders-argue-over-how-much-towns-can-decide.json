@@ -1,0 +1,38 @@
+{
+  "id": "cities-and-builders-argue-over-how-much-towns-can-decide",
+  "kind": "voice",
+  "summary": "Supporters of broader local authority say the people who live in a town know it best, that a council answers to its own voters, and that local leaders shouldn't wait on the capitol to fix a local problem; opponents say a business or a builder needs one set of rules it can count on, not a new rulebook at every town line.",
+  "realLife": "When Kansas Senate committees heard bills that would limit what cities could do on zoning and petitions, cities and the state league of municipalities said the bills threatened home rule and their ability to plan, while supporters said residents deserved an equal say (KCUR, Mar 9, 2024). At a Texas House State Affairs Committee hearing on a bill to override local ordinances, a city council member called it undemocratic and worker and consumer groups defended local protections, while a builders' association said a patchwork of local rules made compliance confusing for businesses (HPPR and KUT, Mar 15, 2023).",
+  "sources": [
+    "KCUR, on Kansas Senate committee hearings on bills limiting cities' zoning and petition powers (Mar 9, 2024)",
+    "HPPR and KUT, on a Texas House State Affairs Committee hearing on a bill overriding local ordinances (Mar 15, 2023)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against giving towns and cities more power to act without asking the state, in a State of the State, an inaugural or a stump speech; where towns already have it, the stand is to keep it or pull it back.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:government-operations.broaden-local-authority"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a business shouldn't face a different rulebook at every town line.",
+      "pulledBy": "stance-against on broader local authority",
+      "writesBack": "Voters weigh local control against one set of rules."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a council answers to its own voters and knows its own streets.",
+      "pulledBy": "stance-for on broader local authority",
+      "writesBack": "Voters weigh who should decide a town's business."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:government-operations.broaden-local-authority"
+  ]
+}
