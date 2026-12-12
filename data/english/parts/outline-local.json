@@ -11603,10 +11603,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-ll-ask-every-voter-in-realm-name-to-show-a-photo-id-at-the-pol",
+      "key": "outline-local.stand.ill-ask-every-voter-in-realm-name-to-show-a-photo-id-or-give-its",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll ask every voter in {realm-name} to show a photo ID at the polls, and I'll make sure anyone who needs one can get it free.",
+      "text": "I'll ask every voter in {realm-name} to show a photo ID, or give its number with a mailed ballot, and I'll make sure anyone who needs one can get it free.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11633,10 +11633,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.you-show-a-photo-id-to-cash-a-check-or-rent-a-car-showing-one-to",
+      "key": "outline-local.stand.you-need-a-photo-id-to-cash-a-check-or-rent-a-car-proving-who-yo",
       "move": "stand",
       "kind": "spoken",
-      "text": "You show a photo ID to cash a check or rent a car. Showing one to vote in {realm-name} is no different, and it protects your vote.",
+      "text": "You need a photo ID to cash a check or rent a car. Proving who you are when you vote in {realm-name} is no different, and it protects your vote.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11662,10 +11662,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.voters-in-realm-name-already-show-a-photo-id-and-i-ll-stand-agai",
+      "key": "outline-local.stand.voters-in-realm-name-already-prove-who-they-are-with-a-photo-id",
       "move": "stand",
       "kind": "spoken",
-      "text": "Voters in {realm-name} already show a photo ID, and I'll stand against anyone who tries to take that away.",
+      "text": "Voters in {realm-name} already prove who they are with a photo ID, and I'll stand against anyone who tries to take that away.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11695,10 +11695,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-ll-oppose-any-rule-in-realm-name-that-turns-a-voter-away-for-n",
+      "key": "outline-local.stand.ill-oppose-any-rule-in-realm-name-that-keeps-an-eligible-voters",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll oppose any rule in {realm-name} that turns a voter away for not having a photo ID.",
+      "text": "I'll oppose any rule in {realm-name} that keeps an eligible voter's ballot from counting over a missing photo ID.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11725,10 +11725,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-ll-work-to-end-the-photo-id-rule-in-realm-name-a-voter-who-lef",
+      "key": "outline-local.stand.ill-work-to-end-the-photo-id-rule-in-realm-name-an-eligible-vote",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll work to end the photo ID rule in {realm-name}. A voter who left a wallet at home shouldn't have to come back another day to make their ballot count.",
+      "text": "I'll work to end the photo ID rule in {realm-name}. An eligible voter shouldn't lose a ballot because an ID was left at home or a number was copied wrong.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11952,7 +11952,7 @@
       "key": "outline-local.stand.voters-in-realm-name-who-registered-ahead-deserve-an-election-da",
       "move": "stand",
       "kind": "spoken",
-      "text": "Voters in {realm-name} who registered ahead deserve an Election Day that runs smoothly, without waiting behind people who are signing up at the polling place.",
+      "text": "Voters in {realm-name} who registered ahead deserve an Election Day that runs smoothly, with election workers counting ballots instead of signing up new voters.",
       "uses": [
         {
           "subject": "campaign-speech",
