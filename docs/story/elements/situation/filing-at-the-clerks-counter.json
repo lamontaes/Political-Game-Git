@@ -5,7 +5,11 @@
   "realLife": "County clerks take school board and council papers in a fixed window, with the signatures, fee and residency checked.",
   "sources": [
     "Laramie County (Wyoming) Clerk, candidate filing for school and college boards: https://laramiecountywy.gov/Press-Release/County-Clerk-announces-candidate-filing-for-school-and-college-boards-Aug.-7-through-26",
-    "Texas Secretary of State, filing as a candidate in a local general election: https://www.sos.texas.gov/elections/laws/filing-in-a-local-election.shtml"
+    "Texas Secretary of State, filing as a candidate in a local general election: https://www.sos.texas.gov/elections/laws/filing-in-a-local-election.shtml",
+    "Minnesota Statutes 205.13, notice of the filing period posted and published by the municipal clerk: https://www.revisor.mn.gov/statutes/cite/205.13",
+    "Idaho Secretary of State election calendar, county clerks publish notice of the candidate filing deadline: https://voteidaho.gov/calendar/2026-08-17/",
+    "King County (Washington) Elections, who has filed, a public list of candidates during the filing period: https://kingcounty.gov/en/dept/elections/for-candidates/who-has-filed",
+    "Kentucky Secretary of State, candidate filings with the county clerk, a public list by county: https://web.sos.ky.gov/CandidateFilings/countyfilings.aspx"
   ],
   "fits": ["campaign", "office"],
   "slots": ["office", "due"],
@@ -14,7 +18,7 @@
     "filing": 1.0
   },
   "inGame": "candidate-filed record, filingOfficeFor, openContests, the filing-petition scene, petitionFacts",
-  "usedBy": ["filing-petition", "family-filing"],
+  "usedBy": ["family-filing", "filing-clerk", "filing-petition"],
   "turns": [
     {
       "turn": "The clerk refuses the papers for an eligibility rule",
@@ -25,6 +29,11 @@
       "turn": "The filing is taken and the clerk hurries them out",
       "pull": "a busy counter",
       "writes": "a short scene"
+    },
+    {
+      "turn": "The candidate pushes back at the counter: a rival already filed, or a deadline that feels short",
+      "pull": "raceFacts: opponent, deadline",
+      "writes": "the clerk answers that who has filed is public and the same deadline, set by law, holds for everyone"
     }
   ]
 }
