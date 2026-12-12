@@ -884,10 +884,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.drivers-in-realm-name-pay-the-gas-taxes-that-money-should-fix-th",
+      "key": "outline-theme.stand.drivers-in-realm-name-pay-for-the-roads-they-use-that-money-shou",
       "move": "stand",
       "kind": "spoken",
-      "text": "Drivers in {realm-name} pay the gas taxes. That money should fix the roads they drive on, not pay for buses many of them never ride.",
+      "text": "Drivers in {realm-name} pay for the roads they use. That money should fix those roads, not pay for buses many of them never ride.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -927,10 +927,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.our-roads-and-bridges-in-realm-name-need-repairs-we-haven-t-paid",
+      "key": "outline-theme.stand.every-road-dollar-moved-to-transit-in-realm-name-is-a-dollar-tha",
       "move": "stand",
       "kind": "spoken",
-      "text": "Our roads and bridges in {realm-name} need repairs we haven't paid for yet. Every road dollar moved to transit is a pothole left open and a bridge left waiting.",
+      "text": "Every road dollar moved to transit in {realm-name} is a dollar that can't patch a pothole or keep a bridge safe.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -1183,10 +1183,10 @@
       "issues": ["question:us-policy-positions:education.universal-preschool"]
     },
     {
-      "key": "outline-theme.stand.some-of-our-schools-in-realm-name-have-room-to-add-a-preschool-c",
+      "key": "outline-theme.stand.a-childs-first-classroom-shapes-the-years-after-it-every-child-i",
       "move": "stand",
       "kind": "spoken",
-      "text": "Some of our schools in {realm-name} have room to add a preschool class. Let's use it, and let the child care centers that do this well join in.",
+      "text": "A child's first classroom shapes the years after it. Every child in {realm-name} deserves a free preschool seat, in a school or a good child care center.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -1314,10 +1314,10 @@
       "issues": ["question:us-policy-positions:education.universal-preschool"]
     },
     {
-      "key": "outline-theme.stand.preschool-isn-t-child-care-a-few-hours-of-class-doesn-t-cover-a",
+      "key": "outline-theme.stand.every-free-preschool-seat-needs-a-trained-teacher-and-those-tea",
       "move": "stand",
       "kind": "spoken",
-      "text": "Preschool isn't child care. A few hours of class doesn't cover a parent's workday in {realm-name}, and schools shouldn't be asked to fill that gap.",
+      "text": "Every free preschool seat needs a trained teacher, and those teachers come from the same pool our grade schools in {realm-name} hire from.",
       "uses": [
         {
           "subject": "state-of-the-state",

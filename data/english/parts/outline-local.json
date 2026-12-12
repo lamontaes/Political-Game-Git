@@ -833,7 +833,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -851,10 +852,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.the-buses-in-realm-name-run-partly-on-road-money-now-and-people",
+      "key": "outline-local.stand.transit-now-gets-a-share-of-the-road-money-ill-protect-it-for-e",
       "move": "stand",
       "kind": "spoken",
-      "text": "The buses in {realm-name} run partly on road money now, and people have built their lives around those routes. I'll protect that money.",
+      "text": "Transit now gets a share of the road money. I'll protect it for everyone in {realm-name} who needs a way to get around without a car.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -918,10 +919,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.part-of-the-road-money-in-realm-name-goes-to-transit-now-while-o",
+      "key": "outline-local.stand.part-of-the-road-money-in-realm-name-goes-to-transit-now-ill-wor",
       "move": "stand",
       "kind": "spoken",
-      "text": "Part of the road money in {realm-name} goes to transit now, while our roads wait for repairs. I'll work to send it back to the roads.",
+      "text": "Part of the road money in {realm-name} goes to transit now. I'll work to send it back to the roads and bridges people drive every day.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -1017,10 +1018,10 @@
       "issues": ["question:us-policy-positions:education.universal-preschool"]
     },
     {
-      "key": "outline-local.stand.parents-in-realm-name-shouldn-t-have-to-win-a-lottery-or-sit-on",
+      "key": "outline-local.stand.every-child-in-realm-name-should-have-a-seat-in-preschool-wheth",
       "move": "stand",
       "kind": "spoken",
-      "text": "Parents in {realm-name} shouldn't have to win a lottery or sit on a waiting list to get their child into preschool.",
+      "text": "Every child in {realm-name} should have a seat in preschool, whether or not their parents can pay for one.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -1030,7 +1031,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:education.universal-preschool",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -1330,10 +1332,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.before-we-add-more-adults-to-medicaid-in-realm-name-let-s-take-c",
+      "key": "outline-local.stand.medicaid-should-put-people-with-disabilities-and-the-poorest-fam",
       "move": "stand",
       "kind": "spoken",
-      "text": "Before we add more adults to Medicaid in {realm-name}, let's take care of the people with disabilities still waiting for help.",
+      "text": "Medicaid should put people with disabilities and the poorest families first. Covering more working-age adults in {realm-name} means their care competes for the same doctors and dollars.",
       "uses": [
         {
           "subject": "campaign-speech",
