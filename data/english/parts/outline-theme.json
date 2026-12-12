@@ -12887,10 +12887,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.poll-workers-in-realm-name-can-t-be-expected-to-know-every-face",
+      "key": "outline-theme.stand.election-workers-in-realm-name-can-t-know-every-voter-by-sight",
       "move": "stand",
       "kind": "spoken",
-      "text": "Poll workers in {realm-name} can't be expected to know every face that walks in. I want voters to show a photo ID, so the workers can check.",
+      "text": "Election workers in {realm-name} can't know every voter by sight. Voters should show a photo ID in person, or write its number on the envelope they mail their ballot in.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -12930,10 +12930,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-photo-id-at-the-polls-isn-t-a-party-issue-it-lets-every-voter",
+      "key": "outline-theme.stand.a-photo-id-to-vote-isn-t-a-party-issue-it-lets-every-voter-in-r",
       "move": "stand",
       "kind": "spoken",
-      "text": "A photo ID at the polls isn't a party issue. It lets every voter in {realm-name} trust that their ballot counts as much as anyone's.",
+      "text": "A photo ID to vote isn't a party issue. It lets every voter in {realm-name} trust that their ballot counts as much as anyone's.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13058,10 +13058,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-photo-id-at-the-polls-in-realm-name-helps-the-losing-side-of",
+      "key": "outline-theme.stand.asking-voters-in-realm-name-for-a-photo-id-helps-the-losing-si",
       "move": "stand",
       "kind": "spoken",
-      "text": "A photo ID at the polls in {realm-name} helps the losing side of a close race accept the count. I won't sign any bill that drops it.",
+      "text": "Asking voters in {realm-name} for a photo ID helps the losing side of a close race accept the count. I won't sign any bill that drops it.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13227,10 +13227,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.i-want-to-end-the-photo-id-rule-at-the-polls-in-realm-name-a-vot",
+      "key": "outline-theme.stand.i-want-to-end-the-photo-id-rule-for-voters-in-realm-name-a-voter",
       "move": "stand",
       "kind": "spoken",
-      "text": "I want to end the photo ID rule at the polls in {realm-name}. A voter's signature, given under oath, is safeguard enough.",
+      "text": "I want to end the photo ID rule for voters in {realm-name}. A voter's signature, given under oath, is safeguard enough.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13446,10 +13446,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.many-polling-places-in-realm-name-run-on-a-handful-of-poll-worke",
+      "key": "outline-theme.stand.election-offices-in-realm-name-are-stretched-thin-on-election-da",
       "move": "stand",
       "kind": "spoken",
-      "text": "Many polling places in {realm-name} run on a handful of poll workers. Signing up new voters on Election Day, on top of everything else, asks too much of them.",
+      "text": "Election offices in {realm-name} are stretched thin on Election Day as it is. Signing up new voters on top of everything else asks too much of the people who run them.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13492,10 +13492,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.same-day-registration-in-realm-name-means-more-poll-workers-and",
+      "key": "outline-theme.stand.same-day-registration-in-realm-name-means-more-election-workers",
       "move": "stand",
       "kind": "spoken",
-      "text": "Same-day registration in {realm-name} means more poll workers and more equipment at polling places, and taxpayers pay for them. Voters pay too, in longer lines.",
+      "text": "Same-day registration in {realm-name} means more election workers and more equipment on Election Day, and taxpayers pay for them. Voters who come in person pay too, in longer lines.",
       "uses": [
         {
           "subject": "state-of-the-state",
