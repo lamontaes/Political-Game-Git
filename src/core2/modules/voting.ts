@@ -419,8 +419,6 @@ export interface CountedBallotsRow {
   readonly college?: readonly (number | null)[];
   /** How far what each voter's group has heard or lived has moved them on the field's platform questions, by question (null where nothing has; absent on rows kept before it was read). */
   readonly heard?: readonly (Readonly<Record<string, number>> | null)[];
-  /** The world whose country's view of each question the voters' stances carried (`popularity`; absent on rows kept before it was). */
-  readonly seed?: string;
   /** Each voter's circumstances and how much they weigh them, as the count read them (`stakeShift`; null where none; absent on rows kept before it was). */
   readonly life?: readonly (LifeStake | null)[];
   /** Each voter's door "yes" as it held on the day (null where they gave none; absent on rows kept before pledges). */
@@ -2150,11 +2148,10 @@ const sidesByDay = new WeakMap<
  * stance its record gives (`groupStance` from its place in the town's lean
  * order, `personLean`, and its faith and degree, `countedStanceProfile`, as
  * the counted ballot reads it), as many times as the people it stands for
- * (one model, two tiers). The shares on each side and the mean. The policy's
- * national popularity is not added: a voter weighs a platform by their own
- * view alone. The one reader of where the town stands on a question: a
- * candidate's platform weighs the shares (`platformScores`) and an interview
- * answer is shaded toward the mean (`townStand`). Read once a day, until
+ * (one model, two tiers). The shares on each side and the mean. The one
+ * reader of where the town stands on a question: a candidate's platform
+ * weighs the shares (`platformScores`) and an interview answer is shaded
+ * toward the mean (`townStand`). Read once a day, until
  * someone is filled in or the people change (as `countedResidents` is kept),
  * and each question once.
  */
@@ -4339,8 +4336,6 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     contestId,
     date,
     field,
-    // The world whose view of each question every voter's stance carries.
-    seed: api.state.seed,
     ...kept,
   } as unknown as ModuleRow);
   // Each counted resident stands for the town's people like them; those who
@@ -5757,7 +5752,7 @@ function keptHeard(
 
 /**
  * The stance profile a kept counted ballot was read with: the voter's faith
- * and degree, the world's country view, their circumstances and what their
+ * and degree, their circumstances and what their
  * group had heard, so a ballot read back has the appeal the count decided by.
  * A row kept before a column was reads without it.
  */
@@ -5773,10 +5768,9 @@ function keptProfile(row: CountedBallotsRow, i: number): StanceProfile | null {
         }
       : null;
   const life = row.life?.[i] ?? undefined;
-  if (row.seed === undefined && !life && !heard) return faith;
+  if (!life && !heard) return faith;
   const kept: StanceProfile = {
     ...faith,
-    ...(row.seed === undefined ? {} : { seed: row.seed }),
     ...(life ? { life } : {}),
   };
   return heard ? keptHeard(kept, heard) : kept;

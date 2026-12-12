@@ -13,13 +13,11 @@
  * question is that lean along the question's measured left-right axis
  * (`data/research/campaigns/issue-axes-2026.json`).
  */
-import support from "../../data/research/campaigns/policy-support-2026.json" with { type: "json" };
 import lineAxes from "./data/legislature/budget-line-axes.json" with { type: "json" };
 import stanceLoadings from "../../data/research/people/opening-stance-loadings.json" with { type: "json" };
 import { axisOf, campaignParameter, type Stance } from "./campaign-data";
 import { stableHash } from "./kernel/ids";
 import { stakeShift, type LifeStake } from "./life-stake-rule";
-import { worldRate } from "./world-draw";
 import type { PersonState } from "./types";
 
 /** How far a person's personality leans right, by the facets the research links to ideology. */
@@ -224,9 +222,8 @@ export function personStance(lean: number, question: string): number {
   return lean * questionAxis(question);
 }
 
-const lineAxis = (
-  lineAxes as { lines: Record<string, { axis: number; support?: number }> }
-).lines;
+const lineAxis = (lineAxes as { lines: Record<string, { axis: number }> })
+  .lines;
 
 /**
  * A question's left-right direction: a recorded policy question's, or for
@@ -239,91 +236,12 @@ export function questionAxis(question: string): number {
   return axisOf[question]?.axis ?? 0;
 }
 
-const supportOf = (
-  support as unknown as { questions: Record<string, { support: number }> }
-).questions;
-
-/** The national polled share for a question's "yes", as published (calibration only). */
-export function publishedSupportShare(question: string): number | undefined {
-  if (question.startsWith("budget-line:"))
-    return lineAxis[question.slice("budget-line:".length)]?.support;
-  return supportOf[question]?.support;
-}
-
-/**
- * This world's national polled share for a question's "yes" (owner, Oct 27:
- * realistic, not real): the published share moved once by the world's offset,
- * relative to its nearer bound so it stays a share. Even where no poll is
- * recorded.
- */
-export function supportShare(seed: string, question: string): number {
-  const published = publishedSupportShare(question);
-  return published === undefined
-    ? 0.5
-    : worldRate(
-        published,
-        seed,
-        `policy-support:${question}`,
-        "worldPolicySupportSpreadShare",
-      );
-}
-
-/**
- * How strongly a person supports a question's "yes" as a voter deciding it
- * directly (a ballot measure, a recall over it), in [-2, 2]: their own lean
- * on the question plus how popular the policy is across the country, set so
- * that a country spread evenly from left to right favors it in this world's
- * polled share (`supportShare`).
- */
-export function publicSupport(
-  lean: number,
-  question: string,
-  seed: string,
-): number {
-  const axis = axisOf[question]?.axis ?? 0;
-  return lean * axis + publicOffset(question, seed, axis);
-}
-
-/** The popularity term alone: |axis| × (2 × this world's polled share − 1). */
-export function publicOffset(
-  question: string,
-  seed: string,
-  axis = questionAxis(question),
-  share = supportShare(seed, question),
-): number {
-  return Math.abs(axis) * (2 * share - 1);
-}
-
-const popularityBySeed = new Map<string, Map<string, number>>();
-
-/**
- * How popular a question's "yes" is across this world's country, on the
- * views scale (`publicOffset` on the question's own axis): part of every
- * person's stance, so a voter in a race, on a ballot measure and in a poll
- * holds one view. Kept per world and question; it never changes in play.
- */
-export function popularity(question: string, seed: string): number {
-  let byQuestion = popularityBySeed.get(seed);
-  if (!byQuestion) {
-    byQuestion = new Map();
-    popularityBySeed.set(seed, byQuestion);
-  }
-  let value = byQuestion.get(question);
-  if (value === undefined) {
-    value = publicOffset(question, seed);
-    byQuestion.set(question, value);
-  }
-  return value;
-}
-
 /** How far a person's faith (0 to 1) and four-year degree (1 or 0) sit from the average of their age band in their state; absent for a child. */
 export interface StanceProfile {
   readonly faithFromAverage?: number;
   readonly collegeFromAverage?: number;
   /** Their circumstances and how much they weigh their own stake (`src/core2/life-stakes.ts`), read again as their records change. */
   readonly life?: LifeStake;
-  /** The world whose country's view of each question (`popularity`) their stance carries, as every person's does. */
-  readonly seed?: string;
   /**
    * A counted voter's share of what their group has heard or lived since the
    * opening, on the scale of a view (`stanceViewWeight` times the group's
@@ -364,10 +282,11 @@ export function loadingShift(
 
 /**
  * A person's or counted group's own stance on a question, in [-1, 1]: their
- * lean along the question's axis, how popular the question is across their
- * world's country (`popularity`), what their faith and degree add and what
- * their own circumstances add (`stakeShift`). A full person's current view is
- * the views engine's `viewOn`, the same rule with what they have heard since.
+ * lean along the question's axis, what their faith and degree add, what their
+ * own circumstances add (`stakeShift`) and what their group has heard or lived
+ * since. How popular the question is across the world is the sum of these
+ * stances, never a figure of its own. A full person's current view is the
+ * views engine's `viewOn`, the same rule.
  */
 export function groupStance(
   lean: number,
@@ -379,7 +298,6 @@ export function groupStance(
     Math.min(
       1,
       personStance(lean, question) +
-        (profile?.seed === undefined ? 0 : popularity(question, profile.seed)) +
         loadingShift(profile, question) +
         stakeShift(profile?.life, question) +
         (profile?.heard?.(question) ?? 0),

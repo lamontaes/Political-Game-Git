@@ -43,7 +43,6 @@ import type { StanceProfile } from "./campaigns";
 import {
   groupStance,
   personLean,
-  popularity,
   STANCE_LOADINGS,
   personStance,
 } from "../campaign-views";
@@ -665,16 +664,16 @@ export function openingRecord(
 }
 
 /**
- * The person's own stance on a question before what they have heard and
- * before the country's view of it: where their lean puts them on its axis,
- * plus their stored opening record (what their faith and degree add beyond
- * the lean, CES 2020 loadings), plus what their own circumstances add today
- * (`lifeShift`). A candidate's platform stands here (`StanceReader` in
- * `src/core2/campaign-stances.ts`): a platform answers to the candidate's
- * party, record and own life, not to national polls, so rivals of opposite
- * parties stay apart on the questions most people favor.
+ * The person's view of a question before what they have heard: where their
+ * lean puts them on its axis, plus their stored opening record (what their
+ * faith and degree add beyond the lean, CES 2020 loadings), plus what their
+ * own circumstances add today (`lifeShift`). A voter in a race, on a ballot
+ * measure and in a poll holds this one view, and a candidate's platform
+ * stands here too (`StanceReader` in `src/core2/campaign-stances.ts`). How
+ * popular a question is across the world is what its people hold this way,
+ * never a figure of its own.
  */
-export function ownOpeningStance(
+export function openingStance(
   api: CoreAPI,
   personId: PersonId,
   question: string,
@@ -684,25 +683,6 @@ export function ownOpeningStance(
     personStance(lean, question) +
     (openingRecord(api, personId, question)?.total ?? v("zero")) +
     lifeShift(api, personId, question)
-  );
-}
-
-/**
- * The person's view of a question before what they have heard: their own
- * opening (`ownOpeningStance`) plus how popular the question is across their
- * world's country (`popularity`, the term a counted voter's stance carries
- * too), so a voter in a race, on a ballot measure and in a poll holds one
- * view.
- */
-export function openingStance(
-  api: CoreAPI,
-  personId: PersonId,
-  question: string,
-  lean: number,
-): number {
-  return (
-    ownOpeningStance(api, personId, question, lean) +
-    popularity(question, api.state.seed)
   );
 }
 
@@ -771,7 +751,6 @@ export function countedStanceProfile(
         api.state.startedAt,
         api.state.seed,
       ),
-      seed: api.state.seed,
       // What their group has heard or lived since, read as a full person's
       // own stance is in `viewOn` (src/core2/counted-news-views.ts).
       heard: (question: string) => {
@@ -790,8 +769,8 @@ export function countedStanceProfile(
 
 /**
  * A counted resident's view of one question, -1 to 1: the same read a full
- * person's view is made from (their lean on the town's scale, the question's
- * popularity, their life's stake), without making them a full person (one
+ * person's view is made from (their lean on the town's scale, their faith and
+ * degree, their life's stake), without making them a full person (one
  * model, two tiers). `town` is the town's own lean.
  */
 export function countedViewOn(
@@ -812,8 +791,8 @@ export function countedViewOn(
 
 /**
  * A counted group's view of one question, -1 to 1, read as a full person's
- * `viewOn` is: where the group's mean lean puts it on the question's axis,
- * the question's popularity, and how far what the group has heard or lived
+ * `viewOn` is: where the group's mean lean puts it on the question's axis
+ * and how far what the group has heard or lived
  * since has moved it (`heard`, its row in countedStances).
  */
 export function countedGroupViewOn(
@@ -827,7 +806,6 @@ export function countedGroupViewOn(
     Math.min(
       v("one"),
       personStance(lean, question) +
-        popularity(question, api.state.seed) +
         v("stanceViewWeight") *
           (heard ? direction(heard.desiredChange) * heard.strength : v("zero")),
     ),

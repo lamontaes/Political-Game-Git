@@ -22,10 +22,6 @@
       "reason": "Raw BDS business-dynamics rows for Puerto Rico, the evidence the business-opening and closing rates cite (docs/research/requests/businesses-owners-and-wealth.json). Its only readers were the roadmap M1-08 check, which since 622a9b251e tests openings and closings by record and no longer reads the state's BDS rates."
     },
     {
-      "file": "data/research/campaigns/ban-the-box-support-yougov-2022.json",
-      "reason": "Raw poll evidence (YouGov Daily Question, September 16, 2022, with crossbreaks): the figures the policy-support row for ban-the-box in public hiring uses are copied from it with their citation; the game does not read the file."
-    },
-    {
       "file": "data/research/core-figures/P0-4/absence-2025.json",
       "reason": "Provenance record for the CPS 2025 absence table (url, hash, retrieval date) with no rows; evidence of what was fetched, not game data."
     },

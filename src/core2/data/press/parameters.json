@@ -82,7 +82,7 @@
     "divisiveNewsWeight": {
       "value": 0.5,
       "tag": "TUNABLE",
-      "source": "How strongly a question's national divisiveness (how partisan and how evenly split, 0 to about 1) draws a question beside the race's own record.",
+      "source": "How strongly a question's divisiveness (how far the parties split on it, its axis, 0 to about 1) draws a question beside the race's own record.",
       "spread": [0.2, 1]
     },
     "askedAgainPenalty": {
