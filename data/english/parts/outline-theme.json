@@ -13310,6 +13310,474 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-theme.stand.able-adults-in-who-get-public-health-coverage-should-work-train",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Able adults in {realm-name} who get public health coverage should work, train or volunteer part of the week, with exceptions for parents of young children.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.public-health-coverage-should-help-people-in-get-back-on-their-f",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Public health coverage should help people in {realm-name} get back on their feet, and for adults who are able, that includes getting to work.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-work-requirement-for-public-health-coverage-asks-able-adults-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A work requirement for public health coverage asks able adults in {realm-name} to do what most of their neighbors do every day.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-believe-a-steady-job-is-good-for-a-person-s-health-too-so-in-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I believe a steady job is good for a person's health too, so in {realm-name} adults who can work should work or train to keep their public coverage.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.keeping-public-health-coverage-strong-in-means-focusing-it-on-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Keeping public health coverage strong in {realm-name} means focusing it on those who need it most and asking able adults to work toward a job.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.tying-public-health-coverage-to-work-training-or-service-for-abl",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Tying public health coverage to work, training or service for able adults in {realm-name} is a fair trade for the help taxpayers provide.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.taking-away-someone-s-health-coverage-in-because-they-missed-a-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Taking away someone's health coverage in {realm-name} because they missed a paperwork deadline doesn't get anyone a job.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-work-rule-for-health-coverage-in-can-cut-people-off-over-a-mis",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A work rule for health coverage in {realm-name} can cut people off over a missed form, even when they are working.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.people-can-t-hold-a-job-if-they-re-too-sick-to-work-and-taking-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People can't hold a job if they're too sick to work, and taking their coverage away in {realm-name} only makes that worse.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-m-against-a-work-requirement-for-public-health-coverage-becaus",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against a work requirement for public health coverage, because someone in {realm-name} whose hours get cut shouldn't lose their doctor too.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-person-caring-for-a-sick-parent-or-a-child-in-is-working-hard",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A person caring for a sick parent or a child in {realm-name} is working hard, even if no timesheet shows it, and shouldn't lose their coverage.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.health-coverage-keeps-people-in-well-enough-to-work-and-taking-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Health coverage keeps people in {realm-name} well enough to work, and taking it away over hours gets things backward.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage"
+      ]
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "id": "lawmakers-and-patients-argue-over-work-rules-for-public-health-coverage",
+  "kind": "voice",
+  "summary": "Lawmakers, patients and providers argue over whether adults who can work should have to work or train to keep public health coverage.",
+  "realLife": "At an Indiana House hearing in 2025, supporters said the program's cost was crowding out other services and that work or training would move able adults toward standing on their own and keep coverage for those who need it most. Patients and providers answered that people would lose coverage over paperwork, not because they stopped qualifying, and that people with uneven monthly pay were most at risk. A witness with chronic illnesses said she was not a deadbeat and that the coverage kept her healthy. The National Conference of State Legislatures reported the same split: supporters spoke of work as a path to stability and of safeguards for an open-ended program, and critics said reporting rules push off eligible people who are already working and cost states more to run.",
+  "sources": [
+    "Indiana Capital Chronicle, 'Not a deadbeat': House amends out cap on Medicaid plan, keeps work requirements (March 2025): https://indianacapitalchronicle.com/2025/03/19/house-amends-out-cap-on-medicaid-plan-keeps-work-requirements/",
+    "National Conference of State Legislatures, Medicaid work requirements spark debate as states prepare for federal changes: https://www.ncsl.org/state-legislatures-news/details/medicaid-work-requirements-spark-debate-as-states-prepare-for-federal-changes"
+  ],
+  "inGame": "A governor, candidate or member takes a stand for or against requiring adults who can work to work, train or volunteer to keep public health coverage.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says people lose their doctor over a missed form or a cut shift, not because they stopped qualifying.",
+      "pulledBy": "stance-against on medicaid-work-requirement",
+      "writesBack": "Voters weigh paperwork and lost care against work and fairness."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker backs the rule but stresses its exceptions for parents, caregivers and the sick.",
+      "pulledBy": "stance-for on medicaid-work-requirement",
+      "writesBack": "Voters weigh who the rule spares."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:health-human-services.medicaid-work-requirement"
+  ]
+}
