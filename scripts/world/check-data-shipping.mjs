@@ -73,34 +73,22 @@ function federalJudgeNames(read) {
 export function shippingPolicy(root = process.cwd()) {
   const read = (path) => JSON.parse(readFileSync(resolve(root, path), "utf8"));
   read.root = root;
-  const corpusPath = "data/source/electoral-calibration-2024/corpus.json";
-  const corpus = read(corpusPath);
+  // Real officeholders whose full names must never ship. The governors' names
+  // were read from the 2024 calibration corpus, deleted Dec 9, 2026 (owner,
+  // Dec 7: no real figures): generated officials are still checked against
+  // their hashes (data/research/offices/real-officeholder-name-hashes.json),
+  // but shipped text is no longer scanned for them.
   const names = [
-    ...new Set([
-      ...corpus.governors.map((row) => row.officeholderName),
-      "Jon Ossoff",
-      "Raphael G. Warnock",
-      "Raphael Warnock",
-      "Phil Murphy",
-    ]),
+    "Jon Ossoff",
+    "Raphael G. Warnock",
+    "Raphael Warnock",
+    "Phil Murphy",
   ];
-  const electoral = read(
-    "data/source/electoral-calibration-2024/artifact-lock.json",
-  );
   const salaries = read("data/source/book-of-the-states/artifact-lock.json");
-  const identifyingSourceIds = new Set(
-    corpus.governors.flatMap((row) => row.sourceIds),
-  );
-  const captures = [
-    {
-      path: corpusPath,
-      sha256: sha256(readFileSync(resolve(root, corpusPath))),
-    },
-    ...[...electoral.artifacts, ...salaries.artifacts].map((row) => ({
-      path: row.localPath,
-      sha256: row.sha256,
-    })),
-  ];
+  const captures = salaries.artifacts.map((row) => ({
+    path: row.localPath,
+    sha256: row.sha256,
+  }));
   return {
     names,
     federalNames: PRESIDENT_NAMES,
@@ -110,9 +98,6 @@ export function shippingPolicy(root = process.cwd()) {
     federalNameAllowedIn: FEDERAL_NAME_ALLOWED_IN,
     captures,
     forbiddenText: [
-      ...electoral.artifacts
-        .filter((row) => identifyingSourceIds.has(row.id))
-        .map((row) => row.url),
       ...salaries.artifacts.flatMap((row) => [
         row.url,
         row.localPath.split("/").at(-1),

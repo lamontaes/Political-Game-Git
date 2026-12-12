@@ -392,8 +392,10 @@
     "why": "The 2024 election research holds presidential totals for the states and D.C. only; territory election returns are not in the repository.",
     "addedBy": "OPUS-CORE (the-world-has-a-past)",
     "addedAt": "2026-10-14",
-    "replacement": "Each territory's certified 2024 delegate and governor returns (territorial election offices) as research data, read in place of the town's ballots.",
-    "status": "open"
+    "replacement": "Dropped Dec 9, 2026 (owner, Dec 7: \"no real figures in my game\"): a territory's ballots are its own voters at the turnout of the century's last delegate race (src/core2/electorate-century.ts centuryStateTurnout); the real totals file is deleted. Was: Each territory's certified 2024 delegate and governor returns (territorial election offices) as research data, read in place of the town's ballots.",
+    "status": "resolved",
+    "resolvedAt": "2026-12-09",
+    "resolvedBy": "Past elections from the century (claude/project-thread-3rl6y0)"
   },
   {
     "id": "SG-CORE-estate-cash-only",
