@@ -5,10 +5,10 @@ area: words
 kind: bug
 priority: 1
 size: S
-status: in-pr
+status: merged
 standard: 2
 claimed-by: backlog
-pr: 11747
+pr: #11747
 after:
 blocked-on:
 lead: words
@@ -19,6 +19,7 @@ source: the CTO, Dec 11, 2026, 8:28 PM on #10703 ("Backlog builds the fix, start
 checked:
 claimed-at: 2026-12-12
 branch: claude/speech-point-own-policy
+merged-at: 2026-12-12T03:53:01.894Z
 ---
 
 **What.** In a speech with two or more points, a line written for the first point's question plays in the second point's section. At Woodland, Pennsylvania (4286208), a governor running on the Medicaid work rule says, in the section on stand-your-ground: "The Medicaid work rule in Pennsylvania stays if you elect me." The rule is not law there and the speaker opposes it. Every kind the one planner plans with a further point (the inaugural, the State of the Union, the State of the State, the town address and the stump) does it. Seen: a speech's second paragraph says a line about the first question.
