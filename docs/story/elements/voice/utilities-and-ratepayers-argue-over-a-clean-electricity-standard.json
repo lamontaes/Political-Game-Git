@@ -1,0 +1,42 @@
+{
+  "id": "utilities-and-ratepayers-argue-over-a-clean-electricity-standard",
+  "kind": "voice",
+  "summary": "Supporters of a clean electricity standard say sun and wind carry no fuel bill so power costs swing less, that cleaner power means cleaner air near plants, that building new power is local work, and that aging plants need planned replacements; opponents say ratepayers foot the bill, that reliable power must come first, that the capitol shouldn't choose which kinds of power count, and that a plant closing can take a community's biggest taxpayer and jobs.",
+  "realLife": "A Michigan committee (Michigan Advance, Sep 21, 2023) heard that renewables had become cheaper power and that cleaner air means less heart and lung disease, and argued over which sources should count. A Minnesota House panel (Session Daily, Jan 21, 2021) heard about jobs and retiring plants, and utilities warning that mandates are rigid about what counts and raise reliability fears. A rural electric cooperative's Minnesota Senate testimony (Jan 23, 2023) said plants were retiring faster than replacements were built and that member-owners pay the bill. Vermont's debate over its standard (VTDigger, Feb 29, 2024) turned on cost estimates landing on ratepayers. New Mexico's law (NM Political Report, Feb 24, 2019) drew a plant town and its schools warning of lost tax revenue and jobs. Puerto Rico's fight over its goals (PBS NewsHour, Feb 10, 2025) set keeping the lights on against illness near a plant.",
+  "sources": [
+    "Michigan Advance, \"Sparring over clean energy standards continues at committee hearing\" (Sep 21, 2023)",
+    "Minnesota House Session Daily, \"House climate panel considers quickening push to carbon-free energy\" (Jan 21, 2021)",
+    "Minnesota Senate Energy Committee, written testimony of a rural generation-and-transmission cooperative (Jan 23, 2023)",
+    "VTDigger, \"How much does the proposed new renewable energy standard cost? Hard to say\" (Feb 29, 2024)",
+    "NM Political Report, \"Major shift to renewable energy advances in Senate\" (Feb 24, 2019)",
+    "PBS NewsHour, \"Puerto Rico governor's effort to eliminate renewable energy goals sparks pushback\" (Feb 10, 2025)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against requiring a rising share of clean power, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:environment-energy.clean-electricity-standard"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the family paying the power bill carries the cost.",
+      "pulledBy": "stance-against on clean-electricity-standard",
+      "writesBack": "Voters weigh cleaner power against what they pay each month."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that power with no fuel bill swings less in price.",
+      "pulledBy": "stance-for on clean-electricity-standard",
+      "writesBack": "Voters weigh what the power bill does over the years, not only next month."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:environment-energy.clean-electricity-standard"
+  ]
+}
