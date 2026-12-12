@@ -58,6 +58,7 @@ import {
   townEligibleVoters,
 } from "./electorate-places";
 import { seededUnit } from "./seeded";
+import { worldLevel } from "./world-draw";
 import { pastParameter } from "./past-reads";
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import { readinessOf } from "./turnout";
@@ -1582,6 +1583,27 @@ function localTurnoutRatio(year: number): number {
   );
 }
 
+/**
+ * A local race's ballots: the place's two-party count at the year's turnout, moved once by the
+ * world's own offset for that race. Every local seat of a place stands on the same count, so
+ * without the offset two worlds print nearly the same votes cast for each (realistic, not real;
+ * owner, Oct 27), as a race before the start that the century did not count already does
+ * (past-elections.ts, worldPastVotesSpreadShare).
+ */
+function localRaceVotes(
+  seed: string,
+  key: string,
+  year: number,
+  share: SeatCount,
+): number {
+  return worldLevel(
+    (share.republican + share.democratic) * localTurnoutRatio(year),
+    seed,
+    `century-local-votes:${key}:${year}`,
+    "worldPastVotesSpreadShare",
+  );
+}
+
 /** A seat after its race: the holder kept or replaced, and (for a seat a player can open) the race kept. */
 function settle(
   seed: string,
@@ -1626,8 +1648,9 @@ function settle(
     winnerShare:
       winnerSide > 0 ? share.republicanShare : 1 - share.republicanShare,
     votes: Math.round(
-      (share.republican + share.democratic) *
-        (seat.chamber === "local" ? localTurnoutRatio(year) : 1),
+      seat.chamber === "local"
+        ? localRaceVotes(seed, seat.key, year, share)
+        : share.republican + share.democratic,
     ),
     incumbentRan: runs,
   });
