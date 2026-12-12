@@ -487,6 +487,22 @@ export function wordOfDoors(
     const town = (
       campaigns.table("town").get("town") as unknown as { townPlaceId: string }
     ).townPlaceId;
+    // Word of the doors reaches only a candidate who knows someone: the
+    // campaigns engine passes it on through a person met at a door whom the
+    // candidate knows (`rivalWordPassedOn` skips a candidate who knows
+    // nobody). An incumbent who knows nobody is passed over before the days
+    // of doors. (Seed 87e810eeb3330df0: at Washington, D.C. and Spelter,
+    // West Virginia the incumbent knew nobody on the first day and still
+    // nobody after sixty days of doors.)
+    if (
+      needWord &&
+      core.people.get(race.incumbent.personId)!.knownIds.size === 0
+    ) {
+      tried.push(
+        `${w.where}: the incumbent knows nobody, so no one can pass word of the doors on`,
+      );
+      continue;
+    }
     // The challenger's campaign gains steam at the doors, an evening of them
     // every day, while the days pass in the world. The campaigns engine's
     // own day passes word of an evening on once someone met at a door who
