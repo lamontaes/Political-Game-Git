@@ -1,0 +1,474 @@
+{
+  "about": "Every real-source table the game reads while it plays (data/research, data/source, data/tables and the generated copies in src/core2/reference), and why it may. Checked by tests/guards/real-tables-in-play.test.ts and tests/src/core2/published-figures-move-nothing.test.ts. A table on the kept list carries the owner ruling that keeps it. A table on the stillRead list is a real figure the game still reads; the list only shrinks, and each entry leaves when the change that deletes its table lands (deletedBy names the open pull request, or null where none is open yet).",
+  "rulings": {
+    "law": "Oct 27, 2026, owner: \"IT GOES FOR EVERY STATISTIC UNLESS IT IS IN LAW\" (OWNER-DECISIONS.md): laws in force and the structure of government stay as the real starting law.",
+    "map": "Dec 7, 2026, owner: \"Town names and the map stay real.\"",
+    "strength": "Nov 16, 2026, owner: \"Everything comes from the simulation. Stop pegging things to real numbers.\" Real data sets only the strength of a relationship (OWNER-DECISIONS.md).",
+    "words": "Dec 7, 2026, owner: \"No real figures in my game.\" The game reads only words, names or keys from this table, never a figure (the reading this list is checked under; the CTO confirms it)."
+  },
+  "kept": [
+    {
+      "table": "data/research/authored-life-places.json",
+      "kind": "map",
+      "why": "Which authored places exist, their state keys, names and pack ids (places.ts, place-lookup.ts)."
+    },
+    {
+      "table": "data/research/campaigns/federal-questions-2026.json",
+      "kind": "law",
+      "why": "world-legislating reads which questions Congress may file on; its vote tallies are not read."
+    },
+    {
+      "table": "data/research/core/naco-2022-county-authority.json",
+      "kind": "law",
+      "why": "policy-authority reads county home rule and Dillon's rule flexibilities."
+    },
+    {
+      "table": "data/research/district-lines-2026/lines-2026.json",
+      "kind": "map",
+      "why": "filing-rule-office maps each county and place to the districts it sits in."
+    },
+    {
+      "table": "data/research/elections/ballot-order-2026.json",
+      "kind": "law",
+      "why": "ballot-order.ts reads each place's statutory ballot ordering rule."
+    },
+    {
+      "table": "data/research/elections/candidate-filing-terms.json",
+      "kind": "words",
+      "why": "elections-reads reads only the estimatedFrom label; its figures are not read."
+    },
+    {
+      "table": "data/research/elections/filing-office.json",
+      "kind": "law",
+      "why": "elections-reads reads who receives filing papers by election code."
+    },
+    {
+      "table": "data/research/elections/filing-requirements.json",
+      "kind": "law",
+      "why": "elections-reads and offices-state read the statutory filing rules (age, residency, fees, signatures, deadline)."
+    },
+    {
+      "table": "data/research/elections/party-nomination-rules-2026.json",
+      "kind": "law",
+      "why": "Nomination method, voter access and statutory primary and runoff date rules."
+    },
+    {
+      "table": "data/research/elections/recount-rules-2026.json",
+      "kind": "law",
+      "why": "recount-rules.ts reads statutory recount margins and days."
+    },
+    {
+      "table": "data/research/elections/tie-rules-2026.json",
+      "kind": "law",
+      "why": "election-ties and legislature read each place's tie-breaking method."
+    },
+    {
+      "table": "data/research/executive/executive-powers-2026.json",
+      "kind": "law",
+      "why": "executive.ts and justice-law read cabinet posts, confirmations, orders and pardon authority."
+    },
+    {
+      "table": "data/research/executive/post-related-work.json",
+      "kind": "words",
+      "why": "executive.ts maps department posts to related professions; no figures."
+    },
+    {
+      "table": "data/research/geography/state-reference.json",
+      "kind": "map",
+      "why": "world-legislating reads each place's kind (state, district, territory)."
+    },
+    {
+      "table": "data/research/glossary/terms.json",
+      "kind": "words",
+      "why": "The guide's glossary text."
+    },
+    {
+      "table": "data/research/gov/local-executive-introduction-2026.json",
+      "kind": "law",
+      "why": "How a local executive brings bills."
+    },
+    {
+      "table": "data/research/gov/local-ordinance-style-2026.json",
+      "kind": "law",
+      "why": "The enacting clause each place's ordinances use."
+    },
+    {
+      "table": "data/research/government/county-election-calendar-profiles.json",
+      "kind": "law",
+      "why": "County election, primary and qualifying dates, term start and term years from official calendars."
+    },
+    {
+      "table": "data/research/government/county-election-schedule-by-state.json",
+      "kind": "law",
+      "why": "County body terms, stagger, cycle, election day rule and partisanship by statute."
+    },
+    {
+      "table": "data/research/government/county-row-offices-by-state.json",
+      "kind": "law",
+      "why": "Which county row offices exist and are elected in each state."
+    },
+    {
+      "table": "data/research/health/chronic-condition-pack-2026.json",
+      "kind": "strength",
+      "why": "Fitted strengths only: how strongly age, income and the years lived move each condition (strengthPerYear, the age and income loadings). The survey prevalence they were fitted to is not stored, and the severity grade shares are the Ruling 39 game calibration."
+    },
+    {
+      "table": "data/research/housing/eviction-steps-2026.json",
+      "kind": "law",
+      "why": "Statutory notice, cure, grace, hearing and appeal days."
+    },
+    {
+      "table": "data/research/justice/prison-voting-2026.json",
+      "kind": "law",
+      "why": "The law on voting from prison."
+    },
+    {
+      "table": "data/research/justice/sentencing-ranges-2026.json",
+      "kind": "law",
+      "why": "Statutory sentencing ranges."
+    },
+    {
+      "table": "data/research/laws/local-starting-law/state-effective-dates.json",
+      "kind": "law",
+      "why": "When an act takes effect in each state and its emergency supermajority."
+    },
+    {
+      "table": "data/research/laws/veto-windows-2023.json",
+      "kind": "law",
+      "why": "Constitutional veto windows."
+    },
+    {
+      "table": "data/research/legislature/chamber-leadership.json",
+      "kind": "law",
+      "why": "Chamber rules on committees, chairs, leadership posts and party ratios."
+    },
+    {
+      "table": "data/research/legislature/provision-questions.json",
+      "kind": "words",
+      "why": "A key map from law series to policy question and its sign; no figures."
+    },
+    {
+      "table": "data/research/local-government/council-election-methods.json",
+      "kind": "words",
+      "why": "council-election-method reads only its citation text; its shares are not read."
+    },
+    {
+      "table": "data/research/local-government/county-governing-bodies.json",
+      "kind": "law",
+      "why": "Statutory county board size, name and title per state."
+    },
+    {
+      "table": "data/research/local-government/mayor-veto-2026.json",
+      "kind": "law",
+      "why": "Each state's mayor veto rule."
+    },
+    {
+      "table": "data/research/local-government/state-executive-governments.json",
+      "kind": "law",
+      "why": "Governments whose chief executive is the state-level office."
+    },
+    {
+      "table": "data/research/local-government/town-charters.json",
+      "kind": "law",
+      "why": "Charter-set bodies for named towns."
+    },
+    {
+      "table": "data/research/local-government/township-governing-bodies.json",
+      "kind": "law",
+      "why": "Statutory township boards, seats and terms."
+    },
+    {
+      "table": "data/research/offices/presidential-succession.json",
+      "kind": "law",
+      "why": "The constitutional and statutory line of succession."
+    },
+    {
+      "table": "data/research/offices/real-officeholder-name-hashes.json",
+      "kind": "words",
+      "why": "Hashes of real officeholders' names, read so no real person's name is used."
+    },
+    {
+      "table": "data/research/offices/state-offices.json",
+      "kind": "law",
+      "why": "Each state's chambers, seats, terms, term limits, executive offices and vacancy rules."
+    },
+    {
+      "table": "data/research/people/age-of-majority.json",
+      "kind": "law",
+      "why": "The statutory age of majority."
+    },
+    {
+      "table": "data/research/people/opening-stance-loadings.json",
+      "kind": "strength",
+      "why": "Loadings of faith and college on each stance, multiplied by a person's own distance from average."
+    },
+    {
+      "table": "data/research/people/state-instructional-days-2018.json",
+      "kind": "law",
+      "why": "State-required minimum instructional days."
+    },
+    {
+      "table": "data/research/places/local-institutions.json",
+      "kind": "map",
+      "why": "Real institution names per place; no figures."
+    },
+    {
+      "table": "data/research/places/seats-of-government.json",
+      "kind": "map",
+      "why": "Each jurisdiction's capital."
+    },
+    {
+      "table": "data/research/powers-catalog/catalog.json",
+      "kind": "law",
+      "why": "Which body at which level may act on each policy area."
+    },
+    {
+      "table": "data/research/powers-catalog/question-powers.json",
+      "kind": "law",
+      "why": "Which level's law answers each policy question."
+    },
+    {
+      "table": "data/research/powers-catalog/territory-grant.json",
+      "kind": "law",
+      "why": "Territorial legislatures' powers under their organic acts."
+    },
+    {
+      "table": "src/core2/reference/government-units.generated.ts",
+      "kind": "map",
+      "why": "The Census list of local governments: which units exist and where (identity and geography only)."
+    },
+    {
+      "table": "src/core2/reference/national-counties.generated.ts",
+      "kind": "map",
+      "why": "Every county's GEOID, name and state."
+    },
+    {
+      "table": "src/core2/reference/place-county-relations.generated.ts",
+      "kind": "map",
+      "why": "Which county parts make up each place and their land area (home-distance, town-century); its population field is not read."
+    },
+    {
+      "table": "data/research/money/place-towns-acs-2024.json",
+      "kind": "map",
+      "why": "Which county subdivision (town or township) each place lies in, the one holding most of it first (township-governing-body-rules.ts). No count: a township board's seats read the world's century."
+    }
+  ],
+  "stillRead": [
+    {
+      "table": "data/research/campaign-reality/campaign-unit-prices.json",
+      "kind": "figure",
+      "deletedBy": "#11619",
+      "why": "campaigns.ts priceRow reads priceMinorUnits as the prices a campaign pays."
+    },
+    {
+      "table": "data/research/campaigns/federal-issue-axes-2026.json",
+      "kind": "mixed",
+      "deletedBy": null,
+      "why": "axis is a strength; yesShare, the real roll-call yes share, centers memberSupportAt."
+    },
+    {
+      "table": "data/research/campaigns/issue-axes-2026.json",
+      "kind": "mixed",
+      "deletedBy": null,
+      "why": "axis is a strength; yesShare, the real share of states with the law, centers memberSupportAt."
+    },
+    {
+      "table": "data/research/campaigns/policy-support-2026.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "campaign-views publishedSupportShare: the real national poll share centers each world's support share."
+    },
+    {
+      "table": "data/research/core/acs-2023-b05002-born-in-state.json",
+      "kind": "figure",
+      "deletedBy": "#11693",
+      "why": "person-birthplace draws each resident's birthplace from real ACS birthplace shares."
+    },
+    {
+      "table": "data/research/elections/house-delegates-2024.json",
+      "kind": "figure",
+      "deletedBy": "#11613",
+      "why": "electorate-places and parties read real 2024 delegate-race results."
+    },
+    {
+      "table": "data/research/elections/medsl-2024-legislative-district-results.json",
+      "kind": "figure",
+      "deletedBy": "#11613",
+      "why": "legislative-district-results reads real 2024 legislative vote counts."
+    },
+    {
+      "table": "data/research/elections/territory-ballots.json",
+      "kind": "figure",
+      "deletedBy": "#11613",
+      "why": "past-elections reads real 2024 territory ballot counts."
+    },
+    {
+      "table": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "kind": "figure",
+      "deletedBy": "#11674",
+      "why": "gov-measures defenseBoostPct scales by each state's real contracts per resident."
+    },
+    {
+      "table": "data/research/federal/federal-spending-by-state-fy2024.json",
+      "kind": "figure",
+      "deletedBy": "#11625",
+      "why": "budget-stakes and country-law draw each world's state stake around the published FY2024 amounts."
+    },
+    {
+      "table": "data/research/justice/time-to-disposition-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11666",
+      "why": "justice-law reads court medians as how long the world's cases take."
+    },
+    {
+      "table": "data/research/justice/ussc-federal-sentencing-fy2025.json",
+      "kind": "figure",
+      "deletedBy": "#11666",
+      "why": "federal-courts sizes monthly federal cases from real USSC counts and means."
+    },
+    {
+      "table": "data/research/labor/cps-2024-employment-by-age.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "jobs-elsewhere sets each person's work status by age from real CPS shares."
+    },
+    {
+      "table": "data/research/laws/poverty-guidelines-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11625",
+      "why": "law-reach/poverty-line reads the HHS dollar poverty line."
+    },
+    {
+      "table": "data/research/laws/state-session-calendars.json",
+      "kind": "mixed",
+      "deletedBy": null,
+      "why": "Session windows are law; sessionEnds.adjourned, real 2025 adjournment dates, are read by state-effective-date."
+    },
+    {
+      "table": "data/research/local-government/council-meeting-intervals.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "office-day-calendar reads survey median days between meetings as how often each body meets."
+    },
+    {
+      "table": "data/research/local-government/local-office-pay-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11619",
+      "why": "office-day-pay reads real pay and hours by population band."
+    },
+    {
+      "table": "data/research/migration/mover-rates-acs-2024.json",
+      "kind": "figure",
+      "deletedBy": "#11619",
+      "why": "moves.ts reads real ACS move rates as the world's move rate."
+    },
+    {
+      "table": "data/research/money/place-population-acs-2024.json",
+      "kind": "mixed",
+      "deletedBy": null,
+      "why": "placeCounties is the map; Puerto Rico municipio ACS counts pick each municipio's seat band."
+    },
+    {
+      "table": "data/research/money/public-budget-bases.json",
+      "kind": "mixed",
+      "deletedBy": null,
+      "why": "Names are the map and fiscal years are law; population2024 and countyPopulation2024 set budget scale and meeting intervals."
+    },
+    {
+      "table": "data/research/money/scf-transaction-accounts-2022.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "starting-cash.ts sets opening cash from real SCF balances."
+    },
+    {
+      "table": "data/research/money/service-charges-2022.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "budgets-service-charges splits charge revenue by real Census 2022 shares."
+    },
+    {
+      "table": "data/research/money/treasury-opening-cash.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "budgets.ts sets each government's opening cash from real fund-balance shares."
+    },
+    {
+      "table": "data/research/offices/federal-executive-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11612",
+      "why": "offices-state seats the opening federal executive from the real 2026 parties."
+    },
+    {
+      "table": "data/research/offices/legislature-party-counts-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11612",
+      "why": "Real party counts seat opening holders by party."
+    },
+    {
+      "table": "data/research/offices/official-salaries-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11619",
+      "why": "official-pay pays officeholders real 2026 salaries."
+    },
+    {
+      "table": "data/research/offices/senate-classes-2026.json",
+      "kind": "mixed",
+      "deletedBy": "#11612",
+      "why": "Class and next election are law; party is a real 2026 holder party (#11612 strips the party field)."
+    },
+    {
+      "table": "data/research/offices/statewide-executive-parties-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11612",
+      "why": "Real 2026 statewide holder parties seat opening holders."
+    },
+    {
+      "table": "data/research/offices/unrecorded-holder-parties-2026.json",
+      "kind": "figure",
+      "deletedBy": "#11612",
+      "why": "Real parties of territory and other holders seat opening holders."
+    },
+    {
+      "table": "data/research/outcome-web/links.json",
+      "kind": "mixed",
+      "deletedBy": "#11659",
+      "why": "Link sizes are strengths; threshold points (a wage ratio, rent-burden shares) are real levels."
+    },
+    {
+      "table": "data/research/outcome-web/place-outcome-bases-2024.json",
+      "kind": "figure",
+      "deletedBy": "#11610",
+      "why": "Published rates used as a place's opening outcome level."
+    },
+    {
+      "table": "data/research/people/abortion-provider-distance.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "births-unplanned reads real miles to the nearest provider per state."
+    },
+    {
+      "table": "data/research/upbringing/national-childhood-distributions.json",
+      "kind": "figure",
+      "deletedBy": null,
+      "why": "opening-upbringing weights siblings and family pay bands by real Census shares."
+    },
+    {
+      "table": "data/source/census-voting-registration/corpus.json",
+      "kind": "figure",
+      "deletedBy": "#11625",
+      "why": "electorate-places reads real CPS 2024 registration and turnout."
+    },
+    {
+      "table": "data/source/electoral-calibration-2024/corpus.json",
+      "kind": "figure",
+      "deletedBy": "#11613",
+      "why": "Real 2024 results and holder parties, read as leans, results and holders."
+    },
+    {
+      "table": "data/source/official-office-pay/facts.json",
+      "kind": "figure",
+      "deletedBy": "#11619",
+      "why": "official-pay pays officeholders real salaries."
+    }
+  ]
+}

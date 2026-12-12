@@ -1,0 +1,39 @@
+{
+  "id": "families-and-mayors-split-on-grocery-sales-tax",
+  "kind": "voice",
+  "summary": "Families and local officials split over dropping the sales tax on groceries.",
+  "realLife": "Nebraska Legislature Revenue Committee public hearing transcript (Mar 13, 2025), Oklahoma Policy Institute testimony at Oklahoma House Interim Study (Oct 23, 2024), and KGOU Capitol Insider report (Dec 13, 2024). Supporters testified that taxing food hits working households and retirees every checkout trip; mayors and budget analysts warned that dropping the grocery tax cuts local revenue for fire, police, and streets unless property or income taxes rise.",
+  "sources": [
+    "Nebraska Legislature Revenue Committee public hearing transcript on grocery sales tax exemption (Mar 13, 2025)",
+    "Oklahoma Policy Institute testimony at Oklahoma House Interim Study on grocery tax repeal and municipal revenue (Oct 23, 2024)",
+    "KGOU Capitol Insider report on local sales tax impact of grocery tax repeal (Dec 13, 2024)"
+  ],
+  "inGame": "A candidate, mayor, or governor takes a stand for or against exempting groceries from sales tax.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "A local official warns that dropping the grocery tax leaves a hole in town budgets for police, fire, and streets.",
+      "pulledBy": "stance-against on exempt-groceries-from-sales-tax",
+      "writesBack": "Voters weigh checkout savings against local service cuts or property tax hikes."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker argues basic groceries are not a luxury and taking the tax off helps working households every week.",
+      "pulledBy": "stance-for on exempt-groceries-from-sales-tax",
+      "writesBack": "Voters weigh weekly grocery relief at the checkout line."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:fiscal.exempt-groceries-from-sales-tax"
+  ]
+}

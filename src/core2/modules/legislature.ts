@@ -1495,7 +1495,9 @@ function councilBudget(
         p === worst ? { ...p, value: Math.round(p.value / 2) } : p,
       );
     }
-    result = roll(kept);
+    // With every change dropped there is no bill left to vote on: the last
+    // failing roll is the one on the record, and last year's budget carries.
+    if (kept.length) result = roll(kept);
   }
   if (!kept.length) result = { ...result, adopted: false };
   for (const row of result.rows) table(api, "votes").put(row);

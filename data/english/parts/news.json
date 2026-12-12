@@ -17391,6 +17391,1547 @@
         "move": "deliver-news",
         "key": "news-received"
       }
+    },
+    {
+      "key": "news.budget.a-total-of-will-go-to",
+      "move": "budget",
+      "kind": "written",
+      "text": "A total of {money} will go to {purpose}.",
+      "uses": [
+        {
+          "move": "budget",
+          "subject": "news",
+          "role": "budget",
+          "choice": "lede",
+          "requiresFacts": ["money", "purpose"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget.in-all-is-set-aside-for",
+      "move": "budget",
+      "kind": "written",
+      "text": "In all, {money} is set aside for {purpose}.",
+      "uses": [
+        {
+          "move": "budget",
+          "subject": "news",
+          "role": "budget",
+          "choice": "lede",
+          "requiresFacts": ["money", "purpose"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget.the-money-for-comes-to",
+      "move": "budget",
+      "kind": "written",
+      "text": "The money for {purpose} comes to {money}.",
+      "uses": [
+        {
+          "move": "budget",
+          "subject": "news",
+          "role": "budget",
+          "choice": "lede",
+          "requiresFacts": ["money", "purpose"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget.officials-earmarked-for",
+      "move": "budget",
+      "kind": "written",
+      "text": "Officials earmarked {money} for {purpose}.",
+      "uses": [
+        {
+          "move": "budget",
+          "subject": "news",
+          "role": "budget",
+          "choice": "lede",
+          "requiresFacts": ["money", "purpose"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget.officials-set-aside-for",
+      "move": "budget",
+      "kind": "written",
+      "text": "Officials set aside {money} for {purpose}.",
+      "uses": [
+        {
+          "move": "budget",
+          "subject": "news",
+          "role": "budget",
+          "choice": "lede",
+          "requiresFacts": ["money", "purpose"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget-largest.spending-on-takes-the-largest-share-of-the-budget-at",
+      "move": "budget-largest",
+      "kind": "written",
+      "text": "Spending on {purpose} takes the largest share of the budget at {money}.",
+      "uses": [
+        {
+          "move": "budget-largest",
+          "subject": "news",
+          "role": "budget-largest",
+          "choice": "context",
+          "requiresFacts": ["purpose", "money"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget-largest.at-spending-on-is-the-single-largest-line-in-the-spending-plan",
+      "move": "budget-largest",
+      "kind": "written",
+      "text": "At {money}, spending on {purpose} is the single largest line in the spending plan.",
+      "uses": [
+        {
+          "move": "budget-largest",
+          "subject": "news",
+          "role": "budget-largest",
+          "choice": "context",
+          "requiresFacts": ["purpose", "money"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget-largest.the-largest-allocation-goes-to-totaling",
+      "move": "budget-largest",
+      "kind": "written",
+      "text": "The largest allocation goes to {purpose}, totaling {money}.",
+      "uses": [
+        {
+          "move": "budget-largest",
+          "subject": "news",
+          "role": "budget-largest",
+          "choice": "context",
+          "requiresFacts": ["purpose", "money"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget-largest.no-line-in-the-budget-tops-spending-on-at",
+      "move": "budget-largest",
+      "kind": "written",
+      "text": "No line in the budget tops spending on {purpose}, at {money}.",
+      "uses": [
+        {
+          "move": "budget-largest",
+          "subject": "news",
+          "role": "budget-largest",
+          "choice": "context",
+          "requiresFacts": ["purpose", "money"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.budget-largest.spending-on-leads-all-categories-at",
+      "move": "budget-largest",
+      "kind": "written",
+      "text": "Spending on {purpose} leads all categories at {money}.",
+      "uses": [
+        {
+          "move": "budget-largest",
+          "subject": "news",
+          "role": "budget-largest",
+          "choice": "context",
+          "requiresFacts": ["purpose", "money"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["budget-hearing-story", "local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.primary.voters-went-to-the-polls-on-in-the-primary-for",
+      "move": "primary",
+      "kind": "written",
+      "text": "Voters went to the polls on {date} in the primary for {office}.",
+      "uses": [
+        {
+          "move": "primary",
+          "subject": "news",
+          "role": "primary",
+          "choice": "lede",
+          "requiresFacts": ["office", "date"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.primary.the-primary-election-for-was-held-on",
+      "move": "primary",
+      "kind": "written",
+      "text": "The primary election for {office} was held on {date}.",
+      "uses": [
+        {
+          "move": "primary",
+          "subject": "news",
+          "role": "primary",
+          "choice": "lede",
+          "requiresFacts": ["office", "date"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.primary.ballots-were-cast-on-to-settle-the-primary-for",
+      "move": "primary",
+      "kind": "written",
+      "text": "Ballots were cast on {date} to settle the primary for {office}.",
+      "uses": [
+        {
+          "move": "primary",
+          "subject": "news",
+          "role": "primary",
+          "choice": "lede",
+          "requiresFacts": ["office", "date"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.primary.primary-voters-made-their-picks-for-on",
+      "move": "primary",
+      "kind": "written",
+      "text": "Primary voters made their picks for {office} on {date}.",
+      "uses": [
+        {
+          "move": "primary",
+          "subject": "news",
+          "role": "primary",
+          "choice": "lede",
+          "requiresFacts": ["office", "date"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.primary.the-primary-for-took-place-on",
+      "move": "primary",
+      "kind": "written",
+      "text": "The primary for {office} took place on {date}.",
+      "uses": [
+        {
+          "move": "primary",
+          "subject": "news",
+          "role": "primary",
+          "choice": "lede",
+          "requiresFacts": ["office", "date"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.primary.the-race-to-narrow-the-field-for-went-before-voters-on",
+      "move": "primary",
+      "kind": "written",
+      "text": "The race to narrow the field for {office} went before voters on {date}.",
+      "uses": [
+        {
+          "move": "primary",
+          "subject": "news",
+          "role": "primary",
+          "choice": "lede",
+          "requiresFacts": ["office", "date"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.named-to-serve-as",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{by} named {name} to serve as {post}.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["by", "name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.appointed-to-the-post",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{by} appointed {name} to the {post} post.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["by", "name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.appointed-as",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{by} appointed {name} as {post}.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["by", "name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.selected-to-fill-the-job",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{by} selected {name} to fill the {post} job.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["by", "name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.has-been-appointed-to-serve-as",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{name} has been appointed to serve as {post}.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.is-taking-over-the-post",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{name} is taking over the {post} post.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.was-appointed",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{name} was appointed {post}.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.appointed.now-serves-as-after-being-appointed-to-the-job",
+      "move": "appointed",
+      "kind": "written",
+      "text": "{name} now serves as {post} after being appointed to the job.",
+      "uses": [
+        {
+          "move": "appointed",
+          "subject": "news",
+          "role": "appointed",
+          "choice": "lede",
+          "requiresFacts": ["name", "post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-petition.organizers-filed-a-recall-petition-targeting",
+      "move": "recall-petition",
+      "kind": "written",
+      "text": "Organizers filed a recall petition targeting {office} {name}.",
+      "uses": [
+        {
+          "move": "recall-petition",
+          "subject": "news",
+          "role": "recall-petition",
+          "choice": "lede",
+          "requiresFacts": ["office", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-petition.a-recall-effort-is-underway-against",
+      "move": "recall-petition",
+      "kind": "written",
+      "text": "A recall effort is underway against {office} {name}.",
+      "uses": [
+        {
+          "move": "recall-petition",
+          "subject": "news",
+          "role": "recall-petition",
+          "choice": "lede",
+          "requiresFacts": ["office", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-petition.petitioners-have-launched-a-drive-to-remove-from-office",
+      "move": "recall-petition",
+      "kind": "written",
+      "text": "Petitioners have launched a drive to remove {office} {name} from office.",
+      "uses": [
+        {
+          "move": "recall-petition",
+          "subject": "news",
+          "role": "recall-petition",
+          "choice": "lede",
+          "requiresFacts": ["office", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-petition.voters-have-filed-a-recall-petition-aimed-at",
+      "move": "recall-petition",
+      "kind": "written",
+      "text": "Voters have filed a recall petition aimed at {name}.",
+      "uses": [
+        {
+          "move": "recall-petition",
+          "subject": "news",
+          "role": "recall-petition",
+          "choice": "lede",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-petition.a-new-recall-drive-seeks-to-remove-from-office",
+      "move": "recall-petition",
+      "kind": "written",
+      "text": "A new recall drive seeks to remove {name} from office.",
+      "uses": [
+        {
+          "move": "recall-petition",
+          "subject": "news",
+          "role": "recall-petition",
+          "choice": "lede",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-petition.petitioners-submitted-paperwork-to-recall",
+      "move": "recall-petition",
+      "kind": "written",
+      "text": "Petitioners submitted paperwork to recall {name}.",
+      "uses": [
+        {
+          "move": "recall-petition",
+          "subject": "news",
+          "role": "recall-petition",
+          "choice": "lede",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-answer.after-answered-the-petition-s-organizer-the-signature-count-fell",
+      "move": "recall-answer",
+      "kind": "written",
+      "text": "After {name} answered the petition's organizer, the signature count fell by {fewer}.",
+      "uses": [
+        {
+          "move": "recall-answer",
+          "subject": "news",
+          "role": "recall-answer",
+          "choice": "context",
+          "requiresFacts": ["name", "answer-moved", "fewer"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-answer.the-petition-s-signature-count-dropped-by-after-answered-its-org",
+      "move": "recall-answer",
+      "kind": "written",
+      "text": "The petition's signature count dropped by {fewer} after {name} answered its organizer.",
+      "uses": [
+        {
+          "move": "recall-answer",
+          "subject": "news",
+          "role": "recall-answer",
+          "choice": "context",
+          "requiresFacts": ["name", "answer-moved", "fewer"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-answer.after-responded-to-the-recall-complaints-the-number-of-signature",
+      "move": "recall-answer",
+      "kind": "written",
+      "text": "After {name} responded to the recall complaints, the number of signatures fell by {fewer}.",
+      "uses": [
+        {
+          "move": "recall-answer",
+          "subject": "news",
+          "role": "recall-answer",
+          "choice": "context",
+          "requiresFacts": ["name", "answer-moved", "fewer"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-answer.s-reply-to-the-recall-organizer-brought-the-signature-count-down",
+      "move": "recall-answer",
+      "kind": "written",
+      "text": "{name}'s reply to the recall organizer brought the signature count down by {fewer}.",
+      "uses": [
+        {
+          "move": "recall-answer",
+          "subject": "news",
+          "role": "recall-answer",
+          "choice": "context",
+          "requiresFacts": ["name", "answer-moved", "fewer"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.recall-answer.since-answered-the-petition-s-organizer-the-signature-count-is-d",
+      "move": "recall-answer",
+      "kind": "written",
+      "text": "Since {name} answered the petition's organizer, the signature count is down by {fewer}.",
+      "uses": [
+        {
+          "move": "recall-answer",
+          "subject": "news",
+          "role": "recall-answer",
+          "choice": "context",
+          "requiresFacts": ["name", "answer-moved", "fewer"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.party-chair.has-been-chosen-to-chair-the-party",
+      "move": "party-chair",
+      "kind": "written",
+      "text": "{name} has been chosen to chair the {party} Party.",
+      "uses": [
+        {
+          "move": "party-chair",
+          "subject": "news",
+          "role": "party-chair",
+          "choice": "lede",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.party-chair.members-of-the-party-elected-as-their-chair",
+      "move": "party-chair",
+      "kind": "written",
+      "text": "Members of the {party} Party elected {name} as their chair.",
+      "uses": [
+        {
+          "move": "party-chair",
+          "subject": "news",
+          "role": "party-chair",
+          "choice": "lede",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.party-chair.party-members-voted-in-as-chair",
+      "move": "party-chair",
+      "kind": "written",
+      "text": "{party} Party members voted {name} in as chair.",
+      "uses": [
+        {
+          "move": "party-chair",
+          "subject": "news",
+          "role": "party-chair",
+          "choice": "lede",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.party-chair.party-members-picked-as-chair",
+      "move": "party-chair",
+      "kind": "written",
+      "text": "{party} Party members picked {name} as chair.",
+      "uses": [
+        {
+          "move": "party-chair",
+          "subject": "news",
+          "role": "party-chair",
+          "choice": "lede",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.party-chair.won-the-vote-to-head-the-party",
+      "move": "party-chair",
+      "kind": "written",
+      "text": "{name} won the vote to head the {party} Party.",
+      "uses": [
+        {
+          "move": "party-chair",
+          "subject": "news",
+          "role": "party-chair",
+          "choice": "lede",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.party-chair.will-head-the-party-after-the-members-vote",
+      "move": "party-chair",
+      "kind": "written",
+      "text": "{name} will head the {party} Party after the members' vote.",
+      "uses": [
+        {
+          "move": "party-chair",
+          "subject": "news",
+          "role": "party-chair",
+          "choice": "lede",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.in-an-interview-came-out-in-favor-of",
+      "move": "interview",
+      "kind": "written",
+      "text": "In an interview, {name} came out in favor of {issue}.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-for"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.voiced-support-for-in-a-sit-down-with-reporters",
+      "move": "interview",
+      "kind": "written",
+      "text": "{name} voiced support for {issue} in a sit-down with reporters.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-for"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.speaking-with-the-press-backed",
+      "move": "interview",
+      "kind": "written",
+      "text": "Speaking with the press, {name} backed {issue}.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-for"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.in-the-interview-spoke-in-favor-of",
+      "move": "interview",
+      "kind": "written",
+      "text": "In the interview, {name} spoke in favor of {issue}.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-for"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.in-an-interview-came-out-against",
+      "move": "interview",
+      "kind": "written",
+      "text": "In an interview, {name} came out against {issue}.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-against"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.spoke-against-in-a-sit-down-with-reporters",
+      "move": "interview",
+      "kind": "written",
+      "text": "{name} spoke against {issue} in a sit-down with reporters.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-against"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.speaking-with-the-press-rejected",
+      "move": "interview",
+      "kind": "written",
+      "text": "Speaking with the press, {name} rejected {issue}.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-against"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview.asked-by-reporters-said-no-to",
+      "move": "interview",
+      "kind": "written",
+      "text": "Asked by reporters, {name} said no to {issue}.",
+      "uses": [
+        {
+          "move": "interview",
+          "subject": "news",
+          "role": "interview",
+          "choice": "lede",
+          "requiresFacts": ["name", "issue", "issue-against"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-for.expressed-support-for",
+      "move": "interview-for",
+      "kind": "written",
+      "text": "{last} expressed support for {for-issues}.",
+      "uses": [
+        {
+          "move": "interview-for",
+          "subject": "news",
+          "role": "interview-for",
+          "choice": "context",
+          "requiresFacts": ["last", "for-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-for.on-the-record-backed",
+      "move": "interview-for",
+      "kind": "written",
+      "text": "On the record, {last} backed {for-issues}.",
+      "uses": [
+        {
+          "move": "interview-for",
+          "subject": "news",
+          "role": "interview-for",
+          "choice": "context",
+          "requiresFacts": ["last", "for-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-for.spoke-in-favor-of",
+      "move": "interview-for",
+      "kind": "written",
+      "text": "{last} spoke in favor of {for-issues}.",
+      "uses": [
+        {
+          "move": "interview-for",
+          "subject": "news",
+          "role": "interview-for",
+          "choice": "context",
+          "requiresFacts": ["last", "for-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-for.said-yes-to",
+      "move": "interview-for",
+      "kind": "written",
+      "text": "{last} said yes to {for-issues}.",
+      "uses": [
+        {
+          "move": "interview-for",
+          "subject": "news",
+          "role": "interview-for",
+          "choice": "context",
+          "requiresFacts": ["last", "for-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-against.voiced-opposition-to",
+      "move": "interview-against",
+      "kind": "written",
+      "text": "{last} voiced opposition to {against-issues}.",
+      "uses": [
+        {
+          "move": "interview-against",
+          "subject": "news",
+          "role": "interview-against",
+          "choice": "context",
+          "requiresFacts": ["last", "against-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-against.on-the-record-spoke-against",
+      "move": "interview-against",
+      "kind": "written",
+      "text": "On the record, {last} spoke against {against-issues}.",
+      "uses": [
+        {
+          "move": "interview-against",
+          "subject": "news",
+          "role": "interview-against",
+          "choice": "context",
+          "requiresFacts": ["last", "against-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-against.ruled-out-support-for",
+      "move": "interview-against",
+      "kind": "written",
+      "text": "{last} ruled out support for {against-issues}.",
+      "uses": [
+        {
+          "move": "interview-against",
+          "subject": "news",
+          "role": "interview-against",
+          "choice": "context",
+          "requiresFacts": ["last", "against-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-against.argued-against",
+      "move": "interview-against",
+      "kind": "written",
+      "text": "{last} argued against {against-issues}.",
+      "uses": [
+        {
+          "move": "interview-against",
+          "subject": "news",
+          "role": "interview-against",
+          "choice": "context",
+          "requiresFacts": ["last", "against-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-against.came-out-against",
+      "move": "interview-against",
+      "kind": "written",
+      "text": "{last} came out against {against-issues}.",
+      "uses": [
+        {
+          "move": "interview-against",
+          "subject": "news",
+          "role": "interview-against",
+          "choice": "context",
+          "requiresFacts": ["last", "against-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-declined.declined-to-take-a-position-on",
+      "move": "interview-declined",
+      "kind": "written",
+      "text": "{last} declined to take a position on {declined-issues}.",
+      "uses": [
+        {
+          "move": "interview-declined",
+          "subject": "news",
+          "role": "interview-declined",
+          "choice": "context",
+          "requiresFacts": ["last", "declined-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-declined.offered-no-stance-on",
+      "move": "interview-declined",
+      "kind": "written",
+      "text": "{last} offered no stance on {declined-issues}.",
+      "uses": [
+        {
+          "move": "interview-declined",
+          "subject": "news",
+          "role": "interview-declined",
+          "choice": "context",
+          "requiresFacts": ["last", "declined-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-declined.asked-about-would-not-commit-either-way",
+      "move": "interview-declined",
+      "kind": "written",
+      "text": "Asked about {declined-issues}, {last} would not commit either way.",
+      "uses": [
+        {
+          "move": "interview-declined",
+          "subject": "news",
+          "role": "interview-declined",
+          "choice": "context",
+          "requiresFacts": ["last", "declined-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-declined.gave-no-answer-on",
+      "move": "interview-declined",
+      "kind": "written",
+      "text": "{last} gave no answer on {declined-issues}.",
+      "uses": [
+        {
+          "move": "interview-declined",
+          "subject": "news",
+          "role": "interview-declined",
+          "choice": "context",
+          "requiresFacts": ["last", "declined-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.interview-declined.took-no-side-on",
+      "move": "interview-declined",
+      "kind": "written",
+      "text": "{last} took no side on {declined-issues}.",
+      "uses": [
+        {
+          "move": "interview-declined",
+          "subject": "news",
+          "role": "interview-declined",
+          "choice": "context",
+          "requiresFacts": ["last", "declined-issues"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.profile-since.first-took-the-seat-in",
+      "move": "profile-since",
+      "kind": "written",
+      "text": "{name} first took the seat in {year}.",
+      "uses": [
+        {
+          "move": "profile-since",
+          "subject": "news",
+          "role": "profile-since",
+          "choice": "context",
+          "requiresFacts": ["name", "year"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.profile-since.first-held-the-office-in",
+      "move": "profile-since",
+      "kind": "written",
+      "text": "{name} first held the office in {year}.",
+      "uses": [
+        {
+          "move": "profile-since",
+          "subject": "news",
+          "role": "profile-since",
+          "choice": "context",
+          "requiresFacts": ["name", "year"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.profile-since.first-came-to-the-post-in",
+      "move": "profile-since",
+      "kind": "written",
+      "text": "{name} first came to the post in {year}.",
+      "uses": [
+        {
+          "move": "profile-since",
+          "subject": "news",
+          "role": "profile-since",
+          "choice": "context",
+          "requiresFacts": ["name", "year"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
+    },
+    {
+      "key": "news.profile-since.began-serving-in",
+      "move": "profile-since",
+      "kind": "written",
+      "text": "{name} began serving in {year}.",
+      "uses": [
+        {
+          "move": "profile-since",
+          "subject": "news",
+          "role": "profile-since",
+          "choice": "context",
+          "requiresFacts": ["name", "year"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Lines (Neon)",
+      "date": "2026-12-10",
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "elements": ["local-paper-civic-briefs-and-beats"]
     }
   ]
 }
