@@ -11442,10 +11442,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.adults-on-medicaid-in-realm-name-who-can-work-are-already-asked",
+      "key": "outline-local.stand.the-medicaid-work-rule-in-realm-name-stays-if-you-elect-me-aski",
       "move": "stand",
       "kind": "spoken",
-      "text": "Adults on Medicaid in {realm-name} who can work are already asked to. I'll keep that rule in place.",
+      "text": "The Medicaid work rule in {realm-name} stays if you elect me. Asking healthy adults without small children to hold a job or train for one is fair.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11505,10 +11505,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.i-ll-work-to-end-the-rule-that-makes-adults-on-medicaid-in-realm",
+      "key": "outline-local.stand.i-ll-work-to-end-the-medicaid-work-rule-in-realm-name-work-hours",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll work to end the rule that makes adults on Medicaid in {realm-name} report their hours. Caregivers and people working odd jobs shouldn't lose their doctor over paperwork.",
+      "text": "I'll work to end the Medicaid work rule in {realm-name}. Work hours rise and fall for a lot of people, and a slow month shouldn't cost anyone their doctor.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -11719,7 +11719,7 @@
       "key": "outline-local.stand.voting-in-realm-name-should-be-easy-for-every-eligible-voter-not",
       "move": "stand",
       "kind": "spoken",
-      "text": "Voting in {realm-name} should be easy for every eligible voter, not just those who drive. A photo ID rule is hardest on people who already have the hardest time.",
+      "text": "Voting in {realm-name} should be easy for every eligible voter, not just those who drive. A photo ID rule weighs most on people who already have the hardest time.",
       "uses": [
         {
           "subject": "campaign-speech",

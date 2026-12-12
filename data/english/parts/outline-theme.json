@@ -12825,10 +12825,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.people-in-realm-name-show-a-photo-id-to-cash-a-check-rent-a-car",
+      "key": "outline-theme.stand.poll-workers-in-realm-name-can-t-be-expected-to-know-every-face",
       "move": "stand",
       "kind": "spoken",
-      "text": "People in {realm-name} show a photo ID to cash a check, rent a car or open a bank account. I want voters to show one too.",
+      "text": "Poll workers in {realm-name} can't be expected to know every face that walks in. I want voters to show a photo ID, so the workers can check.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -12996,10 +12996,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.voters-in-realm-name-show-a-photo-id-at-the-polls-and-i-ll-keep",
+      "key": "outline-theme.stand.a-photo-id-at-the-polls-in-realm-name-helps-the-losing-side-of",
       "move": "stand",
       "kind": "spoken",
-      "text": "Voters in {realm-name} show a photo ID at the polls, and I'll keep it that way. It's a small step that lets people trust the count.",
+      "text": "A photo ID at the polls in {realm-name} helps the losing side of a close race accept the count. I won't sign any bill that drops it.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13253,49 +13253,6 @@
       ]
     },
     {
-      "key": "outline-theme.stand.a-voter-shouldn-t-lose-their-say-over-a-deadline-that-passed-bef",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "A voter shouldn't lose their say over a deadline that passed before anyone was paying attention. Same-day registration lets people in {realm-name} fix that at the polls.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.same-day-voter-registration",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "after": ["today", "contrast"],
-          "requiresFacts": [
-            "stance-for",
-            "policy:question:us-policy-positions:government-operations.same-day-voter-registration",
-            "realm-name"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today", "contrast"],
-      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
-      "origin": "authored",
-      "author": "Story",
-      "date": "2026-12-11",
-      "elements": [
-        "voters-and-election-workers-argue-over-registering-on-election-day"
-      ],
-      "issues": [
-        "question:us-policy-positions:government-operations.same-day-voter-registration"
-      ]
-    },
-    {
       "key": "outline-theme.stand.new-citizens-people-in-nursing-homes-and-people-who-just-moved-t",
       "move": "stand",
       "kind": "spoken",
@@ -13382,10 +13339,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.people-in-realm-name-can-register-and-vote-on-the-same-day-it-ha",
+      "key": "outline-theme.stand.same-day-registration-in-realm-name-checks-who-you-are-and-where",
       "move": "stand",
       "kind": "spoken",
-      "text": "People in {realm-name} can register and vote on the same day. It has let more people take part, and I'll protect it.",
+      "text": "Same-day registration in {realm-name} checks who you are and where you live before your ballot counts. It's safe, and I'm keeping it.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13427,10 +13384,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.election-workers-in-realm-name-need-time-to-check-a-new-registra",
+      "key": "outline-theme.stand.many-polling-places-in-realm-name-run-on-a-handful-of-poll-worke",
       "move": "stand",
       "kind": "spoken",
-      "text": "Election workers in {realm-name} need time to check a new registration before the ballot is counted. Registering on Election Day leaves them almost none.",
+      "text": "Many polling places in {realm-name} run on a handful of poll workers. Signing up new voters on Election Day, on top of everything else, asks too much of them.",
       "uses": [
         {
           "subject": "state-of-the-state",
