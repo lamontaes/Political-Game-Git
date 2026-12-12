@@ -101,15 +101,15 @@ interface Fired {
   replyId?: string;
 }
 
+/** Pauses that came back unchanged, held for the player, by the life they were in (printed with the scenes). */
+const heldPauses = new Map<string, number>();
+
 /**
  * Plays as the bench plays: the player clock runs to each stop; a job offer
  * is taken (the offer card's Take it control); a scene from
  * circumstance is opened and, when it has a purpose, answered with its first
  * reply on its own day; a choice takes its first offer.
  */
-/** Pauses that came back unchanged, held for the player, by the life they were in (printed with the scenes). */
-const heldPauses = new Map<string, number>();
-
 function playYear(
   core: CoreState,
   director: Director,
