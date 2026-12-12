@@ -1,7 +1,10 @@
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
@@ -35,9 +38,14 @@ const outsideFlows = (core: CoreState, id: string) =>
 /**
  * Plays a world month by month and follows every business founded in it that
  * won outside buyers: its staff, what those buyers pay it, and the openings
- * it posted.
+ * it posted. With `until`, it stops at the first month the rows satisfy it.
  */
-function followFoundings(seed: string, placeKey: string, days: number) {
+function followFoundings(
+  seed: string,
+  placeKey: string,
+  days: number,
+  until?: (rows: Seen[]) => boolean,
+) {
   setBookkeeping(false);
   const { core } = buildBenchWorld(seed, gameStartDate(), {
     twoLevel: true,
@@ -68,6 +76,7 @@ function followFoundings(seed: string, placeKey: string, days: number) {
         outsideMinor: flows.reduce((n, flow) => n + flow.amountMinor, 0),
       });
     }
+    if (until?.([...seen.values()])) break;
   }
   return [...seen.values()];
 }
@@ -134,27 +143,72 @@ describe("a founded business is paid by the outside buyers it won from its first
     );
   }, 900_000);
 
-  it("in Teaticket, Massachusetts (2569205, seed 7267935d...), where factories and an inn are founded in the first year, the same holds", () => {
-    const seed =
-      "7267935d62c897ff6a2b675177b96c7de73b8bb5cd851a0a2c431c61eacde194";
-    const where = `Teaticket, Massachusetts (2569205), seed ${seed}`;
-    const rows = followFoundings(seed, "2569205", 300);
-    expect(
-      rows.length,
-      `${where}: no founding won outside buyers`,
-    ).toBeGreaterThan(0);
-    expect(
-      // A founding has hired once it fills an opening; it can close for its
-      // losses before a staffing review counts that staff (owner, Dec 8, 2026:
-      // "Change both and merge").
-      rows.some((row) =>
-        row.months.some((month) => month.staff > 0 || month.filled > 0),
-      ),
-      `${where}: no founding hired within the run`,
-    ).toBe(true);
-    expectPaidFromFirstHire(where, rows);
-    process.stdout.write(
-      `founded outside buyers: ${where}: ${summary(rows)}\n`,
+  it("in a town of 10,000 to 50,000 drawn from all 56, where a founding wins outside buyers and hires, the same holds", () => {
+    // GOLDEN_PATH_SEED replays one run; draw 0 is the seed itself.
+    const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+    // A founding that has hired, seen a month after its first staffed month.
+    const hiredAndSeenAfter = (rows: Seen[]) =>
+      rows.some((row) => {
+        const hired = row.months.findIndex((month) => month.staff > 0);
+        return hired >= 0 && row.months[hired + 1] !== undefined;
+      });
+    const tried: string[] = [];
+    let built = 0;
+    for (let draw = 0; draw < 600 && built < 6; draw += 1) {
+      const place = drawPlace(
+        draw === 0 ? seed : `${seed}:${draw}`,
+        "founded-outside-buyers",
+      );
+      const people = placePopulation(place.key, place.seed);
+      // A town this size founds firms within a year and is quick to play;
+      // a smaller one may found none, a larger one plays too slowly.
+      if (people === null || people < 10_000 || people > 50_000) {
+        tried.push(`${place.name} (${place.key}) ${people ?? "no town"}`);
+        continue;
+      }
+      const where = `${place.name} (${place.key}), ${people} people, world seed ${place.seed}, run seed ${seed} draw ${draw}`;
+      built += 1;
+      let rows: Seen[];
+      try {
+        rows = followFoundings(place.seed, place.key, 360, hiredAndSeenAfter);
+      } catch (error) {
+        if (!(error instanceof NoPlayerHereError)) throw error;
+        tried.push(`${where}: opens no game`);
+        continue;
+      }
+      if (
+        !rows.some((row) =>
+          row.months.some((month) => month.staff > 0 || month.filled > 0),
+        )
+      ) {
+        // The rule holds at every founding followed, in a place passed over too.
+        expectPaidFromFirstHire(where, rows);
+        tried.push(
+          `${where}: ${rows.length} foundings won outside buyers, none hired in 12 months${rows.length ? ` (${summary(rows)})` : ""}`,
+        );
+        continue;
+      }
+      expect(
+        rows.length,
+        `${where}: no founding won outside buyers`,
+      ).toBeGreaterThan(0);
+      expect(
+        // A founding has hired once it fills an opening; it can close for its
+        // losses before a staffing review counts that staff (owner, Dec 8, 2026:
+        // "Change both and merge").
+        rows.some((row) =>
+          row.months.some((month) => month.staff > 0 || month.filled > 0),
+        ),
+        `${where}: no founding hired within the run`,
+      ).toBe(true);
+      expectPaidFromFirstHire(where, rows);
+      process.stdout.write(
+        `founded outside buyers: ${where}: ${summary(rows)}; passed over: ${tried.join("; ") || "none"}\n`,
+      );
+      return;
+    }
+    throw new Error(
+      `no founding won outside buyers and hired in ${built} towns of 10,000 to 50,000: ${tried.join("; ")}; run seed ${seed}`,
     );
-  }, 900_000);
+  }, 3_600_000);
 });
