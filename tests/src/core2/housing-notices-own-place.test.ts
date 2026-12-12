@@ -77,17 +77,33 @@ describe("rent notices are weighed among each place's own late leases", () => {
         passed.push(`${where}: no played town`);
         continue;
       }
+      const notices = () =>
+        api
+          .moduleState("housing")
+          .table("cases")
+          .rows() as unknown as NoticeCase[];
+      // Where each household lived on the day its notice was served: a
+      // household can move after it (Mount Kisco, New York, seed 56a90f55…:
+      // one served at its own place on 2025-03-29 had moved to the town by
+      // the run's end, and its place then was not the one it was weighed in).
+      const servedAt = new Map<string, string | undefined>();
       let lateMonths = 0;
       for (let m = 0; m < MONTHS; m++) {
-        advanceCore(core, addDays(makeIsoDate(core.date), 30));
+        for (let d = 0; d < 30; d++) {
+          advanceCore(core, addDays(makeIsoDate(core.date), 1));
+          for (const row of notices())
+            if (!servedAt.has(row.id))
+              servedAt.set(
+                row.id,
+                row.counted
+                  ? town
+                  : core.households.get(row.householdId)?.placeId,
+              );
+        }
         if (townLate(core, town) > 0) lateMonths++;
       }
-      const cases = api
-        .moduleState("housing")
-        .table("cases")
-        .rows() as unknown as NoticeCase[];
-      const placeOf = (row: NoticeCase) =>
-        row.counted ? town : core.households.get(row.householdId)?.placeId;
+      const cases = notices();
+      const placeOf = (row: NoticeCase) => servedAt.get(row.id);
       // A place's notices on a day are drawn from that place's own pull.
       const served = new Map<string, NoticeCase[]>();
       for (const row of cases) {
