@@ -5,10 +5,10 @@ area: gov
 kind: bug
 priority: 1
 size: S
-status: in-pr
+status: merged
 standard: 2
 claimed-by: backlog
-pr: 11748
+pr: #11748
 after:
 blocked-on:
 lead: legislation
@@ -19,6 +19,7 @@ source: the CTO, Dec 11, 2026, 8:32 PM on #10703 ("the township fix lands on its
 checked:
 claimed-at: 2026-12-12
 branch: claude/township-tax-own-workers
+merged-at: 2026-12-12T04:02:45.211Z
 ---
 
 **What.** Payday withholds a township's income tax from every counted worker group in the county, not only the town's. At Newport Center, Vermont (5049000), 45 groups outside the town paid the township's income tax in the first 35 days. At Notre Dame, Indiana (#11415) the township's treasury took about fifty times its plan. Seen: a town's treasury collects far more income tax than its own workers earn.
