@@ -833,11 +833,16 @@ export class DevMode {
     const rows = has(this.core, LAWS_MODULE_ID)
       ? (allLawRows(api) as unknown as LawRowInput[])
       : [];
+    // Numbers repeat across governments ("2025-1" is a town's ordinance and
+    // another state's act), so a row that keeps only the number is the bill's
+    // only when it is the law of the bill's own government.
+    const jurisdiction = billJurisdiction(api, bill);
     const laws = rows.filter((row) =>
       // The bill's own id where the law row keeps it; else the body's designation.
       row.terms?.enactedByBill !== undefined
         ? row.terms.enactedByBill === bill.id
         : row.terms?.enactedBy === bill.number &&
+          row.jurisdiction === jurisdiction &&
           row.effectiveDate >= bill.introduced,
     );
     const ending = billEnding(api, bill.id);
