@@ -12362,6 +12362,426 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-local.stand.every-budget-in-should-pay-for-this-year-s-services-with-this-ye",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every budget in {realm-name} should pay for this year's services with this year's money.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.if-a-new-program-costs-money-it-should-come-with-the-money-to-pa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If a new program costs money, it should come with the money to pay for it, and I'll hold {realm-name} to that.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.using-one-time-money-to-cover-bills-that-come-every-year-just-mo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Using one-time money to cover bills that come every year just moves the problem down the road, and {realm-name} shouldn't do it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.a-balanced-budget-means-nobody-in-wakes-up-to-a-surprise-tax-inc",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A balanced budget means nobody in {realm-name} wakes up to a surprise tax increase to cover what was spent the year before.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.families-in-have-to-live-within-what-they-earn-and-the-people-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Families in {realm-name} have to live within what they earn, and the people they elect should do the same with public money.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.a-budget-in-that-has-to-balance-every-year-makes-us-say-plainly",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A budget in {realm-name} that has to balance every year makes us say plainly what we can afford and what we can't.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.a-rule-that-every-budget-must-balance-can-leave-cutting-services",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A rule that every budget must balance can leave {realm-name} cutting services in the very year people need them most.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.sometimes-needs-to-borrow-to-get-through-a-bad-year-and-a-strict",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Sometimes {realm-name} needs to borrow to get through a bad year, and a strict balance rule takes that choice away.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.balanced-on-paper-isn-t-the-same-as-sound-and-a-rigid-rule-can-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Balanced on paper isn't the same as sound, and a rigid rule can push {realm-name} toward shortcuts that hide the real problem.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.i-want-careful-budgets-too-but-the-people-of-elect-us-to-make-ju",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want careful budgets too, but the people of {realm-name} elect us to make judgment calls, not to follow a formula in an emergency.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.a-storm-or-the-loss-of-a-big-employer-doesn-t-wait-for-a-new-bud",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A storm or the loss of a big employer doesn't wait for a new budget year, and {realm-name} shouldn't be barred from responding to it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
+    },
+    {
+      "key": "outline-local.stand.let-s-keep-spending-in-check-in-by-watching-every-dollar-not-by",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Let's keep spending in check in {realm-name} by watching every dollar, not by a rule that forces cuts when revenue dips.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.balanced-operating-budget",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-requiring-a-balanced-budget"]
     }
   ]
 }

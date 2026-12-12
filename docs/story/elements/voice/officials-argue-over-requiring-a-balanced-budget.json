@@ -1,0 +1,36 @@
+{
+  "id": "officials-argue-over-requiring-a-balanced-budget",
+  "kind": "voice",
+  "summary": "Officials argue over whether the law should make the operating budget balance every year, or leave room to borrow through a bad one.",
+  "realLife": "In Indianapolis in 2017, the mayor's team called its budget the first structurally balanced one in years, meaning it paid recurring bills with recurring money and no one-time funds. A council member said leaving out one-time money was only a way to claim balance, and the council vice president called the fight semantics, since one-time money paired with one-time spending is a wash. At a Wisconsin legislative hearing that year on calling for a balanced budget amendment, supporters said it was the state's chance to act for stability, and opponents said barring borrowing in a crisis would choke the economy and slow the response to recessions and disasters.",
+  "sources": [
+    "Indianapolis Business Journal, Hogsett's 'structurally balanced budget' sparks debate (August 2017): https://www.ibj.com/articles/65159-hogsetts-structurally-balanced-budget-sparks-debate",
+    "WPR, Lawmakers hear testimony on proposal to amend US Constitution (March 2017): https://wpr.org/politics/lawmakers-hear-testimony-proposal-amend-us-constitution"
+  ],
+  "inGame": "A governor, candidate or member takes a stand for or against requiring the operating budget to spend no more than the revenue expected for the year.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:fiscal.balanced-operating-budget"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a strict balance rule forces cuts or tax increases in the very year people can least bear them.",
+      "pulledBy": "stance-against on balanced-operating-budget",
+      "writesBack": "Voters weigh discipline against room to act in a bad year."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter says balance on paper means little if it is met with one-time money or accounting tricks.",
+      "pulledBy": "stance-for on balanced-operating-budget",
+      "writesBack": "Voters weigh whether a budget is truly balanced."
+    }
+  ],
+  "issues": ["question:us-policy-positions:fiscal.balanced-operating-budget"]
+}
