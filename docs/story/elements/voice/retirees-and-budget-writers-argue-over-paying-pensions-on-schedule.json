@@ -1,0 +1,37 @@
+{
+  "id": "retirees-and-budget-writers-argue-over-paying-pensions-on-schedule",
+  "kind": "voice",
+  "summary": "Supporters say the government should pay its full share into the pension fund every year, as workers do, or the bill grows; opponents would rather spend on classrooms and roads now and keep room to pay less in a hard year.",
+  "realLife": "A retired teacher and former pension board member testified to the Vermont House Appropriations Committee (Feb 8, 2021) that teachers had paid most of the normal cost while the state shorted its share, and that those missed payments became the debt the state now pays down. A Manhattan Institute commentary in the Austin American-Statesman (May 9, 2019) argued that a legislature that pays the full bill only now and then drains the fund, that rosy return guesses hid the gap, and that waiting makes it worse. Bridge Michigan's reporting on a plan to cut the state's payment into the teacher retirement fund to send more to schools (May 2, 2024) carries both sides: the governor said the money would help children learn now, and critics called it a raid on an underfunded fund that gambles with teachers' retirement.",
+  "sources": [
+    "Vermont House Appropriations Committee, written testimony of a retired teacher on teachers' retirement, FY 2022 budget public hearings (Feb 8, 2021)",
+    "Manhattan Institute commentary in the Austin American-Statesman on funding Texas teacher pensions (May 9, 2019)",
+    "Bridge Michigan, reporting on a proposal to cut state payments into the teacher retirement system to fund schools (May 2, 2024)"
+  ],
+  "inGame": "A governor, mayor or candidate takes a stand for or against funding public pensions on schedule, in a State of the State, an inaugural, a town address or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:fiscal.fund-pensions-to-schedule"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a pension payment fixed by law leaves nothing to bend in a hard year.",
+      "pulledBy": "stance-against on fund-pensions-to-schedule",
+      "writesBack": "Voters weigh paying the fund in full against schools and roads this year."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that every skipped payment comes back bigger and lands on whoever governs next.",
+      "pulledBy": "stance-for on fund-pensions-to-schedule",
+      "writesBack": "Voters weigh what a skipped payment costs later."
+    }
+  ],
+  "issues": ["question:us-policy-positions:fiscal.fund-pensions-to-schedule"]
+}
