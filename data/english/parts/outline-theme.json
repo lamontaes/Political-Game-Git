@@ -12417,7 +12417,7 @@
       "key": "outline-theme.stand.children-breathe-faster-than-adults-so-dirty-air-harms-them-most",
       "move": "stand",
       "kind": "spoken",
-      "text": "Children breathe faster than adults, so dirty air harms them most. A clean air plan would keep the air across {realm-name} safe for them.",
+      "text": "Children breathe faster than adults, so dirty air harms them most. A clean air plan would go after the worst air in {realm-name} first, for their sake.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -12999,10 +12999,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.bargaining-doesn-t-hand-public-workers-in-realm-name-a-blank-che",
+      "key": "outline-theme.stand.collective-bargaining-is-no-blank-check-for-public-workers-it-pu",
       "move": "stand",
       "kind": "spoken",
-      "text": "Bargaining doesn't hand public workers in {realm-name} a blank check. It makes the people who sign their paychecks sit down with them at the same table.",
+      "text": "Collective bargaining is no blank check for public workers. It puts them at the same table as the people in {realm-name} who sign their paychecks.",
       "uses": [
         {
           "subject": "state-of-the-state",
