@@ -83674,10 +83674,10 @@
       "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-sits-down-across-from-you-and-takes-a-moment-before-saying-anything",
+      "key": "scene-talk.narrate-narrate.name-looks-at-you-for-a-moment-before-saying-anything",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} sits down across from you and takes a moment before saying anything.",
+      "text": "{name} looks at you for a moment before saying anything.",
       "uses": [
         {
           "subject": "scene",
