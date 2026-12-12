@@ -8,7 +8,9 @@
  */
 import { preStartHistory } from "../../../src/core2/pre-start";
 import { SCHOOL_STARTED } from "../../../src/core2/past-school";
-import { researchedHolderParty } from "../../../src/core2/offices-holder-parties";
+import { partisanBallot } from "../../../src/core2/offices-state";
+import { OFFICES_MODULE_ID } from "../../../src/core2/modules/offices";
+import { coreAPI } from "../../../src/core2/state";
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -30,18 +32,26 @@ it(`every seated official has a party, a seat, a look and their school years fro
     p.pastFacts?.some((f) => f.kind === "identity:seat"),
   );
   expect(officials.length, `${where}: seated officials`).toBeGreaterThan(0);
+  const offices = coreAPI(core).moduleState(OFFICES_MODULE_ID);
   const missing: string[] = [];
   for (const official of officials) {
     const kinds = new Set((official.pastFacts ?? []).map((f) => f.kind));
-    // A holder of an office elected without party labels (the research's
-    // row for the office) has no party to carry.
+    // A holder of a national or statewide office elected without party labels
+    // (data/research/offices/seats-and-ballots.json) has no party to carry.
     const seatKey = String(
       official.pastFacts?.find((f) => f.kind === "identity:seat")?.facts
         ?.seatKey ?? "",
     );
+    const seat = offices.table("seats").get(seatKey) as
+      { officeId: string } | undefined;
+    const office = seat
+      ? (offices.table("offices").get(seat.officeId) as
+          { kind: string; jurisdiction: string } | undefined)
+      : undefined;
     const nonpartisan =
-      researchedHolderParty(seatKey.split(":")[1] ?? "", seatKey, "elected")
-        ?.party === null;
+      office !== undefined &&
+      office.jurisdiction.startsWith("US") &&
+      !partisanBallot(office.jurisdiction, office.kind);
     for (const kind of ["identity:party", "identity:seat"])
       if (!kinds.has(kind) && !(nonpartisan && kind === "identity:party"))
         missing.push(`${official.id} lacks ${kind}`);

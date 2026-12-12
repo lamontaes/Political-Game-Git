@@ -314,7 +314,12 @@ jobs:
           # The baseline is compared with main's, so main's history is needed.
           fetch-depth: 0
           filter: blob:none
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # The steps below come from main's workflow, so they run on what main becomes: the
+          # pull request merged into its base (GitHub's merge commit), as the guards do. On the
+          # branch's own head, a browser step main added after the branch was cut ran the
+          # branch's older files and turned every older pull request red (CTO, Dec 10 11:54 PM,
+          # on #10703: journal-news-no-repeat not found, volunteer-shift's old dev-setup).
+          ref: ${{ github.sha }}
 
       - name: Use Node 22
         uses: actions/setup-node@v7
@@ -352,6 +357,36 @@ jobs:
           # screens at the head (CTO, Dec 10). It changes no pass or fail.
           UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
         run: npm run ui-look
+
+      # The campaign asks and the Journal in a played life, each on a seed it draws (CTO, Dec 11,
+      # on #10534): everyone asked is heard, each yes is named before the count, and the
+      # Journal and papers say nothing twice. Each saves its screens to the ui-look pictures.
+      - name: Ask for endorsements in a played race
+        if: always()
+        timeout-minutes: 8
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$UI_LOOK_SHOTS"
+          node tests/src/bench/endorsement-meeting.browser.mjs "$UI_LOOK_SHOTS"
+
+      - name: Ask for volunteers in a played race
+        if: always()
+        timeout-minutes: 8
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$UI_LOOK_SHOTS"
+          node tests/src/bench/volunteer-shift.browser.mjs "$UI_LOOK_SHOTS"
+
+      - name: Read the Journal and the papers once each
+        if: always()
+        timeout-minutes: 8
+        env:
+          SHOT_DIR: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$SHOT_DIR"
+          node tests/src/bench/journal-news-no-repeat.browser.mjs
 
       # Pictures only: Your office from a seat, which a new game's player never holds. It asserts
       # nothing, and a stop here never fails the job.
