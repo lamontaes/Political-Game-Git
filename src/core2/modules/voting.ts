@@ -2353,6 +2353,22 @@ interface TurnoutRecordRow {
 const decisions = new WeakMap<object, Map<string, TurnoutDecision>>();
 
 /**
+ * A voter's propensity on the rolls: the whole population's propensity, of
+ * which the unregistered cast none, raised among the registered by the
+ * survey's registered share of people like them. The share raises the odds,
+ * not the propensity itself, so it slides strictly between never and always:
+ * at a small propensity it is the propensity over the share, and a likely
+ * voter on the rolls nears always without reaching it. Dividing the
+ * propensity and capping it at 1 put every voter whose propensity passed
+ * their share at exactly always (Wyoming, seed tl-d: 20 voters above 0.68).
+ */
+function onTheRolls(base: number, registeredShare: number): number {
+  if (base >= 1) return 1;
+  const odds = base / (1 - base) / Math.max(0.01, registeredShare);
+  return odds / (1 + odds);
+}
+
+/**
  * Decide one voter's turnout for a day, once: a named voter from their own
  * record (habit, the carry their past elections left, the campaigns that
  * reached them), a counted voter from theirs (no individual record kept:
@@ -2432,13 +2448,14 @@ function decideTurnout(
       : null;
   // Registration: the turnout calibration is of the whole population, the
   // unregistered among it, so a voter on the rolls turns out at their
-  // propensity over the survey's registered share of people like them, and
-  // one not on them (an old address, never registered, after the deadline)
-  // only where the state registers people at the polls, at a cost.
+  // propensity, its odds raised by the survey's registered share of people
+  // like them (`onTheRolls`), and one not on them (an old address, never
+  // registered, after the deadline) only where the state registers people at
+  // the polls, at a cost.
   const reg = registrationReading(api, voter, input.date, duty);
   const webFactor = web ? web.factor : 1;
   const base = Math.min(1, propensityOf(parts) * webFactor);
-  const onRolls = Math.min(1, base / Math.max(0.01, reg.surveyShare));
+  const onRolls = onTheRolls(base, reg.surveyShare);
   const atPolls = reg.sameDay
     ? Math.min(
         1,
