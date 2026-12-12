@@ -1,0 +1,41 @@
+{
+  "id": "borrowers-and-lenders-argue-over-a-cap-on-loan-rates",
+  "kind": "voice",
+  "summary": "Supporters of a cap on consumer loan rates say some small loans cost several times what was borrowed, that the loans are built to be renewed with a new fee each time, and that the costliest lenders set up where people have least; opponents say people need small emergency loans that banks won't make, that a low cap makes such loans unprofitable so lenders leave and borrowers go online to lenders nobody regulates, and that most borrowers repay on time and can judge a loan's cost themselves.",
+  "realLife": "South Dakota's cap after a 2016 vote (South Dakota News Watch, Mar 18, 2018) shows both sides: loans that had trapped people short on food and bills, and lenders who said a small short loan no longer covered its cost, closed, and left people living paycheck to paycheck without emergency cash. A Nebraska committee (Unicameral Update, Mar 13, 2019) heard that fees can exceed what was borrowed and that borrowers stack loans from several lenders. New Mexico's cap (Source NM, Feb 16, 2022) was argued over lenders owned out of state and clustered in poor areas. An Alabama committee (Alabama Public Radio, Feb 12, 2020) heard payday loans called debt traps and the reply that closing stores sends people to unregulated internet lenders. Ohio (WOSU, Apr 19, 2018) heard that lenders slipped past an earlier crackdown.",
+  "sources": [
+    "South Dakota News Watch, \"Payday loans gone, but need for quick cash remains\" (Mar 18, 2018)",
+    "Nebraska Unicameral Update, \"Small-principal installment loans considered\" (Mar 13, 2019)",
+    "Source NM, \"New Mexico poised to cap small loan interest rates\" (Feb 16, 2022)",
+    "Alabama Public Radio, \"Committee votes down payday loan restrictions\" (Feb 12, 2020)",
+    "WOSU, \"Payday Lending Reforms Approved By Ohio House Committee\" (Apr 19, 2018)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against capping what lenders may charge on consumer loans, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a cap leaves people with nowhere to borrow when an emergency comes.",
+      "pulledBy": "stance-against on cap-consumer-loan-rates",
+      "writesBack": "Voters weigh protection from costly loans against access to quick cash."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that loans built to be renewed with a new fee each time are a trap, not a rescue.",
+      "pulledBy": "stance-for on cap-consumer-loan-rates",
+      "writesBack": "Voters weigh how many borrowers end up renewing."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+  ]
+}
