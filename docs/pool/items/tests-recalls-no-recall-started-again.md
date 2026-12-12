@@ -5,9 +5,9 @@ area: gov
 kind: bug
 priority: 2
 size: S
-status: open
+status: claimed
 standard: 2
-claimed-by:
+claimed-by: claude/recall-draws-a-recall-law
 pr:
 blocked-on:
 lead: wire-elections
@@ -17,6 +17,7 @@ model: sonnet
 effort: low
 root: none
 checked: fable 2026-11-10
+claimed-at: 2026-12-11T14:41:26.391Z
 ---
 
 **What.** tests/src/core2/recalls.test.ts fails two of six cases on clean main with GOLDEN_PATH_SEED=1b251a8aaa0f7710143adc4ff3cd45fa37ae0151be5cce350c171993b62555da: "no recall started in US-WA 5327960, US-KS 2029600, US-MT 3060450, US-WA 5322115, US-FL 1253850, US-ND 3813020". The same failure was fixed once under tests-recall-ordinance-no-recall-started (done), so something since has made recalls rarer or the draw narrower. Other seeds pass. It reproduced on main at d3ee6986bc and on the wire-office row 42 branch with the same seed. Guards: a recall petition still starts against an official the player can read about in the paper.
