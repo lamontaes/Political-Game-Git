@@ -6,8 +6,7 @@
     "src/core2/modules/employer-taxes.ts": 2,
     "src/core2/modules/jobs.ts": 1,
     "src/core2/modules/voting.ts": 2,
-    "src/core2/opening-personality.ts": 1,
-    "src/core2/starting-cash.ts": 1
+    "src/core2/opening-personality.ts": 1
   },
   "unlabeledRows": {
     "src/core2/data/budgets/treasury-spending.json": 13,

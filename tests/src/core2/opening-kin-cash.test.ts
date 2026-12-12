@@ -27,7 +27,7 @@ import { householdBalanceDraw } from "../../../src/core2/household-balance-draw"
 
 const PLACE = "2204685";
 
-it("every relatives' household with an adult opens with the survey's balance at one earner's pay times its own draw", () => {
+it("every relatives' household with an adult opens with what one earner's pay leaves over its own living cost times its own draw", () => {
   const drawn = drawPlace("c3", "home-price-paths");
   const startedAt = gameStartDate();
   const opening = buildPopulation({
@@ -65,11 +65,13 @@ it("every relatives' household with an adult opens with the survey's balance at 
       drawn.seed,
       startedAt,
       householdBalanceDraw(drawn.seed, id),
-      Math.max(
-        ...adults.map((person) =>
-          ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(startedAt)),
+      // The household's own living cost, shared among its adults.
+      {
+        dailyCostMinor: adults.reduce(
+          (n, person) => n + person.livingCostDailyMinor,
+          0,
         ),
-      ),
+      },
     ).reduce((n, cents) => n + cents, 0);
     expect(opened, `${detail}: ${id}`).toBeGreaterThan(0);
     expect(held, `${detail}: ${id}`).toBe(opened);
