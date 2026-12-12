@@ -16,7 +16,7 @@ import { decisionLean, decisionTraitWeight } from "./trait-decisions";
 import type { CoreState } from "./types";
 
 // Party identity moved to the elections engine's leaf file; re-exported here until every caller switches (Elections item 1).
-export { caucusSide, nationalParty, partyName, partySide } from "./party-sides";
+export { nationalParty, partyName, partySide } from "./party-sides";
 
 export interface AppointmentCandidate {
   readonly id: string;
