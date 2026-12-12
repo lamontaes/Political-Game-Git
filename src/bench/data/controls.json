@@ -1593,7 +1593,8 @@
     "by": "answer by",
     "problems": {
       "looking-for-work": "Looking for work",
-      "paid-under-minimum-wage": "Paid under the minimum wage"
+      "paid-under-minimum-wage": "Paid under the minimum wage",
+      "rent-notice": "Eviction"
     }
   },
   "billPage": {

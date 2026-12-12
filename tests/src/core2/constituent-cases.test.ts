@@ -13,6 +13,9 @@ import { govReport } from "../../../scripts/core2/gov-test-report";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
+import { evictionCases } from "../../../src/core2/housing-reads";
+import { countedHouseholdOf } from "../../../src/core2/residents-reads";
+import type { PersonId } from "../../../src/core2/types";
 import { coreAPI } from "../../../src/core2/state";
 import { impressionOf } from "../../../src/core2/modules/campaigns";
 import {
@@ -73,14 +76,27 @@ describe("M3-08 constituent cases", () => {
       // two months gives a town a few problems brought. Every case is a
       // problem the resident's own records show on the day they bring it (a
       // resident out of work may take a job the next day). A counted
-      // resident's case is kept by their id, and only being out of work
-      // reaches an official from the counts (`countedOutOfWork`).
+      // resident's case is kept by their id, and from the counts only being
+      // out of work (`countedOutOfWork`) or an open rent notice on their
+      // household (`countedWithRentNotice`) reaches an official.
       while (core.date < ASKED) {
         advanceCore(core, addDays(makeIsoDate(core.date), 1));
         for (const c of allCases(api)) {
           if (c.opened !== core.date) continue;
           const person = core.people.get(c.personId);
-          if (!person) expect(c.problem, c.personId).toBe("looking-for-work");
+          if (!person && c.problem === "rent-notice") {
+            // A counted household's rent notice: the open notice the case
+            // names is on the resident's own counted household.
+            const notice = evictionCases(api).find(
+              (e) => e.id === c.facts.caseId,
+            );
+            expect(notice?.counted, c.personId).toBe(true);
+            expect(notice?.open, c.personId).toBe(true);
+            expect(notice?.householdId, c.personId).toBe(
+              countedHouseholdOf(core, c.personId as PersonId)?.id,
+            );
+          } else if (!person)
+            expect(c.problem, c.personId).toBe("looking-for-work");
           else
             expect(
               problemOf(api, person)?.problem ?? c.problem,

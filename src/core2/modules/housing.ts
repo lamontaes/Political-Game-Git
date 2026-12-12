@@ -1885,7 +1885,13 @@ function reviewArrears(api: CoreAPI, grace: number): void {
         });
     }
   // The landlord weighs each late lease past the grace period: how many months of rent are owed and how long.
-  const late: { id: string; score: number; months: number }[] = [];
+  const late: {
+    id: string;
+    placeId: string;
+    score: number;
+    months: number;
+    daysLate: number;
+  }[] = [];
   for (const [id, row] of c.finance.contracts) {
     if (
       !id.startsWith("lease:") ||
@@ -1907,11 +1913,15 @@ function reviewArrears(api: CoreAPI, grace: number): void {
       days <= leaseLaw.gracePeriodDays
     )
       continue;
+    const placeId = c.households.get(row.householdId!)?.placeId;
+    if (!placeId) continue;
     const owed = row.amountMinor > 0 ? row.arrearsMinor / row.amountMinor : 0;
     const months = days / daysPerMonth(api);
     late.push({
       id,
+      placeId,
       months: owed,
+      daysLate: days,
       score:
         api.parameter("housingNoticeBaseline") +
         api.parameter("housingNoticeArrearsWeight") * owed +
@@ -1944,7 +1954,9 @@ function reviewArrears(api: CoreAPI, grace: number): void {
   for (const row of counted.values())
     late.push({
       id: row.leaseId,
+      placeId: town!,
       months: row.months,
+      daysLate: row.months * daysPerMonth(api),
       score:
         api.parameter("housingNoticeBaseline") +
         api.parameter("housingNoticeArrearsWeight") * row.months +
@@ -1953,7 +1965,22 @@ function reviewArrears(api: CoreAPI, grace: number): void {
   // One ownerless landlord serves notice; its patience is its reasons, not an owner's yet (see the stopgap).
   stopgap("SG-WORLD-housing-landlord");
   if (!late.length) return;
-  for (const { id } of landlordPulls(api, late)) {
+  // Each place's landlords weigh that place's own late leases: the town's
+  // renters and the households elsewhere each draw from their own pull, by
+  // the same rule (one model, two tiers).
+  const byPlace = new Map<string, typeof late>();
+  for (const row of late) {
+    const rows = byPlace.get(row.placeId);
+    if (rows) rows.push(row);
+    else byPlace.set(row.placeId, [row]);
+  }
+  const served = [...byPlace]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .flatMap(([placeId, rows]) => {
+      const { pick, pull } = landlordPulls(api, placeId, rows);
+      return pick.map((row) => ({ ...row, pull, weighed: rows.length }));
+    });
+  for (const { id, score, months, daysLate, pull, weighed } of served) {
     const lease = c.finance.contracts.get(id);
     const late = counted.get(id);
     const householdId = lease?.householdId ?? late?.householdId;
@@ -1978,6 +2005,15 @@ function reviewArrears(api: CoreAPI, grace: number): void {
         cureBy,
         law: { ...law, estimatedFields: [...law.estimatedFields] },
         reasonKey: housingData.reasons.notice,
+        // Why this lease drew a notice: its months owed and days late, its
+        // score, and the month's pull of the place's late leases it stood among.
+        noticeReasons: {
+          monthsOwed: months,
+          daysLate,
+          score,
+          placePull: pull,
+          lateLeasesWeighed: weighed,
+        },
       });
     schedule(api, `cure:${caseId}`, cureBy, "housing-cure-deadline", caseId);
     // The notice reaches the people it is served on: a record of their own
@@ -2025,25 +2061,29 @@ function reviewArrears(api: CoreAPI, grace: number): void {
 }
 
 /**
- * Which late leases the landlord serves notice on this month: as many as
- * the summed pull of every late lease (each its logistic of its reasons),
- * carried month to month, strongest first.
+ * Which of a place's late leases its landlords serve notice on this month:
+ * as many as the summed pull of that place's late leases (each its logistic
+ * of its reasons), carried month to month in the place's own carry,
+ * strongest first. The month's pull comes back with them.
  */
 function landlordPulls<T extends { id: string; score: number }>(
   api: CoreAPI,
+  placeId: string,
   rows: readonly T[],
-): T[] {
+): { pick: T[]; pull: number } {
   const state = store(api).table("state");
-  const carry =
-    (state.get("pulls:landlord-notice") as { carry: number } | undefined)
-      ?.carry ?? 0;
+  const key = `pulls:landlord-notice:${placeId}`;
+  const carry = (state.get(key) as { carry: number } | undefined)?.carry ?? 0;
   let total = rows.length ? carry : 0;
   for (const row of rows) total += 1 / (1 + Math.exp(-row.score));
   const count = Math.floor(total);
-  state.put({ id: "pulls:landlord-notice", carry: total - count });
-  return [...rows]
-    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
-    .slice(0, count);
+  state.put({ id: key, carry: total - count });
+  return {
+    pick: [...rows]
+      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+      .slice(0, count),
+    pull: total,
+  };
 }
 
 /** The household's members pay toward the lease's arrears from their cash, largest balance first. */
@@ -2974,6 +3014,7 @@ export const HOUSING_MODULE: PreStartModule = {
         indexes: {
           openByLease: { fields: ["leaseId", "open"] },
           byHousehold: { fields: ["householdId"] },
+          byOpen: { fields: ["open"] },
         },
       },
       renewals: {},

@@ -35,7 +35,7 @@
       }
     ],
     "tag": "TUNABLE",
-    "spread": "Words only, a sliding scale: how a job seeker says their savings stand from their case's severity (constituent-cases.ts problemOf: one less the months their savings last over caseCushionMonths); never a figure (rule no-figures-people-would-not-know). Bands checked at thirds.",
+    "spread": "Words only, a sliding scale: how a resident says their money stands from their case's severity, for a job seeker (constituent-cases.ts problemOf: one less the months their savings last over caseCushionMonths) and for a rent notice (rentNoticeProblem: one less the household's cash over the back rent the notice asks); never a figure (rule no-figures-people-would-not-know). Bands checked at thirds.",
     "checkedAgainst": "The owner's rule no-figures-people-would-not-know (people say how savings stand, not how many months)."
   }
 }
