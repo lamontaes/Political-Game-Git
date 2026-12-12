@@ -1,0 +1,38 @@
+{
+  "id": "clerks-and-voters-argue-over-mailing-every-voter-a-ballot",
+  "kind": "voice",
+  "summary": "Supporters of mailing every voter a ballot say it fits voting around work and family, gives voters time to read up on every race, and makes elections easier to run with fewer lines and broken machines; opponents say voter rolls are never fully up to date, that a ballot mailed to an old address can land in the wrong hands, and that a voter who wants a mail ballot can already ask for one.",
+  "realLife": "At an Illinois House committee hearing on mailing every voter a ballot, the sponsor said mail voting is convenient, raises turnout and saves voters an application, and a county election administrator from a state that votes by mail said mail elections are easier to run, with no ballot shortages or machine breakdowns, and counting in one place is more secure (WTTW, Jan 12, 2024). In Utah, sponsors of a bill to end mailing every voter a ballot pointed to an audit that found deceased and duplicate voters on the rolls, while county clerks raised costs and logistics and voting rights groups said the change would put hurdles in front of low-income and disabled voters (Salt Lake Tribune, Feb 5, 2025).",
+  "sources": [
+    "WTTW, on an Illinois House committee hearing on mailing every voter a ballot (Jan 12, 2024)",
+    "The Salt Lake Tribune, on a Utah bill to end mailing every voter a ballot (Feb 5, 2025)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against mailing every registered voter a ballot before each election, in a State of the State, an inaugural or a stump speech; where every voter already gets one, the stand is to keep it or have voters ask instead.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:government-operations.all-mail-voting"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says rolls are never perfectly current, so a ballot mailed to every name invites mistakes.",
+      "pulledBy": "stance-against on all-mail voting",
+      "writesBack": "Voters weigh convenience against who can check a ballot."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a ballot at home lets a voter take part without missing a shift.",
+      "pulledBy": "stance-for on all-mail voting",
+      "writesBack": "Voters weigh who an Election Day at the polls leaves out."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:government-operations.all-mail-voting"
+  ]
+}
