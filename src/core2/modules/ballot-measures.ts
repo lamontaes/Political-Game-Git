@@ -25,7 +25,7 @@ import {
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
-import { personLean, personStance, publicOffset } from "../campaign-views";
+import { personLean, personStance } from "../campaign-views";
 import { stateTwoPartyVotes } from "../electorate-places";
 import { keptStateRightShare } from "../place-leans";
 import { viewOn } from "./views";
@@ -167,10 +167,7 @@ function countMeasure(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
     );
     const trait =
       decisionTraitWeight(api.state, "ballot-measures.vote") * traitLean;
-    const view =
-      (viewOn(api, voter.id, measure.question, lean) +
-        publicOffset(measure.question, api.state.seed)) *
-      direction;
+    const view = viewOn(api, voter.id, measure.question, lean) * direction;
     const support = view + trait;
     // The audit's probe (off in play) sees whether they back it with and without the trait term.
     reportOutcome(
@@ -226,12 +223,7 @@ function countMeasure(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   // the share voting yes is the part of that range whose view favors it.
   const low = 2 * rightShare - 2;
   const slope = personStance(1, measure.question) * direction;
-  const yesFraction = shareFavoring(
-    low,
-    low + 2,
-    slope,
-    publicOffset(measure.question, api.state.seed) * direction,
-  );
+  const yesFraction = shareFavoring(low, low + 2, slope);
   groups.yes = Math.round(unnamed * yesFraction);
   groups.no = unnamed - groups.yes;
   const yes = named.yes + groups.yes;
@@ -291,17 +283,11 @@ function countMeasure(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
 
 /**
  * The share of a lean range [low, high] (spread evenly) whose support,
- * slope × lean + offset, is above zero.
+ * slope × lean, is above zero.
  */
-function shareFavoring(
-  low: number,
-  high: number,
-  slope: number,
-  offset: number,
-): number {
-  if (slope === 0) return offset > 0 ? 1 : 0;
-  const cut = -offset / slope;
-  const above = (high - Math.min(high, Math.max(low, cut))) / (high - low);
+function shareFavoring(low: number, high: number, slope: number): number {
+  if (slope === 0) return 0;
+  const above = (high - Math.min(high, Math.max(low, 0))) / (high - low);
   return slope > 0 ? above : 1 - above;
 }
 

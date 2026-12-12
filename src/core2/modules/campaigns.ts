@@ -155,12 +155,7 @@ import {
   type FilingRow,
   type PetitionSigner,
 } from "./elections";
-export {
-  STANCE_LOADINGS,
-  groupStance,
-  personLean,
-  popularity,
-} from "../campaign-views";
+export { STANCE_LOADINGS, groupStance, personLean } from "../campaign-views";
 export type { StanceProfile } from "../campaign-views";
 export { filingClerkFor } from "./filing-clerk";
 export { choosesPresident } from "../electorate-places";
@@ -184,7 +179,7 @@ export {
   engagementOf,
 } from "../electorate";
 export { StanceReader, candidateStance } from "../campaign-stances";
-export { publicOffset, questionAxis } from "../campaign-views";
+export { questionAxis } from "../campaign-views";
 export { withMembershipDues } from "../membership-dues";
 export { refreshOfficeStaff } from "../civic-inputs";
 export { electionsParameter } from "../elections-calendar";
