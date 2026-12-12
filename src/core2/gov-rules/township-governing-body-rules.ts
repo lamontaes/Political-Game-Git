@@ -13,6 +13,8 @@ import {
   countyGoverningBodyRules,
   type CountyGoverningBodyRules,
 } from "./county-governing-body-rules";
+import { townCentury } from "../town-century";
+import { placeRow } from "../place-map";
 
 /**
  * TOWN AND TOWNSHIP GOVERNING BODIES (Build 25, CTO ruling of September 29,
@@ -82,14 +84,36 @@ const AVERAGE = readings.nationalAverage as StateReading & {
   readonly term: TownshipBoardTerm;
 };
 
-/** Each place's residents by county subdivision, largest first. */
+/** The county subdivisions each place lies in, the one with most of it first. */
 const PLACE_TOWNS = placeTowns.placeTowns as unknown as Readonly<
-  Record<string, readonly (readonly [string, number])[]>
+  Record<string, readonly string[]>
 >;
-/** Each county subdivision's residents, by its ten-digit code. */
-const TOWN_POPULATION = placeTowns.townPopulation as Readonly<
-  Record<string, number>
->;
+
+let placesBySubdivision: ReadonlyMap<string, readonly string[]> | null = null;
+
+/**
+ * A town's or township's people in this world: the century counts of the
+ * places that lie mostly in it (town-century.ts). Places only; the people
+ * who live outside every place on the map are not counted yet.
+ */
+function subdivisionCentury(code: string, seed: string): number {
+  if (!placesBySubdivision) {
+    const map = new Map<string, string[]>();
+    for (const [place, codes] of Object.entries(PLACE_TOWNS)) {
+      const first = codes[0];
+      if (first && placeRow(place)?.level === "town") {
+        const list = map.get(first);
+        if (list) list.push(place);
+        else map.set(first, [place]);
+      }
+    }
+    placesBySubdivision = map;
+  }
+  return (placesBySubdivision.get(code) ?? []).reduce(
+    (sum, place) => sum + townCentury(place, seed).population,
+    0,
+  );
+}
 
 /** The county subdivision code a township's listing entry names. */
 function subdivisionCode(unit: GovernmentUnitIdentity): string | null {
@@ -125,7 +149,7 @@ export function townshipGovernmentUnitsForPlace(
 ): readonly GovernmentUnitIdentity[] {
   const seen = new Set<string>();
   const out: GovernmentUnitIdentity[] = [];
-  for (const [code] of PLACE_TOWNS[placeGeoid] ?? []) {
+  for (const code of PLACE_TOWNS[placeGeoid] ?? []) {
     const unit = townshipBySubdivision(code);
     if (unit && !seen.has(unit.id)) {
       seen.add(unit.id);
@@ -135,9 +159,14 @@ export function townshipGovernmentUnitsForPlace(
   return out;
 }
 
-/** The board that governs one town or township, at the size its law sets. */
+/**
+ * The board that governs one town or township, at the size its law sets. A
+ * law that sizes the board by its people reads them from the world's own
+ * century (`seed`); a caller with no world gets the law's smallest board.
+ */
 export function townshipGoverningBodyRules(
   unit: GovernmentUnitIdentity,
+  seed?: string,
 ): CountyGoverningBodyRules | null {
   if (unit.unitType !== "township" || !unit.functionalActive) return null;
   const state = STATES[unit.stateUsps];
@@ -175,13 +204,12 @@ export function townshipGoverningBodyRules(
       url: charter.url,
       inForceSince: null,
     };
-  const population = code ? TOWN_POPULATION[code] : undefined;
+  const population =
+    code && seed !== undefined ? subdivisionCentury(code, seed) : 0;
   const read = state
     ? (state.seats ??
-      (population === undefined
-        ? null
-        : (state.bands?.find((band) => population >= band.atLeast)?.seats ??
-          null)))
+      state.bands?.find((band) => population >= band.atLeast)?.seats ??
+      null)
     : null;
   const reading = read === null ? AVERAGE : state!;
   return {
@@ -226,6 +254,9 @@ export function townshipBoardTerm(
  */
 export function boardGoverningBodyRules(
   unit: GovernmentUnitIdentity,
+  seed?: string,
 ): CountyGoverningBodyRules | null {
-  return countyGoverningBodyRules(unit) ?? townshipGoverningBodyRules(unit);
+  return (
+    countyGoverningBodyRules(unit) ?? townshipGoverningBodyRules(unit, seed)
+  );
 }
