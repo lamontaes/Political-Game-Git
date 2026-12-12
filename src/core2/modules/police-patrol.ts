@@ -333,11 +333,13 @@ function run(api: CoreAPI): void {
 export const PATROL_MODULE: CoreModule = {
   id: PATROL_MODULE_ID,
   // The month's row is written on the 5th: this month's if it is still ahead.
+  // A world that opens on the 5th has already begun that day, so its first
+  // row is next month's.
   worldOpen: (state) => {
     const today = state.date;
     scheduleOn(
       state,
-      today.slice(-2) <= SCHEDULE_DAY
+      today.slice(-2) < SCHEDULE_DAY
         ? `${monthOf(today)}-${SCHEDULE_DAY}`
         : nextRunAfter(today),
     );
