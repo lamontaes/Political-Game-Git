@@ -13649,7 +13649,7 @@
       "key": "outline-theme.stand.a-deposit-means-a-whole-new-system-of-return-counters-trucks-and",
       "move": "stand",
       "kind": "spoken",
-      "text": "A deposit means a whole new system of return counters, trucks and machines, and somebody in {realm-name} pays for every piece of it.",
+      "text": "A deposit means a whole new system of return counters, trucks and machines, and somebody in {realm-name} pays for all of it.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -13991,10 +13991,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.i-m-not-talking-about-towers-a-duplex-or-a-row-of-townhouses-on",
+      "key": "outline-theme.stand.i-m-not-talking-about-towers-a-duplex-or-a-few-townhouses-on-a",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm not talking about towers. A duplex or a row of townhouses on a corner lot fits most neighborhoods in {realm-name} just fine.",
+      "text": "I'm not talking about towers. A duplex or a few townhouses on a corner lot fit in most neighborhoods in {realm-name} just fine.",
       "uses": [
         {
           "subject": "state-of-the-state",
