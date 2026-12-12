@@ -7,11 +7,11 @@
   },
   "placeId": "national:central-bank",
   "memberPay": {
-    "annualDollars": 225700,
+    "annualPayHours": 5969,
     "source": {
       "tag": "ESTIMATED",
-      "asOf": "2026-10-19",
-      "citation": "Executive Schedule Level II, 5 U.S.C. 5313 (members of the Board of Governors of the Federal Reserve System), 2025 annual rate.",
+      "asOf": "2026-12-09",
+      "citation": "A seat's yearly pay in hours of the world's own average hourly pay at its opening. Calibration only: Executive Schedule Level II, 5 U.S.C. 5313 (members of the Board of Governors of the Federal Reserve System), $225,700 in 2025, over BLS CES average hourly earnings in 2026 ($37.81); the world pays its own dollars.",
       "estimatedFrom": "Level II pay for every seat; Reserve Bank presidents are paid by their own boards, usually above it, so their cash is a floor."
     }
   },

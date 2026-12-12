@@ -35,9 +35,10 @@
       "covers": "whole",
       "checks": [
         {
-          "kind": "reader",
-          "dataFile": "data/research/migration/mover-rates-acs-2024.json",
-          "why": "the measured ACS mover rates the 4% was replaced with are read by the game"
+          "kind": "present",
+          "file": "src/core2/world-base-rates.ts",
+          "pattern": "export function movingRateAt",
+          "why": "the 4% is gone: how often people move is the world's own rule by age, read by the game (the ACS mover table was deleted Dec 9, 2026, owner: no real figures in the game)"
         },
         {
           "kind": "test",
@@ -199,9 +200,10 @@
       "covers": "whole",
       "checks": [
         {
-          "kind": "reader",
-          "dataFile": "data/research/migration/mover-rates-acs-2024.json",
-          "why": "measured ACS mover rates by age and place replace them (#1577)"
+          "kind": "present",
+          "file": "src/core2/world-base-rates.ts",
+          "pattern": "export function movingRateAt",
+          "why": "the world's own moving rule by age replaces them (#1577; the ACS mover table it first read was deleted Dec 9, 2026)"
         }
       ],
       "note": "Closed on the evidence the verified list now gives: #1577 reads the ACS mover rates in place of the two flat 4% migration constants, and the 4% default borrowing rate is gone (#1464)."

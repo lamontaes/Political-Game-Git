@@ -17,7 +17,6 @@
  */
 import { worldOffsetUnit } from "../../../src/core2/world-draw";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
@@ -78,19 +77,15 @@ import { hudRentRowFor } from "../../../src/core2/hud-rents";
 import {
   dollarsOfPayHours,
   worldEmploymentFactor,
+  worldOpeningScale,
 } from "../../../src/core2/world-opening-scale";
 import housingParameters from "../../../src/core2/data/housing/parameters.json" with { type: "json" };
 import { pastPriceRatio } from "../../../src/core2/housing-price-path";
 import { housingMacroParameter } from "../../../src/core2/modules/housing";
 import { publishedHomePriceRatio } from "../../../scripts/research/home-price-fit";
-import {
-  worldRateFactor,
-  type BaseRateTable,
-} from "../../../src/core2/world-base-rates";
-import unitPriceData from "../../../data/research/campaign-reality/campaign-unit-prices.json" with { type: "json" };
+import unitPriceData from "../../../src/core2/data/campaigns/unit-prices.json" with { type: "json" };
 import {
   CAMPAIGNS_MODULE_ID,
-  publishedUnitPrice,
   unitPrice,
 } from "../../../src/core2/modules/campaigns";
 import { schoolsAttended } from "../../../src/core2/past";
@@ -495,37 +490,6 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     );
   });
 
-  it("each world's moving table differs from the published one and from the other world (audit rows 32 to 36; college going comes from each graduate's own pull, college-from-causes.test.ts)", () => {
-    const tables: BaseRateTable[] = ["movers"];
-    for (const table of tables) {
-      const fa = worldRateFactor(coreAPI(a).state.seed, table);
-      const fb = worldRateFactor(coreAPI(b).state.seed, table);
-      expect(fa, `${where} ${table}`).not.toBe(1);
-      expect(fa, `${where} ${table}`).not.toBe(fb);
-    }
-  });
-
-  it("every play reader of those tables reads the world's factor", () => {
-    for (const file of [
-      // counted-moves.ts reads no ACS mover table since Pins family 29: its
-      // rates are the country tier's, its arrivals from abroad the tier's month.
-      // modules/moves.ts reads no world factor since F5 (Dec 7, 2026): a
-      // move's rate is its life stage's, the world draw retired.
-    ])
-      expect(
-        readFileSync(
-          new URL(
-            `./${file}`,
-            new URL(
-              "../../../src/core2/realistic-not-real.test.ts",
-              import.meta.url,
-            ).href,
-          ),
-          "utf8",
-        ),
-        file,
-      ).toContain("worldRateFactor(");
-  });
   it("household money: opening cash, living costs and goods, Social Security, the town bank, private schools (audit rows 14 to 18)", () => {
     // Row 14: a family's balance is the share a family at its standing
     // against this world's own average pay keeps, so the same pay stands
@@ -623,38 +587,20 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       apiB = coreAPI(b);
     // Row 26 (outlets per state) is gone: a town's outlets are made by its
     // own market (press worldOutletCounts), with no published count to differ from.
-    // Row 27: every price the market sets; what the Postal Service or a law sets stays as published.
-    const marketA: number[] = [],
-      marketB: number[] = [];
-    for (const [kind, row] of Object.entries(
-      (
-        unitPriceData as unknown as {
-          prices: Record<string, { setByLaw?: boolean }>;
-        }
-      ).prices,
-    ))
-      if (row.setByLaw) {
-        expect(unitPrice(apiA, kind), `${where} ${kind}`).toBe(
-          publishedUnitPrice(kind),
+    // Row 27: every unit price is its hours of the world's own opening pay,
+    // so two worlds price each unit in the ratio of their pay (to the cent).
+    const payA = worldOpeningScale(a.seed, a.startedAt).hourlyEarnings,
+      payB = worldOpeningScale(b.seed, b.startedAt).hourlyEarnings;
+    for (const [kind, row] of Object.entries(unitPriceData.prices)) {
+      for (const [api, pay] of [
+        [apiA, payA],
+        [apiB, payB],
+      ] as const)
+        expect(unitPrice(api, kind), `${where} price of ${kind}`).toBe(
+          Math.max(1, Math.round(row.value * pay * 100)),
         );
-        expect(unitPrice(apiB, kind), `${where} ${kind}`).toBe(
-          publishedUnitPrice(kind),
-        );
-      } else {
-        expect(
-          unitPrice(apiA, kind),
-          `${where} price of ${kind}: published`,
-        ).not.toBe(publishedUnitPrice(kind));
-        marketA.push(unitPrice(apiA, kind));
-        marketB.push(unitPrice(apiB, kind));
-      }
-    // A price rounds to the cent, so two worlds can share one small price
-    // (Branchville, Virginia, seed 709839a49d0953f4: a 16-cent mailer in both
-    // against 20 published); the market's prices differ as a whole.
-    expect(marketA.length, `${where} market prices`).toBeGreaterThan(0);
-    expect(marketA.join(), `${where} market prices: other world`).not.toBe(
-      marketB.join(),
-    );
+    }
+    expect(payA, `${where}: the two worlds' pay`).not.toBe(payB);
   });
   it("the federal debt, its holders, the payees' and charges' mixes and the states' federal stakes (audit rows 51 and 52)", () => {
     // What each holder held at the opening: its balance less what it lent since.

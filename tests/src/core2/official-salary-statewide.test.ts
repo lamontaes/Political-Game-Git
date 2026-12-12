@@ -1,11 +1,9 @@
 /**
- * A statewide post the salary table has no figure for is still paid
- * (gov-unpaid-posts-officials-no-income): the territories list no attorney
- * general, secretary of state or treasurer, so those posts, and every other
- * statewide office, take 0.8 of the governor's pay as an estimate with its
- * spread. Checked in all 56 places, then in a played world in a place and seed
- * nobody chose, where every seated official in a post the table can price has
- * a pay row.
+ * Every statewide post is paid (gov-unpaid-posts-officials-no-income): each
+ * opens at its hours of the world's own average pay, and a post with no salary
+ * row of its own (a board of education) is paid like the treasurer. Checked in
+ * all 56 places, then in a played world in a place and seed nobody chose,
+ * where every seated official has a pay row.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -24,9 +22,11 @@ import {
 import {
   OFFICIAL_PAY_MODULE_ID,
   officialSalary,
+  openingOfficialSalary,
 } from "../../../src/core2/modules/official-pay";
 import { placeStateKey } from "../../../src/core2/place-map";
 import { keepsWhy } from "../../../src/core2/why-kept";
+import { worldOpeningScale } from "../../../src/core2/world-opening-scale";
 
 const statewide = (stateKey: string, officeKind: string): OfficialRow =>
   ({
@@ -38,7 +38,10 @@ const statewide = (stateKey: string, officeKind: string): OfficialRow =>
     stateKey,
   }) as unknown as OfficialRow;
 
-it("prices every statewide post in all 56 places", () => {
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+
+it(`prices every statewide post in all 56 places, seed ${seed}`, () => {
+  const world = { seed, startedAt: gameStartDate() };
   const missing: string[] = [];
   for (const state of corePlaceStateIdentities())
     for (const officeKind of [
@@ -47,32 +50,55 @@ it("prices every statewide post in all 56 places", () => {
       "treasurer",
       "board-of-education",
     ]) {
-      const salary = officialSalary(
+      const salary = openingOfficialSalary(
         statewide(state.jurisdictionKey, officeKind),
+        world,
       );
       if (!salary || salary.annualMinor <= 0)
         missing.push(`${state.jurisdictionKey} ${officeKind}`);
       else {
         expect(salary.citation.length).toBeGreaterThan(0);
-        if (salary.tag === "ESTIMATED")
-          expect(
-            salary.spreadPct,
-            `${state.jurisdictionKey} ${officeKind}`,
-          ).toBeGreaterThan(0);
+        expect(
+          salary.spreadPct,
+          `${state.jurisdictionKey} ${officeKind}`,
+        ).toBeGreaterThan(0);
       }
     }
   expect(missing, "posts with no salary").toEqual([]);
-  const governor = officialSalary(statewide("US-MP", "governor"))!;
-  const attorneyGeneral = officialSalary(
-    statewide("US-MP", "attorney-general"),
+  // A post with no row of its own is paid like the treasurer of its place.
+  const state = corePlaceStateIdentities()[0]!.jurisdictionKey;
+  const treasurer = openingOfficialSalary(
+    statewide(state, "treasurer"),
+    world,
   )!;
-  expect(attorneyGeneral.annualMinor).toBe(
-    Math.round((governor.annualMinor / 100) * 0.8) * 100,
-  );
-  expect(attorneyGeneral.tag).toBe("ESTIMATED");
+  const board = openingOfficialSalary(
+    statewide(state, "board-of-education"),
+    world,
+  )!;
+  expect(board.annualMinor).toBe(treasurer.annualMinor);
+  expect(board.citation).toContain("paid like the treasurer");
 });
 
-const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+it(`pays an office from its own world's pay, seed ${seed}`, () => {
+  // Two worlds that ran different centuries pay the same office in the ratio
+  // of their own opening pay: no published salary is read.
+  const startedAt = gameStartDate();
+  const other = `${seed}-other`;
+  const president = {
+    id: "probe:president",
+    officeKind: "president",
+    bodyKind: "executive",
+    stateKey: "US",
+  } as unknown as OfficialRow;
+  const here = openingOfficialSalary(president, { seed, startedAt })!;
+  const there = openingOfficialSalary(president, { seed: other, startedAt })!;
+  const payRatio =
+    worldOpeningScale(seed, startedAt).hourlyEarnings /
+    worldOpeningScale(other, startedAt).hourlyEarnings;
+  expect(here.annualMinor / there.annualMinor).toBeCloseTo(payRatio, 3);
+  expect(here.citation).toContain("hours of this world's average pay");
+});
+
 const place = drawPlace(seed, "statewide-pay");
 
 it(`every seated official is priced and has a pay row in ${place.name} (${place.key}), seed ${seed}`, () => {
@@ -109,7 +135,7 @@ it(`every seated official is priced and has a pay row in ${place.name} (${place.
   );
   expect(paidFromStart.length, where).toBeGreaterThan(0);
   const unpaid = paidFromStart
-    .filter((row) => officialSalary(row) === null || !pay.get(row.id))
+    .filter((row) => officialSalary(row, api) === null || !pay.get(row.id))
     .map((row) => `${row.id} (${row.officeKind})`);
   expect(
     unpaid,

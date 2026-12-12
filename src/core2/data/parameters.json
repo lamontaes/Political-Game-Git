@@ -7372,30 +7372,6 @@
       "citation": "NCES Digest of Education Statistics Table 205.50, average tuition across years and school levels (approximate; a researcher should confirm the figures)"
     }
   },
-  "worldBaseRateMoversSpreadShare": {
-    "value": 0.08,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's leaving rates sit from the ACS 2024 mover rates, as a share: about the ACS one-year margin on state out-mover rates plus a year's change (ACS B07001, state margins 3% to 10%).",
-    "estimatedFrom": "The published table is the center; a world's factor is drawn once from its seed. Owner, Oct 27: every statistic starts realistic, not real, unless it is in law. Each published base-rate table (deaths, births, moves, chronic conditions, time use) is the center; each world scales the whole table once by its own factor, drawn from its seed at Start (seeded generation of the starting world). The rate still checks totals and never picks one actor's outcome (no dice).",
-    "spread": {
-      "low": 0.04,
-      "high": 0.15,
-      "unit": "share of the published rate",
-      "citation": "data/research/migration/mover-rates-acs-2024.json."
-    }
-  },
-  "campaignWorldUnitPriceSpreadShare": {
-    "value": 0.3,
-    "tag": "ESTIMATED",
-    "citation": "How far a world's price for a printed mailer or an evening's hall sits from the published middle price, as a share of that price (data/research/campaign-reality/campaign-unit-prices.json: halls rent for $150 to $500 an evening, postcards print at $0.10 to $0.30 a piece). Postage and filing fees are set by the Postal Service and by law and are never drawn.",
-    "estimatedFrom": "Owner, Oct 27: real data calibrates, every start differs (realistic, not real). The published figure is the center; a world's offset is drawn once from its seed at Start, its size between worldDrawOffsetFloorShare of this spread and the whole spread, so no world copies the published figure.",
-    "spread": {
-      "low": 0.15,
-      "high": 0.55,
-      "unit": "share of the unit price",
-      "citation": "Half the published price range over its midpoint: $150 to $500 is 0.58 of $300; $0.10 to $0.30 is 0.5 of $0.20 (campaign-unit-prices.json derivations)."
-    }
-  },
   "townJobsOldestHireAge": {
     "value": 66,
     "tag": "TUNABLE",

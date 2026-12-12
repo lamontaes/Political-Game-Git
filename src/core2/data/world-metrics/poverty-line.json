@@ -1,0 +1,127 @@
+{
+  "povertyFoodMultiple": {
+    "value": 3,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "The official poverty line's method: a household's line is three times what it costs to feed it, from the 1955 food survey's finding that families spent about a third of their after-tax income on food (Gordon M. Fisher, 'The Development and History of the Poverty Thresholds', Social Security Bulletin 55(4), 1992, https://www.ssa.gov/policy/docs/ssb/v55n4/v55n4p3.pdf). Here the food is a one-person household's year of food (src/core2/data/living-costs/basket.json, food, one person) turned into hours of this world's own pay on its first day (povertyPayHoursPerPricePoint). Check, not a value the game plays: at the survey year's pay the line is 16,932 dollars against the Census Bureau's 16,320 for one person under 65 in 2024.",
+    "spread": {
+      "low": 2.7,
+      "high": 3.3,
+      "unit": "times a year's food",
+      "citation": "Fisher (1992) gives the multiplier of three; the spread covers a one-person line from about 0.9 to 1.1 times the Census Bureau's 2024 line at the same price index."
+    }
+  },
+  "povertyPayHoursPerPricePoint": {
+    "value": 8.9412,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How many hours of the nation's average pay one point of the price index cost when the basket's spending was measured: the bridge that turns the basket's food (in points of the price index) into hours of this world's own pay, so the poverty line follows this world's pay on its first day and its prices after. A relationship between prices and pay, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the survey year's midpoint, the month the basket's points were measured against: the CPI-U for July 2024 (313.569, BLS series CUUR0000SA0) over average hourly earnings of all private employees that month (35.07 dollars, BLS series CES0500000003). The game carries the ratio only (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+  },
+  "povertySizeRatio2": {
+    "value": 1.2871,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher a two-person household's line is than one person's: a shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for this size over the line for one person under 65; the game carries the ratio only (owner, Dec 7, 2026: \"Real data was only calibration for the math and relationships, never a value the game plays\")."
+  },
+  "povertySizeRatio3": {
+    "value": 1.5035,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher a three-person household's line is than one person's: a shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for this size over the line for one person under 65; the game carries the ratio only."
+  },
+  "povertySizeRatio4": {
+    "value": 1.9825,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher a four-person household's line is than one person's: a shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for this size over the line for one person under 65; the game carries the ratio only."
+  },
+  "povertySizeRatio5": {
+    "value": 2.3909,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher a five-person household's line is than one person's: a shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for this size over the line for one person under 65; the game carries the ratio only."
+  },
+  "povertySizeRatio6": {
+    "value": 2.7499,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher a six-person household's line is than one person's: a shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for this size over the line for one person under 65; the game carries the ratio only."
+  },
+  "povertySizeRatio7": {
+    "value": 3.1641,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher a seven-person household's line is than one person's: a shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for this size over the line for one person under 65; the game carries the ratio only."
+  },
+  "povertySizeRatio8": {
+    "value": 3.5388,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher an eight-person household's line is than one person's: a shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for this size over the line for one person under 65; the game carries the ratio only."
+  },
+  "povertySizeRatio9": {
+    "value": 4.2569,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much higher the line of a household of nine or more people is than one person's: a shape, never a dollar figure. Larger households read this ratio, as the Census Bureau's last row covers nine or more.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx), the line with no children for nine or more people over the line for one person under 65; the game carries the ratio only."
+  },
+  "povertyLargestSize": {
+    "value": 9,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "The largest household size the line's shape distinguishes: the Census Bureau's thresholds put nine or more people in one row (Poverty Thresholds by Size of Family and Number of Related Children Under 18 Years)."
+  },
+  "povertyRatioPerChild": {
+    "value": 0.9855,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How a household's line moves for each member under 18 against an adult in the same place: each child multiplies it by this, so a household of the same size with more children has a slightly lower line. A shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx): the least-squares per-child factor across every size from two to nine or more, each row's line with k children over its line with none.",
+    "spread": {
+      "low": 0.98,
+      "high": 1,
+      "unit": "times the line per child",
+      "citation": "The plain mean of the same ratios is 0.9942; the least-squares fit weights the large families."
+    }
+  },
+  "povertyElderRatio": {
+    "value": 0.912,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much lower the line of a one- or two-person household with no child is when its eldest member is 65 or older: the official measure's separate line for older householders. A shape, never a dollar figure.",
+    "estimatedFrom": "Computed once offline from the Census Bureau's poverty thresholds for 2024 (thresh24.xlsx): the mean of the one-person ratio (0.9219) and the two-person, no-child ratio (0.9026) of the 65-and-older line over the under-65 line.",
+    "spread": {
+      "low": 0.9,
+      "high": 0.925,
+      "unit": "times the line",
+      "citation": "The two ratios the mean is taken from."
+    }
+  },
+  "povertyElderMaxSize": {
+    "value": 2,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "The official measure gives an older householder a separate line only in one- and two-person households (Census Bureau, Poverty Thresholds by Size of Family and Number of Related Children Under 18 Years)."
+  },
+  "povertyAdultAgeFrom": {
+    "value": 18,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "A household member under this age counts as a child for the line: the official measure counts related children under 18 (Census Bureau, Poverty Thresholds by Size of Family and Number of Related Children Under 18 Years)."
+  },
+  "povertyElderAgeFrom": {
+    "value": 65,
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "The age from which a householder takes the older line: the official measure's 65 and older (Census Bureau, Poverty Thresholds by Size of Family and Number of Related Children Under 18 Years)."
+  }
+}

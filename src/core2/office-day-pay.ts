@@ -1,32 +1,19 @@
 /**
  * What a local seat pays and how many hours it takes (office play,
- * OFFICE-LOCAL). A place's own charter or ordinance is used where one is
- * read; every other seat starts from its band's estimate for the body's
- * size (`data/research/local-government/local-office-pay-2026.json`), moved
- * within the band's recorded spread once per world (the estimate rule: a
- * visible value starts from the real average with a per-world spread). The
- * same seat in the same world always pays the same.
+ * OFFICE-LOCAL). A place's own pay ordinance is used where a body has enacted
+ * one; every other seat is paid from the world's own economy (owner, Dec 7,
+ * 2026: "Every number comes from the world's own simulation"): the hours the
+ * seat takes, which rise with the people it serves, times what an hour of that
+ * work pays against this world's average hourly pay on its first day. The
+ * strengths are relationships fitted once to published local pay; each seat
+ * sits at one fixed position in its place's spread, so the same seat in the
+ * same world always pays the same.
  */
-import research from "../../data/research/local-government/local-office-pay-2026.json" with { type: "json" };
 import { stableHash } from "./kernel/ids";
 import { officeDayParameter } from "./office-day-calendar";
+import { dollarsOfPayHours } from "./world-opening-scale";
 
-interface Estimate {
-  readonly value: number;
-  readonly tag: string;
-  readonly low: number;
-  readonly high: number;
-  readonly from: string;
-}
-type ByBand = Readonly<Record<string, Estimate>>;
-const RESEARCH = research as unknown as {
-  bands: readonly { id: string; minPopulation: number }[];
-  annualPayUsd: Readonly<Record<string, ByBand>>;
-  weeklyHours: Readonly<Record<string, ByBand>>;
-  mayorFullTime: Readonly<Record<string, boolean>>;
-};
-
-/** The research row each local office kind is paid by. */
+/** The pay row each local office kind is paid by. */
 const PAY_ROWS: Readonly<Record<string, string>> = {
   council: "council-member",
   "township-board": "council-member",
@@ -35,6 +22,15 @@ const PAY_ROWS: Readonly<Record<string, string>> = {
   // A county's elected executive is its mayor: paid like a mayor of its size.
   "county-executive": "mayor",
 };
+/** Each pay row's parameters' prefix in the office day's parameter table. */
+const PREFIX: Readonly<Record<string, string>> = {
+  "council-member": "councilSeat",
+  mayor: "mayorSeat",
+  "county-commissioner": "countySeat",
+};
+/** The place size each row's line is stated at. */
+const REFERENCE_PEOPLE = 10_000;
+const WEEKS_A_YEAR = 52;
 
 /** The law series a town or county sets a local seat's yearly pay by, in dollars (its pay ordinance), by the seat's pay row. */
 export const localSeatPaySeries = (row: string) => `local-official-pay:${row}`;
@@ -57,44 +53,52 @@ export interface SeatPay {
   readonly citation: string;
 }
 
-/** Where `key` falls in the spread: low at 0, the band's value at 0.5, high at 1. */
-function within(estimate: Estimate, position: number): number {
-  return position < 0.5
-    ? estimate.low + (estimate.value - estimate.low) * (position / 0.5)
-    : estimate.value +
-        (estimate.high - estimate.value) * ((position - 0.5) / 0.5);
-}
-
-/** A local seat's pay and hours, or null for an office this table does not pay. */
+/** A local seat's pay and hours from the world's own pay, or null for an office no pay row covers. */
 export function seatPay(input: {
   readonly officeKind: string;
   readonly officeId: string;
   readonly population: number;
   readonly worldSeed: string;
+  /** The world's first day: its pay is the opening month's. */
+  readonly startedAt: string;
 }): SeatPay | null {
   const row = PAY_ROWS[input.officeKind];
   if (!row) return null;
-  const band = [...RESEARCH.bands]
-    .reverse()
-    .find((b) => input.population >= b.minPopulation)!;
-  const pay = RESEARCH.annualPayUsd[row]?.[band.id];
-  const hours = RESEARCH.weeklyHours[row]?.[band.id];
-  if (!pay || !hours) return null;
-  // One position per seat and world: the place's estimate, not a draw for any person.
+  const p = (name: string) => officeDayParameter(`${PREFIX[row]}${name}`);
+  const size = Math.max(input.population, 1) / REFERENCE_PEOPLE;
+  // One position per seat and world, from -0.5 to 0.5: the place's own pay, not a draw for any person.
   const position =
     parseInt(
       stableHash(`${input.worldSeed}|${input.officeId}|pay`).slice(0, 8),
       16,
-    ) / 0x1_0000_0000;
-  const dollars = Math.round(within(pay, position));
-  const weeklyHours = Math.round(within(hours, position));
-  const fullTime =
-    weeklyHours >= officeDayParameter("fullTimeWeeklyHours") ||
-    (row === "mayor" && RESEARCH.mayorFullTime[band.id] === true);
+    ) /
+      0x1_0000_0000 -
+    0.5;
+  const weeklyHours = Math.max(
+    1,
+    Math.round(
+      p("WeeklyHoursAtTenThousand") *
+        size ** p("HoursPopulationElasticity") *
+        (1 + 2 * position * officeDayParameter("localSeatHoursSpreadShare")),
+    ),
+  );
+  const payShare = Math.max(
+    0,
+    p("PayShareAtTenThousand") *
+      size ** p("PayPopulationElasticity") *
+      (1 + 2 * position * officeDayParameter("localSeatPaySpreadShare")),
+  );
+  const dollars = Math.round(
+    dollarsOfPayHours(
+      weeklyHours * WEEKS_A_YEAR * payShare,
+      input.worldSeed,
+      input.startedAt,
+    ),
+  );
   return {
     annualMinor: dollars * 100,
     weeklyHours,
-    fullTime,
-    citation: `${row}, ${input.population} people (band ${band.id}): $${dollars} a year and ${weeklyHours} hours a week, within the band's spread $${pay.low} to $${pay.high} (${pay.tag}; local-office-pay-2026.json: ${pay.from})`,
+    fullTime: weeklyHours >= officeDayParameter("fullTimeWeeklyHours"),
+    citation: `${row}, ${input.population} people: ${weeklyHours} hours a week at ${Math.round(payShare * 100)} percent of this world's average hourly pay, $${dollars} a year (office-day parameters ${PREFIX[row]}*)`,
   };
 }

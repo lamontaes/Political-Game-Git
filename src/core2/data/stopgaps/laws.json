@@ -124,12 +124,12 @@
     "id": "SG-LAWS-official-salary-opening-table",
     "kind": "approximation",
     "file": "src/core2/modules/official-pay.ts",
-    "line": 152,
-    "whatItFakes": "An office no pay act in the world has set yet is paid the 2026 salary table's figure (official-salaries-2026.json), a real statute or commission figure, as the law in force on day one.",
+    "line": 186,
+    "whatItFakes": "An office no pay act in the world has set yet is paid its opening salary: its hours of the world's own average pay at the opening (data/offices/salary.json, a relationship calibrated on 2026 salaries), a state office at its place's fixed position in the spread across places, rather than pay a body of the world's own history enacted.",
     "why": "The world's own pay acts come from its history: the bodies History seats from 1925 enact them (History's plan, pull request 5 of 6), and that history is not built yet. Every act a body passes in play is read first.",
     "addedBy": "claude/pins-16-amounts-read-the-law",
     "addedAt": "2026-11-17",
-    "replacement": "History's laws from 1925 leave an official-salary:<office> law row in force for every office on day one; officialSalary then reads only the law, and the table and this stopgap are deleted."
+    "replacement": "History's laws from 1925 leave an official-salary:<office> law row in force for every office on day one; officialSalary then reads only the law, and the opening hours and this stopgap are deleted."
   },
   {
     "id": "SG-LAWS-teacher-floor-opening-amount",
@@ -168,12 +168,12 @@
     "id": "SG-LAWS-local-seat-pay-opening-band",
     "kind": "approximation",
     "file": "src/core2/modules/office-day.ts",
-    "line": 1786,
-    "whatItFakes": "A local seat no pay ordinance in the world has set is paid its band's estimate for the body's population (local-office-pay-2026.json), a real survey average moved within its spread, not pay the town or county chose. A full-time seat paid through payroll keeps the pay it was seated at until its next term.",
+    "line": 1862,
+    "whatItFakes": "A local seat no pay ordinance in the world has set is paid from the world's own pay: the hours the seat takes for its body's population times its pay per hour against the world's average (office-day parameters, a relationship calibrated on published local pay), at the seat's fixed position in the spread, not pay the town or county chose. A full-time seat paid through payroll keeps the pay it was seated at until its next term.",
     "why": "The world's own ordinances come from its history: History's bodies enact the laws from 1925 (pull request 5 of 6), which is not built yet. An ordinance a body enacts in play (local-official-pay:<row> at the town's or county's level) is read first, at seating and at every stipend payday.",
     "addedBy": "claude/pins-16-amounts-read-the-law",
     "addedAt": "2026-11-17",
-    "replacement": "Every local seat's pay ordinance in force on day one comes from History's century; seatPay's band and this stopgap are deleted, and a full-time seat's payroll wage follows the ordinance too."
+    "replacement": "Every local seat's pay ordinance in force on day one comes from History's century; seatPay's size line and this stopgap are deleted, and a full-time seat's payroll wage follows the ordinance too."
   },
   {
     "id": "SG-LAWS-unemployment-program-terms",

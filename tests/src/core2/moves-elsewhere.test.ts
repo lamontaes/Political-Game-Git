@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
-import rates from "../../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import {
   departuresSeen,
@@ -10,19 +9,17 @@ import {
   watchDepartures,
 } from "../../../src/core2/modules/moves";
 import { townPlaceOf } from "../../../src/core2/modules/residents";
-import { coreStateKeyOfJurisdictionId } from "../../../src/core2/place-lookup";
-import { corePlaceByJurisdictionId } from "../../../src/core2/place-lookup";
+import { movingRateAt } from "../../../src/core2/world-base-rates";
 import { drawPlace } from "../../golden-path/place";
 import { generatedOpening } from "../../../src/core2/generated-world";
 import { registerModule } from "../../../src/core2/state";
-import type { EntityId } from "../../../src/core2/kernel/brands";
 import type { CoreEventInput } from "../../../src/core2/types";
 
 // Every life is simulated (owner, Nov 1, 2026: "EVERY. LIFE. IS. SIMULATED.
 // ... THIS IS LOW INTENSITY STUFF."). The relatives every resident has
 // outside the town (the inactive tier, kept minimal until met) move through
 // the same moves engine as the town's people: the same monthly pull at their
-// stage of life and their state's ACS rate, weighed by the same chooser, to a
+// stage of life and the world's own rate for their age, weighed by the same chooser, to a
 // relative's place, a county's most common destination or a new home in their
 // state. A move is the same dated record, witnessed by their relatives in
 // town, and moves no money. A place drawn from all 56, every household with
@@ -45,25 +42,9 @@ registerModule(core, {
 });
 const town = townPlaceOf(core);
 const opening = makeIsoDate(input.startedAt);
-const RATES = rates as unknown as {
-  ageBands: string[];
-  national: { departurePerYearByAge: Record<string, number> };
-  places: Record<string, { departurePerYearByAge: Record<string, number> }>;
-};
-const rateFor = (placeId: string, birthDate: string) => {
-  const age = ageOnDate(makeIsoDate(birthDate), opening);
-  const band = RATES.ageBands.find((row) => {
-    const [low, high] = row.replace("+", "-").split("-");
-    return age >= Number(low) && (!high || age <= Number(high));
-  });
-  const state =
-    corePlaceByJurisdictionId(placeId as EntityId)?.stateJurisdictionKey ??
-    coreStateKeyOfJurisdictionId(placeId);
-  return band
-    ? ((state ? RATES.places[state] : undefined) ?? RATES.national)
-        .departurePerYearByAge[band]!
-    : 0;
-};
+/** The world's own yearly rate of leaving the county at a person's age (world-base-rates.ts). */
+const rateFor = (birthDate: string) =>
+  movingRateAt("leaving", ageOnDate(makeIsoDate(birthDate), opening));
 const elsewhere = [...core.people.values()].filter((row) =>
   livesElsewhere(core, row),
 );
@@ -76,11 +57,11 @@ const cash = () =>
   );
 const openingCash = cash();
 const MONTHS = 6;
-// Adults (of age where they live) living elsewhere, at their ACS rate.
+// Adults (of age where they live) living elsewhere, at the world's rate for their age.
 const expected =
   (elsewhere
     .filter((row) => ageOnDate(makeIsoDate(row.birthDate), opening) >= 18)
-    .reduce((sum, row) => sum + rateFor(row.placeId, row.birthDate), 0) *
+    .reduce((sum, row) => sum + rateFor(row.birthDate), 0) *
     MONTHS) /
   12;
 const end = new Date(`${input.startedAt}T00:00:00Z`);
@@ -97,7 +78,7 @@ describe(`lives elsewhere over half a year in ${input.placeMetadata?.placeName} 
     for (const row of elsewhere) expect(row.placeId).not.toBe(town);
   });
 
-  it("moves relatives living elsewhere at about the rate people their age in their state leave a county", () => {
+  it("moves relatives living elsewhere at about the world's own rate for people their age leaving a county", () => {
     // Three standard deviations of a count with this mean, as for the
     // town's departures (tests/src/core2/moves.test.ts).
     const movers = moves

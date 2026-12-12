@@ -11,10 +11,10 @@ import { worldWith, type PlayedWorld } from "../../support/world-with";
 import { coreAPI } from "../../../src/core2/state";
 import {
   adAudience,
+  adMinorPerContact,
   adTimeForSale,
   buyAdTime,
 } from "../../../src/core2/modules/campaigns";
-import { campaignParameter } from "../../../src/core2/campaign-data";
 import {
   countedFollowers,
   followersOf,
@@ -95,9 +95,7 @@ describe(`ad time (${place.name}, seed ${seed})`, () => {
     // A buy is sized in contacts, so a town's small outlet is not reached
     // whole by a fixed small sum: price the buys by the followers.
     const priced = (contacts: number) =>
-      Math.ceil(
-        (contacts * 1000) / campaignParameter("adContactsPerThousandMinor"),
-      );
+      Math.ceil(contacts * adMinorPerContact(api));
     const total = full + counted;
     // A buy that covers every follower reaches every follower of both tiers.
     const everyone = adAudience(api, priced(total))!;

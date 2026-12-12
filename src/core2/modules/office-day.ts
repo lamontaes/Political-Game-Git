@@ -1932,6 +1932,7 @@ export function reviewOfficeJobs(api: CoreAPI): void {
       officeId: office.id,
       population: bodyPopulation(api, office.kind, countyGeoid),
       worldSeed: seed,
+      startedAt: api.state.startedAt,
     });
     if (!band) continue;
     // The seat's pay ordinance in force, where the body has enacted one.
@@ -2009,7 +2010,8 @@ function payStipends(api: CoreAPI): void {
           tag: "ESTIMATED",
           asOf: today,
           citation: `${days} days as ${row.title}. ${row.citation}`,
-          estimatedFrom: "local-office-pay-2026.json",
+          estimatedFrom:
+            "The seat's hours and the world's own average pay (office-day-pay.ts).",
         },
         jobId: `office:${row.seatId}`,
         fromAt: row.paidFrom,
