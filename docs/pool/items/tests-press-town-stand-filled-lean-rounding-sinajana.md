@@ -5,9 +5,9 @@ area: people
 kind: bug
 priority: 3
 size: S
-status: open
+status: claimed
 standard: 2
-claimed-by:
+claimed-by: claude/press-stand-filled-lean
 pr:
 after:
 blocked-on:
@@ -16,6 +16,7 @@ lead: views
 model: sonnet
 effort: medium
 source: views thread, Nov 14 (seen while gating #9224)
+claimed-at: 2026-12-12T06:35:45.551Z
 ---
 
 **What.** `tests/src/core2/press-town-stand.test.ts` is red at Sinajana, Guam, with the seed below. It expects a counted adult filled in to keep exactly the lean they were counted with, and their lean comes out a few trillionths different. The player would not see a difference that small; it means the two tiers compute the same lean by two routes, where the one-model rule says one. Guards: the town-stand read the paper prints.
