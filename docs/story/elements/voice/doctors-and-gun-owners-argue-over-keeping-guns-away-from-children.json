@@ -1,0 +1,38 @@
+{
+  "id": "doctors-and-gun-owners-argue-over-keeping-guns-away-from-children",
+  "kind": "voice",
+  "summary": "Supporters of a law requiring guns to be kept away from children say it takes a child only moments to find an unlocked gun, that holding adults responsible makes safe storage the norm the way car seats became the norm, and that the law targets storage, not ownership; opponents say a locked gun can't protect a family during a break-in, that most owners already store guns safely, that the law punishes grieving families after the fact, and that teaching safety works better.",
+  "realLife": "At a Georgia House subcommittee hearing on a gun storage bill, the sponsor, a physician, compared it to car seat laws and a pediatric urgent care doctor said it takes only moments for a young child to find an unlocked gun in a drawer, while a gun rights group's political director said a lock could cost critical time during a home invasion (Georgia Public Broadcasting, Mar 17, 2023). At a Minnesota House hearing on a safe storage bill, the sponsor said it targets storage, not gun ownership, while a Republican lawmaker said the committee should go after criminals and gun groups called the bill well-meant but ineffective (Minnesota House Session Daily, 2024).",
+  "sources": [
+    "Georgia Public Broadcasting, on a Georgia House subcommittee hearing on a firearm storage bill (Mar 17, 2023)",
+    "Minnesota House Session Daily, on a joint House hearing on HF4300, a safe storage bill (2024)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against a law that holds adults responsible for keeping guns away from children, in a State of the State, an inaugural or a stump speech; where the law is already in force, the stand is to keep it or repeal it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.child-access-prevention"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a gun locked in a safe can't protect a family when someone breaks in at night.",
+      "pulledBy": "stance-against on child-access-prevention",
+      "writesBack": "Voters weigh a family's defense against a child finding a gun."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a lock or a safe takes nothing away from a gun owner and protects children.",
+      "pulledBy": "stance-for on child-access-prevention",
+      "writesBack": "Voters weigh what a lock costs against what it prevents."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.child-access-prevention"
+  ]
+}

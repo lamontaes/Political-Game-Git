@@ -1,0 +1,37 @@
+{
+  "id": "prosecutors-and-gun-owners-argue-over-the-duty-to-retreat",
+  "kind": "voice",
+  "summary": "Supporters of removing the duty to retreat say a person attacked anywhere they have a right to be shouldn't have to turn their back on the attacker, and that the law should side with the person attacked instead of second-guessing them; opponents say the law should ask people to walk away when they safely can, that the change means more arguments end with a gun, and that prosecutors lose the question of whether a shooting could have been avoided.",
+  "realLife": "At the first Ohio Senate committee hearing on removing the duty to retreat, the sponsor said a person facing a deadly attack keeps the same self-defense rules but would not also have to run away, while opponents said the bill could raise gun deaths and discourage people from calming things down (Ideastream Public Media, Nov 20, 2019).",
+  "sources": [
+    "Ideastream Public Media, on the first Ohio Senate committee hearing on a stand-your-ground bill (Nov 20, 2019)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against removing the duty to retreat before using force outside the home, in a State of the State, an inaugural or a stump speech; where there is already no duty to retreat, the stand is to keep it that way or bring the duty in.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.stand-your-ground"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says that when a person can safely walk away, the law should ask them to.",
+      "pulledBy": "stance-against on stand-your-ground",
+      "writesBack": "Voters weigh walking away against standing one's ground."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that nobody facing an attacker should have to measure whether they could have run.",
+      "pulledBy": "stance-for on stand-your-ground",
+      "writesBack": "Voters weigh how the law judges a moment of danger."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.stand-your-ground"
+  ]
+}
