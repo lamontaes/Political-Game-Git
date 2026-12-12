@@ -224,7 +224,7 @@
     "id": "SG-HIST-century-parties",
     "kind": "partial-model",
     "file": "src/core2/electorate-century.ts",
-    "whatItFakes": "Every century race is between the two national parties of the party-sides data; no party is founded, split, merged or renamed. A legislature most of whose published members belong to no national side (Nebraska's and American Samoa's, elected without party labels; the Northern Marianas' House, most of whose members are independents) is not counted by the century and keeps what play reads. Puerto Rico's chambers are counted under its own parties' labels for each side.",
+    "whatItFakes": "Every century race is between the two national parties of the party-sides data; no party is founded, split, merged or renamed. A chamber or office whose ballot carries no party labels (data/research/offices/seats-and-ballots.json: Nebraska's and American Samoa's legislatures, about a dozen statewide offices) is not counted by the century; its holder sits with no party. A place's own affiliate of a side (Minnesota's Democratic-Farmer-Labor, Puerto Rico's two status parties) labels that side in its chambers.",
     "why": "Party evolution is the History lane's PR 7, after Congress and the states, because a party's stances come from its coalition's people.",
     "addedBy": "History lane (claude/history-congress)",
     "addedAt": "2026-11-17",

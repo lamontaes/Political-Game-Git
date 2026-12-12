@@ -3444,8 +3444,8 @@ export function bodyOf(
 }
 
 /**
- * Every member of Congress, seat by seat with the party that holds it (public
- * roster), each a person (OPUS-OFFICIALS): the town's state's members hold
+ * Every member of Congress, seat by seat with the party that holds it (the
+ * century's roster since 1925), each a person (OPUS-OFFICIALS): the town's state's members hold
  * terms in the offices module; every other seat's holder is an official
  * seated at the opening, or, once a race elsewhere changes the seat's party,
  * the winner, seated as a person the first time the seat is read.

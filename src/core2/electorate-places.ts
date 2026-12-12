@@ -25,7 +25,6 @@ import { stateTownsSummary, townCentury } from "./town-century";
 import calibration from "../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
 import delegates from "../../data/research/elections/house-delegates-2024.json" with { type: "json" };
 import { nationalParty, partySide } from "./appointments";
-import partyCounts from "../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
 import { campaignParameter } from "./campaign-data";
 import {
   LEGISLATIVE_RESULTS_CITATION,
@@ -34,6 +33,7 @@ import {
 } from "./legislative-district-results";
 import { parameter } from "./parameters";
 import { corePlaceByKey, corePlaceStateIdentities } from "./place-lookup";
+import { districtIdentityCatalog } from "../districts/catalog";
 import { placeCountyPopulationShares, placeStateKey } from "./place-map";
 import { lazyValue, readJsonData } from "./reference/lazy-data";
 import { worldOffsetUnit } from "./world-draw";
@@ -668,9 +668,8 @@ export function countyPlaceOfWorld(world: {
  * as the town's voters do: the right party takes the seats in the proportion
  * the lean says, rounded to whole seats, so the mix slides with the lean and no
  * seat flips at a line. Which seat each party holds is a seeded order of the
- * seats (who exists, not what anyone decides). The roster's own names for the
- * two sides, as `heldInWorld` names them. Null for every seat where no lean is
- * known.
+ * seats (who exists, not what anyone decides), each under its side's national
+ * party. Null for every seat where no lean is known.
  */
 export function townBodyParties(
   seed: string,
@@ -687,7 +686,7 @@ export function townBodyParties(
     .sort((x, y) => x.key - y.key || x.index - y.index);
   const parties: (string | null)[] = seatIds.map(() => null);
   order.forEach(({ index }, rank) => {
-    parties[index] = rosterLabel(rank < right ? 1 : -1);
+    parties[index] = nationalParty(rank < right ? 1 : -1);
   });
   return parties;
 }
@@ -710,283 +709,73 @@ export function townRightShare(input: {
   return county?.rightShare ?? stateRightShare(usps, input.seed);
 }
 
-/** A state's 2024 Republican two-party share for president, as published. */
-function publishedStateRight(usps: string): number | null {
-  const state = CAL.presidentialByState.find((s) => s.stateUsps === usps);
-  const dem = state?.totalsByParty.democratic ?? 0,
-    rep = state?.totalsByParty.republican ?? 0;
-  return dem > 0 && rep > 0 ? rep / (dem + rep) : null;
+/** The places that send members to Congress (the states, the District and the territories), in key order. */
+export function congressStateKeys(): readonly string[] {
+  return corePlaceStateIdentities()
+    .map((row) => row.jurisdictionKey)
+    .sort();
 }
 
-/** A U.S. House district's 2024 Republican two-party share, where both parties contested it. */
-function publishedHouseRight(usps: string, code: string): number | null {
-  const row = CAL.house.find(
-    (h) => h.stateUsps === usps && h.districtCode === code,
-  );
-  const dem = row?.candidateTotalsByParty.democratic ?? 0,
-    rep = row?.candidateTotalsByParty.republican ?? 0;
-  return dem > 0 && rep > 0 ? rep / (dem + rep) : null;
-}
-
-/** A state legislative district's 2024 Republican two-party share, where both parties contested it. */
-function publishedDistrictRight(
-  usps: string,
-  chamber: "upper" | "lower" | "unicameral",
-  district: string,
-): number | null {
-  const own =
-    legislativeDistrictResult(usps, chamber, district) ??
-    legislativeDistrictResult(usps, chamber, district.padStart(3, "0"));
-  return own ? own.republican / (own.republican + own.democratic) : null;
-}
-
+const seatKeys = new Map<string, readonly string[]>();
 /**
- * Who holds a seat when this world starts (realistic, not real; owner, Oct
- * 27): the real holder, unless the world's swing carried the seat's 2024
- * share across even against the holder's party, when the other party holds
- * it. A seat with no contested 2024 result on record keeps its holder (an
- * uncontested seat was safe, and so is a chamber that did not vote in 2024).
- * Generation of who holds what at the
- * start, read from the seat's own vote, never a roll.
+ * A place's House seats keyed by district number ("0" for an at-large seat or a delegate), from
+ * the Census's congressional districts: which seats exist, never who holds them.
  */
-function heldInWorld(
-  seed: string,
-  usps: string,
-  published: number | null,
-  party: string | null,
-): string | null {
-  if (published === null || !party) return party;
-  const side = partySide(party);
-  const world = published + worldSwing(seed, usps);
-  const even = parameter("half");
-  if (side > 0 && published >= even && world < even) return rosterLabel(-side);
-  if (side < 0 && published < even && world >= even) return rosterLabel(-side);
-  return party;
-}
-
-/**
- * The name the published roster gives a side's national party (its most
- * common label for that side), so a seat that changes hands is counted under
- * the roster's own name for the party; the national party where the roster
- * has none.
- */
-export function rosterLabel(side: number): string {
-  if (!rosterLabels) {
-    const counts = new Map<string, number>();
-    const add = (label: string, n: number) =>
-      counts.set(label, (counts.get(label) ?? 0) + n);
-    for (const chambers of Object.values(ROSTER.places))
-      for (const chamber of Object.values(chambers))
-        for (const [label, n] of Object.entries(chamber.parties)) add(label, n);
-    for (const seats of Object.values(ROSTER.congress))
-      for (const holders of Object.values(seats))
-        for (const label of holders) add(label, 1);
-    rosterLabels = new Map();
-    for (const [label] of [...counts].sort(
-      (x, y) => y[1] - x[1] || x[0].localeCompare(y[0]),
-    )) {
-      const own = partySide(label);
-      if (own && !rosterLabels.has(own)) rosterLabels.set(own, label);
-    }
+export function congressSeatKeys(stateKey: string): readonly string[] {
+  const known = seatKeys.get(stateKey);
+  if (known) return known;
+  const usps = stateKey.slice(3);
+  const keys = new Set<string>();
+  for (const d of districtIdentityCatalog()) {
+    if (d.chamber !== "congressional" || d.stateUsps !== usps) continue;
+    if (d.isUnassignedResidual) continue;
+    const code = Number(d.districtCode);
+    if (!Number.isFinite(code)) continue;
+    // The Census codes an at-large seat 00 and a delegate 98.
+    keys.add(code === 0 || code === 98 ? "0" : String(code));
   }
-  return rosterLabels.get(Math.sign(side)) ?? nationalParty(side);
-}
-let rosterLabels: Map<number, string> | undefined;
-
-/** The party holding a seat when this world starts, by the seat's office and its own 2024 vote. */
-export function worldSeatParty(
-  seed: string,
-  office: {
-    readonly kind: string;
-    readonly level: string;
-    readonly jurisdiction: string;
-  },
-  seat: { readonly id: string; readonly party: string | null },
-): string | null {
-  if (!office.jurisdiction.startsWith("US-")) return seat.party;
-  const usps = office.jurisdiction.slice(3);
-  const parts = legislativeSeatParts(seat.id);
-  if (parts)
-    return heldInWorld(
-      seed,
-      usps,
-      publishedDistrictRight(parts.usps, parts.chamber, parts.district),
-      seat.party,
-    );
-  if (office.kind.startsWith("us-house")) {
-    const code = seat.id.split(":").at(-1) ?? "";
-    return heldInWorld(
-      seed,
-      usps,
-      publishedHouseRight(
-        usps,
-        /^\d+$/.test(code) ? code.padStart(2, "0") : "00",
-      ),
-      seat.party,
-    );
-  }
-  if (office.kind === "us-senate" || office.level === "state")
-    return heldInWorld(seed, usps, publishedStateRight(usps), seat.party);
-  return seat.party;
+  // A territory the Census draws no district for elects its delegate at large.
+  if (!keys.size) keys.add("0");
+  const list = [...keys].sort((a, b) => Number(a) - Number(b));
+  seatKeys.set(stateKey, list);
+  return list;
 }
 
-type RosterChamber = {
-  readonly members: number;
-  readonly parties: Readonly<Record<string, number>>;
-  readonly seatParties?: Readonly<Record<string, readonly string[]>>;
-};
-/** The roster of who holds the legislatures and Congress (the published one, read only here). */
-const ROSTER = partyCounts as unknown as {
+/** Who holds the legislatures and Congress in a world: each chamber's members by party, each seat in Congress by holder's party. */
+export interface WorldRoster {
   readonly places: Readonly<
-    Record<string, Readonly<Record<string, RosterChamber>>>
+    Record<
+      string,
+      Readonly<
+        Record<
+          string,
+          {
+            readonly members: number;
+            readonly parties: Readonly<Record<string, number>>;
+          }
+        >
+      >
+    >
   >;
   readonly congress: Readonly<
     Record<string, Readonly<Record<string, readonly string[]>>>
   >;
-};
-const rosters = new Map<string, typeof ROSTER>();
+}
+const rosters = new Map<string, WorldRoster>();
 
 /**
- * A state's Senate seats as the published roster holds them, seat by seat:
- * which seat is which (its class pairs with it by this party), never who holds
- * it in a world (`worldRoster`).
+ * This world's roster of the legislatures and Congress, as its century from 1925 left them on
+ * day one (electorate-century.ts): the chambers it elects on party ballots and every seat in
+ * Congress. A chamber elected without party labels has no party count. Built once per world.
  */
-export function publishedSenateSeats(stateKey: string): readonly string[] {
-  return ROSTER.congress[stateKey]?.senate ?? [];
-}
-
-/** The places that send members to Congress (the states, the District and the territories), in key order. */
-export function congressStateKeys(): readonly string[] {
-  return Object.keys(ROSTER.congress).sort();
-}
-
-/**
- * A place's House seats as the roster keys them (the district number, "0" for an at-large seat or
- * a delegate): the roster's seats and any district the 2024 results hold that the roster leaves
- * vacant. Which seats exist, never who holds them.
- */
-export function congressSeatKeys(stateKey: string): readonly string[] {
-  const usps = stateKey.slice(3);
-  const keys = new Set(
-    Object.keys(ROSTER.congress[stateKey] ?? {}).filter((k) => k !== "senate"),
-  );
-  for (const row of CAL.house)
-    if (row.stateUsps === usps && /^\d+$/.test(row.districtCode)) {
-      const district = String(Number(row.districtCode));
-      if (Number(district) > 0 && Number(district) < 98) keys.add(district);
-    }
-  return [...keys].sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
-}
-
-/**
- * This world's roster of the legislatures and Congress: each seat's holder by
- * `worldSeatParty`'s rule, and each chamber's party counts moved by its seats
- * that changed hands. Built once per world. Congress is the century's (electorate-century.ts).
- */
-export function worldRoster(seed: string): typeof ROSTER {
-  const cacheKey = seed;
-  const known = rosters.get(cacheKey);
+export function worldRoster(seed: string): WorldRoster {
+  const known = rosters.get(seed);
   if (known) return known;
-  const fromCentury = centuryCongressRoster(seed);
-  const places: Record<string, Record<string, RosterChamber>> = {};
-  for (const [stateKey, chambers] of Object.entries(ROSTER.places)) {
-    const usps = stateKey.slice(3);
-    places[stateKey] = {};
-    for (const [key, chamber] of Object.entries(chambers)) {
-      const kind = key === "legislature" ? "unicameral" : key;
-      const parties = { ...chamber.parties };
-      const seatParties: Record<string, string[]> = {};
-      for (const [district, holders] of Object.entries(
-        chamber.seatParties ?? {},
-      )) {
-        const share =
-          kind === "upper" || kind === "lower" || kind === "unicameral"
-            ? publishedDistrictRight(usps, kind, district)
-            : null;
-        seatParties[district] = holders.map((party) => {
-          const held = heldInWorld(seed, usps, share, party) ?? party;
-          if (held !== party) {
-            parties[party] = (parties[party] ?? 0) - 1;
-            parties[held] = (parties[held] ?? 0) + 1;
-          }
-          return held;
-        });
-      }
-      places[stateKey]![key] = {
-        ...chamber,
-        parties,
-        ...(chamber.seatParties ? { seatParties } : {}),
-      };
-    }
-  }
-  const congress: Record<string, Record<string, string[]>> = {};
-  for (const [stateKey, seats] of Object.entries(ROSTER.congress)) {
-    const usps = stateKey.slice(3);
-    congress[stateKey] = {};
-    for (const [seat, holders] of Object.entries(seats))
-      congress[stateKey]![seat] = holders.map(
-        (party) =>
-          heldInWorld(
-            seed,
-            usps,
-            seat === "senate"
-              ? publishedStateRight(usps)
-              : publishedHouseRight(usps, seat.padStart(2, "0")),
-            party,
-          ) ?? party,
-      );
-    // A House seat the published roster leaves vacant (its special election
-    // is pending on the research date) opens held, by the party the seat's
-    // own 2024 vote, as this world's swing moved it, favors: one holder in
-    // the roster for every engine to read (the offices engine seats the
-    // town state's members from it too).
-    const seatsHere = congress[stateKey]!;
-    for (const row of CAL.house)
-      if (row.stateUsps === usps && /^\d+$/.test(row.districtCode)) {
-        const district = String(Number(row.districtCode));
-        if (
-          Number(district) > 0 &&
-          Number(district) < 98 &&
-          !seatsHere[district]
-        ) {
-          const right =
-            publishedHouseRight(usps, row.districtCode) ??
-            publishedStateRight(usps) ??
-            parameter("half");
-          seatsHere[district] = [
-            rosterLabel(
-              right + worldSwing(seed, usps) >= parameter("half") ? 1 : -1,
-            ),
-          ];
-        }
-      }
-  }
-  // The century's chambers where it ran them; the roster's seats by district are the
-  // published holders, so they go with the published counts.
-  const legislatures = centuryLegislatureRoster(seed);
-  const chamberOf = (stateKey: string, key: string, chamber: RosterChamber) => {
-    const counted = legislatures?.[stateKey]?.[key];
-    return counted
-      ? { members: counted.members, parties: counted.parties }
-      : chamber;
-  };
   const world = {
-    places: legislatures
-      ? Object.fromEntries(
-          Object.entries(places).map(([stateKey, chambers]) => [
-            stateKey,
-            Object.fromEntries(
-              Object.entries(chambers).map(([key, chamber]) => [
-                key,
-                chamberOf(stateKey, key, chamber),
-              ]),
-            ),
-          ]),
-        )
-      : places,
-    congress: fromCentury ?? congress,
+    places: centuryLegislatureRoster(seed),
+    congress: centuryCongressRoster(seed),
   };
-  rosters.set(cacheKey, world);
+  rosters.set(seed, world);
   return world;
 }
 
