@@ -38,3 +38,5 @@ claimed-at: 2026-12-12T06:35:45.551Z
 **Notes.** Nov 14 (claude, views thread): found while gating #9224; red on the clean train at the same seed.
 
 Nov 15 (views thread): also red on the train at ff9703d7 with PRESS_STAND_SEED=318a8084f65ed310, at Alpena, South Dakota (4601020): expected -0.07952562577173783, got -0.07952562590133504 (tests/src/core2/press-town-stand.test.ts:84).
+
+Dec 12 (Backlog): cause found. The filled-in person opens from exactly their counted lean; the gap is the past-life shifts (own layoff, a parent's past) written the day they are filled in, which the counted tier never has (registered gap SG-PEOPLE-past-views-full-people-only, people.json). On main 6a4c03b3b14, viewOf(...).leanBeforePast equals countedLean for all 60 counted adults tried at seeds a1c021ad293f4267:0, 115fffe5d3098cb5:0 and 318a8084f65ed310:0; 18 of 40 at Centerville WA differ only by their shifts. The test now checks the opening lean exactly and that every shift names its record (branch claude/press-stand-filled-lean); no pins.
