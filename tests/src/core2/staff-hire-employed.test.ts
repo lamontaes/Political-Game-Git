@@ -22,23 +22,48 @@ import {
   STAFF_MODULE_ID,
   type StafferRow,
 } from "../../../src/core2/modules/staff";
-import { coreAPI } from "../../../src/core2/state";
+import { coreAPI, registerModule } from "../../../src/core2/state";
 
 // A named seed, so the test is never red by the draw (owner: never red by
 // draw). STAFF_HIRE_SEED replays any other seed. An aide's post ends only by a
-// dismissal or by the aide's own recorded move out of the place (a
-// `person.moved-away` record on or before the day the post ends); the third
+// dismissal, by the aide's own recorded move out of the place (a
+// `person.moved-away` record on or before the day the post ends) or by the
+// aide's death; a store or other employer never hires an aide away. The third
 // test pins a place where aides leave, so that path is exercised.
 const seed = process.env.STAFF_HIRE_SEED ?? "f1a";
 // Dismissals are common (a few per place per 400 days), so a handful of draws suffices.
 const MOST_DRAWS = 8;
 
-/** The aide's own move out of the place is on record, on or after the hire and the day the post ends (a mover's job ends the day they leave). */
+/** Each death the engine records, by person, for the worlds `watchDeaths` was called on. */
+const deathsSeen = new WeakMap<object, Map<string, string>>();
+
+/** Starts recording each death (a post ends with its holder's death). */
+function watchDeaths(core: Parameters<typeof watchDepartures>[0]): void {
+  const seen = new Map<string, string>();
+  deathsSeen.set(core, seen);
+  registerModule(core, {
+    id: "test:staff-deaths-watch",
+    eventKinds: ["life.death"],
+    onEvent: (api, event) => {
+      for (const id of event.personIds) seen.set(id, api.state.date);
+    },
+  });
+}
+
+/** The aide's own move out of the place is on record, on or after the hire and the day the post ends (a mover's job ends the day they leave), or the aide died and the post ended with the death. */
 function leftBefore(
   core: Parameters<typeof departuresSeen>[0],
   row: StafferRow,
   endsAt: string,
 ): boolean {
+  const diedOn = deathsSeen.get(core)?.get(row.personId);
+  if (
+    diedOn !== undefined &&
+    diedOn >= row.hiredOn &&
+    diedOn <= endsAt &&
+    endsAt <= addDays(makeIsoDate(diedOn), 1)
+  )
+    return true;
   return departuresSeen(core).some(
     (departure) =>
       departure.withIds.includes(row.personId) &&
@@ -60,6 +85,7 @@ it("an aide can come from a private job, which the post's hire ends", () => {
         placeKey: place.key,
       });
       watchDepartures(core);
+      watchDeaths(core);
       advanceCore(core, addDays(makeIsoDate(core.date), 400));
       const staff = coreAPI(core)
         .moduleState(STAFF_MODULE_ID)
@@ -98,7 +124,7 @@ it("an aide can come from a private job, which the post's hire ends", () => {
         if (post.endsAt !== undefined) {
           expect(
             leftBefore(core, row, post.endsAt),
-            `${where}: ${row.id} post ended ${post.endsAt} with no dismissal and no recorded move away`,
+            `${where}: ${row.id} post ended ${post.endsAt} with no dismissal, no recorded move away and no death`,
           ).toBe(true);
           continue;
         }
@@ -186,6 +212,7 @@ it("an aide who moves away has a post that ended with a recorded move, not a dis
       placeKey: "territory:AS:agugulu",
     });
     watchDepartures(core);
+    watchDeaths(core);
     advanceCore(core, addDays(makeIsoDate(core.date), 400));
     const staff = coreAPI(core)
       .moduleState(STAFF_MODULE_ID)
@@ -199,7 +226,7 @@ it("an aide who moves away has a post that ended with a recorded move, not a dis
     for (const row of ended)
       expect(
         leftBefore(core, row, core.jobs.get(row.jobId!)!.endsAt!),
-        `${where}: ${row.id} post ended ${core.jobs.get(row.jobId!)!.endsAt} with no recorded move away`,
+        `${where}: ${row.id} post ended ${core.jobs.get(row.jobId!)!.endsAt} with no recorded move away and no death`,
       ).toBe(true);
   } finally {
     setBookkeeping(true);

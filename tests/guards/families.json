@@ -510,6 +510,7 @@
         "tests/src/core2/staff-counted-employed.test.ts",
         "tests/src/core2/staff-never-hires-the-player.test.ts",
         "tests/src/core2/staff-no-unpaid-aide.test.ts",
+        "tests/src/core2/staff-not-from-newsroom.test.ts",
         "tests/src/core2/staff-paid-every-place.test.ts",
         "tests/src/core2/staff.test.ts",
         "src/core2/office-day-*.ts",
@@ -1488,7 +1489,8 @@
         "src/core2/modules/news.ts",
         "src/core2/modules/press.ts",
         "src/core2/modules/news-listeners.ts",
-        "src/core2/press-conflict.ts"
+        "src/core2/press-conflict.ts",
+        "src/core2/press-newsroom.ts"
       ],
       "paths": [
         "src/core2/modules/news.ts",

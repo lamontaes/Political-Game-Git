@@ -273,6 +273,24 @@ function outOfCivilianWork(api: CoreAPI, personId: string): boolean {
   return inCustody(api, personId);
 }
 
+/**
+ * Whether a person holds a post by appointment or by office (an official's
+ * aide, the town clerk, a department head, an official's pay job). Such a post
+ * is left by resigning through the engine that seated it, so the labor market
+ * does not hire its holder away (Fox, Montana: an aide still on the seekers
+ * list from before the post took a store job on 2025-03-03, ending the post
+ * with no dismissal or move).
+ */
+function holdsHeldPost(c: CoreState, personId: string): boolean {
+  const jobId = c.people.get(personId)?.jobId;
+  return (
+    jobId !== undefined &&
+    jobId !== null &&
+    c.jobs.get(jobId)?.endsAt === undefined &&
+    (jobId.startsWith("job:public:") || jobId.startsWith("job:office:"))
+  );
+}
+
 function source(api: CoreAPI, estimatedFrom: string): Source {
   return {
     tag: "ESTIMATED",
@@ -2416,6 +2434,12 @@ function reviewRegionalFinds(api: CoreAPI): void {
           .put({ ...seeker, id: seeker.personId, isSeeker: true } as never);
         continue;
       }
+      // Taking a post by appointment or office ended the search.
+      if (person && holdsHeldPost(c, seeker.personId)) {
+        store(api).table(table).remove(seeker.personId);
+        endSpell(api, seeker.personId);
+        continue;
+      }
       const lean =
         person && !isCounted(api, person.id)
           ? workLeans(c, person).applyLean
@@ -3568,6 +3592,12 @@ function collectApplications(
       store(api)
         .table("countedSeekers")
         .put({ ...seeker, id: seeker.personId, isSeeker: true } as never);
+      continue;
+    }
+    // Taking a post by appointment or office ended the search.
+    if (holdsHeldPost(c, seeker.personId)) {
+      store(api).table("seekers").remove(seeker.personId);
+      endSpell(api, seeker.personId);
       continue;
     }
     if (
@@ -5176,6 +5206,7 @@ function hire(
   if (outOfCivilianWork(api, seeker.personId)) return;
   const c = core(api),
     person = c.people.get(seeker.personId)!;
+  if (holdsHeldPost(c, seeker.personId)) return;
   const role = roleTemplate(c, position);
   if (!role) return;
   const { template, commitment: templateCommitment, calendar } = role;

@@ -16,6 +16,7 @@
  * constituent case in the official's office.
  */
 import { townLean } from "./campaigns";
+import { newsroomHere } from "../press-newsroom";
 import { ownersOfOpenBusinesses } from "./business";
 import { workedToday } from "./jobs";
 import {
@@ -431,8 +432,13 @@ export function staffCandidates(
   // taking it closes the firm (Dickens, Iowa: four owners hired as aides on
   // 2025-02-19, their firms closed with no successor on 2025-03-01).
   const owners = ownersOfOpenBusinesses(api);
+  // The people who write the town's news do not work for the officials they
+  // cover, as a campaign does not ask them (Hatteras, North Carolina: every
+  // town reporter hired as an aide on 2025-02-24, leaving no reporter).
+  const newsroom = newsroomHere(api);
   for (const person of reachablePeople(state, official, town, review)) {
     if (person.id === officialId || hired.has(person.id)) continue;
+    if (newsroom.has(person.id)) continue;
     // A sitting officeholder does not apply to be another official's aide.
     if (servingTermsOf(api, person.id).length > 0) continue;
     // The person the player controls is never hired by the engine's choice
@@ -473,6 +479,7 @@ export function staffCandidates(
   for (const voter of countedPool(api, town, minimum)) {
     if (
       hired.has(voter.id) ||
+      newsroom.has(voter.id) ||
       owners.has(voter.id) ||
       inCustody(api, voter.id) ||
       servingTermsOf(api, voter.id).length > 0
