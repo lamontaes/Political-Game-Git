@@ -1168,6 +1168,7 @@
         "tests/src/core2/home-price-level.test.ts",
         "tests/src/core2/home-sale-outside-lender.test.ts",
         "tests/src/core2/home-sale.test.ts",
+        "tests/src/core2/housing-own-mortgage-late.test.ts",
         "tests/src/core2/income-award-follows-person.test.ts",
         "tests/src/core2/integrity-traits-played.traits.test.ts",
         "tests/src/core2/journal-facade.test.ts",

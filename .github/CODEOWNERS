@@ -1187,6 +1187,7 @@
 /tests/src/core2/home-price-level.test.ts @lamontaes
 /tests/src/core2/home-sale-outside-lender.test.ts @lamontaes
 /tests/src/core2/home-sale.test.ts @lamontaes
+/tests/src/core2/housing-own-mortgage-late.test.ts @lamontaes
 /tests/src/core2/income-award-follows-person.test.ts @lamontaes
 /tests/src/core2/integrity-traits-played.traits.test.ts @lamontaes
 /tests/src/core2/journal-facade.test.ts @lamontaes

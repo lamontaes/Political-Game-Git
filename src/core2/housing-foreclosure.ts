@@ -19,7 +19,8 @@ import { addDays, makeIsoDate } from "./kernel/dates";
 import foreclosureData from "./data/housing/foreclosure.json" with { type: "json" };
 import { stopgap } from "./stopgaps";
 import { transferCash } from "./budgets-treasury";
-import { endFlowPart } from "./resident-flows";
+import { endFlowPart, endResidentFlow } from "./resident-flows";
+import { ownMortgageFlowId } from "./housing-mortgages";
 import { householdIncome, residentsRuntime } from "./residents-reads";
 import { leaveCountedHome } from "./housing-homeless";
 import { formerHome } from "./housing-former-home";
@@ -197,7 +198,9 @@ export function startForeclosures(
       mortgageId: row.id,
       householdId: row.householdId,
       holderId: row.holderId,
-      counted: !c.finance.contracts.has(row.id),
+      // Counted while its household is: a full household may pay a loan held
+      // outside the town as a flow of its own, with no contract.
+      counted: !!residentsRuntime(c)?.store.liveHousehold(row.householdId),
       open: true,
       stage: "filed",
       filedAt: c.date,
@@ -380,6 +383,14 @@ export function foreclosureRemoval(api: CoreAPI, caseId: string): boolean {
       (flow) => flow.amountByContract?.[row.mortgageId] !== undefined,
     );
     if (merged) endFlowPart(c, merged.id, row.mortgageId);
+    // A full household's own flow to a lender outside the town ends with the loan.
+    const placeId = c.households.get(row.householdId)?.placeId;
+    if (placeId)
+      endResidentFlow(
+        c,
+        ownMortgageFlowId(placeId, String(row.holderId), row.householdId),
+        "foreclosed",
+      );
   }
   table(api, "foreclosures").put({
     ...row,

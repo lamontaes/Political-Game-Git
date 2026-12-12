@@ -5,10 +5,10 @@ area: core
 kind: bug
 priority: 2
 size: M
-status: open
+status: in-pr
 standard: 2
-claimed-by:
-pr:
+claimed-by: claude/mortgage-full-household-late
+pr: #11732
 after:
 blocked-on:
 lead: long-game
@@ -17,6 +17,7 @@ effort: medium
 root: design-one-model-two-tiers
 source: CTO line 7000691450 on #9747, Nov 19, 2026 (Fixer's trace of macro-mortgage-history, comment 7000687177)
 checked:
+claimed-at: 2026-12-11T17:09:21.970Z
 ---
 
 **What.** In Hiddenite, North Carolina (3731260), world seed 92c4e60e2723a8e3e5cfbac0938441d7209ba0dc65d6017abb5cd45fb7bbd088, `mortgage:household_64f54fe1f0558a19` (bought 2024 at 6.50%, payment 175,340 cents) grows from 27,425,891 to 28,529,228 cents between Feb 6 and Sep 6, 2025, with `missedMonths` 0 every month. From October it is paid in full though nobody in the household pays. Red on main and on train/nov17b alike; `tests/src/core2/macro-mortgage-history.test.ts` fails whenever it draws a loan like this one.

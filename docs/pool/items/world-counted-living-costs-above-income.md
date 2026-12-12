@@ -33,3 +33,7 @@ source: "T54's trace of the two away-workers reds left on the opening-savings fi
 **Waits on.** Nothing.
 
 **Files.** src/core2/residents.ts, src/core2/modules/jobs.ts, src/bench/dev-why.ts, tests/src/core2/away-workers-turnover.test.ts, tests/src/core2/metrics-labor-force.test.ts.
+
+**Notes.**
+
+- Backlog, Dec 11, 2026: the same gap reaches filled-in households, whose living cost is their counted record's (`counted-groups.ts` copies `living[member]` into `livingCostDailyMinor` on fill-in). At Hiddenite, North Carolina (3731260), world seed 92c4e60e…bd088, with #11732's mortgage fix, 8 of the town's 14 filled-in households that pay a loan held outside the town fell into foreclosure in a year. Seven had two or three working adults earning $5,500 to $8,600 a month gross and still kept almost no cash; at household_65064ce1f063f833 each adult's wage is $104 to $109 a day against a living cost of $103 a day, so the $648 mortgage went unpaid from the second month. The eighth (household_64fc61e1f05bc75d) lost its jobs and is foreclosed as meant. #11732 waits on this item (CTO, Dec 11, 2:27 p.m.).

@@ -262,10 +262,24 @@ it.each(cases)(
           Math.round(before.paymentMinor * share),
       );
       const after = table.get(loan!.id) as unknown as Loan;
-      expect(
-        after.balanceMinor,
-        `${name} ${replay}: filled-in ${loan!.id} ${atMonth}`,
-      ).toBe(expected);
+      // A month that ends with the household's own flow still owing (this
+      // month's payment or an older one) counts toward the lender's
+      // patience, as a full owner's contract in arrears does: the balance
+      // holds and the month is counted missed.
+      if (ownFlow!.arrearsMinor > 0) {
+        expect(
+          after.balanceMinor,
+          `${name} ${replay}: filled-in ${loan!.id} ${atMonth} unpaid`,
+        ).toBe(before.balanceMinor);
+        expect(
+          after.missedMonths ?? 0,
+          `${name} ${replay}: filled-in ${loan!.id} ${atMonth} unpaid`,
+        ).toBe((before.missedMonths ?? 0) + 1);
+      } else
+        expect(
+          after.balanceMinor,
+          `${name} ${replay}: filled-in ${loan!.id} ${atMonth}`,
+        ).toBe(expected);
       followup.push({
         date: core.date,
         flowId: ownFlow!.id,
