@@ -4897,10 +4897,10 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.stand.term-limits-for-lawmakers-in-realm-name-bring-in-nurses-teachers",
+      "key": "outline-theme.stand.term-limits-for-lawmakers-bring-in-nurses-teachers-and-shop-owne",
       "move": "stand",
       "kind": "spoken",
-      "text": "Term limits for lawmakers in {realm-name} bring in nurses, teachers and shop owners who serve a while, then go home and live under the laws they wrote.",
+      "text": "Term limits for lawmakers bring in nurses, teachers and shop owners who serve a while, then go home and live under the laws they wrote. That's the kind of legislature I want for {realm-name}.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -4986,10 +4986,10 @@
       ]
     },
     {
-      "key": "outline-theme.stand.the-longer-the-same-lawmakers-stay-the-more-power-piles-up-in-a",
+      "key": "outline-theme.stand.the-longer-the-same-lawmakers-in-realm-name-stay-the-more-power",
       "move": "stand",
       "kind": "spoken",
-      "text": "The longer the same lawmakers stay, the more power piles up in a few hands. Term limits for lawmakers in {realm-name} keep power moving.",
+      "text": "The longer the same lawmakers in {realm-name} stay, the more power piles up in a few hands. Term limits for lawmakers keep power moving.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -5088,7 +5088,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -5100,7 +5101,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -5131,7 +5133,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -5143,7 +5146,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:government-operations.legislative-term-limits",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -5223,7 +5227,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -5235,7 +5240,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -8391,7 +8397,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -8403,7 +8410,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -8466,6 +8474,52 @@
       ]
     },
     {
+      "key": "outline-theme.stand.cities-and-towns-in-realm-name-can-set-a-higher-minimum-wage-whe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Cities and towns in {realm-name} can set a higher minimum wage when their own voters want one. I mean to keep it that way.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-lawmakers-argue-over-who-sets-the-minimum-wage"],
+      "issues": [
+        "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+      ]
+    },
+    {
       "key": "outline-theme.stand.when-a-job-doesn-t-pay-enough-to-live-on-taxpayers-cover-the-res",
       "move": "stand",
       "kind": "spoken",
@@ -8479,7 +8533,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -8491,7 +8546,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -8523,7 +8579,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -8535,7 +8592,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -8997,7 +9055,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -9009,7 +9068,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -9126,7 +9186,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         },
@@ -9138,7 +9199,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }

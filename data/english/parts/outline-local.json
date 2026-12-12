@@ -3899,10 +3899,10 @@
       ]
     },
     {
-      "key": "outline-local.stand.a-lawmaker-who-knows-the-job-will-end-has-no-seat-to-guard-term",
+      "key": "outline-local.stand.a-lawmaker-who-knows-the-job-will-end-has-no-seat-to-guard-that",
       "move": "stand",
       "kind": "spoken",
-      "text": "A lawmaker who knows the job will end has no seat to guard. Term limits in {realm-name} free lawmakers to vote their conscience.",
+      "text": "A lawmaker who knows the job will end has no seat to guard. That's why I back term limits for lawmakers in {realm-name}: they free lawmakers to vote their conscience.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -4008,7 +4008,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:government-operations.independent-redistricting",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -4165,7 +4166,7 @@
       "key": "outline-local.stand.former-officials-of-realm-name-know-how-government-works-a-ban-o",
       "move": "stand",
       "kind": "spoken",
-      "text": "Former officials of {realm-name} know how government works. A ban on lobbying after leaving office would keep that know-how from the schools, hospitals and charities that hire lobbyists.",
+      "text": "Former officials of {realm-name} know how government works. A ban on lobbying after leaving office keeps that know-how from the schools, hospitals and charities that hire lobbyists.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7036,7 +7037,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-in-force"
           ],
           "excludesFacts": []
         }
@@ -7094,7 +7096,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7158,7 +7161,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7190,7 +7194,8 @@
           "requiresFacts": [
             "stance-for",
             "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
@@ -7238,10 +7243,43 @@
       ]
     },
     {
-      "key": "outline-local.stand.a-cap-on-consumer-loan-rates-sounds-kind-but-it-would-leave-peop",
+      "key": "outline-local.stand.the-cap-on-consumer-loan-rates-in-realm-name-only-works-if-lende",
       "move": "stand",
       "kind": "spoken",
-      "text": "A cap on consumer loan rates sounds kind, but it would leave people in {realm-name} with nowhere to borrow when an emergency comes.",
+      "text": "The cap on consumer loan rates in {realm-name} only works if lenders can't slip around it. If you elect me, I'll keep the cap and close the ways around it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.cap-consumer-loan-rates",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["borrowers-and-lenders-argue-over-a-cap-on-loan-rates"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.cap-consumer-loan-rates"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-cap-on-consumer-loan-rates-sounds-kind-but-it-leaves-people-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A cap on consumer loan rates sounds kind, but it leaves people in {realm-name} with nowhere to borrow when an emergency comes.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7371,7 +7409,8 @@
           "requiresFacts": [
             "stance-against",
             "policy:question:us-policy-positions:environment-energy.clean-electricity-standard",
-            "realm-name"
+            "realm-name",
+            "law-not-in-force"
           ],
           "excludesFacts": []
         }
