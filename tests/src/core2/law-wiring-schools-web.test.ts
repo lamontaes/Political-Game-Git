@@ -11,6 +11,13 @@
  * first testing day, February 15 after the game starts. In one the arrivals
  * are the simulation's own; in the other the arrival records of the school
  * year are removed before the test.
+ * The game starts in January, so only a few weeks of the school year's moves
+ * fall in play, and most land in the places around the town that the web does
+ * not follow: a newcomer eighth grader in the town is rare in any one draw.
+ * When the simulation brought none, the test sets its own premise: in both
+ * twins the same town household with an eighth grader is recorded as moved in
+ * at the start (a fixture, read the same way as the engine's own records), and
+ * the control still takes the school year's records out.
  * The first world's group for a newcomer's income fifth then expects fewer
  * proficient students than the control's, by the link's size times the
  * newcomers' weight, and no more pass.
@@ -57,6 +64,8 @@ import {
 } from "../../../src/core2/school-outcomes";
 import { SCHOOL_MEASURE } from "../../../src/core2/school-measures";
 import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
+import { countedHouseholdsByPlace } from "../../../src/core2/residents-reads";
+import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.SCHOOLS_WEB_SEED ?? randomBytes(20).toString("hex");
@@ -105,29 +114,13 @@ const rowsOf = <T>(
 ) =>
   coreAPI(core).moduleState(SCHOOL_MODULE_ID).table(t).rows() as unknown as T[];
 
-/**
- * Play a drawn place to the day after the first testing day. The newcomers
- * are the grade 8 students of households that moved in after school began, in
- * a place the web follows, read the day before the test. With `without`, the
- * school year's arrival records come out of the counted-moves table before the
- * test reads them. A world with no such newcomer stops there.
- */
-function play(
-  drawn: ReturnType<typeof drawPlace>,
-  year: number,
-  without: boolean,
-): Played {
-  const startYear = schoolStartYear(`${year}-02-15`, "09-01");
-  const core = buildBenchWorld(drawn.seed, gameStartDate(), {
-    twoLevel: true,
-    placeKey: drawn.key,
-  }).core;
-  advanceCore(core, makeIsoDate(`${year}-02-14`));
-  const api = coreAPI(core);
-  const arrivals = [...movedInSince(api, startYear).values()].sort((a, b) =>
-    a.id < b.id ? -1 : 1,
-  );
-  const newcomers = [...studentsByPlace(api, 8, startYear, () => undefined)]
+/** The grade 8 students of households that moved in this school year, in places the web follows. */
+function newcomersOf(
+  api: ReturnType<typeof coreAPI>,
+  startYear: number,
+): Newcomer[] {
+  const core = api.state;
+  return [...studentsByPlace(api, 8, startYear, () => undefined)]
     .flatMap(([placeId, list]) =>
       placeOutcome(api, placeId, SCHOOL_MEASURE.math)
         ? list.flatMap((s) =>
@@ -151,6 +144,100 @@ function play(
         : [],
     )
     .sort((a, b) => (a.id < b.id ? -1 : 1));
+}
+
+/** The first counted household (by id) with an eighth grader, in a place the web follows. */
+function townEighthGraderHousehold(
+  api: ReturnType<typeof coreAPI>,
+  startYear: number,
+):
+  | { householdId: string; groupId: string; placeId: string; people: number }
+  | undefined {
+  const core = api.state as ReturnType<typeof buildBenchWorld>["core"];
+  const rt = residentsRuntime(core);
+  if (!rt) return undefined;
+  const kids = new Set(
+    [...studentsByPlace(api, 8, startYear, () => undefined)].flatMap(
+      ([placeId, list]) =>
+        placeOutcome(api, placeId, SCHOOL_MEASURE.math)
+          ? list.filter((s) => !s.full).map((s) => s.id)
+          : [],
+    ),
+  );
+  const found = [...countedHouseholdsByPlace(core)]
+    .flatMap(([placeId, records]) =>
+      records
+        .filter((r) => r.people.some((p) => kids.has(p.id)))
+        .map((r) => ({ placeId, record: r })),
+    )
+    .sort((a, b) =>
+      a.record.household.id < b.record.household.id ? -1 : 1,
+    )[0];
+  if (!found) return undefined;
+  const h =
+    rt.store.households[rt.store.householdOf.get(found.record.household.id)!]!;
+  return {
+    householdId: found.record.household.id,
+    groupId: rt.store.groups[h.group]!.id,
+    placeId: found.placeId,
+    people: found.record.people.length,
+  };
+}
+
+/**
+ * Play a drawn place to the day after the first testing day. The newcomers
+ * are the grade 8 students of households that moved in after school began, in
+ * a place the web follows, read the day before the test. With `without`, the
+ * school year's arrival records come out of the counted-moves table before the
+ * test reads them. With no such newcomer from the simulation, the first town
+ * household with an eighth grader (by id) is recorded as moved in at the game's
+ * start (the same in both twins); a world with no such household stops there.
+ */
+function play(
+  drawn: ReturnType<typeof drawPlace>,
+  year: number,
+  without: boolean,
+): Played {
+  const startYear = schoolStartYear(`${year}-02-15`, "09-01");
+  const core = buildBenchWorld(drawn.seed, gameStartDate(), {
+    twoLevel: true,
+    placeKey: drawn.key,
+  }).core;
+  advanceCore(core, makeIsoDate(`${year}-02-14`));
+  const api = coreAPI(core);
+  const read = () => ({
+    arrivals: [...movedInSince(api, startYear).values()].sort((a, b) =>
+      a.id < b.id ? -1 : 1,
+    ),
+    newcomers: newcomersOf(api, startYear),
+  });
+  let { arrivals, newcomers } = read();
+  if (!newcomers.length) {
+    const fixture = townEighthGraderHousehold(api, startYear);
+    if (fixture) {
+      const date = gameStartDate();
+      api
+        .moduleState(COUNTED_MOVES_MODULE_ID)
+        .table("moves")
+        .put({
+          id: `move:in:${fixture.householdId}:${date}`,
+          date,
+          direction: "in",
+          householdId: fixture.householdId,
+          groupId: fixture.groupId,
+          fromPlace: "test-fixture",
+          toPlace: fixture.placeId,
+          people: fixture.people,
+          reasons: {},
+          reads: {
+            fixture: [
+              "law-wiring-schools-web: no household with an eighth grader moved into the town in play",
+            ],
+          },
+        } satisfies MoveRecord as never);
+      ({ arrivals, newcomers } = read());
+    }
+  }
   const empty = {
     arrivals,
     newcomers,
@@ -234,7 +321,7 @@ describe("school-move-to-scores is carried by the school engine", () => {
           collect();
           if (!moved.newcomers.length) {
             passedOver.push(
-              `${drawn.name}, ${drawn.state} (${drawn.key}): ${moved.arrivals.length} households moved in, no eighth grader among them`,
+              `${drawn.name}, ${drawn.state} (${drawn.key}): ${moved.arrivals.length} households moved in, and no eighth grader lives in a place the web follows`,
             );
             continue;
           }
@@ -300,12 +387,12 @@ describe("school-move-to-scores is carried by the school engine", () => {
           }
           const full = moved.newcomers.find((n) => n.name);
           process.stdout.write(
-            `SCHOOL-MOVE ${drawn.name}, ${drawn.state} (${drawn.key}, seed ${drawn.seed}): ${named.id} (weight ${named.weight}, income fifth ${named.fifth}) moved in on ${move.date} (${move.id}); group ${groupId}: expected ${withMove!.expected.toFixed(4)} proficient of ${withMove!.students} against ${without!.expected.toFixed(4)} in the twin without the move (switched ${withMove!.switched}, size ${size}, web month ${row.webRecordId}), passed ${withMove!.passed} against ${without!.passed}${full ? `; full student ${full.name} (${full.id}) is among them` : ""}; ${moved.results.length} full-student results record a move. Passed over: ${passedOver.join("; ") || "none"}\n`,
+            `SCHOOL-MOVE ${drawn.name}, ${drawn.state} (${drawn.key}, seed ${drawn.seed}): ${named.id} (weight ${named.weight}, income fifth ${named.fifth}) moved in on ${move.date} (${move.id}${move.fromPlace === "test-fixture" ? ", the test's own record" : ""}); group ${groupId}: expected ${withMove!.expected.toFixed(4)} proficient of ${withMove!.students} against ${without!.expected.toFixed(4)} in the twin without the move (switched ${withMove!.switched}, size ${size}, web month ${row.webRecordId}), passed ${withMove!.passed} against ${without!.passed}${full ? `; full student ${full.name} (${full.id}) is among them` : ""}; ${moved.results.length} full-student results record a move. Passed over: ${passedOver.join("; ") || "none"}\n`,
           );
           return;
         }
         throw new Error(
-          `No drawn place had an eighth grader who moved in after school began: ${passedOver.join("; ")}`,
+          `No drawn place had an eighth grader in a place the web follows: ${passedOver.join("; ")}`,
         );
       } finally {
         setBookkeeping(bookkeeping);
