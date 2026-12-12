@@ -5,13 +5,14 @@
  * costs: each month a share of the living cost every household pays on the
  * 1st goes to the government instead of the outside account. The rest of the
  * government's charges are paid by the people elsewhere who use its services
- * (revenue-payers.json), less what the town's households already paid. What the charges are for comes
- * from the Census 2022 item codes (`service-charges-2022.json`).
+ * (revenue-payers.json), less what the town's households already paid. What the charges are for
+ * follows what the government's own budget spends on each service
+ * (`src/core2/data/budgets/charges-by-service.json`).
  *
  * Households pay by their living cost and businesses' own charges are inside
  * it (stopgap SG-GOV-service-charges-by-living-cost).
  */
-import charges from "../../data/research/money/service-charges-2022.json" with { type: "json" };
+import chargesByService from "./data/budgets/charges-by-service.json" with { type: "json" };
 import {
   budgetInForce,
   noteTownRevenue,
@@ -19,7 +20,6 @@ import {
 } from "./budgets-treasury";
 import { setLivingCostSplit, setOutsideCostSplit } from "./living-cost-split";
 import {
-  budgetWorldShares,
   BUDGETS_MODULE_ID,
   governments,
   governmentOfJurisdiction,
@@ -32,15 +32,14 @@ import { monthlyLivingCostMinor, residentsRuntime } from "./residents-reads";
 import type { ModuleRow } from "./module-data";
 import type { CoreAPI, CoreState } from "./types";
 
-interface Level {
-  chargesAndFees: { shares: Record<string, number> };
-}
-interface PlaceRow {
-  tag: "SOURCED" | "ESTIMATED";
-  state: Level;
-  local: Level;
-}
-const PLACES = charges.places as unknown as Record<string, PlaceRow>;
+/** The budget lines that run each service a government charges for. */
+const SERVICE_LINES = chargesByService.lines as Readonly<
+  Record<string, readonly string[]>
+>;
+/** How strongly a dollar spent on a service's lines brings in charges, by level. */
+const SERVICE_STRENGTH = chargesByService.strength as Readonly<
+  Record<"state" | "local", Readonly<Record<string, number>>>
+>;
 
 /** The service the first by-use slice charges: sewer and trash, flat per dwelling and per firm. */
 const SEWER = "sewerage-and-solid-waste";
@@ -178,29 +177,35 @@ export function serviceChargesPaidBy(
   ]) as unknown as ServiceChargeMonthRow[];
 }
 
+/**
+ * What a government charges for: each service by what its budget in force
+ * spends on the lines that run it, times how strongly that spending brings in
+ * charges at its level, as shares of its charges.
+ */
 function servicesOf(
   api: CoreAPI,
-  stateKey: string,
   gov: GovernmentRow,
 ): {
   tag: "SOURCED" | "ESTIMATED";
   services: { service: string; share: number }[];
 } {
-  const row = PLACES[stateKey];
-  const level = gov.level === "state" ? row?.state : row?.local;
+  const spending = budgetInForce(api, gov.id)?.spendingMinor ?? {};
+  const strength = SERVICE_STRENGTH[gov.level === "state" ? "state" : "local"];
+  const weights = Object.entries(SERVICE_LINES).map(
+    ([service, lines]) =>
+      [
+        service,
+        (strength[service] ?? 0) *
+          lines.reduce((sum, line) => sum + (spending[line] ?? 0), 0),
+      ] as const,
+  );
+  const total = weights.reduce((sum, [, weight]) => sum + weight, 0);
   return {
-    tag: row?.tag ?? "ESTIMATED",
-    // This world's mix of services, drawn around the published one.
-    services: Object.entries(
-      budgetWorldShares(
-        api,
-        `budget-world:service-charges:${gov.id}`,
-        level?.chargesAndFees.shares ?? {},
-      ),
-    )
-      .filter(([, share]) => share > 0)
+    tag: "ESTIMATED",
+    services: weights
+      .filter(([, weight]) => weight > 0)
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([service, share]) => ({ service, share })),
+      .map(([service, weight]) => ({ service, share: weight / total })),
   };
 }
 
@@ -283,7 +288,7 @@ export function syncServiceCharges(api: CoreAPI): void {
     if (gov.level === "federal") continue;
     const planned =
       budgetInForce(api, gov.id)?.revenueMinor.chargesAndFees ?? 0;
-    const base = servicesOf(api, chain.stateKey, gov);
+    const base = servicesOf(api, gov);
     const { tag } = base;
     // A bill sets each fee's level, a percent of the schedule the budget's
     // charges line assumes (100 with no bill): the service's users pay that
