@@ -77093,7 +77093,7 @@
       "key": "scene-talk.narrate-narrate.name-looks-up-as-you-come-in-and-does-not-smile",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} looks up as you come in and does not smile.",
+      "text": "{name} meets your eyes and does not smile.",
       "uses": [
         {
           "subject": "scene",
@@ -77117,7 +77117,7 @@
       "key": "scene-talk.narrate-narrate.name-sets-down-what-they-were-doing-and-turns-to-face-you",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} sets down what they were doing and turns to face you.",
+      "text": "{name} folds their arms and holds your gaze.",
       "uses": [
         {
           "subject": "scene",
@@ -83743,10 +83743,10 @@
       "elements": ["door-on-a-small-town-street"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-is-back-about-bill-you-said-no-once-and-name-is-asking-again",
+      "key": "scene-talk.narrate-narrate.name-makes-another-offer-for-your-vote-on-bill-though-you-ve-said-no-before",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} is back about {bill}. You said no once, and {name} is asking again.",
+      "text": "{name} makes another offer for your vote on {bill}, though you've said no before.",
       "uses": [
         {
           "subject": "scene",
@@ -83772,10 +83772,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-is-back-about-contract-acting-as-if-your-no-had-been-a-maybe",
+      "key": "scene-talk.narrate-narrate.there-s-a-new-offer-from-name-about-contract-though-you-ve-said-no-before",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} is back about {contract}, acting as if your no had been a maybe.",
+      "text": "There's a new offer from {name}, about {contract}, though you've said no before.",
       "uses": [
         {
           "subject": "scene",
@@ -83798,10 +83798,10 @@
       "elements": ["pattern-b7-11-no-and-then-again"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-you-said-no-before-and-name-brings-an-offer-anyway",
+      "key": "scene-talk.narrate-narrate.name-asks-to-see-you-again-and-makes-an-offer-though-you-said-no-before",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} asks to see you again. You said no before, and {name} brings an offer anyway.",
+      "text": "{name} asks to see you again and makes an offer, though you said no before.",
       "uses": [
         {
           "subject": "scene",
