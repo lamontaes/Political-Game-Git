@@ -5,7 +5,10 @@
  * a quarter. A counted wage flow's payday leaves a share record with the same
  * law and the same rule as a paycheck's, per worker times the workers the flow
  * pays, from the employer's own cash to the treasuries, balanced on the
- * journal. Place and seed come from GOLDEN_PATH_SEED (random when unset).
+ * journal. Place and seed come from GOLDEN_PATH_SEED (random when unset). A
+ * town with no employer of its own (every counted worker paid from outside,
+ * which pays its share outside the town's books) has nothing to check, so the
+ * draw moves on to the next place, a few times at most.
  */
 import { randomBytes } from "node:crypto";
 import { afterAll, expect, it } from "vitest";
@@ -20,6 +23,7 @@ import {
   EMPLOYER_TAXES_MODULE_ID,
   type EmployerTaxRecord,
 } from "../../../src/core2/modules/employer-taxes";
+import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
@@ -29,12 +33,36 @@ afterAll(() => {
 });
 
 it("counted workers' wages carry the employer's payroll tax share", () => {
-  const draw = drawPlace(seed, "employer-share-counted");
-  const where = `${draw.name} [${draw.key}], seed ${draw.seed}`;
-  const { core } = buildBenchWorld(draw.seed, gameStartDate(), {
-    twoLevel: true,
-    placeKey: draw.key,
-  });
+  const passed: string[] = [];
+  let found:
+    | {
+        where: string;
+        core: ReturnType<typeof buildBenchWorld>["core"];
+      }
+    | undefined;
+  for (let attempt = 0; attempt < 6 && !found; attempt += 1) {
+    const draw = drawPlace(
+      seed,
+      attempt ? `employer-share-counted:${attempt}` : "employer-share-counted",
+    );
+    const where = `${draw.name} [${draw.key}], seed ${draw.seed}`;
+    const { core } = buildBenchWorld(draw.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: draw.key,
+    });
+    // A counted wage flow a town employer pays (not the outside's).
+    const townPaid = [...(residentsRuntime(core)?.flows.values() ?? [])].some(
+      (flow) =>
+        flow.kind === "wages" &&
+        core.organizations.get(flow.payerId)?.outsideFlow === undefined,
+    );
+    if (townPaid) found = { where, core };
+    else passed.push(`${where}: no town employer pays counted workers`);
+  }
+  expect(found, `no town employer in ${passed.join("; ")}`).toBeDefined();
+  if (passed.length)
+    console.info(`employer-taxes-counted passed over ${passed.join("; ")}`);
+  const { where, core } = found!;
   const api = coreAPI(core);
   advanceCore(core, addDays(makeIsoDate(core.date), 95));
   const counted = (

@@ -165,7 +165,9 @@
     "why": "The town century grows towns, not municipios, and no engine yet sums a municipio's towns or grows the municipio as its own place. Left in place on the CTO's ruling of Dec 8 (job 6, population from the century) rather than deleted, since deleting it removes Puerto Rico's county bodies.",
     "addedBy": "claude/project-thread-rgn3ux",
     "addedAt": "2026-12-08",
-    "replacement": "A municipio's residents are the sum of its towns' century counts (or the municipio grows as its own place in town-century.ts); the published counts and their file are deleted, and the seat band reads the world's count.",
-    "status": "open"
+    "replacement": "Resolved Dec 11, 2026: a municipio's residents are the sum of its towns' century counts, each weighted by the share of the town's land in the municipio (countyCentury, town-century.ts); which municipios exist and lie under a place now come from the map (placeCountyGeoids), and the seat band reads the world's count. The published counts, their file and its exporter are deleted.",
+    "status": "resolved",
+    "resolvedAt": "2026-12-11",
+    "resolvedBy": "claude/project-thread-x3ayty-municipios"
   }
 ]

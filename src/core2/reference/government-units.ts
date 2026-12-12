@@ -28,7 +28,6 @@ import islandAreas from "../data/reference/island-area-governments.json" with { 
 import territoryPlaces from "../data/places/territory-places.json" with { type: "json" };
 import placeMatches from "../data/reference/government-unit-place-matches.json" with { type: "json" };
 import countyReadings from "../../../data/research/local-government/county-governing-bodies.json" with { type: "json" };
-import acsPlaces from "../../../data/research/money/place-population-acs-2024.json" with { type: "json" };
 import { NATIONAL_COUNTIES_ROWS } from "./national-counties.generated";
 import type { EntityId } from "../kernel/brands";
 
@@ -58,9 +57,6 @@ export interface GovernmentUnitIdentity {
 const municipalCodes = countyReadings.municipalCodes as Readonly<
   Record<string, { readonly stateFips: string }>
 >;
-const municipioPopulation = acsPlaces.puertoRicoMunicipios as Readonly<
-  Record<string, number>
->;
 let municipioCounties: ReadonlyMap<string, string> | null = null;
 
 /** The county corpus and municipal code establish identity, never powers. */
@@ -70,7 +66,7 @@ export function municipioUnit(
   const usps = Object.keys(municipalCodes).find((key) =>
     countyGeoid.startsWith(municipalCodes[key]!.stateFips),
   );
-  if (!usps || municipioPopulation[countyGeoid] === undefined) return null;
+  if (!usps) return null;
   municipioCounties ??= new Map(
     (
       JSON.parse(NATIONAL_COUNTIES_ROWS) as readonly (readonly [
