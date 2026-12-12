@@ -6622,6 +6622,1446 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
+      "key": "outline-theme.stand.i-want-a-law-in-realm-name-that-protects-an-unborn-child-a-just",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want a law in {realm-name} that protects an unborn child. A just people protects its most vulnerable, born and unborn.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.every-life-in-realm-name-deserves-protection-including-the-lives",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every life in {realm-name} deserves protection, including the lives we can't see yet.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-devoted"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.in-realm-name-a-mother-in-a-hard-place-deserves-real-help-medica",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, a mother in a hard place deserves real help: medical care, a crib, a boss who bends. I'll fight for her and her baby.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-nurturing",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.our-law-in-realm-name-protects-unborn-children-i-ll-keep-that-pr",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our law in {realm-name} protects unborn children. I'll keep that protection, and I'll make sure mothers who need help can find it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-supportive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.as-long-as-i-hold-this-office-the-decision-about-a-pregnancy-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "As long as I hold this office, the decision about a pregnancy in {realm-name} stays with a woman and her doctor.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.no-doctor-in-realm-name-should-have-to-call-a-lawyer-before-trea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No doctor in {realm-name} should have to call a lawyer before treating a woman in an emergency.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-repeal-the-abortion-law-in-realm-name-and-give-the-dec",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want to repeal the abortion law in {realm-name} and give the decision about a pregnancy back to a woman and her doctor.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.in-realm-name-a-family-that-gets-the-hardest-news-a-pregnancy-ca",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, a family that gets the hardest news a pregnancy can bring needs a doctor's care, not a politician's rule.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-give-local-governments-in-realm-name-more-room-to-run",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want to give local governments in {realm-name} more room to run their own affairs without asking permission first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-people-who-know-a-neighborhood-s-streets-best-are-the-ones-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The people who know a neighborhood's streets best are the ones who live on them. Local leaders in {realm-name} should have the power to act.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.local-officials-in-realm-name-answer-to-their-own-voters-every-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local officials in {realm-name} answer to their own voters every election. Let those voters decide most of what happens close to home.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.local-governments-in-realm-name-can-settle-more-of-their-own-bus",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local governments in {realm-name} can settle more of their own business close to home now. I'll protect that from anyone who wants to pull it back.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.small-communities-in-realm-name-don-t-have-the-staff-to-write-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Small communities in {realm-name} don't have the staff to write and enforce rulebooks of their own. One set of rules saves them the trouble.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.local-control-sounds-good-until-a-builder-in-realm-name-faces-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local control sounds good until a builder in {realm-name} faces a different set of rules every few miles.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-pull-back-the-extra-powers-given-to-local-governments",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want to pull back the extra powers given to local governments in {realm-name}. Problems like housing don't stop at a local border, and they need one answer.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-to-hand-local-governments-in-realm-name-more-power-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want to hand local governments in {realm-name} more power to write their own rules. I'd rather keep one set of rules that everyone can count on.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.nobody-in-realm-name-should-lose-a-job-or-an-apartment-for-who-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Nobody in {realm-name} should lose a job or an apartment for who they are. I want a law that says so.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.good-employers-in-realm-name-already-hire-the-best-person-for-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Good employers in {realm-name} already hire the best person for the job. A fair law protects the workers who don't get that chance.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.companies-choosing-where-to-grow-look-for-places-where-all-their",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Companies choosing where to grow look for places where all their workers will be treated fairly. Fair treatment in {realm-name} is good for business.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-ambitious"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.our-law-in-realm-name-says-nobody-can-be-turned-away-from-a-job",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our law in {realm-name} says nobody can be turned away from a job or a home for who they are. I'll keep it that way.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.an-anti-discrimination-law-invites-lawsuits-some-with-no-merit-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An anti-discrimination law invites lawsuits, some with no merit, against the small business owners in {realm-name} who can least afford a lawyer.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.people-of-faith-in-realm-name-run-businesses-and-rent-out-homes",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People of faith in {realm-name} run businesses and rent out homes, too. The law shouldn't make them choose between their beliefs and their livelihood.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-repeal-the-anti-discrimination-law-in-realm-name-that",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want to repeal the anti-discrimination law in {realm-name} that has small business owners defending their conscience in court.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-a-new-anti-discrimination-law-in-realm-name-laws-alrea",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want a new anti-discrimination law in {realm-name}. Laws already on the books protect workers and tenants, and I won't stack another layer on top.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-someone-arrested-in-realm-name-is-wanted-by-federal-immigra",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When someone arrested in {realm-name} is wanted by federal immigration agents, our jails should tell them. I want a law that requires it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-jail-in-realm-name-that-releases-someone-federal-agents-asked",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A jail in {realm-name} that releases someone federal agents asked to hold is gambling with public safety.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.checking-a-name-against-a-federal-database-takes-a-jail-in-realm",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Checking a name against a federal database takes a jail in {realm-name} a few minutes. Letting the wrong person go can cost a life.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.local-police-in-realm-name-work-with-federal-immigration-agents",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local police in {realm-name} work with federal immigration agents today. I'll keep that partnership in place.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-duty-bound", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-people-in-realm-name-are-afraid-to-call-the-police-crimes-g",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When people in {realm-name} are afraid to call the police, crimes go unreported and witnesses stay quiet. That makes everyone less safe.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.immigration-is-a-federal-job-local-police-in-realm-name-have-eno",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Immigration is a federal job. Local police in {realm-name} have enough to do keeping their own neighborhoods safe.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-local-police-in-realm-name-to-stop-doing-the-federal-gove",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want local police in {realm-name} to stop doing the federal government's immigration work and get back to fighting local crime.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-local-police-in-realm-name-to-team-up-with-federal-imm",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want local police in {realm-name} to team up with federal immigration agents. I'd rather they keep their focus on the crimes our neighbors report.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
       "key": "outline-theme.pledge.inaugural-i-won-t-sign-anything-that-weakens",
       "move": "pledge",
       "kind": "spoken",

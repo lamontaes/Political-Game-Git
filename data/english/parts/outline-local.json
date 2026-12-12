@@ -5558,6 +5558,781 @@
       "issues": ["none"]
     },
     {
+      "key": "outline-local.stand.i-ll-work-to-pass-a-law-in-realm-name-that-protects-unborn-child",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to pass a law in {realm-name} that protects unborn children.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-defend-the-law-in-realm-name-that-protects-unborn-children",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll defend the law in {realm-name} that protects unborn children, and push for more help for the mothers who carry them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-devoted",
+        "personality-v1:facet-supportive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-believe-every-life-is-worth-protecting-and-i-won-t-apologize-f",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I believe every life is worth protecting, and I won't apologize for saying so in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-proud"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-fight-any-bill-in-realm-name-that-takes-the-decision-about",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll fight any bill in {realm-name} that takes the decision about a pregnancy away from a woman and her doctor.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-repeal-the-abortion-law-in-realm-name-so-a-woman-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to repeal the abortion law in {realm-name}, so a woman and her doctor make the decision, not the government.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-trust-the-women-of-realm-name-to-make-their-own-decisions-abou",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I trust the women of {realm-name} to make their own decisions about their own pregnancies.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.restrict-abortion",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "doctors-and-pro-life-groups-argue-over-restricting-abortion"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.restrict-abortion"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-push-to-give-local-governments-in-realm-name-more-say-over",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push to give local governments in {realm-name} more say over their own business.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-defend-the-power-local-governments-in-realm-name-have-to-ha",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll defend the power local governments in {realm-name} have to handle their own business.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.local-leaders-in-realm-name-shouldn-t-have-to-wait-for-permissio",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local leaders in {realm-name} shouldn't have to wait for permission to fix a local problem.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-oppose-handing-more-power-to-every-local-government-in-real",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll oppose handing more power to every local government in {realm-name}. One set of rules works better for everybody.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-bring-back-one-set-of-rules-that-covers-every-commu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to bring back one set of rules that covers every community in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.builders-in-realm-name-need-to-know-the-rules-before-they-break",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Builders in {realm-name} need to know the rules before they break ground, not find out halfway through that local officials have changed them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.broaden-local-authority",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["cities-and-builders-argue-over-how-much-towns-can-decide"],
+      "issues": [
+        "question:us-policy-positions:government-operations.broaden-local-authority"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-push-for-a-law-in-realm-name-that-says-no-one-can-be-fired",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push for a law in {realm-name} that says no one can be fired or turned away from a home for who they are.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-protect-the-law-in-realm-name-that-keeps-people-from-being",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll protect the law in {realm-name} that keeps people from being turned away for who they are.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-local.stand.everyone-in-realm-name-deserves-a-fair-shot-at-a-job-and-a-place",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Everyone in {realm-name} deserves a fair shot at a job and a place to live.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-oppose-any-new-anti-discrimination-law-in-realm-name-that-l",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll oppose any new anti-discrimination law in {realm-name} that leaves small businesses at the mercy of lawsuits.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-repeal-the-anti-discrimination-law-in-realm-name-an",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to repeal the anti-discrimination law in {realm-name} and protect the conscience of small business owners.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-local.stand.small-business-owners-in-realm-name-should-be-free-to-run-their",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Small business owners in {realm-name} should be free to run their businesses by their own beliefs.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-proud", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "employers-and-churches-argue-over-a-ban-on-discrimination-in-housing-and-work"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-push-to-have-local-police-and-jails-in-realm-name-work-with",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll push to have local police and jails in {realm-name} work with federal immigration agents.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-keep-local-police-in-realm-name-working-with-federal-immigr",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll keep local police in {realm-name} working with federal immigration agents.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-someone-is-in-a-jail-in-realm-name-for-a-serious-crime-and-fe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If someone is in a jail in {realm-name} for a serious crime and federal agents want them, the jail should pick up the phone.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-oppose-any-plan-to-turn-local-police-in-realm-name-into-imm",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll oppose any plan to turn local police in {realm-name} into immigration agents.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.i-ll-work-to-end-the-deal-that-has-local-police-in-realm-name-do",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll work to end the deal that has local police in {realm-name} doing immigration work.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-mother-in-realm-name-who-sees-a-crime-should-be-able-to-call-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A mother in {realm-name} who sees a crime should be able to call the police without fearing for her family.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "sheriffs-and-immigrant-advocates-argue-over-working-with-immigration-agents"
+      ],
+      "issues": [
+        "question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement"
+      ]
+    },
+    {
       "key": "outline-local.stand.i-can-t-go-along-with-it-since",
       "move": "stand",
       "kind": "spoken",
