@@ -12362,6 +12362,426 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-local.stand.any-tax-on-income-in-should-ask-a-higher-rate-of-the-people-who",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Any tax on income in {realm-name} should ask a higher rate of the people who own the stores than of the people stocking the shelves.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.i-support-taxing-higher-incomes-at-higher-rates-in-because-fairn",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I support taxing higher incomes at higher rates in {realm-name}, because fairness means asking the most of those who can most afford it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.a-working-family-in-feels-every-dollar-of-its-tax-bill-and-a-mil",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A working family in {realm-name} feels every dollar of its tax bill and a millionaire barely notices, so the rates shouldn't be the same.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.higher-rates-at-the-top-let-us-keep-taxes-down-for-the-teachers",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Higher rates at the top let us keep taxes down for the teachers, mechanics and nurses in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.when-those-who-earn-the-most-in-pay-a-higher-rate-the-rest-of-us",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When those who earn the most in {realm-name} pay a higher rate, the rest of us don't have to make up the difference.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.fair-taxes-aren-t-about-punishing-success-they-re-about-making-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Fair taxes aren't about punishing success. They're about making sure everyone in {realm-name} pays in line with what they can afford.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.many-business-owners-report-their-business-s-earnings-on-their-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Many business owners report their business's earnings on their own returns, so higher rates on top incomes in {realm-name} would land on those who sign paychecks.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.i-m-against-charging-higher-rates-on-higher-incomes-because-peop",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against charging higher rates on higher incomes, because people in {realm-name} should keep more of what they earn as they get ahead.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.tax-brackets-invite-games-over-who-lands-in-which-one-and-i-don",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Tax brackets invite games over who lands in which one, and I don't want {realm-name} taxing people's incomes by bracket.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.give-lawmakers-the-power-to-tax-a-few-people-more-and-sooner-or",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Give lawmakers the power to tax a few people more, and sooner or later the few in {realm-name} turn into many.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.top-earners-can-take-their-businesses-and-the-jobs-they-create-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Top earners can take their businesses and the jobs they create elsewhere, and higher rates on them would give them a reason to leave {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
+    },
+    {
+      "key": "outline-local.stand.before-we-ask-anyone-in-to-pay-a-higher-rate-we-should-make-sure",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before we ask anyone in {realm-name} to pay a higher rate, we should make sure every tax dollar is already well spent.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "floor-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:fiscal.graduated-income-tax",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": ["officials-argue-over-taxing-higher-incomes-at-higher-rates"]
     }
   ]
 }
