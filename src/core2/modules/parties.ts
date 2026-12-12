@@ -207,7 +207,7 @@ export function stateParties(
         party.side > 0 ? counted.republicanShare : 1 - counted.republicanShare,
       source: `The century's count of ${counted.year} in the state (${counted.id})`,
     }));
-  // Who holds the state's chambers in this world (realistic, not real).
+  // Who holds the state's chambers in this world: the century's seats.
   const chambers = worldRoster(seed).places[stateKey] ?? {};
   const seats = new Map<string, number>();
   for (const chamber of Object.values(chambers))
@@ -229,8 +229,7 @@ export function stateParties(
   return [...seats].map(([name, n]) => ({
     name,
     share: total ? n / total : 0,
-    source:
-      "Open States current legislative roster (public domain): party seat shares",
+    source: "The century's seats in the state's legislature: party seat shares",
   }));
 }
 

@@ -33,7 +33,6 @@ import {
   recountRuleFor,
 } from "../recount-rules";
 import { isExplicitlyControlledPersonV1 } from "../player-control-state-v1";
-import senateClasses from "../../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import contingentData from "../data/elections/contingent-election.json" with { type: "json" };
 import electorsData from "../data/elections/electoral-votes.json" with { type: "json" };
 import { contingentElection } from "../contingent-election";
@@ -207,6 +206,8 @@ import {
   endedTermsOnSeat,
   allOffices,
   allSeats,
+  partisanBallot,
+  senateSeats,
 } from "./offices";
 import {
   INDEPENDENT,
@@ -216,7 +217,6 @@ import {
   currentOfficial,
   holderOf,
   officialCandidate,
-  researchedHolderParty,
 } from "./officials";
 import type { OfficeInput, SeatInput } from "./offices";
 import {
@@ -235,7 +235,7 @@ import {
   stateParties,
 } from "./parties";
 import { ballotCuesOf, ballotForms, ballotOrderRule } from "../ballot-order";
-import { caucusSide, nationalParty, partySide } from "../party-sides";
+import { nationalParty, partySide } from "../party-sides";
 import {
   promisesOf,
   recordAppeal,
@@ -261,7 +261,6 @@ import {
   citizenShareOf,
   housePlace,
   legislativePlace,
-  publishedSenateSeats,
   statePlaces,
   worldRoster,
   type ElectoratePlace,
@@ -6187,14 +6186,6 @@ function scheduleElection(api: CoreAPI, year: number): void {
   });
 }
 
-const classes = (
-  senateClasses as unknown as {
-    states: Record<
-      string,
-      { class: number; party: string; nextElection: number }[]
-    >;
-  }
-).states;
 const electors = electorsData as unknown as {
   toWin: number;
   states: Record<string, number>;
@@ -6436,8 +6427,7 @@ function decideSpecial(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   const nonpartisan =
     isOutsideOffice(api, office) &&
     !office.kind.startsWith("legislature-") &&
-    researchedHolderParty(office.jurisdiction!, seat.id, "elected")?.party ===
-      null;
+    !partisanBallot(office.jurisdiction!, office.kind);
   decide(
     api,
     {
@@ -7021,11 +7011,7 @@ function racesIn(api: CoreAPI, year: number): readonly Race[] {
     // An office elected without party labels is counted by the places' lean,
     // and its winner takes the seat with no party.
     let nonpartisan = false;
-    if (
-      executive &&
-      researchedHolderParty(office.jurisdiction, seat.id, "elected")?.party ===
-        null
-    ) {
+    if (executive && !partisanBallot(office.jurisdiction, office.kind)) {
       // stopgapId: SG-GOV-outside-nonpartisan-race (another place's statewide office elected without party labels is not raced; its holder serves past the term's end)
       api.stopgap("SG-GOV-outside-nonpartisan-race");
       nonpartisan = true;
@@ -7062,23 +7048,18 @@ function racesIn(api: CoreAPI, year: number): readonly Race[] {
       });
     }
     // Senate seats whose class is up this year: a class pairs with its seat
-    // by the published holder; this world's holder stands for it.
-    const sorted = publishedSenateSeats(state);
+    // by order, as the century seats them; this world's holder stands for it.
     const held = seats.senate ?? [];
-    const used = new Set<number>();
-    for (const cls of classes[state] ?? []) {
-      const index = sorted.findIndex((p, i) => p === cls.party && !used.has(i));
-      if (index < 0) continue;
-      used.add(index);
-      if ((year - cls.nextElection) % 6 !== 0 || year < cls.nextElection)
-        continue;
+    for (const { index, electionYear } of senateSeats(state)) {
+      if (electionYear === undefined) continue;
+      if ((year - electionYear) % 6 !== 0 || year < electionYear) continue;
       const seatId = `seat:${state}:us-senate:${index}`;
       races.push({
         seatId,
         office: "us-senate",
         usps,
         code: "00",
-        incumbentParty: currentParty(api, seatId, held[index] ?? cls.party),
+        incumbentParty: currentParty(api, seatId, held[index] ?? null),
         leanSource: "2024 presidential vote in the state's counties",
         seatedOn: congressStart,
       });
@@ -7342,8 +7323,8 @@ function partyOnSideIn(stateKey: string, side: number, seed: string): string {
   return best?.name ?? nationalParty(side);
 }
 
-/** A member's side, with the side an independent caucuses with (party-sides data). */
-const sideOf = caucusSide;
+/** A member's side, by their party (party-sides data). */
+const sideOf = partySide;
 
 /**
  * Decide a race the town doesn't vote in: its blocks count it on the same
