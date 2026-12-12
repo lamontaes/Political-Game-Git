@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { campaignDay } from "../../../src/bench/campaign";
 import { fileForOffice } from "../../../src/bench/government";
+import { leaveHoldsToCharacter } from "../../../src/bench/office";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -25,11 +26,18 @@ import { advanceCore } from "../../../src/core2/life";
 import { P } from "../../../src/core2/parameters";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { CAMPAIGNS_MODULE_ID } from "../../../src/core2/modules/campaigns";
+import {
+  stateFloorHolds,
+  voteOnStateFloor,
+} from "../../../src/core2/office-day-state";
 import { SCHOOL_MODULE_ID } from "../../../src/core2/school-measures";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 import { CIRCUMSTANCES } from "../../../src/director/circumstance";
-import type { Director } from "../../../src/director/ledger";
+import {
+  DEFAULT_DIRECTOR_DATA,
+  type Director,
+} from "../../../src/director/ledger";
 import {
   lawName,
   purposeScene,
@@ -139,18 +147,66 @@ function playYear(
     const row = CIRCUMSTANCES.rows.find(
       (item) => `circumstance:${item.id}` === moment.label,
     )!;
-    if (result)
-      expect(
-        addDays(makeIsoDate(result.date), row.afterDays ?? 0),
-        moment.id,
-      ).toBe(moment.date);
+    // A row lands its days after the record; one whose news keeps
+    // (`keepsDays`) may land on any day of its window, where the day it was due
+    // went to another scene: the engine's own rule (ledger.ts, laterDays).
+    const window = (date: string) =>
+      Array.from(
+        {
+          length:
+            (row.keepsDays ?? row.afterDays ?? 0) - (row.afterDays ?? 0) + 1,
+        },
+        (_, step) => addDays(makeIsoDate(date), (row.afterDays ?? 0) + step),
+      );
+    // A later day of the window is the engine's only where each morning
+    // before it went to another of the player's scenes, the row was not yet
+    // due again (its spacing from its last showing, ledger.ts), or the row's
+    // one offer that morning went to another of its records (the day's board
+    // keeps the offers it cut): a kept row is offered each morning it is due
+    // until it wins the day once.
+    const everyDays =
+      DEFAULT_DIRECTOR_DATA.parameters[row.everyParameter]!.value;
+    const rowNotDue = (day: string) =>
+      book.schedule.some(
+        (other) =>
+          other.momentId !== moment.id &&
+          other.date <= day &&
+          addDays(makeIsoDate(other.date), everyDays) > day &&
+          book.momentsById.get(other.momentId)?.label === moment.label,
+      );
+    const offeredAnother = (day: string) =>
+      book.schedule.some(
+        (other) =>
+          other.date === day &&
+          (other.board?.offers ?? []).some(
+            (offer) =>
+              offer.rowId === row.id && offer.causeId !== moment.causeId,
+          ),
+      );
+    const laterOnlyAfterOthers = (date: string) => {
+      for (const day of window(date)) {
+        if (day >= moment.date) break;
+        if (rowNotDue(day) || offeredAnother(day)) continue;
+        expect(
+          book.schedule.some(
+            (other) =>
+              other.date === day &&
+              other.momentId !== moment.id &&
+              other.outcome.startsWith("scene"),
+          ),
+          `${moment.id}: lands on ${moment.date}, and on ${day} the player had no other scene`,
+        ).toBe(true);
+      }
+    };
+    if (result) {
+      expect(window(result.date), moment.id).toContain(moment.date);
+      laterOnlyAfterOthers(result.date);
+    }
     if (record) {
       // Its record is the day's own, or a row's days after it (the morning
-      // after the count).
-      expect(
-        addDays(makeIsoDate(record.date), row.afterDays ?? 0),
-        moment.id,
-      ).toBe(moment.date);
+      // after the count), within the row's window.
+      expect(window(record.date), moment.id).toContain(moment.date);
+      laterOnlyAfterOthers(record.date);
       if (!row.playerNamed)
         expect(record.personIds, moment.id).not.toContain(personId);
     }
@@ -286,12 +342,27 @@ function playYear(
       return undefined;
     }
   };
+  let lastPauseId = "";
   while (packet && packet.kind !== "complete") {
     if (packet.kind === "stop") {
       canvass();
-      for (const stop of packet.stop.modules) {
-        open(stop.recordId);
-      }
+      // A stop with a hold the player has not answered comes back as the same
+      // pause, its packet unchanged (player-v1.ts, resumePlayerV1): the player
+      // has seen its scenes, so they are opened once. Only then does the
+      // player leave the holds to the character, as the bench's checks do (a
+      // sitting member's meeting, a legislator's floor vote); a stop that moves
+      // on is left to play as it always did, so the meeting's own hearings and
+      // the hallway after it still happen. A scene the director offers again
+      // at a later pause is opened, and counted, again.
+      if (packet.pauseId === lastPauseId) {
+        leaveHoldsToCharacter(core, personId);
+        for (const billId of stateFloorHolds(coreAPI(core)))
+          voteOnStateFloor(coreAPI(core), personId, billId, "own");
+      } else
+        for (const stop of packet.stop.modules) {
+          open(stop.recordId);
+        }
+      lastPauseId = packet.pauseId;
       packet = resume({ kind: "stop", pauseId: packet.pauseId });
     } else
       packet = resume({

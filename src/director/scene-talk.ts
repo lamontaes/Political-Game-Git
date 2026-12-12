@@ -2329,7 +2329,8 @@ export function composeSceneTalk(
     };
     // The setup is told from the player's side: a purpose asked both ways (a
     // vote) has the player's own setup under the type's key, and the
-    // purpose's setup plays where the bank has none.
+    // purpose's setup plays where the bank has none. A variant is set by its
+    // family's narration where it has none of its own, as its other lines are.
     const setup = (at: string) =>
       render(
         {
@@ -2337,6 +2338,7 @@ export function composeSceneTalk(
           move: "narrate",
           role: "narrator",
           purpose,
+          ...(family ? { family } : {}),
           key: at,
         },
         cast.askerId,
