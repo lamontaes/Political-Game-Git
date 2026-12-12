@@ -14,14 +14,6 @@ lb = json.load(open(ROOT / "data/tables/local-business-counts.json"))
 pop = {}
 for row in lb["COUNTY_BUSINESS_ROWS"].split(";"):
     fips, rest = row.split(":"); v = int(rest.split(",")[0]); pop[fips] = v
-# Counties BEA leaves out (Puerto Rico's municipios): the sum of their ACS 2024 place populations.
-acs = json.load(open(ROOT / "data/research/money/place-population-acs-2024.json"))["placeCounties"]
-acs_county = {}
-for parts in acs.values():
-    for county, people in parts:
-        acs_county[county] = acs_county.get(county, 0) + people
-for county, people in acs_county.items():
-    if not pop.get(county): pop[county] = people
 te = json.load(open(ROOT / "data/tables/town-employment.json"))
 sectors = te["TOWN_EMPLOYMENT_META"]["sectors"]
 county_sector = {}

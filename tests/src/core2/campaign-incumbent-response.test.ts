@@ -21,6 +21,8 @@
  * campaign's door, counted or full) and steps up where more told them of a
  * yes to the challenger than to them; the same day with those yeses taken
  * away does not.
+ *
+ * Its race comes from the kit's finder (tests/support/campaign-incumbent-response-test-kit.ts), which waits for the next filing window, none later than a year after the world's first day, and passes over a place with none.
  */
 import { describe, expect, it } from "vitest";
 import {

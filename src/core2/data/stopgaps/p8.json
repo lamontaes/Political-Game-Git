@@ -376,7 +376,7 @@
     "file": "src/core2/population.ts",
     "line": 520,
     "whatItFakes": "Opening laws and officeholder rosters are not reconstructed for January 2021. Later-vintage economic and institution inputs cannot establish that historical legal state.",
-    "why": "CTO October 9 2:08 review requires this unresolved prototype input to be exposed separately. Resolved Oct 14, 2026 (start/inauguration-2025): games no longer open in January 2021. They open on January 20, 2025 (gameStartDate), where the starting law rows resolve by date for every place (law in force on the start date, tested across all 56) and the officials roster is the 119th Congress sworn January 3, 2025, with the president and vice president taking office on the opening day as a recorded public event.",
+    "why": "CTO October 9 2:08 review requires this unresolved prototype input to be exposed separately. Resolved Oct 14, 2026 (start/inauguration-2025): games no longer open in January 2021. They open on January 20, 2025 (gameStartDate), where the starting law rows resolve by date for every place (law in force on the start date, tested across all 56) and the officials roster is what each world's history from 1925 seated (src/core2/electorate-century.ts), with the president and vice president taking office on the opening day as a recorded public event.",
     "addedBy": "SOL-1258",
     "addedAt": "2026-10-09",
     "replacement": "Sourced January 2021 law and office baseline rows for the same real locality, county, state and country.",
