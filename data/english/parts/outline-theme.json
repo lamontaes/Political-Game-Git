@@ -10750,10 +10750,10 @@
       "elements": ["drivers-and-lawmakers-debate-per-mile-road-fees"]
     },
     {
-      "key": "outline-theme.stand.a-nurse-and-a-millionaire-in-realm-name-shouldn-t-pay-the-same-s",
+      "key": "outline-theme.stand.a-nurse-and-a-millionaire-in-realm-name-shouldn-t-pay-tax-at-the",
       "move": "stand",
       "kind": "spoken",
-      "text": "A nurse and a millionaire in {realm-name} shouldn't pay the same share of what they earn in income tax. Those who make the most can give a little more.",
+      "text": "A nurse and a millionaire in {realm-name} shouldn't pay tax at the same rate on what they earn. Those who make the most can give a little more.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -10792,10 +10792,10 @@
       "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
     },
     {
-      "key": "outline-theme.stand.tax-rates-that-rise-with-income-let-us-ask-less-of-most-families",
+      "key": "outline-theme.stand.tax-rates-that-rise-with-income-can-pay-for-the-schools-and-road",
       "move": "stand",
       "kind": "spoken",
-      "text": "Tax rates that rise with income let us ask less of most families in {realm-name} and still pay for schools and roads.",
+      "text": "Tax rates that rise with income can pay for the schools and roads of {realm-name} and ask the least of the families who earn the least.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -10876,10 +10876,10 @@
       "issues": ["question:us-policy-positions:fiscal.graduated-income-tax"]
     },
     {
-      "key": "outline-theme.stand.rent-groceries-and-gas-take-a-bigger-share-of-a-small-paycheck-t",
+      "key": "outline-theme.stand.a-graduated-income-tax-grows-with-you-it-asks-little-while-you-r",
       "move": "stand",
       "kind": "spoken",
-      "text": "Rent, groceries and gas take a bigger share of a small paycheck. Tax rates that rise with income leave families in {realm-name} more of what they need.",
+      "text": "A graduated income tax grows with you. It asks little while you're just starting to work, and more once you've made it in {realm-name}.",
       "uses": [
         {
           "subject": "state-of-the-state",
