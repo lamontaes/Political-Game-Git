@@ -13310,6 +13310,474 @@
       "issues": [
         "question:us-federal-positions:health.medicare-drug-price-negotiation"
       ]
+    },
+    {
+      "key": "outline-theme.stand.a-public-job-application-in-should-judge-people-on-their-skills",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A public job application in {realm-name} should judge people on their skills first, and let an old record come up later in the hiring, not end it on page one.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.people-who-have-served-their-time-need-steady-work-to-stay-on-tr",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People who have served their time need steady work to stay on track, and {realm-name} should give them a fair look when they apply to work for the public.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-hires-the-first-question-should-be-whether-you-can-do-the-j",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When {realm-name} hires, the first question should be whether you can do the job, not what you did years ago.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-checked-box-shouldn-t-keep-a-qualified-person-from-ever-gettin",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A checked box shouldn't keep a qualified person from ever getting an interview for a public job in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.asking-about-a-record-after-someone-has-shown-they-qualify-still",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Asking about a record after someone has shown they qualify still lets {realm-name} check backgrounds, and it gives people a chance to be seen first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-past-mistake-shouldn-t-follow-someone-for-life-and-when-hires",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A past mistake shouldn't follow someone for life, and when {realm-name} hires its own workers, it should set the example for every other employer.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.any-employer-should-know-who-it-s-hiring-from-the-start-and-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Any employer should know who it's hiring from the start, and the government of {realm-name} is no different when it hires.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.pushing-the-record-question-to-the-end-of-the-hiring-only-raises",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Pushing the record question to the end of the hiring only raises an applicant's hopes before the same answer, and the agencies of {realm-name} lose weeks starting over.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-public-jobs-in-put-workers-near-children-money-or-the-sick",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some public jobs in {realm-name} put workers near children, money or the sick, and the people hiring for them should be able to ask about a record up front.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.being-honest-about-a-record-on-an-application-is-a-fair-thing-to",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Being honest about a record on an application is a fair thing to ask of anyone who wants to work for the public in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-people-with-records-to-get-second-chances-but-hiding-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want people with records to get second chances, but hiding the question until the end doesn't change the answer, and {realm-name} still has to weigh it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.the-people-of-trust-their-government-to-know-who-it-puts-in-publ",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The people of {realm-name} trust their government to know who it puts in public jobs, and asking about a record up front is part of that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story (Fable)",
+      "date": "2026-12-12",
+      "elements": [
+        "officials-argue-over-asking-about-records-on-public-job-applications"
+      ]
     }
   ]
 }
