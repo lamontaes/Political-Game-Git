@@ -15,9 +15,13 @@ import type { CoreState } from "../../../src/core2/types";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { townSeats } from "../../../src/core2/modules/offices";
 import {
+  ELECTIONS_MODULE_ID,
   fileCandidacy,
   openContests,
+  type ContestRow,
 } from "../../../src/core2/modules/elections";
+import { addMonths } from "../../../src/core2/kernel/dates";
+import { advanceToRaceFiling } from "../../support/gov-test-clock";
 import { campaignFor, giftOf } from "../../../src/core2/modules/campaigns";
 import { campaignDay, campaignView } from "../../../src/bench/campaign";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
@@ -46,6 +50,42 @@ it("Call donors names each person reached with their gift or why not, and the ra
     const api = coreAPI(core as CoreState);
     const where = `${place.name}, ${place.state} (${place.key}), run seed ${runSeed}, place seed ${place.seed}`;
     placesTried.push(`${place.name}, ${place.state}`);
+    // A candidate files for a local race (not federal, not state). A place
+    // whose local windows open after the start date has nothing to file for
+    // that day, so the world plays to the earliest local window whose
+    // deadline hasn't passed, as a player there would wait for it. A window
+    // of another level open first is not waited on. Only a place with no
+    // local window within the year is passed over, by name.
+    // Once a gift and a refusal are both seen, a later draw files nobody
+    // (the candidate loop stops at once), so it waits for no window.
+    if (gifts > 0 && refusals > 0) continue;
+    const yearOut = addMonths(core.date, 12);
+    const race = (
+      api
+        .moduleState(ELECTIONS_MODULE_ID)
+        .table("contests")
+        .rows() as unknown as ContestRow[]
+    )
+      .filter(
+        (c) =>
+          c.level !== "federal" &&
+          c.level !== "state" &&
+          c.filingDeadline >= core.date &&
+          (c.filingOpens ?? core.date) <= yearOut,
+      )
+      .sort(
+        (a, b) =>
+          (a.filingOpens ?? core.date).localeCompare(
+            b.filingOpens ?? core.date,
+          ) ||
+          a.filingDeadline.localeCompare(b.filingDeadline) ||
+          a.id.localeCompare(b.id),
+      )[0];
+    if (!race) {
+      passedOver.push(`${where}: no local race opens for filing by ${yearOut}`);
+      continue;
+    }
+    advanceToRaceFiling(core as CoreState, race);
     const year = Number(core.date.slice(0, 4));
     const adults = townResidentsByCash(core, coreAPI(core)).filter(
       (p) =>
@@ -150,11 +190,10 @@ it("Call donors names each person reached with their gift or why not, and the ra
         `${where}; filing ${filing.id}, candidate ${candidate.id}; asked ${taken.calls.length}, gave ${taken.calls.filter((c) => c.givenMinor > 0).length}, raised ${sum}; first gift ${taken.calls.find((c) => c.givenMinor > 0)?.personId ?? "none"}`,
       );
     }
-    // A place whose local filing window is not open on the start date has
-    // nothing to file for that day and is passed over by name; the draw goes
-    // on, as playing each place to its window costs about two minutes.
     if (!tried && !(gifts > 0 && refusals > 0))
-      passedOver.push(`${where}: no local race took a filing on ${core.date}`);
+      passedOver.push(
+        `${where}: nobody's filing for a local race took on ${core.date} (waited for ${race.id})`,
+      );
   }
   process.stdout.write(
     `donor calls:\n${seen.join("\n")}\npassed over: ${passedOver.join("; ") || "none"}\n`,
