@@ -134,6 +134,13 @@ describe("the press in the played world", () => {
       ),
     );
     expect(moved, where).toBe(true);
+    // A news desert has no town outlet whose reporter could leave and return.
+    if (!outlets.some((o) => o.tier !== "national")) {
+      console.log(
+        `press-played: only the national tier in ${where}; no town desk to leave`,
+      );
+      return;
+    }
     // A departure must not manufacture another employee. Then the same
     // worker may return through the shared payroll route with a new job.
     const local = outletsHere(api).find(
