@@ -107,6 +107,9 @@ interface Fired {
  * circumstance is opened and, when it has a purpose, answered with its first
  * reply on its own day; a choice takes its first offer.
  */
+/** Pauses that came back unchanged, held for the player, by the life they were in (printed with the scenes). */
+const heldPauses = new Map<string, number>();
+
 function playYear(
   core: CoreState,
   director: Director,
@@ -304,6 +307,7 @@ function playYear(
       // the hallway after it still happen. A scene the director offers again
       // at a later pause is opened, and counted, again.
       if (packet.pauseId === lastPauseId) {
+        heldPauses.set(where, (heldPauses.get(where) ?? 0) + 1);
         leaveHoldsToCharacter(core, personId);
         for (const billId of stateFloorHolds(coreAPI(core)))
           voteOnStateFloor(coreAPI(core), personId, billId, "own");
@@ -527,7 +531,10 @@ it(`a record anywhere in the world calls a scene where the player is (seed ${see
           }`;
         })
         .join("\n") +
-      "\n",
+      `\n  pauses held and asked again: ${
+        [...heldPauses].map(([life, n]) => `${n} in ${life}`).join("; ") ||
+        "none"
+      }\n`,
   );
   expect(unfired(), tried.join("; ")).toEqual([]);
   // Up to six played years, each about a minute: the budget for all of them.
