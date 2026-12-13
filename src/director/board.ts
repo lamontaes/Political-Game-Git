@@ -25,6 +25,7 @@ import { contestOf } from "../core2/elections-reads";
 import { lawRowById } from "../core2/modules/laws-reads";
 import { billById } from "../core2/modules/bodies-reads";
 import { LAWS_MODULE_ID } from "../core2/modules/laws";
+import { CORRUPTION_MODULE_ID, crimeRecord } from "../core2/modules/corruption";
 import { LEGISLATURE_MODULE_ID, votesOn } from "../core2/modules/legislature";
 import { OFFICE_DAY_MODULE_ID, stopsOf } from "../core2/modules/office-day";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
@@ -682,8 +683,8 @@ function lawPassedBy(
  * Whether a cause is the person's own record: a record of their own act (a
  * vote cast, a bill they wrote or carried, a filing, an executive act, a
  * speech they gave), a record that reads one (a story of the vote they cast,
- * by its source record), or a law they passed reaching someone (Story lead,
- * Nov 17). Attending a sitting is not one: it is the job, and the household's
+ * by its source record), a report of a bribe they took, or a law they passed
+ * reaching someone (Story lead, Nov 17). Attending a sitting is not one: it is the job, and the household's
  * evening without them is the world reacting to it.
  */
 export function ownCause(
@@ -698,8 +699,23 @@ export function ownCause(
   const source = record.facts?.sourceRecordId;
   if (source && actOf(library, personId, core.durableLog.get(source)))
     return true;
+  // A record of a bribe the person took (the press's report of it, a reader's
+  // story of it) is what they did, read back to them: being asked about it is
+  // a consequence of their own act, never rationed by the room.
+  if (tookBribe(core, personId, record.facts?.crimeId)) return true;
   const lawId = record.facts?.lawId;
   return !!lawId && lawPassedBy(core, personId, lawId);
+}
+
+/** Whether the crime record names a bribe the person took as the official. */
+function tookBribe(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+  crimeId: string | undefined,
+): boolean {
+  if (!crimeId || !core.modules.has(CORRUPTION_MODULE_ID)) return false;
+  const crime = crimeRecord(coreAPI(core as CoreState), crimeId);
+  return !!crime?.taken && crime.officialId === personId;
 }
 
 /**
