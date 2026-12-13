@@ -132,7 +132,6 @@ export {
   senateSides,
   stateRightShare,
   worldRoster,
-  worldSwing,
 } from "../electorate-places";
 /** The century before day one (electorate-century.ts), for the engines that seat and record its result. */
 export {
@@ -162,6 +161,12 @@ export {
 } from "../electorate-century";
 export { partyKeyIssues } from "../electorate-century-laws";
 export type { PartyPositions, PartyStand } from "../electorate-century-laws";
+// Re-exported so past races size their ballots through this entry (families guard).
+export {
+  centuryDistrictEligible,
+  centuryStateEligible,
+  centuryStateTurnout,
+} from "../electorate-century";
 
 export interface ContestRow extends ElectionDates {
   readonly id: string;

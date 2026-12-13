@@ -234,7 +234,7 @@
   "pastPresidentialElectionYear": {
     "value": 2024,
     "tag": "SOURCED",
-    "citation": "The presidential election the research holds: Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024 (data/source/electoral-calibration-2024/corpus.json)."
+    "citation": "The presidential election the research holds: Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024 (read once for calibration only; the real table is not in the game (owner, Dec 7, 2026))."
   },
   "pastDaysPerYear": {
     "value": 365.25,

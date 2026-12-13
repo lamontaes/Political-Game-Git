@@ -3,20 +3,30 @@
  * v0.73.0 playtest, Nov 1: "I can tell that's the generated number of people,
  * not the simulated amount of votes"; pool item
  * elections-past-race-votes-from-electorate). Its total is the ballots its
- * state or territory reported, a district's share of them or the whole for an
- * at-large seat, never the town's own full people; and its office is titled
- * as the chamber's record names its members, never a placeholder.
+ * state or territory cast at the century's last count (the world's own adult
+ * citizens at the turnout of its last presidential count, a territory's of
+ * its last delegate race; electorate-century.ts), a district's share of them
+ * as the century sizes the district or the whole for an at-large seat, never
+ * the town's own full people; and its office is titled as the chamber's
+ * record names its members, never a placeholder.
  *
  * Two places a run, both drawn from all 56 on a seed nobody chose
  * (GOLDEN_PATH_SEED pins it): the first drawn place, and the first drawn
- * place whose jurisdiction casts no presidential vote (read from the 2024
- * corpus), where the territory's own reported ballots must stand in.
+ * place whose jurisdiction casts no presidential vote, where the century's
+ * count of the territory's delegate race must stand in.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import {
+  centuryDistrictEligible,
+  centuryRecordVotes,
+  centuryStateEligible,
+  centuryStateTurnout,
+} from "../../../src/core2/electorate-century";
+import { choosesPresident } from "../../../src/core2/electorate-places";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -34,21 +44,6 @@ const DRAWS = 400;
 
 const json = (path: string) =>
   JSON.parse(readFileSync(path, "utf8")) as unknown;
-const presidential = new Map(
-  (
-    json("data/source/electoral-calibration-2024/corpus.json") as {
-      presidentialByState: { stateUsps: string; totalVotes: number }[];
-    }
-  ).presidentialByState.map((r) => [r.stateUsps, r.totalVotes]),
-);
-const territory = (
-  json("data/research/elections/territory-ballots.json") as {
-    places: Record<
-      string,
-      { delegate?: { ballots: number }; governor?: { ballots: number } }
-    >;
-  }
-).places;
 const chambers = (
   json("data/research/offices/state-offices.json") as {
     places: Record<
@@ -62,11 +57,24 @@ const chambers = (
   }
 ).places;
 const usps = (state: string) => state.replace(/^US-/, "");
-/** The ballots a jurisdiction reported for its whole electorate, from data. */
-const reportedBallots = (state: string) =>
-  presidential.get(usps(state)) ??
-  territory[usps(state)]?.governor?.ballots ??
-  territory[usps(state)]?.delegate?.ballots;
+/**
+ * The ballots a jurisdiction cast at the century's last count: its eligible
+ * voters at that count's turnout. Undefined where the century counted nothing.
+ */
+const reportedBallots = (seed: string, state: string) => {
+  const turnout = centuryStateTurnout(seed, usps(state));
+  return turnout === undefined
+    ? undefined
+    : centuryStateEligible(seed, usps(state)) * turnout;
+};
+/** A legislative seat's ballots at the century's last count, as the century sizes its district. */
+const districtBallots = (seed: string, state: string, seatId: string) => {
+  const eligible = centuryDistrictEligible(seed, { seatId });
+  const turnout = centuryStateTurnout(seed, usps(state));
+  return eligible === undefined || turnout === undefined
+    ? undefined
+    : eligible * turnout;
+};
 
 interface Row {
   readonly id: string;
@@ -74,6 +82,7 @@ interface Row {
   readonly officeId: string;
   readonly date: string;
   readonly totalVotes: number;
+  readonly centuryRecordId?: string;
   readonly source: { readonly tag: string };
 }
 
@@ -124,13 +133,13 @@ function checkPlace(
     (r) => offices.get(r.officeId)?.kind.startsWith("legislature-"),
   );
   expect(rows.length, `${where}: no past legislature race`).toBeGreaterThan(0);
-  // Every jurisdiction with a legislature reports its electorate's ballots
-  // in the data (its presidential vote, or a territory's own races); a
-  // missing total would leave the town's people standing in.
-  const reported = reportedBallots(place.state);
+  // The century counts every jurisdiction with a legislature (its
+  // presidential vote, or a territory's delegate race); a missing total would
+  // leave the town's people standing in.
+  const reported = reportedBallots(place.seed, place.state);
   expect(
     reported,
-    `${where}: no reported ballots for ${place.state}`,
+    `${where}: no ballots the century cast in ${place.state}`,
   ).toBeTruthy();
   const lines: string[] = [];
   for (const r of rows) {
@@ -150,20 +159,35 @@ function checkPlace(
       r.totalVotes,
       `${where}: ${r.id} counted ${r.totalVotes} against ${named} named adults`,
     ).toBeGreaterThan(named);
-    // An estimated race counts its share of what the jurisdiction reported:
-    // the whole for an at-large seat, its district's for the rest, at an
+    // A race the century counted keeps its own record's votes cast.
+    if (r.centuryRecordId) {
+      expect(
+        r.totalVotes,
+        `${where}: ${r.id} against its century record ${r.centuryRecordId}`,
+      ).toBe(centuryRecordVotes(place.seed, r.centuryRecordId));
+      lines.push(
+        `${r.seatId} ${r.date} "${office.title}" ${r.totalVotes} (${r.centuryRecordId})`,
+      );
+      continue;
+    }
+    // An estimated race counts its share of what the jurisdiction cast: the
+    // whole for an at-large seat, its district's as the century sizes it for
+    // the rest (an even share where the century has no such seat), at an
     // off-year to a presidential turnout, moved once by the world's spread.
     if (r.source.tag === "ESTIMATED" && reported) {
       // (reported is asserted above; the guard narrows its type)
       const atLarge = /large/i.test(seat?.district ?? "");
-      const share = reported / (atLarge ? 1 : Math.max(1, office.seats));
+      const share = atLarge
+        ? reported
+        : (districtBallots(place.seed, place.state, r.seatId) ??
+          reported / Math.max(1, office.seats));
       expect(
         r.totalVotes,
-        `${where}: ${r.id} counted ${r.totalVotes}, its share of ${reported} reported is ${Math.round(share)}`,
+        `${where}: ${r.id} counted ${r.totalVotes}, its share of ${Math.round(reported)} cast is ${Math.round(share)}`,
       ).toBeGreaterThanOrEqual(share * 0.3);
       expect(r.totalVotes).toBeLessThanOrEqual(share * 1.5);
       lines.push(
-        `${r.seatId} ${r.date} "${office.title}" ${r.totalVotes} (share of ${reported} reported: ${Math.round(share * 0.3)} to ${Math.round(share * 1.5)})`,
+        `${r.seatId} ${r.date} "${office.title}" ${r.totalVotes} (share of ${Math.round(reported)} cast: ${Math.round(share * 0.3)} to ${Math.round(share * 1.5)})`,
       );
     } else
       lines.push(
@@ -186,7 +210,7 @@ it(`a past legislature race counts its electorate's ballots and titles its membe
       const legislature = chambers[place.state]?.legislature?.chambers?.length;
       if (!legislature) continue;
       if (!any) [any, anyDraw] = [place, draw];
-      if (!noPresident && !presidential.has(usps(place.state)))
+      if (!noPresident && !choosesPresident(place.state))
         [noPresident, noPresidentDraw] = [place, draw];
     }
     expect(

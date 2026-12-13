@@ -3,7 +3,7 @@
   "about": "Each policy question's left-right direction: the correlation across states between its recorded 2026 answer being yes and the state's 2024 Republican two-party presidential share. Positive leans right, negative leans left. Measured, not authored.",
   "sources": [
     "data/research/laws/starting-law-2026 (each state's recorded answer and its source)",
-    "data/source/electoral-calibration-2024/corpus.json (Clerk of the House, 2024 presidential results by state)"
+    "Clerk of the U.S. House, Statistics of the Presidential and Congressional Election of November 5, 2024, presidential results by state (read once for calibration only; the real table is not in the game (owner, Dec 7, 2026))"
   ],
   "minimumStates": 20,
   "script": "scripts/research/export-issue-axes.py",

@@ -160,10 +160,11 @@ describe("a petition asks its own electorate's count", () => {
       0,
     );
     expect(outside).toBeGreaterThan(weekOutside);
-    // Signatures come from the state's counties outside the town.
+    // Signatures come from the state's counties outside the town (each a
+    // county area of the map, by its geoid: Wisconsin's state code is 55).
     expect(Object.keys(checked.outsideSigned ?? {}).length).toBeGreaterThan(10);
     for (const id of Object.keys(checked.outsideSigned ?? {}))
-      expect(id.startsWith("county:WI|")).toBe(true);
+      expect(id, id).toMatch(/^county:55\d{3}$/);
     // Paid on the journal at the per-signature price.
     expect(campaignFor(api, filing.id).spentByKind?.circulators).toBe(
       outside * price,

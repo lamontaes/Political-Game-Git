@@ -23,7 +23,7 @@ checked: fable 2026-11-10
 
 **What.** A territory's prior elections (its delegate and governor) count only the town's own ballots, since territories cast no presidential vote to scale from (stopgap `SG-CORE-past-territory-ballots`). The replacement data exists only as estimates from web summaries, not certified returns. Replace the estimates with each territory's certified 2024 delegate and governor returns, recording the deciding-round winner and share separately from first-round totals (PR #5747 was sent back because it called the largest first-round candidate the winner of a runoff), and read them in place of the town's ballots.
 
-**Cause.** Found in code: `src/core2/past-elections.ts` (`stateBallots`, line 192, and `townBallots`, line 267) carries `SG-CORE-past-territory-ballots` (row in `src/core2/data/stopgaps/core.json`); `data/research/elections/territory-ballots.json` holds ESTIMATED figures from web summaries, not certified returns.
+**Cause.** Found in code: `src/core2/past-elections.ts` (`stateBallots`, line 192, and `townBallots`, line 267) carries `SG-CORE-past-territory-ballots` (row in `src/core2/data/stopgaps/core.json`); the territory ballots table (deleted Dec 9, 2026) holds ESTIMATED figures from web summaries, not certified returns.
 
 **Fix.** Replace the estimates with each territory's certified delegate and governor returns, record deciding-round winner and share separately from first-round totals, and read them in `past-elections.ts` in place of the town's ballots. Resolve the stopgap row.
 
@@ -35,7 +35,7 @@ checked: fable 2026-11-10
 
 **Waits on.** Research access to territorial election office sites (the item's blocked-on).
 
-**Files.** src/core2/past-elections.ts, data/research/elections/territory-ballots.json, src/core2/data/stopgaps/core.json
+**Files.** src/core2/past-elections.ts, the territory ballots table (deleted Dec 9, 2026), src/core2/data/stopgaps/core.json
 
 **Notes.** First row: A territory's prior elections (its delegate and governor) count only the town's own ballots, since territories cast no presidential vote to scale from.
 

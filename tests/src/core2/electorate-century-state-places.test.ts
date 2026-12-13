@@ -3,20 +3,21 @@
  * 17, 2026; CTO lines 6935086070 and 6936902133 on #9747, family 8, pin electorate-places.ts
  * makePlace): in a world whose day one is the century's, a state's counties move together by one
  * shift so that the state's vote-weighted lean is its last century count, and each county keeps how
- * it differs from the others. Every world is a drawn place (skill drawn-place-tests); each
- * assertion names it and its seed.
+ * it differs from the others (its own seeded opening shift within `centuryCountyLeanSpread`,
+ * stopgap SG-HIST-century-county-leans). Every world is a drawn place (skill drawn-place-tests);
+ * each assertion names it and its seed.
  */
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import {
   centuryOf,
+  centuryParameter,
   setCenturyOpening,
 } from "../../../src/core2/electorate-century";
-import {
-  publishedStatePlaces,
-  statePlaces,
-} from "../../../src/core2/electorate-places";
+import { statePlaces } from "../../../src/core2/electorate-places";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { parameter } from "../../../src/core2/parameters";
+import { seededUnit } from "../../../src/core2/seeded";
 
 const RUN = `century-state-places:${Date.now()}`;
 
@@ -36,15 +37,19 @@ it("puts each state's counted places on the century's last count, keeping their 
       const places = statePlaces(usps, place.seed);
       if (!places.length) continue;
       states += 1;
-      const votes = places.reduce((s, p) => s + p.votes2024, 0);
+      const votes = places.reduce((s, p) => s + p.votes, 0);
       const mean =
-        places.reduce((s, p) => s + p.votes2024 * p.rightShare, 0) / votes;
+        places.reduce((s, p) => s + p.votes * p.rightShare, 0) / votes;
       expect(mean, `${where}: ${stateKey}`).toBeCloseTo(lean, 9);
-      // One shift for every place that the bounds did not stop.
-      const published = publishedStatePlaces(usps, place.seed);
+      // One shift for every place that the bounds did not stop, from where
+      // each county stands apart by its own seeded opening shift.
+      const spread = centuryParameter("centuryCountyLeanSpread");
+      const own = (id: string) =>
+        parameter("half") +
+        (2 * seededUnit(place.seed, `century:lean:${id}`) - 1) * spread;
       const shifts = new Set(
         places
-          .map((p, k) => p.rightShare - published[k]!.rightShare)
+          .map((p) => p.rightShare - own(p.id))
           .filter(
             (_, k) => places[k]!.rightShare > 0 && places[k]!.rightShare < 1,
           )

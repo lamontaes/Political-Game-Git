@@ -3012,11 +3012,7 @@ export type { OfficeLevel } from "../offices-local";
 /** A government's title as people say it, read through the executive family's entry. */
 export { partySide } from "../party-sides";
 export { novemberGeneralElectionDay } from "../gov-rules/town-election-calendar";
-export {
-  CORPUS,
-  worldWinnerShare,
-  type PastRace,
-} from "../offices-past-results";
+export { worldWinnerShare } from "../offices-past-results";
 
 const ticketPlaces = (
   stateOfficesResearch as unknown as {

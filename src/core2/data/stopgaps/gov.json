@@ -716,7 +716,7 @@
     "why": "The Clerk's House tables the game reads hold no delegate districts outside D.C., and the territories' eligible voters are not in the data (CPS does not survey them).",
     "addedBy": "OPUS-GOV-ELECTIONS",
     "addedAt": "2026-10-14",
-    "replacement": "Resolved Nov 11, 2026: each territory's 2024 delegate race votes cast (data/research/elections/house-delegates-2024.json, votesCast, tagged SOURCED or ESTIMATED with its source) size the place through statePlaces, so the race is counted on the election engine like any district. American Samoa's nonpartisan race has no two-caucus place and stays unplaced. Shown in world-races.test.ts.",
+    "replacement": "Resolved Nov 11, 2026: each territory's 2024 delegate race votes cast (a research table of real 2024 results) size the place through statePlaces, so the race is counted on the election engine like any district. American Samoa's nonpartisan race has no two-caucus place and stays unplaced. Shown in world-races.test.ts. Since Dec 9, 2026 (owner, Dec 7: no real figures) that table is deleted and a territory's place is its own voters at the turnout of the century's last delegate race (src/core2/electorate-places.ts statePlaces).",
     "status": "resolved"
   },
   {

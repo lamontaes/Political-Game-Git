@@ -6,7 +6,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { centuryLocalSeats } from "../../../src/core2/electorate-century";
 import {
   countyPlaceIdOf,
-  publishedStatePlaces,
+  statePlaces,
   townEligibleVoters,
 } from "../../../src/core2/electorate-places";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -54,11 +54,12 @@ it("every elected county office's century seat is counted on its county's electo
       continue;
     }
     const countyId = countyPlaceIdOf(names, usps);
-    const published = publishedStatePlaces(usps, world.core.seed).find(
+    // The county's place among the state's: the world's own adult citizens in the county area.
+    const countyPlace = statePlaces(usps, world.core.seed).find(
       (p) => p.id === countyId,
     );
-    if (!published) {
-      passed.push(`${where}: no published county place for ${names}`);
+    if (!countyPlace) {
+      passed.push(`${where}: no county place for ${names}`);
       continue;
     }
     const seats = centuryLocalSeats(world.core.seed, gameStartDate());
@@ -70,8 +71,8 @@ it("every elected county office's century seat is counted on its county's electo
       seen += 1;
       expect(
         seat.eligible,
-        `${where}: ${office.title} is counted on the county (${published.id}), not the town (${town})`,
-      ).toBe(published.eligible);
+        `${where}: ${office.title} is counted on the county (${countyPlace.id}), not the town (${town})`,
+      ).toBe(countyPlace.eligible);
     }
     if (!seen) {
       passed.push(`${where}: the century holds no county seat`);

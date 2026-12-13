@@ -40,15 +40,17 @@ function withoutProvenance(text: string): Buffer {
 describe("shipped data regression check", () => {
   it("detects plain and JavaScript-escaped names in emitted assets", () => {
     const policy = shippingPolicy();
+    // Names on the policy's own list (the governors' names were read from the
+    // 2024 calibration corpus, deleted Dec 9, 2026; check-data-shipping.mjs).
     expect(
       inspectShippingBytes(
-        Buffer.from('const data={name:"Gavin Newsom"}'),
+        Buffer.from('const data={name:"Jon Ossoff"}'),
         policy,
       ),
-    ).toContain("real-name:Gavin Newsom");
+    ).toContain("real-name:Jon Ossoff");
     expect(
-      inspectShippingBytes(Buffer.from('"Ron \\u0044eSantis"'), policy),
-    ).toContain("real-name:Ron DeSantis");
+      inspectShippingBytes(Buffer.from('"Phil \\u004Durphy"'), policy),
+    ).toContain("real-name:Phil Murphy");
     expect(
       inspectShippingBytes(Buffer.from('"Raphael G. Warnock"'), policy),
     ).toContain("real-name:Raphael G. Warnock");

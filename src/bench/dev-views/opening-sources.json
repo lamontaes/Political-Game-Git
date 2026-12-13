@@ -262,13 +262,9 @@
       "made": "world-offset",
       "what": "A place's citizen share"
     },
-    "src/core2/electorate-places.ts#worldSwing": {
+    "src/core2/electorate-places.ts#countyOwnLean": {
       "made": "world-offset",
-      "what": "A place's partisan swing"
-    },
-    "src/core2/electorate-places.ts#worldTurnoutFactor": {
-      "made": "world-offset",
-      "what": "A place's turnout"
+      "what": "A county's lean apart from its state"
     },
     "src/core2/firearm-ownership.ts#householdOwnsFirearm": {
       "made": "ad-hoc-draw",

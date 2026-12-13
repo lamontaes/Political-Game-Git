@@ -6,7 +6,8 @@
  * town's own named and counted voters. A town race stays the town's. A place
  * drawn from all 56; one with no county on record (an island area) or no
  * county race decided in the window is passed over by name. Set
- * GOLDEN_PATH_SEED to reproduce a run.
+ * GOLDEN_PATH_SEED to reproduce a run. Each election day's races are read
+ * the day after it is counted.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -53,61 +54,79 @@ it(`a county race counts the rest of the county's voters, a town race only the t
       tried.push(`${where}: no county on record`);
       continue;
     }
-    advanceCore(core, addDays(makeIsoDate(core.date), 730));
-    const contests = api
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("contests")
-      .rows() as unknown as ContestRow[];
     const results = api.moduleState(VOTING_MODULE_ID).table("results");
     const places = api.moduleState(VOTING_MODULE_ID).table("places");
-    const decided = (family: string) =>
-      contests.filter(
+    const contests = () =>
+      api
+        .moduleState(ELECTIONS_MODULE_ID)
+        .table("contests")
+        .rows() as unknown as ContestRow[];
+    const decided = (family: string, date: string) =>
+      contests().filter(
         (c) =>
           c.family === family &&
           !c.special &&
+          c.electionDate === date &&
           (results.get(`result:${c.id}`) as unknown as ResultRow | undefined)
             ?.winnerId,
       );
-    const countyRaces = decided("countyOffice");
+    // In play a count keeps only its newest election day's place records
+    // (voting.ts dropOlderTownReturns), so each election day's races are read
+    // the day after it, before a later day's count folds them away.
+    const end = addDays(makeIsoDate(core.date), 730);
+    const countyRaces: ContestRow[] = [];
+    let report = "";
+    for (;;) {
+      const today = makeIsoDate(core.date);
+      const day = contests()
+        .filter(
+          (c) =>
+            (c.family === "countyOffice" || c.family === "municipalOffice") &&
+            !c.special &&
+            c.electionDate >= today &&
+            c.electionDate < end,
+        )
+        .map((c) => c.electionDate)
+        .sort()[0];
+      if (!day) break;
+      advanceCore(core, addDays(makeIsoDate(day), 1));
+      for (const contest of decided("countyOffice", day)) {
+        countyRaces.push(contest);
+        const result = results.get(
+          `result:${contest.id}`,
+        ) as unknown as ResultRow;
+        const row = places.get(`place:${contest.id}:${county}`) as unknown as
+          { eligible: number; cast: number } | undefined;
+        // The rest of the county voted, counted by its place record.
+        expect(
+          row,
+          `${where}: ${contest.id} has no ${county} place`,
+        ).toBeTruthy();
+        expect(row!.eligible, `${where}: ${contest.id}`).toBeGreaterThan(0);
+        expect(
+          result.placesCast ?? 0,
+          `${where}: ${contest.id}`,
+        ).toBeGreaterThan(0);
+        // The town's own voters are counted too, beside the county's.
+        expect(
+          result.namedEligible + result.countedEligible,
+          `${where}: ${contest.id}`,
+        ).toBeGreaterThan(0);
+        report ||= `${contest.id} counted ${county} (${row!.eligible} eligible, ${Math.round(row!.cast)} cast) beside the town's ${result.namedEligible} named and ${result.countedEligible} counted voters; winner ${result.winnerId}`;
+      }
+      // A town race is still the town's alone.
+      for (const contest of decided("municipalOffice", day))
+        expect(
+          places.get(`place:${contest.id}:${county}`),
+          `${where}: town race ${contest.id} counted the county`,
+        ).toBeFalsy();
+    }
     if (!countyRaces.length) {
       tried.push(`${where}: no county race decided in two years`);
       continue;
     }
-    for (const contest of countyRaces) {
-      const result = results.get(
-        `result:${contest.id}`,
-      ) as unknown as ResultRow;
-      const row = places.get(`place:${contest.id}:${county}`) as unknown as
-        { eligible: number; cast: number } | undefined;
-      // The rest of the county voted, counted by its place record.
-      expect(
-        row,
-        `${where}: ${contest.id} has no ${county} place`,
-      ).toBeTruthy();
-      expect(row!.eligible, `${where}: ${contest.id}`).toBeGreaterThan(0);
-      expect(result.placesCast ?? 0, `${where}: ${contest.id}`).toBeGreaterThan(
-        0,
-      );
-      // The town's own voters are counted too, beside the county's.
-      expect(
-        result.namedEligible + result.countedEligible,
-        `${where}: ${contest.id}`,
-      ).toBeGreaterThan(0);
-    }
-    // A town race is still the town's alone.
-    for (const contest of decided("municipalOffice"))
-      expect(
-        places.get(`place:${contest.id}:${county}`),
-        `${where}: town race ${contest.id} counted the county`,
-      ).toBeFalsy();
-    const first = countyRaces[0]!;
-    const row = places.get(`place:${first.id}:${county}`) as unknown as {
-      eligible: number;
-      cast: number;
-    };
-    const result = results.get(`result:${first.id}`) as unknown as ResultRow;
     process.stdout.write(
-      `COUNTY RACE ${where}: ${countyRaces.length} county contests; ${first.id} counted ${county} (${row.eligible} eligible, ${Math.round(row.cast)} cast) beside the town's ${result.namedEligible} named and ${result.countedEligible} counted voters; winner ${result.winnerId}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
+      `COUNTY RACE ${where}: ${countyRaces.length} county contests; ${report}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
     );
     return;
   }

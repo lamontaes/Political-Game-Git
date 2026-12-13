@@ -42,7 +42,7 @@ describe(`a place's kept lean: ${where}`, () => {
   const lean = 0.2 + 0.6 * drawn("lean");
   const move = 0.04 * (drawn("move") - 0.5);
   const strength = 0.1 + 0.8 * drawn("strength");
-  const place = { id: "county:XX|Drawn", rightShare: lean };
+  const place = { id: "county:99001", rightShare: lean };
   // What a count read the move from, as the trace keeps it.
   const conditions = {
     month: "2028-11",
@@ -142,7 +142,7 @@ describe(`a place's kept lean: ${where}`, () => {
     expect(leanOf(rows, place), where).toBe(0.61);
     const state = { id: "state:XX", rightShare: 0.5 };
     const other = {
-      id: "county:XX|Other",
+      id: "county:99002",
       rightShare: 0.5 + 0.2 * drawn("other"),
     };
     // No row for the state: the county reads the value given for it.
@@ -177,7 +177,7 @@ describe(`the part of a result that is the place's own: ${where}`, () => {
     name: id,
     eligible: 100_000,
     rightShare,
-    votes2024: 60_000,
+    votes: 60_000,
     source: "a test place",
     ...(ownConditions === undefined ? {} : { ownConditions }),
   });

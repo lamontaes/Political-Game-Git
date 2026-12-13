@@ -73,12 +73,14 @@ describe(`turnout and the outcome web (${place.name}, seed ${seed})`, () => {
       expect(t.web, person.id).toBeDefined();
       expect(t.web!.recordId).toBe(row.id);
       expect(t.web!.links).toEqual(["independent-redistricting-to-turnout"]);
-      // A voter on the rolls turns out at their propensity over the survey's
-      // registered share of people like them (the calibration is of everyone),
-      // so the web's factor is what is left when that share is put back.
+      // A voter on the rolls turns out at their propensity with its odds
+      // raised by the survey's registered share of people like them (the
+      // calibration is of everyone), so the web's factor is what is left when
+      // that share is put back.
+      const share = Math.max(0.01, t.surveyRegistered);
       const factor =
         (t.registered === 1
-          ? t.propensity * t.surveyRegistered
+          ? (share * t.propensity) / (1 - t.propensity + share * t.propensity)
           : t.propensity) / propensityOf(t);
       // Equal unless the propensity hit its ceiling of one, or the voter is
       // not on the rolls (their turnout is the polls' registration cost's).

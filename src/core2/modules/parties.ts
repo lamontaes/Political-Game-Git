@@ -16,12 +16,15 @@
  * PEOPLE's views engine moving someone's views (until then views don't move).
  */
 import { placeStateKey } from "../place-map";
-import delegates from "../../../data/research/elections/house-delegates-2024.json" with { type: "json" };
 import nomination from "../../../data/research/elections/party-nomination-rules-2026.json" with { type: "json" };
 import parameters from "../data/campaigns/parameters.json" with { type: "json" };
 import { partySide } from "../party-sides";
 import { worldRoster } from "../electorate-places";
-import { centuryParties, centuryStateVote } from "../electorate-century";
+import {
+  centuryDistrictLean,
+  centuryParties,
+  centuryStateVote,
+} from "../electorate-century";
 import { stanceLean } from "./officials";
 import { partyLean, partyPosition } from "../campaign-stances";
 import { coreAPI, fillInPerson, registerModule } from "../state";
@@ -212,24 +215,15 @@ export function stateParties(
       if (!NOT_PARTIES.test(name)) seats.set(name, (seats.get(name) ?? 0) + n);
   const total = [...seats.values()].reduce((a, b) => a + b, 0);
   if (!total) {
-    // A territory with no roster: the parties of its 2024 delegate race.
-    const race = (
-      delegates as unknown as {
-        places: Record<
-          string,
-          { democraticPercent: number; republicanPercent: number }
-        >;
-      }
-    ).places[usps];
-    if (!race) return [];
-    return [
-      ["Democratic", race.democraticPercent],
-      ["Republican", race.republicanPercent],
-    ].map(([name, percent]) => ({
-      name: name as string,
-      share: (percent as number) / 100,
+    // A territory with no roster: the century's parties at where its last
+    // delegate race left the territory.
+    const lean = centuryDistrictLean(seed, { usps, houseCode: "0" });
+    if (lean === undefined) return [];
+    return parties.map((party) => ({
+      name: party.name,
+      share: party.side > 0 ? lean : 1 - lean,
       source:
-        "2024 U.S. House delegate result (data/research/elections/house-delegates-2024.json)",
+        "The century's last delegate race in the territory (src/core2/electorate-century.ts)",
     }));
   }
   return [...seats].map(([name, n]) => ({

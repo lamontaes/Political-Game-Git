@@ -66,7 +66,7 @@ function count(rightShare: number, field: readonly CandidateInputs[]) {
         name: "place",
         eligible: 100_000,
         rightShare,
-        votes2024: 100_000,
+        votes: 100_000,
         source: "test",
       },
     ],

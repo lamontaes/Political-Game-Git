@@ -38,7 +38,6 @@ import {
   type CandidateInputs,
 } from "./electorate-inputs";
 import { countParties, type RacePlace, type SampleVoter } from "./electorate";
-import { governmentProperName } from "./government-proper-name";
 import {
   lawSession,
   amountSeries,
@@ -54,10 +53,12 @@ import {
 import {
   congressSeatKeys,
   congressStateKeys,
-  publishedStatePlaces,
+  placeGrowth,
+  worldCountySizes,
   townEligibleVoters,
 } from "./electorate-places";
 import { seededUnit } from "./seeded";
+import { placeCountyPopulationShares } from "./place-map";
 import { worldLevel } from "./world-draw";
 import { pastParameter } from "./past-reads";
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
@@ -147,6 +148,8 @@ export interface CenturyStateVote {
   readonly republicanShare: number;
   /** +1 Republican, -1 Democratic: the side its electors went to. */
   readonly winnerSide: number;
+  /** The two parties' votes cast in the state. */
+  readonly votes: number;
 }
 
 /** One presidential election of the century and the term it began. */
@@ -235,8 +238,16 @@ export interface CenturySeat {
    * results, its races not kept; a race is counted for it only when someone opens it.
    */
   readonly hidden?: boolean;
-  /** A local seat's own electorate: the town's or county's eligible voters. */
+  /** A local seat's own electorate on day one: the town's or county's eligible voters. */
   readonly eligible?: number;
+  /**
+   * A local seat's place's people each year from 1925 over day one's (`placeGrowth`): its race in
+   * a year is counted among that year's voters, not day one's.
+   */
+  readonly growth?: {
+    readonly firstYear: number;
+    readonly shares: readonly number[];
+  };
   /** The holder's side now (+1 Republican, -1 Democratic). */
   side: number;
   /** The named-only holder: the same id for every term one person won. */
@@ -446,12 +457,77 @@ export function centuryStateVote(
       readonly republicanShare: number;
       readonly id: string;
       readonly year: number;
+      readonly votes: number;
     }
   | undefined {
   const last = centuryOf(seed, openingOf(seed)).presidencies.at(-1);
   const row = last?.states.find((state) => state.stateKey === stateKey);
   return last && row
-    ? { republicanShare: row.republicanShare, id: last.id, year: last.year }
+    ? {
+        republicanShare: row.republicanShare,
+        id: last.id,
+        year: last.year,
+        votes: row.votes,
+      }
+    : undefined;
+}
+
+/** A state's (by USPS) eligible voters as the century counts them: the world's own adult citizens. */
+export function centuryStateEligible(seed: string, usps: string): number {
+  return eligibleOf(seed, `US-${usps}`);
+}
+
+/**
+ * A state's turnout at the century's last count: its two-party votes for President over its
+ * eligible voters; a territory's, its last delegate race's over the territory's. Undefined where
+ * the century counted nothing there.
+ */
+export function centuryStateTurnout(
+  seed: string,
+  usps: string,
+): number | undefined {
+  const stateKey = `US-${usps}`;
+  const eligible = eligibleOf(seed, stateKey);
+  if (!(eligible > 0)) return undefined;
+  const century = centuryOf(seed, openingOf(seed));
+  const row = century.presidencies
+    .at(-1)
+    ?.states.find((state) => state.stateKey === stateKey);
+  if (row) return row.votes / eligible;
+  const seat = century.seats.get(`${stateKey}:house:0`);
+  const race = seat?.races.at(-1);
+  return seat && race
+    ? race.votes / districtEligible(seed, century.seats, seat, eligible)
+    : undefined;
+}
+
+/**
+ * A House district's or legislative seat's eligible voters as the century sizes them (its share
+ * of its state's, moved by its own seeded size). Undefined where the century has no such seat.
+ */
+export function centuryDistrictEligible(
+  seed: string,
+  district:
+    | { readonly usps: string; readonly houseCode: string }
+    | { readonly seatId: string },
+): number | undefined {
+  let seats: ReadonlyMap<string, CenturySeat>;
+  let seat: CenturySeat | undefined;
+  if ("seatId" in district) {
+    seats = centuryLegislatures(seed, openingOf(seed));
+    seat = seats.get(district.seatId);
+  } else {
+    seats = centuryOf(seed, openingOf(seed)).seats;
+    const stateKey = `US-${district.usps}`;
+    const code = Number(district.houseCode);
+    seat =
+      seats.get(`${stateKey}:house:${Number.isFinite(code) ? code : 0}`) ??
+      seats.get(`${stateKey}:house:0`);
+  }
+  if (!seat) return undefined;
+  const stateEligible = eligibleOf(seed, seat.stateKey);
+  return stateEligible > 0
+    ? districtEligible(seed, seats, seat, stateEligible)
     : undefined;
 }
 
@@ -618,13 +694,11 @@ function eligibleOf(seed: string, stateKey: string): number {
   const key = `${seed}|${stateKey}`;
   const known = eligibles.get(key);
   if (known !== undefined) return known;
-  const sum = (places: readonly { eligible: number }[]) =>
-    places.reduce((total, place) => total + place.eligible, 0);
-  // A territory has no county places: its people are sized by its delegate's race, as play's
-  // races size them (voting.ts worldRacePlaces).
-  const eligible =
-    sum(publishedStatePlaces(stateKey.slice(3), seed)) ||
-    sum(publishedStatePlaces(stateKey.slice(3), seed, 1));
+  // The world's own adult citizens, county by county (a territory with no counties is one place).
+  const eligible = worldCountySizes(stateKey.slice(3), seed).reduce(
+    (total, place) => total + place.eligible,
+    0,
+  );
   eligibles.set(key, eligible);
   return eligible;
 }
@@ -821,7 +895,7 @@ function presidentialElection(
       name: stateKey,
       eligible,
       rightShare: lean,
-      votes2024: eligible,
+      votes: eligible,
       source: "The century's count (src/core2/electorate-century.ts)",
     };
     const ticket = field.map((candidate, i) => ({
@@ -864,6 +938,7 @@ function presidentialElection(
           : share.republicanShare < 0.5
             ? -1
             : sittingSide,
+      votes: share.republican + share.democratic,
     });
     results.add(stateKey, cleared);
   }
@@ -1255,18 +1330,27 @@ function openingLocal(
   const seats = new Map<string, CenturySeat>();
   const usps = stateKey.slice(3);
   const town = townEligibleVoters(placeKey, usps, seed);
-  const counties = publishedStatePlaces(usps, seed);
+  // The town's county: the one holding most of its people (the map's county areas).
+  const countyGeoid = [...placeCountyPopulationShares(townPlace.geoid)].sort(
+    (a, b) => (b[1] ?? 0) - (a[1] ?? 0),
+  )[0]?.[0];
+  const county = countyGeoid
+    ? worldCountySizes(usps, seed).find(
+        (place) => place.id === `county:${countyGeoid}`,
+      )?.eligible
+    : undefined;
+  // How the town's and the county's people grew from 1925 to day one.
+  const townGrowth = placeGrowth(seed, usps, placeKey) ?? undefined;
+  const countyGrowth =
+    (countyGeoid && county
+      ? placeGrowth(seed, usps, placeKey, `county:${countyGeoid}`)
+      : null) ?? undefined;
   for (const office of localOfficesForPlace(placeKey, seed)) {
     if (!office.elected) continue;
     const officeKey = office.id.slice("office:".length);
-    const whole =
-      office.level === "county"
-        ? (counties.find(
-            (place) =>
-              place.id ===
-              `county:${usps}|${governmentProperName(office.governmentName, office.jurisdiction, "county")}`,
-          )?.eligible ?? town)
-        : town;
+    const whole = office.level === "county" ? (county ?? town) : town;
+    const growth =
+      office.level === "county" && county ? countyGrowth : townGrowth;
     if (!whole || whole <= 0) continue;
     const termYears = office.termYears ?? 4;
     for (let index = 0; index < office.seats; index += 1) {
@@ -1303,6 +1387,7 @@ function openingLocal(
         eligible: ward
           ? whole / Math.max(1, office.wardSeats ?? office.seats)
           : whole,
+        ...(growth ? { growth } : {}),
         side: districtLeans[key]! >= 0.5 ? 1 : -1,
         holderId: `century:member:${key}:${first}`,
         firstWon: first,
@@ -1483,7 +1568,7 @@ function congressElections(
     if (stateEligible <= 0) continue;
     const eligible =
       seat.chamber === "local"
-        ? (seat.eligible ?? 0)
+        ? localEligible(seat, year)
         : house
           ? districtEligible(seed, seats, seat, stateEligible)
           : stateEligible;
@@ -1526,7 +1611,7 @@ function congressElections(
         name: placeId,
         eligible,
         rightShare: lean,
-        votes2024: eligible,
+        votes: eligible,
         source: "The century's count (src/core2/electorate-century.ts)",
       },
       field,
@@ -1555,6 +1640,18 @@ function congressElections(
       hiddenVoters,
       results,
     );
+}
+
+/** A local seat's eligible voters in a year: day one's, times its place's people that year over day one's. */
+function localEligible(seat: CenturySeat, year: number): number {
+  const whole = seat.eligible ?? 0;
+  const growth = seat.growth;
+  if (!growth?.shares.length) return whole;
+  const at = Math.max(
+    0,
+    Math.min(growth.shares.length - 1, year - growth.firstYear),
+  );
+  return whole * (growth.shares[at] ?? 1);
 }
 
 /** The played town's local races over the century, by seed: elections held, holders who ran again, holders who won. */
@@ -1703,7 +1800,7 @@ function countChamberGroup(
         name: seat.key,
         eligible,
         rightShare: districtLeans[seat.key] ?? 0.5,
-        votes2024: eligible,
+        votes: eligible,
         source: "The century's count (src/core2/electorate-century.ts)",
       };
     }),

@@ -6,11 +6,13 @@ without the repository or the game carrying the names themselves: each name is
 normalized (lowercase letters only, given name + family name) and stored as the
 first 16 hex digits of its SHA-256.
 
-Sources (both public domain, CC0):
+Sources (Congress and Open States public domain, CC0):
   https://unitedstates.github.io/congress-legislators/legislators-current.json
   https://data.openstates.org/people/current/<state>.csv  (Open States)
+  governors.json: the governors' names read from https://www.nga.org/governors/,
+  a list of {"officeholderName": "..."} rows (optional)
 
-Run: python3 scripts/research/export-real-officeholder-names.py <folder with legislators-current.json and <st>.csv files>
+Run: python3 scripts/research/export-real-officeholder-names.py <folder with legislators-current.json, <st>.csv files and governors.json>
 """
 
 import csv
@@ -42,9 +44,9 @@ def main(folder):
         names.add(normalize(name["first"], name["last"]))
         if name.get("nickname"):
             names.add(normalize(name["nickname"], name["last"]))
-    calibration = ROOT / "data/source/electoral-calibration-2024/corpus.json"
     governors = 0
-    for row in json.load(open(calibration))["governors"]:
+    roster = os.path.join(folder, "governors.json")
+    for row in json.load(open(roster)) if os.path.exists(roster) else []:
         parts = (row.get("officeholderName") or "").split()
         if len(parts) >= 2:
             names.add(normalize(parts[0], parts[-1]))
@@ -68,7 +70,7 @@ def main(folder):
             "https://www.nga.org/governors/",
         ],
         "license": "Congress and Open States data are public domain (CC0); governors' names are facts read from NGA pages and only their hashes are kept.",
-        "coverage": f"Congress (all current members), {governors} governors (National Governors Association, via data/source/electoral-calibration-2024) and current state legislators in {states} jurisdictions from Open States. Other statewide officers are not yet included.",
+        "coverage": f"Congress (all current members), {governors} governors (National Governors Association, https://www.nga.org/governors/) and current state legislators in {states} jurisdictions from Open States. Other statewide officers are not yet included.",
         "hashes": sorted(digest(n) for n in names),
     }
     OUT.write_text(json.dumps(document, indent=0) + "\n")
