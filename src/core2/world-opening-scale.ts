@@ -9,6 +9,11 @@ import { historyMonths } from "./macro-model";
 import { default as macroParameters } from "./data/macro/parameters.json";
 import { default as countryParameters } from "./data/country/parameters.json";
 import { parameter, type Parameter } from "./parameters";
+import {
+  COUNTRY_AGE_BANDS,
+  COUNTRY_BAND_AGES,
+  COUNTRY_BAND_KEYS,
+} from "./country-vital";
 
 /** The macro tables' parameters, read here as `MACRO_PARAMETERS` (macro-reads.ts) reads them, so this file loads without the economy's front door. */
 const MACRO_PARAMETERS = {
@@ -97,14 +102,52 @@ export function dollarsOfPriceUnits(
   return units * worldOpeningScale(seed, startedAt).priceIndex;
 }
 
+/** One adult age band of the country tier as the opening reads it. */
+export interface OpeningEmploymentBand {
+  /** The band's name, `COUNTRY_AGE_BANDS` order. */
+  readonly id: string;
+  /** The band's first and last age. */
+  readonly ages: readonly [number, number];
+  /** The band's share of all residents. */
+  readonly residentShare: number;
+  /** The share of the band at work on the world's first day. */
+  readonly employedShare: number;
+}
+
 /**
- * How many more or fewer people of an age work in this world than in the calibration year: the
- * share of the labor force this world employs on its first day against the share employed when the
- * age pattern was measured. A band's employed share is the measured age pattern times this, so who
- * works at the opening follows the world's own economy, not the published year.
+ * Who works on a world's first day, by the country tier's adult age bands: the tier's own rule for
+ * how much of a band takes part in work (`countryParticipation`, the rule its months run on) times
+ * the share of the labor force this world's own century (`historyMonths`) employs in its opening
+ * month. The same rule the tier steps, read at the opening, so the people a town opens with work
+ * at the rate the world they live in does (owner, Dec 7, 2026: "Real pay, jobs... come from the
+ * world"). Nobody under the tier's first adult band (18) opens with a job.
  */
-export function worldEmploymentFactor(seed: string, startedAt: string): number {
-  const measured = parameter("employmentCalibrationUnemploymentPct");
-  const worldUnemployment = worldOpeningScale(seed, startedAt).unemploymentPct;
-  return (100 - worldUnemployment) / (100 - measured);
+export function openingEmploymentBands(
+  seed: string,
+  startedAt: string,
+): readonly OpeningEmploymentBand[] {
+  // The tier's own rows (`countryRules` reads the same names).
+  const p = (name: string) => MACRO_PARAMETERS[name]?.value ?? parameter(name);
+  const atWork = 1 - worldOpeningScale(seed, startedAt).unemploymentPct / 100;
+  return COUNTRY_AGE_BANDS.map((id, band) => ({
+    id,
+    ages: COUNTRY_BAND_AGES[band]!,
+    residentShare: p(`countryAdultShare${COUNTRY_BAND_KEYS[band]}`),
+    employedShare: Math.min(
+      1,
+      p(`countryParticipation${COUNTRY_BAND_KEYS[band]}`) * atWork,
+    ),
+  }));
+}
+
+/** The opening employment band holding an age, or undefined under the first adult band. */
+export function openingEmploymentBand(
+  age: number,
+  seed: string,
+  startedAt: string,
+): OpeningEmploymentBand | undefined {
+  const band = COUNTRY_BAND_AGES.findIndex(
+    ([from, to]) => age >= from && age <= to,
+  );
+  return band < 0 ? undefined : openingEmploymentBands(seed, startedAt)[band];
 }

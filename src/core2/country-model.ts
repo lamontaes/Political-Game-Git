@@ -15,7 +15,13 @@
 import type { MacroParameter } from "./macro-model";
 import type { CoreAPI } from "./types";
 import { carriersOf } from "./module-fields";
-import { bandBirths, bandDeaths, COUNTRY_FIFTHS } from "./country-vital";
+import {
+  bandBirths,
+  bandDeaths,
+  COUNTRY_AGE_BANDS,
+  COUNTRY_BAND_KEYS,
+  COUNTRY_FIFTHS,
+} from "./country-vital";
 
 export const COUNTRY_SECTORS = [
   "construction",
@@ -31,13 +37,11 @@ export const COUNTRY_SECTORS = [
   "trade-transport-utilities",
 ] as const;
 export type CountrySector = (typeof COUNTRY_SECTORS)[number];
-export const COUNTRY_AGE_BANDS = [
-  "18-29",
-  "30-44",
-  "45-64",
-  "65-plus",
-] as const;
-export { COUNTRY_FIFTHS } from "./country-vital";
+export {
+  COUNTRY_AGE_BANDS,
+  COUNTRY_BAND_KEYS,
+  COUNTRY_FIFTHS,
+} from "./country-vital";
 const PUBLIC: CountrySector = "government";
 const HOMES: CountrySector = "construction";
 const OLDEST = COUNTRY_AGE_BANDS.length - 1;
@@ -117,12 +121,12 @@ const pascal = (name: string) =>
     .split("-")
     .map((word) => word[0]!.toUpperCase() + word.slice(1))
     .join("");
-const BAND_KEYS = ["Age18To29", "Age30To44", "Age45To64", "Age65Plus"];
 const FIFTH_KEYS = ["Fifth1", "Fifth2", "Fifth3", "Fifth4", "Fifth5"];
 
 /** The parameter table's rows as the rules the month reads. */
 export function countryRules(p: MacroParameter): CountryRules {
-  const bands = (name: string) => BAND_KEYS.map((key) => p(`${name}${key}`));
+  const bands = (name: string) =>
+    COUNTRY_BAND_KEYS.map((key) => p(`${name}${key}`));
   const fifths = (name: string) => FIFTH_KEYS.map((key) => p(`${name}${key}`));
   const sectors = (name: string) =>
     Object.fromEntries(

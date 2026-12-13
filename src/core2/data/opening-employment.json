@@ -40,8 +40,8 @@
       "field": "resident-employment-target",
       "tag": "TUNABLE",
       "stopgapId": "SG-P8-opening-employment",
-      "estimatedFrom": "Count generated resident ages, apply supplied valid county B23001 civilian employed/population by age, or explicit national CPS age ratio times missing-county tunable scale. Subtract preserved opening employees. Rates allocate fictional starting records only.",
-      "calibrationGap": "Hidalgo County has official 2020\u20132024 ACS five-year age cells from the static Census summary file. Other counties remain unprovided and use the explicitly tunable national proxy; no local or territorial rate is inferred. Known enrollment/care/jail eligibility restricts supply, not the resident denominator; residual targets remain unfilled. Applying later survey estimates to the opening date is an estimate.",
+      "estimatedFrom": "Count generated resident ages by the country tier's adult age bands and apply each band's share at work on the opening day: the tier's participation rule for the band times the employment this world's own century reached in its opening month. Nobody under 18 opens with a job. Subtract preserved opening employees. Rates allocate fictional starting records only.",
+      "calibrationGap": "Every place reads the nation's bands until the world's regional economy gives a place its own; no local or territorial rate is read. Known enrollment/care/jail eligibility restricts supply, not the resident denominator; residual targets remain unfilled.",
       "spread": {
         "status": "unmeasured",
         "reason": "No empirical bounds on this allocation policy or joint occupation/staffing mapping have been established."
@@ -102,6 +102,5 @@
         "reason": "No empirical bounds on this allocation policy or joint occupation/staffing mapping have been established."
       }
     }
-  ],
-  "residentRateData": "resident-employment.json"
+  ]
 }

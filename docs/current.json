@@ -4350,9 +4350,15 @@
     },
     {
       "old": "src/core2/data/resident-employment-counties.json",
-      "now": "src/core2/opening-employment.ts residentEmploymentRate: the national age pattern of work at the world's own employment (worldEmploymentFactor), stopgap SG-P8-resident-employment-proxy",
+      "now": "src/core2/world-opening-scale.ts openingEmploymentBands: the country tier's participation by age band at the world's own opening employment, read by residentEmploymentRate and coarsePlace, stopgap SG-P8-resident-employment-proxy",
       "when": "2026-12-07",
       "why": "Owner, Dec 7: no real figures in the game. Real data sets only the strength of a relationship. The ACS county and island-area employment-by-age table is deleted."
+    },
+    {
+      "old": "src/core2/data/resident-employment.json",
+      "now": "src/core2/world-opening-scale.ts openingEmploymentBands: the country tier's participation by age band at the world's own opening employment, read by residentEmploymentRate and coarsePlace, stopgap SG-P8-resident-employment-proxy",
+      "when": "2026-12-11",
+      "why": "CTO, Dec 11 (owner's no-real-figures rule): every real table still read in play goes. The CPS 2019 employed-over-population table by age and its 24 count parameters are deleted; who works on day one comes from the world's own tier and century."
     },
     {
       "old": "tests/src/core2/resident-employment-counties.test.ts",

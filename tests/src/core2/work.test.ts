@@ -14,10 +14,8 @@ import {
   plannedWorkMinutesBetween,
   runScheduledWork,
 } from "../../../src/core2/modules/work";
-import {
-  residentEmploymentRate,
-  DEFAULT_RESIDENT_EMPLOYMENT,
-} from "../../../src/core2/opening-employment";
+import { residentEmploymentRate } from "../../../src/core2/opening-employment";
+import { COUNTRY_AGE_BANDS } from "../../../src/core2/country-model";
 import type {
   CoreInput,
   CoreState,
@@ -136,12 +134,13 @@ function cashWorkSnapshot(core: CoreState) {
 describe("recorded opening work boundary", () => {
   it("uses actual age resident denominators below full employment and source labels", () => {
     const world = { seed: "work-boundary", startedAt: "2026-01-01" };
-    for (const row of DEFAULT_RESIDENT_EMPLOYMENT.nationalAgeRows) {
-      const result = residentEmploymentRate(p(row.minimumAgeParameter), world)!;
+    for (const band of COUNTRY_AGE_BANDS) {
+      const result = residentEmploymentRate(Number.parseInt(band, 10), world)!;
       expect(result.rate).toBeGreaterThan(p("zero"));
       expect(result.rate).toBeLessThan(p("one"));
       expect(result.basis).toContain("world's-own-employment");
     }
+    expect(residentEmploymentRate(17, world)).toBeUndefined();
   });
 
   it("counts periodic overnight date portions without calling them whole shifts", () => {
