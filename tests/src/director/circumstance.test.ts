@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { campaignDay } from "../../../src/bench/campaign";
 import { fileForOffice } from "../../../src/bench/government";
+import { leaveHoldsToCharacter } from "../../../src/bench/office";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -25,6 +26,10 @@ import { advanceCore } from "../../../src/core2/life";
 import { P } from "../../../src/core2/parameters";
 import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { CAMPAIGNS_MODULE_ID } from "../../../src/core2/modules/campaigns";
+import {
+  stateFloorHolds,
+  voteOnStateFloor,
+} from "../../../src/core2/office-day-state";
 import { SCHOOL_MODULE_ID } from "../../../src/core2/school-measures";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
@@ -95,6 +100,9 @@ interface Fired {
   /** The reply's record, when the scene has a purpose that composed. */
   replyId?: string;
 }
+
+/** Pauses that came back unchanged, held for the player, by the life they were in (printed with the scenes). */
+const heldPauses = new Map<string, number>();
 
 /**
  * Plays as the bench plays: the player clock runs to each stop; a job offer
@@ -286,12 +294,28 @@ function playYear(
       return undefined;
     }
   };
+  let lastPauseId = "";
   while (packet && packet.kind !== "complete") {
     if (packet.kind === "stop") {
       canvass();
-      for (const stop of packet.stop.modules) {
-        open(stop.recordId);
-      }
+      // A stop with a hold the player has not answered comes back as the same
+      // pause, its packet unchanged (player-v1.ts, resumePlayerV1): the player
+      // has seen its scenes, so they are opened once. Only then does the
+      // player leave the holds to the character, as the bench's checks do (a
+      // sitting member's meeting, a legislator's floor vote); a stop that moves
+      // on is left to play as it always did, so the meeting's own hearings and
+      // the hallway after it still happen. A scene the director offers again
+      // at a later pause is opened, and counted, again.
+      if (packet.pauseId === lastPauseId) {
+        heldPauses.set(where, (heldPauses.get(where) ?? 0) + 1);
+        leaveHoldsToCharacter(core, personId);
+        for (const billId of stateFloorHolds(coreAPI(core)))
+          voteOnStateFloor(coreAPI(core), personId, billId, "own");
+      } else
+        for (const stop of packet.stop.modules) {
+          open(stop.recordId);
+        }
+      lastPauseId = packet.pauseId;
       packet = resume({ kind: "stop", pauseId: packet.pauseId });
     } else
       packet = resume({
@@ -507,7 +531,10 @@ it(`a record anywhere in the world calls a scene where the player is (seed ${see
           }`;
         })
         .join("\n") +
-      "\n",
+      `\n  pauses held and asked again: ${
+        [...heldPauses].map(([life, n]) => `${n} in ${life}`).join("; ") ||
+        "none"
+      }\n`,
   );
   expect(unfired(), tried.join("; ")).toEqual([]);
   // Up to six played years, each about a minute: the budget for all of them.
