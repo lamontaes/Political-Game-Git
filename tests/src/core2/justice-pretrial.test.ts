@@ -8,6 +8,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import { enactLaw, lawChain } from "../../../src/core2/modules/laws";
 import {
+  courtWaitDays,
   chargeDecision,
   JUSTICE_MODULE_ID,
   type CaseRow,
@@ -17,7 +18,6 @@ import {
   END_CASH_BAIL,
   type PretrialRow,
 } from "../../../src/core2/justice-pretrial";
-import { dispositionDays } from "../../../src/core2/justice-law";
 import justiceParameters from "../../../src/core2/data/justice/parameters.json" with { type: "json" };
 
 // Ending cash bail is a read (pool item laws-outcome-justice): in a played
@@ -83,11 +83,7 @@ const pretrialOf = (c: CaseRow) =>
     PretrialRow | undefined;
 // The day the case is heard: the trial, or the plea entered after the same wait.
 const hearingOf = (c: CaseRow) =>
-  c.trialDate ??
-  addDays(
-    makeIsoDate(c.date),
-    dispositionDays(api, lawChain(api).stateKey).days,
-  );
+  c.trialDate ?? addDays(makeIsoDate(c.date), courtWaitDays(api).days);
 
 describe(`pretrial bail, ${where}`, () => {
   it("holds a defendant who cannot post bail while cash bail is law, and frees them when it is ended", () => {

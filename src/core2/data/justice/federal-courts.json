@@ -58,5 +58,18 @@
   "caseStrengthSource": {
     "tag": "ESTIMATED",
     "citation": "How strongly the nation's offending brings federal cases of each group: federal sentencings a year per unit of the nation's adult offending weight (each adult's age-band arrest strength times their income fifth's hardship, the crime engine's own weights, over the country tier's people). Fitted once, at the federal record strength, so the prison admissions the world's own cases give at its opening (sentenced, times the share the case engine sends to custody) equal the Sentencing Commission's fiscal 2025 prison admissions by group (2025 Sourcebook, tables 13 and 15), immigration less the 14,528 time-served sentences that never reach the Bureau of Prisons; those admissions are a check in tests, never a value the game reads."
+  },
+  "reduceMinimums": {
+    "tag": "SOURCED",
+    "role": "coefficient",
+    "citation": "How far a law reducing mandatory minimums takes each group's mean federal sentence: the group's cases still subject to a minimum at sentencing move from the mean term of cases still subject (158 months) to that of cases relieved (74 months). Computed once from the Sentencing Commission's Quick Facts on mandatory minimum penalties (fiscal 2025: 15% of all cases still subject at sentencing, and each offense's share of those cases: drug trafficking 68%, sexual abuse 8%, firearms 5%, fraud 3%) over each group's own fiscal 2025 cases; immigration and robbery carry no minimum in the statutes this engine sentences under. https://www.ussc.gov/research/quick-facts/mandatory-minimum-penalties",
+    "factorByGroup": {
+      "Drug": 0.777,
+      "Weapons": 0.967,
+      "Immigration": 1,
+      "SexOffenses": 0.866,
+      "Fraud": 0.975,
+      "Robbery": 1
+    }
   }
 }
