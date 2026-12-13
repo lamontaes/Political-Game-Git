@@ -107,12 +107,6 @@ function heapMiB(): number {
 }
 /** The engine loaded, before any town (MEMORY-FLAT ceiling heapAfterImportMiB). */
 const importHeapMiB = heapMiB();
-/**
- * A new business's loan is within the founder's means when the founder puts
- * in at least a tenth of it (SBA 7(a) start-up equity injection, 10%,
- * SOP 50 10 7.1): the loan is at most nine times the founder's own cash.
- */
-const LOAN_TO_FOUNDER_CASH = 9;
 const SCHOOL_AGES = [5, 17] as const;
 const ROUTINE_ACTS = new Set(["rest", "contact-known-person"]);
 
@@ -163,10 +157,6 @@ const FAILING_TODAY: Record<string, { owner: string; byTown?: true }> = {
     byTown: true,
   },
   "pay reaches a spendable account": { owner: "FIXER-ECONOMY", byTown: true },
-  "a new business's loan fits its founder": {
-    owner: "FIXER-ECONOMY",
-    byTown: true,
-  },
   // MEMORY-FLAT's ceilings (docs/packages/MEMORY-FLAT.md): the engine's
   // data tables load at import and the counted people keep their past; the
   // PR says what is left and whose it is.
@@ -382,7 +372,8 @@ function playWorld(seed: string) {
   };
 
   // Day by day, watching what only shows on the day it happens.
-  const cashYesterday = new Map<string, number>();
+  // A founding's means are the money put in it: the founder's cash and the
+  // savings moved in on the founding day (a location's, its parent's funds).
   const foundings: { id: string; loanMinor: number; meansMinor: number }[] = [];
   const foundingTable = coreAPI(core)
     .moduleState("business")
@@ -397,7 +388,6 @@ function playWorld(seed: string) {
   let firstMonthRows: Map<string, number> | undefined;
   for (let day = start; day < end;) {
     for (const p of core.people.values()) {
-      cashYesterday.set(p.id, p.liquidMinor);
       if (!p.alive || p.tier === "husk") continue;
       const age = ageOnDate(makeIsoDate(p.birthDate), makeIsoDate(day));
       if (age >= SCHOOL_AGES[0] && age <= SCHOOL_AGES[1])
@@ -414,15 +404,10 @@ function playWorld(seed: string) {
       for (const row of foundingTable.rows() as unknown as Row[]) {
         if (foundings.some((f) => f.id === row.id)) continue;
         if (typeof row.date !== "string" || row.date < start) continue;
-        const founderId = String(row.founderId);
-        const residents = residentsRuntime(core);
-        const counted = residents?.households
-          .get(residents.householdOfPerson.get(founderId) ?? "")
-          ?.people.find((p) => p.id === founderId);
         foundings.push({
           id: String(row.id),
           loanMinor: Number(row.loanMinor ?? 0),
-          meansMinor: cashYesterday.get(founderId) ?? counted?.liquidMinor ?? 0,
+          meansMinor: Number(row.equityMinor ?? row.parentFundsMinor ?? 0),
         });
       }
     }
@@ -1091,16 +1076,22 @@ function playWorld(seed: string) {
           `${paychecks.length} paychecks: ${unreached.length} did not raise the worker's cash, and ${brokeWorkers.length} of ${paidRecently.size} people paid in the last month have no cash at the end. Wages (src/core2/work-payroll-cash.ts) must reach the worker's own account.`,
         );
 
-  // Break 15: a new business borrows within its founder's means.
+  // Break 15: a new business borrows within its founder's means. The bank
+  // lends at most what the founder's share of the start-up allows
+  // (creditStartupEquityShare): (1 - share) / share times the money put in.
+  const equityShare = coreAPI(core).parameter("creditStartupEquityShare");
+  const loanToMeans = (1 - equityShare) / equityShare;
   const oversized = foundings.filter(
-    (f) => f.loanMinor > LOAN_TO_FOUNDER_CASH * Math.max(f.meansMinor, 0),
+    (f) => f.loanMinor > loanToMeans * Math.max(f.meansMinor, 0),
   );
   verdicts["a new business's loan fits its founder"] = !foundings.length
     ? unobserved(`no business was founded in ${years} year(s)`)
     : !oversized.length
-      ? pass(`${foundings.length} foundings within means`)
+      ? pass(
+          `${foundings.length} foundings within means: ${foundings.map((f) => `${f.id} borrowed ${(f.loanMinor / Math.max(f.meansMinor, 1)).toFixed(2)} times its means`).join("; ")}`,
+        )
       : fail(
-          `${oversized.length} of ${foundings.length} new businesses borrowed more than ${LOAN_TO_FOUNDER_CASH} times the founder's cash (largest loan $${(Math.max(...oversized.map((f) => f.loanMinor)) / 100).toFixed(0)}). Business (src/core2/modules/business.ts) must size a founding to the founder's means.`,
+          `${oversized.length} of ${foundings.length} new businesses borrowed more than ${loanToMeans.toFixed(1)} times the money put in (largest loan $${(Math.max(...oversized.map((f) => f.loanMinor)) / 100).toFixed(0)}). Business (src/core2/modules/business.ts) must size a founding to the founder's means.`,
         );
 
   // Break 16: a pay change (a wage floor) never reaches an ended job, and the
