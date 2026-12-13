@@ -155,6 +155,7 @@ import { bargainFacts } from "./bargain-facts";
 import bargainReasons from "./data/bargain-reasons.json" with { type: "json" };
 import { voteStandFacts } from "./vote-stand-facts";
 import { custodyFacts } from "./custody-facts";
+import { bribeCrimeFacts } from "./crime-facts";
 import { meetingFacts } from "./meeting-facts";
 import { quarrelFacts } from "./quarrel-facts";
 import { lastDayFacts } from "./last-day-facts";
@@ -741,7 +742,12 @@ function composeBinding(
   };
   const town = corePlaceByJurisdictionId(asked.placeId as never);
   if (town)
-    facts.place = { text: spoken(town), sourceRecordIds: [asked.placeId] };
+    facts.place = {
+      text: spoken(town),
+      sourceRecordIds: [asked.placeId],
+      // In a jail or by letter, "here" is not the town.
+      ...(AWAY_FROM_TOWN.has(binding.setting.kind) ? { elsewhere: true } : {}),
+    };
   // What the cause record is about (a shared cause, a speech): a policy
   // question, a budget line or an illness, as the English engine names it.
   const cause = record?.topic ? causeTopicSaid(record.topic) : null;
@@ -1103,6 +1109,14 @@ function composeBinding(
   // SG-WORDS-prison-visit-limits-fixed
   for (const [key, fact] of Object.entries(
     custodyFacts(core, record, askerId, askedId),
+  ))
+    facts[key] = fact;
+  // The bribe a complaint or a case is about (corruption.ts): the sum, the
+  // day it was offered, who offered it and to whom, whether it was taken and
+  // the vote or contract it was for (crime-facts.ts), for the accusation and
+  // the visit to someone held or serving for it.
+  for (const [key, fact] of Object.entries(
+    bribeCrimeFacts(core, record, askerId, askedId, sayPerson),
   ))
     facts[key] = fact;
   // A first meeting or a tie that grew (the jobs, school and parties engines'
@@ -3747,6 +3761,11 @@ export function endingStrainHours(
 
 /** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
 const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+/** Settings where "here" is not the town: apart, or at the place the record names (a jail). */
+const AWAY_FROM_TOWN: ReadonlySet<string> = new Set([
+  ...APART_SETTINGS,
+  "venue",
+]);
 
 /**
  * The player's reply in a scene with a purpose, by its path through the tree

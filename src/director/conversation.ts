@@ -233,6 +233,7 @@ import {
   countSaid,
   lateSaid,
   lengthSaid,
+  moneyExactSaid,
   moneySaid,
   monthsOfRentDays,
 } from "../english/count-words";
@@ -1414,7 +1415,7 @@ function caseFacts(
     (decision === "held" || decision === "posted") &&
     Number(pretrial?.facts?.bailMinor) > zero
   ) {
-    facts.bail = fact(moneySaid(Number(pretrial!.facts!.bailMinor)));
+    facts.bail = fact(moneyExactSaid(Number(pretrial!.facts!.bailMinor)));
     // Said first as what it means to them; the sum is said only when asked
     // (Words lead, rule 104, Nov 14). Held means they could not cover it.
     if (decision === "posted") {
