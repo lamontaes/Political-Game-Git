@@ -5,10 +5,10 @@ area: laws
 kind: bug
 priority: 1
 size: S
-status: open
+status: in-pr
 standard: 2
-claimed-by:
-pr:
+claimed-by: claude/wage-reach-paid-pay
+pr: #11740
 after:
 blocked-on:
 lead: laws
@@ -16,6 +16,7 @@ source: Laws thread's dev-mode gap list from the three industry-law traces and t
 model: sonnet
 effort: medium
 root: rc8-law-judged-by-paperwork
+claimed-at: 2026-12-11T19:59:30.980Z
 ---
 
 **What.** Dev mode's reach for a minimum wage or public pay floor law gives a dollar figure that is one day's added pay, not the pay the law added. A 40% raise at West Union, Ohio ($10.70 to $14.98) shows $1,877 while store wages rose 12% and the fitness center's 30% on the books; at Mammoth Lakes, California the raise cut 105 restaurant jobs and shows $48,000. The public pay floor reads the same way: $45,000 reached 4 people for $60. Seen: dev mode's bill card and law page reach for a wage law.
