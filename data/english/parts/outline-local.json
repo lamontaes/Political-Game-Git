@@ -5678,6 +5678,1533 @@
       "issues": ["none"]
     },
     {
+      "key": "outline-local.stand.older-folks-in-realm-name-who-want-something-smaller-than-the-fa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Older folks in {realm-name} who want something smaller than the family house find few affordable places to go. New buildings can hold a few homes for them.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.we-give-builders-the-zoning-that-makes-their-land-worth-building",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We give builders the zoning that makes their land worth building on. We can ask for a few affordable homes in {realm-name} in return.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.nurses-aides-line-cooks-and-bus-drivers-cant-afford-most-of-what",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Nurses' aides, line cooks and bus drivers can't afford most of what's going up in {realm-name}. Every new building should have room for them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.affordable-homes-shouldn-t-all-end-up-in-one-corner-of-realm-nam",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Affordable homes shouldn't all end up in one corner of {realm-name}. Put a few in every new building and they're spread all over.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.young-people-who-grow-up-in-realm-name-should-be-able-to-rent-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Young people who grow up in {realm-name} should be able to rent their first place here without having to move away.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-devoted"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.set-the-rule-once-in-writing-and-every-builder-in-realm-name-kn",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Set the rule once, in writing, and every builder in {realm-name} knows it before buying the land. No surprises and no special deals.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-builder-i-talk-to-in-realm-name-says-the-same-thing-they-l",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every builder I talk to in {realm-name} says the same thing: they'll put up fewer homes, and the ones they do put up will cost more.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-set-aside-home-a-rule-like-this-requires-in-realm-name-ha",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every set-aside home a rule like this requires in {realm-name} has to be paid for somewhere, and the cost tends to land on other buyers and renters. That isn't fair.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.under-this-rule-a-family-in-realm-name-that-wins-a-set-aside-hom",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Under this rule, a family in {realm-name} that wins a set-aside home is set, and one that misses the cutoff by a few dollars gets nothing.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-informal"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.who-checks-that-those-homes-stay-affordable-year-after-year-that",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Who checks that those homes stay affordable year after year? That's a new office {realm-name} would have to pay for.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.if-we-want-affordable-homes-realm-name-should-help-pay-for-them",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If we want affordable homes, {realm-name} should help pay for them, not hand the whole bill to whoever builds next.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-small-builder-putting-up-a-few-homes-cant-carry-what-a-big-com",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A small builder putting up a few homes can't carry what a big company can. This rule tilts projects in {realm-name} toward the big ones.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:housing-land-use.inclusionary-requirement",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "builders-and-housing-advocates-argue-over-affordable-units-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:housing-land-use.inclusionary-requirement"
+      ]
+    },
+    {
+      "key": "outline-local.stand.firefighters-would-rather-answer-fewer-gas-leak-calls-in-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Firefighters would rather answer fewer gas leak calls in {realm-name}. New buildings without gas lines are one way to get there.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.the-next-new-neighborhood-in-realm-name-is-a-chance-to-build-it",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The next new neighborhood in {realm-name} is a chance to build it right from the start, without gas lines we'll have to dig up later.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-ambitious"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-family-moving-into-a-new-home-in-realm-name-shouldn-t-be-stuck",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A family moving into a new home in {realm-name} shouldn't be stuck paying two utility bills when one would do.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.landlords-pick-the-stove-and-tenants-breathe-the-fumes-in-new-bu",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Landlords pick the stove and tenants breathe the fumes. In new buildings in {realm-name}, let's make it a clean one.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.we-don-t-have-to-wait-for-anyone-to-tell-us-to-we-can-decide-wha",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We don't have to wait for anyone to tell us to. We can decide what goes into the new buildings {realm-name} permits.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.builders-in-realm-name-already-know-how-to-put-up-all-electric-h",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Builders in {realm-name} already know how to put up all-electric homes. This rule just makes it the normal way to build.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.our-builders-in-realm-name-compete-with-builders-just-down-the",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our builders in {realm-name} compete with builders just down the road. Any cost we add here that they don't pay puts us behind.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.ask-restaurant-owners-in-realm-name-whether-theyd-open-in-a-new",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ask restaurant owners in {realm-name} whether they'd open in a new building with no gas line. Plenty would tell you they'd look somewhere else.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-informal"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.what-you-cook-on-in-your-own-kitchen-is-your-business-government",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "What you cook on in your own kitchen is your business. Government in {realm-name} has no place telling you.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.electricians-in-realm-name-are-already-booked-out-for-weeks-make",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Electricians in {realm-name} are already booked out for weeks. Make every new building all-electric and see how long people wait.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.plumbers-and-gas-suppliers-who-work-in-realm-name-make-part-of-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Plumbers and gas suppliers who work in {realm-name} make part of their living off new buildings. This rule would cut into that work.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.an-all-electric-home-costs-more-to-put-up-and-new-buyers-in-real",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An all-electric home costs more to put up, and new buyers in {realm-name} pay for it in their mortgage.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:environment-energy.ban-new-gas-hookups",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "utilities-and-councils-argue-over-gas-lines-in-new-buildings"
+      ],
+      "issues": [
+        "question:us-policy-positions:environment-energy.ban-new-gas-hookups"
+      ]
+    },
+    {
+      "key": "outline-local.stand.no-kid-in-realm-name-should-wait-years-for-a-broken-playground-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No kid in {realm-name} should wait years for a broken playground to reopen. Steady money for parks fixes things when they break.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-warm", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.our-ballfields-and-playgrounds-all-need-work-give-the-parks-in-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Our ballfields and playgrounds all need work. Give the parks in {realm-name} their own money and stop making them beg every budget.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.volunteers-in-realm-name-already-give-their-weekends-to-our-park",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Volunteers in {realm-name} already give their weekends to our parks. A fund set aside for the parks means that work doesn't go to waste when the budget gets cut.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.a-park-with-working-lights-and-clean-restrooms-is-one-families-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A park with working lights and clean restrooms is one families actually use. That makes {realm-name} safer for everyone.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.summer-programs-at-the-parks-keep-kids-in-realm-name-busy-and-fe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Summer programs at the parks keep kids in {realm-name} busy and fed while school's out.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-nurturing",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.people-choose-where-to-live-by-what-s-near-them-good-parks-help",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People choose where to live by what's near them. Good parks help {realm-name} keep the families it has and draw new ones.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-ambitious",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.every-dollar-locked-away-for-parks-is-a-dollar-realm-name-can-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Every dollar locked away for parks is a dollar {realm-name} can't touch when something breaks and can't wait.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.build-a-new-park-with-set-aside-money-and-somebody-has-to-mow-it",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Build a new park with set-aside money and somebody has to mow it and fix it for years. That bill lands on everyone in {realm-name}.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.ask-people-in-realm-name-what-comes-first-and-they-ll-say-the-ro",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Ask people in {realm-name} what comes first and they'll say the roads, not new ball courts. We have to listen.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-informal"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.money-locked-away-for-parks-has-to-come-from-somewhere-and-famil",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Money locked away for parks has to come from somewhere, and families in {realm-name} feel it in every other service. They're stretched enough.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.let-the-parks-show-us-how-they-spend-what-they-get-now-then-real",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Let the parks show us how they spend what they get now. Then {realm-name} can talk about giving them more.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
+      "key": "outline-local.stand.whoever-we-elect-next-should-get-a-say-in-what-realm-name-spends",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Whoever we elect next should get a say in what {realm-name} spends on. Locking this in ties their hands before anyone votes for them.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:civil-family-community.dedicated-parks-funding",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "parks-backers-and-taxpayers-argue-over-money-set-aside-for-parks"
+      ],
+      "issues": [
+        "question:us-policy-positions:civil-family-community.dedicated-parks-funding"
+      ]
+    },
+    {
       "key": "outline-local.send-off.if-you-disagree-with-me-about-i-want-to-hear-it-before-the-vote",
       "move": "send-off",
       "kind": "spoken",
