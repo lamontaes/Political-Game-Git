@@ -1,0 +1,42 @@
+{
+  "id": "workers-and-caseworkers-argue-over-a-medicaid-work-rule",
+  "kind": "voice",
+  "summary": "Supporters of a Medicaid work rule say adults who are able should work, train or volunteer part of the month like most people do, that a job leads to a steady life off public help, that the rule keeps Medicaid there for children, people with disabilities and those too sick to work, and that taxpayers who struggle themselves deserve something asked in return; opponents say many adults on Medicaid already work in jobs with no insurance, that the rule mostly adds paperwork and costs coverage over a missed form, that losing coverage makes people sicker and less able to work, that checking hours takes costly new systems and staff, and that those not working are often caregivers, sick or in school.",
+  "realLife": "Missouri lawmakers pushing a work rule for the state's Medicaid expansion spoke of asking able-bodied adults for some effort, while opponents said people who already work would lose coverage over the reporting itself (Missouri Independent, Mar 22, 2022). Indiana House members kept a work rule while saying most people on the program aren't freeloaders, and opponents warned that gig workers can't report steady hours and that running the rule costs more than it saves (Indiana Capital Chronicle, Mar 19, 2025). Idaho testimony on curbing the state's expansion set accountability to taxpayers against people getting sicker when they lose coverage (Idaho Statesman, Mar 5, 2025). An Iowa governor's announcement framed work as a path to stability and independence (Iowa Public Radio, Jan 15, 2025). Michigan lawmakers heard that the reporting trips up people who can't read or write well (Michigan Public, Mar 21, 2018).",
+  "sources": [
+    "Missouri Independent, on work requirements for Missouri's Medicaid expansion (Mar 22, 2022)",
+    "Indiana Capital Chronicle via IBJ, on the Indiana House keeping Medicaid work requirements (Mar 19, 2025)",
+    "Idaho Statesman via Spokesman-Review, on a bill to curtail Idaho's Medicaid expansion (Mar 5, 2025)",
+    "Iowa Public Radio, on the Iowa governor seeking Medicaid work requirements (Jan 15, 2025)",
+    "AP via KSL, on an Idaho lawmaker panel hearing testimony on Medicaid work requirements (Mar 8, 2019)",
+    "Michigan Public, on Michigan lawmakers exploring Medicaid work requirements (Mar 21, 2018)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against asking adults on Medicaid to work, train or volunteer to keep it, in a State of the State, an inaugural or a stump speech; where the rule is already law, the stand is to keep it or end it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:health-human-services.medicaid-work-requirement"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says many adults on Medicaid already work, and the rule mostly costs them coverage over paperwork.",
+      "pulledBy": "stance-against on medicaid-work-requirement",
+      "writesBack": "Voters weigh a rule's purpose against the people it trips up."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the rule keeps Medicaid there for the people who can't work.",
+      "pulledBy": "stance-for on medicaid-work-requirement",
+      "writesBack": "Voters weigh who the program is for."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:health-human-services.medicaid-work-requirement"
+  ]
+}
