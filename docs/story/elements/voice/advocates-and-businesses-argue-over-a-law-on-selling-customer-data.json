@@ -1,0 +1,38 @@
+{
+  "id": "advocates-and-businesses-argue-over-a-law-on-selling-customer-data",
+  "kind": "voice",
+  "summary": "Supporters of a consumer data privacy law say a company shouldn't sell what it knows about a customer without asking, that passed-around personal data feeds scams and stolen identities, and that the burden belongs on companies rather than customers; opponents say a state law falls hardest on small businesses, that rules should be the same everywhere a business sells, and that loyalty programs and discounts run on customer data.",
+  "realLife": "At a Massachusetts Joint Committee hearing on a consumer data privacy bill, businesses warned of a patchwork of state rules and compliance costs for small businesses, preferred one federal law and asked that loyalty programs be protected (National Law Review, Oct 7, 2019). In testimony to the Vermont House Commerce Committee, a consumer group called privacy a basic right, said selling personal data raises the risk of scams, identity theft and tracking, and asked that companies, not consumers, carry the burden (VPIRG, May 1, 2026).",
+  "sources": [
+    "National Law Review, on the Massachusetts Joint Committee hearing on a consumer data privacy bill (Oct 7, 2019)",
+    "VPIRG, testimony to the Vermont House Commerce Committee on a data privacy bill (May 1, 2026)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against a law that bars a business from selling or sharing a customer's personal data without consent, in a State of the State, an inaugural or a stump speech; where the law is already in force, the stand is to keep and enforce it or repeal it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says a law written for the biggest tech companies lands just as hard on a small shop.",
+      "pulledBy": "stance-against on a consumer data privacy law",
+      "writesBack": "Voters weigh privacy against a small business's costs."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that nobody signed up to have their personal data sold to strangers.",
+      "pulledBy": "stance-for on a consumer data privacy law",
+      "writesBack": "Voters weigh who should carry the burden of protecting data."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+  ]
+}
