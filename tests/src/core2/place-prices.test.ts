@@ -13,7 +13,11 @@ import {
   setPlacePrice,
 } from "../../../src/core2/modules/place-prices";
 import { worldCoreData } from "../../../src/core2/modules/world";
-import { worldOpeningScale } from "../../../src/core2/world-opening-scale";
+import {
+  dollarsOfPriceUnits,
+  worldOpeningScale,
+} from "../../../src/core2/world-opening-scale";
+import { parameter } from "../../../src/core2/parameters";
 import { coreAPI } from "../../../src/core2/state";
 import { collapseToTwoLevels } from "../../../src/core2/residents";
 import type { CoreInput, Source } from "../../../src/core2/types";
@@ -270,7 +274,7 @@ describe("what households use comes from the world's own pay and prices", () => 
     // own budget in hours of its pay over its own price of a unit.
     for (const seed of ["goods-use-a", "goods-use-b"]) {
       const scale = worldOpeningScale(seed, start);
-      const real = scale.hourlyEarnings / scale.priceIndex;
+      const real = scale.hourlyEarnings / dollarsOfPriceUnits(1, seed, start);
       const w = worldGoods(seed, start).goods;
       const g = goods.goods;
       expect(w["transit-fare"].tripsPerHouseholdYear, seed).toBeCloseTo(
@@ -300,7 +304,7 @@ describe("what households use comes from the world's own pay and prices", () => 
     // A world whose pay buys more drives more miles.
     const real = (seed: string) =>
       worldOpeningScale(seed, start).hourlyEarnings /
-      worldOpeningScale(seed, start).priceIndex;
+      dollarsOfPriceUnits(1, seed, start);
     const [rich, poor] = ["goods-use-a", "goods-use-b"].sort(
       (x, y) => real(y) - real(x),
     );
@@ -310,5 +314,28 @@ describe("what households use comes from the world's own pay and prices", () => 
       ).toBeGreaterThan(
         worldGoods(poor!, start).goods["vehicle-miles"].milesPerHouseholdYear,
       );
+  });
+});
+
+describe("a price in points of the price index costs hours of the world's own pay", () => {
+  it("a unit costs its points times the survey month's hours of pay per point, in any world", () => {
+    // The world's own price index runs from 100 in 1925, so a point of the
+    // published index is not a point of the world's: a unit's price is the
+    // hours of work it cost when it was measured, at this world's own pay.
+    const perPoint = parameter("payHoursPerPricePoint");
+    for (const seed of ["goods-use-a", "goods-use-b"]) {
+      const pay = worldOpeningScale(seed, start).hourlyEarnings;
+      const w = worldGoods(seed, start).goods;
+      const g = goods.goods;
+      const hours = (minor: number) => minor / 100 / pay;
+      expect(hours(w["transit-fare"].farePerTripMinor), seed).toBeCloseTo(
+        g["transit-fare"].farePerTripPriceUnits * perPoint,
+        2,
+      );
+      expect(hours(w.broadband.monthlyPriceMinor), seed).toBeCloseTo(
+        g.broadband.monthlyPricePriceUnits * perPoint,
+        2,
+      );
+    }
   });
 });

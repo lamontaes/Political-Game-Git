@@ -41,7 +41,7 @@ const CATEGORIES = basket.categories as unknown as Readonly<
 /**
  * What a household of this size pays for everyday living in this world: each
  * category's spending in points of the price index (the Consumer Expenditure
- * Survey's relationship) times this world's own price index on its first day
+ * Survey's relationship) in hours of this world's own pay on its first day
  * (owner, Dec 7, 2026: "No real figures in my game"). Includes children;
  * five or more people read the survey's last column.
  */
