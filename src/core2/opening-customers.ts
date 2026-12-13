@@ -90,7 +90,6 @@ export interface OpeningCustomerData {
     Record<
       string,
       {
-        stopgapId: string;
         missingSourceInputs: string;
       }
     >
@@ -919,7 +918,7 @@ function openingCustomersPlaceContexts(
       ];
     if (missing)
       gaps.add(
-        `opening-customers:missing-source-owned-product-buyer-price-qualification:${organization.id}:${organization.classification}:${missing.stopgapId}`,
+        `opening-customers:missing-source-owned-product-buyer-price-qualification:${organization.id}:${organization.classification}`,
       );
   }
   if (makeIsoDate(data.sourceAvailableBy) > at)
@@ -1001,7 +1000,7 @@ function openingCustomersPlaceContexts(
           tag: "ESTIMATED",
           asOf: at,
           citation:
-            "Explicit nonhousehold first-next-period-month opening agreement convention. SG-P8-customer-due-calendar-renewal",
+            "Explicit nonhousehold first-next-period-month opening agreement convention.",
           estimatedFrom:
             "The public opening agreement has its own modeled first due date. Annual expenditure statistics do not observe an invoice day, actual payment, legal appropriation, expiry or renewal.",
         },
@@ -2192,7 +2191,7 @@ function openingCustomersFinish(
         `Existing opening customer contract no longer resolves under these inputs: ${contract.id}`,
       );
   gaps.add(
-    "opening-customers:nonhousehold-first-next-period-month-agreement-calendar-estimated:SG-P8-customer-due-calendar-renewal",
+    "opening-customers:nonhousehold-first-next-period-month-agreement-calendar-estimated",
   );
   gaps.add(
     "opening-customers:standing-budgets-are-not-ongoing-consumer-choices-or-delivery-records",

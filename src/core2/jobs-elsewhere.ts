@@ -20,7 +20,7 @@
  *
  * No firm is kept outside the town, so no employer is named
  * (SG-LIVES-work-no-employer); people out of the labor force stay out until
- * they reach the age of retiring (SG-LIVES-work-out-of-labor-force). Nothing
+ * they reach the age of retiring. Nothing
  * here moves money: a husk keeps no accounts (two-level population).
  */
 import { placeStateKey } from "./place-map";
@@ -51,7 +51,6 @@ export const WORK_ELSEWHERE_FACT = "work:elsewhere";
 const JOBS_MODULE_ID = "jobs";
 const NO_EMPLOYER_STOPGAP = "SG-LIVES-work-no-employer";
 export const WORK_ELSEWHERE_TABLE = "elsewhere";
-const OUT_OF_LABOR_FORCE_STOPGAP = "SG-LIVES-work-out-of-labor-force";
 const STATE_ROW = "lives-work:state";
 /** The nation's first-review rate, kept in the state row under this key. */
 const NATIONAL_KEY = "national";
@@ -386,10 +385,8 @@ export function reviewWorkElsewhere(api: CoreAPI): void {
     const at = conditionsOf(uspsOf(person.placeId));
     const leans = workLeans(core, person);
     const ageFactor = workAgeFactor(api, age);
-    if (row.status === "out") {
-      // Out of the labor force: no search until a cause brings them back.
-      api.stopgap(OUT_OF_LABOR_FORCE_STOPGAP);
-    } else if (row.status === "employed" || row.status === "looking") {
+    // Out of the labor force: no search until a cause brings them back.
+    if (row.status === "employed" || row.status === "looking") {
       if (age >= retireAge) row.retirePull += retireYearly / p("monthsPerYear");
       if (row.retirePull >= p("one") && age >= retireAge) {
         const was = row.status;

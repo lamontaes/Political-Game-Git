@@ -42,62 +42,6 @@
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
   },
   {
-    "id": "SG-P10-cause-group-founding",
-    "kind": "missing-mechanic",
-    "file": "src/core2/data/drives.json",
-    "line": 552,
-    "whatItFakes": "A resident founds a cause group instantly with no charter, registration, dues or officers.",
-    "why": "Organizing needs a place for others to join; the nonprofit and association engine is not built.",
-    "addedBy": "OPUS-DRIVES",
-    "addedAt": "2026-10-09",
-    "replacement": "An association engine with formation steps, registration law per place and membership rules.",
-    "status": "resolved",
-    "resolvedAt": "2026-10-20",
-    "resolution": "Founding stays one act on a recorded drive (the found-cause-group act in src/core2/data/drives.json): the standing rule 'This is a game, not a spreadsheet' in AGENTS.md admits no charter, registration or dues step the golden path does not need and The Political Process does not have. The group's depth is where it reacts: the members who join and what the interest-groups engine does with it."
-  },
-  {
-    "id": "SG-P10-testify-unbuilt",
-    "kind": "missing-mechanic",
-    "file": "src/core2/data/drives.json",
-    "line": 606,
-    "whatItFakes": "Testifying at a hearing is a registered act row that is never offered.",
-    "why": "Core2 has no hearings or legislature.",
-    "addedBy": "OPUS-DRIVES",
-    "addedAt": "2026-10-09",
-    "replacement": "The legislature/committee module's hearing calendar offering testimony slots.",
-    "status": "resolved",
-    "resolvedAt": "2026-10-19",
-    "resolution": "the act row is deleted. Testimony is a resident's remark at a hearing or meeting (the meetings module's remarks and hearings), chosen from the resident's own views, so a second drive act would be a parallel route."
-  },
-  {
-    "id": "SG-P10-candidacy-unbuilt",
-    "kind": "missing-mechanic",
-    "file": "src/core2/data/drives.json",
-    "line": 617,
-    "whatItFakes": "Running for office is a registered act row that is never offered.",
-    "why": "Core2 has no elections or filing.",
-    "addedBy": "OPUS-DRIVES",
-    "addedAt": "2026-10-09",
-    "replacement": "The elections module's filing and campaign acts.",
-    "status": "resolved",
-    "resolvedAt": "2026-10-19",
-    "resolution": "the act row is deleted. Who runs is decided by the elections and candidacy modules (candidacy.ts, candidate-pool.ts, world-races), so a drive act would be a parallel route."
-  },
-  {
-    "id": "SG-P10-lobbying-unbuilt",
-    "kind": "missing-mechanic",
-    "file": "src/core2/data/drives.json",
-    "line": 628,
-    "whatItFakes": "Lobbying a legislator is a registered act row that is never offered.",
-    "why": "Core2 has no legislature or member contact system.",
-    "addedBy": "OPUS-DRIVES",
-    "addedAt": "2026-10-09",
-    "replacement": "The legislature module's member-contact and bill-sponsor acts.",
-    "status": "resolved",
-    "resolvedAt": "2026-10-19",
-    "resolution": "the act row is deleted. Lobbying is the interest-groups module's contact with a legislator, so a drive act would be a parallel route."
-  },
-  {
     "id": "SG-P10-health-minimal-port",
     "kind": "missing-mechanic",
     "file": "src/core2/modules/health.ts",
@@ -138,19 +82,5 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
-    "id": "SG-P10-group-name-key",
-    "kind": "player-text-gap",
-    "file": "src/core2/modules/drives.ts",
-    "line": 1532,
-    "whatItFakes": "A founded cause group carries a structured key in its name field instead of a name.",
-    "why": "Names must come from the English engine; no naming bank for groups exists in core2.",
-    "addedBy": "OPUS-DRIVES",
-    "addedAt": "2026-10-09",
-    "replacement": "An English-engine naming bank for associations reading topic and place.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-08",
-    "resolution": "The record keeps its structured key; the name a player reads is made by the English engine (src/english/group-names.ts, data/english/group-names.json) from the group's topic, read by printed-words.ts organization()."
   }
 ]

@@ -16,12 +16,12 @@
     "corruption.take": {
       "class": "rare by calibration",
       "why": "Runs after an offer says yes (src/core2/modules/corruption.ts, considerBribe). Seated officials all kept the same savings at one pay, so a body of 190 had one money pressure and the top temperament sum stayed under the honest pull of 4.65; their savings now spread around the SCF median (src/core2/official-living.ts, officialSavingsSpreadSigma) and takes happen: 1 of 290 weighed in seed 092b17e0e593 (place 2474560) and 2 of 452 in place 3664842 (seed c06bbc30f70f).",
-      "fix": "Measure the take share over many drawn places (SG-P15-bribe-falling-out-rare)."
+      "fix": "Measure the take share over many drawn places."
     },
     "corruption.tell": {
       "class": "trigger needs a record nobody writes",
       "why": "Weighed only for a taken bribe whose payer's tie to the official falls (src/core2/modules/corruption.ts, onRelationshipChange). A taken bribe now builds a tie (the money passed is time together) and a contract award or bill vote that does not deliver the favor breaks it (settleBribe), but in the audited years every bought firm won, so no tie soured.",
-      "fix": "Registered as SG-P15-bribe-falling-out-rare."
+      "fix": "None: how rarely a bribe sours is kept as the game's answer (owner, Nov 10, 2026)."
     },
     "justice.report": {
       "class": "trigger needs a record nobody writes",
@@ -41,7 +41,7 @@
     "press.tip": {
       "class": "trigger needs a record nobody writes",
       "why": "Needs a crime.told event for a taken bribe (src/core2/modules/press.ts, tipOff); no one was told in the audited years, see corruption.tell.",
-      "fix": "Registered as SG-P15-bribe-falling-out-rare."
+      "fix": "None: how rarely a bribe sours is kept as the game's answer (owner, Nov 10, 2026)."
     },
     "recalls.organize": {
       "class": "depends on the place",
@@ -151,12 +151,12 @@
     "appointments.weigh": {
       "class": "runs at the opening; in the played year only on a vacancy",
       "why": "The appointer's loyalty against merit (src/core2/appointments.ts:46) is weighed whenever a town's mayor or council fills a department post (src/core2/modules/executive.ts:276) and when a governor the player plays nominates a cabinet member (:815); the world's governors fill their cabinets without it (appointStateCabinet). The audit now counts the opening apart from the year (its `opening`): in Canton City (Hensel), North Dakota (place key 3812060, seed d6aed6c1ceaf, January 20, 2025) the mayor weighed all 8 department posts; retained opening records include appointed:appointment:town:city-administrator:2025-01-20, appointed:appointment:town:police-chief:2025-01-20 and appointed:appointment:town:fire-chief:2025-01-20 on the integrated main result. The played year still lacks a call: afterward only a department head who dies or moves away fills a post (executive.ts:1165-1172), and none did in the original played-year audit.",
-      "fix": "Done Oct 28: the state cabinet is filled through the governor's weighing (appointStateCabinet) and a cabinet post whose holder died or left is refilled at the next review (executive.ts deskReview; test cabinet-vacancy.traits.test.ts). The opening's calls are counted (callsAtOpening in the matrix); a played-year call needs a drawn year in which a department head or cabinet member dies or leaves, or a governor takes office (SG-TRAITS-people-fire-producers)."
+      "fix": "Done Oct 28: the state cabinet is filled through the governor's weighing (appointStateCabinet) and a cabinet post whose holder died or left is refilled at the next review (executive.ts deskReview; test cabinet-vacancy.traits.test.ts). The opening's calls are counted (callsAtOpening in the matrix); a played-year call needs a drawn year in which a department head or cabinet member dies or leaves, or a governor takes office."
     },
     "housing.settle-arrears": {
       "class": "counted households have no arrears of their own",
       "why": "Runs each month for every full household with rent owed (src/core2/modules/housing.ts, review calls settleArrears and writes a `settlements` row per household and month; South Paris, Maine: 17 rows, 8 of them with a payment; Arroyo Hondo, New Mexico: 4 rows, none paid) and once when a counted household behind on rent is filled in. It does not run monthly for counted households: their rent is paid from a pool shared by place, and the pool repays its group's arrears every month before anything else (src/core2/counted-money.ts, chargeGroups asks rent plus the group's arrears), so there is no moment when a counted household holds cash and chooses between settling and letting it lapse. Households behind on rent seldom hold cash beyond a month's living, so most weighings paid nothing. Willingness is a share, so the general weight of 1 stands with no study.",
-      "fix": "Give counted households cash and arrears of their own (stopgap SG-WORLD-housing-counted-rent), then weigh them monthly like the full ones."
+      "fix": "None: counted households' rent paid from a pool by place is kept as the game's answer (owner, Nov 10, 2026)."
     },
     "legislature.poison-pill": {
       "class": "rare",
@@ -166,7 +166,7 @@
     "relationships.fall-out": {
       "class": "trigger needs a record nobody writes",
       "why": "Runs when a relationship change carries negative hours (src/core2/state.ts:1068, src/core2/closeness.ts:259). Two engines write them: a grudge drive's confrontation (src/core2/modules/drives.ts:1809), offered only against a living person (:1583) while the drive's target is the employer, landlord or closed business it blames (src/core2/data/drives.json:685-694), so no confrontation was offered; and a taken bribe the official voted against (src/core2/modules/corruption.ts:545), which needs a taken bribe.",
-      "fix": "Done Oct 28: a counted decider (a business owner nobody has met) is held responsible and met when the holder confronts them (drives.ts responsibleId, confront; test grudge-counted-decider.traits.test.ts). What remains: in the five drawn places measured, the laid-off full workers' grudges aimed at outside-market employers, which name no person (SG-TRAITS-people-fire-producers); the bribe route follows corruption.offer."
+      "fix": "Done Oct 28: a counted decider (a business owner nobody has met) is held responsible and met when the holder confronts them (drives.ts responsibleId, confront; test grudge-counted-decider.traits.test.ts). What remains: in the five drawn places measured, the laid-off full workers' grudges aimed at outside-market employers, which name no person; the bribe route follows corruption.offer."
     },
     "contracts.award": {
       "class": "not a two-way choice",

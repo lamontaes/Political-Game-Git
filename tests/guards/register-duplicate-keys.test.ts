@@ -7,8 +7,8 @@ import { describe, expect, it } from "vitest";
  * director's `stopgaps.json` each lost an entry that way). `JSON.parse` hides
  * it: when two entries run together into one object their keys repeat, the
  * later value silently wins and the earlier entry vanishes from the register.
- * This guard reads every stopgap family file and the director's register with
- * a scanner that fails on a repeated key inside any object, naming the file,
+ * This guard reads every stopgap family file (the director's rows included)
+ * with a scanner that fails on a repeated key inside any object, naming the file,
  * the line and the key.
  */
 

@@ -415,7 +415,6 @@ function groupDwellings(
   return rooms.map((row): [string, "group", number, string, string?] => {
     const owner = institution[row.quarters!];
     // Prisons, bases and other institutions have no record in town yet.
-    if (!owner) stopgap("SG-GQ-institution-owner");
     return owner
       ? [row.id, "group", 0, row.quarters!, owner]
       : [row.id, "group", 0, row.quarters!];
@@ -781,8 +780,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         source,
       });
     else if (account) {
-      // The wider population's cash is pooled by place: its rent is paid from the pool, with no per-household arrears (stopgap).
-      stopgap("SG-WORLD-housing-counted-rent");
+      // The wider population's cash is pooled by place: its rent is paid from the pool, with no per-household arrears.
       flows.push({
         id: `rent:${row.id}`,
         kind: "purchase",
@@ -1074,12 +1072,9 @@ function steps(
   const row = EVICTION_STEPS[usps];
   if (!row) throw new Error("No recorded eviction steps for this place.");
   // Steps below "high" confidence are recalled, not read from the statute text yet.
-  if (row.confidence !== "high") stopgap("SG-WORLD-housing-eviction-steps");
   // The steps count calendar days; where a statute counts business days,
   // court days or days without Sundays and holidays, the period runs shorter
   // than the statute gives.
-  // stopgapId: SG-WORLD-housing-eviction-day-counting
-  stopgap("SG-WORLD-housing-eviction-day-counting");
   return { ...row, usps };
 }
 
@@ -3065,7 +3060,6 @@ export const HOUSING_MODULE: PreStartModule = {
       owedAtNoticeMinor: number;
       [key: string]: unknown;
     }[]) {
-      api.stopgap("SG-WORLD-housing-fill-in-arrears");
       api.carryStandingArrears(lease, row.owedAtNoticeMinor, row.noticeAt);
       // The household settles part of it now, from its own cash and traits:
       // what its members hold beyond a month's living, times how far their

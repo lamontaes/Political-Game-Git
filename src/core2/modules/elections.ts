@@ -1858,18 +1858,15 @@ export function checkEligibility(
   // A seat chosen by part of town asks its candidate to live in that part.
   // The check carries the two wards as record data; the clerk's words for it
   // come from the English engine.
-  // stopgapId: SG-GOV-ward-residency
   const wards =
     resident && !holdsSeat ? wardResidencyOf(api, contest, person) : null;
   if (wards !== null) {
-    api.stopgap("SG-GOV-ward-residency");
     checks.push({
       rule: "district-residency",
       met: wards.homeWard === wards.seatWard,
       required: String(wards.seatWard),
       actual: String(wards.homeWard),
-      source:
-        "Assumed: most charters with district seats ask it (SG-GOV-ward-residency)",
+      source: "Assumed: most charters with district seats ask it",
     });
   }
   // Registration is research metadata, not a modeled status. The game has

@@ -1,6 +1,6 @@
 /**
  * The employer's payroll tax share on counted workers' wages (pool item
- * world-stopgap-employer-taxes-assumed-data, SG-WORLD-employer-tax-counted-wages):
+ * world-stopgap-employer-taxes-assumed-data):
  * in a place drawn from all 56, the town as the player gets it, played through
  * a quarter. A counted wage flow's payday leaves a share record with the same
  * law and the same rule as a paycheck's, per worker times the workers the flow

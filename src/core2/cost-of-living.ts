@@ -266,7 +266,7 @@ export function housingKeptBack(
     if (!row || row.endedAt) continue;
     owed += row.arrearsMinor + (row.dueAt <= until ? row.amountMinor : 0);
   }
-  // SG-LIVING-keep-back-gross-pay: the pay counted is the members' daily wage
+  // The pay counted is the members' daily wage
   // (gross); the payroll's withholding is not netted out of it.
   const payIn =
     dailyPayMinor *

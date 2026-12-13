@@ -213,7 +213,6 @@ function moveRecords(
   birthplaceToWrite?: (person: PersonState) => string | undefined,
 ): Omit<HistoryRecord, "moduleId">[] {
   const core = api.state as CoreState;
-  stopgap("SG-HIST-moves-life-stage-only");
   const grown = api.parameter("votingAge");
   const daysPerYear = api.parameter("daysPerMeanYear");
   const enough = MOVES.movesStayPull!.value;

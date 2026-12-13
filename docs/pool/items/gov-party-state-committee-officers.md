@@ -19,9 +19,9 @@ after:
 checked: fable 2026-11-10
 ---
 
-**What.** The parties engine records one local committee and its chair per party, so src/core2/candidate-pool.ts treats the state party's officers as the local chair. Record each party's state committee (chair, vice chair, treasurer) and national committee chair as named officials, filled in like any official, and have the pool read them. Closes SG-POOL-party-officers-local.
+**What.** The parties engine records one local committee and its chair per party, so src/core2/candidate-pool.ts treats the state party's officers as the local chair. Record each party's state committee (chair, vice chair, treasurer) and national committee chair as named officials, filled in like any official, and have the pool read them.
 
-**Cause.** Found in code: src/core2/candidate-pool.ts (lines 424-429) adds each party's leaderId, the local chair, as the party officer; stopgap SG-POOL-party-officers-local is open in src/core2/data/stopgaps/pool.json.
+**Cause.** Found in code: src/core2/candidate-pool.ts (lines 424-429) adds each party's leaderId, the local chair, as the party officer.
 
 **Fix.** Record each party's state committee (chair, vice chair, treasurer) and national chair as named officials, filled in on first meeting, from data, and have the candidate pool read them. Resolve the stopgap row.
 
@@ -33,8 +33,8 @@ checked: fable 2026-11-10
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/parties.ts, src/core2/candidate-pool.ts, src/core2/candidate-pool.test.ts (new), src/core2/data/stopgaps/pool.json
+**Files.** src/core2/modules/parties.ts, src/core2/candidate-pool.ts, src/core2/candidate-pool.test.ts (new)
 
-**Notes.** Oct 20 (pool feeder): made from the open stopgap row SG-POOL-party-officers-local.
+**Notes.** Oct 20 (pool feeder): made from the stopgap row for the local chair standing in for the state party's officers.
 
 Dropped Nov 10, 2026 (depth sweep): too in depth (owner, Nov 10). It would have named each party's state and national committee officers; the local chair already stands in and no player sees the difference.

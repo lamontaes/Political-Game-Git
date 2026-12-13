@@ -14,7 +14,6 @@ import { makeIsoDate } from "./kernel/dates";
 import { stableHash } from "./kernel/ids";
 import { OPENING_PUBLIC_PAY_STOPGAP } from "./opening-public-pay";
 import { corePlaceByKey, type CorePlace } from "./place-lookup";
-import { stopgap } from "./stopgaps";
 import { governmentUnitJurisdictionId } from "./reference/government-units";
 import type { PublicGovernmentIdentity } from "./kernel/brands";
 import type {
@@ -98,7 +97,6 @@ export function departmentGovernment(
     : undefined;
 }
 
-// stopgapId: SG-WORLD-department-government
 /** The estimate behind a department's government link, citing the data's source. */
 export function departmentLinkSource(base: Source, profileId: string): Source {
   return {
@@ -134,7 +132,6 @@ export function withDistrictPayAuthority(
     ? (townGovernmentOf(place) ?? departmentOwnersOf(place).state)
     : undefined;
   if (!town) return { district, commitments };
-  stopgap("SG-WORLD-department-government");
   const at = makeIsoDate(input.startedAt);
   const governmentKey =
     town.identity.kind === "local-government"

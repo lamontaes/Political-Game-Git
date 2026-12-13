@@ -118,7 +118,7 @@ it("reports a played year's monthly turnover rates against JOLTS, by record id",
     `turnover: ${where}; ${report.employed} employed; changes ${JSON.stringify(report.counts)}; ${lines.join("; ")}; ids ${JSON.stringify(report.ids)}\n`,
   );
   process.stdout.write(
-    `attendance diagnostic: ${where}; full-person job-weeks with a missed work segment ${absentWeeks} of ${plannedWeeks} (${absenceShare.toFixed(2)} percent), e.g. ${absentSample.join("; ")}; not comparable to CPS absence rates (${absenceRate("Private sector")} private, ${absenceRate("Public sector")} public); counted absence not measured (SG-CORE-residents-cadence)\n`,
+    `attendance diagnostic: ${where}; full-person job-weeks with a missed work segment ${absentWeeks} of ${plannedWeeks} (${absenceShare.toFixed(2)} percent), e.g. ${absentSample.join("; ")}; not comparable to CPS absence rates (${absenceRate("Private sector")} private, ${absenceRate("Public sector")} public); counted absence not measured\n`,
   );
   expect(report.employed, where).toBeGreaterThan(0);
   // Private jobs only (JOLTS' private rates): the count leaves out every government post, which are

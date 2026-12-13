@@ -33,7 +33,7 @@
  * same NSFG curve as anyone, parting (`family.separated`, the one with less
  * cash starting a household of their own). Traits move how soon each step
  * comes and how many partner. The counted population's partnerships
- * are their own unit (SG-LIVES-partner-counted).
+ * are their own unit.
  */
 import { addDays, ageOnDate, makeIsoDate } from "../kernel/dates";
 import { dwellingTenure } from "../housing-reads";
@@ -107,9 +107,7 @@ export const UNION_FACT = "union";
 const REVIEW_KIND = "partnerships-review";
 const STATE_ROW = "partnerships:state";
 const SAME_SEX_STOPGAP = "SG-LIVES-partner-same-sex";
-const COHABITING_STOPGAP = "SG-LIVES-partner-cohabiting";
 const STAGES_STOPGAP = "SG-LIVES-partner-stage-lengths";
-const COUNTED_STOPGAP = "SG-LIVES-partner-counted";
 const AGE_CURVE_STOPGAP = "SG-LIVES-partnering-age-curve";
 const PART_HARDSHIP_STOPGAP = "SG-LIVES-part-hardship-weight";
 
@@ -347,7 +345,6 @@ function partFactorOf(
 function review(api: CoreAPI): void {
   const core = api.state as CoreState;
   const p = (key: string) => api.parameter(key);
-  api.stopgap(COUNTED_STOPGAP);
   const adultAge = p("votingAge");
   const people = [...core.people.values()]
     .filter(
@@ -417,7 +414,6 @@ function review(api: CoreAPI): void {
       if (row.value >= p("one")) {
         const met = meetPartner(api, person, sex);
         if (met) {
-          api.stopgap(COHABITING_STOPGAP);
           api.setPartnersV1({
             personIds: [person.id, met.id],
             together: true,
@@ -819,7 +815,6 @@ function reviewTown(api: CoreAPI): void {
         // them (SG-LIVES-partner-stage-lengths).
         const met = meetPartner(api, person, sex);
         if (met) {
-          api.stopgap(COHABITING_STOPGAP);
           api.setPartnersV1({
             personIds: [person.id, met.id],
             together: true,

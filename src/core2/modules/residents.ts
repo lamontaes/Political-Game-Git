@@ -8,7 +8,6 @@ import {
   advanceCadence,
   nextMonthDay,
   RESIDENTS_KIND,
-  RESIDENTS_STOPGAP,
   type ResidentFlowInput,
   type ResidentHouseholdRecord,
   type ResidentsInput,
@@ -1416,7 +1415,6 @@ function settleDue(api: CoreAPI, rt: ResidentsRuntime, due: string): void {
   if (!ids) return;
   rt.due.delete(due);
   rt.shortfalls.clear();
-  api.stopgap(RESIDENTS_STOPGAP);
   const flows = [...ids]
     .map((id) => rt.flows.get(id)!)
     .sort((a, b) => ORDER[a.kind] - ORDER[b.kind] || a.id.localeCompare(b.id));
@@ -2062,10 +2060,9 @@ function keepJobHeads(
         addCountedJob(core, { ...job, id, personId: holder }, job.id)
       )
         store.setJobHeads({ id, personId: holder }, left);
-    } else if (left < -HEADS_EPSILON)
-      // A record standing for less than one job at an employer with no
-      // other counted job becomes one full job.
-      stopgap("SG-WORLD-fill-in-fractional-sole-job");
+    }
+    // A record standing for less than one job (left below zero) at an
+    // employer with no other counted job becomes one full job.
   }
 }
 

@@ -225,8 +225,7 @@ export interface MedicalBillRow {
  * runtime models (the town and the places around it), else the town alone.
  * Null where neither is open (every household is billed). A household
  * elsewhere (a national figure with no books, such as a press outlet's head
- * or a central-bank governor) is not billed (stopgap
- * SG-HEALTH-medical-bill-shape).
+ * or a central-bank governor) is not billed.
  */
 function billedPlaces(api: CoreAPI): ReadonlySet<string> | null {
   const rt = residentsRuntime(api.state as CoreState);
@@ -331,7 +330,7 @@ function plans(
   };
 }
 
-// stopgapId: SG-WEB-uninsured-share-misses-medicaid-coverage — the web no
+// the web no
 // longer runs the expansion's or the work requirement's uninsured links (the
 // coverage records carry them), so a place's health.uninsured-pct, and the
 // graduation link that reads it, miss the Medicaid coverage those records hold.
@@ -547,9 +546,8 @@ function billMembers(
   households: readonly Household[],
   prices: ReadonlyMap<string, CarePrice>,
 ): Map<string, BilledMember[]> {
-  // stopgapId: SG-HEALTH-medical-bill-shape — no age profile or use gap by
-  // coverage; a counted member's care need is one while ill, else none.
-  api.stopgap("SG-HEALTH-medical-bill-shape");
+  // No age profile or use gap by coverage; a counted member's care need is
+  // one while ill, else none.
   const ratio = q("medicalSeriousIllnessCostRatio");
   const one = api.parameter("one");
   const care = (need: number) => one + (ratio - one) * need;
@@ -996,7 +994,7 @@ export function billMedicalCare(
         MedicalBillRow | undefined) ?? undefined,
     ]),
   );
-  // stopgapId: SG-HEALTH-medical-owed-fill-in — a counted household's owed
+  // a counted household's owed
   // bills stand for its whole weight, but a fill-in carries one household's
   // worth onto the new full household and none onto the records that take
   // the rest of its weight (the same root as the pool item
@@ -1093,9 +1091,8 @@ export function billMedicalCare(
       minor: Math.round(row.minor * share),
     }));
     const toCollections = parts.reduce((n, part) => n + part.minor, 0);
-    // stopgapId: SG-HEALTH-medical-debt-collections — the debt is never paid
-    // down or sold, and the provider's write-off keeps no record.
-    if (pastWait > 0) api.stopgap("SG-HEALTH-medical-debt-collections");
+    // The debt is never paid down or sold, and the provider's write-off keeps
+    // no record.
     const head = [...h.members].sort((a, b) =>
       a.personId.localeCompare(b.personId),
     )[0]!;

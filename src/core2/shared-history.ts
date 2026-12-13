@@ -12,12 +12,10 @@ import { PAST_WORK_SPELL } from "./past-reads";
 import { historyOf } from "./past-history";
 import { parameter } from "./parameters";
 import { coreAPI } from "./state";
-import { stopgap } from "./stopgaps";
 import type { CoreState, IsoDate, JobInput, PersonId } from "./types";
 
 const ELECTIONS_MODULE_ID = "core2-elections-v1";
 const SCHOOL_MODULE_ID = "core2-school-days-v1";
-const STOPGAP = "SG-P15-coworker-groups";
 const CAMPAIGNS_MODULE_ID = "core2-campaigns-v1";
 
 export type SharedHistoryKind =
@@ -144,9 +142,7 @@ function sharedWork(
     const mine = staff.filter((row) => row.personId === self);
     const theirs = staff.filter((row) => row.personId === peer);
     if (!mine.length || !theirs.length) continue;
-    // Their spans are not checked: a job record keeps no start date
-    // (SG-P15-coworker-groups).
-    stopgap(STOPGAP);
+    // Their spans are not checked: a job record keeps no start date.
     const open = (rows: JobInput[]) => rows.some((row) => !row.endsAt);
     const ends = [...mine, ...theirs]
       .map((row) => row.endsAt)
@@ -175,7 +171,6 @@ export function workgroupOf(
   const job = core.people.get(personId)?.jobId;
   const organizationId = job ? core.jobs.get(job)?.organizationId : undefined;
   if (!organizationId) return [];
-  stopgap(STOPGAP);
   const p = (key: string) => parameter(key, core.data.parameters);
   const staff = jobsAt(core, organizationId)
     .filter((row) => !row.endsAt && core.people.has(row.personId))

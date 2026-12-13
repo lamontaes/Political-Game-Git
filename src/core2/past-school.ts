@@ -71,9 +71,7 @@ export function schoolName(
   core: Readonly<CoreState>,
   schoolId: string,
 ): string | undefined {
-  const name = core.organizations.get(schoolId)?.name;
-  if (!name) stopgap("SG-HIST-school-elsewhere-unnamed");
-  return name;
+  return core.organizations.get(schoolId)?.name;
 }
 
 export const SCHOOL_STARTED = ownPastKind("school.started");

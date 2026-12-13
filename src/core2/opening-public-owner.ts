@@ -11,16 +11,9 @@ import { corePlaceByJurisdictionId } from "./place-lookup";
 import type { EntityId } from "./kernel/brands";
 import ownerDataJson from "./data/opening-public-owners-2017.json" with { type: "json" };
 import { parameter } from "./parameters";
-import { stopgap } from "./stopgaps";
 import type { CoreInput, OrganizationInput, Source } from "./types";
 
 export const OPENING_COUNTY_BUYER_CLASSIFICATION = "service:county-government";
-export const OPENING_PUBLIC_OWNER_HISTORY_STOPGAP = stopgap(
-  "SG-P8-opening-public-owner-history",
-).id;
-export const OPENING_PUBLIC_OWNER_COVERAGE_STOPGAP = stopgap(
-  "SG-P8-opening-public-owner-coverage",
-).id;
 const prefix = "local-government:";
 const factPrefix = "openingPublicOwner.";
 const zero = parameter("zero");
@@ -163,7 +156,7 @@ export function openingHistoricalCountyOwnerFacts(
   const projectionSource: Source = {
     tag: "ESTIMATED",
     asOf: input.startedAt,
-    citation: `${identitySource.citation} ${OPENING_PUBLIC_OWNER_HISTORY_STOPGAP}`,
+    citation: identitySource.citation,
     estimatedFrom:
       "Observed active county identity is carried forward to this opening using the official stable PID/GID alias and existing canonical county account. Intermediate identity changes, actual opening legal powers, appropriation and cash are not observed by this listing. The later canonical directory is an identifier/geography guard, not a backdated observation.",
   };
@@ -182,7 +175,6 @@ export function openingHistoricalCountyOwnerFacts(
       [`${factPrefix}observedAt`]: data.observedAt,
       [`${factPrefix}identitySource`]: JSON.stringify(identitySource),
       [`${factPrefix}projectionSource`]: JSON.stringify(projectionSource),
-      [`${factPrefix}stopgapId`]: OPENING_PUBLIC_OWNER_HISTORY_STOPGAP,
     },
     identitySource,
     gaps: [
@@ -302,7 +294,7 @@ function recordedCountyPlaceCoverage(
         tag: "ESTIMATED",
         asOf: input.startedAt,
         generationPriorVintage: `2017 Census county identity; Census county-part geography ${relationDate}, published ${geography.releaseDate}`,
-        citation: `${expected.identitySource.citation} ${PLACE_COUNTY_RELATIONS_META.source}; geography as of ${relationDate}, publication ${geography.releaseDate}; ${geography.documentationUrl}; corpus SHA-256 ${PLACE_COUNTY_RELATIONS_META.corpusSha256}; source artifact-lock SHA-256 ${geography.artifactLockSha256}. ${OPENING_PUBLIC_OWNER_COVERAGE_STOPGAP}`,
+        citation: `${expected.identitySource.citation} ${PLACE_COUNTY_RELATIONS_META.source}; geography as of ${relationDate}, publication ${geography.releaseDate}; ${geography.documentationUrl}; corpus SHA-256 ${PLACE_COUNTY_RELATIONS_META.corpusSha256}; source artifact-lock SHA-256 ${geography.artifactLockSha256}.`,
         estimatedFrom: `Existing generated person countyIds and a recorded county-to-place relation bound the represented share of one place's opening public purchase pool. ${geography.releaseDate > input.startedAt ? "The later-published geography is a retrospective generation prior, not a date-available actor fact. " : ""}County residency/geography does not establish legal appropriation, supplier service area, actual demand, travel, delivery or a new stock. A county account keeps its canonical county place.`,
       },
     },

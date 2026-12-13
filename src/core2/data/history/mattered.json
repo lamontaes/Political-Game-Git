@@ -58,7 +58,7 @@
     "historyMatteredNewFamilyMember": {
       "value": 0.39,
       "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Gain of a new family member' row, 39 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (stand-in triage: SG-P13-past-fact-estimates dropped as too in depth).",
+      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Gain of a new family member' row, 39 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (dropped as too in depth).",
       "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
       "spread": {
         "low": 0.39,
@@ -71,7 +71,7 @@
     "historyMatteredMarriage": {
       "value": 0.5,
       "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Marriage' row, 50 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (stand-in triage: SG-P13-past-fact-estimates dropped as too in depth).",
+      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Marriage' row, 50 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (dropped as too in depth).",
       "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
       "spread": {
         "low": 0.5,
@@ -84,7 +84,7 @@
     "historyMatteredBeginOrEndSchool": {
       "value": 0.26,
       "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Begin or end school' row, 26 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (stand-in triage: SG-P13-past-fact-estimates dropped as too in depth).",
+      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Begin or end school' row, 26 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (dropped as too in depth).",
       "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
       "spread": {
         "low": 0.26,
@@ -97,7 +97,7 @@
     "historyMatteredWorkHoursOrConditions": {
       "value": 0.2,
       "tag": "ESTIMATED",
-      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Change in work hours or conditions' row, 20 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (stand-in triage: SG-P13-past-fact-estimates dropped as too in depth).",
+      "citation": "Owner answer 5, October 9, 2026: a recorded past fact scores the stress scale's 'Change in work hours or conditions' row, 20 life-change units divided by 100 (Holmes and Rahe 1967). Kept as the game's answer by the owner, Nov 10, 2026 (dropped as too in depth).",
       "estimatedFrom": "Holmes and Rahe (1967) Social Readjustment Rating Scale",
       "spread": {
         "low": 0.2,

@@ -1,7 +1,7 @@
 /**
  * Where a town's bereaved land against the sourced band (developer proof, no
  * effect on play). Reads data/research/health/bereavement-trajectories-bonanno-2002.json
- * for SG-P10-event-severity: after a household member dies, what share of the
+ * for the event severity: after a household member dies, what share of the
  * survivors' moods are back within one town mood spread of their own baseline
  * 18 months on, against the share of bereaved older adults who never showed
  * a lasting rise (resilient plus common grief plus depressed-improved).

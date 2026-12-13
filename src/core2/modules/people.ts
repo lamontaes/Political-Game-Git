@@ -566,8 +566,8 @@ function partneredRecords(
  * The couples among people filled in from the counts, written as the run writes
  * the opening's couples (`partneredRecords`): the counted columns record who shares a
  * home but not who is partnered, so two grown members of one household who are
- * both kin to the same child under the adult age at home are told as a couple
- * (SG-HIST-counted-couples-from-household). Dated by the same rule: the later of the
+ * both kin to the same child under the adult age at home are told as a couple.
+ * Dated by the same rule: the later of the
  * days each was grown and working, no later than the child's birth. No dice.
  */
 export function partneredForFilledIn(
@@ -578,7 +578,6 @@ export function partneredForFilledIn(
   const core = api.state as CoreState;
   const window = preStartWindowOf(core);
   if (!window || !people.length) return;
-  api.stopgap("SG-HIST-counted-couples-from-household");
   const adultYears = api.parameter("votingAge");
   const daysPerYear = api.parameter("daysPerMeanYear");
   const grown = (person: Readonly<PersonState>) =>
