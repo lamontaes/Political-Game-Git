@@ -13,9 +13,19 @@
       "why": "Which authored places exist, their state keys, names and pack ids (places.ts, place-lookup.ts)."
     },
     {
+      "table": "data/research/campaigns/federal-issue-axes-2026.json",
+      "kind": "strength",
+      "why": "Strength only: axis, how strongly a member's lean moves their support for a question only federal law answers (the party gap on the nearest roll call). The roll call's yes share is not stored or read."
+    },
+    {
       "table": "data/research/campaigns/federal-questions-2026.json",
       "kind": "law",
       "why": "world-legislating reads which questions Congress may file on; its vote tallies are not read."
+    },
+    {
+      "table": "data/research/campaigns/issue-axes-2026.json",
+      "kind": "strength",
+      "why": "Strength only: axis, how strongly lean moves support for a policy question (its correlation across states with the presidential vote). The share of states with the law is not stored or read."
     },
     {
       "table": "data/research/core/naco-2022-county-authority.json",
@@ -259,18 +269,6 @@
       "kind": "figure",
       "deletedBy": "#11619",
       "why": "campaigns.ts priceRow reads priceMinorUnits as the prices a campaign pays."
-    },
-    {
-      "table": "data/research/campaigns/federal-issue-axes-2026.json",
-      "kind": "mixed",
-      "deletedBy": null,
-      "why": "axis is a strength; yesShare, the real roll-call yes share, centers memberSupportAt."
-    },
-    {
-      "table": "data/research/campaigns/issue-axes-2026.json",
-      "kind": "mixed",
-      "deletedBy": null,
-      "why": "axis is a strength; yesShare, the real share of states with the law, centers memberSupportAt."
     },
     {
       "table": "data/research/campaigns/policy-support-2026.json",
