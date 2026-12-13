@@ -1,0 +1,39 @@
+{
+  "id": "voters-and-poll-workers-argue-over-a-photo-id-to-vote",
+  "kind": "voice",
+  "summary": "Supporters of a photo ID to vote say people already show one to cash a check or rent a car, that it isn't a party issue but a way to trust the count, that voter lists carry people who moved or died, and that a free ID and a ballot backed up later turn no eligible voter away; opponents say the voters without a photo ID are most often older, poor or disabled, that the fraud it stops almost never happens, that the papers and time off work to get an ID put a price on a vote, and that a sworn signature is safeguard enough.",
+  "realLife": "At a North Carolina House hearing, supporters compared showing ID to vote with cashing a check or buying cold medicine and pointed to stale voter rolls, while opponents called it a solution with no documented problem, said older, poorer and minority voters were least likely to have ID, and called the cost of the underlying papers a new poll tax (WRAL, Mar 12, 2013). In Iowa, supporters said the ID would be free and anyone without one could vote a provisional ballot, while opponents said such ballots often go uncounted when voters must make a second trip (Iowa Public Radio, Mar 6, 2017). Maine opponents again pointed to rare fraud and to the cost of free IDs and lawsuits (Bangor Daily News, Feb 27, 2019).",
+  "sources": [
+    "WRAL, on a North Carolina House hearing on voter ID (Mar 12, 2013)",
+    "Iowa Public Radio, on divided testimony on voter ID (Mar 6, 2017)",
+    "Bangor Daily News, on a Maine voter ID bill (Feb 27, 2019)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against asking voters to show a photo ID at the polls, in a State of the State, an inaugural or a stump speech; where the rule is already law, the stand is to keep it or end it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:government-operations.require-photo-id-to-vote"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the voters without a photo ID are the ones the rule turns away, for fraud that almost never happens.",
+      "pulledBy": "stance-against on require-photo-id-to-vote",
+      "writesBack": "Voters weigh trust in the count against who gets turned away."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the ID is free and a voter without one can still back up their ballot later.",
+      "pulledBy": "stance-for on require-photo-id-to-vote",
+      "writesBack": "Voters weigh whether the rule's safeguards are enough."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:government-operations.require-photo-id-to-vote"
+  ]
+}
