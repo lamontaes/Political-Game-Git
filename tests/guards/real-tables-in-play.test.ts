@@ -25,7 +25,7 @@ import {
  * it. tests/src/core2/published-figures-move-nothing.test.ts checks the same
  * list from the other side, in a played world.
  */
-const STILL_READ_CEILING = 33;
+const STILL_READ_CEILING = 32;
 
 const reads = realTableReads();
 const list = realTablesList();

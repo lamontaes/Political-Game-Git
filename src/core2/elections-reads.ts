@@ -320,7 +320,12 @@ export function filingRulesFor(
   // An office the data gives as a rule is the body it points to for this
   // town; where the game cannot know the county, the office without one.
   const body = describesByRule(dated.filedWith)
-    ? ruleOfficeBody(dated.filedWith, contest.family, town(api).geoid)
+    ? ruleOfficeBody(
+        dated.filedWith,
+        contest.family,
+        town(api).geoid,
+        api.state.seed,
+      )
     : null;
   return body ? { ...dated, filedWith: body } : dated;
 }

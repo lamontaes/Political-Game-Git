@@ -2,7 +2,6 @@
  * Ported from the old engine's `nationwide-world/county-governing-body-rules.ts`.
  */
 import readings from "../../../data/research/local-government/county-governing-bodies.json" with { type: "json" };
-import budgetBases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import type { GovernmentUnitIdentity } from "../reference/government-units";
 import { municipioUnit } from "../reference/government-units";
 import { placeCountyGeoids } from "../place-map";
@@ -121,20 +120,22 @@ const NAMED_BODIES = readings.namedBodies.counties as Readonly<
   >
 >;
 
-/** Each county's residents: the Bureau of Economic Analysis 2024 count. */
-const COUNTY_POPULATION = budgetBases.countyPopulation2024 as Readonly<
-  Record<string, number>
->;
-
-/** The size a state's law sets for one county, or null where unreadable. */
+/**
+ * The size a state's law sets for one county, or null where unreadable. A
+ * law that sizes the body by its people reads the county's century (`seed`).
+ */
 function stateSeats(
   reading: StateReading,
   countyGeoid: string | null,
+  seed: string | undefined,
 ): number | null {
   const named = countyGeoid ? reading.exceptions?.[countyGeoid] : undefined;
   if (named !== undefined) return named;
   if (reading.seats !== undefined) return reading.seats;
-  const population = countyGeoid ? COUNTY_POPULATION[countyGeoid] : undefined;
+  const population =
+    countyGeoid && seed !== undefined
+      ? countyCentury(countyGeoid, seed)
+      : undefined;
   if (population === undefined || !reading.bands) return null;
   return (
     reading.bands.find((band) => population >= band.atLeast)?.seats ?? null
@@ -186,7 +187,7 @@ export function countyGoverningBodyRules(
   const code = MUNICIPAL_CODES[unit.stateUsps];
   if (code) return municipioRules(code, unit.countyGeoid, seed);
   const state = STATES[unit.stateUsps];
-  const read = state ? stateSeats(state, unit.countyGeoid) : null;
+  const read = state ? stateSeats(state, unit.countyGeoid, seed) : null;
   const reading = read === null ? AVERAGE : state!;
   // A body whose own name is read (a Louisiana police jury) keeps it, though
   // its size may still be the estimate.

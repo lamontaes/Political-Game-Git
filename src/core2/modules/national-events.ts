@@ -34,6 +34,7 @@ import {
 import { lawInForce, LAWS_MODULE_ID } from "./laws-reads";
 import { ownedHomes } from "../housing-reads";
 import { COUNTY_REGION, REGIONS } from "../regional-model";
+import { stateKeysWithTowns } from "../town-century";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
 
 import {
@@ -41,7 +42,6 @@ import {
   crossingDay,
   DISASTER_HAZARDS,
   NATIONAL_EVENTS_MODULE_ID,
-  STATE_POPULATION,
   disasterJobsLossShare,
   federalPublicShare,
   hazardDamage,
@@ -232,7 +232,7 @@ function generateMonth(api: CoreAPI, month: string): void {
   const last = lastDayOf(month);
   const exposures = table(api, "exposure");
   const monthNumber = Number(month.slice(5, 7));
-  const states = [...new Set(Object.keys(STATE_POPULATION))].sort();
+  const states = [...stateKeysWithTowns()].sort();
   for (const stateKey of states) {
     const usps = stateKey.slice("US-".length);
     const counties = countiesWithHazards(usps);
