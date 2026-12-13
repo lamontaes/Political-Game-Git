@@ -1,0 +1,40 @@
+{
+  "id": "drivers-and-riders-argue-over-moving-road-money-to-transit",
+  "kind": "voice",
+  "summary": "Supporters of moving part of a state's road money to transit say not everyone can drive or afford a car, that a bus or a dial-a-ride van gets aides, students and older people where they need to go, that every new lane is one more lane to repair, and that transit serves small towns too; opponents say most people get around by car and their fuel taxes should fix the roads they drive, that roads and bridges already wait for repairs, that a bus can't reach every farm or back road, and that biking and transit aren't the state's core job.",
+  "realLife": "At an Oregon Transportation Commission hearing on federal infrastructure money, lawmakers, mayors and residents asked for sidewalks, bike lanes and transit for safety and access, while others asked that bottlenecks and bridge repairs come first (OPB, Feb 17, 2022). When Oregon lawmakers heard a road funding package in a special session, some speakers said transit and biking aren't the state's core job and the agency should cut costs first, while supporters said users should pay for the roads they drive and advocates objected that walking and biking got no dedicated money (BikePortland, Aug 26, 2025). In a U.S. Senate hearing, one side said transit had been given enough and should keep its long-standing share of the highway fund, while the other said transit and highways deserve equal funding to cut what families spend getting around (Bloomberg Government, Apr 2021). Illinois transit leaders outside Chicago asked lawmakers not to cut the state money their small systems depend on (WTTW, Oct 15, 2024).",
+  "sources": [
+    "OPB, on testimony to the Oregon Transportation Commission over federal infrastructure money (Feb 17, 2022)",
+    "BikePortland, on the Oregon special session hearing on a road funding package (Aug 26, 2025)",
+    "Bloomberg Government, on a Senate Banking Committee hearing over transit's share of the highway bill (Apr 2021)",
+    "WTTW News, on Illinois Senate hearings on transit funding (Oct 15, 2024)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against moving part of the state's road money to buses and other transit, in a State of the State, an inaugural or a stump speech; where some road money already goes to transit, the stand is to keep it there or send it back to the roads.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says drivers' fuel taxes should fix the roads they drive on, not pay for buses they never ride.",
+      "pulledBy": "stance-against on shift-highway-funds-to-transit",
+      "writesBack": "Voters weigh who pays for roads against who can't drive."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a van taking an older neighbor to the doctor is transit too, in small towns as much as cities.",
+      "pulledBy": "stance-for on shift-highway-funds-to-transit",
+      "writesBack": "Voters weigh what transit means outside the cities."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit"
+  ]
+}
