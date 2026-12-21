@@ -1,0 +1,58 @@
+# Owner quotes in the story skills that are not in docs/coordination/OWNER-DECISIONS.md
+
+- "Quit worrying about my grades ... Get the English engine in the game. That should make every single piece of dialogue available. If I find pieces I don't like or I keep grading, you can keep updating it, and that will keep tuning the engine." | Oct 24 | .agents/skills/words-engine/SKILL.md:71
+- "all the lines in the game need to be run through the English engine... a ton of different speech versions, a ton of different inserts" | Nov 11 | .agents/skills/words-engine/SKILL.md:81
+- "It's all done in the voice notes again look how I did the previous ones" | Nov 9 | .agents/skills/words-engine/SKILL.md:91
+- "remove those 14 and update or replace those 80, have them all be different" | Nov 16 | .agents/skills/words-engine/SKILL.md:100
+- "You took that literally." | Nov 17 | .agents/skills/words-engine/SKILL.md:118
+- "this should not be specified." | Nov 17 | .agents/skills/words-engine/SKILL.md:120
+- "everything not written in the past couple days" | Nov 17 | .agents/skills/words-engine/SKILL.md:121
+- "I don't care if it's thousands of lines or words. Delete it." | Nov 17 | .agents/skills/words-engine/SKILL.md:121
+- "There's plenty of stuff, even copyrighted, out there. You don't have to cite stuff." | Oct 24 | .agents/skills/words-engine/references/banks-and-grading.md:10
+- "my grades should hit multiple parts of the engine at once" | Nov 15 | .agents/skills/words-engine/references/banks-and-grading.md:27
+- "You're focusing too much on the president's speech when the problem is the engine" | Nov 12 | .agents/skills/words-engine/references/composer.md:9
+- "the address... it's always good news. It's never bad news" | Nov 8 | .agents/skills/words-engine/references/term-read.md:5
+- "needs to work off of effects or in-laws and people around them and their temperament and their personality" | Nov 8 | .agents/skills/words-engine/references/term-read.md:5
+- "every time I update a batch or something, it should update through the entire game" | Oct 23 | .agents/skills/words-engine/references/words-machine.md:7
+- "the context is weird" | Nov 9 | .agents/skills/words-engine/references/words-machine.md:26
+- "do not let pics hold it back. it can be generated later" | Nov 14 | .agents/skills/words-engine/references/words-reads.md:20
+- "they shouldn't just say the unemployment rate is 4.6, it should say like, times are tough... Like in normal life, people don't say, oh, the unemployment rate is 4.6%" | Nov 14 | .agents/skills/words-engine/references/words-reads.md:121
+- "When I give examples, don't just limit it to those examples. I'm giving generalities. Your job is to see the bigger picture and build that as a system" | Nov 14 | .agents/skills/words-engine/references/words-reads.md:121
+- "Be sure that it's talking in American English... There better not be any British English in this word session." | Nov 14 | .agents/skills/words-engine/references/words-reads.md:121
+- "a useless interaction. It just shouldn't even be there." | Nov 12 | .agents/skills/story-writer/SKILL.md:78, .agents/skills/pre-grade/references/owner-grades.md:59
+- "how the hell would she know?" | Nov 12 | .agents/skills/story-writer/SKILL.md:79, .agents/skills/pre-grade/references/owner-grades.md:73
+- "Maya and Logan... basically saying the same thing." | Nov 12 | .agents/skills/story-writer/SKILL.md:80, .agents/skills/pre-grade/references/owner-grades.md:60
+- "saying the full name every time. There needs to be pronouns and titles." | Nov 12 | .agents/skills/story-writer/SKILL.md:81, .agents/skills/pre-grade/references/owner-grades.md:107
+- "maybe you shouldn't even be able to reply to those, especially if you're with your parents." | Nov 24 | .agents/skills/story-writer/SKILL.md:85
+- "This first scene can be a little pre-written ... maybe 10 ways it could happen. So that way it can smoothly introduce you into the game." | Nov 24 | .agents/skills/story-writer/SKILL.md:86
+- "put the new dialogue in" | Oct 23 (date from the voice-note file name) | .agents/skills/story-writer/references/his-words.md:32
+- "the biggest problem [is] words and scenes." | Oct 26 | .agents/skills/scene-standard/SKILL.md:19
+- "there was no reason to have that conversation." | Oct 26 | .agents/skills/scene-standard/SKILL.md:23
+- "it shouldn't say you're at home in Albion or it's Tuesday in November. Obviously, it says that in the bottom right." | Oct 26 | .agents/skills/scene-standard/SKILL.md:28, .agents/skills/pre-grade/references/owner-grades.md:42
+- "at least 5 minutes to play out" | Oct 26 | .agents/skills/scene-standard/SKILL.md:31
+- "you could get 30 different scenes within there" | Nov 8 | .agents/skills/scene-producers/SKILL.md:80
+- "use real life people's as examples. It can be a known American, unknown American, president, congressman, mayor, city councilman, school member, anyone... It can be copyrighted material because, again, you're just using it as calibration, and take scenes from their life. See if the engine can produce it. If not, work the framework of the dialogue in, and that will affect other scenes." | Oct 26 | .agents/skills/scenes-from-life/SKILL.md:19
+- "keep adding a bunch of scenes... use people's real lives" | Nov 15 | .agents/skills/scenes-from-life/SKILL.md:59
+- "do not let pics hold it back" | Nov 14 | .agents/skills/scenes-from-life/SKILL.md:71
+- "There's no theme for the speech. That's a problem." | Nov 12 | .agents/skills/speech-writer/SKILL.md:22
+- "We're not talking about any ideas that this person believes in." | Nov 12 | .agents/skills/speech-writer/SKILL.md:23
+- "Is he for it? Is he against it?" | Nov 12 | .agents/skills/speech-writer/SKILL.md:24
+- "you can find speech writers talking about how they write speeches ... There has to be something on GitHub that helps you with this." | Nov 24 | .agents/skills/speech-writer/SKILL.md:28
+- "not a battle won in a day" | Nov 24 (his version "as a concept") | .agents/skills/speech-writer/SKILL.md:34
+- "why is it always stock trading?" | Nov 12 | .agents/skills/speech-writer/SKILL.md:59
+- "disjointed statements put together." | Nov 12 | .agents/skills/speech-writer/SKILL.md:71
+- "this journal needs to be written like a story, not individual fucking sections, but written like a story from birth." | Oct 27 | .agents/skills/journal-writer/SKILL.md:19
+- "this isn't news. I mean, this is it. There's no story." | Nov 8 | .agents/skills/news-writer/SKILL.md:18
+- "Neither does the news toast." | Nov 12 | .agents/skills/news-writer/SKILL.md:20
+- "look at all my batch grading and complaints and see what you think I would say." | Nov 12 | .agents/skills/pre-grade/SKILL.md:17
+- "the same bullshit I talked about yesterday with the just non-replies." | Nov 12 | .agents/skills/pre-grade/SKILL.md:59, .agents/skills/pre-grade/references/owner-grades.md:58
+- "why is it always stock trading? It's always stock trading." | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:25
+- "what the hell does that mean?" | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:33
+- "a fine response" | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:73
+- "Which Washington?... Why should she care?" | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:73
+- "disjointed statements put together. There needs to be a way for you to still have stuff be put together by the engine, but read more smoothly." | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:82
+- "What oath? And what do you mean a beginning?" | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:89
+- "I, as the player, have no context for that." | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:89
+- "who's Kathryn Hansen?" | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:106
+- "a fine response." | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:143
+- "the thing so far that makes the most sense." | Nov 12 | .agents/skills/pre-grade/references/owner-grades.md:145
