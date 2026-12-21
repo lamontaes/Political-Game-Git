@@ -13,6 +13,7 @@
  * Views come from a stand-in until OPUS-PEOPLE's views engine lands
  * (`campaign-views.ts`, SG-GOV-views-stand-in).
  */
+import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 import { carriersOf } from "../module-fields";
 import { shareValue } from "../shares";
 import { lawApplied } from "../law-reach/applied";
@@ -3039,22 +3040,37 @@ function answerOffer(api: CoreAPI, event: Readonly<CoreEventInput>): void {
   const facts = event.facts ?? {};
   const offer = api.state.durableLog.get(String(facts.causeId ?? ""));
   if (offer?.kind !== VOLUNTEER_OFFERED_EVENT) return;
-  const move = String(facts.move);
-  const filingId = String(offer.facts?.filingId ?? "");
-  const helperId = String(offer.facts?.offeredBy ?? "");
   const candidateId = String(offer.facts?.invitedId ?? "");
   if (!event.personIds.includes(candidateId)) return;
-  const campaign = campaignFor(api, filingId);
-  // The player's yes to an offer to run the campaign is what puts the helper
-  // on its staff; no other answer does.
-  if (
+  answerByReply(api, CAMPAIGNS_MODULE_ID, event, offer.id, {
+    yes: () => {
+      // The player's yes to an offer to run the campaign is what puts the
+      // helper on its staff; another helper is on already.
+      if (!offerToRunPlayers(api, offer)) return;
+      const campaign = campaignFor(api, String(offer.facts?.filingId ?? ""));
+      save(api, onStaff(campaign, String(offer.facts?.offeredBy ?? "")));
+    },
+    no: () => turnDownOffer(api, offer.id),
+  });
+}
+
+/** Whether this offer asks the player to let someone run their campaign. */
+function offerToRunPlayers(
+  api: CoreAPI,
+  offer: Readonly<CoreEventInput>,
+): boolean {
+  return (
     offer.facts?.role === "manager" &&
-    candidateId === (api.state as CoreState).playerId
-  ) {
-    if (ACCEPTING_MOVES.has(move)) save(api, onStaff(campaign, helperId));
-    return;
-  }
-  if (ACCEPTING_MOVES.has(move) || !REFUSING_MOVES.has(move)) return;
+    offer.facts?.invitedId === (api.state as CoreState).playerId
+  );
+}
+
+/** The no to an offer of help stands: the helper comes off the campaign. */
+function turnDownOffer(api: CoreAPI, offerId: string): void {
+  const offer = api.state.durableLog.get(offerId);
+  if (!offer || offerToRunPlayers(api, offer)) return;
+  const helperId = String(offer.facts?.offeredBy ?? "");
+  const campaign = campaignFor(api, String(offer.facts?.filingId ?? ""));
   if (
     !campaign.volunteerIds.includes(helperId) &&
     !campaign.staffIds.includes(helperId)
@@ -8547,6 +8563,8 @@ const contestsSeen = new WeakMap<object, number>();
  * again goes (`foldRivalWord`).
  */
 function campaignWork(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
+  if (work.kind === NO_STANDS_WORK)
+    return turnDownOffer(api, work.sourceRecordIds[0] ?? "");
   if (work.kind !== "campaign-turn") return;
   scheduleTurn(api);
   if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return;

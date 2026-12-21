@@ -733,6 +733,8 @@ const PRESS_MODULE: CoreModule & CountedNewsModule = {
     else if (work.kind === "press-run") runExposure(api, work);
     else if (work.kind === "press-invite") inviteDay(api, work);
     else if (work.kind === "press-issue") pressIssue(api, work);
+    else if (work.kind === NO_STANDS_WORK)
+      turnDownInvitation(api, work.sourceRecordIds[0] ?? "");
     else pressWeek(api, work);
   },
   eventKinds: ["*"],
@@ -5226,6 +5228,7 @@ const INTERVIEW_INVITED_EVENT = "interview-invited";
 export const INTERVIEW_ACCEPTED_EVENT = "interview-accepted";
 // The replies that accept or turn down an ask live with every engine that reads them.
 import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
+import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 export { livedQuestion } from "../outcome-news";
 export { monthEvent } from "../outcome-news";
 export { ACCEPTING_MOVES, REFUSING_MOVES };
@@ -5445,14 +5448,28 @@ function answerInvitation(api: CoreAPI, event: Readonly<CoreEventInput>): void {
   const facts = event.facts ?? {};
   const cause = api.state.durableLog.get(String(facts.causeId ?? ""));
   if (cause?.kind !== INTERVIEW_INVITED_EVENT) return;
-  const move = String(facts.move);
   const row = table(api, "interviews").get(
     String(cause.facts?.interviewId ?? ""),
   ) as unknown as InterviewRow | undefined;
   if (row?.status !== "invited" || !event.personIds.includes(row.candidateId))
     return;
-  if (ACCEPTING_MOVES.has(move)) accepted(api, row, event.id);
-  else if (REFUSING_MOVES.has(move)) refuse(api, row);
+  answerByReply(api, PRESS_MODULE_ID, event, cause.id, {
+    yes: () => accepted(api, row, event.id),
+    no: () => turnDownInvitation(api, cause.id),
+  });
+}
+
+/** The no to an invitation stands, unless the interview was already taken or settled. */
+function turnDownInvitation(api: CoreAPI, invitationId: string): void {
+  const cause = api.state.durableLog.get(invitationId);
+  const row = table(api, "interviews").get(
+    String(cause?.facts?.interviewId ?? ""),
+  ) as unknown as InterviewRow | undefined;
+  if (
+    row?.status === "invited" &&
+    !api.state.durableLog.has(`${INTERVIEW_ACCEPTED_EVENT}:${row.id}`)
+  )
+    refuse(api, row);
 }
 
 /** What a person told a reporter about a record, or that they declined (the press-interview scene's ending). */
