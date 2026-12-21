@@ -35,6 +35,7 @@ description: >
 
 1. Get test, place, seed and assertion from the log.
 2. Run it on main's current head at the same seed. An untouched test showing green in CI may never have run.
+   CI's `unit` job runs only the test files a change touched, so after a data or bank edit run the tests that read it yourself.
 3. Print what the place holds and why each candidate was refused, to tell a thin place from a defect.
 4. Failing every time on a seed is not a race. For a bisect on merge commits, use `--first-parent`, classify on the test runner's own summary, and exit 125 on unrelated errors.
 
@@ -76,8 +77,9 @@ For an engine change, run a year in `buildBenchWorld(seed, gameStartDate(), { tw
 - `npm run typecheck` is the type check. A bare `npx tsc` reads the wrong project and can print nothing. Test files are not typechecked, so search them when you rename or remove a field.
 - `npm run release:check` needs history. If it can't find a commit, run `git fetch --unshallow --filter=blob:none origin main`.
 - `npm run guards` reads tracked files, so stage new ones first. It takes about 11 minutes in one run; `npm run guards -- <id> <id>` runs some, and three groups side by side take about 4.
+- `npm run pool` writes to main by checking out a temporary branch in your tree, so commit first and never run it beside a test.
 - A pull request body written in a shell goes through a quoted heredoc, or the shell runs every command it names.
 
-## Helper copies
+## A second tree
 
-A full copy is about 3.3 GB. Give a helper a sparse one without images: `scripts/storage/helper-checkout.sh new <dir> <branch>` (add `--keep-images` for picture work), or `narrow <dir>`. Then check `git log -1` there, since the copy can start on the wrong commit. Pass a new branch name, never `origin/...` or a SHA, and run `git worktree list` before reusing one, because copies can share branches.
+Helpers make no copy of the repository. When you must compare with main, a full copy is about 3.3 GB, so make one sparse tree without images, `scripts/storage/helper-checkout.sh new <dir> <branch>` (`--keep-images` for picture work), check `git log -1` there, and remove it when you are done.

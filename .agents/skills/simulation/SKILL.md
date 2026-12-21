@@ -16,6 +16,7 @@ description: >
 - Check what each side keys on. A fact keyed by its container (an outlet, not a story) overwrites itself, and two screens that pass different ids for one body disagree.
 - A lookup behind `??` can miss every time and look fine. Count how often it hits.
 - A lopsided total, a repeated constant or a shared date needs a cause by file and line, or "not found". A rate needs the same people on top and bottom.
+- Nobody credits or blames a law for a change unless a record shows they heard of it (news, a talk, a notice), and their view names that source.
 
 ## Laws and effects
 
@@ -75,6 +76,7 @@ description: >
 - A speed cut shows identical records proofs (`src/bench/dev-proof.ts`); a fold differs only in its own tables. The proof cannot see the director, saves or paths that world never took.
 - Count calls and repeats before caching. Key a cache on everything it reads, keep it out of saved fields, and keep reads in the same order, because a first read can write.
 - Steps run on an event, monthly or yearly (`moduleCalendar(...).schedule`). A daily step or kept table needs its line in `docs/design/daily-register.md` (guard `daily-register`).
+- `schedule` takes only a date after today and at least one source record. Rows read from a module table are frozen: copy before sorting, and drop one with `.remove(id)`.
 - Check every reader, index and query before dropping old rows. A retention window longer than the run saves nothing.
 - A `WeakMap` holding state across days breaks restore: register it (`registerWorldMapPart`, `registerDerivedCache`, `registerRestoreReset`).
 - Long games: `npm run long-game -- --years 20`, replayed with `--place <key> --world-seed <seed>`.

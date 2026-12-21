@@ -1,5 +1,5 @@
 {
-  "about": "Daily steps and growing tables main held on Nov 11 before anyone approved them (.agents/rules/cadence-and-summaries.md). This list only shrinks: a cut that moves a step to its cadence or folds a table deletes its id here.",
+  "about": "Daily steps and growing tables main held on Nov 11 before anyone approved them (docs/design/daily-register.md). This list only shrinks: a cut that moves a step to its cadence or folds a table deletes its id here.",
   "unapproved": [
     "core2-coverage-v1.onDay",
     "news.onAfterDay",

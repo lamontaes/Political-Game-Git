@@ -48,7 +48,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          # The body is read as data by the script (the done-proof stamp), never run.
+          # The body is read as data by the script (the "Verified:" line), never run.
           PR_BODY: ${{ github.event.pull_request.body }}
           GH_TOKEN: ${{ github.token }}
         shell: bash

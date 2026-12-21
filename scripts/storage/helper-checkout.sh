@@ -6,7 +6,7 @@
 # everywhere and keeps every folder, so code, data, notes and every check
 # still read what they need. It shares the main checkout's git objects
 # instead of downloading them, and links its node_modules instead of
-# installing them. Skill: helper-checkout.
+# installing them. Skill: verify.
 #
 #   scripts/storage/helper-checkout.sh new <dir> <branch> [--keep-images]
 #       A sparse copy at <dir> (outside the main checkout), on <branch>: the

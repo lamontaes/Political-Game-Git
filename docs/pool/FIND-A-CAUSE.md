@@ -7,7 +7,7 @@ Whoever starts you names three things: the item's id, your branch, and your time
 ## Before you start
 
 1. Work in a checkout of the repository. In a cloud container, run `npm install` once (never `npm ci`), and run every npm, npx or node command with `OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14"` and `NODE_OPTIONS=--max-old-space-size=8192` set. On the owner's Mac, read `.agents/rules/storage-and-workspaces.md` first.
-2. Read, on main: `AGENTS.md` (all of "Standing owner rules" and "Process"), `.agents/rules/pool-item-standard.md`, the item (`docs/pool/items/<id>.md`) with every one of its Notes, each skill the item's Rules name (plain markdown under `.agents/skills/<name>/SKILL.md`), and the skills `heavy-runs` and `ask-why`.
+2. Read, on main: `AGENTS.md`, `docs/coordination/CURRENT-RULINGS.md`, `.agents/rules/pool-item-standard.md`, the item (`docs/pool/items/<id>.md`) with every one of its Notes, and the skills `simulation` and `verify`. An older item may name a skill that is gone; `docs/current.json` says where each went.
 3. Make your branch from main: `git fetch origin main && git checkout -B <branch> origin/main`.
 
 ## The steps
@@ -23,7 +23,7 @@ Whoever starts you names three things: the item's id, your branch, and your time
    - Do not set or change `checked:`. The lead checks your cause against the code and sets it.
    - If the item is a duplicate of another, or should be split, say so in the pull request and leave that to the lead.
 4. **Check it.** `npm run pool -- --check` shows nothing new against main, and prettier passes on the item's file. A note needs no release note of its own.
-5. **Commit it to the hour's bundle, not to a pull request of your own** (owner, Nov 11; skill `pool-notes`). Commit the one item file to the hour's own branch, `pool/notes-<date>-<hour>` (named for the hour it closes in UTC; the skill says how to create it when it is not there yet), through GitHub's contents API, one item per commit, with the message `pool: <item id>: cause and fix written in`. The item stays open, because nothing was built: never set its status to merged, and never open a pull request whose first line is `Pool item:` for a cause (the merge reads that as "this builds the item"; three items were lost that way for twenty minutes on Nov 10). If the commit is refused because the file changed, read it again from the hour's branch and commit on top.
+5. **Commit it to the hour's bundle, not to a pull request of your own** (owner, Nov 11; `docs/pool/README.md`). Commit the one item file to the hour's own branch, `pool/notes-<date>-<hour>` (named for the hour it closes in UTC), through GitHub's contents API, one item per commit, with the message `pool: <item id>: cause and fix written in`. The item stays open, because nothing was built: never set its status to merged, and never open a pull request whose first line is `Pool item:` for a cause (the merge reads that as "this builds the item"; three items were lost that way for twenty minutes on Nov 10). If the commit is refused because the file changed, read it again from the hour's branch and commit on top.
 6. **Say what you found** on the crew's issue, or to whoever started you if they named a session: `noted <item id> <the commit's full sha>`, then the cause in two or three sentences: the record id, the file and function, the place and seed, and the probe that showed it. Plain American English, short sentences, no model names (skill `civic-reports`). Give every money figure in dollars, and say so once: the journal keeps cents, and a figure copied from it unconverted is a hundred times too large. The lead reads the cause against the code before the hour's bundle merges; a cause nobody has checked must not reach main, because the item is offered to builders the moment it does.
 
 ## When the time box runs out with no cause
@@ -38,7 +38,7 @@ Many `Needs cause.` items are tests that were red on some draw weeks ago. Before
 2. Do not trace anything. A sweep only says green or red.
 3. Add one Notes paragraph to the item: `**Notes (re-run, <date>, main <first ten characters of the commit>).**` then the command, the place and seed, and the result. For a red, quote the first failing assertion as printed. For a green on the item's own seed, run one fresh draw too and name its place and seed; if both are green, end the note with "Proposed for the CTO: drop as fixed on main." Change nothing else in the item: its Cause stays `Needs cause.`
 4. Commit and push after every five items, so the work survives a session that ends.
-5. Each item's note is one commit on the hour's bundle (skill `pool-notes`), not a pull request of your own. When the list is done, post one table on the crew's issue: item, still red or green, place and seed, and the first failing assertion for each red.
+5. Each item's note is one commit on the hour's bundle (`docs/pool/README.md`), not a pull request of your own. When the list is done, post one table on the crew's issue: item, still red or green, place and seed, and the first failing assertion for each red.
 6. Tell whoever started you when the list is done, with the counts of red and green.
 
 ## What you never do

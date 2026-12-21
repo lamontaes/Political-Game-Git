@@ -53,7 +53,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ### Story lead (Opus): the engine
 
-**Job skill:** `.claude/skills/words-engine/SKILL.md`; also read `scene-standard`, `pre-grade` and `story-writer`. You lead the five writers on the thread.
+**Job skill:** `.claude/skills/words-engine/SKILL.md` (removed); also read `scene-standard`, `pre-grade` and `story-writer`. You lead the five writers on the thread.
 
 1. **The web inside a scene** (first, because four writers write into it).
    - Every reply opens a next beat. A decline, a question or "not yet" leads to a counter-offer, a condition, a worry, a story or a push-back with its reason; it never just ends.
@@ -86,11 +86,11 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ### The five writers (Sonnet)
 
-**Job skill:** `.claude/skills/story-writer/SKILL.md` (gotchas go here); also read `scene-standard`, and the area skill named below.
+**Job skill:** `.claude/skills/story-writer/SKILL.md` (removed) (gotchas go here); also read `scene-standard`, and the area skill named below.
 
 - Write whole exchanges, not single lines: the ask, every reply with its reason, the answer to each, the next beat and the outcome.
 - Write many versions that differ in what they say (a different stake, a different fact), varied by the person's traits and what they remember of the player. Never only reworded.
-- Start from his words (`.claude/skills/story-writer/references/his-words.md`) and the real-life patterns for your stretch.
+- Start from his words (`.claude/skills/story-writer/references/his-words.md` (removed)) and the real-life patterns for your stretch.
 - Until the lead posts the beat format, write into today's format and draft your beats. Then move the drafts into the new format.
 
 | Writer | Session name   | Stretch                                                                                                                                                                                                                                                                        | First                                                                                    |
@@ -117,7 +117,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ## 2. Elections (Ultra): elections and campaign rules
 
-**Job skill:** `.claude/skills/play-first/SKILL.md` (gotchas go here); also read `player-screen-text`.
+**Job skill:** `.claude/skills/play-first/SKILL.md` (removed) (gotchas go here); also read `player-screen-text`.
 
 **What's known:**
 
@@ -167,7 +167,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ## 4. Reader (Ultra): screens that disagree
 
-**Job skill:** `.claude/skills/gap-trace/SKILL.md` (gotchas go here).
+**Job skill:** `.claude/skills/gap-trace/SKILL.md` (removed) (gotchas go here).
 
 **What's known:** the one reader of what happened is `historyOf()` (`src/core2/past-history.ts`, merged Nov 25 in #10634). The Journal, person cards, loading card and news read it, and the refactor moved most screens onto the engines' front doors. These stops show two screens telling different stories. **None is traced to a line yet.** Trace each one first and post what it is before you fix it.
 
@@ -202,7 +202,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ## 5. Screens (Ultra): the look, wave 2
 
-**Job skill:** `.claude/skills/screen-to-mock/SKILL.md` (gotchas go here). **The look:** `docs/play-first/LAW.md` section 1, and the approved mocks in `docs/mocks/2026-11-07-approved/` with the menu rulings in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings). A screen with no mock follows the look of the set.
+**Job skill:** `.claude/skills/screen-to-mock/SKILL.md` (removed) (gotchas go here). **The look:** `docs/play-first/LAW.md` section 1, and the approved mocks in `docs/mocks/2026-11-07-approved/` with the menu rulings in `docs/coordination/OWNER-DECISIONS.md` (Nov 5 to 8: menu rulings). A screen with no mock follows the look of the set.
 
 **Work, in order:**
 
@@ -247,7 +247,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 ## 6. Speed (Ultra): Continue and the screens
 
-**Job skill:** `.claude/skills/speed-work/SKILL.md` (gotchas go here).
+**Job skill:** `.claude/skills/speed-work/SKILL.md` (removed) (gotchas go here).
 
 **The stops:**
 
@@ -285,7 +285,7 @@ The owner saw these in the Mac app. The bench in the cloud serves the same handl
 
 ## 7. Congress (Ultra): is Congress legislating
 
-**Job skill:** `.claude/skills/governing-measurement/SKILL.md` (gotchas go here); also `gap-trace`.
+**Job skill:** `.claude/skills/governing-measurement/SKILL.md` (removed) (gotchas go here); also `gap-trace`.
 
 **What's known:**
 

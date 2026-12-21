@@ -73,9 +73,10 @@ Real people and their words are research only; nothing shipped uses their names 
 Picking
 
 - Only the most specific fit plays. One new fact on one line hides its untagged siblings; give each tier several versions.
-- In `scene-talk`, `requiresFacts` raises a line's rank; use `onlyWhen` for a fact that only keeps it true, and `excludesFacts` to hold it back.
+- In `scene-talk`, `requiresFacts` and `onlyWhen` both filter and both raise a line's rank, one per fact. Use `onlyWhen` for a fact the line needs true but does not name, and `excludesFacts` to hold it back. A use with a `key` or `beat` fits only that spot.
 - `conversation.json` ignores `onlyWhen`. The Journal bank takes a line's result stage from its own words ("won", "lost", "close") or the row's `stageFact`.
 - In news, words like "won", "passed", "rejected" or "tonight" silently require that fact, so "rejects the nominee" may never print. A story with no usable line prints without it.
+- An event kind printed as news needs its builder in `BUILDERS` (`src/bench/printed-words.ts`).
 - A text is one bank piece; reuse it by adding a `uses` row. Rewording changes its key, so update `after` and rerun verdicts.
 - Read a slot with every fill: `{about}` can be a gerund, a topic can be plural, `{office}` may print as "the seat", and a short name of an issue has no side, so never "hold the line on {issue}".
 
@@ -90,6 +91,7 @@ Scenes that silently vanish
 Files and builds
 
 - Splice bank edits; a JSON round trip reflows the whole file. Merge banks by piece key, and regenerate verdict files instead of hand-merging.
+- Never `git checkout data/english` to undo an edit: it also throws away verdicts in `judged/`. After adding a grade file, run `npm run words:grade`.
 - Scripts and tests read the working tree, so do not switch branches while one runs.
 - One world run at a time; they take gigabytes.
 

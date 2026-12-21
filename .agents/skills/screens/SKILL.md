@@ -64,4 +64,4 @@ Read every string on each screen you touched, because the guards catch only some
 - `src/bench/bust.ts` picks a person's pieces from their record and `src/bench/ui/bust.mjs` is the only drawer. A new piece is a file and a row in `art/busts/v1/manifest.json` (spec `docs/art/busts-spec.md`). A bust is a stack of images, so checks count `.bust-stack`.
 - A backdrop comes in through `scripts/backdrops/`, with rows in `art/backdrops/manifest.json` and `art/backdrops/categories.json`. Names, seals, headlines and dates go in dynamic slots, never painted into the picture.
 - Record where a new asset came from and keep the master apart from what ships. Do not enlarge rasters in the repo or ask about licenses.
-- A sparse helper copy has no images, so take picture screenshots from a copy made with `--keep-images`.
+- A sparse tree has no images, so take picture screenshots from a copy made with `--keep-images`.
