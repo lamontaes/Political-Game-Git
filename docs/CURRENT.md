@@ -14,6 +14,7 @@ Owner, Nov 11, 2026: "updates all documents so that nothing is pointing at anyth
 | The standing rules' own pages | `.agents/rules` |
 | The skills | `.agents/skills` |
 | The skills' mirror for Claude | `.claude/skills` |
+| The owner's rulings in force, on one page | `docs/coordination/CURRENT-RULINGS.md` |
 | The owner's rulings, the only rulings log | `docs/coordination/OWNER-DECISIONS.md` |
 | The decision register | `docs/coordination/DECISION-REGISTER.md` |
 | Who is running and what each owns | `docs/coordination/CREW.md` |

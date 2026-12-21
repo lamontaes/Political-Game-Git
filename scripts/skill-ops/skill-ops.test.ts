@@ -3,6 +3,8 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { readRulings, RULINGS, withLines } from "./ruling-lines.mjs";
+
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SKILL_ROOT = join(REPO_ROOT, ".agents", "skills");
 const CLAUDE_SKILL_ROOT = join(REPO_ROOT, ".claude", "skills");
@@ -234,7 +236,8 @@ describe("SKILL-OPS1 project delegation profile", () => {
       "utf8",
     );
     expect(operations).toContain("agent:test-cadence");
-    expect(operations).toContain("Composer 2.5 Standard");
+    // The table names jobs, never one product, so a new model cannot redden it.
+    expect(operations).toContain("## Task and model routing");
   });
 });
 
@@ -307,5 +310,43 @@ describe("SKILL-OPS1 civic prose correction", () => {
         ).toBe(true);
       }
     }
+  });
+});
+
+describe("the page of rulings in force", () => {
+  const page = readFileSync(join(REPO_ROOT, RULINGS), "utf8");
+  const log = readFileSync(
+    join(REPO_ROOT, "docs", "coordination", "OWNER-DECISIONS.md"),
+    "utf8",
+  );
+
+  it("quotes the owner word for word, on every line", () => {
+    const rows = readRulings(page, log);
+    expect(
+      rows.filter((row) => row.now === null).map((row) => row.quote),
+    ).toEqual([]);
+    // Every rule above the open questions carries one cited quote.
+    const rules = page
+      .slice(0, page.indexOf("## Open"))
+      .split("\n")
+      .filter((line) => line.startsWith("- "));
+    expect(rules.length).toBeGreaterThan(20);
+    expect(
+      rules.filter((line) => !/ "[^"]+" \([^()]+, line \d+\)$/.test(line)),
+    ).toEqual([]);
+  });
+
+  it("stays short enough to read at the start of every session", () => {
+    // About 4,000 tokens.
+    expect(page.length).toBeLessThan(14_500);
+  });
+
+  it("puts a line number right after the log has moved", () => {
+    const moved = `# New ruling\n\n\n${log}`;
+    const fixed = withLines(page, moved);
+    expect(fixed).not.toBe(page);
+    expect(readRulings(fixed, moved).filter((r) => r.now !== r.line)).toEqual(
+      [],
+    );
   });
 });
