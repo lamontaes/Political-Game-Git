@@ -48,13 +48,14 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "old-imports",
     rule: "The new core is the engine: nothing new imports the old core.",
-    readMore: "AGENTS.md, first bullet; docs/design/core2-porting-plan.md",
+    readMore:
+      "AGENTS.md, Rules for the code; docs/design/core2-porting-plan.md",
     command: ["node", "scripts/core2-guard/old-imports.mjs"],
   },
   {
     id: "no-second-source",
     rule: "One engine per mechanic and one source per fact: no second writer of an event kind, no new importer of the old core.",
-    readMore: "AGENTS.md, first bullet",
+    readMore: "AGENTS.md, Rules for the code",
     command: vitest("tests/guards/no-second-source.test.ts"),
   },
   {
@@ -102,7 +103,7 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "research-data-has-reader",
     rule: "An effect is a read, not a record: every research file has code that reads it, and the unread list only shrinks.",
-    readMore: "AGENTS.md, Standing owner rules, An effect is a read",
+    readMore: "AGENTS.md, Rules for the code",
     command: vitest("tests/guards/research-data-has-reader.test.ts"),
   },
   {
@@ -170,7 +171,7 @@ export const GUARDS: readonly Guard[] = [
     id: "one-face-one-card",
     rule: "One face part and one person card: a face is drawn only by the face part from the one face record, and a person shown by face and name only by the person card.",
     readMore:
-      "tests/guards/one-face-one-card.test.ts, its header; AGENTS.md, one screen renderer per menu type",
+      "tests/guards/one-face-one-card.test.ts, its header; AGENTS.md, Rules for the code",
     command: vitest("tests/guards/one-face-one-card.test.ts"),
   },
   {
@@ -211,7 +212,7 @@ export const GUARDS: readonly Guard[] = [
     id: "english",
     rule: "Player text is American English, never restates where the player is or who is there, and carries no developer text; the known lists only shrink.",
     readMore:
-      "tests/guards/english/ (allowlist.ts holds the one allowlist); AGENTS.md, American English everywhere",
+      "tests/guards/english/ (allowlist.ts holds the one allowlist); AGENTS.md, Rules for the code",
     command: vitest("tests/guards/english/"),
   },
   {
@@ -236,7 +237,7 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "director-numbers-in-data",
     rule: "Every number lives in a parameter table, and every stopgap the director marks is registered.",
-    readMore: "AGENTS.md, Placeholders",
+    readMore: "AGENTS.md, Rules for the code",
     command: vitest(
       "tests/src/director/director.test.ts",
       "-t",

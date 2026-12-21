@@ -2,7 +2,7 @@
 
 Two months of work left more than 5,000 files here. Most are history. This page says what to read.
 
-**Design answers are already in the record (owner, Dec 6, 2026: "Anytime you ask a question to me about this game, look at GitHub first"; "Most design things have been answered already").** Before you ask the owner anything about the game, read `docs/coordination/OWNER-DECISIONS.md` (every ruling, newest first; his earlier rulings by area are its last section) and `docs/coordination/DECISION-REGISTER.md`, then run the `look-first` search. Ask only what they do not answer, and say where you looked.
+**Look in the record before asking the owner anything.** `docs/coordination/CURRENT-RULINGS.md` holds his rulings in force on one page; search `docs/coordination/OWNER-DECISIONS.md` and `docs/coordination/DECISION-REGISTER.md` for more. How to ask is in `AGENTS.md`.
 
 ## Current
 
@@ -11,8 +11,9 @@ Two months of work left more than 5,000 files here. Most are history. This page 
 | `AGENTS.md` (root)                                                             | The rules.                                                                                                                              |
 | `ARCHITECTURE.md` (root)                                                       | The engine as built.                                                                                                                    |
 | `pool/README.md`, `pool/INDEX.md`                                              | All the work, and how to take it.                                                                                                       |
-| `coordination/OWNER-DECISIONS.md`, then `coordination/DECISION-REGISTER.md`    | Rulings; read them before asking anything. The log's last section holds older digests by area.                                          |
-| `coordination/wave-dec1/check-in.md`, `coordination/wave-dec1/queue.md`        | Who is running and what each owns ("Who's who"), and each session's standing goal. The crew thread is #10703.                           |
+| `coordination/CURRENT-RULINGS.md`                                              | The owner's rulings in force, on one page.                                                                                              |
+| `coordination/OWNER-DECISIONS.md`, `coordination/DECISION-REGISTER.md`         | The full record, to search, not to read whole. The log's last section holds older digests by area.                                      |
+| `coordination/wave-dec1/check-in.md`, `coordination/wave-dec1/queue.md`        | How the Dec 1 crew worked. That crew is paused; `AGENTS.md` is how a session works now.                                                 |
 | `coordination/words.md`                                                        | The Words line's status.                                                                                                                |
 | `ROADMAP.md`, `roadmap/political-process-baseline.md`, `roadmap/features.json` | Scope and the golden path (the golden-path suite reads `features.json`).                                                                |
 | `design/core2-porting-plan.md`, `design/one-model-two-tiers.md`                | What has moved to the new core and what is left.                                                                                        |
