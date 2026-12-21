@@ -79,6 +79,8 @@ export const DEFAULT_DIRECTOR_DATA = directorJson as unknown as DirectorData;
 
 const zero = P.zero;
 const one = P.one;
+/** The donor's own ask after a gift (situation-types.json). */
+const DONOR_ASK = "donor-ask";
 
 interface Snapshot {
   cash: number;
@@ -163,6 +165,12 @@ export interface Director {
    * already staged a scene today stages no second one.
    */
   stageDoors(core: CoreState, outingPlayerId?: PersonId): void;
+  /**
+   * After an evening of calls: each donor whose gift comes with an ask of
+   * their own is kept on the line for the player to talk to (`meet`). One the
+   * player leaves takes its turn on the day's board as any gift's does.
+   */
+  stageCalls(core: CoreState, personId: PersonId): void;
   /**
    * The player whose story goes on while dev mode runs the world's clock
    * without them (undefined when the run ends): their scenes from
@@ -250,20 +258,29 @@ export interface Director {
   ): string | undefined;
   /**
    * The scene that is the reason the player and this person are face to face,
-   * or undefined: a door they opened today, a scene waiting on the two of
-   * them, or one due today that this person brings. Read only.
+   * or undefined: a door they opened today or a call they took, a scene
+   * waiting on the two of them to be in one place, or one that is due and set
+   * where the two are now (`settings`). Read only.
    */
   reasonToMeet(
     personId: PersonId,
     otherId: PersonId,
-    at: { date: IsoDate; minuteOfDay: number },
+    at: MeetingAt,
   ): string | undefined;
   /** Opens `reasonToMeet`'s scene now, so the clock does not stop for it again. */
   meet(
     personId: PersonId,
     otherId: PersonId,
-    at: { date: IsoDate; minuteOfDay: number },
+    at: MeetingAt,
   ): string | undefined;
+}
+
+/** When, and in which kinds of setting, the player and someone are together. */
+export interface MeetingAt {
+  readonly date: IsoDate;
+  readonly minuteOfDay: number;
+  /** Left out: wherever the scene is set. */
+  readonly settings?: readonly string[];
 }
 
 /** What `Director.save` holds: the ledger and the memory kept between days. */
@@ -382,6 +399,8 @@ export function createDirector(
    * schedule. Rebuilt from the schedules on `restore`.
    */
   /** Each watched person's moments waiting on today's board, as they were weighed. */
+  /** The cause of the scene the player is pressing for now (`stageOwnPress`): outside the season's cap, like a door. */
+  let pressing: string | undefined;
   const onBoard = new Map<PersonId, ScheduleEntry[]>();
   const onTheBoard = (personId: PersonId) => {
     let list = onBoard.get(personId);
@@ -1614,7 +1633,9 @@ export function createDirector(
       interruptImpact: param("directorInterruptImpact"),
       ...(filter ? { allowedKinds: new Set(filter.allowedKinds) } : {}),
       ...(preferredSettings.size ? { preferredSettings } : {}),
-      ...(row.pressed ? { pressed: true as const } : {}),
+      ...(row.pressed || row.causeId === pressing
+        ? { pressed: true as const }
+        : {}),
     });
     book.schedule.push(entry);
     if (entry.interrupt) interrupts.push({ moment, entry });
@@ -1847,6 +1868,11 @@ export function createDirector(
     return staged;
   }
 
+  /** The day the player's clock stands on: before the first advance, the day about to be lived. */
+  const outOn = (core: Readonly<CoreState>, personId: PersonId): IsoDate =>
+    playerClockFrontierV1(core, personId)?.date ??
+    addDays(makeIsoDate(core.date), one);
+
   /**
    * The scenes of the doors the player just knocked, one for each resident
    * who opened: the one with the most at stake stops the clock and plays, and
@@ -1880,7 +1906,7 @@ export function createDirector(
       }
       if (stops) {
         entry.outcome = "journal-line";
-        entry.meets = residentId;
+        entry.meets = { personId: residentId, on: outOn(core, book.personId) };
         continue;
       }
       stops = true;
@@ -2227,25 +2253,26 @@ export function createDirector(
   }
 
   /** `reasonToMeet`, with what opening it takes back. Reads only that person's list. */
-  function reasonWith(
-    personId: PersonId,
-    otherId: PersonId,
-    at: { date: IsoDate; minuteOfDay: number },
-  ) {
+  function reasonWith(personId: PersonId, otherId: PersonId, at: MeetingAt) {
     const book = ledger.people.get(personId);
     if (!book) return undefined;
     for (let n = book.schedule.length - one; n >= zero; n -= one) {
       const entry = book.schedule[n]!;
-      if (entry.date < at.date) break;
-      if (entry.date === at.date && entry.meets === otherId) return { entry };
+      // A new life's first day out is staged the evening before its clock starts.
+      if (addDays(makeIsoDate(entry.date), one) < at.date) break;
+      if (entry.meets?.personId === otherId && entry.meets.on === at.date)
+        return { entry };
     }
+    const setHere = (entry: ScheduleEntry) =>
+      !at.settings ||
+      at.settings.includes(entry.bindings[zero]?.setting.kind ?? "");
     const waits = waitingFor(personId, at.date).find(
       (item) =>
         item.date <= at.date &&
         item.openUntil >= at.date &&
         (item.together
           ? item.withIds.includes(otherId)
-          : sceneWith(personId, item.entry) === otherId),
+          : setHere(item.entry) && sceneWith(personId, item.entry) === otherId),
     );
     if (waits) return { entry: waits.entry };
     // One whose hour is later today opens now that the two are together.
@@ -2254,6 +2281,7 @@ export function createDirector(
         ahead.personId === personId &&
         ahead.at.date === at.date &&
         ahead.at.minuteOfDay > at.minuteOfDay &&
+        setHere(ahead.entry) &&
         sceneWith(personId, ahead.entry) === otherId
       )
         return { entry: ahead.entry, stop: ahead.token, core: ahead.core };
@@ -2652,6 +2680,28 @@ export function createDirector(
         outingPlayer = undefined;
       }
     },
+    stageCalls(core, personId) {
+      const book = ledger.people.get(personId);
+      if (!book || !started) return;
+      const forced = preferredSettings.get(DONOR_ASK);
+      preferredSettings.set(DONOR_ASK, "phone");
+      try {
+        measureDay(core, book, false);
+      } finally {
+        if (forced === undefined) preferredSettings.delete(DONOR_ASK);
+        else preferredSettings.set(DONOR_ASK, forced);
+      }
+      for (let n = book.schedule.length - one; n >= zero; n -= one) {
+        const entry = book.schedule[n]!;
+        if (entry.date !== core.date) break;
+        const scene = entry.bindings[zero];
+        if (scene?.typeKey !== DONOR_ASK || scene.setting.kind !== "phone")
+          continue;
+        const donorId = sceneWith(personId, entry);
+        if (donorId && !unworded(core, entry, personId))
+          entry.meets = { personId: donorId, on: outOn(core, personId) };
+      }
+    },
     runningFor(personId) {
       runPlayer = personId;
     },
@@ -2679,7 +2729,12 @@ export function createDirector(
     stageOwnPress(core, personId, causeId) {
       const book = ledger.people.get(personId);
       if (!book || !started) return undefined;
-      measureDay(core, book, false);
+      pressing = causeId;
+      try {
+        measureDay(core, book, false);
+      } finally {
+        pressing = undefined;
+      }
       // The press shows the scene itself: no stop for it at the day's close.
       for (let i = interrupts.length - one; i >= zero; i -= one)
         if (interrupts[i]!.moment.causeId === causeId)
@@ -2812,6 +2867,9 @@ export function createDirector(
         releaseModuleStopV1(reason.core, reason.stop);
         stopsAhead.delete(entry.momentId);
       }
+      for (let i = interrupts.length - one; i >= zero; i -= one)
+        if (interrupts[i]!.entry === entry) interrupts.splice(i, one);
+      delete entry.board?.pending;
       delete entry.meets;
       entry.outcome = "scene-now";
       markOpened(personId, { momentId: entry.momentId, entry }, at);

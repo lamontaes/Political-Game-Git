@@ -187,6 +187,7 @@ const ROUTES: readonly Route[] = [
         state.player = new BenchPlayer(world.core, world.director);
         state.conversation = undefined;
         state.visit = undefined;
+        state.outing = undefined;
         forgetLastLife();
         state.placeId = world.placeId;
         state.placeName = world.place.displayName;
@@ -332,6 +333,8 @@ const ROUTES: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/advance",
     run: async ({ url, send }) => {
       if (!state.player) throw new Error("Generate a town first.");
+      // The day goes on: the campaign's day out is over.
+      state.outing = undefined;
       const result = state.player.advance(
         url.searchParams.get("mode") ?? "day",
         url.searchParams.get("date") ?? undefined,
@@ -384,6 +387,7 @@ const ROUTES: readonly Route[] = [
       personOrFillIn(requireCore(), id);
       state.player.select(id);
       state.visit = undefined;
+      state.outing = undefined;
       if (state.conversation?.playerId !== state.player.personId)
         state.conversation = undefined;
       send(200, {
@@ -422,6 +426,7 @@ const ROUTES: readonly Route[] = [
         state.player = new BenchPlayer(next, nextDirector);
         state.conversation = undefined;
         state.visit = undefined;
+        state.outing = undefined;
         forgetLastLife();
         state.placeId = place.context.jurisdiction.id;
         state.placeName = place.displayName;

@@ -92,6 +92,7 @@ import type { LawRowInput } from "../laws-in-force";
 import {
   awaitingVacancy,
   OFFICES_MODULE_ID,
+  servingTermsOf,
   servingTermsOfOffice,
   termOnSeat,
   type TermRow,
@@ -1037,42 +1038,113 @@ function askBeforeTheRoll(api: CoreAPI): void {
         asked.push(member.id);
       }
       if (margin <= 0) continue;
-      for (const askedId of asked) {
-        const id = `vote-ahead:${bill.id}:${chamber}:${askedId}`;
-        if (table(api, "voteAsks").get(id)) continue;
-        table(api, "voteAsks").put({
-          id,
-          billId: bill.id,
-          askedId,
-          askerId: bill.sponsorId,
-          side: 1,
-          floorDate,
-        } satisfies VoteAsk as unknown as ModuleRow);
-        api.emit({
-          id,
-          date: api.state.date,
-          kind: "vote-ahead",
-          personIds: [askedId, bill.sponsorId],
-          placeId: api.state.people.get(askedId)!.placeId,
-          source: {
-            tag: "SOURCED",
-            citation: `The sponsor's count the evening before the vote on ${bill.number}`,
-            asOf: api.state.date,
-          },
-          facts: {
-            billId: bill.id,
-            number: bill.number,
-            chamber,
-            floorDate,
-            askedId,
-            askerId: bill.sponsorId,
-            side: "yes",
-            asked: asked.join(","),
-          },
-        });
-      }
+      for (const askedId of asked)
+        recordAsk(
+          api,
+          { bill, chamber, askedId, floorDate },
+          asked,
+          `The sponsor's count the evening before the vote on ${bill.number}`,
+        );
     }
   }
+}
+
+/** A sponsor's ask of one member for their vote on a bill the floor takes up. */
+export interface AskAhead {
+  readonly bill: BillRow;
+  readonly chamber: string;
+  readonly askedId: string;
+  readonly floorDate: string;
+}
+
+const askIdOf = (ask: AskAhead) =>
+  `vote-ahead:${ask.bill.id}:${ask.chamber}:${ask.askedId}`;
+
+/** Puts the sponsor's ask on the record, once for each member and bill; returns its id. */
+function recordAsk(
+  api: CoreAPI,
+  ask: AskAhead,
+  /** Every member the sponsor goes to about this vote. */
+  asked: readonly string[],
+  citation: string,
+): string {
+  const { bill, chamber, askedId, floorDate } = ask;
+  const id = askIdOf(ask);
+  if (table(api, "voteAsks").get(id)) return id;
+  table(api, "voteAsks").put({
+    id,
+    billId: bill.id,
+    askedId,
+    askerId: bill.sponsorId,
+    side: 1,
+    floorDate,
+  } satisfies VoteAsk as unknown as ModuleRow);
+  api.emit({
+    id,
+    date: api.state.date,
+    kind: "vote-ahead",
+    personIds: [askedId, bill.sponsorId],
+    placeId: api.state.people.get(askedId)!.placeId,
+    source: { tag: "SOURCED", citation, asOf: api.state.date },
+    facts: {
+      billId: bill.id,
+      number: bill.number,
+      chamber,
+      floorDate,
+      askedId,
+      askerId: bill.sponsorId,
+      side: "yes",
+      asked: asked.join(","),
+    },
+  });
+  return id;
+}
+
+/**
+ * The vote between two members of one chamber: a bill one of them sponsors
+ * that their floor takes up today or tomorrow. `asked` says whether the
+ * sponsor already went to the other about it. Null where no such vote stands
+ * between them. Read only.
+ */
+export function voteBetween(
+  api: CoreAPI,
+  personId: string,
+  otherId: string,
+): (AskAhead & { readonly asked: boolean }) | null {
+  if (
+    !api.state.modules.has(LEGISLATURE_MODULE_ID) ||
+    !servingTermsOf(api, personId).length ||
+    !servingTermsOf(api, otherId).length
+  )
+    return null;
+  const today = makeIsoDate(api.state.date);
+  for (const floorDate of [today, addDays(today, 1)])
+    for (const bill of floorAgendaOn(api, floorDate)) {
+      if (bill.sponsorId !== personId && bill.sponsorId !== otherId) continue;
+      const chamber = chamberNow(api, bill);
+      const seated = new Set(members(api, chamber).map(memberKey));
+      if (!seated.has(personId) || !seated.has(otherId)) continue;
+      const askedId = bill.sponsorId === personId ? otherId : personId;
+      const ask = { bill, chamber, askedId, floorDate };
+      return { ...ask, asked: !!table(api, "voteAsks").get(askIdOf(ask)) };
+    }
+  return null;
+}
+
+/** The two talk about the vote between them (`voteBetween`): the sponsor's ask goes on the record. Its id, or null with none to make. */
+export function askInPerson(
+  api: CoreAPI,
+  personId: string,
+  otherId: string,
+): string | null {
+  const vote = voteBetween(api, personId, otherId);
+  if (!vote || vote.asked) return null;
+  return recordAsk(
+    api,
+    vote,
+    [vote.askedId],
+    `The sponsor of ${vote.bill.number} and a member talk before the vote on it`,
+  );
 }
 
 const committeeStageHooks = new Set(committeeDayData.committeeStage);

@@ -13,7 +13,9 @@ import { openingArrivalMinute } from "./opening";
 import { DevMode } from "./dev-mode";
 import { type Game } from "../core2/saves";
 import { visitPlace } from "./places";
-import { benchScene } from "./scene";
+import { type CampaignOuting, outingScene } from "./campaign";
+import { tapOpens, type Together } from "./meeting-reason";
+import { type BenchScene, benchScene, scenePlace } from "./scene";
 import { choiceName } from "./words";
 
 // This is a reference to engine-owned state, not a parallel state or writer.
@@ -34,6 +36,8 @@ export interface ServerState {
    * they go somewhere else, go home, or the day ends.
    */
   visit: { organizationId: string; date: string } | undefined;
+  /** The people a campaign day out met and the day, while any of them has something to say to the player. */
+  outing: CampaignOuting | undefined;
   /** The election nights each player has watched, and the mornings they canvassed. */
   nightsWatched: Set<string>;
   canvassedOn: Set<string>;
@@ -66,6 +70,7 @@ export const state: ServerState = {
   conversation: undefined,
   filingVisit: undefined,
   visit: undefined,
+  outing: undefined,
   nightsWatched: new Set<string>(),
   canvassedOn: new Set<string>(),
   speechBuild: undefined,
@@ -112,6 +117,8 @@ export function sceneNow(current: CoreState, id: string) {
   const at = playing ? state.player!.packet?.at : undefined;
   if (playing && state.visit && at?.date !== state.visit.date)
     state.visit = undefined;
+  const out = playing ? outingNow(current, id as PersonId) : undefined;
+  if (out) return out;
   const scene =
     playing && state.visit && at
       ? visitPlace(current, id, state.visit.organizationId, at.minuteOfDay)
@@ -121,23 +128,99 @@ export function sceneNow(current: CoreState, id: string) {
           playing ? state.player!.packet : undefined,
           openingDay ? openingArrivalMinute(current, id) : undefined,
         );
-  // Who has something to say: the director's own answer (a talk that opens with
-  // no lines is no talk), read without writing anything. The room leaves the
-  // rest unclickable (owner, Nov 1).
-  return playing && state.director
-    ? {
-        ...scene,
-        people: scene.people.map((person) => ({
-          ...person,
-          talkable:
-            person.personId === id ||
-            openConversation(current, id, person.personId, {
-              director: state.director,
-              look: true,
-            }).lines.length > 0,
-        })),
-      }
-    : scene;
+  return playing ? withTalkable(current, id as PersonId, scene) : scene;
+}
+
+/** Where the player is and when, for what a tap on someone there opens. */
+export function togetherNow(current: CoreState, id: PersonId): Together {
+  const at = state.player?.packet?.at;
+  const date = at?.date ?? current.date;
+  const why = scenePlace(current, id, state.player?.packet).why;
+  return {
+    where:
+      state.outing?.date === date
+        ? "outing"
+        : state.visit ||
+            why === "work-shift" ||
+            why === "attend-scheduled-work-date-segment"
+          ? "place"
+          : "home",
+    date,
+    minuteOfDay: shownMinute() ?? NOON,
+  };
+}
+const NOON = 12 * 60;
+
+/**
+ * Who has something to say: a scene that is the reason they are here, else the
+ * director's own answer (a talk that opens with no lines is no talk), read
+ * without writing anything. The room leaves the rest unclickable (owner, Nov 1).
+ */
+export function withTalkable<Scene extends Pick<BenchScene, "people">>(
+  current: CoreState,
+  id: PersonId,
+  scene: Scene,
+) {
+  const { director } = state;
+  if (!director) return scene;
+  const at = togetherNow(current, id);
+  return {
+    ...scene,
+    people: scene.people.map((person) => {
+      const otherId = person.personId as PersonId;
+      const opens = tapOpens(current, director, id, otherId, at);
+      return {
+        ...person,
+        talkable:
+          otherId === id ||
+          opens === "scene" ||
+          (opens === "talk" &&
+            openConversation(current, id, otherId, { director, look: true })
+              .lines.length > 0),
+      };
+    }),
+  };
+}
+
+/** Where the campaign day has the player, while someone it met still has something to say; else the day out is over. */
+function outingNow(current: CoreState, id: PersonId) {
+  const { director, outing } = state;
+  if (!director || !outing) return undefined;
+  const at = togetherNow(current, id);
+  const waiting = new Set(
+    outing.date === at.date
+      ? outing.met.filter(
+          (otherId) =>
+            tapOpens(current, director, id, otherId as PersonId, at) ===
+            "scene",
+        )
+      : [],
+  );
+  if (!waiting.size) {
+    state.outing = undefined;
+    return undefined;
+  }
+  return withTalkable(current, id, outingScene(current, id, outing, waiting));
+}
+
+/** The people a campaign day met, as the screen shows them right after it: whoever has something to say can be talked to. */
+export function goOutWith(
+  current: CoreState,
+  id: PersonId,
+  outing: Omit<CampaignOuting, "date">,
+) {
+  state.visit = undefined;
+  state.outing = {
+    ...outing,
+    date: state.player?.packet?.at.date ?? current.date,
+  };
+  const open = outingNow(current, id);
+  if (open) return open;
+  const scene = outingScene(current, id, outing, new Set());
+  return {
+    ...scene,
+    people: scene.people.map((person) => ({ ...person, talkable: false })),
+  };
 }
 
 // Where the build is, for the loading screen's polls.

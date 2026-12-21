@@ -18,6 +18,7 @@ import { chapterPicture } from "../journal-pictures";
 import { SITUATION_LIBRARY } from "../../director/scheduling";
 import { storyScene, storyReply } from "../story";
 import { writeLineGrade } from "../grade-line";
+import { openReason, tapOpens } from "../meeting-reason";
 import type { Route } from "../session-state";
 import {
   gapMarker,
@@ -26,6 +27,7 @@ import {
   sceneNow,
   state,
   talkView,
+  togetherNow,
 } from "../session-state";
 
 export const talkRoutes: readonly Route[] = [
@@ -74,24 +76,24 @@ export const talkRoutes: readonly Route[] = [
         state.player.packet,
         openingDay ? minuteOfDay : undefined,
       );
-      // A scene that waited for the two of them to be in one place (a
-      // mentor's advice) plays now, in place of the talk: the player met them
-      // (director-a-waiting-scene-is-never-played, fix 3). A talk a scene
-      // opens about its own moment is that scene's, never another's.
-      const met =
-        !occasionId && state.director && minuteOfDay !== undefined
-          ? state.director.meetWaiting(
-              state.player.personId as PersonId,
-              [otherId as PersonId],
-              {
-                date: makeIsoDate(requireCore().date),
-                minuteOfDay,
-              },
-            )
-          : undefined;
-      if (met) {
-        send(200, { sceneMomentId: met });
-        return;
+      // The scene that is the reason the two of them are together (a door the
+      // player knocked, a colleague before a vote, a mentor who waited to see
+      // them) plays now, in place of the talk; a reason with no scene here
+      // opens nothing. A talk a scene opens about its own moment is that
+      // scene's, never another's.
+      if (!occasionId && state.director) {
+        const me = state.player.personId as PersonId;
+        const other = otherId as PersonId;
+        const at = togetherNow(requireCore(), me);
+        const opens = tapOpens(requireCore(), state.director, me, other, at);
+        if (opens !== "talk") {
+          const momentId =
+            opens === "scene"
+              ? openReason(requireCore(), state.director, me, other, at)
+              : undefined;
+          send(200, momentId ? { sceneMomentId: momentId } : null);
+          return;
+        }
       }
       state.conversation = openConversation(
         requireCore(),

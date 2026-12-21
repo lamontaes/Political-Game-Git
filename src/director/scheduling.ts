@@ -348,8 +348,8 @@ export interface ScheduleEntry {
   /** The reply records the player's answers wrote, for the journal to tell. */
   replies?: string[];
   coverage?: CoverageRow;
-  /** A resident who opened their door today, whose own talk opens when the player walks up to them. */
-  meets?: PersonId;
+  /** Who is there with the player on a day out (a resident at their door, a donor on the phone), and the day: their talk opens when the player turns to them. */
+  meets?: { personId: PersonId; on: IsoDate };
   /** What the day's board did with the moment: its cards' cuts, its score, the pick (board.ts). */
   board?: EntryBoard;
   /**
