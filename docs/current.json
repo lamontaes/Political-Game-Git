@@ -18,6 +18,10 @@
       "path": ".claude/skills"
     },
     {
+      "kind": "The owner's rulings in force, on one page",
+      "path": "docs/coordination/CURRENT-RULINGS.md"
+    },
+    {
       "kind": "The owner's rulings, the only rulings log",
       "path": "docs/coordination/OWNER-DECISIONS.md"
     },
