@@ -2,6 +2,18 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 21, 2026: the CTO owns the code, the screens, GitHub and the checks; no fallbacks; four cloud sessions (owner, verbatim, in the CTO's thread; recorded by the CTO)
+
+- **The CTO decides and does not need to ask** (Dec 21): "im giving you full ownership". And: "You can update whenever you want. You don't need to ask me for permission to do anything. I'm giving you a blanket yes. An explicit yes."
+  - On saves: "My saves do not matter one bit. The game does not exist now. So you can delete saves, test saves, play old saves, start new saves."
+  - On screens: "You also have full authority to make visuals look better across the whole game. You can rip it all out."
+  - On GitHub, AGENTS.md, workflows and checks: "And I'm also extending your blanket, whatever, to GitHub and AgentsMD even. You can edit the entire workflow. You can save, delete, change, checks, etc. I'm giving you complete ownership over all of it. Like, because I just want this to last, and I want to be able to actually make progress on this." Later the same day: "you can change anything. skills, guards, etc"
+  - CTO's reading, not his words: this is the CTO's to use. A building session changes a check, a rule or a workflow only when the CTO assigns it, and the CTO still reviews and merges.
+- **No fallbacks** (Dec 21): "Note, I hate these fallbacks anywhere in my code. There should be no fallbacks in my game. It should work. I want every single fallback removed."
+  - CTO's reading, not his words: when something the code needs is missing, it fails out loud in tests and at build, and never swaps in a guess, a blank or another place's number. OPEN, asked Dec 21 and not answered: whether a small town's unresearched rule may still be worked out from similar towns (his Sept 28 and Oct 2 rulings) or that town waits until its rules are read.
+- **Four Opus cloud sessions on this account** (Dec 21): "yes. you can start 4 opus sessions cloud". This changes the Nov 17 rule that this account is only for the CTO and Duet. Each may run one helper: "I'll allow them all one Sonnet subagent for parallel work."
+- **OPEN, asked Dec 21 and not answered:** whether scenes may be written whole in advance (against his Nov 17 ruling on stock lines); whether the real tables are deleted before or after the game is playable (Nov 7 against Dec 7); and whether one town and county life comes first or every level at once (Oct 27).
+
 ## Dec 7 to 10, 2026: no real figures in the game, delete the real tables, the CTO is back (owner; Dec 7 to 9 are his direct asks as the transitional CTO quoted them in pull request bodies, and whether he typed each one or picked it from offered answers isn't recorded; Dec 10 is verbatim, recorded by the CTO)
 
 - **No real figures in the game** (Dec 7; quoted in #11592, #11596 and #11597): "No real figures in my game. Every number comes from the world's own simulation, run from 1925."
