@@ -124,12 +124,6 @@ describe("SKILL-OPS repository skills", () => {
     }
   });
 
-  it("names every skill in the AGENTS.md skills index", () => {
-    const agents = readFileSync(join(REPO_ROOT, "AGENTS.md"), "utf8");
-    const index = agents.slice(agents.indexOf("## Skills"));
-    for (const name of names) expect(index, name).toContain(`\`${name}\``);
-  });
-
   for (const contract of contracts) {
     it(`${contract.name} exposes a discriminating trigger and nontrigger`, () => {
       const metadata = frontmatter(skillText(contract.name));
@@ -178,7 +172,6 @@ describe("SKILL-OPS1 project delegation profile", () => {
   const configPath = join(REPO_ROOT, ".codex", "config.toml");
   const config = readFileSync(configPath, "utf8");
   const rootInstructions = readFileSync(join(REPO_ROOT, "AGENTS.md"), "utf8");
-  const sessionBridge = readFileSync(join(REPO_ROOT, "CLAUDE.md"), "utf8");
   const compactRoot = rootInstructions.replace(/\s+/g, " ");
 
   it("sets only the supported fresh-session helper ceiling", () => {
@@ -193,51 +186,72 @@ describe("SKILL-OPS1 project delegation profile", () => {
     expect(relative(REPO_ROOT, configPath)).toBe(".codex/config.toml");
   });
 
-  it("keeps focused delegation controls in the root and the preserved contract", () => {
+  it("keeps the helper rules in the root and the reference", () => {
     const reference = readFileSync(
       join(REPO_ROOT, ".agents", "rules", "repository-reference.md"),
       "utf8",
+    ).replace(/\s+/g, " ");
+    expect(compactRoot).toContain(
+      "Give a helper one bounded job and read its work before you rely on it.",
     );
-    const compactReference = reference.replace(/\s+/g, " ");
-    for (const required of [
-      "independently useful bounded output",
-      "no recursive delegation",
-      "duplicate full-repo review",
-      "Preserve configured concurrency limits",
-      "Model effort is proportional to the actual task",
-    ]) {
-      expect(compactRoot).toContain(required);
+    expect(reference).toContain("caps open helper threads at two per parent");
+  });
+});
+
+/** About 3.6 characters a token in these files. */
+const tokens = (text: string): number => Math.round(text.length / 3.6);
+const instructions = (path: string): string =>
+  readFileSync(join(REPO_ROOT, path), "utf8");
+
+describe("what a session reads before its first edit", () => {
+  // AGENTS.md loads by itself and names the rulings page; the pool page is
+  // for a session with no brief.
+  const reading = [
+    "AGENTS.md",
+    "docs/coordination/CURRENT-RULINGS.md",
+    "docs/pool/START-A-BUILDER.md",
+  ];
+
+  it("keeps the guide to one page and the whole reading short", () => {
+    const guide = instructions("AGENTS.md");
+    expect(guide.split("\n").length).toBeLessThan(200);
+    expect(tokens(guide)).toBeLessThan(2_500);
+    const total = reading.reduce((sum, f) => sum + tokens(instructions(f)), 0);
+    expect(total).toBeLessThan(8_000);
+  });
+
+  it("makes CLAUDE.md only the import of AGENTS.md", () => {
+    // Owner, Nov 17: one guide for every tool.
+    expect(instructions("CLAUDE.md")).toBe("@AGENTS.md\n");
+  });
+
+  it("sends every session to the rulings page, the pool page and the skills", () => {
+    const guide = instructions("AGENTS.md");
+    for (const path of [...reading.slice(1), ".agents/skills/"])
+      expect(guide, path).toContain(path);
+  });
+
+  it("names only files and commands that exist", () => {
+    const { scripts } = JSON.parse(instructions("package.json")) as {
+      scripts: Record<string, string>;
+    };
+    for (const file of ["AGENTS.md", "docs/pool/START-A-BUILDER.md"]) {
+      const text = instructions(file);
+      for (const [, path] of text.matchAll(
+        /`((?:\.agents|\.claude|docs|src|data|scripts|tests)\/[^`\s<]*|(?!SKILL)[A-Z]+\.md)`/g,
+      ))
+        expect(existsSync(join(REPO_ROOT, path)), `${file}: ${path}`).toBe(
+          true,
+        );
+      for (const [, name] of text.matchAll(/npm run ([a-z][\w:-]*)/g))
+        expect(scripts[name], `${file}: npm run ${name}`).toBeDefined();
     }
-    for (const required of [
-      "user or repository/skill instructions authorize it",
-      "independently useful bounded deliverable",
-      "input, base/head, allowed paths and tools, expected output",
-      "model/effort override with its resource rationale",
-      "read-only by default",
-      "may not spawn helpers recursively",
-      "parent's integration and verification",
-      "redundant whole-repository reviews",
-      "caps open helper threads at two per parent",
-    ]) {
-      expect(compactReference).toContain(required);
-    }
-    expect(rootInstructions).toContain(".agents/rules/repository-reference.md");
-    expect(rootInstructions).toContain(".agents/skills/");
-    // CLAUDE.md is the one line that points to AGENTS.md (owner, Nov 17);
-    // its Claude-only notes live in AGENTS.md, "Claude sessions".
-    expect(sessionBridge).toBe("@AGENTS.md\n");
-    expect(rootInstructions).toContain("## Claude sessions");
-    expect(rootInstructions).toContain("Skip ritual duplicate checks");
-    expect(rootInstructions).toContain(
-      "Project threads and cloud sessions do not load skills",
+  });
+
+  it("names no model, so a new one never makes the guide wrong", () => {
+    expect(instructions("AGENTS.md")).not.toMatch(
+      /\b(?:Opus|Sonnet|Haiku|Fable|GPT)\b/,
     );
-    const operations = readFileSync(
-      join(REPO_ROOT, ".agents", "rules", "political-game-operations.md"),
-      "utf8",
-    );
-    expect(operations).toContain("agent:test-cadence");
-    // The table names jobs, never one product, so a new model cannot redden it.
-    expect(operations).toContain("## Task and model routing");
   });
 });
 
