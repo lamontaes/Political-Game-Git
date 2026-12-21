@@ -186,6 +186,8 @@ export function scheduleMoment(
      * kind), set by dev mode's force-scene; the type's own order follows.
      */
     preferredSettings?: ReadonlyMap<string, string>;
+    /** The player went to them (a day at the doors): their own press, outside the season's cap. */
+    pressed?: true;
   },
   library: SituationLibrary = SITUATION_LIBRARY,
 ): ScheduleEntry {
@@ -338,9 +340,9 @@ export function scheduleMoment(
   // is a record of the player's own act, already limited by what is on the
   // record (one sitting a day with the same person, the same bill asked of
   // the same person once in the repeat window, a person who said no knows it
-  // and says so). A door on the player's canvass is the circumstance
-  // producer's pick of the day and stays under the cap.
+  // and says so), and each door the player went out to knock.
   const pressedByPlayer = (row: SceneBinding) => {
+    if (options.pressed) return true;
     const type = library.types.find((t) => t.key === row.typeKey);
     return (
       !!type?.playerAsks &&
