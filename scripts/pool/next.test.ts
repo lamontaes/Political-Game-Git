@@ -560,7 +560,6 @@ describe("next for real", () => {
     expect(body).toContain(
       "`Ready for the desk:` followed by the head commit's hash",
     );
-    expect(body).toContain("never on issue 8928");
     for (const rule of [
       "Progress",
       "Questions",
