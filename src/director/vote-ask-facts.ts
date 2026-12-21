@@ -22,6 +22,7 @@
 import {
   LEGISLATURE_MODULE_ID,
   billOf,
+  memberPosition,
   votesOn,
 } from "../core2/modules/legislature";
 import { votesCast } from "../core2/modules/people";
@@ -29,7 +30,7 @@ import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { questionTo } from "../english/question-names";
-import type { Fact } from "../english/scene-talk-words";
+import { sceneMoveFits, type Fact } from "../english/scene-talk-words";
 import { billQuestionRead, type LeanOf } from "./bill-question-facts";
 
 /** The `vote-ahead` record's own facts, as the ask's cause carries them. */
@@ -91,4 +92,33 @@ export function voteAskFacts(
     break;
   }
   return facts;
+}
+
+/**
+ * Whether the member has a line for the answer they would give the player's
+ * ask before it is made: a no and a not yet always do, a yes only where the
+ * bank holds one the records support.
+ */
+export function voteAnswerWorded(
+  core: Readonly<CoreState>,
+  ask: { billId: string; askedId: string; askerId: string },
+  leanOf: LeanOf,
+): boolean {
+  const api = coreAPI(core as CoreState);
+  const bill = billOf(api, ask.billId);
+  if (!bill) return false;
+  if (memberPosition(api, ask.billId, ask.askedId).total <= P.zero) return true;
+  return sceneMoveFits(
+    {
+      step: "reply",
+      move: "agree",
+      role: "asked",
+      purpose: "ask-vote",
+      key: "vote-wanted",
+    },
+    {
+      ...voteAskFacts(core, bill.id, ask, leanOf),
+      bill: { text: bill.number, sourceRecordIds: [bill.id] },
+    },
+  );
 }

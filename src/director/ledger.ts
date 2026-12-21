@@ -81,6 +81,7 @@ const zero = P.zero;
 const one = P.one;
 /** The donor's own ask after a gift (situation-types.json). */
 const DONOR_ASK = "donor-ask";
+const GIFT_CAUSE = "event:campaign-gift";
 
 interface Snapshot {
   cash: number;
@@ -401,6 +402,8 @@ export function createDirector(
   /** Each watched person's moments waiting on today's board, as they were weighed. */
   /** The cause of the scene the player is pressing for now (`stageOwnPress`): outside the season's cap, like a door. */
   let pressing: string | undefined;
+  /** The player who made donor calls today (`stageCalls`): each donor on the phone has their scene, however little the gift moves them. */
+  let caller: PersonId | undefined;
   const onBoard = new Map<PersonId, ScheduleEntry[]>();
   const onTheBoard = (personId: PersonId) => {
     let list = onBoard.get(personId);
@@ -1447,7 +1450,7 @@ export function createDirector(
         (a, b) => b.contribution - a.contribution,
       )[zero]!;
       const label = `${strongest.channel}:${row.causeKind}`;
-      if (impact < param("directorMomentFloor")) {
+      if (impact < param("directorMomentFloor") && !onCall(core, book, row)) {
         book.belowFloor.set(label, (book.belowFloor.get(label) ?? zero) + one);
         continue;
       }
@@ -1461,6 +1464,19 @@ export function createDirector(
     snapshots.set(
       book.personId,
       snapshot(core, actor, { ties: before.ties, touched: touchedTies }),
+    );
+  }
+
+  /** A gift the player took on the phone today: a scene they pressed for. */
+  function onCall(
+    core: Readonly<CoreState>,
+    book: PersonLedger,
+    row: Change,
+  ): boolean {
+    return (
+      caller === book.personId &&
+      row.causeKind === GIFT_CAUSE &&
+      core.durableLog.get(row.causeId)?.facts?.candidateId === caller
     );
   }
 
@@ -1633,7 +1649,7 @@ export function createDirector(
       interruptImpact: param("directorInterruptImpact"),
       ...(filter ? { allowedKinds: new Set(filter.allowedKinds) } : {}),
       ...(preferredSettings.size ? { preferredSettings } : {}),
-      ...(row.pressed || row.causeId === pressing
+      ...(row.pressed || row.causeId === pressing || onCall(core, book, row)
         ? { pressed: true as const }
         : {}),
     });
@@ -2685,9 +2701,11 @@ export function createDirector(
       if (!book || !started) return;
       const forced = preferredSettings.get(DONOR_ASK);
       preferredSettings.set(DONOR_ASK, "phone");
+      caller = personId;
       try {
         measureDay(core, book, false);
       } finally {
+        caller = undefined;
         if (forced === undefined) preferredSettings.delete(DONOR_ASK);
         else preferredSettings.set(DONOR_ASK, forced);
       }

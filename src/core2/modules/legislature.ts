@@ -1064,7 +1064,7 @@ const askIdOf = (ask: AskAhead) =>
 function recordAsk(
   api: CoreAPI,
   ask: AskAhead,
-  /** Every member the sponsor goes to about this vote. */
+  /** Every member the sponsor's count says the bill needs; none where nobody counted. */
   asked: readonly string[],
   citation: string,
 ): string {
@@ -1142,7 +1142,8 @@ export function askInPerson(
   return recordAsk(
     api,
     vote,
-    [vote.askedId],
+    // No count says the bill needs this vote, so no line may say it does.
+    [],
     `The sponsor of ${vote.bill.number} and a member talk before the vote on it`,
   );
 }

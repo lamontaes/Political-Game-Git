@@ -1,11 +1,13 @@
 // What a tap on someone opens: the scene that is the reason the player and they are together, plain talk where
 // neither has one, or nothing where the reason has no scene (a person is never offered small talk in its place).
+import { personLean } from "../core2/campaign-views";
 import { askInPerson, voteBetween } from "../core2/modules/legislature";
 import { servingStaffOf } from "../core2/modules/staff";
 import { makeIsoDate } from "../core2/kernel/dates";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { Director, MeetingAt } from "../director/ledger";
+import { voteAnswerWorded } from "../director/vote-ask-facts";
 
 /** Where the player and the people around them are. */
 export type Whereabouts =
@@ -63,7 +65,21 @@ export function tapOpens(
   // A colleague before a vote one of the two sponsors: the ask's lines are
   // written for the office and the chamber, so it plays only there.
   const vote = voteBetween(api, personId, otherId);
-  if (vote && !vote.asked) return at.where === "place" ? "scene" : "none";
+  if (vote && !vote.asked)
+    return at.where === "place" &&
+      // The player answers a colleague's ask themselves.
+      (vote.askedId === personId ||
+        voteAnswerWorded(
+          core,
+          {
+            billId: vote.bill.id,
+            askedId: vote.askedId,
+            askerId: vote.bill.sponsorId,
+          },
+          personLean,
+        ))
+      ? "scene"
+      : "none";
   // The player's own aide, who is there for the office's work.
   if (servingStaffOf(api, personId).some((row) => row.personId === otherId))
     return "none";
