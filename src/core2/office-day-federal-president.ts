@@ -12,6 +12,7 @@
  * standing. Nothing is rolled; nothing names a place.
  */
 import {
+  addFederalAhead,
   addFederalDayPart,
   addFederalWorldPart,
 } from "./office-day-federal-parts";
@@ -827,6 +828,39 @@ addFederalDayPart((api, personId) => {
       `joint-address:${tomorrow}`,
     );
 });
+
+/** What a date ahead holds for the president: the morning brief, the request and the address on their days, open posts, and the Senate's votes. */
+addFederalAhead((api, personId, date, first) => {
+  if (!isPresident(api, personId)) return [];
+  const year = Number(date.slice(0, 4));
+  return [
+    ...(isWeekday(date) && !federalHoliday(date)
+      ? [{ kind: "daily-brief" as const, subject: "US" }]
+      : []),
+    ...(budgetRequestDate(year).date === date &&
+    !gave(api, personId, "budget-request", date)
+      ? [{ kind: "budget-request" as const, subject: "US" }]
+      : []),
+    ...(jointAddress(year).date === date &&
+    !gave(api, personId, "joint-address", date)
+      ? [{ kind: "joint-address" as const, subject: "US" }]
+      : []),
+    ...cabinetOf(api)
+      .filter((row) => row.status === "nominated" && row.voteOn === date)
+      .map((row) => ({
+        kind: "nomination-vote" as const,
+        subject: row.postId,
+      })),
+    // An open post waits on the president now, so it belongs to the first day alone.
+    ...cabinetOf(api)
+      .filter((row) => first && open(row, api.state.date))
+      .map((row) => ({ kind: "nomination" as const, subject: row.postId })),
+  ];
+});
+
+/** A cabinet post's title, from the cabinet's own record. */
+export const cabinetTitle = (postId: string): string =>
+  CABINET.posts.find((post) => post.id === postId)!.title;
 
 /** The vice president serving today, if the offices engine seats one. */
 export function vicePresidentOf(api: CoreAPI): string | null {

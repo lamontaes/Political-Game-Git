@@ -30,6 +30,7 @@ const dayIcon = (kind) =>
 // 1: "color code those things. Like town meetings and stuff. And be able to
 // hide them if you want"); the key above the month names them and hides them.
 const GROUPS = [
+  { key: "duty", kinds: ["duty"] },
   { key: "birthday", kinds: ["birthday", "your-birthday"] },
   { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
   { key: "election", kinds: ["primary", "election"] },

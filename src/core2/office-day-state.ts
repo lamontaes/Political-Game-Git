@@ -526,12 +526,15 @@ const ROOMS: SittingCalendar = {
  * the engines' records: a legislator's floor, committee, caucus and district
  * days in session, and the interim's district days and monthly committee; a
  * governor's State of the State, budget proposal, bills on the desk, and
- * a weekly meeting with the legislature's leaders in session.
+ * a weekly meeting with the legislature's leaders in session. `waiting: false`
+ * leaves out what waits on the governor's desk now (an open post, an order, a
+ * petition), which belongs to the next working day and to no later one.
  */
 export function stateDay(
   api: CoreAPI,
   office: StateOffice,
   date: string,
+  { waiting = true }: { readonly waiting?: boolean } = {},
 ): readonly StateDayEntry[] {
   const day = weekday(date);
   const workday = day >= 1 && day <= 5;
@@ -598,20 +601,21 @@ export function stateDay(
   }
   // The governor.
   // The first open cabinet post: the governor names who fills it (one at a time).
-  const open = statePostsToFill(api, office.personId)[0];
-  if (workday && open)
+  const desk = workday && waiting;
+  const open = desk ? statePostsToFill(api, office.personId)[0] : undefined;
+  if (open)
     add("appointment", open.key, {
       tag: "SOURCED",
       citation: `Cabinet post ${open.key}: the governor appoints, the chamber confirms`,
     });
-  if (workday)
+  if (desk)
     for (const order of pendingGovernorOrders(api, office.personId))
       add("executive-order", order.order, {
         tag: "SOURCED",
         citation: `Governor powers and current law: ${order.order}`,
       });
   // One person's petition for clemency each review day, where the governor decides it.
-  if (workday && day === stateDayParameter("clemencyReviewWeekday")) {
+  if (desk && day === stateDayParameter("clemencyReviewWeekday")) {
     const authority = clemencyAuthority(office.stateKey);
     if (authority && GOVERNOR_DECIDES_CLEMENCY.includes(authority)) {
       const next = clemencyDue(api, office.personId, office.stateKey, date);
@@ -649,6 +653,50 @@ export function stateDay(
       `session:${office.stateKey}:${sitting.window.conveneAt}`,
       estimated("leadersWeekday"),
     );
+  return out;
+}
+
+/**
+ * What the calendar already holds for a state officeholder from one date
+ * through another: each day's entries by the same rule the day itself is made
+ * from (`stateDay`), with what waits on the desk on the next working day and
+ * the next petition on its review day.
+ */
+export function stateDaysAhead(
+  api: CoreAPI,
+  personId: string,
+  from: string,
+  through: string,
+): readonly StateDayEntry[] {
+  const office = stateOfficeOf(api, personId);
+  if (!office) return [];
+  const out: StateDayEntry[] = [];
+  let deskDone = false;
+  let petitionDone = false;
+  for (let date = from; date <= through;) {
+    const day = weekday(date);
+    const review: boolean =
+      !petitionDone && day === stateDayParameter("clemencyReviewWeekday");
+    const waiting =
+      office.role === "governor" &&
+      day >= 1 &&
+      day <= 5 &&
+      (!deskDone || review);
+    for (const entry of stateDay(api, office, date, { waiting })) {
+      if (
+        deskDone &&
+        (entry.kind === "appointment" || entry.kind === "executive-order")
+      )
+        continue;
+      if (!table(api, "results").get(entry.id)) out.push(entry);
+    }
+    // Today's desk was set last evening; what waits now is the next working day's.
+    if (waiting && date > api.state.date) {
+      deskDone = true;
+      petitionDone ||= review;
+    }
+    date = addDays(makeIsoDate(date), 1);
+  }
   return out;
 }
 
@@ -1304,6 +1352,16 @@ export function legislativeLeaders(
     ])
       if (id) out.add(id);
   return [...out];
+}
+
+/** The prisoner a governor's clemency entry is about. */
+export function petitionerOf(
+  api: CoreAPI,
+  stateKey: string,
+  custodyId: string,
+): string | undefined {
+  return prisonersServing(api, stateKey).find((row) => row.id === custodyId)
+    ?.personId;
 }
 
 /** A person's strongest stances: what they'd make the State of the State about. */

@@ -20,3 +20,30 @@ export const dayParts: DayPart[] = [];
 export function addFederalDayPart(part: DayPart): void {
   if (!dayParts.includes(part)) dayParts.push(part);
 }
+
+/** One dated thing ahead of a federal officeholder. */
+export interface FederalDuty {
+  readonly id: string;
+  readonly kind:
+    | "chamber-session"
+    | "daily-brief"
+    | "budget-request"
+    | "joint-address"
+    | "nomination"
+    | "nomination-vote";
+  readonly date: string;
+  /** What it is about: the chamber, or the cabinet post. */
+  readonly subject: string;
+}
+
+type AheadPart = (
+  api: CoreAPI,
+  personId: string,
+  date: string,
+  first: boolean,
+) => readonly Omit<FederalDuty, "id" | "date">[];
+export const aheadParts: AheadPart[] = [];
+/** A federal part adds what a date ahead holds for its officeholder (the president's duties); `first` is the first day asked. */
+export function addFederalAhead(part: AheadPart): void {
+  if (!aheadParts.includes(part)) aheadParts.push(part);
+}
