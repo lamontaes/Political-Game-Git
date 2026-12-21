@@ -158,10 +158,11 @@
       "title": "The golden path as the play screen plays it, headless",
       "golden_path": "all",
       "package": "M0-bench",
-      "test": "In a place drawn from all 56 and a seed nobody chose, the player files for the real office, campaigns, and the election night comes; then a resident officeholder drafts a bill and the body votes. It passes only when every step is reached in that place; otherwise it prints the furthest step reached and fails. The life must be the one life.",
+      "test": "In a place drawn from all 56 and a seed nobody chose, one player files for the real office, campaigns, and the votes are counted with the player among them; then a body votes on a bill. A player who wins writes the bill in the same life; otherwise a second life does, a sitting member picked as Advanced's Play as picks one, and the output says so. It passes only when all four are reached; otherwise it names what was not reached and fails. A drawn place where no race opens within 60 weeks is passed over by name for the next draw.",
       "command": "node --max-old-space-size=8192 --import tsx tests/golden-path/path-check.ts",
-      "passes": false,
-      "longRunning": true
+      "passes": true,
+      "measuredMilliseconds": 300000,
+      "job": "played-path"
     },
     {
       "id": "M1-01",

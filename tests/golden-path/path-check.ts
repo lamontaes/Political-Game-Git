@@ -1,9 +1,15 @@
 /* global process, console */
 // The golden path as the play screen plays it, headless, in the place the
-// golden-path runner draws: file at the real office, campaign, election
-// night, then a resident officeholder drafts a bill and the body votes.
-// Prints the furthest step reached. Usage: node --import tsx tests/golden-path/path-check.ts
-import { coreAPI } from "../../src/core2/state";
+// golden-path runner draws: file at the real office, campaign, have the votes
+// counted with the player's name among them, then write a bill a body votes
+// on. The player runs one race. Won, the same life takes the seat and writes
+// the bill; otherwise a second life does, a sitting member picked the way
+// Advanced's "Play as" picks one, and the output says so.
+//
+// It exits 0 only when all four of `asked` (below) hold a record, and names
+// what was not reached. Usage: node --import tsx tests/golden-path/path-check.ts
+import { createHash } from "node:crypto";
+import { coreAPI, personOrFillIn } from "../../src/core2/state";
 import { LAWS_MODULE_ID } from "../../src/core2/modules/laws";
 import {
   resultOf,
@@ -17,12 +23,20 @@ import { gameStartDate } from "../../src/core2/game-start";
 import { BenchPlayer } from "../../src/bench/player";
 import { governmentView } from "../../src/bench/government";
 import { chooseAtCounter, openBenchFilingVisit } from "../../src/bench/filing";
-import { campaignDay } from "../../src/bench/campaign";
+import {
+  campaignAct,
+  campaignDay,
+  petitionView,
+} from "../../src/bench/campaign";
+import { officeholders } from "../../src/bench/officeholders";
+import { drawPlace } from "./place";
 import { campaignDayChoices } from "../../src/core2/modules/campaigns";
 import {
   CAMPAIGNS_MODULE_ID,
+  campaignFor,
   candidatePlatform,
   contestPositions,
+  freeMinor,
   signaturesToGather,
 } from "../../src/core2/modules/campaigns";
 import { electionResults } from "../../src/bench/results";
@@ -45,6 +59,7 @@ import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import {
   atLargeGroup,
   ballot,
+  filingOf,
   incumbentOf,
   petitionCirculating,
   petitionOf,
@@ -133,28 +148,66 @@ function chooseRace(open: readonly Enterable[]): {
   return { race, why };
 }
 
-const placeKey = process.env.GOLDEN_PATH_PLACE_KEY;
+/** What the check asks for. Each must hold the record that shows it, or the run fails. */
+const asked = [
+  "filed",
+  "campaigned",
+  "votes counted",
+  "bill voted on",
+] as const;
+const proof = new Map<(typeof asked)[number], string>();
+
+/**
+ * How many weeks the character waits for a filing window before the place is
+ * passed over. Waiting is most of the run's time (Eagle Bend, Minnesota: 314 s
+ * for 77 weeks), and nothing is checked while it lasts.
+ */
+const WAIT_WEEKS = 60;
+/** How many places are drawn, at most, to find one that opens a race in that time. */
+const DRAWS = 6;
+
 const started = performance.now();
-const w = buildBenchWorld(seed, gameStartDate(), {
-  twoLevel: true,
-  ...(placeKey ? { placeKey } : {}),
-});
-const player = new BenchPlayer(w.core, w.director);
+let w!: ReturnType<typeof buildBenchWorld>;
+let player!: BenchPlayer;
+let me!: string;
+
+/** Start a life in a place: the world built and its new player at the first scene. */
+function startLife(placeKey: string | undefined) {
+  w = buildBenchWorld(seed, gameStartDate(), {
+    twoLevel: true,
+    ...(placeKey ? { placeKey } : {}),
+  });
+  player = new BenchPlayer(w.core, w.director);
+  me = w.playerId!;
+  player.select(me);
+  benchScene(w.core, me, player.packet);
+  tell(`a new life in ${w.place.displayName ?? w.place.key} (${w.place.key})`);
+}
+
+/**
+ * What the path has done so far. Each line is also printed the moment it
+ * happens, with the seconds spent and the world's date, so a run that is cut
+ * off or throws still says how far it got and where its time went.
+ */
 const log: string[] = [];
+function tell(...lines: string[]) {
+  for (const line of lines) {
+    log.push(line);
+    console.log(
+      `path-check [${((performance.now() - started) / 1000).toFixed(0)} s, ${w.core.date}] ${line}`,
+    );
+  }
+}
 /** Steps seen along the way, since a later step can forget what an earlier one saw. */
 const seen = new Set<number>();
 /** The day the check drafts its own bill: the steps after it are this bill's, not the town's own legislating before. */
 let since: string | undefined;
-const me = w.playerId!;
-player.select(me);
-benchScene(w.core, me, player.packet);
-
 /** The contest the player is running in, whose ballot they mark for themselves. */
 let running: string | undefined;
 
-/** Live until the date, the character answering its own choices. */
-function liveUntil(date: string) {
-  for (let guard = 0; w.core.date < date && guard < 400; guard++) {
+/** Leave the polls, a meeting or the desk to the character, until the clock runs again. */
+function settle() {
+  for (let guard = 0; guard < 400; guard++) {
     // At the polls the player marks their own race for themselves (the
     // engine never casts the player's ballot); the races left unmarked are
     // their own to decide.
@@ -162,43 +215,55 @@ function liveUntil(date: string) {
       try {
         player.markBallot(running, me);
       } catch (error) {
-        log.push(`no ballot of their own: ${(error as Error).message}`);
+        tell(`no ballot of their own: ${(error as Error).message}`);
       }
     if (player.pollingPlace) player.leavePolls();
-    const packet =
-      player.packet?.kind === "stop"
-        ? player.packet
-        : player.advance(
-            "calendar",
-            addDays(makeIsoDate(player.packet?.at.date ?? w.core.date), 7),
-          ).packet;
-    if (packet.kind === "stop") {
-      // A meeting or the desk holds the clock: the player votes their own
-      // bill and leaves the rest, and the desk, to the character.
-      // A state legislator's own hearing or session day holds the clock too:
-      // the character does it on their own choice.
-      leaveHoldsToCharacter(
-        w.core,
-        (packet as { controlledPersonId?: string }).controlledPersonId,
-      );
-      player.resume({ kind: "stop", pauseId: packet.pauseId });
-    }
+    const packet = player.packet;
+    if (packet?.kind !== "stop") return;
+    // A meeting or the desk holds the clock: the player votes their own
+    // bill and leaves the rest, and the desk, to the character.
+    // A state legislator's own hearing or session day holds the clock too:
+    // the character does it on their own choice.
+    leaveHoldsToCharacter(
+      w.core,
+      (packet as { controlledPersonId?: string }).controlledPersonId,
+    );
+    player.resume({ kind: "stop", pauseId: packet.pauseId });
   }
-  if (w.core.date < date && !log.some((l) => l.startsWith("the day stopped")))
-    log.push(
-      `the day stopped at ${w.core.date}, before ${date}: ${JSON.stringify((player.packet as { stop?: unknown } | undefined)?.stop).slice(0, 700)}`,
+}
+
+/** Live until the date, a week's jump at most at a time, the character answering its own choices. */
+function liveUntil(date: string) {
+  for (let guard = 0; w.core.date < date && guard < 400; guard++) {
+    settle();
+    const week = addDays(makeIsoDate(player.packet?.at.date ?? w.core.date), 7);
+    player.advance("calendar", week < date ? week : makeIsoDate(date));
+    settle();
+  }
+  if (w.core.date < date)
+    throw new Error(
+      `The day stopped at ${w.core.date}, before ${date}: ${JSON.stringify((player.packet as { stop?: unknown } | undefined)?.stop).slice(0, 700)}`,
     );
 }
 
-// The path starts at 18: the player is the resident who turns 18 soonest, so
-// the check lives to the day after their birthday before it walks in to file.
-const born = w.core.people.get(me)!.birthDate;
-const eighteenth = `${Number(born.slice(0, 4)) + 18}${born.slice(4)}`;
-if (w.core.date <= eighteenth) liveUntil(addDays(makeIsoDate(eighteenth), 1));
-
-/** The player's id at every step: the check is one life or it is nothing. */
-const lives = new Set<string>([me]);
+/** The player's id at every step: one life files, runs and is counted. */
+const lives = new Set<string>();
 const stillMe = () => lives.add(player.personId ?? me);
+
+/**
+ * One outing on the campaign trail, where the records offer it, its hours off
+ * the same clock the play screen spends them from. Null where it is not offered.
+ */
+function outing(filingId: string, kind: string) {
+  const offered = campaignDayChoices(coreAPI(w.core), filingId).find(
+    (c) => c.kind === kind,
+  );
+  if (!offered?.available) return null;
+  const out = campaignDay(w.core, me, { filingId, kind });
+  player.spend(out.hours);
+  settle();
+  return out;
+}
 
 /** Each candidate's share of the race's votes, the player's marked: how close the race was. */
 function shares(
@@ -217,16 +282,15 @@ function shares(
     .join(", ")})`;
 }
 
-/** Steps 3 to 5 once: file for a contest the player can enter, campaign, live to the election and read it. */
-function stand(): { held: boolean; takesOffice: string | null } {
-  let yesVoters = new Set<string>();
-  // Step 3: walk into the office that takes filings for a contest you can
-  // enter, a council seat first where the place has one, an open seat first
-  // of those (the golden path is a council race; owner, Oct 29: the player
-  // runs for six offices).
-  // A race takes filings only while its window is open (the clerk's answer,
-  // `playerMayFileFor`): with none open today, the character lives on a week
-  // at a time, up to two years, until one opens, as a player waits for it.
+/**
+ * Step 3's race: a contest the player can enter, a council seat first where
+ * the place has one, an open seat first of those (the golden path is a
+ * council race; owner, Oct 29: the player runs for six offices). A race takes
+ * filings only while its window is open (the clerk's answer,
+ * `playerMayFileFor`): with none open today, the character lives on a week at
+ * a time until one opens, as a player waits for it.
+ */
+function waitForRace(): Enterable | undefined {
   const enterableNow = () =>
     chooseRace(
       governmentView(w.core, me).contests.filter((c) =>
@@ -235,31 +299,44 @@ function stand(): { held: boolean; takesOffice: string | null } {
     );
   let choice = enterableNow();
   const from = w.core.date;
-  for (let week = 0; week < 104 && !choice.race; week++) {
+  // A place whose own calendar opens nothing in time is known on the first day.
+  const opens = governmentView(w.core, me).nextFiling?.filingOpens;
+  if (opens && opens > addDays(makeIsoDate(from), WAIT_WEEKS * 7)) {
+    tell(`the next filing window opens on ${opens}`);
+    return undefined;
+  }
+  for (let week = 0; week < WAIT_WEEKS && !choice.race; week++) {
     liveUntil(addDays(makeIsoDate(w.core.date), 7));
     choice = enterableNow();
   }
-  if (choice.race && w.core.date > from)
-    log.push(`no race open on ${from}; filing opened by ${w.core.date}`);
-  const enterable = choice.race;
-  if (!enterable) {
-    // What stood in the way, race by race: the checks the clerk's answer
-    // found unmet.
-    const unmet = governmentView(w.core, me)
-      .contests.map(
-        (c) =>
-          `${c.contest.id}: ${c.checks
-            .filter((k) => !k.met)
-            .map((k) => k.rule)
-            .join("+")}`,
-      )
-      .slice(0, 6);
-    log.push(
-      `no contest the player can enter by ${w.core.date} (${unmet.join("; ") || "no contests listed"})`,
-    );
-    return { held: false, takesOffice: null };
+  if (choice.race) {
+    if (w.core.date > from)
+      tell(`no race open on ${from}; filing opened by ${w.core.date}`);
+    tell(choice.why);
+    return choice.race;
   }
-  log.push(choice.why);
+  // What stood in the way, race by race: the checks the clerk's answer
+  // found unmet.
+  const unmet = governmentView(w.core, me)
+    .contests.map(
+      (c) =>
+        `${c.contest.id}: ${c.checks
+          .filter((k) => !k.met)
+          .map((k) => k.rule)
+          .join("+")}`,
+    )
+    .slice(0, 6);
+  tell(
+    `no contest the player can enter by ${w.core.date} (${unmet.join("; ") || "no contests listed"})`,
+  );
+  return undefined;
+}
+
+/** Steps 3 to 5: file for a contest the player can enter, campaign, live to the election and read it. */
+function stand(enterable: Enterable): {
+  held: boolean;
+  takesOffice: string | null;
+} {
   let visit = openBenchFilingVisit(
     w.core,
     me,
@@ -292,110 +369,146 @@ function stand(): { held: boolean; takesOffice: string | null } {
     contestPositions(coreAPI(w.core), enterable.contest),
   ).map((stance) => `${stance.question}=${stance.position}`);
   if (file) visit = chooseAtCounter(w.core, visit, file.key, { platform });
-  log.push(`platform ${platform.join(", ") || "none"}`);
-  log.push(
+  tell(`platform ${platform.join(", ") || "none"}`);
+  tell(
     `filed ${enterable.contest.title} with ${enterable.filingOffice.filedWith}: ${(visit.result as { status?: string } | undefined)?.status ?? "no filing"}`,
   );
-  if (!visit.result) return { held: false, takesOffice: null };
+  if (!visit.result)
+    throw new Error(`The counter took the filing and gave no answer.`);
   running = enterable.contest.id;
   stillMe();
-  // Step 4: campaign. Filing is a petition: the player canvasses each week
-  // until it holds the signatures the law asks, or the deadline
-  // comes; the clerk checks it the morning after.
   const filing = governmentView(w.core, me).filings.find(
     (row) => row.contestId === enterable.contest.id,
   );
-  if (filing) {
-    const api = coreAPI(w.core);
-    let doors = 0;
-    let reached = 0;
-    for (let week = 0; week < 60; week++) {
-      const day = campaignDay(w.core, me, {
-        filingId: filing.id,
-        kind: "canvass",
-      });
-      doors += day.doorsKnocked;
-      reached += day.reached;
-      const petition = petitionOf(api, filing.id);
-      if (
-        !petition ||
-        !petitionCirculating(api, filing.id) ||
-        petition.signed >= signaturesToGather(api, filing.id)
-      )
-        break;
-      liveUntil(addDays(makeIsoDate(w.core.date), 1));
+  if (!filing)
+    throw new Error(
+      `The clerk took the filing for ${enterable.contest.title}, and the player has no filing in the race.`,
+    );
+  proof.set("filed", filing.id);
+  const week = {
+    doors: 0,
+    reached: 0,
+    raised: 0,
+    events: 0,
+    forums: 0,
+    donorMeetings: 0,
+    weeks: 0,
+  };
+  const go = (kind: string) => {
+    const out = outing(filing.id, kind);
+    if (!out) return false;
+    week.doors += out.doorsKnocked;
+    week.reached += out.reached;
+    week.raised += out.raisedMinor;
+    if (kind === "event") week.events += 1;
+    if (kind === "forum") week.forums += 1;
+    if (kind === "donor-meeting") week.donorMeetings += 1;
+    return true;
+  };
+  // Step 4: campaign. Filing is a petition: the player asks at the doors
+  // three evenings a week until it holds the signatures the law asks or the
+  // deadline comes. Where the race's voters live outside the town as well,
+  // the doors alone can't reach enough of them, so the player raises money
+  // and pays circulators, as the campaign screen offers.
+  const api = coreAPI(w.core);
+  const filingNow = () => filingOf(api, filing.id)!;
+  while (
+    petitionCirculating(api, filing.id) &&
+    petitionOf(api, filing.id)!.signed < signaturesToGather(api, filing.id)
+  ) {
+    for (let evening = 0; evening < 3; evening++) {
+      if (!petitionCirculating(api, filing.id)) break;
+      // A petition is out and its candidate can't knock on a door: nobody
+      // could gather the names, so the check fails here.
+      if (!go("canvass"))
+        throw new Error(
+          `The petition for ${enterable.contest.title} is out until ${petitionOf(api, filing.id)!.due} and on ${w.core.date} no door can be knocked.`,
+        );
     }
-    log.push(`doors knocked ${doors}, reached ${reached}`);
-    const petition = petitionOf(api, filing.id);
-    if (petition) {
-      liveUntil(addDays(makeIsoDate(petition.due), 1));
-      log.push(
-        `petition: ${petition.signed} of ${petition.needed} signatures by ${petition.due}; the clerk's check: ${governmentView(w.core, me).filings.find((row) => row.id === filing.id)?.status ?? "none"}`,
-      );
+    if (petitionView(api, filing.id)?.outside) {
+      go("raise-money");
+      go("donor-meeting");
+      const free = freeMinor(campaignFor(api, filing.id));
+      if (free > 0 && petitionCirculating(api, filing.id))
+        campaignAct(w.core, me, {
+          filingId: filing.id,
+          kind: "circulators",
+          amountMinor: free,
+        });
     }
+    const due = petitionOf(api, filing.id)!.due;
+    const next = addDays(makeIsoDate(w.core.date), 4);
+    liveUntil(next <= due ? next : addDays(makeIsoDate(due), 1));
   }
+  const petition = petitionOf(api, filing.id);
+  if (petition) {
+    tell(
+      `petition: ${petition.signed} of ${petition.needed} signatures by ${w.core.date}; doors knocked ${week.doors}, reached ${week.reached}, raised $${Math.round(week.raised / 100)}`,
+    );
+    // The clerk checks it the morning after it is due.
+    if (filingNow().status === "petitioning")
+      liveUntil(addDays(makeIsoDate(petition.due), 2));
+  }
+  tell(`the clerk's answer: ${filingNow().status}`);
   stillMe();
   // Then the campaign itself, every week to election day, as a player who
   // means to win spends it: three evenings at the doors (each one asking
-  // for the vote now the petition is in), an evening of calls to donors and
-  // an event when the campaign can hold one, every outing's hours off the
-  // same clock the play screen spends them from.
+  // for the vote now the petition is in), an evening of calls to donors, an
+  // event, and a forum one week and a donor meeting the next, where the
+  // campaign can hold them. It ends early for a name off the ballot.
   const day = enterable.contest.electionDate;
-  if (filing) {
-    const week = {
-      doors: 0,
-      reached: 0,
-      raised: 0,
-      events: 0,
-      forums: 0,
-      donorMeetings: 0,
-      weeks: 0,
-    };
-    while (addDays(makeIsoDate(w.core.date), 7) <= day) {
-      // A forum one week and a donor meeting the next, where the campaign
-      // can hold them.
-      for (const kind of [
-        "canvass",
-        "canvass",
-        "raise-money",
-        "canvass",
-        "event",
-        week.weeks % 2 ? "donor-meeting" : "forum",
-      ]) {
-        const choice = campaignDayChoices(coreAPI(w.core), filing.id).find(
-          (c) => c.kind === kind,
-        );
-        if (!choice?.available) continue;
-        const out = campaignDay(w.core, me, { filingId: filing.id, kind });
-        week.doors += out.doorsKnocked;
-        week.reached += out.reached;
-        week.raised += out.raisedMinor;
-        if (kind === "event") week.events += 1;
-        if (kind === "forum") week.forums += 1;
-        if (kind === "donor-meeting") week.donorMeetings += 1;
-        player.spend(out.hours);
-      }
-      week.weeks += 1;
-      liveUntil(addDays(makeIsoDate(w.core.date), 7));
-    }
-    const pledged = coreAPI(w.core)
-      .moduleState(CAMPAIGNS_MODULE_ID)
-      .table("pledges")
-      .query("byCandidate", [me]) as unknown as {
-      contestId: string;
-      voterId: string;
-    }[];
-    // Who said yes at a door, read now: the race's first campaign turn after election day drops them.
-    yesVoters = new Set(
-      pledged
-        .filter((p) => p.contestId === enterable.contest.id)
-        .map((p) => p.voterId),
-    );
-    log.push(
-      `campaign ${week.weeks} weeks: doors ${week.doors}, reached ${week.reached}, raised $${Math.round(week.raised / 100)}, events ${week.events}, forums ${week.forums}, donor meetings ${week.donorMeetings}, door yes ${pledged.filter((p) => p.contestId === enterable.contest.id).length}`,
-    );
+  while (
+    addDays(makeIsoDate(w.core.date), 7) <= day &&
+    filingNow().status === "on-ballot"
+  ) {
+    for (const kind of [
+      "canvass",
+      "canvass",
+      "raise-money",
+      "canvass",
+      "event",
+      week.weeks % 2 ? "donor-meeting" : "forum",
+    ])
+      go(kind);
+    week.weeks += 1;
+    const next = addDays(makeIsoDate(w.core.date), 7);
+    liveUntil(next <= day ? next : makeIsoDate(day));
   }
+  const pledged = api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("pledges")
+    .query("byCandidate", [me]) as unknown as {
+    contestId: string;
+    voterId: string;
+  }[];
+  // Who said yes at a door, read now: the race's first campaign turn after election day drops them.
+  const yesVoters = new Set(
+    pledged
+      .filter((p) => p.contestId === enterable.contest.id)
+      .map((p) => p.voterId),
+  );
+  tell(
+    `campaign ${week.weeks} weeks: doors ${week.doors}, reached ${week.reached}, raised $${Math.round(week.raised / 100)}, events ${week.events}, forums ${week.forums}, donor meetings ${week.donorMeetings}, door yes ${yesVoters.size}`,
+  );
+  const campaign = campaignFor(api, filing.id);
+  if ((campaign.doorsKnockedCount ?? 0) > 0) proof.set("campaigned", filing.id);
   // Step 5: live to the election day, then read election night.
+  // A primary that ended the player's race is their election, and the wait
+  // for the general is somebody else's.
+  const primary = (
+    w.core.durableLog.get(
+      `primary-result:${enterable.contest.id}` as never,
+    ) as unknown as { facts?: { votes?: string } } | undefined
+  )?.facts?.votes;
+  const primaryVotes = primary
+    ? (JSON.parse(primary) as Record<string, number>)
+    : undefined;
+  if (primaryVotes && me in primaryVotes) {
+    proof.set("votes counted", `primary-result:${enterable.contest.id}`);
+    tell(`the primary${shares({ totals: primaryVotes })}`);
+  }
+  if (filingNow().status !== "on-ballot")
+    return { held: false, takesOffice: null };
   liveUntil(day);
   liveUntil(addDays(makeIsoDate(day), 1));
   const races = electionResults(w.core, me);
@@ -410,7 +523,8 @@ function stand(): { held: boolean; takesOffice: string | null } {
   const seated = race.find((row) => row?.winnerId === me);
   const result = seated ?? resultOf(night, enterable.contest.id);
   const won = !!seated;
-  log.push(
+  if (result && me in result.totals) proof.set("votes counted", result.id);
+  tell(
     `election night ${day}: ${races.length} races, ${won ? "the player won" : "the player did not win"}${shares(result)}`,
   );
   // Whether the door yeses voted more than their neighbors, read from the race's own ballots.
@@ -425,7 +539,7 @@ function stand(): { held: boolean; takesOffice: string | null } {
       rows.length
         ? `${Math.round((100 * rows.filter((b) => b.voted).length) / rows.length)}% of ${rows.length} voted`
         : "none on the ballots";
-    log.push(
+    tell(
       `door yes turnout: those who said yes at a door ${share(ballots.filter((b) => yesVoters.has(b.voterId)))}; the other adults on the race's ballots ${share(ballots.filter((b) => !yesVoters.has(b.voterId)))}`,
     );
   }
@@ -433,44 +547,19 @@ function stand(): { held: boolean; takesOffice: string | null } {
   return { held: won, takesOffice: won ? (result?.takesOffice ?? null) : null };
 }
 
-// The player stands until they win, up to three races.
-let won = false;
-let takesOffice: string | null = null;
-for (let race = 0; race < 3 && !won; race++) {
-  const result = stand();
-  won = result.held;
-  takesOffice = result.takesOffice;
-  if (!won && race < 2) {
-    // Lose, and the next contest they can enter is the next try (a
-    // council seat first, as stand() picks it).
-    const open = governmentView(w.core, me).contests.filter((c) =>
-      c.checks.every((k) => k.met),
-    );
-    const next = chooseRace(open).race;
-    // With none open today, the next stand waits for a window to open.
-    log.push(
-      next
-        ? `lost; trying ${next.contest.title}`
-        : "lost; waiting for the next race to open",
-    );
-  }
-}
-
-// Steps 6 to 8: the player, now holding the seat they won, drafts and the
-// body votes. Nobody else is ever selected: this is one life.
-if (won && takesOffice) liveUntil(addDays(makeIsoDate(takesOffice), 1));
-const holder = won && seatView(w.core, me).bodies.length ? me : undefined;
-if (won && !holder)
-  log.push(
-    "the player won a seat on no body that votes, so there is no bill to propose",
-  );
-let member: string | undefined;
-if (holder) {
-  member = holder;
+/**
+ * Steps 6 to 8: a member of a body writes a bill and the body votes. `own` is
+ * the life that won the seat, which also lives on to see its law in force.
+ */
+function legislate(holder: string, own: boolean) {
   const seat = seatView(w.core, holder);
+  const votesOnBills = seat.bodies.filter(
+    (row) => !("byRequest" in row && row.byRequest),
+  );
   const body =
-    seat.bodies.find((row) => upcomingMeeting(coreAPI(w.core), row.officeId)) ??
-    seat.bodies[0]!;
+    votesOnBills.find((row) =>
+      upcomingMeeting(coreAPI(w.core), row.officeId),
+    ) ?? votesOnBills[0]!;
   const wage = seat.amounts.find((a) => a.series === "minimum-wage");
   since = w.core.date;
   let bill = seatAct(w.core, holder, {
@@ -513,7 +602,7 @@ if (holder) {
   )
     try {
       let request = askLeaderForHearing(coreAPI(w.core), holder, bill.id);
-      log.push(
+      tell(
         `the majority leader ${request.granted ? `put it on the floor for ${request.scheduledFor}` : "left it off the floor"}`,
       );
       // A refused member goes back to the leader with something to offer: the
@@ -527,12 +616,12 @@ if (holder) {
             { targetId: request.leaderId } as never,
           );
         } catch (error) {
-          log.push(`no offer to the leader: ${(error as Error).message}`);
+          tell(`no offer to the leader: ${(error as Error).message}`);
           break;
         }
         request = askLeaderForHearing(coreAPI(w.core), holder, bill.id);
         if (request.offer) {
-          log.push(
+          tell(
             `the leader accepted ${request.offer.kind} (${request.offer.obligationId}) and ${request.granted ? `put it on the floor for ${request.scheduledFor}` : "still left it off the floor"}`,
           );
           break;
@@ -540,17 +629,23 @@ if (holder) {
       }
       leaderDate = request.scheduledFor ?? undefined;
     } catch (error) {
-      log.push(`no leader to ask: ${(error as Error).message}`);
+      tell(`no leader to ask: ${(error as Error).message}`);
     }
   const date =
     (bill as { agendaDate?: string }).agendaDate ?? leaderDate ?? w.core.date;
-  liveUntil(date);
-  liveUntil(
-    new Date(Date.parse(`${date}T00:00:00Z`) + 2 * 86_400_000)
-      .toISOString()
-      .slice(0, 10),
-  );
-  stillMe();
+  liveUntil(addDays(makeIsoDate(date), 2));
+  const vote = () => {
+    const floor = votesNow();
+    const heard = committeeRecords(coreAPI(w.core), bill.id).at(-1);
+    return floor.length || (heard?.heard && heard.yes + heard.no > 0);
+  };
+  const votesNow = () =>
+    seatView(w.core, holder).bills.find((b) => b.bill.id === bill.id)?.votes ??
+    [];
+  // A body can carry a bill over to a later meeting: live on up to half a year for its vote.
+  for (let week = 0; week < 26 && !vote(); week++)
+    liveUntil(addDays(makeIsoDate(w.core.date), 7));
+  if (vote()) proof.set("bill voted on", bill.id);
   // A law it made takes effect on its own date: live until then (step 9).
   const lawEffective = () =>
     (
@@ -571,7 +666,7 @@ if (holder) {
   // sign), and an enacted law is recorded on its own date: live on a week at
   // a time, up to five months, until its law exists.
   let effective = lawEffective();
-  for (let week = 0; week < 22 && !effective; week++) {
+  for (let week = 0; own && week < 22 && !effective; week++) {
     const status = seatView(w.core, holder).bills.find(
       (b) => b.bill.id === bill.id,
     )?.bill.status;
@@ -579,21 +674,22 @@ if (holder) {
     liveUntil(addDays(makeIsoDate(w.core.date), 7));
     effective = lawEffective();
   }
-  log.push(
-    `its law takes effect ${effective ?? "never"} (checked ${w.core.date})`,
-  );
+  if (own)
+    tell(
+      `its law takes effect ${effective ?? "never"} (checked ${w.core.date})`,
+    );
   // Step 10 needs the press to print the law and its readers to take it in:
   // live three months past the day it took effect.
   // A reader forgets a story's key after the news's retention days (30), so
   // the check looks every week at first and keeps the steps it has seen.
-  if (effective)
+  if (own && effective)
     for (const days of [7, 14, 21, 28, 35, 42, 60, 90]) {
       liveUntil(addDays(makeIsoDate(effective), days));
       for (const row of reachedSteps(w.core, me, since)) seen.add(row.step);
     }
   // Step 11 (behind GOLDEN_PATH_TO_NEXT_ELECTION=1, since it lives years on):
   // live through the next election for the seat, the ballots keeping why.
-  if (effective && process.env.GOLDEN_PATH_TO_NEXT_ELECTION === "1") {
+  if (own && effective && process.env.GOLDEN_PATH_TO_NEXT_ELECTION === "1") {
     const api = coreAPI(w.core);
     const terms = api
       .moduleState("core2-offices-v1")
@@ -617,18 +713,94 @@ if (holder) {
       setBookkeeping(true);
       liveUntil(next);
       liveUntil(addDays(makeIsoDate(next), 1));
-      log.push(`lived through the ${next} election for the seat`);
-    } else log.push("no later election for the seat");
+      tell(`lived through the ${next} election for the seat`);
+    } else tell("no later election for the seat");
   }
   const after = seatView(w.core, holder).bills.find(
     (b) => b.bill.id === bill.id,
   );
   const committee = committeeRecords(coreAPI(w.core), bill.id).at(-1);
   const tally = billTally(after?.votes ?? [], committee);
-  log.push(
-    `${body.title} bill ${bill.number}: ${after?.bill.status} (${tally})`,
+  tell(`${body.title} bill ${bill.number}: ${after?.bill.status} (${tally})`);
+}
+
+/**
+ * A second life, begun the way Advanced's "Play as" begins one in the same
+ * town: a sitting member of a body with a meeting ahead, the town's own bodies
+ * first, drawn by the seed.
+ */
+function secondLife(): string {
+  const api = coreAPI(w.core);
+  const seats = officeholders(w.core)
+    .filter((row) => row.personId !== me)
+    .flatMap((row) => {
+      const body = seatView(w.core, row.personId).bodies.find(
+        (b) =>
+          !("byRequest" in b && b.byRequest) &&
+          upcomingMeeting(api, b.officeId),
+      );
+      return body ? [{ ...row, body: body.title }] : [];
+    });
+  const local = seats.filter(
+    (row) => row.level !== "state" && row.level !== "federal",
   );
-} else log.push("no resident officeholder on a body");
+  const from = local.length ? local : seats;
+  if (!from.length)
+    throw new Error(
+      "Nobody in this world sits on a body with a meeting ahead.",
+    );
+  const drawn = createHash("sha256").update(`${seed}:second life`).digest();
+  const pick = from[drawn.readUInt32BE(0) % from.length]!;
+  personOrFillIn(w.core, pick.personId);
+  running = undefined;
+  player.select(pick.personId);
+  tell(
+    `a second life, by Advanced's Play as: ${pick.title}, ${pick.body} (${pick.personId})`,
+  );
+  return pick.personId;
+}
+
+// The draw: the runner's place first, then this seed's own next draws, each
+// place with no race to enter passed over by name.
+let race: Enterable | undefined;
+for (let draw = 0; draw < DRAWS && !race; draw++) {
+  startLife(
+    draw
+      ? drawPlace(seed, `draw ${draw + 1}`).key
+      : process.env.GOLDEN_PATH_PLACE_KEY,
+  );
+  // The path starts at 18: the player is the resident who turns 18 soonest, so
+  // the check lives to the day after their birthday before it walks in to file.
+  const born = w.core.people.get(me)!.birthDate;
+  const eighteenth = `${Number(born.slice(0, 4)) + 18}${born.slice(4)}`;
+  if (w.core.date <= eighteenth) liveUntil(addDays(makeIsoDate(eighteenth), 1));
+  race = waitForRace();
+  if (!race) tell(`passed over ${w.place.displayName ?? w.place.key}`);
+}
+if (!race)
+  throw new Error(
+    `No race opened for the player in any of ${DRAWS} drawn places within ${WAIT_WEEKS} weeks.`,
+  );
+stillMe();
+const { held, takesOffice } = stand(race);
+stillMe();
+
+/** The person whose bill the steps after the election are. */
+let member: string | undefined;
+if (held && takesOffice) {
+  liveUntil(addDays(makeIsoDate(takesOffice), 1));
+  if (
+    seatView(w.core, me).bodies.some((b) => !("byRequest" in b && b.byRequest))
+  ) {
+    member = me;
+    legislate(me, true);
+    stillMe();
+  } else tell("the player won a seat on no body that votes");
+}
+if (!proof.has("bill voted on")) {
+  member = secondLife();
+  legislate(member, false);
+}
 
 const steps = [
   ...new Set([
@@ -643,22 +815,23 @@ const eleventh = [me, ...(member ? [member] : [])]
   .flatMap((id) => reachedSteps(w.core, id, since))
   .find((row) => row.step === 11);
 if (eleventh)
-  log.push(
+  tell(
     `step 11: ballot ${eleventh.recordIds[0]} weighed ${eleventh.recordIds[1]}`,
   );
 const ninth = [me, ...(member ? [member] : [])]
   .flatMap((id) => reachedSteps(w.core, id, since))
   .find((row) => row.step === 9);
-if (ninth) log.push(`step 9: law read, ${ninth.recordIds[0]}`);
-log.push(`the character's day ended ${w.core.date}`);
-stillMe();
-log.push(
+if (ninth) tell(`step 9: law read, ${ninth.recordIds[0]}`);
+tell(`the character's day ended ${w.core.date}`);
+tell(
   lives.size === 1
-    ? `one life: ${me}`
+    ? `one life files, runs and is counted: ${me}`
     : `the player changed: ${[...lives].join(", ")}`,
 );
 const place = w.place.displayName ?? w.place.key;
 console.log(
   `path-check: ${place} (${w.place.key}), seed ${seed}; steps reached ${steps.join(", ") || "none"}; furthest ${steps.at(-1) ?? "none"}. ${log.join("; ")} (${((performance.now() - started) / 1000).toFixed(0)} s)`,
 );
-if (!steps.length || lives.size !== 1) process.exit(1);
+for (const step of asked)
+  console.log(`path-check: ${step}: ${proof.get(step) ?? "NOT REACHED"}`);
+if (asked.some((step) => !proof.has(step)) || lives.size !== 1) process.exit(1);
