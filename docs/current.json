@@ -4888,13 +4888,13 @@
     },
     {
       "old": ".agents/skills/ask-why",
-      "now": "the civic-reports skill (.agents/skills/civic-reports/SKILL.md)",
+      "now": "the simulation skill (finding a cause) and the civic-reports skill (reporting one)",
       "when": "2026-12-21",
       "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
     },
     {
       "old": ".claude/skills/ask-why",
-      "now": "the civic-reports skill (.agents/skills/civic-reports/SKILL.md)",
+      "now": "the simulation skill (finding a cause) and the civic-reports skill (reporting one)",
       "when": "2026-12-21",
       "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
     },
@@ -5200,13 +5200,13 @@
     },
     {
       "old": ".agents/skills/red-main",
-      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "now": "the merging and verify skills",
       "when": "2026-12-21",
       "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
     },
     {
       "old": ".claude/skills/red-main",
-      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "now": "the merging and verify skills",
       "when": "2026-12-21",
       "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
     },
@@ -5422,9 +5422,9 @@
     },
     {
       "old": ".agents/rules/how-we-talk.md",
-      "now": "removed; nothing replaces it",
+      "now": "AGENTS.md, How to work",
       "when": "2026-12-21",
-      "why": "Claude never loads .agents/rules, so what every session needs is in AGENTS.md (CTO, Dec 21)."
+      "why": "It ran a crew thread that is paused. A session now works from its brief and asks in its pull request."
     },
     {
       "old": ".agents/rules/political-game-operations.md",

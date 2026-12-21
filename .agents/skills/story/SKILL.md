@@ -43,20 +43,20 @@ Journal and news
 
 ## Where things live
 
-| What                                  | Where                                                                                                                    |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Banks of lines                        | `data/english/parts/*.json`                                                                                              |
-| His notes as testable rules; grades   | `data/english/line-rules.json`, `data/english/grades/`                                                                   |
-| Reviewer verdicts                     | `data/english/judged/`                                                                                                   |
-| What fires a scene                    | `src/director/data/situation-types.json`, `circumstances.json`, `director.json` (`eventImpacts`)                         |
-| Scene shape and variants              | `purpose-arcs.json`, `arc-variants.json`, `src/director/purpose-scene.ts`                                                |
-| Talk; Journal                         | `src/director/conversation.ts`; `src/director/journal.ts`, `src/english/mined/journal-bank.ts`                           |
-| Speeches                              | `src/director/speech-outline.ts`, `speech-outlines.json`, `data/english/outlines.json`, `src/english/outline-planner.ts` |
-| News wording; which outlet prints     | `src/bench/printed-words.ts`, `src/english/english-newscast.ts`; `src/core2/press-desk.ts`                               |
-| Promises                              | `src/core2/modules/promises.ts`, `src/core2/data/promises/promise-kinds.json`, `src/director/data/promise-endings.json`  |
-| Scene pictures                        | `situationPlaces` in `src/bench/data/scene-places.json`                                                                  |
-| Real-life elements and scene patterns | `docs/story/elements/`, `docs/story/scene-patterns.json`                                                                 |
-| His voice                             | `docs/english/owner-voice.md`, `docs/coordination/voice-notes/`                                                          |
+| What                                  | Where                                                                                                                        |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Banks of lines                        | `data/english/parts/*.json`                                                                                                  |
+| His notes as testable rules; grades   | `data/english/line-rules.json`, `data/english/grades/`                                                                       |
+| Reviewer verdicts                     | `data/english/judged/`                                                                                                       |
+| What fires a scene                    | `src/director/data/situation-types.json`, `circumstances.json`, `director.json` (`eventImpacts`)                             |
+| Scene shape and variants              | `purpose-arcs.json`, `arc-variants.json`, `src/director/purpose-scene.ts`                                                    |
+| Talk; Journal                         | `src/director/conversation.ts`; `src/director/journal.ts`, `src/english/mined/journal-bank.ts`                               |
+| Speeches                              | `src/director/speech-outline.ts`, `speech-outlines.json`, `data/english/outlines.json`, `src/english/outline-planner.ts`     |
+| News wording; which outlet prints     | `src/bench/printed-words.ts`, `src/english/english-newscast.ts`; `src/core2/press-desk.ts`                                   |
+| Promises                              | `src/core2/modules/promises.ts`, `src/core2/data/promises/promise-kinds.json`, `src/director/data/promise-endings.json`      |
+| Scene pictures                        | `situationPlaces` in `src/bench/data/scene-places.json`                                                                      |
+| Real-life elements and scene patterns | `docs/story/elements/`, `docs/story/scene-patterns.json`                                                                     |
+| His voice                             | `docs/english/owner-voice.md`, `docs/coordination/voice-notes/`, `docs/english/his-words.md`, `docs/english/owner-grades.md` |
 
 Checks
 

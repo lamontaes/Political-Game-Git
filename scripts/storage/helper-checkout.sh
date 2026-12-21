@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# A helper's copy of the repository holding only what its task needs (owner,
+# A second tree holding only what one comparison needs. A helper makes no copy
+# of its own (AGENTS.md); the name is from when each helper had one (owner,
 # Oct 29: helpers "should immediately delete what they don't need, or even
 # more helpfully, only clone what they do need"). A full copy is about 3.3 GB,
 # two thirds of it images (art, docs, public); this one skips image files

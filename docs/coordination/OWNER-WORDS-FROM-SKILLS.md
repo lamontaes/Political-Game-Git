@@ -92,6 +92,7 @@ This page is a record, not a list of rules in force: newer rulings in `CURRENT-R
 - Nov 8, subagents research while builders build: "have them use subagents to do the research so they continue building" (`skills/researcher`)
 - Nov 9, grading is done by voice notes: "It's all done in the voice notes again look how I did the previous ones" (`skills/words-engine`)
 - Nov 24, research how speech writers work: "you can find speech writers talking about how they write speeches ... There has to be something on GitHub that helps you with this." (`skills/speech-writer`)
+- Nov 11, what gets built first: "prioritize all of the visible changes" (`docs/pool/START-A-BUILDER.md`)
 - Nov 10, a command any tool can pick up: "can you make a general pool command again? ... it needs to be model agnostic ... being able to be picked up by codex, muse, etc. ... and i want it to be session proof." (`docs/pool/START-A-BUILDER.md`)
 - Nov 10, who builds from the pool: "I might not be using Claude for these... they're not all going to be Opus, Sonnet, or Haiku. And I'm not choosing the name." (`docs/pool/START-A-BUILDER.md`)
 
@@ -100,7 +101,11 @@ This page is a record, not a list of rules in force: newer rulings in `CURRENT-R
 The old file quoted these near his name but did not plainly say he typed them.
 
 - Nov 8, no arrows or numbered pages: "No arrows and no '1 of N' pages anywhere" (`skills/crew-coordinator`)
+- Nov 11, second account desks may merge: "Fable B's desks may merge" (`skills/crew-coordinator/references/crew-messages.md`)
 - Nov 17, example of rare party voting rules: "ranked choice in the 80s" (`skills/crew-coordinator/references/crew-messages.md`)
 - Nov 17, history simulated from 1925, real data: "History is pure simulation from 1925, a year at a step, during the loading screen ... Day one is whatever that history produced ... Real data only sets how strongly things move one another." (`skills/day-one-in-motion/references/century-history.md`)
+- Nov 24, Journal looks back from later life: "At the time, I didn't pay much attention." (`skills/journal-writer`)
+- Nov 24, long view in an address: "not a battle won in a day" (`skills/speech-writer`)
+- Nov 8, a Week feels slow: "A Week feels slow" (`skills/speed-work/references/memory.md`)
 - Nov 17, cut everything not recently written: "everything not written in the past couple days" (`skills/words-engine`)
 - Oct 23, use the new dialogue: "put the new dialogue in" (`skills/story-writer/references/his-words.md`)

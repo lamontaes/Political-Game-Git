@@ -36,7 +36,7 @@ merged-at: 2026-11-16T01:05:08.726Z
 
 **Waits on.** Nothing.
 
-**Files.** scripts/tests-load/check.ts (new), tests/guards/test-files-load.test.ts (new), .github/workflows/validate.yml, package.json, .agents/rules/repository-reference.md
+**Files.** scripts/tests-load/check.ts (new), tests/guards/test-files-load.test.ts (new), .github/workflows/validate.yml, package.json, AGENTS.md
 
 **Notes (Fable, Nov 10, a fourth case).** The national economy command (scripts/core2/tooling/m1-02-check.ts) could not load on main after pull request 8231: src/core2/modules/grievance.ts read an event's name from the housing engine while it was half loaded. Fixed in pull request 8246. It was a command, not a test file, so the golden-path commands are now part of this check.
 

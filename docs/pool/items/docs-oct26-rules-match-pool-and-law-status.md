@@ -35,7 +35,7 @@ branch: claude/pool-docs-oct26-rules-match-pool-and-law-status
 
 **Waits on.** Nothing.
 
-**Files.** .agents/rules/smart-and-look-first.md, docs/packages/LAW-LINK.md, scripts/pool/index.ts, scripts/pool/standard.ts
+**Files.** AGENTS.md, docs/packages/LAW-LINK.md, scripts/pool/index.ts, scripts/pool/standard.ts
 
 **Notes.** Sent back 2026-10-26 from PR #6166 (branch claude/festive-gauss-ybtd28, checked dc46edc69a): inaccurate all-open-item Time box CLI claim and obsolete LAW-LINK present-tense counts/ownership; fix on this branch, merge main first. Other rule/ruling changes are preserved; no runtime failure or full gate green claimed.
 
