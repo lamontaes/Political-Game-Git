@@ -64,6 +64,7 @@ import {
   OFFICE_DAY_FEDERAL_MODULE_ID,
   federalParameter,
   federalSeatOf,
+  heldFederal,
   holdFederal,
   releaseFederal,
 } from "./office-day-federal";
@@ -830,8 +831,14 @@ addFederalDayPart((api, personId) => {
 });
 
 /** What a date ahead holds for the president: the morning brief, the request and the address on their days, open posts, and the Senate's votes. */
-addFederalAhead((api, personId, date, first) => {
+addFederalAhead((api, personId, date, from) => {
   if (!isPresident(api, personId)) return [];
+  // An open post waits on the president now. Where it stops them, the stop set
+  // at the close of the first day comes the morning after.
+  const waits =
+    stopsOf(api, personId).nomination && !heldFederal(api).includes(NOMINATIONS)
+      ? addDays(from, 1)
+      : from;
   const year = Number(date.slice(0, 4));
   return [
     ...(isWeekday(date) && !federalHoliday(date)
@@ -851,9 +858,8 @@ addFederalAhead((api, personId, date, first) => {
         kind: "nomination-vote" as const,
         subject: row.postId,
       })),
-    // An open post waits on the president now, so it belongs to the first day alone.
     ...cabinetOf(api)
-      .filter((row) => first && open(row, api.state.date))
+      .filter((row) => date === waits && open(row, api.state.date))
       .map((row) => ({ kind: "nomination" as const, subject: row.postId })),
   ];
 });

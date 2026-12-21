@@ -54,8 +54,8 @@ export interface OfficePlay {
 
 /** The world of a drawn place played as the first person who holds the office; draws until a place has one, naming those passed over. */
 export function playAs(role: OfficeRole, seed: string): OfficePlay {
-  // As the shipped game runs: a stop answered in the middle of a day moves the
-  // player's mood, which the read tracing refuses (pool item
+  // As the shipped game runs: with read tracing on, a day can stop on a work
+  // choice whose reads changed after it was prepared (pool item
   // bench-visits-break-pending-work-choice-under-read-tracing).
   setBookkeeping(false);
   const passed: string[] = [];
@@ -86,7 +86,7 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
       core,
       personId: term.personId!,
       player,
-      where: `${role} of ${place.name} (${place.key}), seed ${place.seed}${passed.length ? `, passed over ${passed.join("; ")}` : ""}`,
+      where: `${role} of ${place.name} (${place.key}), draw ${seed}, world seed ${place.seed}${passed.length ? `, passed over ${passed.join("; ")}` : ""}`,
     };
   }
   throw new Error(`No ${role} in ${passed.join("; ")}`);

@@ -573,7 +573,8 @@ export function stateDay(
     if (sitting && workday) {
       const windowId = `session:${office.stateKey}:${sitting.window.conveneAt}`;
       if (held.floor) {
-        if (held.caucus) add("caucus", windowId, estimated("caucusWeekday"));
+        if (held.caucus && office.party)
+          add("caucus", windowId, estimated("caucusWeekday"));
         add("floor-session", windowId, session(sitting.tag, sitting.url));
         if (held.committee)
           for (const seat of committeesOf(

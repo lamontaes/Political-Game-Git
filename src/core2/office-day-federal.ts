@@ -771,7 +771,7 @@ export function federalDaysAhead(
       ...(chamber && chamberSits(chamber, date).sits
         ? [{ kind: "chamber-session" as const, subject: chamber }]
         : []),
-      ...aheadParts.flatMap((part) => part(api, personId, date, date === from)),
+      ...aheadParts.flatMap((part) => part(api, personId, date, from)),
     ];
     for (const row of rows)
       out.push({ ...row, date, id: `${row.kind}:${row.subject}:${date}` });

@@ -12,7 +12,12 @@ import {
   postsToFill,
   statePostsToFill,
 } from "../core2/modules/executive";
-import { bodyOf, type BillRow } from "../core2/modules/legislature";
+import {
+  bodyOf,
+  memberKey,
+  members,
+  type BillRow,
+} from "../core2/modules/legislature";
 import {
   budgetSeason,
   cabinetOf,
@@ -30,10 +35,14 @@ import {
   stateDaysAhead,
   stateOfficeOf,
   type Duty,
+  type DutyKind,
+  type FederalDuty,
+  type StateDayEntry,
 } from "../core2/modules/office-day";
 import { casesOpenFor, officeById } from "../core2/modules/offices";
 import { lawChain } from "../core2/modules/laws";
 import { ribbonsToCut } from "../core2/budgets-treasury";
+import { outletTelling } from "../core2/modules/press";
 import { partyName } from "../core2/party-sides";
 import { coreAPI } from "../core2/state";
 import type { CoreState } from "../core2/types";
@@ -54,15 +63,22 @@ export interface DutyItem {
   readonly series: string;
 }
 
-const LINES: Readonly<Record<string, string>> = controls.officeDuties.lines;
+/** Every kind the engines can put on the calendar has its label, or the build fails. */
+type LineKey =
+  | DutyKind
+  | "office-hours-with"
+  | "desk"
+  | StateDayEntry["kind"]
+  | "legislative-leaders-unnamed"
+  | FederalDuty["kind"]
+  | "nominations";
+const LINES: Readonly<Record<LineKey, string>> = controls.officeDuties.lines;
 const NAMES_SAID = 3;
 
 /** A duty's label with its facts put in; a missing label or fact is a fault, never a blank on the screen. */
-function say(kind: string, facts: Record<string, string | undefined> = {}) {
-  const line = LINES[kind];
-  if (!line) throw new Error(`No calendar label for the duty ${kind}`);
+function say(kind: LineKey, facts: Record<string, string | undefined> = {}) {
   return capitalized(
-    line.replace(/\{(\w+)\}/g, (_, key: string) => {
+    LINES[kind].replace(/\{(\w+)\}/g, (_, key: string) => {
       const fact = facts[key];
       if (!fact) throw new Error(`The duty ${kind} has no ${key}`);
       return fact;
@@ -101,10 +117,14 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       return say(kind, { place: townName(core) });
     case "interview": {
       const outlet = interviewOutlet(api, personId);
+      const name =
+        outlet &&
+        core.organizations.get(outlet.organizationId as EntityId)?.name;
       return say(kind, {
         outlet:
-          outlet &&
-          core.organizations.get(outlet.organizationId as EntityId)?.name,
+          name && outletTelling(api, outlet.organizationId, name)?.the
+            ? `the ${name}`
+            : name,
       });
     }
     case "meet-department-head": {
@@ -117,7 +137,11 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       });
     }
     case "talk-to-colleague": {
-      const bill = pendingBillsOf(api, personId)[0];
+      const bill = pendingBillsOf(api, personId).find((row) =>
+        members(api, row.bodyOfficeId).some(
+          (term) => memberKey(term) === targetId,
+        ),
+      );
       return say(kind, {
         name: personName(core, targetId),
         bill: bill && spokenDesignation(bill.number, bill.form.kind),
@@ -159,7 +183,7 @@ const townName = (core: CoreState): string =>
 function stateLine(
   core: CoreState,
   personId: string,
-  entry: { readonly kind: string; readonly subject: string },
+  entry: StateDayEntry,
 ): string {
   const api = coreAPI(core);
   const office = stateOfficeOf(api, personId)!;

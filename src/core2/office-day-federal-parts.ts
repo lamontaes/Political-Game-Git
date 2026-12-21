@@ -40,10 +40,10 @@ type AheadPart = (
   api: CoreAPI,
   personId: string,
   date: string,
-  first: boolean,
+  from: string,
 ) => readonly Omit<FederalDuty, "id" | "date">[];
 export const aheadParts: AheadPart[] = [];
-/** A federal part adds what a date ahead holds for its officeholder (the president's duties); `first` is the first day asked. */
+/** A federal part adds what a date ahead holds for its officeholder (the president's duties); `from` is the first day asked. */
 export function addFederalAhead(part: AheadPart): void {
   if (!aheadParts.includes(part)) aheadParts.push(part);
 }

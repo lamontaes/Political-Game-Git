@@ -2155,6 +2155,7 @@ export {
   seatCoveringTown,
   seatPlayerInStateOffice,
   stateDaysAhead,
+  type StateDayEntry,
   stopKindOf,
   waitingEntries,
 } from "../office-day-state";
@@ -2169,6 +2170,7 @@ export {
   type DutyKind,
 } from "../office-day-duties";
 export { jointAddress } from "../office-day-federal-calendar";
+export type { FederalDuty } from "../office-day-federal-parts";
 export {
   BUDGET_REQUEST,
   cabinetOf,
