@@ -2,7 +2,7 @@ Pool item: <id>
 
 Checks (changed files): <eslint, prettier, typecheck, the changed tests, zero-dice, release:check --mode pr, pool --check>, <results>.
 
-<!-- Line 1 must be exactly "Pool item: <id>" with no backticks: the merge flips that item to merged, and a second session's check in the running game makes it done (done-proof, seen-in-game part). Line 3 is the gate line the merger reads. -->
+<!-- Work from the CTO's brief has no pool item: delete line 1 and say what the brief asked for. For a pool item, line 1 must be exactly "Pool item: <id>" with no backticks: the merge flips that item to merged, and a second session's check in the running game makes it done (done-proof, seen-in-game part). Line 3 is the gate line the merger reads. -->
 
 **What changed for the player.** <Plain words: what the owner can now see or do. "Before:" and "After:" where that helps.>
 
