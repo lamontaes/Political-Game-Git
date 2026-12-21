@@ -37,7 +37,7 @@ description: >
 2. Run it on main's current head at the same seed. An untouched test showing green in CI may never have run.
    CI's `unit` job runs only the test files a change touched, so after a data or bank edit run the tests that read it yourself.
 3. Print what the place holds and why each candidate was refused, to tell a thin place from a defect.
-4. Failing every time on a seed is not a race. For a bisect on merge commits, use `--first-parent`, classify on the test runner's own summary, and exit 125 on unrelated errors.
+4. A check that fails only sometimes is run several times, counted and fixed at its cause, never retried until it passes. Failing every time on a seed is not a race. For a bisect on merge commits, use `--first-parent`, classify on the test runner's own summary, and exit 125 on unrelated errors.
 
 A memory kill (exit 137, "Worker exited unexpectedly") is no result. Rerun alone. CI uses node's default heap, so reproduce a CI crash with `env -u NODE_OPTIONS`.
 
@@ -74,6 +74,7 @@ For an engine change, run a year in `buildBenchWorld(seed, gameStartDate(), { tw
 
 ## Setup traps
 
+- Never give vitest or eslint a file list that can be empty, because with no files each runs the whole repository. Print the list first.
 - `npm run typecheck` is the type check. A bare `npx tsc` reads the wrong project and can print nothing. Test files are not typechecked, so search them when you rename or remove a field.
 - `npm run release:check` needs history. If it can't find a commit, run `git fetch --unshallow --filter=blob:none origin main`.
 - `npm run guards` reads tracked files, so stage new ones first. It takes about 11 minutes in one run; `npm run guards -- <id> <id>` runs some, and three groups side by side take about 4.

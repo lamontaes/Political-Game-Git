@@ -20,7 +20,7 @@ description: >
 
 ## Mocks
 
-The approved look is `docs/mocks/2026-11-07-approved/` (`MENU-LOOK.md`, `specs/`, and `base-proto.css` for exact control styles). Before restyling a control, copy its values from there into `:root` names. A screen with no mock follows the same look. Show the mock beside your screenshot.
+The approved look is `docs/mocks/2026-11-07-approved/` (`MENU-LOOK.md`, `specs/`, and `base-proto.css` for exact control styles). Before restyling a control, copy its values from there into `:root` names. A screen with no mock follows the same look. Show the mock beside your screenshot. Before rebuilding a screen, look at three to five of its kind in strategy, simulation and narrative games, for ideas and layout only; the approved look still decides.
 
 ## Words on screens
 
@@ -35,6 +35,7 @@ Read every string on each screen you touched, because the guards catch only some
 
 ## Layout traps
 
+- Nothing on a screen does nothing: a button with no effect, a pop-up that cannot be closed and a heading over an empty panel are defects. There is one way to each screen.
 - A list capped to fit one drawn world scrolls in a bigger one. Fit by layout (columns that flow), and keep any scrolling inside a column, never the whole page. What the player must act on goes where it cannot be pushed off.
 - `position: fixed` does not work inside `#talk` or `#game`, which are transformed.
 - While a meeting, desk, ballot or returns panel is open, the rail and card are hidden.
