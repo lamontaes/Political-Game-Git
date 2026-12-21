@@ -2,7 +2,7 @@
 
 Owner, Oct 15, 2026: "the pool needs to have ALL work so nothing is lost or falls through the cracks, from bug fixes to features, everything, all in one place so I can view everything and every session can just pick something up."
 
-This folder is that place. It replaces the pool lists inside work orders, the "Needs from other sessions" lists in status files, the GitHub Project (sessions cannot write it) and the CTO's memory. If work is not here, it does not exist.
+This folder is that place. It replaces the pool lists inside work orders, the "Needs from other sessions" lists in status files, the GitHub Project (sessions cannot write it) and the CTO's memory. If work is not here, it does not exist, except a job the CTO briefs directly: that needs no item and no claim (CTO, Dec 21).
 
 ## How it works
 
