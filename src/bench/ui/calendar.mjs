@@ -30,6 +30,7 @@ const dayIcon = (kind) =>
 // 1: "color code those things. Like town meetings and stuff. And be able to
 // hide them if you want"); the key above the month names them and hides them.
 const GROUPS = [
+  { key: "duty", kinds: ["duty"] },
   { key: "birthday", kinds: ["birthday", "your-birthday"] },
   { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
   { key: "election", kinds: ["primary", "election"] },
@@ -49,6 +50,22 @@ const hiddenKinds = new Set();
  */
 export const offersJump = ({ selected, date, held }) =>
   selected > date && !held;
+
+/** What is next, in date order; a duty that comes round again (`series`) is named once, on its next day. */
+export function comingUp(items, date) {
+  const named = new Set();
+  return items
+    .filter((item) => item.date >= date)
+    .toSorted(
+      (a, b) => a.date.localeCompare(b.date) || Number(b.own) - Number(a.own),
+    )
+    .filter((item) => {
+      if (!item.series) return true;
+      if (named.has(item.series)) return false;
+      named.add(item.series);
+      return true;
+    });
+}
 
 /** The calendar's node, for the sheet's body. */
 export function calendarScreen({
@@ -72,11 +89,7 @@ export function calendarScreen({
     for (const item of items)
       byDate.set(item.date, [...(byDate.get(item.date) ?? []), item]);
     // Coming up runs in date order; the player's own come first only within one day (N16-48).
-    ahead = items
-      .filter((i) => i.date >= date)
-      .toSorted(
-        (a, b) => a.date.localeCompare(b.date) || Number(b.own) - Number(a.own),
-      );
+    ahead = comingUp(items, date);
   };
   rebuild();
   // A day on the calendar says its year only when it is not this year's.

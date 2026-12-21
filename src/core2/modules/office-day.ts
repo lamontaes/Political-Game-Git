@@ -110,6 +110,7 @@ import { fieldsOf } from "../module-fields";
 import { addDays, makeIsoDate } from "../kernel/dates";
 import { headsLocalExecutive } from "../offices-executives";
 import { allBills, memberChoiceOn } from "./bodies-reads";
+import { putOffToday, type PutOffRow } from "../office-day-duties";
 export { openSuccession } from "./succession";
 
 export const OFFICE_DAY_MODULE_ID = "core2-office-day-v1";
@@ -272,6 +273,14 @@ export const officeHost: OfficeActHost = {
     servingTermsOf(api, personId).map((term) => term.officeId),
   keep: (api, row) => keepAct(api, row),
   prepared: (api, personId, actId) => preparedFor(api, personId, actId),
+  prepare: (api, personId, actId, prepared) =>
+    prepareAct(api, personId, actId, prepared),
+  putOffs: (api, personId) =>
+    table(api, "putOff").query("byPerson", [
+      personId,
+    ]) as unknown as PutOffRow[],
+  keepPutOff: (api, row) =>
+    table(api, "putOff").put(row as unknown as ModuleRow),
   clearPrepared: (api, personId, actId) =>
     table(api, "prepared").remove(`${personId}|${actId}`),
   given: (api, personId, kind, year) => gaveInYear(api, personId, kind, year),
@@ -331,12 +340,16 @@ export const OFFICE_DAY_MODULE: CoreModule = {
       officeJobs: { indexes: { byPerson: { fields: ["personId"] } } },
       world: {},
       prepared: {},
+      /** The last day the player's character let each duty go by, which puts it off (office-day-duties.ts). */
+      putOff: { indexes: { byPerson: { fields: ["personId"] } } },
       /** Words to come to a meeting not yet posted (a friend's ask): merged into it when it is. */
       pledges: {},
     },
   },
   onCalendarWork: officeDayCalendar,
   onAfterDay(api) {
+    const player = playerOf(api);
+    if (player !== undefined) putOffToday(api, officeHost, player);
     for (const module of carriersOf(api.state as CoreState, "onOfficeAfterDay"))
       module.onOfficeAfterDay!(api);
   },
@@ -2120,6 +2133,7 @@ function gaveInYear(
 // Re-exported so other engine families import through this entry, not the file (families guard).
 export {
   controlledPerson,
+  federalDaysAhead,
   heldFederal,
   leaveVoteToCharacter,
   voteOnFloor,
@@ -2136,15 +2150,29 @@ export {
   actOn,
   appointGovernor,
   doEntry,
+  legislativeLeaders,
+  petitionerOf,
   seatCoveringTown,
   seatPlayerInStateOffice,
+  stateDaysAhead,
   stopKindOf,
   waitingEntries,
 } from "../office-day-state";
 export { budgetProposalDue } from "../office-day-acts";
+export {
+  budgetSeason,
+  dutiesAhead,
+  firstOpenDay,
+  interviewOutlet,
+  pendingBillsOf,
+  type Duty,
+  type DutyKind,
+} from "../office-day-duties";
 export { jointAddress } from "../office-day-federal-calendar";
 export {
   BUDGET_REQUEST,
+  cabinetOf,
+  cabinetTitle,
   deliverAddress,
   JOINT_ADDRESS,
   leavePostOpen,
