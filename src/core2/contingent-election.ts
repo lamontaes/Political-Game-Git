@@ -9,7 +9,7 @@
  * vote keeps its parts. A delegation that splits evenly casts no vote.
  */
 import data from "./data/elections/contingent-election.json" with { type: "json" };
-import { caucusSide } from "./party-sides";
+import { partySide } from "./party-sides";
 import { leaderOf } from "./modules/leadership";
 import {
   FEDERAL_HOUSE,
@@ -82,7 +82,7 @@ function memberVote(
 ): MemberVote {
   const id = memberKey(term);
   const official = officialOf(api, id);
-  const side = caucusSide(official?.independent?.caucus ?? term.party);
+  const side = partySide(official?.independent?.caucus ?? term.party);
   const party = PARAMETERS.party.value * (official?.loyalty ?? 1) * side;
   const lean =
     chamber === "house"
@@ -181,7 +181,7 @@ export function contingentElection(
         break;
       }
       if (who === "speaker" && speakerTerm) {
-        presidentSide = caucusSide(speakerTerm.party);
+        presidentSide = partySide(speakerTerm.party);
         acting = "speaker";
         break;
       }

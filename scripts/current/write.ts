@@ -24,7 +24,7 @@ export function currentPage(data: Current): string {
     "",
     'Owner, Nov 11, 2026: "updates all documents so that nothing is pointing at anything old, and have somewhere as like a master updater or something, to where in the future old things aren\'t pointing at all different things at all different times."',
     "",
-    "**The rule.** Whoever replaces or removes something adds its old path to the replaced list below and fixes every pointer to it, in the same pull request. A guard (`tests/guards/current-pointers.test.ts`) fails when a document, rule, skill or code comment names a path that is not in the repository, and when something new appears at the top of the repository with no row here. The skill `current-pointers` says how.",
+    "**The rule.** Whoever replaces or removes something adds its old path to the replaced list below and fixes every pointer to it, in the same pull request. A guard (`tests/guards/current-pointers.test.ts`) fails when a document, rule, skill or code comment names a path that is not in the repository, and when something new appears at the top of the repository with no row here. After adding the row, run `node --import tsx scripts/current/repoint.ts`, fix by hand what it leaves, then write this page again.",
     "",
     "## The current thing, by kind",
     "",

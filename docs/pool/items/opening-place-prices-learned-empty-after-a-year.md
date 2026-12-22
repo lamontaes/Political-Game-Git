@@ -27,7 +27,7 @@ root: day-one-in-motion
 
 **Time box.** 2 hours to find the cause for one Sonnet session at medium effort; the fix is a separate pass.
 
-**Rules.** Day one in motion (`.agents/skills/day-one-in-motion/SKILL.md`): one engine per mechanic; no dice; one rule, all 56 places; replace, never layer.
+**Rules.** Day one in motion (`.agents/skills/day-one-in-motion/SKILL.md` (removed)): one engine per mechanic; no dice; one rule, all 56 places; replace, never layer.
 
 **Done when.** A second session, not the builder, builds a world with `warmUpDays: OPENING_WARMUP_DAYS` at a drawn place and seed it names and sees `place-prices.learned` with rows at creation, by record id.
 

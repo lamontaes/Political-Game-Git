@@ -164,6 +164,9 @@ const ORDERABLE: Readonly<Record<string, string>> = {
     "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
 };
 
+/** Every order a governor can issue, by its key. */
+export const GOVERNOR_ORDERS: readonly string[] = Object.keys(ORDERABLE);
+
 /** The policy question an executive order answers, by the order's key (for a screen to name it). */
 export const orderQuestionOf = (order: string): string | undefined =>
   ORDERABLE[order];
@@ -767,6 +770,16 @@ export function headCandidates(
   }).reasons;
 }
 
+/** The first five reasons, and the nominee's own when it ranked below them. */
+function keptReasons(
+  reasons: readonly NominationReasons[],
+  nomineeId: string,
+): NominationReasons[] {
+  const kept = reasons.slice(0, 5);
+  const nominee = reasons.find((r) => r.candidateId === nomineeId);
+  return nominee && !kept.includes(nominee) ? [...kept, nominee] : kept;
+}
+
 /**
  * Fill one town post: the appointer's choice among the town's adults (or the
  * player's own choice, when the player is the appointer), confirmed by the
@@ -809,7 +822,10 @@ function fillTownPost(
     identity: null,
     appointedBy: appointer ? memberKey(appointer) : spec.appointedBy,
     confirmation: appointment.confirmation,
-    reasons: appointment.reasons.slice(0, 5),
+    // The first five the appointer weighed, and the one who holds the post
+    // where the council turned down the five before them: the record always
+    // says why its holder was chosen.
+    reasons: keptReasons(appointment.reasons, appointment.nomineeId),
     since: date,
   };
   table(api, "appointments").put(row as unknown as ModuleRow);

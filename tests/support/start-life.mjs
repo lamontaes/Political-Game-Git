@@ -1,4 +1,4 @@
-/* global console, document, fetch, requestAnimationFrame, URL, URLSearchParams */
+/* global console, document, fetch, process, requestAnimationFrame, URL, URLSearchParams */
 // The one way a browser check starts a life (play-browser-checks-open-on-the-address).
 // A new life opens on the President's address (#6568), one talk with Continue,
 // then the talk after it. A check that clicks into the room before the talk is
@@ -183,6 +183,49 @@ export async function toReplies(page) {
     );
   }
   throw new Error(`The talk offered no reply in ${MAX_STEPS} steps.`);
+}
+
+/**
+ * Starts a new life, through the bench's API, on a seed whose town has a race
+ * the player can file for within `maxWeeks`: a contest already listed, or the
+ * next filing opening before then. A place with none (Palo Seco, Puerto Rico,
+ * has no town seats and its next race is the territory's in 2028) is named
+ * and passed over for another drawn seed. SEED pins the first seed. Returns
+ * the seed the life started on.
+ */
+export async function newLifeWithARace(
+  page,
+  base,
+  person,
+  { tries = 6, maxWeeks = 104, date = "2026-10-12" } = {},
+) {
+  const passed = [];
+  for (let n = 0; n < tries; n += 1) {
+    const seed =
+      (n === 0 && process.env.SEED) ||
+      (await (await page.request.get(`${base}/api/seed`)).json()).seed;
+    const life = await (
+      await page.request.post(
+        `${base}/api/newlife?${new URLSearchParams({ seed, date, person })}`,
+        { timeout: 300000 },
+      )
+    ).json();
+    const gov = await (await page.request.get(`${base}/api/government`)).json();
+    const reach = new Date(
+      Date.parse(`${gov.date}T00:00:00Z`) + maxWeeks * 7 * 86400000,
+    )
+      .toISOString()
+      .slice(0, 10);
+    const opens = gov.nextFiling?.filingOpens ?? null;
+    if ((gov.contests ?? []).length || (opens && opens <= reach)) {
+      if (passed.length) console.log(`Passed over ${passed.join("; ")}`);
+      return seed;
+    }
+    passed.push(
+      `${life.placeName ?? "a place"} (seed ${seed}): no race to file for by ${reach}, next filing opens ${opens ?? "never"}`,
+    );
+  }
+  throw new Error(`No drawn town had a race to file for: ${passed.join("; ")}`);
 }
 
 /**

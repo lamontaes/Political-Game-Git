@@ -7,9 +7,10 @@
  * to the town either buys (by the renters' rule, with its share of its
  * group's account and, when the household it was drawn like owns, that
  * home's value less its loan) or rents a home like that household's, and
- * every dollar balances. A place where February brought no newcomer, or none
- * bought, none rented, or none brought a sold home's money has not staged the
- * case and is named and passed over.
+ * every dollar balances. A town with no home for sale puts one owner's home
+ * on the market first, as a household moving away would. A place where
+ * February brought no newcomer, or none bought, none rented, or none brought
+ * a sold home's money has not staged the case and is named and passed over.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -23,6 +24,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { weighCountedBuyers } from "../../../src/core2/modules/housing";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { coreAPI } from "../../../src/core2/state";
+import { sellHome, stockOf } from "../../../src/core2/housing-writes";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 // Most of the 56 places' localities are small towns, where one February
@@ -54,8 +56,44 @@ function playPlace(draw: number): string | null {
   const waiting = rt.newcomers
     .map((row) => ({ ...row, h: rt.store.liveHousehold(row.householdId) }))
     .filter((row) => row.h?.placeId === town && row.h.tenure === "other");
-  const detail = `${drawn.name} (${PLACE}), world ${core.seed}, ${core.date}: ${waiting.length} newcomers to the town`;
+  let detail = `${drawn.name} (${PLACE}), world ${core.seed}, ${core.date}: ${waiting.length} newcomers to the town`;
   if (!waiting.length) return `${detail}: none`;
+  // A small town can open with nothing for sale: no builder's new house yet
+  // and no owner who has died or moved away, so a newcomer that would buy
+  // finds no home and rents. Where the town has none for sale, one owner's
+  // home goes on the market as a household moving away puts it (the
+  // cheapest, so a newcomer can afford it), and the review has a home to sell.
+  const stock = stockOf(api, town);
+  const forSale =
+    (stock?.newHomesForSale ?? 0) +
+    (stock?.listings ?? []).reduce((n, l) => n + l.homes, 0);
+  if (stock && forSale < 1) {
+    const owned = (
+      homes.rows() as unknown as {
+        householdId: string;
+        tenure: string;
+        valueMinor?: number;
+      }[]
+    )
+      .filter(
+        (row) =>
+          row.tenure === "own" &&
+          rt.store.liveHousehold(row.householdId)?.placeId === town,
+      )
+      .sort(
+        (x, y) =>
+          (x.valueMinor ?? 0) - (y.valueMinor ?? 0) ||
+          x.householdId.localeCompare(y.householdId),
+      )[0];
+    const seller = owned && rt.store.liveHousehold(owned.householdId);
+    if (seller) {
+      sellHome(api, seller.id, "moves.counted-departure", undefined, {
+        placeId: town,
+        weight: rt.store.weightOf(seller),
+      });
+      detail += ` (nothing for sale; ${seller.id}'s home put on the market)`;
+    }
+  }
   for (const row of waiting)
     expect(homes.get(`dwelling:${row.householdId}`), detail).toBeUndefined();
   const likeOwns = new Map(

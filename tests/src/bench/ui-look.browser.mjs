@@ -1,4 +1,4 @@
-/* global process, console, document, URL, Image */
+/* global process, console, document, window, requestAnimationFrame, MutationObserver, URL, Image */
 // The menu look guard (owner, Nov 23: "a box around boxes for announce and sim ... find out
 // why it keeps happening, and explicitly forbid it. Make it turn main red" and "none of
 // these scrollers, especially when there's ample dead space in these menus"), in a real
@@ -117,6 +117,53 @@ const open = async () => {
     await browser.newContext({ viewport: { width: 1440, height: 900 } })
   ).newPage();
   fresh.setDefaultTimeout(120000);
+  // UI_LOOK_SEED replays a draw that failed (CTO, Dec 11, on #10534): the new game asks the
+  // bench for a fresh seed, and this answers with the given one instead.
+  if (process.env.UI_LOOK_SEED)
+    await fresh.route("**/api/seed", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        json: { ...(await response.json()), seed: process.env.UI_LOOK_SEED },
+      });
+    });
+  // Every change to a pager's, a running-text page's or the sheet's height, in order, with the
+  // animation frame it came in: when a line is cut, the log says whether a pager was fitted after
+  // the page was cut back to its last whole line (CTO, Dec 10, on #10534).
+  await fresh.addInitScript(() => {
+    const log = (window.__heightLog = []);
+    let frame = 0;
+    const tick = () => {
+      frame += 1;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    const kindOf = (node) =>
+      node.id === "sheet"
+        ? "sheet"
+        : node.classList?.contains("roster-page")
+          ? "page"
+          : node.classList?.contains("pager")
+            ? "pager"
+            : null;
+    new MutationObserver((changes) => {
+      for (const change of changes) {
+        const kind = kindOf(change.target);
+        if (!kind) continue;
+        log.push({
+          frame,
+          kind,
+          maxHeight: change.target.style.maxHeight || "",
+          minHeight: change.target.style.minHeight || "",
+        });
+        if (log.length > 400) log.splice(0, log.length - 400);
+      }
+    }).observe(document, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style"],
+    });
+  });
   fresh.on("pageerror", (e) =>
     errors.push(
       `after ${menus.at(-1) ?? "start"}: ${e.message} (${String(e.stack)
@@ -144,24 +191,39 @@ const tally = (kind, menu, key, count = 1) => {
 
 /**
  * The share of the pixels behind a title that fall under 3:1 against the title's letters (large
- * text, WCAG AA): the title's own text is hidden, its box photographed as drawn (the picture and
- * its scrim), and each pixel is set against the letters' color.
+ * text, WCAG AA): the title's text is hidden, its box photographed as drawn (the picture and
+ * its scrim), and each pixel is set against the letters' color. A word inside the title with a
+ * color of its own (a term the glossary underlines) is hidden with the rest: left showing, its
+ * letters and its line were measured as the background (Childress, Texas, seed f6d9af7f).
  */
 async function titleShare(row, on = page) {
   const mark = `[data-ui-look-title="${row.mark}"]`;
   await on.evaluate((m) => {
     const node = document.querySelector(m);
-    node.dataset.uiLookStyle = node.getAttribute("style") ?? "";
-    node.style.setProperty("color", "transparent", "important");
-    node.style.setProperty("text-shadow", "none", "important");
+    for (const part of [node, ...node.querySelectorAll("*")]) {
+      part.dataset.uiLookStyle = part.getAttribute("style") ?? "";
+      part.style.setProperty("transition", "none", "important");
+      part.style.setProperty("color", "transparent", "important");
+      part.style.setProperty("text-shadow", "none", "important");
+      // The title's own border is part of the page behind the letters; a linked word's is its underline.
+      if (part !== node)
+        part.style.setProperty("border-color", "transparent", "important");
+      part.style.setProperty(
+        "text-decoration-color",
+        "transparent",
+        "important",
+      );
+    }
   }, mark);
   const png = await on.screenshot({
     clip: { x: row.x, y: row.y, width: row.width, height: row.height },
   });
   await on.evaluate((m) => {
     const node = document.querySelector(m);
-    node.setAttribute("style", node.dataset.uiLookStyle);
-    delete node.dataset.uiLookStyle;
+    for (const part of [node, ...node.querySelectorAll("*")]) {
+      part.setAttribute("style", part.dataset.uiLookStyle);
+      delete part.dataset.uiLookStyle;
+    }
   }, mark);
   return on.evaluate(
     async ({ b64, color }) => {
@@ -205,7 +267,7 @@ async function selfTest() {
   const picture = (fill) =>
     `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Crect width='300' height='60' fill='%23${fill}'/%3E%3C/svg%3E`;
   const own = await (
-    await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    await browser.newContext({ viewport: { width: 1440, height: 1200 } })
   ).newPage();
   await own.setContent(`<body style="margin:0;font:16px/1.4 sans-serif">
 <section id="bad">
@@ -213,12 +275,14 @@ async function selfTest() {
   <p>Filed June 21, 2026</p><p>Jun 21, 2026 filing opens</p><p>HB 2</p><p>HB 2 in the House</p>
   <h2 style="width:140px;font-size:28px;line-height:1.1">A long headline that wraps</h2>
   <div style="position:relative;width:300px;height:60px"><img src="${picture("f2efe6")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title</h2></div>
+  <div style="position:relative;width:300px;height:60px"><img src="${picture("f2efe6")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title with <button style="all:unset;color:#d6bd84;border-bottom:1px solid #d6bd84">a linked word</button></h2></div>
 </section>
 <section id="ok">
   <div style="height:60px;overflow:auto"><p style="margin:0;height:30px">one line</p><p style="margin:0;height:30px">second line</p></div>
   <p>Filed June 21, 2026</p><p>Filing closes June 22, 2026</p><p>HB 2</p><p>HB 3 in the House</p>
   <h2 style="width:140px;font-size:28px;line-height:1.4">A long headline that wraps</h2>
   <div style="position:relative;width:300px;height:60px"><img src="${picture("1c1a17")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title</h2></div>
+  <div style="position:relative;width:300px;height:60px"><img src="${picture("1c1a17")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title with <button style="all:unset;color:#d6bd84;border-bottom:1px solid #d6bd84">a linked word</button></h2></div>
 </section>
 <section id="short" style="max-height:300px;height:200px;overflow:hidden">
   <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
@@ -282,8 +346,8 @@ async function selfTest() {
   );
   assert.equal(bad.leading, 1, "the planted tight headline is not found");
   assert.ok(
-    bad.title.length === 1 && bad.title[0] > TITLE_SHARE,
-    `the planted title on a light picture is not found (${bad.title})`,
+    bad.title.length === 2 && bad.title.every((share) => share > TITLE_SHARE),
+    `a planted title on a light picture, plain or with a linked word, is not found (${bad.title})`,
   );
   assert.deepEqual(
     { clipped: ok.clipped, repeated: ok.repeated, leading: ok.leading },
@@ -291,8 +355,8 @@ async function selfTest() {
     "a plain twin fails a rule",
   );
   assert.ok(
-    ok.title.length === 1 && ok.title[0] <= TITLE_SHARE,
-    `a title on a dark picture fails (${ok.title})`,
+    ok.title.length === 2 && ok.title.every((share) => share <= TITLE_SHARE),
+    `a title on a dark picture, plain or with a linked word, fails (${ok.title})`,
   );
   const tries = [
     await tryOpen(
@@ -366,6 +430,20 @@ async function scan(menu) {
     for (const row of await page.evaluate(scanClipped, selector)) {
       tally("clipped", where, "a line of text is cut at a box's edge");
       (cutBy[where] ??= new Set()).add(row.selector);
+      const heights = await page.evaluate(() => window.__heightLog ?? []);
+      const lastPage = heights.findLastIndex((row) => row.kind === "page");
+      const after =
+        lastPage < 0
+          ? []
+          : heights.slice(lastPage + 1).filter((row) => row.kind !== "page");
+      console.log(
+        `cut ${where} by ${row.selector}: "${row.detail?.text}" line ${row.detail?.lineTop} to ${row.detail?.lineBottom}, box ${row.detail?.boxTop} to ${row.detail?.boxBottom} (max-height ${row.detail?.boxMaxHeight}); ` +
+          `${after.length ? `fitted after the page's last cut: ${after.map((h) => `${h.kind} frame ${h.frame} max ${h.maxHeight || "none"} min ${h.minHeight || "none"}`).join(", ")}` : "nothing fitted after the page's last cut"}; ` +
+          `last height changes: ${heights
+            .slice(-12)
+            .map((h) => `${h.kind}@${h.frame}:${h.maxHeight || "-"}`)
+            .join(" ")}`,
+      );
     }
     for (const row of await page.evaluate(scanRepeated, selector))
       tally("repeated", where, `${row.kind} shown in two or more places`);
@@ -468,7 +546,7 @@ try {
   await page.context().close();
   page = await open();
 
-  const life = await startLife(page, { fresh: true });
+  const life = await startLife(page, { url: `${base}/play`, fresh: true });
   console.log("Seed:", life.seed, "Place:", life.placeName);
   await throughTalk();
   const rings = await page

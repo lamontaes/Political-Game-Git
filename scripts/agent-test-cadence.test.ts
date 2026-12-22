@@ -99,14 +99,4 @@ describe("EFFICIENCY18 cursor discovery wiring", () => {
     expect(rule).not.toContain("Game Constitution");
     expect(rule).toContain(".agents/skills/");
   });
-
-  it("documents task and model routing in operational guidance", () => {
-    const ops = readFileSync(
-      join(REPO_ROOT, ".agents", "rules", "political-game-operations.md"),
-      "utf8",
-    );
-    expect(ops).toContain("Composer 2.5 Standard");
-    expect(ops).toContain("Grok");
-    expect(ops).toContain("agent:test-cadence");
-  });
 });

@@ -1,0 +1,42 @@
+{
+  "id": "families-and-prosecutors-argue-over-the-age-for-juvenile-court",
+  "kind": "voice",
+  "summary": "Supporters of raising the age for juvenile court say a seventeen-year-old who can't vote is still tried as an adult, that an adult record follows a young person onto every job application, that juvenile court brings in the family, the school and counseling, and that adult jails send teenagers out worse; opponents say people hurt by a carjacking or a break-in want the teenager to answer for it, that serious crimes belong in adult court, that courts and probation offices were given the cases without the money, and that teenagers learn a car theft brings little more than a court date.",
+  "realLife": "Michigan's 2019 law (Michigan Public, Oct 31, 2019) was argued over services, records that follow young people, and counties' cost of new staff. New York lawmakers weighed changes after police and prosecutors called the law consequence-free while others pointed to unpaid county costs (Spectrum News, Nov 19, 2025). North Carolina moved serious felonies by teenagers back to adult court over objections from former juvenile judges (ABC11, Jun 5, 2024). Louisiana returned seventeen-year-olds to adult court after carjackings, while reporting found most were charged with non-violent offenses (Louisiana Illuminator, Oct 3, 2024). Georgia's House advanced keeping first-time seventeen-year-olds in juvenile court with serious crimes left in adult court (GPB, Mar 10, 2023). Vermont delayed extending its law to nineteen-year-olds over readiness and accountability (VTDigger, Feb 28, 2025).",
+  "sources": [
+    "Michigan Public, \"Gov. Whitmer signs bills raising age of Michigan's juvenile offenders\" (Oct 31, 2019)",
+    "Spectrum News, \"N.Y. lawmakers discussing calls to change Raise the Age law\" (Nov 19, 2025)",
+    "ABC11 (WTVD), \"State lawmakers pass bill aimed at trying more teens in adult court; now headed to governor\" (Jun 5, 2024)",
+    "Louisiana Illuminator, \"Louisiana law sweeps 17-year-olds arrested for lesser crimes into adult court\" (Oct 3, 2024)",
+    "GPB, \"17-year-old suspects tried as juveniles? It could be a reality in Georgia after House advances bill\" (Mar 10, 2023)",
+    "VTDigger, \"With key committee vote, Vermont's 'Raise the Age' law looks destined for another delay\" (Feb 28, 2025)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against raising the age for juvenile court, in a State of the State, an inaugural or a stump speech; where the higher age is already the law, the stand is to keep it or roll it back.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.raise-juvenile-court-age"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the people hurt by a teenager's serious crime want to see that teenager answer for it in adult court.",
+      "pulledBy": "stance-against on raise-juvenile-court-age",
+      "writesBack": "Voters weigh accountability for serious crimes against a young person's second chance."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that one mistake at seventeen shouldn't follow someone onto every job application.",
+      "pulledBy": "stance-for on raise-juvenile-court-age",
+      "writesBack": "Voters weigh what an adult record costs a young person for life."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.raise-juvenile-court-age"
+  ]
+}

@@ -6,7 +6,7 @@
       "path": "AGENTS.md"
     },
     {
-      "kind": "The standing rules' own pages",
+      "kind": "Two longer rule pages: workspaces on the owner's Mac, and what a pool item says",
       "path": ".agents/rules"
     },
     {
@@ -14,8 +14,12 @@
       "path": ".agents/skills"
     },
     {
-      "kind": "The skills' mirror for Claude",
+      "kind": "The skills as Claude loads them, written by scripts/skill-ops/copy-skills.mjs",
       "path": ".claude/skills"
+    },
+    {
+      "kind": "The owner's rulings in force, on one page",
+      "path": "docs/coordination/CURRENT-RULINGS.md"
     },
     {
       "kind": "The owner's rulings, the only rulings log",
@@ -196,6 +200,14 @@
     {
       "kind": "This file's readable form",
       "path": "docs/CURRENT.md"
+    },
+    {
+      "kind": "Where everything the owner said about words is kept",
+      "path": "docs/english/his-words.md"
+    },
+    {
+      "kind": "The owner's verdicts on lines he heard played",
+      "path": "docs/english/owner-grades.md"
     }
   ],
   "topLevel": [
@@ -636,13 +648,13 @@
     },
     {
       "old": ".agents/skills/standing-rules-self-check",
-      "now": ".agents/skills/done-proof (section 9, the standing rules one line each)",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-16",
       "why": "Most of it repeated AGENTS.md's standing rules; its eight lines and the Account lead's two moved word for word into done-proof, which runs at the same moment, before a pull request opens."
     },
     {
       "old": ".claude/skills/standing-rules-self-check",
-      "now": ".claude/skills/done-proof (section 9, the standing rules one line each)",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-16",
       "why": "The mirror of the skill above, removed with it."
     },
@@ -654,325 +666,325 @@
     },
     {
       "old": ".agents/skills/train-gate",
-      "now": ".agents/skills/merger/references/train-gate.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the merger skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/train-gate",
-      "now": ".claude/skills/merger/references/train-gate.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/checker",
-      "now": ".agents/skills/merger/references/checker.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the merger skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/checker",
-      "now": ".claude/skills/merger/references/checker.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/merge-trains",
-      "now": ".agents/skills/merger/references/merge-trains.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the merger skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/merge-trains",
-      "now": ".claude/skills/merger/references/merge-trains.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/pr-fixer",
-      "now": ".agents/skills/merger/references/pr-fixer.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the merger skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/pr-fixer",
-      "now": ".claude/skills/merger/references/pr-fixer.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/generated-file-merges",
-      "now": ".agents/skills/merger/references/generated-file-merges.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the merger skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/generated-file-merges",
-      "now": ".claude/skills/merger/references/generated-file-merges.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/merge-audit",
-      "now": ".agents/skills/merger/references/merge-audit.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the merger skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/merge-audit",
-      "now": ".claude/skills/merger/references/merge-audit.md",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/pinned-tests",
-      "now": ".agents/skills/drawn-place-tests/references/pinned-tests.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the drawn-place-tests skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/pinned-tests",
-      "now": ".claude/skills/drawn-place-tests/references/pinned-tests.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/relationship-checks",
-      "now": ".agents/skills/drawn-place-tests/references/relationship-checks.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the drawn-place-tests skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/relationship-checks",
-      "now": ".claude/skills/drawn-place-tests/references/relationship-checks.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/labor-market-proof",
-      "now": ".agents/skills/done-proof/references/labor-market-proof.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the played-world-proof skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/labor-market-proof",
-      "now": ".claude/skills/done-proof/references/labor-market-proof.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/trace-audit",
-      "now": ".agents/skills/wiring-audit/references/trace-audit.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the wiring-audit skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/trace-audit",
-      "now": ".claude/skills/wiring-audit/references/trace-audit.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/scene-first-report",
-      "now": ".agents/skills/scene-standard/references/scene-first-report.md",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the scene-standard skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/scene-first-report",
-      "now": ".claude/skills/scene-standard/references/scene-first-report.md",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/speech-planner",
-      "now": ".agents/skills/words-engine/references/speech-planner.md",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the words-engine skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/speech-planner",
-      "now": ".claude/skills/words-engine/references/speech-planner.md",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/term-read",
-      "now": ".agents/skills/words-engine/references/term-read.md",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the words-engine skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/term-read",
-      "now": ".claude/skills/words-engine/references/term-read.md",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/owners-words-to-threads",
-      "now": ".agents/skills/crew-coordinator/references/owners-words-to-threads.md",
+      "now": "removed; nothing replaces it",
       "when": "2026-11-17",
       "why": "Merged into the crew-messages skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/owners-words-to-threads",
-      "now": ".claude/skills/crew-coordinator/references/owners-words-to-threads.md",
+      "now": "removed; nothing replaces it",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/heavy-runs",
-      "now": ".agents/skills/speed-work/references/heavy-runs.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the speed-work skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/heavy-runs",
-      "now": ".claude/skills/speed-work/references/heavy-runs.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/cadence-and-summaries",
-      "now": ".agents/skills/speed-work/references/cadence-and-summaries.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the speed-work skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/cadence-and-summaries",
-      "now": ".claude/skills/speed-work/references/cadence-and-summaries.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/century-history",
-      "now": ".agents/skills/day-one-in-motion/references/century-history.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the day-one-in-motion skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/century-history",
-      "now": ".claude/skills/day-one-in-motion/references/century-history.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/legislation-screens",
-      "now": ".agents/skills/screen-to-mock/references/legislation-screens.md",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the screen-to-mock skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/legislation-screens",
-      "now": ".claude/skills/screen-to-mock/references/legislation-screens.md",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/lead-session",
-      "now": ".agents/skills/crew-coordinator/references/lead-session.md",
+      "now": "removed; nothing replaces it",
       "when": "2026-11-17",
       "why": "Merged into the crew-coordinator skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/lead-session",
-      "now": ".claude/skills/crew-coordinator/references/lead-session.md",
+      "now": "removed; nothing replaces it",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/slim-down",
-      "now": ".agents/skills/remove-a-stopgap/references/slim-down.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the remove-a-stopgap skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/slim-down",
-      "now": ".claude/skills/remove-a-stopgap/references/slim-down.md",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/file-a-pool-item",
-      "now": ".agents/skills/pool-notes/references/file-a-pool-item.md",
+      "now": "docs/pool/README.md (see it for the short form)",
       "when": "2026-11-17",
       "why": "Merged into the pool-notes skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/file-a-pool-item",
-      "now": ".claude/skills/pool-notes/references/file-a-pool-item.md",
+      "now": "docs/pool/README.md (see it for the short form)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/people-pack",
-      "now": ".agents/skills/room-spots/references/people-pack.md",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the room-spots skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/people-pack",
-      "now": ".claude/skills/room-spots/references/people-pack.md",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/skill-lessons",
-      "now": ".agents/skills/done-proof/references/skill-lessons.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the done-proof skill when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body and references moved word for word into that file."
     },
     {
       "old": ".claude/skills/skill-lessons",
-      "now": ".claude/skills/done-proof/references/skill-lessons.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/play-walks",
-      "now": ".agents/skills/verify/references/play-walks.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the verify skill, which drives the running game from a script, when the CTO capped the skills (owner, Nov 16: \"Let's go ahead\"); its body moved word for word."
     },
     {
       "old": ".claude/skills/play-walks",
-      "now": ".claude/skills/verify/references/play-walks.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/crew-messages",
-      "now": ".agents/skills/crew-coordinator/references/crew-messages.md",
+      "now": "removed; nothing replaces it",
       "when": "2026-11-17",
       "why": "Merged into the crew-coordinator skill when the CTO capped the skills at about 40 (CTO, Nov 17, 13:28Z and 21:28Z on #9747); its body and references moved word for word into crew-coordinator/references/."
     },
     {
       "old": ".claude/skills/crew-messages",
-      "now": ".claude/skills/crew-coordinator/references/crew-messages.md",
+      "now": "removed; nothing replaces it",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/seen-in-game",
-      "now": ".agents/skills/done-proof/references/seen-in-game.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the done-proof skill when the CTO capped the skills at about 40 (CTO, Nov 17, 13:28Z and 21:28Z on #9747); its body and references moved word for word into done-proof/references/."
     },
     {
       "old": ".claude/skills/seen-in-game",
-      "now": ".claude/skills/done-proof/references/seen-in-game.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
     {
       "old": ".agents/skills/played-world-proof",
-      "now": ".agents/skills/done-proof/references/played-world-proof.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "Merged into the done-proof skill when the CTO capped the skills at about 40 (CTO, Nov 17, 13:28Z and 21:28Z on #9747); its body and references moved word for word into done-proof/references/."
     },
     {
       "old": ".claude/skills/played-world-proof",
-      "now": ".claude/skills/done-proof/references/played-world-proof.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
       "when": "2026-11-17",
       "why": "The mirror of the row above, removed with it."
     },
@@ -4649,6 +4661,42 @@
       "why": "The news-roll-call and news-roll-call-headline outline kinds had no reader: nothing in the game asks the planner for either, so their lines in outline-news.json and these gate inputs were deleted. Owner, Dec 7: \"Kill everything the game doesn't use\"."
     },
     {
+      "old": "data/research/offices/federal-executive-2026.json",
+      "now": "src/core2/electorate-century.ts: the president's and vice president's party is the century's 2024 winner",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "data/research/offices/legislature-party-counts-2026.json",
+      "now": "src/core2/electorate-century.ts for every Congress and legislative party; data/research/offices/seats-and-ballots.json for district member counts, party-label ballots and state party names (structure only)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "data/research/offices/statewide-executive-parties-2026.json",
+      "now": "src/core2/electorate-century.ts for each statewide officer's party; data/research/offices/seats-and-ballots.json (partisanExecutives) for which offices are elected on party ballots",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "data/research/offices/unrecorded-holder-parties-2026.json",
+      "now": "src/core2/electorate-century.ts seats every holder on a party ballot; data/research/offices/seats-and-ballots.json says which chambers and offices carry no party labels, whose holders sit with no party",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "src/core2/offices-holder-parties.ts",
+      "now": "src/core2/offices-state.ts partisanBallot, reading data/research/offices/seats-and-ballots.json (which offices carry no party labels); every other holder's party is the century's (src/core2/electorate-century.ts)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
+      "old": "scripts/research/export-legislature-party-counts.py",
+      "now": "removed; nothing replaces it (the real roster it exported is deleted; party counts come from src/core2/electorate-century.ts)",
+      "when": "2026-12-09",
+      "why": "Owner, Dec 6: no real figures in the game; every party and holder comes from the world's own history from 1925. Real data is deleted, not gated."
+    },
+    {
       "old": "data/research/outcome-web/place-outcome-bases-2024.json",
       "now": "src/core2/school-outcomes.ts, src/core2/death-cause.ts and src/core2/public-safety.ts: the school, police, arrest and youth firearm rates open at what each engine's own records make",
       "when": "2026-12-09",
@@ -4791,6 +4839,726 @@
       "now": "removed; nothing replaces it",
       "when": "2026-12-09",
       "why": "Removed or moved before its pointers were fixed; main's pointer guard went red in nine areas at once, and the over-count was marked removed (current-pointers skill, red on main in many areas)."
+    },
+    {
+      "old": "data/research/money/treasury-opening-cash.json",
+      "now": "src/core2/modules/budgets.ts",
+      "when": "2026-12-10",
+      "why": "Each treasury now opens holding what its own monthly close keeps (openTreasury), from the world's opening budget and payroll, not copied fund balances."
+    },
+    {
+      "old": "tests/src/bench/savings-estimate.browser.mjs",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-10",
+      "why": "Budgets no longer marks Savings as an estimate: day one's cash is what the treasury's own close keeps, made by the world."
+    },
+    {
+      "old": "data/research/core/acs-2023-b05002-born-in-state.json",
+      "now": "src/core2/town-century.ts (bornOtherStateShare) read by src/core2/person-birthplace.ts",
+      "when": "2026-12-11",
+      "why": "No real figures in play (owner, Dec 7): where a resident was born comes from the world's own century of moves from 1925, not the survey's shares."
+    },
+    {
+      "old": "data/research/local-government/council-meeting-intervals.json",
+      "now": "src/core2/office-day-calendar.ts meetingIntervalDays: a body meets more often as the people it serves grow, on one curve (office-day parameters meetingsPerYearAtTenThousand and meetingsPopulationElasticity)",
+      "when": "2026-12-10",
+      "why": "Owner, Dec 7: no real figures in the game. The band medians were real statistics; the curve keeps only how strongly population moves meetings."
+    },
+    {
+      "old": "data/research/money/place-population-acs-2024.json",
+      "now": "countyCentury in src/core2/town-century.ts (a municipio's people are its towns' century, each by the share of its land there); placeCountyGeoids for which municipio a place lies in",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the ACS 2020-2024 place counts and their exporter are deleted (CTO, Dec 11 12:09 AM on #10703)."
+    },
+    {
+      "old": "scripts/research/export-acs-place-population.py",
+      "now": "countyCentury in src/core2/town-century.ts (a municipio's people are its towns' century, each by the share of its land there); placeCountyGeoids for which municipio a place lies in",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the ACS 2020-2024 place counts and their exporter are deleted (CTO, Dec 11 12:09 AM on #10703)."
+    },
+    {
+      "old": "data/research/federal/defense-contracts-by-state-fy2024.json",
+      "now": "defenseBoostPct in src/core2/gov-measures.ts reads the country tier's own defense dollars and output for each state",
+      "when": "2026-12-11",
+      "why": "No real figures in the game (owner, Dec 7): the real fiscal 2024 contracts and output by state are deleted."
+    },
+    {
+      "old": ".agents/skills/ask-why",
+      "now": "the simulation skill (finding a cause) and the civic-reports skill (reporting one)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/ask-why",
+      "now": "the simulation skill (finding a cause) and the civic-reports skill (reporting one)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/asset-scene-admission",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/asset-scene-admission",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/civic-prose",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/civic-prose",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/crew-coordinator",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "It ran a crew of standing lanes. That crew is paused and sessions now work from a brief."
+    },
+    {
+      "old": ".claude/skills/crew-coordinator",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "It ran a crew of standing lanes. That crew is paused and sessions now work from a brief."
+    },
+    {
+      "old": ".agents/skills/cto",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/cto",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/current-pointers",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/current-pointers",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/day-one-in-motion",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/day-one-in-motion",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/dev-tester",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/dev-tester",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/done-proof",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/done-proof",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/drawn-place-tests",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/drawn-place-tests",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/gap-trace",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/gap-trace",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/governing-measurement",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/governing-measurement",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/helper-checkout",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/helper-checkout",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/journal-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/journal-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/lives",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/lives",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/look-first",
+      "now": "AGENTS.md (see it for the short form)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/look-first",
+      "now": "AGENTS.md (see it for the short form)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/merger",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/merger",
+      "now": "the merging skill (.agents/skills/merging/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/money-economy",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/money-economy",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/nation",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/nation",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/news-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/news-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/play-first",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "One lane's procedure for one list. AGENTS.md holds the way of working."
+    },
+    {
+      "old": ".claude/skills/play-first",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "One lane's procedure for one list. AGENTS.md holds the way of working."
+    },
+    {
+      "old": ".agents/skills/player-screen-text",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/player-screen-text",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/pool-notes",
+      "now": "docs/pool/README.md (see it for the short form)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/pool-notes",
+      "now": "docs/pool/README.md (see it for the short form)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/pre-grade",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/pre-grade",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/press-desk-reach",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/press-desk-reach",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/promises",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/promises",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/red-main",
+      "now": "the merging and verify skills",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/red-main",
+      "now": "the merging and verify skills",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/remove-a-stopgap",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/remove-a-stopgap",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/researcher",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/researcher",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/room-spots",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/room-spots",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/scene-pictures",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/scene-pictures",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/scene-producers",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/scene-producers",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/scene-standard",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/scene-standard",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/scenes-from-life",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/scenes-from-life",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/screen-to-mock",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/screen-to-mock",
+      "now": "the screens skill (.agents/skills/screens/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/session-start",
+      "now": "AGENTS.md (see it for the short form)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/session-start",
+      "now": "AGENTS.md (see it for the short form)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/speech-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/speech-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/speed-work",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/speed-work",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/story-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/story-writer",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/trusted-review-pass",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "How to trust bulk review by helpers. The one line still used is in the story skill."
+    },
+    {
+      "old": ".claude/skills/trusted-review-pass",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "How to trust bulk review by helpers. The one line still used is in the story skill."
+    },
+    {
+      "old": ".agents/skills/wiring-audit",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/wiring-audit",
+      "now": "the simulation skill (.agents/skills/simulation/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/words-engine",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/words-engine",
+      "now": "the story skill (.agents/skills/story/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/skills/words-stamp-read",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "A second session's stamp on each words pull request. The CTO reads and merges."
+    },
+    {
+      "old": ".claude/skills/words-stamp-read",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "A second session's stamp on each words pull request. The CTO reads and merges."
+    },
+    {
+      "old": ".agents/skills/verify/references/play-walks.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/skills/verify/references/play-walks.md",
+      "now": "the verify skill (.agents/skills/verify/SKILL.md)",
+      "when": "2026-12-21",
+      "why": "Forty-five skills became six short ones, so a session can read what it is told to (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/rules/cadence-and-summaries.md",
+      "now": "docs/design/daily-register.md and the simulation skill",
+      "when": "2026-12-21",
+      "why": "Claude never loads .agents/rules, so what every session needs is in AGENTS.md (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/rules/how-we-talk.md",
+      "now": "AGENTS.md, How to work",
+      "when": "2026-12-21",
+      "why": "It ran a crew thread that is paused. A session now works from its brief and asks in its pull request."
+    },
+    {
+      "old": ".agents/rules/political-game-operations.md",
+      "now": "AGENTS.md",
+      "when": "2026-12-21",
+      "why": "Claude never loads .agents/rules, so what every session needs is in AGENTS.md (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/rules/repository-reference.md",
+      "now": "AGENTS.md (commands) and the screens skill (art)",
+      "when": "2026-12-21",
+      "why": "Claude never loads .agents/rules, so what every session needs is in AGENTS.md (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/rules/scene-pictures.md",
+      "now": "the screens skill",
+      "when": "2026-12-21",
+      "why": "Claude never loads .agents/rules, so what every session needs is in AGENTS.md (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/rules/smart-and-look-first.md",
+      "now": "AGENTS.md and docs/pool/README.md",
+      "when": "2026-12-21",
+      "why": "Claude never loads .agents/rules, so what every session needs is in AGENTS.md (CTO, Dec 21)."
+    },
+    {
+      "old": ".agents/rules/standing-skills",
+      "now": "AGENTS.md, Rules for the code, and the simulation and verify skills",
+      "when": "2026-12-21",
+      "why": "Claude never loads .agents/rules, so what every session needs is in AGENTS.md (CTO, Dec 21)."
+    },
+    {
+      "old": ".claude/agents/civic-prose-writer.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "It served the civic-prose skill, which the story skill replaces."
+    },
+    {
+      "old": ".claude/agents/civic-prose-grounding-reviewer.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "It served the civic-prose skill, which the story skill replaces."
+    },
+    {
+      "old": ".claude/agents/civic-prose-terminology-reviewer.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "It served the civic-prose skill, which the story skill replaces."
+    },
+    {
+      "old": ".claude/agents/repo-fact-extractor.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "Nothing named it but its own file and history."
+    },
+    {
+      "old": ".codex/agents",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "Copies of the three civic-prose agents."
+    },
+    {
+      "old": "scripts/prose-eval/README.md",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/cli.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/cli.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/lib.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/lib.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/probes.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/grounding.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/grounding.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/portability.test.ts",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": "scripts/prose-eval/fixtures",
+      "now": "removed; nothing replaces it",
+      "when": "2026-12-21",
+      "why": "The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests."
+    },
+    {
+      "old": ".agents/workflows",
+      "now": "AGENTS.md",
+      "when": "2026-12-21",
+      "why": "Its steps are the guide's own; it sent readers to a rule file that is gone."
+    },
+    {
+      "old": "docs/coordination/OWNER-WORDS-FROM-SKILLS.md",
+      "now": "docs/coordination/OWNER-DECISIONS.md",
+      "when": "2026-12-21",
+      "why": "The CTO moved the owner's words into the log, at its end, each at its own date."
+    },
+    {
+      "old": "docs/coordination/wave-dec1/check-in.md",
+      "now": "AGENTS.md",
+      "when": "2026-12-21",
+      "why": "It told the paused Dec 1 crew to follow it over the guide. No session works that way now."
     }
   ]
 }

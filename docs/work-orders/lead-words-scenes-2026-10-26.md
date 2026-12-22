@@ -2,7 +2,7 @@
 
 Current as of 2026-10-26, 20:00 UTC (words-and-scenes lead, from the CTO's dispatch after the owner's Oct 26 playtest: "the biggest problem [is] words and scenes")
 
-The lead owns the story director (`src/director`), the English engine (`src/english`, `data/english`) and the scene path in `src/bench` (story, talk box, toasts). It follows `AGENTS.md`, `.agents/rules/smart-and-look-first.md`, the skills `lead-session`, `words-engine`, `scene-standard`, `player-screen-text` and `screen-to-mock`, and the Oct 26 rulings at the top of `docs/coordination/OWNER-DECISIONS.md`. Status goes in the channel (`docs/coordination/LEADS-2026-10-24.md`, `## Words and scenes`) every two hours.
+The lead owns the story director (`src/director`), the English engine (`src/english`, `data/english`) and the scene path in `src/bench` (story, talk box, toasts). It follows `AGENTS.md`, `.agents/rules/smart-and-look-first.md` (removed), the skills `lead-session`, `words-engine`, `scene-standard`, `player-screen-text` and `screen-to-mock`, and the Oct 26 rulings at the top of `docs/coordination/OWNER-DECISIONS.md`. Status goes in the channel (`docs/coordination/LEADS-2026-10-24.md`, `## Words and scenes`) every two hours.
 
 **Model and helpers.** The lead runs on Opus. At most two Sonnet helpers, each on its own branch with its own paths, read-only unless its brief says otherwise; the lead reads every diff before it reaches a PR. Default: none. Helper A may take the second half of deliverable 1 (#6100, #6112, #6156, #6136, #6146) once the first five are with a merger; helper B may do read-only research for deliverables 5 and 6 (real speeches and election-night coverage, notes only). Neither starts without its own brief written into this file.
 

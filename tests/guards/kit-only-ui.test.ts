@@ -7,7 +7,7 @@ import baseline from "./kit-only-ui-baseline.json";
 /**
  * Every piece of UI comes from the UI kit, nothing invented (owner: "Every
  * single piece of UI, not just the menu, needs to come from the UI kit.
- * Every single piece, nothing invented"; screen-to-mock skill). The kit lives
+ * Every single piece, nothing invented"; screens skill). The kit lives
  * in src/bench/ui/. A file anywhere else under src/bench that builds markup
  * itself (calls `el(` or `createElement(`, sets `innerHTML` to markup, calls
  * `insertAdjacentHTML`, or writes an HTML tag in a template literal) is

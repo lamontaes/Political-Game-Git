@@ -7,7 +7,7 @@
  * names it and its seed.
  */
 import { describe, expect, it } from "vitest";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { partySide } from "../../../src/core2/appointments";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -17,6 +17,7 @@ import {
   setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import {
+  choosesPresident,
   legislativePlace,
   statePlaces,
   worldRoster,
@@ -26,19 +27,45 @@ import {
   OFFICES_MODULE_ID,
   type TermRow,
 } from "../../../src/core2/modules/offices";
+import { partisanBallot } from "../../../src/core2/offices-state";
 import { coreAPI } from "../../../src/core2/state";
-import legislatureParties from "../../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
+import seatsAndBallots from "../../../data/research/offices/seats-and-ballots.json" with { type: "json" };
 
 const RUN = `history-legislatures:${Date.now()}`;
 
-const PUBLISHED = (
-  legislatureParties as unknown as {
+/** Each place's chambers as the structure gives them: party ballot or not, and members by district. */
+const CHAMBERS = (
+  seatsAndBallots as unknown as {
     places: Record<
       string,
-      Record<string, { parties?: Record<string, number> } | undefined>
+      {
+        chambers?: Record<
+          string,
+          { partisanBallot: boolean; districtSeats: Record<string, number> }
+        >;
+      }
     >;
   }
 ).places;
+
+/** The offices engine's kind for a roster chamber. */
+const KIND: Readonly<Record<string, string>> = {
+  upper: "legislature-upper",
+  lower: "legislature-lower",
+  legislature: "legislature-unicameral",
+};
+
+/** Every chamber of every place, keyed `<state>:<chamber>`, with whether it runs on a party ballot. */
+function everyChamber(): Map<string, boolean> {
+  const out = new Map<string, boolean>();
+  for (const [stateKey, place] of Object.entries(CHAMBERS))
+    for (const chamber of Object.keys(place.chambers ?? {}))
+      out.set(
+        `${stateKey}:${chamber}`,
+        partisanBallot(stateKey, KIND[chamber]!),
+      );
+  return out;
+}
 
 /** Each state's chambers by Republican and Democratic seats after the century. */
 function chambersOf(seed: string): Map<string, string> {
@@ -61,10 +88,18 @@ describe("the century elects day one's state legislatures", () => {
     for (let i = 0; worlds < 3 && i < 12; i += 1) {
       const place = drawPlace(`${RUN}:${i}`, "history-legislatures");
       const where = `${place.name} (${place.key}), world seed ${place.seed}`;
-      const world = buildBenchWorld(place.seed, gameStartDate(), {
-        twoLevel: true,
-        placeKey: place.key,
-      });
+      // A town whose adults all live in group quarters has no one to play: a new game passes over it.
+      let world: ReturnType<typeof buildBenchWorld>;
+      try {
+        world = buildBenchWorld(place.seed, gameStartDate(), {
+          twoLevel: true,
+          placeKey: place.key,
+        });
+      } catch (error) {
+        if (!(error instanceof NoPlayerHereError)) throw error;
+        passed.push(`${where}: no one to play (every adult in group quarters)`);
+        continue;
+      }
       const century = centuryOf(place.seed, gameStartDate());
       const legislatures = centuryLegislatures(place.seed, gameStartDate());
       const mine = [...legislatures.values()].filter((seat) => !seat.hidden);
@@ -179,26 +214,32 @@ describe("the century elects day one's state legislatures", () => {
         .map((key) => `${key} ${ca.get(key)} and ${cb.get(key)}`)
         .join("; ")}`,
     ).toBeGreaterThan(outside.length);
-    // A chamber most of whose published members belong to no national side is not counted.
-    for (const key of ca.keys()) {
-      const [stateKey, chamber] = key.split(":") as [string, string];
-      const parties = PUBLISHED[stateKey]?.[chamber]?.parties ?? {};
-      const all = Object.values(parties).reduce((sum, n) => sum + n, 0);
-      const sided = Object.entries(parties)
-        .filter(([party]) => partySide(party) !== 0)
-        .reduce((sum, [, n]) => sum + n, 0);
-      expect(
-        sided * 2,
-        `${where}: ${key}, published ${JSON.stringify(parties)}`,
-      ).toBeGreaterThan(all);
-    }
+    // The century elects exactly the chambers on a party ballot (seats-and-ballots.json), and no
+    // chamber elected without party labels.
+    const chambers = everyChamber();
+    for (const key of ca.keys())
+      expect(chambers.get(key), `${where}: ${key} is on a party ballot`).toBe(
+        true,
+      );
+    for (const [key, partisan] of chambers)
+      expect(ca.has(key), `${where}: ${key} counted`).toBe(partisan);
   }, 120_000);
   it("counts the territories' partisan chambers from their own delegate's place, at drawn worlds", () => {
-    // Guam's, the Virgin Islands' and the Northern Marianas' Senate are elected on the national
-    // sides; American Samoa's Fono (no party labels) and the Northern Marianas' House (mostly
-    // independents) keep what play reads.
-    const counted = ["US-GU:legislature", "US-VI:legislature", "US-MP:upper"];
-    const kept = ["US-AS:upper", "US-AS:lower", "US-MP:lower"];
+    // A place with no presidential vote (a territory) has its chambers on a party ballot elected
+    // through the century, every member of every district (seats-and-ballots.json); a chamber
+    // elected without party labels keeps none.
+    const chambers = everyChamber();
+    const territory = (key: string) => !choosesPresident(key.split(":")[0]!);
+    const counted = [...chambers]
+      .filter(([key, partisan]) => partisan && territory(key))
+      .map(([key]) => key);
+    const kept = [...chambers]
+      .filter(([key, partisan]) => !partisan && territory(key))
+      .map(([key]) => key);
+    expect(
+      counted.length,
+      "the territories' party-ballot chambers",
+    ).toBeGreaterThan(0);
     const days: string[] = [];
     const named: string[] = [];
     for (let i = 0; i < 2; i += 1) {
@@ -220,14 +261,12 @@ describe("the century elects day one's state legislatures", () => {
           string,
           string,
         ];
-        const members = PUBLISHED[stateKey]?.[rosterChamber]?.parties ?? {};
-        const published = Object.values(members).reduce((a, b) => a + b, 0);
-        expect(
-          published,
-          `${where}: ${chamber}'s published members`,
-        ).toBeGreaterThan(0);
+        const members = Object.values(
+          CHAMBERS[stateKey]?.chambers?.[rosterChamber]?.districtSeats ?? {},
+        ).reduce((a, b) => a + b, 0);
+        expect(members, `${where}: ${chamber}'s members`).toBeGreaterThan(0);
         expect(of(chamber).length, `${where}: ${chamber}'s seats`).toBe(
-          published,
+          members,
         );
         // Each seat is raced through the century, not held from 1925.
         for (const seat of of(chamber))

@@ -51,6 +51,40 @@ export function advanceToFilingOpen(core: CoreState): string {
   return core.date;
 }
 
+/**
+ * Play the world to the next day a filing window opens after today, whether or
+ * not one is open now: a place whose open window holds nothing a test needs
+ * (a state race that runs for months) waits for the next one rather than a day
+ * at a time. A window opening after `notAfter` is not waited for (a large
+ * place's next one can be years off, and each year of it costs minutes).
+ * Returns the day reached; today where no window opens in time.
+ */
+export function advanceToNextFilingOpen(
+  core: CoreState,
+  notAfter?: string,
+): string {
+  const today = core.date;
+  const next = (
+    coreAPI(core)
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("contests")
+      .rows() as unknown as {
+      filingOpens: string | null;
+      filingDeadline: string;
+    }[]
+  )
+    .filter(
+      (c) =>
+        c.filingOpens !== null &&
+        c.filingOpens > today &&
+        c.filingDeadline >= today,
+    )
+    .map((c) => c.filingOpens!)
+    .sort()[0];
+  if (next && !(notAfter && next > notAfter)) waitUntil(core, next);
+  return core.date;
+}
+
 /** Play the world to the day a race's filing opens, if that is later. */
 export function advanceToRaceFiling(core: CoreState, race: ContestRow): void {
   if (race.filingOpens && race.filingOpens > core.date)

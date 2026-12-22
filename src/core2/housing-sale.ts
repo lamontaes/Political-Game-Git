@@ -37,7 +37,7 @@ export interface HomeSale {
   readonly homesLeft: number;
   /** Who the buyer pays: the household (its first member) or the estate (the decedent); for a counted household, the town's outside market, which passes the money on that day. */
   readonly payeeId: string;
-  /** A counted household's surplus goes to its group's account (the counted dead's heirs); none, it leaves town with the household. */
+  /** Where the surplus goes: a counted household's to its group's account (the counted dead's heirs), and a named household that moved away's to the outside account its cash went to; none, it stays with the payee. */
   readonly surplusAccountId?: string;
   /** The home's value when last valued and the place's price level then: its value today by the one value rule (housing-price-level.ts `homeValueToday`). */
   readonly homeValueMinor: number;
@@ -144,7 +144,7 @@ export function closeSale(
       ...(last ? { monthsLeft: 0, soldAt: c.date } : {}),
     } as unknown as ModuleRow);
   }
-  // The rest is the seller's: it stays with the household or the estate; a counted household's goes to its group, or leaves town with it.
+  // The rest is the seller's: it stays with the household or the estate; a counted household's goes to its group, or leaves town with it, and so does a household's that moved away.
   const surplus =
     remaining > 0 && sale.surplusAccountId
       ? api.accounts().transfer({
@@ -152,7 +152,10 @@ export function closeSale(
           from: api.accounts().main(sale.payeeId),
           to: sale.surplusAccountId,
           amountMinor: remaining,
-          reasonKey: "residents.counted-estate.home-surplus",
+          reasonKey:
+            sale.reasonKey === "moves.departure"
+              ? "moves.departure.home-surplus"
+              : "residents.counted-estate.home-surplus",
           source,
         }).paidMinor
       : Math.max(0, remaining);

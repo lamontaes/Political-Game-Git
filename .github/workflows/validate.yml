@@ -314,7 +314,12 @@ jobs:
           # The baseline is compared with main's, so main's history is needed.
           fetch-depth: 0
           filter: blob:none
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # The steps below come from main's workflow, so they run on what main becomes: the
+          # pull request merged into its base (GitHub's merge commit), as the guards do. On the
+          # branch's own head, a browser step main added after the branch was cut ran the
+          # branch's older files and turned every older pull request red (CTO, Dec 10 11:54 PM,
+          # on #10703: journal-news-no-repeat not found, volunteer-shift's old dev-setup).
+          ref: ${{ github.sha }}
 
       - name: Use Node 22
         uses: actions/setup-node@v7
@@ -353,6 +358,36 @@ jobs:
           UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
         run: npm run ui-look
 
+      # The campaign asks and the Journal in a played life, each on a seed it draws (CTO, Dec 11,
+      # on #10534): everyone asked is heard, each yes is named before the count, and the
+      # Journal and papers say nothing twice. Each saves its screens to the ui-look pictures.
+      - name: Ask for endorsements in a played race
+        if: always()
+        timeout-minutes: 8
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$UI_LOOK_SHOTS"
+          node tests/src/bench/endorsement-meeting.browser.mjs "$UI_LOOK_SHOTS"
+
+      - name: Ask for volunteers in a played race
+        if: always()
+        timeout-minutes: 8
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$UI_LOOK_SHOTS"
+          node tests/src/bench/volunteer-shift.browser.mjs "$UI_LOOK_SHOTS"
+
+      - name: Read the Journal and the papers once each
+        if: always()
+        timeout-minutes: 8
+        env:
+          SHOT_DIR: ${{ runner.temp }}/ui-look-shots
+        run: |
+          mkdir -p "$SHOT_DIR"
+          node tests/src/bench/journal-news-no-repeat.browser.mjs
+
       # Pictures only: Your office from a seat, which a new game's player never holds. It asserts
       # nothing, and a stop here never fails the job.
       - name: Picture Your office from a seat
@@ -370,6 +405,46 @@ jobs:
           name: ui-look-shots
           path: ${{ runner.temp }}/ui-look-shots
           retention-days: 7
+          if-no-files-found: ignore
+
+  # The played path (M0-14): file, campaign, have the votes counted and get a bill
+  # voted on, in a place drawn from all 56 by this commit. It ran only on main's
+  # hourly run, as a goal that never turned anything red; now every pull request that
+  # touches the game plays it, beside the other jobs, and validate requires it.
+  played-path:
+    name: played-path
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    # The slowest place on the slowest machine measured: 47 minutes of play and 5.4 of
+    # setup (scripts/core2-guard/policies.json, jobSpecBudgetReason). The runner stops
+    # first, so it can say how far the path got.
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # What main becomes: the pull request merged into its base, as the guards judge.
+          ref: ${{ github.sha }}
+
+      - name: Use Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install deterministic dependencies
+        run: npm ci
+
+      - name: Play the path to a counted election and a voted bill
+        run: node --import tsx tests/golden-path/runner.mjs --job played-path --output "$RUNNER_TEMP/played-path.json"
+
+      - name: Upload how far it got
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: played-path
+          path: ${{ runner.temp }}/played-path.json
           if-no-files-found: ignore
 
   # Every test file and golden-path command must still load (npm run tests:load).
@@ -406,6 +481,7 @@ jobs:
       - unit
       - typecheck
       - ui-look
+      - played-path
       - tests-load
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -429,6 +505,13 @@ jobs:
             echo "A menu draws a box in a box or scrolls with free space (npm run ui-look)."
             exit 1
           fi
+          played_path='${{ needs.played-path.result }}'
+          echo "played-path=$played_path"
+          docs_only='${{ needs.scope.outputs.docs_only }}'
+          if [[ "$played_path" != "success" && ! ( "$docs_only" == "true" && "$played_path" == "skipped" ) ]]; then
+            echo "The played path stopped before a counted election or a voted bill, or ran out of time: the played-path job says which."
+            exit 1
+          fi
           tests_load='${{ needs.tests-load.result }}'
           echo "tests-load=$tests_load"
           if [[ "$tests_load" == "failure" || "$tests_load" == "cancelled" ]]; then
@@ -437,7 +520,6 @@ jobs:
           fi
           typecheck='${{ needs.typecheck.result }}'
           echo "typecheck=$typecheck"
-          docs_only='${{ needs.scope.outputs.docs_only }}'
           if [[ "$docs_only" == "true" && "$unit" == "skipped" ]]; then unit=success; fi
           if [[ "$docs_only" == "true" && "$typecheck" == "skipped" ]]; then typecheck=success; fi
           if [[ "$repository" != "success" || "$guards" != "success" || "$unit" != "success" || "$typecheck" != "success" ]]; then

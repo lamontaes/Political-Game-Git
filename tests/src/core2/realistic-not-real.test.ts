@@ -95,6 +95,7 @@ import {
 } from "../../../src/core2/modules/campaigns";
 import { schoolsAttended } from "../../../src/core2/past";
 import { NEWS_MODULE_ID } from "../../../src/core2/modules/news";
+import { townOutlet } from "../../../src/core2/modules/press";
 import {
   publishedSupportShare,
   supportShare,
@@ -108,7 +109,6 @@ import {
 } from "../../../src/core2/electorate-places";
 import { contestedStates2024 } from "../../../src/core2/officials-president";
 import { worldRoster } from "../../../src/core2/modules/elections";
-import partyCountsData from "../../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
 import type { CoreState } from "../../../src/core2/types";
 
 /** Audit rows still copied, by the pool item that fixes each. */
@@ -794,7 +794,16 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
     const racesA = races(a),
       racesB = races(b);
     const shared = [...racesA.keys()].filter((id) => racesB.has(id));
-    expect(shared.length, `${where} row 44: past races`).toBeGreaterThan(0);
+    // The town's paper is the only place a past race is printed, so a town
+    // with no paper of its own (a news desert, only the national outlets)
+    // holds no past race to check.
+    const papered = [a, b].every((core) => townOutlet(coreAPI(core)) !== null);
+    if (papered)
+      expect(shared.length, `${where} row 44: past races`).toBeGreaterThan(0);
+    else
+      process.stdout.write(
+        `${where} row 44: no town paper in both worlds, so no past race was printed\n`,
+      );
     const large = shared.filter(
       (id) => racesA.get(id)! >= 1000 && racesB.get(id)! >= 1000,
     );
@@ -938,21 +947,18 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
           ),
         ),
       ].join(";");
-    const published = seats(
-      partyCountsData as unknown as ReturnType<typeof worldRoster>,
-    );
+    // No published roster is kept (owner, Dec 7: "Delete real tables, don't gate them"): each
+    // world's holders are its own century's, and two worlds' differ.
     const worldA = seats(worldRoster(a.seed)),
       worldB = seats(worldRoster(b.seed));
-    expect(worldA, `${where} row 45`).not.toBe(published);
     expect(worldA, `${where} row 45`).not.toBe(worldB);
     // The played world's own members of Congress carry its holders: every
     // official the officials engine seats in the House or Senate (the town's
     // state through the offices engine's terms, every other state from the
-    // roster) is of the party the world roster holds, and some seat changed
-    // hands from the published roster.
+    // roster) is of the party the world roster holds, and some seat is held
+    // by another party in the other world.
     const world = worldRoster(a.seed).congress;
-    const real = (partyCountsData as unknown as ReturnType<typeof worldRoster>)
-      .congress;
+    const other = worldRoster(b.seed).congress;
     const holderIn = (
       congress: ReturnType<typeof worldRoster>["congress"],
       seatId: string,
@@ -987,13 +993,13 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       );
       if (
         partyName(held ?? null) !==
-        partyName(holderIn(real, row.seatId) ?? null)
+        partyName(holderIn(other, row.seatId) ?? null)
       )
         moved.push(`${row.seatId} ${partyName(held ?? null)}`);
     }
     expect(
       moved.length,
-      `${where} row 45: seats that changed hands`,
+      `${where} row 45: seats held by another party in the other world`,
     ).toBeGreaterThan(0);
     const changed = (left: string, right: string) => {
       const l = left.split(";"),
@@ -1001,7 +1007,7 @@ describe(`no fixed statistic opens on its published value (${where})`, () => {
       return l.filter((x, i) => x !== r[i]).length;
     };
     process.stdout.write(
-      `ROSTER ${where}: ${members.length} members of Congress, ${moved.length} seats changed hands (${moved.slice(0, 3).join(", ")}); ${changed(worldA, published)} chambers and seats differ from the published roster in one world, ${changed(worldB, published)} in the other\n`,
+      `ROSTER ${where}: ${members.length} members of Congress, ${moved.length} seats held by another party in the other world (${moved.slice(0, 3).join(", ")}); ${changed(worldA, worldB)} chambers and seats differ between the two worlds\n`,
     );
   });
 

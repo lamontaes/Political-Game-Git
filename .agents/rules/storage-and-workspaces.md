@@ -1,6 +1,6 @@
 # Workspaces and storage (full rules)
 
-AGENTS.md keeps the short version; this is the full rule.
+For sessions on the owner's Mac. A cloud session sets the override in `AGENTS.md` and skips this page.
 
 On 2026-09-19 more than 100 GB of project copies had accumulated on the owner's Mac, and a manual cleanup removed the repository every worktree shared. `scripts/storage/` exists so that does not recur. It is a script, not an operating-system quota.
 
@@ -14,6 +14,6 @@ On 2026-09-19 more than 100 GB of project copies had accumulated on the owner's 
 
 ## Branches and takeovers
 
-- **One writer per branch.** Don't push to a branch another session is working on. Claiming a sent-back pool item transfers its branch to you (`merger` (pr-fixer part)).
-- **Takeover:** treat the previous session's workspace as read-only. Salvage dirty work as an inspectable patch plus reviewed untracked files. Never clean, reset or stash another agent's tree.
-- **Publishing:** plain fast-forward pushes only; never force-push, rebase or amend a pushed branch. Fetch and re-check the remote head right before pushing. If the remote branch moved unexpectedly, stop rather than overwrite it.
+- One writer per branch. A sent-back pool item's branch passes to whoever claims the item.
+- Taking over: treat the last session's folder as read-only and carry its unfinished work out as a patch. Never clean, reset or stash another session's tree.
+- Push fast-forward only. Fetch and read the remote head first; if it moved, stop and look.

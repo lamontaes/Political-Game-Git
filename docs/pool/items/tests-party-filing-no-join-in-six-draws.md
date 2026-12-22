@@ -5,10 +5,10 @@ area: elections
 kind: bug
 priority: 2
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11709
 blocked-on:
 source: added with npm run pool -- add
 after:
@@ -19,6 +19,7 @@ root: none
 checked: fable 2026-11-10
 claimed-at:
 branch: claude/pool-tests-party-filing-no-join-in-six-draws
+merged-at: 2026-12-12T07:10:26.785Z
 ---
 
 **What.** tests/src/core2/party-filing.test.ts fails on clean main with GOLDEN_PATH_SEED=pet-run-1 after its six draws, because in none of the played years did anyone join a party as an act. The places it passed over were Monomoscoy Island, Massachusetts; Deepstep, Georgia; Carter, Oklahoma; McCalla, Alabama; Lehr, North Dakota; and Bethany, Oregon. Before the vacant-seat special race fix, the same seed stopped earlier with "No national party on side 0", which hid this red. The join act may have become rarer since the test was written on Oct 27, or the test's window may be too short.

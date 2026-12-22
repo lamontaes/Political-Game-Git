@@ -1,14 +1,14 @@
 /**
  * Where the town's grown residents were born: one birthplace record each,
- * drawn from their state's American Community Survey shares (table B05002),
- * held to their family, and read by the moves pass and the card.
+ * drawn from where their state's people were born as the world's own century
+ * left them (town-century.ts), held to their family, and read by the moves
+ * pass and the card.
  *
  * Pinned at Edgar, Wisconsin (5522550), seed edgar-petition-1: the town's
  * opening, then each resident's whole past opened. Measured at about 40
  * seconds; the limit is twice that, because building the town is the cost.
  */
 import { expect, it } from "vitest";
-import bornTable from "../../../data/research/core/acs-2023-b05002-born-in-state.json" with { type: "json" };
 import { knownCard } from "../../../src/bench/card";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -21,6 +21,7 @@ import {
 import {
   BIRTHPLACE_FACT,
   BORN_ABROAD,
+  bornInStateShare,
 } from "../../../src/core2/person-birthplace";
 import { preStartHistory } from "../../../src/core2/pre-start";
 import type { PersonId } from "../../../src/core2/types";
@@ -112,13 +113,15 @@ it(`${where}: grown residents are born where their state's people were, and the 
     }
   }
   const n = grown.length;
-  const share = (
-    bornTable as { places: Record<string, { bornWhereTheyLiveShare: number }> }
-  ).places.WI!.bornWhereTheyLiveShare;
-  // Within three binomial spreads of the survey's share born in the state.
+  const share = bornInStateShare({
+    seed: SEED,
+    placeKey: core.placeMetadata.placeKey,
+    usps: "WI",
+  });
+  // Within three binomial spreads of the world's own share born in the state.
   const spread = 3 * Math.sqrt((share * (1 - share)) / n);
   process.stdout.write(
-    `${where}: ${n} grown residents, ${inState} born in Wisconsin (survey ${share}), ${n - inState - abroad} in another state or territory, ${abroad} abroad; ${broughtByIt} brought by a move that reads it; ${toldElsewhere} cards name the other-state town; ${withinAfter} moves within the town after arriving.\n`,
+    `${where}: ${n} grown residents, ${inState} born in Wisconsin (world ${share.toFixed(3)}), ${n - inState - abroad} in another state or territory, ${abroad} abroad; ${broughtByIt} brought by a move that reads it; ${toldElsewhere} cards name the other-state town; ${withinAfter} moves within the town after arriving.\n`,
   );
   expect(n).toBeGreaterThan(100);
   expect(Math.abs(inState / n - share), where).toBeLessThan(spread);

@@ -5,10 +5,10 @@ area: laws
 kind: bug
 priority: 1
 size: S
-status: open
+status: in-pr
 standard: 2
-claimed-by:
-pr:
+claimed-by: claude/dev-mode-ordinance-card
+pr: #11681
 after:
 blocked-on:
 lead: laws
