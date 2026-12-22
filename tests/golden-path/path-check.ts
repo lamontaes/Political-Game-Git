@@ -467,20 +467,23 @@ function stand(enterable: Enterable): {
   // and pays circulators, as the campaign screen offers.
   const api = coreAPI(w.core);
   const filingNow = () => filingOf(api, filing.id)!;
-  while (
-    petitionCirculating(api, filing.id) &&
-    petitionOf(api, filing.id)!.signed < signaturesToGather(api, filing.id)
-  ) {
-    for (let evening = 0; evening < 3; evening++) {
-      if (!petitionCirculating(api, filing.id)) break;
+  // It is minded to the last day: a signer who leaves the roll is struck by the
+  // clerk, and the campaign's target rises by one for each (Watertown,
+  // Massachusetts: 20 of 20 held in August, 19 good in October).
+  while (petitionCirculating(api, filing.id)) {
+    const due = petitionOf(api, filing.id)!.due;
+    const short = () =>
+      petitionCirculating(api, filing.id) &&
+      petitionOf(api, filing.id)!.signed < signaturesToGather(api, filing.id);
+    const gathering = short();
+    for (let evening = 0; evening < 3 && short(); evening++)
       // A petition is out and its candidate can't knock on a door: nobody
       // could gather the names, so the check fails here.
       if (!go("canvass"))
         throw new Error(
-          `The petition for ${enterable.contest.title} is out until ${petitionOf(api, filing.id)!.due} and on ${w.core.date} no door can be knocked.`,
+          `The petition for ${enterable.contest.title} is out until ${due} and on ${w.core.date} no door can be knocked.`,
         );
-    }
-    if (petitionView(api, filing.id)?.outside) {
+    if (gathering && petitionView(api, filing.id)?.outside) {
       go("raise-money");
       go("donor-meeting");
       const free = freeMinor(campaignFor(api, filing.id));
@@ -491,9 +494,12 @@ function stand(enterable: Enterable): {
           amountMinor: free,
         });
     }
-    const due = petitionOf(api, filing.id)!.due;
-    const next = addDays(makeIsoDate(w.core.date), 4);
-    liveUntil(next <= due ? next : addDays(makeIsoDate(due), 1));
+    if (w.core.date >= due) {
+      liveUntil(addDays(makeIsoDate(due), 1));
+      break;
+    }
+    const next = addDays(makeIsoDate(w.core.date), gathering ? 4 : 7);
+    liveUntil(next <= due ? next : makeIsoDate(due));
   }
   const petition = petitionOf(api, filing.id);
   if (petition) {
