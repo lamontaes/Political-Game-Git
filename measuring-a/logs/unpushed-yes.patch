@@ -1,0 +1,598 @@
+diff --git a/src/core2/data/stopgaps/gov.json b/src/core2/data/stopgaps/gov.json
+index 0f361a505c..50b8d787f6 100644
+--- a/src/core2/data/stopgaps/gov.json
++++ b/src/core2/data/stopgaps/gov.json
+@@ -1720,7 +1720,7 @@
+     "kind": "partial-model",
+     "file": "src/core2/modules/campaigns.ts",
+     "line": 1,
+-    "whatItFakes": "A world candidate reads where their race stands as if every yes still held were told to them: the word (one a race) of everyone they know in town who has been in touch with them since that word was first given, and the word of every resident still in town, full or counted, who named a candidate at their latest answer at the candidate's own campaign's doors (the doors row's told field; a volunteer's door counts as the candidate's own), each counted as said to them, over everyone those people are. Nobody keeps their word to themselves, tells the candidate only some of the time, or tells them anything but whom they gave it to; a yes taken back, or given to a rival since, is known to the candidate at once. Where a race fills several seats and a resident has given a word for more than one of them, a door tells only one (the asking candidate's, where they hold it), and only words for the seat the candidate filed for are read.",
++    "whatItFakes": "A world candidate reads where their race stands as if every yes still held were told to them: the word (one a race) of everyone they know in town who has been in touch with them since that word was first given, and the word of every resident still in town, full or counted, who named a candidate at their latest answer at the candidate's own campaign's doors (the doors row's told field; a volunteer's door counts as the candidate's own), each counted as said to them, over everyone those people are. Nobody keeps their word to themselves, tells the candidate only some of the time, or tells them anything but whom they gave it to; a yes taken back, or given to a rival since, is known to the candidate at once. Where a race fills several seats, a word for any of them is told and read the same way.",
+     "why": "The campaigns engine keeps each yes (the pledges table), each relationship's last contact and each household its campaign's doors reached, but no record of what each person actually says to the candidate about the race. A yes held by someone in touch since, or told at the candidate's own door, is the nearest kept record of what reached the candidate; the circle's warmth it replaces was the people's true leaning, which always favored the incumbent.",
+     "addedBy": "governing/incumbent-hears-the-race (Claude); carried to main by campaign-incumbent-hears-the-race (opus-5234)",
+     "addedAt": "2026-11-01",
+diff --git a/src/core2/electorate.ts b/src/core2/electorate.ts
+index e574a81676..7851ec6e4e 100644
+--- a/src/core2/electorate.ts
++++ b/src/core2/electorate.ts
+@@ -728,6 +728,15 @@ export function blockShares(
+   return parts;
+ }
+ 
++/** How a counted record's people divide in a race for `seats` seats: the one-seat rule (`countedShareRule`), a vote for each seat (`blockShares`). */
++export function blockShareRule(
++  field: readonly { readonly side: number }[],
++  seats: number,
++): ReturnType<typeof countedShareRule> {
++  const one = countedShareRule(field);
++  return seats > 1 ? (appeal) => blockShares(one(appeal), seats) : one;
++}
++
+ /**
+  * The coefficient k of the counted share (`countedShares`), per appeal unit:
+  * the one at which a candidate's share at an even two-way race moves by
+@@ -1160,11 +1169,7 @@ export function countPlaces(
+   const scratch: Record<string, CountedAppeal> = {};
+   const weights = appealWeights();
+   const rule = turnoutRule();
+-  const one = countedShareRule(field);
+-  const shares =
+-    seats > 1
+-      ? (appeal: Parameters<typeof one>[0]) => blockShares(one(appeal), seats)
+-      : one;
++  const shares = blockShareRule(field, seats);
+   const totals: Record<string, number> = {};
+   const results: PlaceResult[] = [];
+   const exacts: Record<string, number>[] = [];
+@@ -1231,7 +1236,7 @@ export function countPlaces(
+           weight *
+           rule(
+             voter.readiness + shift,
+-            divided ? Math.abs(gap) : interestOf(appeal),
++            divided ? Math.abs(gap) : interestOf(appeal, seats),
+           );
+         placeCast += share;
+         // They divide among the candidates by the race's rule
+diff --git a/src/core2/modules/campaigns.ts b/src/core2/modules/campaigns.ts
+index 3425089140..9ff14e3aa3 100644
+--- a/src/core2/modules/campaigns.ts
++++ b/src/core2/modules/campaigns.ts
+@@ -1666,7 +1666,7 @@ interface DoorWalk {
+   /** Doors that opened and were asked to sign. */
+   asked: number;
+   /** Whom each resident who answered told the campaign they will vote for, by home and voter (`toldAtDoor`). */
+-  readonly told: Map<string, Map<string, string | null>>;
++  readonly told: Map<string, Map<string, readonly string[]>>;
+ }
+ 
+ function openDoorWalk(api: CoreAPI, filingId: string): DoorWalk {
+@@ -1813,9 +1813,8 @@ function walkWith(
+ 
+ /**
+  * What a resident who answers a campaign's door tells it of the race, full
+- * or counted by the one rule: the candidate in the contest they have given
+- * their word to (this door's own candidate first, where they gave it), or
+- * nobody. Their latest answer at the home is what the campaign knows
++ * or counted by the one rule: every candidate in the race they have given
++ * their word to, whichever of its seats each filed for, or nobody. Their latest answer at the home is what the campaign knows
+  * (`closeDoorWalk` keeps it on the home's doors row, read by `toldReading`).
+  * Only a world candidate reads the race from it (`rivalDay`), so the
+  * player's own doors keep none.
+@@ -1828,15 +1827,13 @@ function toldAtDoor(
+   voterId: string,
+ ): void {
+   if (campaign.candidateId === (api.state as CoreState).playerId) return;
+-  const words = pledgesOf(api, voterId).filter(
+-    (p) => p.contestId === campaign.contestId,
+-  );
+-  const yes =
+-    (words.find((p) => p.candidateId === campaign.candidateId) ?? words[0])
+-      ?.candidateId ?? null;
++  const race = raceContestIds(api, campaign.contestId);
++  const words = pledgesOf(api, voterId)
++    .filter((p) => race.includes(p.contestId))
++    .map((p) => p.candidateId);
+   let at = walk.told.get(home);
+   if (!at) walk.told.set(home, (at = new Map()));
+-  at.set(voterId, yes);
++  at.set(voterId, words);
+ }
+ 
+ /**
+@@ -2002,10 +1999,10 @@ interface DoorRow {
+   readonly answerCarry?: number;
+   /**
+    * What each resident who answered here told the campaign at their latest
+-   * answer, by voter id: the candidate in the contest they have given their
+-   * word to, or null for nobody (`toldAtDoor`; a world candidate's doors only).
++   * answer, by voter id: the candidates in the race they have given their
++   * word to, none for nobody (`toldAtDoor`; a world candidate's doors only).
+    */
+-  readonly told?: Readonly<Record<string, string | null>>;
++  readonly told?: Readonly<Record<string, readonly string[]>>;
+ }
+ 
+ function doorRowsOf(api: CoreAPI, campaignId: string): readonly DoorRow[] {
+@@ -7851,10 +7848,19 @@ export function raceReading(
+   };
+ }
+ 
++/** Everyone on the ballot for any seat of a contest's race (`raceContestIds`). */
++function raceBallot(api: CoreAPI, contestId: string): Set<string> {
++  return new Set(
++    raceContestIds(api, contestId).flatMap((id) =>
++      ballot(api, id).map((f) => f.personId),
++    ),
++  );
++}
++
+ /**
+  * The yeses the people a candidate knows in town have told them: each one a
+- * person alive in town who has given a candidate on the ballot in the contest
+- * their word and has been in touch with the candidate since it was first
++ * person alive in town who has given a candidate on the race's ballot, for any
++ * of its seats, their word and has been in touch with the candidate since it was first
+  * given. `covered` gains everyone they know in town, told or not.
+  */
+ function circleYeses(
+@@ -7866,6 +7872,7 @@ function circleYeses(
+   covered: Set<string>,
+ ): { readonly voterId: string; readonly pledge: PledgeRow }[] {
+   const core = api.state as CoreState;
++  const race = raceContestIds(api, campaign.contestId);
+   const out: { voterId: string; pledge: PledgeRow }[] = [];
+   for (const id of candidate.knownIds) {
+     const person = api.state.people.get(id);
+@@ -7873,7 +7880,7 @@ function circleYeses(
+     covered.add(id);
+     for (const pledge of pledgesOf(api, id))
+       if (
+-        pledge.contestId === campaign.contestId &&
++        race.includes(pledge.contestId) &&
+         onBallot.has(pledge.candidateId) &&
+         inTouchSince(core, id, candidate.id, pledge.firstDate ?? pledge.date)
+       )
+@@ -7889,9 +7896,7 @@ function newestCircleYes(
+   candidate: Readonly<PersonState>,
+   town: string,
+ ): { readonly id: string; readonly date: string } | undefined {
+-  const onBallot = new Set(
+-    ballot(api, campaign.contestId).map((f) => f.personId),
+-  );
++  const onBallot = raceBallot(api, campaign.contestId);
+   onBallot.add(candidate.id);
+   let best: { id: string; date: string } | undefined;
+   for (const { pledge } of circleYeses(
+@@ -7916,12 +7921,12 @@ function newestCircleYes(
+  * have told them, never from anyone's true support. Two kinds of people tell
+  * them, one rule for each, and each yes counts while its holder still holds
+  * it:
+- * - someone they know in town who has given a candidate in the contest their
+- *   word and has been in touch with them since that word was first given
++ * - someone they know in town who has given a candidate in the race, for any
++ *   of its seats, their word and has been in touch with them since that word was first given
+  *   (the relationship's last contact after it, the check word of a rival
+  *   passes by);
+  * - a resident still in town, full or counted, who answered the candidate's
+- *   own campaign's door, by whom they named at their latest answer there
++ *   own campaign's door, by everyone they named at their latest answer there
+  *   (`toldAtDoor`, the doors row).
+  * Each candidate on the ballot gets a share: the people who told them of a
+  * yes to that candidate, over everyone the reading heard from (the people
+@@ -7943,10 +7948,10 @@ function toldReading(
+   },
+ ): RaceReading | null {
+   const core = api.state as CoreState;
+-  const contestId = campaign.contestId;
+   // stopgapId: SG-GOV-threat-from-told-yeses
+   api.stopgap("SG-GOV-threat-from-told-yeses");
+-  const onBallot = new Set(ballot(api, contestId).map((f) => f.personId));
++  const race = raceContestIds(api, campaign.contestId);
++  const onBallot = raceBallot(api, campaign.contestId);
+   onBallot.add(candidate.id);
+   const store = residentsRuntime(core)?.store;
+   // Alive and in town: a full person by their record, a counted resident
+@@ -7971,7 +7976,7 @@ function toldReading(
+     told.set(pledge.id, pledge.candidateId);
+   // Each resident's latest answer at the campaign's doors, whichever home
+   // they answered it at.
+-  const answered = new Map<string, { at: string; yes: string | null }>();
++  const answered = new Map<string, { at: string; yes: readonly string[] }>();
+   for (const row of doorRowsOf(api, campaign.id)) {
+     const at = row.lastDate ?? row.date;
+     for (const [voterId, yes] of Object.entries(row.told ?? {})) {
+@@ -7982,9 +7987,14 @@ function toldReading(
+   for (const [voterId, { yes }] of answered) {
+     if (!inTown(voterId)) continue;
+     covered.add(voterId);
+-    const pledge =
+-      yes && onBallot.has(yes) ? pledgeOf(api, voterId, yes, contestId) : null;
+-    if (pledge) told.set(pledge.id, pledge.candidateId);
++    // Each word still held, for whichever seat of the race it was given.
++    for (const pledge of pledgesOf(api, voterId))
++      if (
++        yes.includes(pledge.candidateId) &&
++        onBallot.has(pledge.candidateId) &&
++        race.includes(pledge.contestId)
++      )
++        told.set(pledge.id, pledge.candidateId);
+   }
+   if (!covered.size) return null;
+   const counts = new Map<string, number>();
+diff --git a/src/core2/modules/voting.ts b/src/core2/modules/voting.ts
+index 672025ad27..197cf8c199 100644
+--- a/src/core2/modules/voting.ts
++++ b/src/core2/modules/voting.ts
+@@ -42,11 +42,9 @@ import {
+   townEngagementCenter,
+   countPlaces,
+   countedAppeal,
+-  blockShares,
+-  countedChoice,
++  blockShareRule,
+   countedChoices,
+   countedResidents,
+-  countedShareRule,
+   customPolitics,
+   liftHeldPledges,
+   partyStrength,
+@@ -1195,6 +1193,21 @@ function holds(term: TermRow | undefined, candidateId: string): boolean {
+   return !!term && term.personId === candidateId;
+ }
+ 
++/** The contest of the seat a filing is for: in an at-large race, each candidate's own. */
++function filedSeat(
++  api: CoreAPI,
++  filing: FilingRow,
++  contest: ContestRow,
++): ContestRow {
++  if (filing.contestId === contest.id) return contest;
++  return (
++    (api
++      .moduleState(ELECTIONS_MODULE_ID)
++      .table("contests")
++      .get(filing.contestId) as unknown as ContestRow | undefined) ?? contest
++  );
++}
++
+ /**
+  * What a candidate stands for, as the voter can know it: the stated platform
+  * of a filing, their party, and whether they hold the seat now.
+@@ -1207,17 +1220,10 @@ function candidateFacts(api: CoreAPI, filing: FilingRow, contest: ContestRow) {
+   const platform: readonly Stance[] = campaign
+     ? (campaign as unknown as { platform: Stance[] }).platform
+     : parsePlatform(filing.platform);
+-  // The holder of the seat the filing is for (in an at-large race, each
+-  // candidate's own seat's contest).
+-  const own =
+-    filing.contestId === contest.id
+-      ? contest
+-      : ((api
+-          .moduleState(ELECTIONS_MODULE_ID)
+-          .table("contests")
+-          .get(filing.contestId) as unknown as ContestRow | undefined) ??
+-        contest);
+-  const isIncumbent = holds(seatHolder(api, own), filing.personId);
++  const isIncumbent = holds(
++    seatHolder(api, filedSeat(api, filing, contest)),
++    filing.personId,
++  );
+   return { platform, party: filing.party ?? null, isIncumbent };
+ }
+ 
+@@ -1582,7 +1588,6 @@ function ballotCues(
+   contest: ContestRow,
+   field: readonly FilingRow[],
+ ): Map<string, number[]> {
+-  const holder = seatHolder(api, contest);
+   const shares = api.state.modules.has(PARTIES_MODULE_ID)
+     ? new Map(partiesHere(api).map((p) => [p.name, p.share]))
+     : new Map<string, number>();
+@@ -1605,7 +1610,7 @@ function ballotCues(
+       id: f.personId,
+       surname: api.state.people.get(f.personId)?.familyName ?? f.personId,
+       party: f.party ?? null,
+-      isIncumbent: holds(holder, f.personId),
++      isIncumbent: candidateFacts(api, f, contest).isIncumbent,
+       filedOn: f.filedOn,
+       filingId: f.id,
+     })),
+@@ -1653,7 +1658,6 @@ function contestView(
+   if (hit) return hit;
+   const named = townAdults(api);
+   const reasons = publicReasons(api, contest, field);
+-  const holder = seatHolder(api, contest);
+   const publicRecord: Record<string, number> = {};
+   const cues = ballotCues(api, contest, field);
+   const rows = field.map((f) => {
+@@ -1665,16 +1669,13 @@ function contestView(
+     // The record as the town knows it: in a partisan race, the part of the
+     // candidate's public standing the record makes; in a local race, the
+     // incumbent's votes as a voter at the town's own lean weighs them.
++    // Each sitting member is weighed on their own votes: in a race for
++    // several seats more than one may stand again.
+     publicRecord[f.personId] = standing
+       ? appealOfShare(standing.record)
+-      : facts.isIncumbent && holder?.personId
+-        ? recordAppeal(
+-            api,
+-            TOWN_KNOWLEDGE,
+-            holder.personId,
+-            townLean(api),
+-            true,
+-          ).total
++      : facts.isIncumbent
++        ? recordAppeal(api, TOWN_KNOWLEDGE, f.personId, townLean(api), true)
++            .total
+         : 0;
+     return {
+       id: f.personId,
+@@ -2690,7 +2691,9 @@ function countPrimary(
+ } {
+   const contestId = contest.id;
+   // A district that elects several members: one primary, one field, each
+-  // party nominating as many as the district has seats (`atLargeGroup`).
++  // party nominating as many as the district has seats (`atLargeGroup`), and
++  // each voter marking up to that many, as its ballot says ("vote for up to
++  // two": Maryland's 2026 primary ballots; Arizona Revised Statutes 16-462).
+   const group = atLargeGroup(api, contest);
+   const seats = group.length;
+   if (seats > 1) api.stopgap("SG-GOV-seat-designation-block");
+@@ -2760,17 +2763,18 @@ function countPrimary(
+       const { appeal } = appealFor(api, voter, contest, field);
+       const t = decideTurnout(api, voter, {
+         date,
+-        interest: interestOf(appeal),
++        interest: interestOf(appeal, seats),
+         extraCost,
+         contacts: contactsOf(api, voter.id, candidates),
+         local: localDay,
+         pledged: heldPledge(appeal),
+       });
+       if (!t.votes) continue;
+-      const choice = field.some((f) => f.personId === voter.id)
+-        ? voter.id
+-        : countedChoice(appeal);
+-      if (choice) {
++      // One vote for each seat the party nominates for, as on election day.
++      const choices = countedChoices(appeal, seats);
++      for (const choice of field.some((f) => f.personId === voter.id)
++        ? [voter.id, ...choices.filter((id) => id !== voter.id)].slice(0, seats)
++        : choices) {
+         votes[choice] = (votes[choice] ?? 0) + 1;
+         namedVotes += 1;
+       }
+@@ -2794,7 +2798,7 @@ function countPrimary(
+       new Set(field.map((f) => f.personId)),
+     );
+     // How a record's people divide in this race, read once for the count.
+-    const shares = countedShareRule(entries);
++    const shares = blockShareRule(entries, seats);
+     for (const [form, voter] of who.entries()) {
+       const trust = trustWeight(api, leanOf.get(voter.id) ?? 0);
+       const where = {
+@@ -2822,7 +2826,7 @@ function countPrimary(
+       // vote counts at the share of them who turn out.
+       const t = decideTurnout(api, voter, {
+         date,
+-        interest: interestOf(appeal),
++        interest: interestOf(appeal, seats),
+         extraCost,
+         contacts: reached,
+         pledged: heldPledge(appeal) / Math.max(1, voter.weight),
+@@ -2837,8 +2841,7 @@ function countPrimary(
+         voter.weight,
+         () => countedAppeal(leanOf.get(voter.id) ?? 0, entries, where),
+         shares,
+-        // A primary that picks nominees for several seats still counts one vote a voter.
+-        1,
++        seats,
+       );
+       for (const [backed, weight] of Object.entries(division.votes))
+         votes[backed] = (votes[backed] ?? 0) + t.propensity * weight;
+@@ -2863,6 +2866,7 @@ function countPrimary(
+         cut,
+         open: side === null || /open|unaffiliated|independ/i.test(access),
+       },
++      seats,
+     );
+     for (const [id, n] of Object.entries(wider.votes))
+       votes[id] = (votes[id] ?? 0) + n;
+@@ -4235,12 +4239,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
+   const countedAdults = wards > 0 ? countedAdultsToday(api) : 0;
+   let countedAdultIndex = 0;
+   // How a record's people divide in this race, read once for the count.
+-  const oneSeat = countedShareRule(field);
+-  const shares =
+-    seats > 1
+-      ? (appeal: Parameters<typeof oneSeat>[0]) =>
+-          blockShares(oneSeat(appeal), seats)
+-      : oneSeat;
++  const shares = blockShareRule(field, seats);
+   for (const voter of countedVoters(api)) {
+     if (voter.placeId !== townPlaceId) continue;
+     const age = ageOn(voter, date);
+@@ -4930,9 +4929,15 @@ function publicReasons(
+   const { places } = basePlaces(api, contest);
+   const votes = places.reduce((s, p) => s + p.votes2024, 0);
+   const right = contestRightShare(api, contest);
+-  const seat = contest.incumbentTermId
+-    ? (termById(api, contest.incumbentTermId) as unknown as TermRow | undefined)
+-    : undefined;
++  // The party holding the seat each candidate filed for.
++  const seatPartyOf = (filing: FilingRow) => {
++    const term = filedSeat(api, filing, contest).incumbentTermId;
++    return (
++      (term &&
++        (termById(api, term) as unknown as TermRow | undefined)?.party) ||
++      null
++    );
++  };
+   const conditions = raceConditions(api, {
+     federal: contest.level === "federal",
+     family: president ? "president" : contest.family,
+@@ -4949,7 +4954,7 @@ function publicReasons(
+         filingId: f.id,
+         // The holder standing again.
+         incumbent: candidateFacts(api, f, contest).isIncumbent,
+-        seatParty: seat?.party ?? null,
++        seatParty: seatPartyOf(f),
+         raceLean: 2 * right - 1,
+       }),
+       conditions,
+diff --git a/src/core2/turnout.ts b/src/core2/turnout.ts
+index 2edc5a55d8..17f74fde35 100644
+--- a/src/core2/turnout.ts
++++ b/src/core2/turnout.ts
+@@ -50,12 +50,24 @@ export function readinessOf(parts: Omit<TurnoutParts, "stakes">): number {
+ 
+ /**
+  * How much a race matters to a voter: the gap between the candidate they rank
+- * first and the next (a lone candidate: how far they are for or against
+- * them). Two candidates they like or dislike alike leave nothing at stake.
++ * first and the first one their votes can't reach, the next for one seat and
++ * the third for two (with no more candidates than votes: how far they are for
++ * or against the one they rank first). Candidates they like or dislike alike
++ * leave nothing at stake.
+  */
+ export function interestOf(
+   appeal: Readonly<Record<string, { readonly total: number }>>,
++  seats = 1,
+ ): number {
++  if (seats > 1) {
++    const totals = Object.values(appeal)
++      .map((a) => a.total)
++      .sort((a, b) => b - a);
++    if (!totals.length) return 0;
++    return totals.length <= seats
++      ? Math.abs(totals[0]!)
++      : totals[0]! - totals[seats]!;
++  }
+   let first = -Infinity,
+     second = -Infinity;
+   // The keys in their own order, without a list of the values.
+diff --git a/tests/src/core2/campaign-incumbent-counted.test.ts b/tests/src/core2/campaign-incumbent-counted.test.ts
+index e696604ede..75ddc9d7ed 100644
+--- a/tests/src/core2/campaign-incumbent-counted.test.ts
++++ b/tests/src/core2/campaign-incumbent-counted.test.ts
+@@ -47,12 +47,12 @@ describe("counted residents tell the incumbent's canvass by the same rule", () =
+       `${where}: residents answered`,
+     ).toBeGreaterThan(0);
+     for (const t of answeredThisEvening)
+-      expect(t.yes, `${where}: ${t.voterId}`).toBe(t.held);
++      expect(t.yes, `${where}: ${t.voterId}`).toEqual(t.held);
+     // The counted resident's yes to the challenger was a pledge row they
+     // held, kept on the incumbent's own doors row for their home.
+     const first = counted[0]!;
+     expect(firstPledge?.id, where).toBe(first.pledgeId);
+-    expect(firstHeld, where).toBe(race.challenger.personId);
++    expect(firstHeld, where).toContain(race.challenger.personId);
+     expect(first.door.campaignId, where).toBe(campaignId);
+     expect(first.door.id, where).toBe(
+       `${campaignId}|${first.door.householdId}`,
+diff --git a/tests/support/campaign-incumbent-response-test-kit.ts b/tests/support/campaign-incumbent-response-test-kit.ts
+index 5360582e8b..a35424c6da 100644
+--- a/tests/support/campaign-incumbent-response-test-kit.ts
++++ b/tests/support/campaign-incumbent-response-test-kit.ts
+@@ -37,6 +37,7 @@ import {
+   askForDonation,
+   campaignFor,
+   commissionPoll,
++  raceContestIds,
+   raceReading,
+   rivalDay,
+   type PledgeRow,
+@@ -354,7 +355,7 @@ export interface DoorLike {
+   readonly householdId: string;
+   readonly date: string;
+   readonly lastDate?: string;
+-  readonly told?: Readonly<Record<string, string | null>>;
++  readonly told?: Readonly<Record<string, readonly string[]>>;
+ }
+ 
+ /**
+@@ -363,7 +364,8 @@ export interface DoorLike {
+  * know in town whose relationship with them was last in touch after that
+  * word was first given (pledge row id to the candidate it is for), each yes
+  * a resident still in town named at their latest answer at their own
+- * campaign's doors and still holds, and everyone those people are.
++ * campaign's doors and still holds, and everyone those people are. A race for
++ * several seats is read whole: a yes for any of them counts.
+  */
+ export function toldFromRecords(
+   api: CoreAPI,
+@@ -376,7 +378,10 @@ export function toldFromRecords(
+   const campaigns = api.moduleState(CAMPAIGNS_MODULE_ID);
+   const pledges = campaigns.table("pledges");
+   const candidate = core.people.get(candidateId)!;
+-  const onBallot = new Set(ballot(api, contestId).map((f) => f.personId));
++  const race = raceContestIds(api, contestId);
++  const onBallot = new Set(
++    race.flatMap((id) => ballot(api, id).map((f) => f.personId)),
++  );
+   onBallot.add(candidateId);
+   const store = residentsRuntime(core)?.store;
+   const covered = new Set<string>();
+@@ -391,7 +396,7 @@ export function toldFromRecords(
+       id,
+     ]) as unknown as PledgeRow[])
+       if (
+-        pledge.contestId === contestId &&
++        race.includes(pledge.contestId) &&
+         onBallot.has(pledge.candidateId) &&
+         last !== undefined &&
+         last > (pledge.firstDate ?? pledge.date)
+@@ -401,7 +406,7 @@ export function toldFromRecords(
+   const doors = campaigns
+     .table("doors")
+     .query("byCampaign", [campaignId]) as unknown as DoorLike[];
+-  const latest = new Map<string, { at: string; yes: string | null }>();
++  const latest = new Map<string, { at: string; yes: readonly string[] }>();
+   for (const row of doors)
+     for (const [voterId, yes] of Object.entries(row.told ?? {})) {
+       const at = row.lastDate ?? row.date;
+@@ -415,8 +420,11 @@ export function toldFromRecords(
+       : store?.countedMember(voterId as never) !== undefined;
+     if (!here) continue;
+     covered.add(voterId);
+-    const id = `${voterId}|${contestId}|${yes}`;
+-    if (yes && onBallot.has(yes) && pledges.get(id)) told.set(id, yes);
++    for (const candidate of yes)
++      for (const seat of race) {
++        const id = `${voterId}|${seat}|${candidate}`;
++        if (onBallot.has(candidate) && pledges.get(id)) told.set(id, candidate);
++      }
+   }
+   const toldTo = (id: string) =>
+     [...told].filter(([, c]) => c === id).map(([pledgeId]) => pledgeId);
+@@ -765,13 +773,13 @@ export function countedAtTheDoor() {
+     const doors = new Set(told.map((t) => t.door.id));
+     // Told this evening: an answer the doors rows did not hold before.
+     const fresh = told.filter(
+-      (t) => before.get(`${t.door.id}|${t.voterId}`) !== t.yes,
++      (t) => before.get(`${t.door.id}|${t.voterId}`)?.join() !== t.yes.join(),
+     );
+     const pledges = campaigns.table("pledges");
+     const counted = told.filter(
+       (t) =>
+         t.counted &&
+-        t.yes === race.challenger.personId &&
++        t.yes.includes(race.challenger.personId) &&
+         pledges.get(t.pledgeId) !== undefined,
+     );
+     if (!counted.length) {
+@@ -781,10 +789,11 @@ export function countedAtTheDoor() {
+       continue;
+     }
+     // What each who answered this evening holds now, before the days pass.
++    const seats = raceContestIds(api, race.contest.id);
+     const heldNow = (voterId: string) =>
+-      (pledges.query("byVoter", [voterId]) as unknown as PledgeRow[]).find(
+-        (p) => p.contestId === race.contest.id,
+-      )?.candidateId ?? null;
++      (pledges.query("byVoter", [voterId]) as unknown as PledgeRow[])
++        .filter((p) => seats.includes(p.contestId))
++        .map((p) => p.candidateId);
+     const answeredThisEvening = fresh.map((t) => ({
+       ...t,
+       held: heldNow(t.voterId),
