@@ -3,6 +3,10 @@ import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { gameStartDate } from "../../../src/core2/game-start";
+import {
+  committeeRecords,
+  votesOn,
+} from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { stateFloorHolds } from "../../../src/core2/office-day-state";
 import {
@@ -92,12 +96,22 @@ describe(`a scheduled dev bill holds the player for a floor vote (seed ${seed})`
           player.resume({ kind: "own-choice", pauseId: packet.pauseId });
         else player.advance("day");
       }
-      expect(
-        heldOn,
-        `${draw.name} (${draw.key}, seed ${draw.seed})`,
-      ).toBeTruthy();
+      const where = `${draw.name} (${draw.key}, seed ${draw.seed})`;
+      if (!heldOn) {
+        // A bill its committee kept, heard or not, never reaches the floor, so there is no vote to hold for.
+        expect(
+          votesOn(api, billId),
+          `${where}: the floor voted without the member`,
+        ).toEqual([]);
+        const kept = committeeRecords(api, billId).find((row) => !row.reported);
+        expect(kept, `${where}: no committee kept it`).toBeDefined();
+        tried.push(
+          `${where}: the ${kept!.committee} committee kept it on ${kept!.date}${kept!.heard ? `, ${kept!.yes} to ${kept!.no}` : " without a hearing"}`,
+        );
+        continue;
+      }
       console.log(
-        `scheduled dev bill: ${draw.name} (${draw.key}, seed ${draw.seed}) ${billId} held the member on ${heldOn}`,
+        `scheduled dev bill: ${where} ${billId} held the member on ${heldOn}; passed over: ${tried.join("; ")}`,
       );
       return;
     }

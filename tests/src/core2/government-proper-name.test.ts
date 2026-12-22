@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   governmentProperName,
   governmentWithoutProperName,
+  localGovernmentName,
 } from "../../../src/core2/government-proper-name";
 import { countyGovernmentUnit } from "../../../src/core2/reference/government-units";
 
@@ -46,4 +47,13 @@ it("keeps the listing's words where the place record holds another name", () => 
   );
   // A name already in ordinary capitals, with no place record, is kept.
   expect(governmentProperName("Idaho", "US-ID")).toBe("Idaho");
+});
+
+it("names a local government from its id alone, and says when it has none", () => {
+  // The town that taxed a paycheck in Uriah, Alabama, which that world doesn't model.
+  expect(localGovernmentName("place:0171190")).toBe("Smiths Station");
+  expect(localGovernmentName("county:13089")).toBe("DeKalb County");
+  const dekalb = countyGovernmentUnit("13089");
+  expect(dekalb && localGovernmentName(dekalb.id)).toBe("DeKalb County");
+  expect(localGovernmentName("place:0000000")).toBeNull();
 });

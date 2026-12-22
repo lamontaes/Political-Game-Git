@@ -260,8 +260,11 @@ export async function officeParts(ctx) {
             paged(
               v.acts.map((a) =>
                 ctx.row(
-                  `${dateWords(a.date)} · ${actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
-                  a.how === "absent"
+                  // A duty let go by is a line of its own; an act has a name and what came of it.
+                  a.line
+                    ? dateWords(a.date)
+                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
+                  a.line || a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
                     : a.kind === "meet-department-head"
                       ? meetRowWords(words.meet, a)

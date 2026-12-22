@@ -4,6 +4,7 @@
 // their cause and why each person is placed, the register's tie class for every line a scene can
 // say, and the director's board for a day (every candidate, the gate that cut it or its score and
 // reads, the pick and the life's room). Words are the view's labels; ids open in the Trace box.
+import { anyDayPicker } from "./date-picker.mjs";
 import { traceBox } from "./dev-trace-box.mjs";
 
 function el(tag, text, className) {
@@ -82,13 +83,12 @@ function roomLine(room, words) {
 }
 
 /** The director's board for a day: `show(date)` redraws it for any day. */
-function boardSection({ labels, send }) {
+function boardSection({ labels, send, dateWords }) {
   const words = labels.board;
   const trace = traceBox(words.trace);
   const box = el("details", undefined, "dev-scene-board");
   box.append(el("summary", words.title));
-  const date = document.createElement("input");
-  date.type = "date";
+  const date = anyDayPicker(dateWords);
   const button = el("button", words.show);
   button.type = "button";
   const body = el("div");
@@ -116,7 +116,7 @@ function boardSection({ labels, send }) {
     );
   };
   button.addEventListener("click", () => void show(date.value));
-  const pick = el("label", `${words.day} `);
+  const pick = el("div", `${words.day} `);
   pick.append(date);
   box.append(pick, button, body, trace.node);
   return { node: box, show };

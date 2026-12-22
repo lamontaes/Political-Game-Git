@@ -15,7 +15,7 @@ import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 const base = "http://localhost:3000";
 const [shots] = process.argv.slice(2);
 const browser = await chromium.launch({
-  executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
+  executablePath: process.env.BENCH_BROWSER ?? undefined,
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(120000);
@@ -56,7 +56,7 @@ try {
   await ready;
   const seed = (await (await page.request.get(`${base}/api/seed`)).json()).seed;
   const made = await page.request.post(
-    `${base}/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
+    `${base}/api/newlife?${new URLSearchParams({ seed, person })}`,
     { timeout: 300000 },
   );
   assert.equal(made.status(), 200);
@@ -72,8 +72,11 @@ try {
     "seed",
     seed,
   );
-  const { contestId } = await fileWhenFilingOpens(page);
-  assert.ok(contestId, "the player could file for nothing in this town");
+  const { contestId, tried } = await fileWhenFilingOpens(page);
+  assert.ok(
+    contestId,
+    `the player could file for nothing in this town: ${tried.join("; ")}`,
+  );
 
   // Options: whole, with Quit to title inside the panel.
   await page.keyboard.press("Escape");
@@ -95,6 +98,7 @@ try {
   await page.locator('.ring[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
   await page.waitForTimeout(600);
+  console.log("Travel lists", await page.locator(".travel-tile").count());
   assert.deepEqual(await scrollers(), [], "Travel scrolls");
   await shot("travel");
   await openCampaignTrail(page);

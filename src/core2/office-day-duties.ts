@@ -104,7 +104,7 @@ export function firstOpenDay(api: CoreAPI, personId: string): string {
     : day(api.state.date, 1);
 }
 
-/** A duty its holder let go by on its day. */
+/** A duty its holder let go by on its day; one that came back and went by again has a row for each day. */
 export interface PutOffRow {
   readonly id: string;
   readonly personId: string;
@@ -168,7 +168,7 @@ export function putOff(
   { kind, targetId, date, personId }: Duty,
 ): void {
   host.keepPutOff(api, {
-    id: `put-off:${personId}:${kind}:${targetId}`,
+    id: `put-off:${personId}:${kind}:${targetId}:${date}`,
     personId,
     kind,
     targetId,
@@ -499,8 +499,8 @@ export function dutyPlan(
     out.push(duty(date));
   };
   const passed = new Map(
-    host
-      .putOffs(api, personId)
+    [...host.putOffs(api, personId)]
+      .sort((a, b) => a.date.localeCompare(b.date))
       .map((row) => [`${row.kind}|${row.targetId}`, row.date]),
   );
   /** The day a duty comes due, a week on from the day it was let go by. */

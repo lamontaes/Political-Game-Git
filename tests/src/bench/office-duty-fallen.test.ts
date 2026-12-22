@@ -24,6 +24,7 @@ import {
   waitingEntries,
   type StateDayEntry,
 } from "../../../src/core2/office-day-state";
+import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonState } from "../../../src/core2/types";
 import { playAs, playDays, type OfficePlay } from "../../support/office-play";
@@ -222,12 +223,15 @@ describe("a governor's duty that fell through before its day", () => {
       playDays(play, 1);
       const api = coreAPI(core);
       const bills = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-      const chamber = lawChain(api).stateKey;
+      const { stateKey } = lawChain(api);
+      const chamber = townSeats(api).find(({ office }) =>
+        office.id.startsWith(`office:${stateKey}:legislature-`),
+      )!.office.id;
       const bill = {
         id: "bill:desk:undated",
         number: "HB 9",
         form: { kind: "bill" },
-        bodyOfficeId: `office:${chamber}:legislature-upper`,
+        bodyOfficeId: chamber,
         sponsorId: personId,
         introduced: core.date,
         status: "awaiting-signature",

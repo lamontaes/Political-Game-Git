@@ -277,6 +277,16 @@ export function typedRow(label, value, note) {
   );
 }
 
+/** Typed rows with a person's card beside them, so the card takes width and never height. */
+export function rowsBeside(rows, card) {
+  return el(
+    "div",
+    { className: "rows-beside" },
+    el("div", {}, ...rows),
+    ...(card ? [card] : []),
+  );
+}
+
 /** A department in the list: its name and amount, and who heads it when the record says. */
 export function departmentRow({ name, amount, head, selected, onSelect }) {
   const row = el(
