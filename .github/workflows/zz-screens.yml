@@ -1,0 +1,64 @@
+name: Played screens draws (throwaway)
+on:
+  push:
+    branches: [claude/b2-screen-reads-draws]
+permissions:
+  contents: read
+jobs:
+  offices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] }
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, filter: "blob:none" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22.13.0, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          nohup node --max-old-space-size=6144 --import tsx src/bench/server.ts > bench.log 2>&1 &
+          for _ in $(seq 1 120); do curl -sf http://localhost:3000/play > /dev/null && break; sleep 2; done
+          c=0; s=$(date +%s); node tests/src/bench/office-look.browser.mjs || c=$?
+          echo "RESULT ${{ matrix.n }} exit $c $(( $(date +%s) - s )) s"; tail -n 20 bench.log
+  menus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8] }
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, filter: "blob:none" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22.13.0, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - shell: bash
+        run: |
+          nohup node --max-old-space-size=6144 --import tsx src/bench/server.ts > bench.log 2>&1 &
+          for _ in $(seq 1 120); do curl -sf http://localhost:3000/play > /dev/null && break; sleep 2; done
+          c=0; s=$(date +%s); node tests/src/bench/ui-look.browser.mjs || c=$?
+          echo "RESULT ${{ matrix.n }} exit $c $(( $(date +%s) - s )) s"; tail -n 20 bench.log
+  year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, filter: "blob:none" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22.13.0, cache: npm }
+      - run: npm ci
+      - shell: bash
+        run: |
+          c=0; s=$(date +%s); npx vitest run tests/src/bench/stops-answerable.test.ts --no-file-parallelism || c=$?
+          echo "RESULT ${{ matrix.n }} exit $c $(( $(date +%s) - s )) s"
