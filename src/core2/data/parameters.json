@@ -955,16 +955,6 @@
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 16 to 17 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
-  "employment-age-16-population": {
-    "value": 8798,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 16 to 17 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-16-employed": {
-    "value": 1789,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 16 to 17 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
   "employment-age-18-minimumAge": {
     "value": 18,
     "tag": "SOURCED",
@@ -972,16 +962,6 @@
   },
   "employment-age-18-maximumAge": {
     "value": 20,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 18 to 19 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-18-population": {
-    "value": 7894,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 18 to 19 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-18-employed": {
-    "value": 3361,
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 18 to 19 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
@@ -995,16 +975,6 @@
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 20 to 24 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
-  "employment-age-20-population": {
-    "value": 21055,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 20 to 24 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-20-employed": {
-    "value": 14172,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 20 to 24 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
   "employment-age-25-minimumAge": {
     "value": 25,
     "tag": "SOURCED",
@@ -1012,16 +982,6 @@
   },
   "employment-age-25-maximumAge": {
     "value": 30,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 25 to 29 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-25-population": {
-    "value": 22933,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 25 to 29 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-25-employed": {
-    "value": 18211,
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 25 to 29 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
@@ -1035,16 +995,6 @@
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 30 to 34 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
-  "employment-age-30-population": {
-    "value": 21943,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 30 to 34 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-30-employed": {
-    "value": 17597,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 30 to 34 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
   "employment-age-35-minimumAge": {
     "value": 35,
     "tag": "SOURCED",
@@ -1052,16 +1002,6 @@
   },
   "employment-age-35-maximumAge": {
     "value": 45,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 35 to 44 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-35-population": {
-    "value": 40960,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 35 to 44 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-35-employed": {
-    "value": 33127,
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 35 to 44 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
@@ -1075,16 +1015,6 @@
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 45 to 54 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
-  "employment-age-45-population": {
-    "value": 40445,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 45 to 54 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-45-employed": {
-    "value": 32042,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 45 to 54 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
   "employment-age-55-minimumAge": {
     "value": 55,
     "tag": "SOURCED",
@@ -1092,16 +1022,6 @@
   },
   "employment-age-55-maximumAge": {
     "value": 60,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 55 to 59 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-55-population": {
-    "value": 21624,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 55 to 59 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-55-employed": {
-    "value": 15348,
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 55 to 59 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
@@ -1115,16 +1035,6 @@
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 60 to 64 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
-  "employment-age-60-population": {
-    "value": 20616,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 60 to 64 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-60-employed": {
-    "value": 11545,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 60 to 64 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
   "employment-age-65-minimumAge": {
     "value": 65,
     "tag": "SOURCED",
@@ -1132,16 +1042,6 @@
   },
   "employment-age-65-maximumAge": {
     "value": 70,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 65 to 69 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-65-population": {
-    "value": 17288,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 65 to 69 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-65-employed": {
-    "value": 5765,
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 65 to 69 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
@@ -1155,43 +1055,10 @@
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 70 to 74 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
   },
-  "employment-age-70-population": {
-    "value": 13990,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 70 to 74 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-70-employed": {
-    "value": 2679,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 70 to 74 years. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
   "employment-age-75-minimumAge": {
     "value": 75,
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 75 years and over. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-75-population": {
-    "value": 21626,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 75 years and over. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "employment-age-75-employed": {
-    "value": 1903,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual averages, Table 3, https://www.bls.gov/cps/aa2019/cpsaat03.htm; civilian noninstitutional population and employed counts in thousands. Ratios are employed/population, not employed/labor force. Row 75 years and over. Source cohort boundary or published count is a point observation; no individual spread or source uncertainty interval is reconstructed."
-  },
-  "openingMissingCountyEmploymentScale": {
-    "value": 1,
-    "tag": "TUNABLE",
-    "citation": "No measured bound for this prototype parameter. Applies national age-cohort employment to a missing county/territory; unit scaling is a guess about local comparability.",
-    "spread": {
-      "status": "unmeasured",
-      "reason": "Calibration not run; this value is not claimed as an empirical estimate."
-    },
-    "stopgapId": "SG-P8-resident-employment-proxy",
-    "checkRange": {
-      "ref": "EMPIRICAL-RESIDENT-EMPLOYMENT-AGE"
-    }
   },
   "workCommitmentUrgency": {
     "value": 1,
@@ -8212,12 +8079,6 @@
       "unit": "minutes",
       "citation": "From a word in passing to a sit-down meeting."
     }
-  },
-  "employmentCalibrationUnemploymentPct": {
-    "value": 3.7,
-    "tag": "SOURCED",
-    "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day.",
-    "role": "coefficient"
   },
   "scfCalibrationAverageHourlyEarnings": {
     "value": 32.34,
