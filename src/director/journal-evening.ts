@@ -91,6 +91,8 @@ export function eveningTelling(
   const story = director.ledger.opening;
   if (!story || story.date > through) return null;
   if (!story.home.memberIds.includes(personId)) return null;
+  // The President gave it: they didn't watch themselves on the news.
+  if (story.president.id === personId) return null;
   const me = core.people.get(personId);
   if (!me) return null;
   const ids = [story.id as EntityId];
