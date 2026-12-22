@@ -712,29 +712,16 @@
       "grade": "good",
       "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
       "line": "Did you see the President's speech?",
-      "note": "He read the line above. The piece here says it from the record.",
       "parts": [
         "conversation.address-ask-seen.did-you-see-the-president-s-speech-when"
       ],
       "restoredFrom": "conversation.address-ask-seen.did-you-see-the-president-s-speech"
     },
     {
-      "i": 72,
-      "grade": "good",
-      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
-      "line": "You have been charged with a crime.",
-      "note": "He read the line above. The piece here says it from the record.",
-      "parts": [
-        "scene-words.cause-feeling:event:justice.charged-self.you-have-been-charged-with-offense"
-      ],
-      "restoredFrom": "scene-words.cause-charged-self.you-have-been-charged-with-a-crime"
-    },
-    {
       "i": 73,
       "grade": "good",
       "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
       "line": "You have been charged with a crime.",
-      "note": "He read the line above. The piece here says it from the record.",
       "parts": [
         "scene-words.cause-feeling:event:justice.charged-self.you-have-been-charged-with-offense"
       ],
@@ -745,7 +732,6 @@
       "grade": "good",
       "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
       "line": "Runnemede election office: NOTICE OF ELECTION / NOTICE IS HEREBY GIVEN that an election will be held in Runnemede on November 6, 2029 for the following Officers: Governor, Lieutenant Governor, Council member, Commissioner, Sheriff, County clerk, County treasurer and County assessor.",
-      "note": "He read the line above. The piece here says it from the record.",
       "parts": [
         "notice.election.notice-is-hereby-given-that-an-election-will-be-held-in-place-on-date-for-the-following-officers-office"
       ],
@@ -756,44 +742,20 @@
       "grade": "good",
       "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
       "line": "You have been acquitted.",
-      "note": "He read the line above. The piece here says it from the record.",
       "parts": [
         "scene-words.cause-feeling:event:justice.acquitted-self.you-have-been-acquitted-of-offense"
       ],
       "restoredFrom": "scene-words.cause-acquitted-self.you-have-been-acquitted-of-offense"
     },
     {
-      "i": 76,
-      "grade": "good",
-      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
-      "line": "You have been acquitted.",
-      "note": "He read the line above. The piece here says it from the record.",
-      "parts": [
-        "scene-words.cause-feeling:event:justice.acquitted-self.you-have-been-acquitted-of-offense"
-      ],
-      "restoredFrom": "scene-words.cause-acquitted-self.you-have-been-acquitted"
-    },
-    {
       "i": 77,
       "grade": "good",
       "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
       "line": "You have been convicted.",
-      "note": "He read the line above. The piece here says it from the record.",
       "parts": [
         "scene-words.cause-feeling:event:justice.convicted-self.you-have-been-convicted-of-offense"
       ],
       "restoredFrom": "scene-words.cause-convicted-self.you-have-been-convicted-of-offense"
-    },
-    {
-      "i": 78,
-      "grade": "good",
-      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
-      "line": "You have been convicted.",
-      "note": "He read the line above. The piece here says it from the record.",
-      "parts": [
-        "scene-words.cause-feeling:event:justice.convicted-self.you-have-been-convicted-of-offense"
-      ],
-      "restoredFrom": "scene-words.cause-convicted-self.you-have-been-convicted"
     }
   ]
 }
