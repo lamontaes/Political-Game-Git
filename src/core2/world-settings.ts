@@ -31,6 +31,8 @@ export interface WorldSettings {
     /** Party name to a strength multiplier. */
     partyStrength?: Readonly<Record<string, number>>;
   };
+  /** Dev mode: the written speech the President gives at the opening, by its id (src/director/written). */
+  readonly writtenSpeech?: string;
 }
 
 export function checkSettings(settings: WorldSettings): void {

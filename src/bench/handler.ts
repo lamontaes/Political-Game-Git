@@ -40,6 +40,7 @@ import {
 } from "./world";
 import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
+import { speechGiven } from "../director/written-scenes";
 import { openingArrivalMinute, openingFrames } from "./opening";
 import { loadingStory } from "./loading";
 import { faceOf, scenePlace } from "./scene";
@@ -57,6 +58,7 @@ import {
 import { newGameFaces } from "./appearance";
 import { pollingScene } from "./polling";
 import type { CoreState, PersonId } from "../core2/types";
+import type { WorldSettings } from "../core2/world-settings";
 import { benchProgress } from "./progress";
 import { handleDev } from "./dev-api";
 import { loadingStepLines } from "../english/loading-step-words";
@@ -127,6 +129,14 @@ const ROUTES: readonly Route[] = [
     run: async ({ url, send }) => {
       if (state.building)
         throw new Error("Opening generation is already running.");
+      const settings = url.searchParams.get("settings")
+        ? (JSON.parse(url.searchParams.get("settings")!) as WorldSettings)
+        : undefined;
+      // Story's speeches open a game in dev mode only. A saved life opens again as it began.
+      if (settings?.writtenSpeech && !devPermission && !replaying) {
+        send(403, { error: "Turn on dev mode in Options first." });
+        return;
+      }
       state.building = true;
       try {
         // The whole town, two-level (OPUS-CORE): full people for the
@@ -171,9 +181,7 @@ const ROUTES: readonly Route[] = [
                   playerGender: chosen.gender,
                 }
               : {}),
-            ...(url.searchParams.get("settings")
-              ? { settings: JSON.parse(url.searchParams.get("settings")!) }
-              : {}),
+            ...(settings ? { settings } : {}),
             ...(url.searchParams.get("placeKey")
               ? { placeKey: url.searchParams.get("placeKey")! }
               : {}),
@@ -216,12 +224,17 @@ const ROUTES: readonly Route[] = [
         state.buildProgress = { stage: "done", done: 0, total: 0 };
         // A scene the director already staged for today (the address the
         // household watches that evening) plays first.
+        const written = speechGiven(world.director) !== null;
         const staged = world.director.ledger.people
           .get(entrant.personId)
           ?.schedule.find(
             (row) =>
               row.date === world.core.date &&
-              row.outcome.startsWith("scene") &&
+              // A written speech dev mode asked for is shown even in a life
+              // whose board passes the address over that day.
+              (row.outcome.startsWith("scene") ||
+                (written &&
+                  row.momentId.endsWith(world.director.ledger.opening!.id))) &&
               row.bindings.length > 0,
           );
         // Shown now, it is opened: the director's waiting list does not stop

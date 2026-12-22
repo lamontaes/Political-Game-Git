@@ -44,6 +44,7 @@ import { keyChambersOf } from "../core2/opening-key-people";
 import { LEADERSHIP_MODULE_ID, organize } from "../core2/modules/leadership";
 import { markWordsStopgap } from "../core2/stopgaps";
 import { P } from "../core2/parameters";
+import { writtenAddress, writtenSpeechOf } from "./written/speech";
 import type { AddressKind } from "./address-kind";
 import type { OpeningLevel, PlannedPoint } from "./speech-outline";
 
@@ -204,6 +205,8 @@ export function composeOpeningStory(
   core: CoreState,
   playerId: PersonId,
   recordId: string = `${OPENING_ADDRESS_EVENT}:${core.date}`,
+  /** Dev mode's written speech, given in place of a composed one where its conditions hold. */
+  writtenSpeech?: string,
 ): OpeningStory | null {
   const api = coreAPI(core);
   const player = core.people.get(playerId);
@@ -217,7 +220,9 @@ export function composeOpeningStory(
   )
     ? "inaugural"
     : "state-of-the-union";
-  const composed = composeAddressOf(core, president, official, kind, recordId);
+  const composed =
+    (writtenSpeech ? writtenAddress(core, writtenSpeech) : null) ??
+    composeAddressOf(core, president, official, kind, recordId);
   if (!composed?.sentences.length) return null;
   const { sentences, addressKind, story, theme, asks, points } = composed;
   const pastFact = (kindKey: string) =>
@@ -358,9 +363,10 @@ export function tellFederalAddress(
 export function recordOpeningStory(
   core: CoreState,
   playerId: PersonId,
+  writtenSpeech?: string,
 ): OpeningStory | null {
   organizeKeyChambers(core, playerId);
-  const story = composeOpeningStory(core, playerId);
+  const story = composeOpeningStory(core, playerId, undefined, writtenSpeech);
   if (!story) return null;
   const { witnessIds, facts } = addressRecordOf(core, playerId, story);
   applyCoreEvent(core, {
@@ -372,8 +378,15 @@ export function recordOpeningStory(
     placeId: core.people.get(playerId)!.placeId,
     source: {
       tag: "SOURCED",
-      citation:
-        "The President's address, told by the one outline planner from the world's records (data/english/outlines.json).",
+      ...(writtenSpeechOf(story.address.sentences)
+        ? {
+            citation:
+              "The President's address, as Story wrote it (data/english/written/speeches).",
+          }
+        : {
+            citation:
+              "The President's address, told by the one outline planner from the world's records (data/english/outlines.json).",
+          }),
       asOf: core.date as never,
     },
     publicRecord: true,

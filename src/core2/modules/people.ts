@@ -245,7 +245,7 @@ export {
   type SchoolMeasureRow,
 } from "../school-measures";
 /** A person's school day, read through the people family's entry. */
-export { schoolDayOf } from "./school";
+export { isSchoolDay, schoolDayOf } from "./school";
 export { isNoncitizen, isUnauthorized } from "../citizenship";
 export { SPEECH_MODULE_ID, addressesGivenBy, deliverSpeech } from "./speech";
 export { ENCOUNTERS, meetAtMeeting, meetInTalk } from "../encounters";

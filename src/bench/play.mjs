@@ -46,6 +46,7 @@ import { replyWhy } from "./ui/dev-reply-why.mjs";
 
 import { devWatchSections } from "./ui/dev-watch.mjs";
 import { devScenePanel } from "./ui/dev-scene.mjs";
+import { sendDevRequest } from "./ui/dev-request.mjs";
 import { devCampaignPanel } from "./ui/dev-campaign.mjs";
 import { devRunPanel } from "./ui/dev-run.mjs";
 import {
@@ -2436,6 +2437,7 @@ async function showStory(momentId) {
   // A scene with a purpose is its own exchange; any other opens a talk.
   // The narrator sets the scene alone; Continue, then the person speaks.
   const withId = story.talk?.askerId ?? story.talkToId;
+  if (story.written) return playWritten(story);
   const setting = story.narration.map((line) =>
     talkLine({
       kind: "speech narration",
@@ -2516,6 +2518,44 @@ async function showStory(momentId) {
     replies: [],
   });
   setScales({ available: false });
+}
+/** A scene from Story's own file: one box at a time, then the replies where the player has any. */
+function playWritten(story) {
+  const { boxes, start } = story.written;
+  const play = (id, path, said) => {
+    const box = boxes[id];
+    setWho(box.speakerId, box.speakerId ? story.names[box.speakerId] : null);
+    talkControls({ silent: false, leave: false });
+    setScales({ available: false });
+    const who = {
+      mineWho: $("card-name").textContent,
+      theirWho: $("talk-name").textContent,
+    };
+    // What the player just said stays over the answer to it.
+    const before = said ? [{ text: said, mine: true }] : [];
+    fillTalk({
+      lines: box.speakerId
+        ? transcript([...before, { text: box.text }], who)
+        : [
+            ...transcript(before, who),
+            talkLine({ kind: "speech narration", text: box.text }),
+          ],
+      replies: replies(
+        box.replies.map((reply, index) => ({ ...reply, index })),
+        async (reply) => {
+          const chosen = [...path, reply.index];
+          await api(
+            `/api/story/reply?${new URLSearchParams({ momentId: story.momentId, path: chosen.join(".") })}`,
+            "POST",
+          );
+          play(reply.next, chosen, reply.text);
+        },
+      ),
+    });
+    if (!box.replies.length && box.next)
+      onContinue = () => play(box.next, path);
+  };
+  play(start, []);
 }
 /** A scene with a purpose, tapped through: each reply leads to its own branch, to the close. */
 function playExchange(story) {
@@ -3748,6 +3788,11 @@ const sheets = {
               labels: controls.devScene,
               wordOf: keyWords,
               onDone: () => refresh(),
+              openScene: async (momentId) => {
+                closeCards();
+                await refresh({ keepBackdrop: true });
+                await showStory(momentId);
+              },
             }),
           ]
         : []),
@@ -6335,6 +6380,35 @@ $("seed-random").addEventListener("click", () => void drawSeed());
 // the figure each step means (owner, Nov 8: "the figure itself in each control"). The
 // chosen step of each row is kept here; the server reads the settings it makes.
 const worldStep = {};
+// Dev mode: the written speech the new world opens on, by its place in the list; 0 is the usual one.
+let speechStep = 0;
+let speechIds = [];
+function speechRow() {
+  const steps = [controls.worldSettings.usual, ...speechIds];
+  return lookRow(
+    {
+      id: "world-speech",
+      label: controls.worldSettings.speech,
+      value: steps[speechStep],
+    },
+    {
+      onMove: (_id, by) => {
+        speechStep = Math.max(0, Math.min(steps.length - 1, speechStep + by));
+        drawWorldRows();
+      },
+      arrowLabel: (by, r) =>
+        controls.creator[by < 0 ? "previous" : "next"].replace(
+          "{row}",
+          r.label.toLowerCase(),
+        ),
+    },
+  );
+}
+async function readSpeeches() {
+  speechIds = devModeOn() ? await sendDevRequest("written-speeches") : [];
+  speechStep = Math.min(speechStep, speechIds.length);
+  drawWorldRows();
+}
 function worldWords(row, value) {
   const w = controls.worldSettings;
   const words = (template, n) => template.replace("{n}", String(n));
@@ -6384,6 +6458,7 @@ function drawWorldRows() {
         },
       );
     }),
+    ...(speechIds.length ? [speechRow()] : []),
   );
 }
 function worldSettings() {
@@ -6414,6 +6489,7 @@ function worldSettings() {
       : {}),
     ...(Object.keys(economy).length ? { economy } : {}),
     ...(Object.keys(politics).length ? { politics } : {}),
+    ...(speechStep ? { writtenSpeech: speechIds[speechStep - 1] } : {}),
   };
   return Object.keys(settings).length ? settings : undefined;
 }
@@ -6575,6 +6651,7 @@ async function openCreator() {
 $("new-life").addEventListener("click", () => frontPanel("front-new"));
 $("new-advanced").addEventListener("click", () => {
   drawWorldRows();
+  void readSpeeches();
   frontPanel("front-advanced");
 });
 $("new-start").addEventListener("click", () => void openCreator());

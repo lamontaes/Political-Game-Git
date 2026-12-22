@@ -17,6 +17,7 @@ import type { PartTie } from "../english/bank-parts";
 import { OUTLINE_BANK_PARTS } from "../english/outline-planner";
 import { ADDRESS_FACT } from "./opening-facts";
 import { P } from "../core2/parameters";
+import { writtenBox, writtenQuote } from "../english/written-pieces";
 
 /** One sentence of an address, as its record keeps it. */
 export interface SaidSentence {
@@ -56,6 +57,9 @@ const SLOT = /\{([\w-]+)\}/g;
 export function sentenceText(
   sentence: Pick<SaidSentence, "pieces" | "values" | "bare">,
 ): string {
+  // A box of a written speech is said whole, in its writer's own words.
+  const written = writtenBox(sentence.pieces[P.zero]);
+  if (written !== null) return written;
   return joinPieces(
     sentence.pieces.flatMap((key) => {
       const template = TEXT_OF.get(key);
@@ -179,5 +183,7 @@ export function rememberedOf(
 ): string | null {
   const at = Number(facts?.[ADDRESS_FACT.rememberedAt]);
   const sentence = Number.isInteger(at) ? saidOf(facts)[at] : undefined;
-  return sentence ? sentenceText(sentence) : null;
+  if (!sentence) return null;
+  // A written speech names the sentence people repeat.
+  return writtenQuote(sentence.pieces[P.zero]) ?? sentenceText(sentence);
 }

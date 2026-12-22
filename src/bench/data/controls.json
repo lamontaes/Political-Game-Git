@@ -127,6 +127,7 @@
     "opening": "Preparing the opening"
   },
   "worldSettings": {
+    "speech": "Speech",
     "rows": [
       {
         "id": "population",
@@ -338,6 +339,7 @@
     "where": "Where",
     "any": "Any",
     "begun": "Begun for",
+    "written": "Written",
     "came": "{record} came after {days} days",
     "neverCame": "{record} never came in {days} days",
     "states": {

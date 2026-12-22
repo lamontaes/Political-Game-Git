@@ -16,6 +16,14 @@ import { ownUpkeep, reserveHours } from "../core2/day-hours";
 import { homeUpkeep } from "../core2/closeness";
 import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
 import { bookkeeping } from "../core2/bookkeeping";
+import { WRITTEN_SCENES } from "../english/written-pieces";
+import {
+  castHere,
+  castScene,
+  speechGiven,
+  speechWhyNot,
+  stageWritten,
+} from "../director/written-scenes";
 import { journalCheckCounts } from "../core2/journal";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { parameter } from "../core2/parameters";
@@ -1597,6 +1605,54 @@ export class DevMode {
   }
 
   /**
+   * Story's written scenes: what each is called, and why it can't be played
+   * where the President gave no written speech (the speech asked for at the
+   * new world, and the condition that stopped it). Reads only.
+   */
+  writtenScenes() {
+    const given = this.director ? speechGiven(this.director) : null;
+    const asked = buildRecipeOf(this.core)?.options.settings?.writtenSpeech;
+    const stopped = asked && !given ? speechWhyNot(this.core, asked) : null;
+    const playerId = this.player?.personId as PersonId | undefined;
+    const whyNot = (sceneId: string): string | null => {
+      if (stopped) return `${asked}: ${stopped}`;
+      if (!given || !playerId)
+        return "the President hasn't given a written speech";
+      // The button goes to the day after the speech itself, so on the day of
+      // it only the casting can stop a scene.
+      const cast =
+        this.core.date === given.date
+          ? castHere(this.core, playerId, sceneId)
+          : castScene(this.core, playerId, sceneId, given);
+      return "why" in cast ? cast.why : null;
+    };
+    return WRITTEN_SCENES.map((scene) => ({
+      id: scene.id,
+      title: scene.title,
+      speech: given?.speechId ?? null,
+      why: whyNot(scene.id),
+    }));
+  }
+
+  /**
+   * One written scene on the player's own clock: the days go by until the one
+   * after the speech, the scene is cast in the town and the clock runs on to
+   * it. Says why where the town or the day doesn't fit it.
+   */
+  playWritten(sceneId: string) {
+    const playerId = this.player?.personId as PersonId | undefined;
+    if (!playerId || !this.director)
+      throw new Error("There is no player to run the world for.");
+    const since =
+      this.director.ledger.people.get(playerId)?.schedule.length ?? 0;
+    const given = speechGiven(this.director);
+    if (given && this.core.date === given.date) this.playerDay("", since);
+    const staged = stageWritten(this.core, this.director, playerId, sceneId);
+    if ("why" in staged) throw new Error(staged.why);
+    return { ...staged, ...this.reachScene(sceneId, since) };
+  }
+
+  /**
    * The player's scenes that wait for them, highest rank first: each with its
    * type, its rank against the life's pace, the day it was staged, the last
    * day it may open and whether it is due now, from the director's one list
@@ -1922,7 +1978,8 @@ export class DevMode {
             (row) =>
               (row.outcome === "scene-waiting" ||
                 row.outcome === "scene-now") &&
-              row.bindings.some((bound) => bound.typeKey === typeKey),
+              (row.written?.sceneId === typeKey ||
+                row.bindings.some((bound) => bound.typeKey === typeKey)),
           )
           .map((row) => row.momentId),
       );

@@ -21,9 +21,9 @@ let lastType = "";
 
 /**
  * The panel. `labels` is controls.devScene; `wordOf(kind)` says a setting kind in words;
- * `onDone()` refreshes the game's screens.
+ * `onDone()` refreshes the game's screens; `openScene(momentId)` plays a scene now.
  */
-export async function devScenePanel({ labels, wordOf, onDone }) {
+export async function devScenePanel({ labels, wordOf, onDone, openScene }) {
   const scenes = await send("scenes");
   // Every kind, under the one of three headings that says what dev mode can do for it (the
   // engines' own records decide it, `scenes()`): bring it about now, run the world until its
@@ -170,10 +170,35 @@ export async function devScenePanel({ labels, wordOf, onDone }) {
       make.disabled = false;
     }
   });
+  // Story's written scenes, each playable the day after the President gave a written speech; one
+  // that can't be says why in its own name.
+  const written = (await send("written-scenes")).map((row) => {
+    const button = makeButton({
+      className: "action small",
+      textContent: row.why ? `${row.title} (${row.why})` : row.title,
+    });
+    button.dataset.written = row.id;
+    button.disabled = Boolean(row.why);
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const { momentId } = await send("written-scene", { sceneId: row.id });
+        lastResult = "";
+        await openScene(momentId);
+      } catch (error) {
+        lastResult = error.message;
+        result.textContent = lastResult;
+        button.disabled = false;
+      }
+    });
+    return button;
+  });
   return el(
     "section",
     { className: "dev-only dev-scene" },
     el("h3", { textContent: labels.title }),
+    el("h4", { textContent: labels.written }),
+    stateRow("written", written),
     ...groups,
     pickers,
     el("div", { className: "acts" }, make),

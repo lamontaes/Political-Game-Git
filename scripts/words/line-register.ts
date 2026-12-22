@@ -3,7 +3,7 @@
  * of dialogue or narration or whatever in the code has to be traced so easily,
  * there can be no leftovers because it's all registered").
  *
- * It is computed, never typed: three readers over what is already there, so
+ * It is computed, never typed: four readers over what is already there, so
  * there is no second list to drift.
  *  - Bank lines: every piece in `data/english/parts/*.json`, with its bank,
  *    move, the tie it declares (facts, a slot filled from a record, or none),
@@ -13,8 +13,11 @@
  *    through a bank.
  *  - Data-held lines: sentence-shaped strings in the json data files beside
  *    that code (screen labels, situation text) that are not in a bank.
+ *  - Written lines: every line of Story's whole speeches and scenes
+ *    (`data/english/written`), tied through its speech or scene: what starts
+ *    it and what it needs, and whether anything in it leads to the line.
  * A guard (`tests/guards/english/line-register.test.ts`) lets none of the
- * three grow beyond its baseline, so what the register lists only shrinks.
+ * four grow beyond its baseline, so what the register lists only shrinks.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -23,6 +26,10 @@ import {
   bankNames,
   type Tie,
 } from "../../src/english/line-register";
+import {
+  WRITTEN_SCENES,
+  WRITTEN_SPEECHES,
+} from "../../src/english/written-pieces";
 
 export const ROOT = path.resolve(import.meta.dirname, "../..");
 const PARTS_DIR = path.join(ROOT, "data/english/parts");
@@ -305,6 +312,95 @@ export function dataHeldLines(): Record<string, number> {
   return out;
 }
 
+/** One line of a written speech or scene, tied through the piece it belongs to. */
+export interface WrittenLine {
+  key: string;
+  text: string;
+  /** What starts the piece it is said in. */
+  startedBy: string;
+  /** The conditions that open it: the piece's own, then the line's. */
+  needs: readonly string[];
+  /** Whether the piece leads to it. A retelling no scene says is not reached. */
+  reached: boolean;
+}
+
+/** Every line of the written speeches and scenes, box by box. */
+export function writtenLines(
+  speeches = WRITTEN_SPEECHES,
+  scenes = WRITTEN_SCENES,
+): WrittenLine[] {
+  const lines: WrittenLine[] = [];
+  const said = new Set<string>();
+  for (const scene of scenes) {
+    const key = `written/scenes/${scene.id}`;
+    const nodes = new Map(scene.nodes.map((node) => [node.id, node]));
+    const seen = new Set<string>();
+    const walk = (id: string): void => {
+      const node = nodes.get(id);
+      if (!node || seen.has(id)) return;
+      seen.add(id);
+      for (const row of [node, ...(node.replies ?? [])])
+        if (row.next) walk(row.next);
+    };
+    walk(scene.start);
+    const add = (
+      at: string,
+      row: {
+        text?: string;
+        heard?: string;
+        version?: number;
+        when?: string;
+      },
+      reached: boolean,
+    ) => {
+      // A retelling is the speech's own line, registered there.
+      if (row.heard !== undefined) {
+        if (reached) said.add(`${row.heard}:${(row.version ?? 1) - 1}`);
+        return;
+      }
+      lines.push({
+        key: `${key}:${at}`,
+        text: row.text!,
+        startedBy: scene.stage,
+        needs: [...scene.needs, ...(row.when ? [row.when] : [])],
+        reached,
+      });
+    };
+    for (const node of scene.nodes) {
+      const reached = seen.has(node.id);
+      add(node.id, node, reached);
+      node.replies?.forEach((reply, at) =>
+        add(`${node.id}:reply-${at + 1}`, reply, reached),
+      );
+      if (node.end) add(`${node.id}:end`, { text: node.end }, reached);
+    }
+  }
+  for (const speech of speeches) {
+    const key = `written/speeches/${speech.id}`;
+    const add = (at: string, text: string, reached: boolean, when?: string) =>
+      lines.push({
+        key: `${key}:${at}`,
+        text,
+        startedBy: "president.address",
+        needs: [...speech.needs, ...(when ? [when] : [])],
+        reached,
+      });
+    speech.boxes.forEach((box, at) => {
+      add(`box-${at + 1}`, box.text, true);
+      box.swaps?.forEach((swap, n) =>
+        add(`box-${at + 1}:swap-${n + 1}`, swap.text, true, swap.when),
+      );
+    });
+    for (const [kind, rows] of Object.entries(speech.heard))
+      rows.forEach((row, at) =>
+        typeof row === "string"
+          ? add(`${kind}-${at + 1}`, row, said.has(`${kind}:${at}`))
+          : add(`${kind}-${at + 1}`, row.text, false, row.when),
+      );
+  }
+  return lines;
+}
+
 /** The banks no code in `src` reads (their file name appears in no source file). */
 export function unreadBanks(): string[] {
   const sources = SOURCE_DIRS.concat(["src/core2"]).flatMap((dir) =>
@@ -428,6 +524,7 @@ export function registerCounts() {
       .map((line) => line.key)
       .sort(),
     ...unreadBanksByGrade(),
+    writtenLines: writtenLines(),
     codeLines: codeLines(),
     dataHeldLines: dataHeldLines(),
   };
@@ -442,6 +539,9 @@ export function baselineOf(counts = registerCounts()) {
     unreachedConversation: counts.unreachedConversation,
     unreadBanks: counts.unreadBanks,
     goodWaitingForReader: counts.goodWaitingForReader,
+    writtenUnsaid: counts.writtenLines
+      .filter((line) => !line.reached)
+      .map((line) => line.key),
     codeLines: counts.codeLines,
     dataHeldLines: counts.dataHeldLines,
   };
@@ -471,6 +571,10 @@ if (process.argv[1]?.endsWith("line-register.ts")) {
         unreachedConversationLines: counts.unreachedConversation.length,
         unreadBanks: counts.unreadBanks,
         goodWaitingForReader: counts.goodWaitingForReader,
+        writtenLines: counts.writtenLines.length,
+        writtenLinesNothingSays: counts.writtenLines.filter(
+          (line) => !line.reached,
+        ).length,
         codeLines: sum(counts.codeLines),
         dataHeldLines: sum(counts.dataHeldLines),
       },
