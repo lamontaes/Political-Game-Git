@@ -1,6 +1,17 @@
 # S3: one talk, played from whole written scenes
 
-Dec 22, 2026. For the CTO to read before any code. Checked against main at `2c2a6c4817`. No code in this pull request.
+Dec 22, 2026. Checked against main at `2c2a6c4817`. No code in this pull request.
+
+**Approved (CTO, Dec 22, 2026):** the one road, one file for each speech, `heard` lines, conditions the game can look up, nothing guessed when one is false, and a build that fails on a missing slot. No old line goes until no world is left without a speech.
+
+**Changed the same night.** Where the page below says otherwise, this wins:
+
+1. **The writer's file is the only master.** It stays under `docs/story/written/`. What the game loads is made from it by a script, and records the commit it came from. Nobody edits a second copy by hand.
+2. **Conditions are plain sentences.** One table goes from each exact sentence to the check that answers it. A sentence that isn't in the table fails the build. It is never skipped and never counted as true. The list is `written-scenes-conditions.md` in this folder, on its way in from the branch `claude/dec22-conditions-list`.
+3. **A fact opens a scene. An amount only makes it likelier,** and never opens or shuts one at a number.
+4. **A scene may record what the player said, did or promised. It may not make something true about the world.** The game's own events do that, and the scene is about them.
+5. **Notes for writers stay out of the game folder:** sources, patterns, and what each person wants and knows.
+6. **The reader is built first, by session B,** in dev mode only, with one speech and one talk. Normal play changes when the owner has read the writing. The door faults and the spoken year are still their own small pull request.
 
 I read the first four files on `claude/story-written` (two inaugurals, two talks after the speech). The writing side of the shape works: lines, replies, what follows, swaps and an end turn into the game's own tree almost as they are. What has to change is under "What the files need".
 
@@ -247,8 +258,8 @@ Steps 2 to 4 only need tonight's files. Nothing waits for step 7.
 
 A script plays one life for a year through the same routes the screen uses, talks to one person a day, and writes down every line the player reads, who said it and where. It reports how many lines were read before, and the worst ten. It runs again after each step above, same place and seed, and the number has to fall.
 
-## For the CTO to settle
+## Settled (CTO, Dec 22, 2026)
 
-- **Lines with no slot.** A check from November fails a line with no name or place in it, and only its count may go down. Whole scenes will have many such lines. The newer ruling allows scenes written in advance, so I'd keep that check for the old banks and hold written scenes to the repeat count instead.
-- **Who gives a President a home town, parents and earlier work.** It is the people engine, not Story. Without it, the first speeches must not lean on the speaker's own past.
-- **How many versions a kind needs before its old pieces go.** I'd say three.
+- **Lines with no slot.** The November check stays, with no exemption for written scenes. A written line is registered through its scene: what starts it, and what it needs. A written line no scene can reach still fails.
+- **A President's home town, family and earlier work.** Not Story's. `officials-past-plan.md` in this folder has the steps. Until those land, a speech that leans on the speaker's own past isn't offered.
+- **When a kind's old pieces go.** No fixed number of versions. They go when the year's script, in places drawn at random, shows fewer repeats with the whole scenes than with the pieces, and never comes up with no scene at all.
