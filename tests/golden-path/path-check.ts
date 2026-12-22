@@ -57,12 +57,15 @@ import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { benchScene } from "../../src/bench/scene";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import {
+  allContests,
   atLargeGroup,
   ballot,
+  checkEligibility,
   filingOf,
   incumbentOf,
   petitionCirculating,
   petitionOf,
+  playerRaceReachable,
   type ContestRow,
 } from "../../src/core2/modules/elections";
 import { decisionOf } from "../../src/core2/modules/candidacy";
@@ -158,13 +161,14 @@ const asked = [
 const proof = new Map<(typeof asked)[number], string>();
 
 /**
- * How many weeks the character waits for a filing window before the place is
- * passed over. Waiting is most of the run's time (Eagle Bend, Minnesota: 314 s
- * for 77 weeks), and nothing is checked while it lasts.
+ * How far ahead, in weeks, a filing window may open before the place is passed
+ * over. Waiting is most of the run's time (Eagle Bend, Minnesota: 314 s for 77
+ * weeks), and nothing is checked while it lasts. Eleven of sixteen places
+ * drawn on Dec 21 open a race inside this.
  */
-const WAIT_WEEKS = 60;
-/** How many places are drawn, at most, to find one that opens a race in that time. */
-const DRAWS = 6;
+const WAIT_WEEKS = 78;
+/** How many places are drawn, at most, to find one: each passed over costs only its opening. */
+const DRAWS = 8;
 
 const started = performance.now();
 let w!: ReturnType<typeof buildBenchWorld>;
@@ -299,10 +303,30 @@ function waitForRace(): Enterable | undefined {
     );
   let choice = enterableNow();
   const from = w.core.date;
-  // A place whose own calendar opens nothing in time is known on the first day.
-  const opens = governmentView(w.core, me).nextFiling?.filingOpens;
-  if (opens && opens > addDays(makeIsoDate(from), WAIT_WEEKS * 7)) {
-    tell(`the next filing window opens on ${opens}`);
+  // Whether any race here is one this player can enter in time is on the
+  // elections calendar from the first day, by the clerk's own rules: a place
+  // with none is not lived through to learn it.
+  const api = coreAPI(w.core);
+  const last = addDays(makeIsoDate(from), WAIT_WEEKS * 7);
+  const ahead = allContests(api).filter(
+    (c) =>
+      c.filingDeadline >= from &&
+      (c.filingOpens ?? from) <= last &&
+      playerRaceReachable(api, c.id),
+  );
+  // Met today, or by the calendar alone: the window opens, the birthday comes.
+  const mine = ahead.filter((c) =>
+    checkEligibility(api, me, c.id).every(
+      (k) =>
+        k.met ||
+        k.window === "before-open" ||
+        (k.metOn !== undefined && k.metOn <= c.filingDeadline),
+    ),
+  );
+  if (!mine.length) {
+    tell(
+      `no race on the calendar by ${last} that the player can enter (${ahead.length} open to residents)`,
+    );
     return undefined;
   }
   for (let week = 0; week < WAIT_WEEKS && !choice.race; week++) {
