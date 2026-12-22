@@ -3,98 +3,138 @@
   "title": "Five sentences",
   "stage": "first-talk",
   "pattern": "A47 The first word on the address",
-  "place": "A bench by the playground, the afternoon after the speech",
+  "place": "A bench outdoors in the middle of town, the afternoon after the speech",
   "people": [
     {
       "id": "boy",
-      "role": "a boy you've never met, doing homework on the bench",
+      "role": "a boy you've never met, doing homework on the bench; he doesn't give his name",
       "example": "",
       "age": 10,
       "knows_you": "Never seen you before",
-      "wants": "Five sentences, so he can go play",
-      "knows": "The teacher watched the speech. He didn't.",
-      "has_wrong": "Thinks anybody grown up must have watched it"
+      "wants": "Five sentences, so he can be done",
+      "knows": "His teacher watched the speech. He didn't.",
+      "has_wrong": "Thinks anybody grown up must have an opinion ready"
     },
     {
-      "id": "father",
-      "role": "his father, over at the swings with a smaller child",
+      "id": "mother",
+      "role": "his mother, loading groceries into a car across from the bench",
       "example": "",
-      "age": 37,
+      "age": 36,
       "knows_you": "Never seen you before",
-      "wants": "The homework done before dinner",
-      "knows": "Didn't watch it either",
+      "wants": "The homework done before supper",
+      "knows": "That he's asking",
       "has_wrong": ""
     }
   ],
-  "needs": [
-    "You're outdoors in the neighborhood the day after the speech",
-    "School is in session",
-    "The unswapped lines work after any speech"
+  "needs": ["It's the day after the speech and school is in session"],
+  "fills": [
+    "Casey Marsh stands in for the player's own name, and the game spells it out",
+    "The teacher isn't named"
   ],
-  "fills": ["Casey Marsh stands in for the player's own name"],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC019, a Michigan family with two children doing homework while the adults talk politics. Shape taken: the child counts how much is left, bargains, and turns whatever is said into something to write down.",
-    "Same corpus, SBC009, a teenager helping another with math. Shape taken: the helper says it once, then again simpler, and the other writes only the last part."
+    "Same corpus, SBC009, a teenager helping another with math. Shape taken: the helper says it once, then again simpler."
   ],
   "start": "k1",
   "nodes": [
     {
       "id": "k1",
       "who": "narrator",
-      "text": "There's a boy at the other end of the bench with a notebook on his knees. He's been looking at you for a while.",
+      "text": "There's a boy at the other end of the bench, nine or ten years old, with a notebook on his knees. He's been looking at you for a while.",
       "next": "k2"
     },
     {
       "id": "k2",
       "who": "boy",
-      "text": "Did you see the President yesterday?",
+      "text": "Did you see the President's speech yesterday?",
       "replies": [
         {
-          "text": "On TV, yeah.",
+          "text": "Yeah, I saw it.",
           "next": "k3"
         },
         {
-          "text": "Does somebody know you're over here?",
+          "text": "Where's your mom or dad?",
           "next": "k2b"
-        },
-        {
-          "text": "Some of it. Why?",
-          "next": "k3"
         }
       ]
     },
     {
       "id": "k2b",
       "who": "boy",
-      "text": "That's my dad. He said I could ask you. Dad!",
+      "text": "She's right there. She said I could ask people if I stay on the bench.",
       "next": "k2c"
     },
     {
       "id": "k2c",
       "who": "narrator",
-      "text": "A man over by the swings has one hand on a baby swing and waves with the other one. \"Sorry!\" he calls. \"We didn't watch it!\"",
+      "text": "Across the way, a woman putting groceries in a car looks up and waves.",
       "next": "k3"
     },
     {
       "id": "k3",
       "who": "boy",
-      "text": "I have to write five sentences about the speech. I can't go on the slide till I have five, and I didn't see it. My dad said to make something up, but Mrs. Keller saw it.",
+      "text": "I have to write five sentences about it, and we didn't have it on. I've got two. \"The President gave a speech.\" \"It was in Washington.\"",
       "replies": [
         {
-          "text": "What have you got so far?",
-          "next": "k4"
+          "text": "What do you need to know?",
+          "next": "k5"
         },
         {
-          "text": "Okay. What do you want to know?",
+          "text": "What would you have said, if you were President?",
+          "next": "v1"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "who": "boy",
+      "text": "Me? I'd say everybody gets a day off. And I'd say about dogs, that you can't leave them outside when it's cold.",
+      "replies": [
+        {
+          "text": "Write that down. That's better than most of them.",
+          "next": "v2"
+        },
+        {
+          "text": "That's good. But your teacher wants to know what he said.",
           "next": "k5"
         }
       ]
     },
     {
-      "id": "k4",
+      "id": "v2",
       "who": "boy",
-      "text": "\"The President gave a speech.\" And then I put, \"It was in Washington.\" So that's two.",
-      "next": "k5"
+      "text": "Can I? It's supposed to be about him.",
+      "replies": [
+        {
+          "text": "Say, \"If I were President, I would...\" and go from there.",
+          "next": "v3"
+        },
+        {
+          "text": "You're right. Ask me about him.",
+          "next": "k5"
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "who": "narrator",
+      "text": "He bends over the notebook. He writes for so long that his mother comes over to see what's holding him up. She reads it over his shoulder.",
+      "next": "v4"
+    },
+    {
+      "id": "v4",
+      "who": "mother",
+      "text": "Is this what the teacher asked for?",
+      "replies": [
+        {
+          "text": "It was my idea. I thought it was pretty good.",
+          "next": "e5"
+        },
+        {
+          "text": "Not exactly. I got him off the subject. Sorry.",
+          "next": "e6"
+        }
+      ]
     },
     {
       "id": "k5",
@@ -102,25 +142,17 @@
       "text": "What was it about?",
       "replies": [
         {
-          "text": "It was about the country, and everybody doing a better job of getting along.",
-          "next": "k6a",
-          "swaps": [
-            {
-              "when": "the speech was hopeful-republican-the-firehouse",
-              "text": "It was about his dad. His dad was a volunteer fireman, and he'd leave dinner to go put out fires."
-            },
-            {
-              "when": "the speech was combative-democrat-one-railroad",
-              "text": "It was about big companies pushing people around, and how farmers fought back against the railroads a long time ago."
-            }
-          ]
+          "heard": "gist",
+          "text": "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
+          "next": "k6a"
         },
         {
-          "text": "He said thank you, and he said he'd try hard, and he said God bless America.",
+          "heard": "picture",
+          "text": "That letter from the insurance company, with the tape on it. I keep thinking about that.",
           "next": "k6b"
         },
         {
-          "text": "Mostly it was a lot of grown-ups standing outside in their good coats.",
+          "text": "A lot of people in good coats stood outside, and one of them talked.",
           "next": "k6c"
         }
       ]
@@ -128,52 +160,72 @@
     {
       "id": "k6a",
       "who": "boy",
-      "text": "How do you spell... never mind. I'm going to put \"He wants people to be nice.\"",
-      "next": "k7",
-      "swaps": [
+      "text": "That's long. Can I just put the first part?",
+      "replies": [
         {
-          "when": "the speech was hopeful-republican-the-firehouse",
-          "text": "Did he drive the truck? I'm going to put that he drove the truck."
+          "text": "Sure. Stop when your hand gets tired.",
+          "next": "k7"
         },
         {
-          "when": "the speech was combative-democrat-one-railroad",
-          "text": "How do you spell railroad? Is it one word? What did the farmers do, did they blow it up?"
+          "text": "Put it in your own words. That's what she wants anyway.",
+          "next": "k7"
         }
       ]
     },
     {
       "id": "k6b",
       "who": "boy",
-      "text": "That's good, that's three things. I can make that three sentences. He said thank you. He said he would try hard. Wait, do I have to put God bless America in those marks?",
-      "next": "k7"
+      "text": "Is that what it was about, or is that just a thing in it?",
+      "replies": [
+        {
+          "text": "It's just a thing in it. But it's the part I remember.",
+          "next": "k7"
+        },
+        {
+          "text": "I think it was kind of the whole speech.",
+          "next": "k7"
+        }
+      ]
     },
     {
       "id": "k6c",
       "who": "boy",
-      "text": "Was it cold? Did anybody fall down?",
-      "next": "k7"
+      "text": "She's going to know I didn't see it if I put that.",
+      "replies": [
+        {
+          "heard": "gist",
+          "text": "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
+          "next": "k7"
+        },
+        {
+          "text": "She might like it.",
+          "next": "k7"
+        }
+      ]
     },
     {
       "id": "k7",
       "who": "narrator",
-      "text": "He writes for a while, pushing down hard. He counts the lines with the end of his pencil.",
+      "text": "He writes, pushing down hard, and counts the lines with the end of his pencil.",
       "next": "k8"
     },
     {
       "id": "k8",
       "who": "boy",
-      "text": "I need one more. Do you like him?",
+      "text": "One more, and it has to be what somebody thought of it. Did you like it?",
       "replies": [
         {
-          "text": "Yeah, I do.",
+          "heard": "liked",
+          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
           "next": "k9a"
         },
         {
-          "text": "Not much, no.",
+          "heard": "doubted",
+          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
           "next": "k9b"
         },
         {
-          "text": "I don't know yet. He just got there.",
+          "text": "I'm still making up my mind.",
           "next": "k9c"
         }
       ]
@@ -181,78 +233,98 @@
     {
       "id": "k9a",
       "who": "boy",
-      "text": "My grandpa doesn't. He turns it off. I'm going to put you.",
+      "text": "Okay. My grandpa doesn't like him. He says a word every time he's on.",
       "next": "k10"
     },
     {
       "id": "k9b",
       "who": "boy",
-      "text": "My mom doesn't either. She says we can't say so at school. Can I put that you said it?",
-      "next": "k10"
+      "text": "So that's a no?",
+      "replies": [
+        {
+          "text": "That's a no.",
+          "next": "k10"
+        },
+        {
+          "text": "It's a \"we'll see.\" Don't put no.",
+          "next": "k10"
+        }
+      ]
     },
     {
       "id": "k9c",
       "who": "boy",
-      "text": "That's what my dad said. I'm going to put you, though, because he said not to put him.",
+      "text": "Can you hurry up? It's getting cold.",
       "next": "k10"
     },
     {
       "id": "k10",
       "who": "boy",
-      "text": "You have to say who told you, or it doesn't count. What's your name?",
+      "text": "I have to say who said it. What's your name?",
       "replies": [
         {
           "text": "Casey Marsh. M, A, R, S, H.",
           "next": "e1"
         },
         {
-          "text": "Just put \"somebody at the park.\"",
+          "text": "Just put \"somebody in town.\"",
           "next": "e2"
         },
         {
-          "text": "Put your dad. He's the one who sent you over here.",
-          "next": "k11"
-        }
-      ]
-    },
-    {
-      "id": "k11",
-      "who": "narrator",
-      "text": "The boy looks over at the swings and thinks about it. \"Dad!\" he yells. \"Can I say it was you?\"",
-      "next": "k12"
-    },
-    {
-      "id": "k12",
-      "who": "father",
-      "text": "Say what was me?",
-      "replies": [
-        {
-          "text": "It's nothing bad!",
+          "text": "Do you want to say it was your mom?",
           "next": "e3"
-        },
-        {
-          "text": "You can use my name. It's Casey.",
-          "next": "e1"
         }
       ]
     },
     {
       "id": "e1",
       "who": "narrator",
-      "text": "He writes it down, and he says it out loud while he does it. Then he drops the notebook on the bench and runs for the slide.",
-      "end": "Your name is in a fourth grader's homework. Mrs. Keller will read it on Monday."
+      "text": "He writes it down, saying the letters to himself, and shuts the notebook. \"That's five,\" he says, and he runs to the car.",
+      "end": "His teacher reads it out to the class, with your name.",
+      "records": [
+        "A boy wrote down what you thought of the speech, and your name with it",
+        "His teacher and his class have heard your name"
+      ]
     },
     {
       "id": "e2",
       "who": "boy",
-      "text": "Okay. She's going to ask me who, though. That's five! Dad, I got five!",
-      "end": "He's on the slide before you can say anything else. He's left his pencil."
+      "text": "She's going to ask me who. I'll say you had a hat on.",
+      "end": "He takes the notebook to the car to show his mother.",
+      "records": [
+        "You helped a boy with his homework about the speech",
+        "You wouldn't give your name"
+      ]
     },
     {
       "id": "e3",
-      "who": "narrator",
-      "text": "His father comes over with the baby on his hip and reads the page. He reads it twice. \"Well,\" he tells you, \"it's better than what I would've done.\"",
-      "end": "The man thanks you. He'll know you the next time he sees you here."
+      "who": "boy",
+      "text": "She didn't see it either. She'd get mad.",
+      "end": "He writes \"a person on a bench\" and goes to show his mother.",
+      "records": [
+        "You helped a boy with his homework about the speech",
+        "You wouldn't give your name"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "mother",
+      "text": "Dogs. Okay. Well, it's five sentences. It's more than five, he's never done more than five of anything.",
+      "end": "She asks you your name, and tells you hers.",
+      "records": [
+        "You talked a boy into writing what he'd do as President",
+        "His mother knows your name"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "mother",
+      "text": "No, it's all right. He'll have to write the other one after supper, is all. Say thank you.",
+      "end": "He says thank you, and he takes the page with the dogs on it with him.",
+      "records": [
+        "You talked a boy into writing what he'd do as President",
+        "He had to do his homework over"
+      ]
     }
   ]
 }

@@ -1,0 +1,116 @@
+{
+  "id": "mourning-republican-license-plates",
+  "kind": "mourning",
+  "party": "Republican",
+  "who": "Solemn, religious, sparing. Would rather be silent than say something that isn't so. Leaves long pauses.",
+  "about": "When a place is struck, the whole country pays for it, and this President won't have the cost pushed back onto the place that was hurt.",
+  "world": "Within about two months of a disaster that killed many people. Meant to be spoken slowly.",
+  "stands": [
+    {
+      "law": "have the states pay more of what disasters cost",
+      "stance": "against"
+    }
+  ],
+  "needs": [
+    "A named disaster has killed many people in the last two months",
+    "The President is against making states pay more of what disasters cost"
+  ],
+  "fills": ["[the storm] takes the disaster's own name"],
+  "quote": "You don't hand a drowning man the bill for the rope.",
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["religious", "solemn", "comforting", "duty-bound"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "Before I say anything, I'd like us to be quiet for a minute, for the people who died in [the storm]. You can bow your head or not, however you were raised."
+    },
+    {
+      "to": "people",
+      "text": "Thank you."
+    },
+    {
+      "to": "families",
+      "text": "I don't know why it was those people. I've prayed about it, and I haven't been told. I don't believe that they were chosen, and I don't believe that the rest of us were spared because we were better. They were getting supper. They were putting children to bed."
+    },
+    {
+      "to": "country",
+      "text": "But I can tell you about a parking lot. It's gravel, behind a church down there, and by the second morning it was full, and the license plates were from everywhere. Some of those trucks had been driven two days. The men had chain saws and rope in the back, and nobody had sent for them. They'd seen it on the news and put some things in the truck."
+    },
+    {
+      "to": "states",
+      "text": "The governors had done the same. They'd sent their own crews, a long way, for people who'd never vote for them. I'd like to thank you for that. I don't think any of you stopped to ask whose job it was."
+    },
+    {
+      "to": "country",
+      "text": "There are people in this city who think we ought to ask. They say that when a state is hit, that state should pay more of what it costs. They have reasons, and they aren't cruel. I've listened to them, and I can't do it. You don't hand a drowning man the bill for the rope."
+    },
+    {
+      "to": "congress",
+      "text": "So I'll be asking the Congress to pay for this together, as one country, the way it's always fallen to somebody. This year it was their turn to be hit. I've read enough Scripture to know that everybody gets a turn."
+    },
+    {
+      "to": "vice-president",
+      "text": "The Vice President has given me a promise, and I'll tell it to you so there are witnesses. Somebody from this administration will be down there every month until the last family is home, whether there's a camera there or not."
+    },
+    {
+      "to": "people",
+      "text": "I ask for that because I know how this goes. The trucks go home. They have to. It's along about the spring, when somebody finds a coat in the closet, and it still smells like him, that it gets very quiet. That's when a family will need you. Don't be afraid that you'll say the wrong thing. You won't be reminding them. They were already thinking of it."
+    },
+    {
+      "to": "close",
+      "text": "The first night, before there was any power, the people down there put lamps in their windows, so that anybody still out walking could find a house. I'd ask you to leave a light on this evening. God keep them, and God keep all of you."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He says the whole country ought to pay when a place gets hit, and he won't put more of it on the states.",
+      "He came out against making the states pay more after a disaster."
+    ],
+    "gist": [
+      "It was mostly for the people who died. He hardly said a word about himself.",
+      "He said when one place gets hit, it's everybody's bill."
+    ],
+    "picture": [
+      "All those license plates in the church parking lot.",
+      "The coat in the closet. He must have lost somebody, to know that."
+    ],
+    "liked": [
+      "It was the first one of those I ever watched where nobody was selling anything.",
+      "It was like being in church. A good one."
+    ],
+    "doubted": [
+      "It was a nice sermon. But some of those places flood every other year, and we keep on paying to build it back.",
+      "I'm sorry for them. I just think he could have waited a day to bring up the money."
+    ],
+    "helped": [
+      {
+        "when": "they live somewhere a disaster has hit",
+        "text": "We'd have never gotten the school open again on our own. People don't know. You think it won't be you."
+      },
+      {
+        "when": "somebody in their family lost a home",
+        "text": "My brother's still waiting on his check from that. So yes, I'd like the whole country to be good for it."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they worry about federal spending on record",
+        "text": "Then who's ever going to stop building on the river? Not if somebody else is always paying."
+      },
+      {
+        "when": "they live in a state that has had few disasters",
+        "text": "We never ask for anything out here, and we pay for all of it. I'm not proud of saying that this week."
+      }
+    ]
+  },
+  "sources": [
+    "Lincoln 1865 (presidency.ucsb.edu/documents/inaugural-address-35): brevity, and grief that doesn't claim to know God's mind.",
+    "Nixon 1969 (inaugural-address-1): asks for quiet.",
+    "George H. W. Bush 1989 (inaugural-address): begins with prayer before anything about the office."
+  ]
+}

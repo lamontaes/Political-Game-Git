@@ -1,0 +1,131 @@
+{
+  "id": "mourning-democrat-the-gym",
+  "kind": "mourning",
+  "party": "Democratic",
+  "who": "Tender-hearted, plain, not afraid to stop and collect themselves. Would rather describe a thing than say what it means.",
+  "about": "The disaster put thousands of families out of their homes, and it showed how many others were already one bad week from it.",
+  "world": "Within about two months of a disaster that killed people and destroyed homes.",
+  "stands": [
+    {
+      "law": "a housing voucher for every family that qualifies",
+      "stance": "for"
+    }
+  ],
+  "needs": [
+    "A named disaster has killed people and destroyed homes in the last two months",
+    "The President wants help with rent for every family that qualifies"
+  ],
+  "fills": [
+    "[the storm] takes the disaster's own name; for a fire or an earthquake, boxes 1 and 4 have swaps",
+    "The nurse, the man and the mother are nobody in particular"
+  ],
+  "quote": "Nobody ought to have to wait for a storm before we notice they don't have a home.",
+  "suits": {
+    "year": "any",
+    "party": "Democratic",
+    "temper": ["tender-hearted", "comforting", "sincere"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "boxes": [
+    {
+      "to": "country",
+      "text": "I'd like to tell you about a gym. It's a high school gym, and after [the storm] there were four hundred people sleeping in it, on cots, under the basketball hoops. They never turn the lights all the way off. You can hear everybody breathing. The floor had a line of wet shoes along one wall, all sizes, because people had come in out of the water.",
+      "swaps": [
+        {
+          "when": "the disaster was a fire or an earthquake",
+          "text": "I'd like to tell you about a gym. It's a high school gym, and after [the disaster] there were four hundred people sleeping in it, on cots, under the basketball hoops. They never turn the lights all the way off. You can hear everybody breathing. There was a line of shoes along one wall, all sizes, and some people had come without any."
+        }
+      ]
+    },
+    {
+      "to": "families",
+      "text": "A nurse told me about a man there who couldn't sleep. She sat up with him. He was holding a set of keys. He'd lock the door every night before bed, he said, for thirty years, and he'd locked it when they left, and there wasn't any house there now. He knew that. He just didn't know what to do with the keys."
+    },
+    {
+      "to": "people",
+      "text": "There were people who didn't get to the gym. We've read their names, in churches and on the evening news, and their families are listening today. I'm not going to tell you it'll be all right. I'd only like to say that the whole country stopped what it was doing, for a little while, and thought about you. I hope you could feel it."
+    },
+    {
+      "to": "country",
+      "text": "Here's what she didn't expect. She got to talking with people, cot to cot, and she found out that some of them hadn't had a house before the storm. There was a mother who'd been living in her car since summer, with two girls. When the water came, she drove to the gym with everybody else. And she said it was the best her girls had slept in months.",
+      "swaps": [
+        {
+          "when": "the disaster was a fire or an earthquake",
+          "text": "Here's what she didn't expect. She got to talking with people, cot to cot, and she found out that some of them hadn't had a house before any of this. There was a mother who'd been living in her car since summer, with two girls. When it happened, she drove to the gym with everybody else. And she said it was the best her girls had slept in months."
+        }
+      ]
+    },
+    {
+      "to": "country",
+      "text": "There's help with the rent in this country for families like hers. It's a good law. But there isn't enough of it, so we make a list, and she was on the list, and the list is years long. I want there to be enough. If a family qualifies, they should get it. Nobody ought to have to wait for a storm before we notice they don't have a home."
+    },
+    {
+      "to": "vice-president",
+      "text": "The Vice President is going down there this week. I asked for that before anything else, before the parade was even planned."
+    },
+    {
+      "to": "states",
+      "text": "I want to thank the governors who sent people. You sent nurses and line crews and cooks, and some of you had troubles of your own at home. I'm going to be asking you to help me find the empty apartments, too, and the landlords who'll open the door when somebody shows up with a voucher. You know where they are. We don't, from here."
+    },
+    {
+      "to": "congress",
+      "text": "And I'll ask Congress to pay for it. I know it'll cost a lot. I've sat in enough meetings to know what will be said against it, and some of that will be fair. When you're working on it, I hope you'll remember that list, and that there's somebody at the bottom of it tonight, doing the arithmetic on how old her girls will be."
+    },
+    {
+      "to": "people",
+      "text": "A lot of you have asked me what you can do. The nurse told me what helped. It was when somebody came and did the dishes, and didn't ask what they needed, and didn't try to cheer them up."
+    },
+    {
+      "to": "close",
+      "text": "In the morning, in that gym, they turn the lights up at six, and there's a minute when everybody's awake and nobody has said anything yet. Then some child starts laughing, because it's a gym, and there's a ball. I've been holding on to that. God bless all of them, and God bless you."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He wants every family that qualifies for help with the rent to get it, and no more waiting list.",
+      "He came out for rent help for everybody who's supposed to get it."
+    ],
+    "gist": [
+      "It was about the people who lost their houses, and the ones who didn't have one to lose.",
+      "He told about all those people in a gym after the storm, and what the nurse saw."
+    ],
+    "picture": [
+      "The man with the keys. I can't stop thinking about that man and his keys.",
+      "Those two little girls who'd been living in the car. And they thought the gym was nice."
+    ],
+    "liked": [
+      "I cried. I'm not going to pretend I didn't.",
+      "He didn't try to make it better. I thought that was right."
+    ],
+    "doubted": [
+      "I'm sorry for those people, I am. But he went from a funeral to a rent program in about a minute.",
+      "Somebody has to pay for all those apartments, and he was a little vague about who."
+    ],
+    "helped": [
+      {
+        "when": "they're behind on rent or on a waiting list",
+        "text": "I've been on that list for three years. They send you a card every so often to see if you're still poor."
+      },
+      {
+        "when": "somebody close to them lost a home",
+        "text": "My sister's been on my couch since the fall. If they had something like that, she'd have a door she could shut."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they own a rental",
+        "text": "I rent out the other side of my house, and I've been through it with those vouchers. They pay late, and they send a man to measure the windows."
+      },
+      {
+        "when": "they pay high taxes or worry about spending on record",
+        "text": "I work two jobs and I pay my own rent, and I'd like to know which list I get on."
+      }
+    ]
+  },
+  "sources": [
+    "Lincoln 1865 (presidency.ucsb.edu/documents/inaugural-address-35): grief with no boasting in it.",
+    "Clinton 1993 (inaugural-address-51): moves from what's in front of you to what's been let go.",
+    "Oral histories of storm shelters describe the noise, the lights left on and the children playing; no one person's words are used."
+  ]
+}

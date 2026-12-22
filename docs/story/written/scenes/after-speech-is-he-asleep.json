@@ -3,52 +3,53 @@
   "title": "Is he asleep?",
   "stage": "first-talk",
   "pattern": "A47 The first word on the address",
-  "place": "Your grandparents' kitchen, the evening after the speech",
+  "place": "Your parents' kitchen, the evening of January 20",
   "people": [
     {
-      "id": "grandma",
-      "role": "your grandmother",
+      "id": "mom",
+      "role": "your mother",
       "example": "Ellie Marsh",
-      "age": 81,
+      "age": 64,
       "knows_you": "Since you were born",
       "wants": "To finally tell somebody",
-      "knows": "How she has really voted for forty years",
-      "has_wrong": "Thinks nobody would ever have guessed"
+      "knows": "How she has really voted all these years",
+      "has_wrong": "Thinks your father has never noticed"
     },
     {
-      "id": "grandpa",
-      "role": "your grandfather, in his chair in the other room",
+      "id": "dad",
+      "role": "your father, in his chair in the other room",
       "example": "Al Marsh",
-      "age": 84,
+      "age": 66,
       "knows_you": "Since you were born",
       "wants": "To know what they're laughing about",
-      "knows": "Maybe more than she thinks",
-      "has_wrong": "Thinks they've voted alike all their lives"
+      "knows": "More than she thinks",
+      "has_wrong": "Nothing much"
     }
   ],
   "needs": [
-    "Your grandmother and grandfather are both living, live together, and you visit them",
-    "They're known as a family that votes for the other party"
+    "Your mother and father are both living and married to each other",
+    "Your father voted against this President and your mother voted for them"
   ],
-  "writes": [
-    "Your grandmother has voted for this President's party most of her life and told only you"
+  "fills": [
+    "Forty years is how long they've been married",
+    "The news shows the speech again that evening",
+    "Said in the scene and not on any record: your mother has never told your father how she votes. If a record says otherwise, use another talk."
   ],
-  "fills": ["The number of years is how long they've been married"],
   "sources": [
-    "Santa Barbara Corpus of Spoken American English, SBC011, three retired women of 72, 83 and 90 before lunch. Shape taken: a story about a public man told as a story about manners, with the teller pleased with what she said back, and then straight on to the garden.",
-    "Same corpus, SBC019: a family that knows not to bring up politics with either grandfather."
+    "Santa Barbara Corpus of Spoken American English, SBC011, three retired women before lunch. Shape taken: a story about a public man told as a story about manners, with the teller pleased with what she did.",
+    "Same corpus, SBC019: a family that has learned not to bring up politics with either grandfather."
   ],
   "start": "g1",
   "nodes": [
     {
       "id": "g1",
       "who": "narrator",
-      "text": "Your grandmother is drying the supper dishes. She stops and looks through the door at your grandfather, who's in his chair with the TV on and his mouth open.",
+      "text": "Your mother is drying dishes. The President's speech is on again in the other room, and your father is in his chair in front of it with his mouth open.",
       "next": "g2"
     },
     {
       "id": "g2",
-      "who": "grandma",
+      "who": "mom",
       "text": "Is he asleep?",
       "replies": [
         {
@@ -56,186 +57,319 @@
           "next": "g4"
         },
         {
-          "text": "I think so. Grandpa?",
+          "text": "Dad? You awake?",
           "next": "g3"
-        },
-        {
-          "text": "He's been asleep since the speech started.",
-          "next": "g4"
         }
       ]
     },
     {
       "id": "g3",
-      "who": "grandma",
-      "text": "Don't do that! Come in here. Shut that, not all the way, he'll wonder why it's shut.",
+      "who": "mom",
+      "text": "Don't do that! Come in here. No, leave the door, he'll wonder why it's shut.",
       "next": "g4"
     },
     {
       "id": "g4",
-      "who": "grandma",
-      "text": "I voted for that man.",
+      "who": "mom",
+      "text": "I voted for that man. The President. I voted for him.",
       "replies": [
         {
-          "text": "Which man?",
+          "text": "Dad thinks you voted the way he did.",
           "next": "g5a"
         },
         {
-          "text": "You did not.",
+          "text": "Good for you.",
           "next": "g5b"
         },
         {
-          "text": "Does Grandpa know?",
+          "text": "How could you do that?",
           "next": "g5c"
         }
       ]
     },
     {
       "id": "g5a",
-      "who": "grandma",
-      "text": "Him. The President. On the television. Honestly.",
-      "next": "g6"
+      "who": "mom",
+      "text": "Your father thinks a lot of things. He fills out that sample ballot, the night before, at this table, and then he makes one for me so I won't have to stand there and think. Forty years. I put it in my purse, and I say thank you, Al.",
+      "replies": [
+        {
+          "text": "And then you vote for whoever you want.",
+          "next": "g6"
+        },
+        {
+          "text": "You could've just told him.",
+          "next": "g6b"
+        }
+      ]
     },
     {
       "id": "g5b",
-      "who": "grandma",
-      "text": "I most certainly did. I went in there and I did it, and I got my sticker.",
+      "who": "mom",
+      "text": "You think so? I've been wanting to tell somebody since November. Your father makes me out a list, you know. The night before, at this table. Forty years. I put it in my purse, and I say thank you, Al.",
       "next": "g6"
     },
     {
       "id": "g5c",
-      "who": "grandma",
-      "text": "He does not. And he isn't going to.",
-      "next": "g6"
+      "who": "mom",
+      "text": "Don't you start. I get enough of it from in there. I listen to it every night, this one's a crook, that one's no good, and I say mm-hm.",
+      "replies": [
+        {
+          "text": "I just think he's wrong for the country.",
+          "next": "g7c"
+        },
+        {
+          "text": "Sorry. Go on. Tell me.",
+          "next": "g6c"
+        }
+      ]
     },
     {
       "id": "g6",
-      "who": "grandma",
-      "text": "You know he fills out that sample ballot. He does it the night before, at this table, and he makes one for me so I don't have to stand there and think. Fifty-six years. And I fold it up and put it in my pocketbook, and I say thank you, Al.",
+      "who": "mom",
+      "text": "I vote for who I please. It's nobody's business! They give you that little curtain.",
+      "next": "g7"
+    },
+    {
+      "id": "g6c",
+      "who": "mom",
+      "text": "He makes me out a list. The night before, at this table, so I won't have to stand there and think. And I say thank you, Al, and I put it in my purse, and then I go in there and vote for who I please.",
+      "next": "g7"
+    },
+    {
+      "id": "g6b",
+      "who": "mom",
+      "text": "And have him sulk until Easter? No. I like it quiet. I just don't like it that quiet in here.",
+      "next": "g7"
+    },
+    {
+      "id": "g7",
+      "who": "mom",
+      "text": "I liked him. I thought he meant it. What did you think of it?",
       "replies": [
         {
-          "text": "And then what?",
-          "next": "g7a"
+          "heard": "liked",
+          "text": "He was angry, and I was glad to see it. I've been angry about that for years.",
+          "version": 2,
+          "next": "g8a"
         },
         {
-          "text": "So how many times have you gone the other way?",
-          "next": "g7b"
+          "heard": "doubted",
+          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "next": "g8b"
+        },
+        {
+          "text": "I'd better not say, in this house.",
+          "next": "g8c"
         }
       ]
     },
     {
-      "id": "g7a",
-      "who": "grandma",
-      "text": "And then I go in there and vote for who I want. Well, it's nobody's business! They give you that little curtain.",
-      "next": "g7b"
+      "id": "g7c",
+      "who": "mom",
+      "text": "Well, you're allowed. You sound just like your father when you say it.",
+      "swaps": [
+        {
+          "when": "you're a daughter",
+          "text": "Well, you're allowed. You sound just like your father when you say it. You even put your hand on your hip."
+        }
+      ],
+      "next": "g7d"
     },
     {
-      "id": "g7b",
-      "who": "grandma",
-      "text": "Oh, all of them. No, that's not true. There was one time I did what he said, and I was sorry for the whole four years.",
-      "next": "g8"
+      "id": "g7d",
+      "who": "mom",
+      "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+      "next": "g9",
+      "heard": "liked"
     },
     {
-      "id": "g8",
+      "id": "g8a",
+      "who": "mom",
+      "text": "There. See? I'm not crazy. I sat in there next to him tonight with my hands in my lap, and I wanted to clap.",
+      "next": "g9"
+    },
+    {
+      "id": "g8b",
+      "who": "mom",
+      "text": "I know you do. But I was standing there with the pen, and I thought, I'm going to do this one because I want to.",
+      "next": "g9"
+    },
+    {
+      "id": "g8c",
+      "who": "mom",
+      "text": "You're as bad as I am. He asks me how you're voting, too, and I tell him what he wants to hear.",
+      "next": "g9"
+    },
+    {
+      "id": "g9",
       "who": "narrator",
-      "text": "She's laughing so hard that she has to hold on to the counter, and she's trying not to make any noise.",
-      "replies": [
-        {
-          "text": "What did you think of the speech?",
-          "next": "g9a"
-        },
-        {
-          "text": "I'm telling him.",
-          "next": "g9b"
-        },
-        {
-          "text": "I didn't vote the way he told me to either.",
-          "next": "g9c",
-          "lie": true
-        }
-      ]
-    },
-    {
-      "id": "g9a",
-      "who": "grandma",
-      "text": "I thought he did very nicely. He needs somebody to help him with his ties. But I sat there next to your grandfather, and he's saying this one's a crook, this one's no good, and I'm saying mm-hm. Mm-hm.",
-      "next": "g10"
-    },
-    {
-      "id": "g9b",
-      "who": "grandma",
-      "text": "You are not. I know who broke the window in that garage, and I've never said a word.",
-      "next": "g10"
-    },
-    {
-      "id": "g9c",
-      "who": "grandma",
-      "text": "Well, I knew that. I saw your face at Thanksgiving.",
+      "text": "The chair creaks in the other room.",
       "next": "g10"
     },
     {
       "id": "g10",
-      "who": "narrator",
-      "text": "The chair creaks in the other room.",
-      "next": "g11"
-    },
-    {
-      "id": "g11",
-      "who": "grandpa",
-      "text": "What's so funny in there?",
+      "who": "dad",
+      "text": "What are you two whispering about?",
       "replies": [
         {
-          "text": "Nothing, Grandpa. Go back to sleep.",
-          "next": "e1"
+          "text": "Mom's telling me who she voted for.",
+          "next": "t1"
         },
         {
-          "text": "Grandma was just telling me who she voted for.",
-          "next": "g12"
+          "text": "Nothing. The dishes.",
+          "next": "k1",
+          "swaps": [
+            {
+              "when": "chose:g7c",
+              "text": "Nothing. Mom says I sound like you."
+            }
+          ]
         },
         {
-          "text": "Grandma likes the President's tie.",
-          "next": "e3"
+          "text": "We were talking about the speech.",
+          "next": "s1"
         }
       ]
     },
     {
-      "id": "g12",
-      "who": "grandpa",
-      "text": "She votes same as me. I make her out a list.",
+      "id": "t1",
+      "who": "narrator",
+      "text": "Your mother looks at you with her mouth open. It's quiet in the other room for a while.",
+      "next": "t2"
+    },
+    {
+      "id": "t2",
+      "who": "dad",
+      "text": "I know who she voted for.",
+      "next": "t3"
+    },
+    {
+      "id": "t3",
+      "who": "mom",
+      "text": "You do not.",
+      "next": "t4"
+    },
+    {
+      "id": "t4",
+      "who": "dad",
+      "text": "You hummed the whole way home, Ellie. You always hum when you've gone against me. You've been humming for forty years.",
       "replies": [
         {
-          "text": "That's what she said.",
-          "next": "e2"
+          "text": "Why didn't you ever say anything?",
+          "next": "e1"
         },
         {
-          "text": "You might want to check on that.",
+          "text": "I'm going to go home now.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "who": "mom",
+      "text": "That's right. Go back to sleep, Al.",
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "mom",
+      "text": "You're a good kid. Don't you ever tell him.",
+      "replies": [
+        {
+          "text": "I won't say a word.",
+          "next": "e3"
+        },
+        {
+          "text": "I think he might surprise you.",
           "next": "e4"
         }
       ]
     },
     {
+      "id": "s1",
+      "who": "dad",
+      "text": "I don't like being yelled at, even when it's about somebody else. He's looking for somebody to blame.",
+      "heard": "doubted",
+      "version": 2,
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "who": "mom",
+      "text": "Mm-hm.",
+      "next": "s3"
+    },
+    {
+      "id": "s3",
+      "who": "narrator",
+      "text": "She doesn't look at you. She hands you a wet plate, and her shoulders are shaking.",
+      "replies": [
+        {
+          "text": "He might be right, Mom.",
+          "next": "e5"
+        },
+        {
+          "text": "I thought it was good, Dad.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
       "id": "e1",
-      "who": "grandma",
-      "text": "Nothing, Al! Here, you dry the big one, my hands are tired. You want some of that ham to take home?",
-      "end": "You know something about your grandmother that nobody else does."
+      "who": "dad",
+      "text": "She was happy. Is there any more of that pie?",
+      "end": "Your mother cuts him a piece and takes it in to him, and she stays in there.",
+      "records": [
+        "You told your father how your mother votes, and he already knew",
+        "Your parents talked about it that night"
+      ]
     },
     {
       "id": "e2",
-      "who": "grandma",
-      "text": "And I always say thank you, don't I, Al?",
-      "end": "She squeezes your arm when she goes by with the plates. You go home with half a ham."
+      "who": "mom",
+      "text": "You are not. You sit down. Al, what do you mean, I hum?",
+      "end": "They're still going over it, election by election, when you leave at ten.",
+      "records": [
+        "You told your father how your mother votes, and he already knew",
+        "Your parents talked about it that night"
+      ]
     },
     {
       "id": "e3",
-      "who": "grandpa",
-      "text": "What's he need a tie for? He ought to be hung with it.",
-      "end": "Your grandmother says, \"Mm-hm,\" and hands you a plate to dry."
+      "who": "mom",
+      "text": "I know you won't. Here. Dry.",
+      "end": "You finish the dishes with her.",
+      "records": ["You're keeping your mother's secret about how she votes"]
     },
     {
       "id": "e4",
-      "who": "narrator",
-      "text": "It's quiet in there for a while. Then your grandfather says, \"I've been married to her fifty-six years. What do you think I'm going to check?\"",
-      "end": "Your grandmother stands there with the dish towel. She hadn't thought of that."
+      "who": "mom",
+      "text": "Forty years, and he hasn't yet.",
+      "end": "She's quiet for a bit after that. She keeps looking in at him.",
+      "records": [
+        "You're keeping your mother's secret about how she votes",
+        "You told your mother she could tell him"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "mom",
+      "text": "Traitor.",
+      "end": "She says it so only you can hear it, and she's smiling.",
+      "records": [
+        "You're keeping your mother's secret about how she votes",
+        "You told your parents you doubt the President"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "dad",
+      "text": "You did, huh. Well, you didn't get that from me.",
+      "end": "Your mother turns the water on so he won't hear her laughing.",
+      "records": [
+        "You're keeping your mother's secret about how she votes",
+        "Your father knows you liked the speech"
+      ]
     }
   ]
 }

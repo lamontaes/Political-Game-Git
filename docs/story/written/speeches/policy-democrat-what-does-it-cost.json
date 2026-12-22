@@ -1,0 +1,125 @@
+{
+  "id": "policy-democrat-what-does-it-cost",
+  "kind": "policy",
+  "party": "Democratic",
+  "who": "Brisk, analytical, good at explaining, a little impatient. Asks a question and answers it. Enjoys the work more than the ceremony.",
+  "about": "The government buys more medicine than anybody, and it should be allowed to bargain over the price.",
+  "world": "Any year. The steadiest fit of the set.",
+  "stands": [
+    {
+      "law": "let Medicare negotiate drug prices",
+      "stance": "for"
+    }
+  ],
+  "needs": [
+    "The President wants Medicare to bargain over the price of drugs",
+    "Medicare isn't allowed to bargain now"
+  ],
+  "quote": "The biggest customer in the world walks into the store and isn't allowed to ask what it costs.",
+  "suits": {
+    "year": "any",
+    "party": "Democratic",
+    "temper": ["analytical", "practical", "meticulous", "curious"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "Thank you. I've been asked a lot of questions this past year, and I'd like to use a few minutes of this day to answer one of them properly. It was the one I got most often, and I got it from people in both parties. It was, \"Why does my medicine cost so much?\""
+    },
+    {
+      "to": "people",
+      "text": "You'd think somebody could tell you. You go to the counter, and the pharmacist looks at the screen, and you can see it in her face before she says it. And you say, \"Is that right?\" And she checks it again, because she's a nice person. It's right."
+    },
+    {
+      "to": "country",
+      "text": "So where does the price come from? It isn't the pill. The pill costs very little to make. Some of it's the years of work that came before the pill, and that's real, and it ought to be paid for. There are people alive in this crowd because some chemist wouldn't go home. But after that, the price is whatever they can get. That's what I found when I looked into it."
+    },
+    {
+      "to": "country",
+      "text": "Then who's supposed to argue with them? You can't. You're sick, and you need it by Tuesday. For most of the older people in this country, the one paying is Medicare. That's all of us, putting in together. And the law says Medicare has to take the price it's given. The biggest customer in the world walks into the store and isn't allowed to ask what it costs."
+    },
+    {
+      "to": "congress",
+      "text": "Who made that rule? Congress did. I don't say that to be rude, with all of you sitting there. A lot of you weren't here at the time, and some of you voted against it. But since you made it, you can fix it. I'm going to send you a bill that lets us sit down and bargain, and it won't be long, and I'd be glad to come over and go through it with anybody who has questions."
+    },
+    {
+      "to": "people",
+      "text": "Will the companies stop looking for new medicines? They'll tell you so. They'll buy a good deal of television to tell you so. I've thought about it hard, because I'd hate to be wrong about that one. But they'll still make a profit, and there'll still be sick people, and I've never known a business to walk away from its best customer because it was asked a question."
+    },
+    {
+      "to": "states",
+      "text": "Does anybody know how to do this? The governors do. A state buys trucks, and salt, and desks for the schools, and nobody there pays the first price they hear. I'd like some of you to come and show us how it's done. I'm not proud. If you've got a better way, we'll use yours."
+    },
+    {
+      "to": "vice-president",
+      "text": "And who'll be in the room? The Vice President will. I've watched the Vice President buy a used car. We're going to be fine.",
+      "swaps": [
+        {
+          "when": "the President is serious and never jokes",
+          "text": "And who'll be in the room? The Vice President will, from the first day, and I've asked for a report every week on what they wanted and what we said."
+        }
+      ]
+    },
+    {
+      "to": "country",
+      "text": "There's a lot more to be done than this. I haven't said a word about the hospitals, or about people who have no insurance of any kind. I'm not hiding from it. I think a government that can't fix one thing shouldn't be believed when it promises nine."
+    },
+    {
+      "to": "families",
+      "text": "That leaves one question, and I can't answer it for you. A man asked me it in the fall. He'd been cutting his pills in half to make them last, and he'd kept it from his wife, and he wanted to know if I thought he should tell her."
+    },
+    {
+      "to": "close",
+      "text": "I told him yes. I hope he did. And I hope that by the time I'm standing up here again, or somebody else is, he's had to find something else to keep from her. Thank you all, and God bless you."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He wants Medicare to be able to bargain over what drugs cost.",
+      "He came out for making the drug companies sit down and argue about the price."
+    ],
+    "gist": [
+      "It was about why medicine costs so much. He went through it like a teacher.",
+      "It was one question after another, and he answered them. I didn't mind it."
+    ],
+    "picture": [
+      "That man cutting his pills in half and hiding it from his wife.",
+      "When he said the pharmacist's face. You know before she says it. I've seen that face."
+    ],
+    "liked": [
+      "I liked it. He explained it, and he didn't talk down to me.",
+      "It's one thing, and he said how he'd do it. I can live with one thing."
+    ],
+    "doubted": [
+      "He makes it sound easy. If it was that easy, somebody would have done it.",
+      "I don't trust the drug companies, but I don't know that I want the government picking which pills they'll pay for, either."
+    ],
+    "helped": [
+      {
+        "when": "they or somebody at home take costly medicine",
+        "text": "I pay more for one bottle than I do for my car. I'd have voted for anybody who said that."
+      },
+      {
+        "when": "they're on Medicare",
+        "text": "I've been skipping Sundays. My doctor doesn't know. So I was listening pretty close."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they work for a drug company",
+        "text": "I work for one of those companies. My whole building is people looking for something that doesn't exist yet. I don't know who he thinks pays for the years when we don't find it."
+      },
+      {
+        "when": "somebody at home is waiting on a new treatment",
+        "text": "They're testing something that might help my wife. I don't want anybody bargaining until I know they're going to finish it."
+      }
+    ]
+  },
+  "sources": [
+    "Truman 1949 (presidency.ucsb.edu/documents/inaugural-address-4): one argument taken in order, step by step.",
+    "Kennedy and Eisenhower's inaugurals, for contrast: this one is built on questions and avoids their high style.",
+    "docs/research/speech-structure-2026-11-12.md: how a policy point is carried in speech."
+  ]
+}

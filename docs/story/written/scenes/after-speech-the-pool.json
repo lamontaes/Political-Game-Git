@@ -7,220 +7,291 @@
   "people": [
     {
       "id": "lorraine",
-      "role": "a coworker from receiving",
+      "role": "a coworker who runs every pool in the place",
       "example": "Lorraine Betts",
       "age": 54,
       "knows_you": "Has worked in the same building as you for a while; likes you fine",
-      "wants": "To pay out the pool and be done with it before the shift starts",
+      "wants": "To pay out the money and be done before the shift starts",
       "knows": "Exactly how long the speech ran. She timed it.",
       "has_wrong": "Nothing. She has it in writing."
     },
     {
       "id": "hector",
-      "role": "a coworker who drives a forklift",
+      "role": "another coworker",
       "example": "Hector Ruiz",
       "age": 38,
       "knows_you": "Says hello",
-      "wants": "The money",
-      "knows": "What the speech said; he listened with his wife",
+      "wants": "The money, and somebody to agree with him about the speech",
+      "knows": "What the speech said; he watched it with his wife",
       "has_wrong": "Thinks the blessing at the end doesn't count"
     }
   ],
   "needs": [
-    "You have a job with coworkers",
-    "You're friendly enough at work to be in an office pool"
-  ],
-  "writes": [
-    "You put two dollars in on the length of the speech",
-    "A coworker, Tina, is having a baby in March"
+    "You work somewhere people clock in: a warehouse, a plant, a hospital, a big store"
   ],
   "fills": [
-    "The length is the speech's real running time in this world, and the guesses sit on either side of it",
-    "The pot is two dollars a head"
+    "The length is the speech's real running time in this world, with the two guesses on either side of it",
+    "If the two dollars can't be added to the record, Lorraine says she put you down for twelve herself (swap in box p2)",
+    "Said in the scene and not on any record: you put two dollars in on the length of the speech. If a record says otherwise, use another talk."
   ],
   "sources": [
-    "Santa Barbara Corpus of Spoken American English, SBC014, loan officers around a table, and SBC018, a vet's office in the morning. Shape taken: at work people start in the middle, use half sentences about things everyone there knows, and argue small rules seriously.",
-    "Office pools on the length of a speech or an anthem are common; nothing here copies one."
+    "Santa Barbara Corpus of Spoken American English, SBC014, loan officers around a table, and SBC018, a vet's office in the morning. Shape taken: at work people start in the middle and argue small rules seriously.",
+    "docs/story/scene-patterns.json, A47: at work, people who disagree drop it fast."
   ],
   "start": "p1",
   "nodes": [
     {
       "id": "p1",
       "who": "narrator",
-      "text": "Lorraine, from receiving, is waiting for you at the time clock with an envelope and a legal pad.",
+      "text": "Lorraine, who runs all the pools at work, is waiting for you by the time clock. She's got an envelope in one hand and a legal pad in the other.",
+      "swaps": [
+        {
+          "when": "met",
+          "text": "Lorraine is waiting for you by the time clock. She's got an envelope in one hand and a legal pad in the other."
+        }
+      ],
       "next": "p2"
     },
     {
       "id": "p2",
       "who": "lorraine",
-      "text": "Eleven minutes and forty seconds. I timed it on the stove. You had twelve.",
+      "text": "The President talked for eleven minutes and forty seconds. I stood there and timed it. You had twelve, so that's you.",
+      "swaps": [
+        {
+          "when": "the bet can't be added to the record",
+          "text": "The President talked for eleven minutes and forty seconds. I stood there and timed it. You weren't here Friday, so I put you down for twelve and paid your two dollars. So that's you."
+        }
+      ],
       "replies": [
         {
-          "text": "Wait, I won?",
+          "text": "I won? How much?",
           "next": "p3a"
         },
         {
-          "text": "I had what?",
+          "text": "Did you count the part where he stood there waiting for people to sit down?",
           "next": "p3b"
-        },
-        {
-          "text": "When'd you start the clock? He stood up there a while before he said anything.",
-          "next": "p3c"
         }
       ]
     },
     {
       "id": "p3a",
       "who": "lorraine",
-      "text": "You won. Keep your voice down. Hector had eleven, and he's been after me about it since I got out of my car.",
+      "text": "Forty-four dollars. Two of it's yours to start with. Don't wave it around. Hector had eleven, and he's been after me since I got out of my car.",
       "next": "p4"
     },
     {
       "id": "p3b",
       "who": "lorraine",
-      "text": "The pool. On how long the President would talk. That's your two dollars, that's your writing. Twelve. You don't even remember, and Hector's been after me since I got out of my car.",
-      "next": "p4"
-    },
-    {
-      "id": "p3c",
-      "who": "lorraine",
-      "text": "When he opened his mouth. Thank-yous count. It's right here at the top, thank-yous count, because I knew one of you would do this. I just didn't think it would be the one who won.",
+      "text": "I started when he opened his mouth. It's right here on the top line. Why are you arguing? You won. Hector had eleven, and he's the one who ought to be arguing.",
       "next": "p4"
     },
     {
       "id": "p4",
       "who": "narrator",
-      "text": "A forklift stops behind you. Hector leans out of it.",
+      "text": "Hector comes around the corner, eating an egg sandwich out of the paper. He sees the envelope.",
       "next": "p5"
     },
     {
       "id": "p5",
       "who": "hector",
-      "text": "Did you tell him about the God bless you? Because that's not the speech. That's after the speech. You take that part off and it's eleven.",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "Did you tell her about the God bless you? Because that's not the speech. That's after the speech. You take that part off and it's eleven."
-        }
-      ],
-      "next": "p6"
-    },
-    {
-      "id": "p6",
-      "who": "lorraine",
-      "text": "You take that off and it's eleven thirty-five, Hector. It takes five seconds to say God bless you.",
+      "text": "Did she tell you about the God bless you? Because the speech was over, and then he said God bless you. That's not the speech. That's after.",
       "replies": [
         {
           "text": "He was still talking. It counts.",
-          "next": "p7a"
+          "next": "f1"
         },
         {
-          "text": "Did either one of you hear what he said?",
-          "next": "p7b"
+          "text": "Forget the clock. What did you think of what he said?",
+          "next": "g1"
         },
         {
-          "text": "How much is in there?",
-          "next": "p7c"
+          "text": "You want to split it?",
+          "next": "h1"
         }
       ]
     },
     {
-      "id": "p7a",
+      "id": "f1",
       "who": "hector",
-      "text": "My uncle's a preacher. When he says God bless you, everybody's already got their coat on.",
-      "next": "p9"
+      "text": "You would say that. I'd say it too, if I had twelve.",
+      "next": "f2"
     },
     {
-      "id": "p7b",
-      "who": "hector",
-      "text": "I did. We watched the whole thing, me and my wife. She liked him a lot. I liked him all right. I would've liked him better if he quit at eleven.",
-      "swaps": [
-        {
-          "when": "the speech was combative-democrat-one-railroad",
-          "text": "I did. We watched the whole thing, me and my wife. He was talking about the insurance and she got up and stood in front of the TV with her hands on her hips. We've got one of those letters. I liked him. I would've liked him better if he quit at eleven."
-        },
-        {
-          "when": "the speech was hopeful-republican-the-firehouse",
-          "text": "I did. We watched the whole thing, me and my wife. The part with the fire engine, my little guy came running in for that. I liked him all right. I would've liked him better if he quit at eleven."
-        }
-      ],
-      "next": "p8"
-    },
-    {
-      "id": "p8",
+      "id": "f2",
       "who": "lorraine",
-      "text": "I couldn't tell you one word of it. I was looking at the stove.",
-      "next": "p9"
-    },
-    {
-      "id": "p7c",
-      "who": "lorraine",
-      "text": "Forty-four dollars. Twenty-two people. The whole office got in on it, and I had to chase half of them.",
-      "next": "p9"
-    },
-    {
-      "id": "p9",
-      "who": "narrator",
-      "text": "She holds the envelope out. Hector watches it go by.",
+      "text": "It takes five seconds to say God bless you, Hector. You're still off by half a minute.",
       "replies": [
         {
-          "text": "Thanks, Lorraine. Sorry, Hector.",
+          "text": "Did either of you actually listen to it?",
+          "next": "g1"
+        },
+        {
+          "text": "Thanks, Lorraine.",
           "next": "e1"
-        },
-        {
-          "text": "Here, Hector. Split it with me.",
-          "next": "e2"
-        },
-        {
-          "text": "Hang on to it. What's the next one?",
-          "next": "p10"
         }
       ]
     },
     {
-      "id": "p10",
+      "id": "g1",
+      "who": "hector",
+      "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+      "heard": "liked",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "hector",
+      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
+      "heard": "stand",
+      "version": 2,
+      "next": "g2"
+    },
+    {
+      "id": "g2",
       "who": "lorraine",
-      "text": "Tina's baby. She's due in March. It's a dollar a day, and you've got to pick the day and boy or girl.",
+      "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+      "heard": "doubted",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "lorraine",
+      "text": "And you? Are you for that?",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "Hector stops chewing.",
       "replies": [
         {
-          "text": "Put all of it on March. Every day of it, both ways.",
-          "next": "e3"
+          "text": "I'm with Hector.",
+          "next": "g4a"
         },
         {
-          "text": "Give me the ninth. And I'll take the rest of that back.",
-          "next": "e4"
+          "text": "I'm with Lorraine.",
+          "next": "g4b"
+        },
+        {
+          "text": "I'm just here for the forty-four dollars.",
+          "next": "g4c"
         }
       ]
+    },
+    {
+      "id": "g4a",
+      "who": "hector",
+      "text": "Thank you! That's two. My wife makes three.",
+      "replies": [
+        {
+          "text": "What did your wife like about it?",
+          "next": "g5a"
+        },
+        {
+          "text": "We'd better clock in.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g5a",
+      "who": "hector",
+      "text": "She got one look at him and said, \"That man's got daughters.\" I don't know if he does. She just says things like that. But she shut off the stove and sat down for it, and she doesn't sit down.",
+      "next": "e2"
+    },
+    {
+      "id": "g4b",
+      "who": "lorraine",
+      "text": "Well, I'm not saying he's a bad person. I'm saying I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me.",
+      "replies": [
+        {
+          "text": "It is still here.",
+          "next": "g5b"
+        },
+        {
+          "text": "Which one was that?",
+          "next": "g5b"
+        }
+      ]
+    },
+    {
+      "id": "g5b",
+      "who": "lorraine",
+      "text": "Half of it is. You never saw it with the second shift running.",
+      "next": "e3"
+    },
+    {
+      "id": "g4c",
+      "who": "lorraine",
+      "text": "Smart. That's how I've lasted.",
+      "next": "e1"
+    },
+    {
+      "id": "h1",
+      "who": "hector",
+      "text": "Wait, seriously?",
+      "replies": [
+        {
+          "text": "Sure. You were closer than anybody else.",
+          "next": "h2"
+        },
+        {
+          "text": "Half. And then I don't hear about it again.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "lorraine",
+      "text": "He was not. The girl in the office had eleven thirty. Don't tell her I said so, I already threw out her slip.",
+      "next": "e4"
+    },
+    {
+      "id": "h3",
+      "who": "hector",
+      "text": "You won't hear one word. I'll tell everybody else, but you won't hear it.",
+      "next": "e4"
     },
     {
       "id": "e1",
       "who": "hector",
-      "text": "No, no. Twelve's twelve. You're buying the coffee, though.",
-      "end": "You're forty-four dollars up. Hector tells the story his way for the rest of the week."
+      "text": "Go ahead, take it. You can buy the doughnuts, though.",
+      "end": "You're forty-two dollars ahead.",
+      "records": [
+        "You came out 42 dollars ahead in the pool at work",
+        "You didn't say what you thought of the speech"
+      ]
     },
     {
       "id": "e2",
-      "who": "hector",
-      "text": "You serious? Look at that, Lorraine. That's a good person right there.",
-      "end": "You're twenty-two dollars up, and Hector thinks well of you."
+      "who": "narrator",
+      "text": "The horn goes. Hector folds the last of the sandwich into his mouth and holds the door for you with his foot.",
+      "end": "You're forty-two dollars ahead. Hector counts you as somebody who agrees with him.",
+      "records": [
+        "You came out 42 dollars ahead in the pool at work",
+        "You told Hector and Lorraine you liked the speech"
+      ]
     },
     {
       "id": "e3",
       "who": "lorraine",
-      "text": "You can't do that. Can he do that? Hector, don't you laugh, I've got to go look at the rules.",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "You can't do that. Can she do that? Hector, don't you laugh, I've got to go look at the rules."
-        }
-      ],
-      "end": "Lorraine keeps the envelope. She's never had anybody try to buy the whole month."
+      "text": "Anyway. That's your money. Go on, before they dock you.",
+      "end": "You're forty-two dollars ahead. Lorraine tells you more than she used to.",
+      "records": [
+        "You came out 42 dollars ahead in the pool at work",
+        "You told Hector and Lorraine you had doubts about the speech"
+      ]
     },
     {
       "id": "e4",
-      "who": "lorraine",
-      "text": "The ninth. Boy or girl? I'll put you down for a girl. Go on, clock in, you're going to be late.",
-      "end": "You're forty-three dollars up, and you've got the ninth of March."
+      "who": "narrator",
+      "text": "Lorraine counts it out twice, twenty-two and twenty-two, and makes you both sign the pad.",
+      "end": "You and Hector each come out twenty dollars ahead.",
+      "records": [
+        "You split your winnings with Hector",
+        "You came out 20 dollars ahead in the pool at work"
+      ]
     }
   ]
 }

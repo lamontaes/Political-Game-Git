@@ -1,0 +1,394 @@
+{
+  "id": "after-speech-three-questions",
+  "title": "Two minutes",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "Wherever you are when the phone rings, a day or two after the speech",
+  "people": [
+    {
+      "id": "caller",
+      "role": "a woman who calls for a polling company; she never gives her name",
+      "example": "",
+      "age": 49,
+      "knows_you": "Has your number on a list",
+      "wants": "The call done, and not to talk about herself",
+      "knows": "The script, and not one word more, until the end",
+      "has_wrong": "Thought she could read the last question without hearing the answer"
+    }
+  ],
+  "needs": ["You have a phone"],
+  "fills": [
+    "The polling company and what it reports are the world's own; your answer is one of the answers in it"
+  ],
+  "sources": [
+    "Pew Research Center on how telephone surveys are done, and why most calls end with a refusal (pewresearch.org/methods). Shape taken: read it word for word, offer the choices again, don't react.",
+    "Santa Barbara Corpus of Spoken American English, SBC034: one person tells and the other gives back almost nothing. Shape taken: how much a listener who says 'mm-hm' leaves out."
+  ],
+  "start": "q1",
+  "nodes": [
+    {
+      "id": "q1",
+      "who": "narrator",
+      "text": "Your phone rings. It's a number you don't know.",
+      "next": "q2"
+    },
+    {
+      "id": "q2",
+      "who": "caller",
+      "text": "Good evening. I have some questions about the President's speech. It takes about two minutes.",
+      "replies": [
+        {
+          "text": "All right.",
+          "next": "q3"
+        },
+        {
+          "text": "Who is this?",
+          "next": "q2b"
+        },
+        {
+          "text": "I don't answer these.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "q2b",
+      "who": "caller",
+      "text": "A polling company. I can't tell you who's paying for it. You can say no.",
+      "replies": [
+        {
+          "text": "Go ahead.",
+          "next": "q3"
+        },
+        {
+          "text": "Then no.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "who": "caller",
+      "text": "\"Did you hear all of the speech, some of it, or none of it?\"",
+      "replies": [
+        {
+          "text": "All of it.",
+          "next": "q4"
+        },
+        {
+          "text": "Some of it.",
+          "next": "q4"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "who": "caller",
+      "text": "\"I'm going to read you a sentence about the speech, and you tell me if it's right.\"",
+      "next": "q5"
+    },
+    {
+      "id": "q5",
+      "who": "caller",
+      "text": "He came out for breaking up the biggest companies, and tougher rules on the rest of them.",
+      "heard": "stand",
+      "replies": [
+        {
+          "text": "That's right.",
+          "next": "q6"
+        },
+        {
+          "text": "That's about half of it.",
+          "next": "q5b"
+        }
+      ]
+    },
+    {
+      "id": "q5b",
+      "who": "caller",
+      "text": "I only have \"right\" and \"not right.\"",
+      "replies": [
+        {
+          "text": "Then right.",
+          "next": "q6"
+        },
+        {
+          "text": "Not right.",
+          "next": "q6"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "who": "caller",
+      "text": "\"Do you agree with the President about that, or disagree?\"",
+      "replies": [
+        {
+          "text": "Agree.",
+          "next": "y1"
+        },
+        {
+          "text": "Disagree.",
+          "next": "n1"
+        },
+        {
+          "text": "I don't know enough to say.",
+          "next": "u1"
+        },
+        {
+          "text": "What do you think?",
+          "next": "t1"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "caller",
+      "text": "I'm not allowed to.",
+      "replies": [
+        {
+          "text": "Okay. I agree with him.",
+          "next": "y1"
+        },
+        {
+          "text": "Okay. I disagree.",
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "caller",
+      "text": "\"Strongly, or somewhat?\"",
+      "replies": [
+        {
+          "text": "Strongly.",
+          "next": "y2"
+        },
+        {
+          "text": "Somewhat. I'd want to see how he does it.",
+          "next": "y3"
+        }
+      ]
+    },
+    {
+      "id": "y2",
+      "who": "caller",
+      "text": "\"Why is that?\" You can say as much as you want.",
+      "replies": [
+        {
+          "heard": "liked",
+          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+          "next": "y3"
+        },
+        {
+          "text": "I voted for him, and that's what he said he'd do.",
+          "next": "y3",
+          "lie": "their record says they didn't vote for the President"
+        }
+      ]
+    },
+    {
+      "id": "y3",
+      "who": "caller",
+      "text": "\"Is there anyone in your household who disagrees with you?\"",
+      "swaps": [
+        {
+          "when": "you live alone",
+          "text": "\"Is there anyone in your family who disagrees with you?\""
+        }
+      ],
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "y4"
+        },
+        {
+          "text": "No. Not that I know of.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "y4",
+      "who": "caller",
+      "text": "Do you still talk?",
+      "replies": [
+        {
+          "text": "Every day. We just don't talk about that.",
+          "next": "y5"
+        },
+        {
+          "text": "Not much.",
+          "next": "y5"
+        },
+        {
+          "text": "Is that one of the questions?",
+          "next": "y6"
+        }
+      ]
+    },
+    {
+      "id": "y5",
+      "who": "caller",
+      "text": "Okay.",
+      "next": "e2"
+    },
+    {
+      "id": "y6",
+      "who": "caller",
+      "text": "No.",
+      "next": "e2"
+    },
+    {
+      "id": "n1",
+      "who": "caller",
+      "text": "\"Strongly, or somewhat?\"",
+      "replies": [
+        {
+          "text": "Strongly.",
+          "next": "n2"
+        },
+        {
+          "text": "Somewhat. He might turn out all right.",
+          "next": "y3"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "who": "caller",
+      "text": "\"Why is that?\" You can say as much as you want.",
+      "replies": [
+        {
+          "heard": "doubted",
+          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "next": "n3"
+        },
+        {
+          "text": "It's my family that would pay for it.",
+          "next": "n3"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "who": "caller",
+      "text": "\"Has the speech made you more likely to do any of the following: write to an elected official, go to a public meeting, or run for office yourself?\"",
+      "replies": [
+        {
+          "text": "Go to a meeting, maybe.",
+          "next": "e3b"
+        },
+        {
+          "text": "No. None of those.",
+          "next": "e3"
+        },
+        {
+          "text": "Do people say yes to that last one?",
+          "next": "n5"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "who": "caller",
+      "text": "Not many.",
+      "replies": [
+        {
+          "text": "Put down that I might.",
+          "next": "e4"
+        },
+        {
+          "text": "No. Put down no.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "who": "caller",
+      "text": "You can say that. It's one of the choices.",
+      "replies": [
+        {
+          "text": "Then that's my answer.",
+          "next": "e6"
+        },
+        {
+          "text": "No. Wait. I agree with him.",
+          "next": "y1"
+        },
+        {
+          "text": "No. Wait. I don't agree with him.",
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "caller",
+      "text": "That's all of them. Thank you.",
+      "end": "She hangs up. Your answers go in the poll.",
+      "records": [
+        "You told a pollster you agree with the President, or partly",
+        "You said nobody at home sees it differently"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "caller",
+      "text": "My son and I don't. Not since November. That's all of the questions. Thank you for your time.",
+      "end": "She hangs up. Your answers go in the poll.",
+      "records": [
+        "What you told a pollster about where you stand on what the President wants",
+        "Somebody close to you sees it differently"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "caller",
+      "text": "That's all of them. Thank you.",
+      "end": "She hangs up. Your answers go in the poll.",
+      "records": [
+        "You told a pollster you're strongly against what the President wants"
+      ]
+    },
+    {
+      "id": "e3b",
+      "who": "caller",
+      "text": "I'll put \"public meeting.\" That's all of them. Thank you.",
+      "end": "She hangs up. Your answers go in the poll.",
+      "records": [
+        "You told a pollster you're strongly against what the President wants",
+        "You told a pollster you might go to a public meeting"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "You hear her type it. \"Thank you,\" she says. \"That's all of them.\"",
+      "end": "Your answers go in the poll. You've said out loud that you might run for something.",
+      "records": [
+        "You told a pollster you're strongly against what the President wants",
+        "You told a stranger you might run for office"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "caller",
+      "text": "Okay.",
+      "end": "She hangs up.",
+      "records": ["You turned down a poll about the speech"]
+    },
+    {
+      "id": "e6",
+      "who": "caller",
+      "text": "Most people say it. Thank you.",
+      "end": "She hangs up. Your answer goes in the poll as \"don't know.\"",
+      "records": [
+        "You told a pollster you didn't know where you stood on what the President wants"
+      ]
+    }
+  ]
+}

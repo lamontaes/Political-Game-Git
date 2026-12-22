@@ -1,0 +1,454 @@
+{
+  "id": "after-speech-out-loud",
+  "title": "Did you vote for him",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "On the phone with your grown daughter, the evening of January 20",
+  "people": [
+    {
+      "id": "jo",
+      "role": "your grown daughter, who lives in a big city and works at a law office",
+      "example": "Jo Marsh",
+      "age": 27,
+      "knows_you": "All her life",
+      "wants": "You to have been on her side, or at least to say so out loud",
+      "knows": "How to ask a question and not let go of it",
+      "has_wrong": "Thinks your not saying is the same as not caring"
+    }
+  ],
+  "needs": [
+    "You have a grown child who lives away from you",
+    "They voted against this President"
+  ],
+  "fills": [
+    "Her job is whatever her record says; the people she sees at work are the ones a rule lands on first"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC033, a grown daughter arguing with her mother in front of the family, and SBC035, an argument in a kitchen. Shape taken: the fight is about the last time they talked, and the subject is how they get to it.",
+    "Real cross-examination, for the way she repeats a question that wasn't answered."
+  ],
+  "start": "j1",
+  "nodes": [
+    {
+      "id": "j1",
+      "who": "narrator",
+      "text": "Your daughter Jo calls. She lives in the city and works at a law office, and most of the time she just texts.",
+      "swaps": [
+        {
+          "when": "met",
+          "text": "Jo calls. Most of the time she just texts."
+        }
+      ],
+      "next": "j2"
+    },
+    {
+      "id": "j2",
+      "who": "jo",
+      "text": "Did you vote for him?",
+      "replies": [
+        {
+          "text": "Hello, Jo.",
+          "next": "j3"
+        },
+        {
+          "text": "Yes. I did.",
+          "next": "y1",
+          "lie": "their record says they didn't vote for the President"
+        },
+        {
+          "text": "No. I didn't.",
+          "next": "n1",
+          "lie": "their record says they voted for the President"
+        },
+        {
+          "text": "That's between me and the ballot box.",
+          "next": "s1"
+        }
+      ]
+    },
+    {
+      "id": "j3",
+      "who": "jo",
+      "text": "Hi. I've been walking around since noon trying to decide if I was going to ask you. Did you?",
+      "replies": [
+        {
+          "text": "Yes. I did.",
+          "next": "y1",
+          "lie": "their record says they didn't vote for the President"
+        },
+        {
+          "text": "No. I didn't.",
+          "next": "n1",
+          "lie": "their record says they voted for the President"
+        },
+        {
+          "text": "I don't think you should ask me that.",
+          "next": "s1"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "narrator",
+      "text": "You can hear a bus go by on her end, and a lot of people talking. She doesn't say anything until it's gone.",
+      "next": "y2"
+    },
+    {
+      "id": "y2",
+      "who": "jo",
+      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
+      "heard": "stand",
+      "version": 2,
+      "next": "y3"
+    },
+    {
+      "id": "y3",
+      "who": "jo",
+      "text": "So you heard that, before the election. He said it all last year. And you were for it.",
+      "replies": [
+        {
+          "text": "I was. I still am.",
+          "next": "y4"
+        },
+        {
+          "text": "I was for him. That doesn't mean every single thing he says.",
+          "next": "y5"
+        },
+        {
+          "text": "I didn't think he meant it.",
+          "next": "y6"
+        }
+      ]
+    },
+    {
+      "id": "y4",
+      "who": "jo",
+      "text": "Okay. Then tell me what it does. Not what he says it does. What does it do, to somebody who walks into my office on Tuesday?",
+      "replies": [
+        {
+          "heard": "liked",
+          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+          "next": "y7"
+        },
+        {
+          "text": "You tell me. You're the one who sees them.",
+          "next": "y8"
+        }
+      ]
+    },
+    {
+      "id": "y5",
+      "who": "jo",
+      "text": "No, but that's not how it works. You don't get to vote for the parts you like. It's one box. You check it and you get all of it.",
+      "replies": [
+        {
+          "text": "So does everybody. So did you, with yours.",
+          "next": "y9"
+        },
+        {
+          "text": "Then I guess I checked it.",
+          "next": "y4b"
+        }
+      ]
+    },
+    {
+      "id": "y4b",
+      "who": "jo",
+      "text": "I guess you did.",
+      "next": "y8"
+    },
+    {
+      "id": "y6",
+      "who": "jo",
+      "text": "Why would you think that? He said it on every stage in the country. What did you think he was doing?",
+      "replies": [
+        {
+          "text": "What they all do.",
+          "next": "y9"
+        },
+        {
+          "text": "I don't know. I wanted it to be somebody else's problem.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "y7",
+      "who": "jo",
+      "text": "That's what he said. I asked you what it does.",
+      "replies": [
+        {
+          "text": "I don't know, exactly.",
+          "next": "y8"
+        },
+        {
+          "text": "I'm not on the stand, Jo.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "y8",
+      "who": "jo",
+      "text": "The people who come in have a letter with them. And it's three weeks old, because they were scared to open it. And whatever changed, it already changed. And I'm the one who has to tell them.",
+      "replies": [
+        {
+          "text": "I didn't know that's what it was like. You never said.",
+          "next": "y10"
+        },
+        {
+          "text": "And you think that's his fault? He's been in there one day.",
+          "next": "y9"
+        },
+        {
+          "text": "That sounds hard.",
+          "next": "y10"
+        }
+      ]
+    },
+    {
+      "id": "y9",
+      "who": "jo",
+      "text": "Maybe. But he told us what he's going to do, and I believe him. I don't know why you don't.",
+      "replies": [
+        {
+          "text": "Just give it a year, Jo.",
+          "next": "e3"
+        },
+        {
+          "text": "I do believe him. I think he's right.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "y10",
+      "who": "jo",
+      "text": "You didn't ask. I called you in October. I was upset, and you asked me if I'd gotten my tires rotated.",
+      "replies": [
+        {
+          "text": "I didn't know what to say.",
+          "next": "e1"
+        },
+        {
+          "text": "I knew you were upset. I didn't want to fight.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "jo",
+      "text": "Okay. Okay. Good.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "who": "jo",
+      "text": "Did you tell anybody? All last year, did you say it to one person?",
+      "replies": [
+        {
+          "text": "No. It's a small place, Jo. I have to see these people at the store.",
+          "next": "n3",
+          "swaps": [
+            {
+              "when": "you live in a city",
+              "text": "No. I have to work with these people, Jo."
+            }
+          ]
+        },
+        {
+          "text": "I told a few people.",
+          "next": "n4"
+        },
+        {
+          "text": "Why does it matter? I voted.",
+          "next": "n5"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "who": "jo",
+      "text": "And you don't think they'd want to know there's another one? Maybe there's ten of you in that store, and none of you will say it.",
+      "replies": [
+        {
+          "text": "Maybe so.",
+          "next": "n6"
+        },
+        {
+          "text": "You don't have to live here.",
+          "next": "n7"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "who": "jo",
+      "text": "What did they say?",
+      "replies": [
+        {
+          "text": "One of them hasn't talked to me since.",
+          "next": "n6"
+        },
+        {
+          "text": "Nothing. They changed the subject.",
+          "next": "n6"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "who": "jo",
+      "text": "Because I told everybody. I stood on a corner in the rain with a clipboard, and I lost two friends over it, and I kept thinking, at least I know where my own family is. And then I realized I didn't.",
+      "replies": [
+        {
+          "text": "Now you do.",
+          "next": "n6"
+        },
+        {
+          "text": "You could have asked me.",
+          "next": "n8"
+        }
+      ]
+    },
+    {
+      "id": "n7",
+      "who": "jo",
+      "text": "No. I don't. I left. That's fair.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "who": "jo",
+      "text": "So what are you going to do now?",
+      "replies": [
+        {
+          "text": "What can I do?",
+          "next": "e5"
+        },
+        {
+          "text": "Vote, next time. Same as I did this time.",
+          "next": "e6"
+        },
+        {
+          "text": "I've been thinking about going to a meeting.",
+          "next": "e7"
+        }
+      ]
+    },
+    {
+      "id": "n8",
+      "who": "jo",
+      "text": "I'm asking you now.",
+      "next": "n6"
+    },
+    {
+      "id": "s1",
+      "who": "jo",
+      "text": "Is that a yes?",
+      "replies": [
+        {
+          "text": "It's not a yes or a no.",
+          "next": "s2"
+        },
+        {
+          "text": "It's a no. I just don't like being asked.",
+          "next": "n1",
+          "lie": "their record says they voted for the President"
+        },
+        {
+          "text": "Yes. Now you know.",
+          "next": "y1",
+          "lie": "their record says they didn't vote for the President"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "who": "jo",
+      "text": "At work, when somebody won't answer, I have to write down that they wouldn't.",
+      "replies": [
+        {
+          "text": "Then write that down.",
+          "next": "e2"
+        },
+        {
+          "text": "I didn't want you to think less of me. Whichever it was.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "She's quiet. You can hear that she's stopped walking.",
+      "end": "\"Okay,\" she says. \"Thank you for telling me that.\" She calls again on Sunday.",
+      "records": [
+        "Jo asked you how you voted, and you told her something true about yourself",
+        "Jo is a little closer to you than before"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "jo",
+      "text": "Okay. I'm going to go. I've got a train.",
+      "end": "She doesn't call for a while. When she texts, it's about other things.",
+      "records": [
+        "Jo asked you where you stood, and you wouldn't say it to her",
+        "Jo is hurt"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "jo",
+      "text": "A year. All right. But I'm going to call you, and I'm going to ask you the same thing, and I want you to have an answer.",
+      "end": "She says she loves you, and she sounds tired.",
+      "records": [
+        "You asked Jo to give the President a year",
+        "Jo is going to ask you again"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "jo",
+      "text": "Then at least I know. I think you're wrong. I think you're really wrong.",
+      "end": "She doesn't hang up right away, and neither do you.",
+      "records": [
+        "You told Jo you're with the President on what he wants",
+        "Jo thinks you're wrong, and she knows where you stand"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "jo",
+      "text": "I don't know. Something. Go to one thing. Go sit in a room where they decide something, and see who's in there.",
+      "end": "She sends you a link that night. It's the next public meeting in your town.",
+      "records": [
+        "You told Jo you're against what the President wants",
+        "Jo asked you to go to a public meeting"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "jo",
+      "text": "That's four years from now.",
+      "end": "She says good night. She doesn't sound angry anymore, only a long way off.",
+      "records": [
+        "You told Jo you're against what the President wants",
+        "Jo thinks voting isn't enough"
+      ]
+    },
+    {
+      "id": "e7",
+      "who": "jo",
+      "text": "Really? When?",
+      "end": "She makes you tell her the day. She says she's going to call you after and ask how it went.",
+      "records": [
+        "You told Jo you're against what the President wants",
+        "You told Jo you'd go to a public meeting"
+      ]
+    }
+  ]
+}

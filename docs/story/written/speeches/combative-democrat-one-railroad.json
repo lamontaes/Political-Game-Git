@@ -7,18 +7,14 @@
   "world": "A year when people feel squeezed. No fresh disaster and no new war.",
   "order": "to the crowd, how an old fight was won, the same fight now, governors as part of the wrong, a case from the speaker's work, to the companies, the law and Congress, the charge of dividing people, Vice President, business owners, what this President can be held to",
   "needs": [
-    "This is the President's first inauguration",
-    "The President used to be a lawyer",
+    "The President used to be a lawyer who took insurance companies to court",
     "The President wants tougher limits on very large companies",
     "The old federal laws against monopolies, from before 1925, are still on the books"
   ],
-  "writes": [
-    "The President took insurance companies to court, and once had a client with a taped-up letter about his wife",
-    "The President's old cases included companies that had bought up their rivals"
-  ],
   "fills": [
     "Box 10's hospitals and box 4's buyouts are said in general; if this world has a real one by name, it can go in",
-    "\"He\" in the heard lines follows the President's record"
+    "\"He\" in the heard lines follows the President's record",
+    "Waits until the game keeps a President's own past"
   ],
   "boxes": [
     {
@@ -74,19 +70,61 @@
       "text": "I'm not going to win every one of these. They've got more lawyers than I do, and they can afford to wait. But when I make a decision that touches your life, you'll know who made it. If I'm wrong, in four years you can throw me out for it. Nobody ever let you vote on them. You can vote on me. So let's get started. Thank you, God bless you, and God bless the United States of America."
     }
   ],
-  "heard": {
-    "gist": "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
-    "picture": "That letter from the insurance company, with the tape on it. I keep thinking about that.",
-    "liked": "I liked it. Somebody finally said out loud who's been doing this to people.",
-    "doubted": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
-    "helped": {
-      "when": "an insurer or a big company has turned them down",
-      "text": "My insurance turned me down twice for my knee. I've got the letters in a drawer. So when he got to that part, I turned it up."
-    },
-    "hurt": {
-      "when": "they work for a big company",
-      "text": "I work for one of those big companies, and they've been decent to me. If they get broken up, it won't be the men in the good suits who lose their jobs. It'll be me."
+  "quote": "Nobody ever let you vote on them. You can vote on me.",
+  "stands": [
+    {
+      "law": "break up very large companies (not yet a law the game can pass)",
+      "stance": "for"
     }
+  ],
+  "suits": {
+    "year": "bad",
+    "party": "Democratic",
+    "temper": ["argumentative", "blunt"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "heard": {
+    "stand": [
+      "He came out for breaking up the biggest companies, and tougher rules on the rest of them.",
+      "He wants to break up the big companies and keep a tighter hand on whatever's left."
+    ],
+    "gist": [
+      "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
+      "He talked about farmers and railroads for a while, and then he got around to the insurance companies."
+    ],
+    "picture": [
+      "That letter from the insurance company, with the tape on it. I keep thinking about that.",
+      "What he said about a woman having her baby in the car, forty miles from a hospital. That one stayed with me."
+    ],
+    "liked": [
+      "I liked it. Somebody finally said out loud who's been doing this to people.",
+      "He was angry, and I was glad to see it. I've been angry about that for years."
+    ],
+    "doubted": [
+      "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+      "I don't like being yelled at, even when it's about somebody else. He's looking for somebody to blame."
+    ],
+    "helped": [
+      {
+        "when": "an insurer or a big company has turned them down",
+        "text": "My insurance turned me down twice for my knee. I've got the letters in a drawer. So when he got to that part, I turned it up."
+      },
+      {
+        "when": "they farm, or sell to a big buyer",
+        "text": "There used to be three places to sell what we grow, and now there's one. He could have been talking about us."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they work for a big company",
+        "text": "I work for one of those big companies, and they've been decent to me. If they get broken up, it won't be the men in the good suits who lose their jobs. It'll be me."
+      },
+      {
+        "when": "their savings are in big companies",
+        "text": "Everything we've put away for when we're old is in companies like that. I can't cheer for it."
+      }
+    ]
   },
   "sources": [
     "Franklin Roosevelt 1933 (presidency.ucsb.edu/documents/inaugural-address-8): names who failed the country, then turns to what will be done, and says what can be done without waiting on Congress.",

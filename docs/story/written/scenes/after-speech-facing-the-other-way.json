@@ -2,8 +2,9 @@
   "id": "after-speech-facing-the-other-way",
   "title": "Facing the other way",
   "stage": "first-talk",
+  "tone": "serious",
   "pattern": "A47 The first word on the address",
-  "place": "On the phone, late on the night of January 20",
+  "place": "On the phone, the night of January 20",
   "people": [
     {
       "id": "nate",
@@ -12,108 +13,99 @@
       "age": 23,
       "knows_you": "All his life",
       "wants": "To talk to somebody while his feet warm up",
-      "knows": "What the crowd looked like. He stood facing it for five hours.",
-      "has_wrong": "Thinks he might have been on TV"
+      "knows": "What the crowd looked like. He stood facing it all morning.",
+      "has_wrong": "Thinks he ought to have a feeling about it by now"
     }
   ],
-  "needs": [
-    "You have a brother or sister in the National Guard",
-    "Your mother is living and watched the inauguration",
-    "It was cold in Washington that day"
-  ],
+  "needs": ["You have a brother or sister in the National Guard"],
   "fills": [
-    "A sister in the Guard works the same way",
-    "The unswapped lines work after any speech"
+    "A sister works the same way",
+    "The weather in Washington is the day's own; if it was mild, his feet are sore and not cold (swaps)",
+    "Said in the scene and not on any record: the Guard sent your brother to Washington for the inauguration. If a record says otherwise, use another talk."
   ],
   "sources": [
     "Frank Langfitt outside the arena, January 2025 (npr.org/transcripts/nx-s1-5265630). Shape taken: the people who were there talk about the line, the cold and who was rude, and hardly about the speech.",
-    "Santa Barbara Corpus of Spoken American English, SBC028, a long phone call between two people in their early twenties. Shape taken: long pauses, somebody eating, and the real subject arriving late."
+    "Santa Barbara Corpus of Spoken American English, SBC028, a long phone call between two people in their early twenties. Shape taken: long pauses, and the real subject arriving late."
   ],
   "start": "b1",
   "nodes": [
     {
       "id": "b1",
       "who": "narrator",
-      "text": "It's almost midnight when your brother Nate calls. He's in the National Guard, and they sent him to Washington for the inauguration.",
+      "text": "Your brother Nate calls. He's in the National Guard, and they sent him to Washington for the inauguration.",
+      "swaps": [
+        {
+          "when": "met",
+          "text": "Nate calls. The Guard sent him to Washington for the inauguration."
+        }
+      ],
       "next": "b2"
     },
     {
       "id": "b2",
       "who": "nate",
-      "text": "Hey. Did I wake you up? I can't feel my feet.",
+      "text": "Hey. Did I wake you up? They've got about four hundred of us on the floor of a high school gym. I finally got my boots off. I can't feel my toes.",
+      "swaps": [
+        {
+          "when": "it was mild in Washington that day",
+          "text": "Hey. Did I wake you up? They've got about four hundred of us on the floor of a high school gym. I finally got my boots off. My feet are killing me."
+        }
+      ],
       "replies": [
         {
-          "text": "No, I'm up. Where are you?",
-          "next": "b3"
-        },
-        {
-          "text": "A little. What's wrong with your feet?",
-          "next": "b3"
-        },
-        {
-          "text": "Did you meet him?",
+          "text": "Did you get to see him?",
           "next": "b4"
+        },
+        {
+          "text": "Are you okay?",
+          "next": "b3"
         }
       ]
     },
     {
       "id": "b3",
       "who": "nate",
-      "text": "In a gym. They've got about four hundred of us on the floor of a high school gym. I've had two pairs of socks on since three this morning, and I just took them off, and my toes are white.",
+      "text": "Yeah. Yeah, I'm okay. I just wanted to talk to somebody who isn't in this gym.",
       "next": "b4"
     },
     {
       "id": "b4",
       "who": "nate",
-      "text": "I never even saw him. We were right up there, too, I was maybe as far as from the house to the road. But they had us facing the crowd. So I looked at people. I looked at people for five hours.",
+      "text": "I never saw him. I was maybe as far as from the house to the road, and I never saw him. They had us facing the crowd. So I just looked at people, for five hours.",
       "replies": [
         {
           "text": "What were they like?",
           "next": "b5a"
         },
         {
-          "text": "Could you hear it, at least?",
+          "text": "Did you hear it, at least?",
           "next": "b5b"
-        },
-        {
-          "text": "You could've peeked.",
-          "next": "b5c"
         }
       ]
     },
     {
       "id": "b5a",
       "who": "nate",
-      "text": "All kinds. There was a lady who kept trying to hand me those little hand warmers. You can't take anything, so she'd hold one out, and I'd say no thank you, ma'am, and she'd wait a while and do it again.",
+      "text": "Everybody was there. Little kids, people in wheelchairs. People were nice, mostly. Some of them wouldn't look at us.",
       "next": "b6"
     },
     {
       "id": "b5b",
       "who": "nate",
-      "text": "I heard it twice. It came out of the speaker and then it came back off the building behind them, so everything got said on top of the thing before it. I couldn't tell you what he said.",
-      "next": "b6"
-    },
-    {
-      "id": "b5c",
-      "who": "nate",
-      "text": "There was a sergeant right behind me. He'd already gotten on this other guy for scratching his nose.",
+      "text": "It came out of the speaker, and then it bounced off the building and came back. So I heard every word twice, and I couldn't tell you what he said.",
       "next": "b6"
     },
     {
       "id": "b6",
       "who": "nate",
-      "text": "There was one man, though, right in front of me. Older. By himself. He cried the whole time. I mean from when the band started, and he never wiped his face or anything. And I couldn't tell if he was happy.",
+      "text": "There was this one man right in front of me. Older. By himself. He started crying when the band started, and he never wiped his face or anything. The whole time. And I couldn't tell if he was happy, or if it was the other thing.",
       "replies": [
-        {
-          "text": "Maybe he was both.",
-          "next": "b7a"
-        },
         {
           "text": "Did you say anything to him?",
           "next": "b7b"
         },
         {
-          "text": "I bet a lot of people were.",
+          "text": "It could've been both.",
           "next": "b7a"
         }
       ]
@@ -121,83 +113,139 @@
     {
       "id": "b7a",
       "who": "nate",
-      "text": "Yeah. I don't know. I keep thinking about him.",
+      "text": "Yeah. Maybe. I keep thinking I should be able to tell.",
       "next": "b8"
     },
     {
       "id": "b7b",
       "who": "nate",
-      "text": "We're not supposed to. He said something to me, though, when it was over. He said, \"Thanks for standing there.\" And then he had to go find his bus.",
+      "text": "You can't. You're not supposed to. When it was over he said, \"Thanks for standing there.\" And then he had to go find his bus.",
       "next": "b8"
     },
     {
       "id": "b8",
-      "who": "narrator",
-      "text": "You can hear a lot of people talking in a big room, and somebody dropping something metal.",
-      "next": "b9"
-    },
-    {
-      "id": "b9",
       "who": "nate",
-      "text": "So was it good? What'd he say?",
+      "text": "So what did he say? What was everybody clapping at?",
       "replies": [
         {
-          "text": "It was pretty good. I'll send it to you.",
-          "next": "b10a",
-          "swaps": [
-            {
-              "when": "the speech was hopeful-republican-the-firehouse",
-              "text": "He said the country's like a volunteer fire department. It was better than that sounds. I'll send it to you."
-            },
-            {
-              "when": "the speech was combative-democrat-one-railroad",
-              "text": "He went after the big companies for ten minutes straight. I'll send it to you. You'd like it."
-            }
-          ]
+          "heard": "gist",
+          "text": "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
+          "next": "b9"
         },
         {
-          "text": "You didn't miss much.",
-          "next": "b10b"
+          "heard": "stand",
+          "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
+          "version": 2,
+          "next": "b9"
         },
         {
           "text": "You were there, and you're asking me?",
-          "next": "b10c"
+          "next": "b8b"
         }
       ]
     },
     {
-      "id": "b10a",
+      "id": "b8b",
       "who": "nate",
-      "text": "Okay. I'll watch it on the bus. I want to see what everybody was clapping at. I just heard them start up and I'd think, what, what was it?",
-      "next": "b11"
-    },
-    {
-      "id": "b10b",
-      "who": "nate",
-      "text": "That's what my feet said.",
-      "next": "b11"
-    },
-    {
-      "id": "b10c",
-      "who": "nate",
-      "text": "I know! I know. I'm going to be telling my kids I was there, and they're going to say, what was it like, and I'm going to say there was a guy in a green hat.",
-      "next": "b11"
-    },
-    {
-      "id": "b11",
-      "who": "nate",
-      "text": "Mom called. She says she saw me on TV. She says I looked thin. And I looked it up, and that wasn't me she was looking at. They never showed our side.",
+      "text": "I told you, I couldn't hear it. Come on. I want to know what I was standing there for.",
       "replies": [
         {
-          "text": "Let her have it. She's told the whole street by now.",
-          "next": "e1"
+          "heard": "gist",
+          "text": "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
+          "next": "b9"
         },
         {
-          "text": "You've got to tell her. She taped it.",
-          "next": "e2"
+          "heard": "stand",
+          "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
+          "version": 2,
+          "next": "b9"
+        }
+      ]
+    },
+    {
+      "id": "b9",
+      "who": "nate",
+      "text": "And are you for that?",
+      "replies": [
+        {
+          "text": "I am.",
+          "next": "c1"
         },
         {
-          "text": "Was he good-looking, at least?",
+          "text": "No. I'm not.",
+          "next": "d1"
+        },
+        {
+          "text": "I don't know yet.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "nate",
+      "text": "Okay. I think I am, too. I don't know. There's a guy two cots down who's been saying all night we just helped put a crook in there. And I didn't say anything back.",
+      "replies": [
+        {
+          "text": "You don't have to say anything back. You did your job.",
+          "next": "c2"
+        },
+        {
+          "text": "Why didn't you?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "nate",
+      "text": "I guess. It's easier when it's a flood.",
+      "next": "e1"
+    },
+    {
+      "id": "c3",
+      "who": "nate",
+      "text": "Because I've got to stand next to him tomorrow.",
+      "next": "e1"
+    },
+    {
+      "id": "d1",
+      "who": "nate",
+      "text": "Okay. There were people out there who were mad about it, too. They wouldn't look at me.",
+      "replies": [
+        {
+          "text": "I'd have looked at you.",
+          "next": "d2"
+        },
+        {
+          "text": "They weren't mad at you, Nate.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "nate",
+      "text": "Yeah. Okay. I know you would.",
+      "next": "e2"
+    },
+    {
+      "id": "d3",
+      "who": "nate",
+      "text": "I know. It felt like it.",
+      "next": "e2"
+    },
+    {
+      "id": "f1",
+      "who": "nate",
+      "text": "Me neither. Everybody here's got it all figured out, and I'm too tired.",
+      "replies": [
+        {
+          "text": "Then go to sleep.",
+          "next": "e3"
+        },
+        {
+          "text": "You don't have to figure it out tonight.",
           "next": "e3"
         }
       ]
@@ -205,20 +253,38 @@
     {
       "id": "e1",
       "who": "nate",
-      "text": "Yeah. That's what I thought. Okay. They're turning the lights off on us. Go to bed.",
-      "end": "Your mother has a picture of somebody else's son on her refrigerator by the weekend."
+      "text": "They're turning the lights off on us. Don't tell Mom I sounded weird.",
+      "swaps": [
+        {
+          "when": "your mother has died",
+          "text": "They're turning the lights off on us. I'll call you when I'm home."
+        }
+      ],
+      "end": "He's home on Sunday.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you're with the President on what he wants"
+      ]
     },
     {
       "id": "e2",
       "who": "nate",
-      "text": "You tell her. You're closer. No, forget it, I'll do it Sunday when I'm home. I'll eat a lot in front of her first.",
-      "end": "Nate gets home on Sunday, and he eats three plates before he brings it up."
+      "text": "They're turning the lights off on us. I'll call you when I'm home, okay?",
+      "end": "He's home on Sunday, and he calls.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you're against what the President wants"
+      ]
     },
     {
       "id": "e3",
       "who": "nate",
-      "text": "He was all right. He had a better coat than me. Okay, I'm going to go stand under the hand dryer. Tell Mom I ate.",
-      "end": "He hangs up. You're going to have to think about what to tell your mother."
+      "text": "Okay. They're turning the lights off on us anyway. Good night.",
+      "end": "He's home on Sunday.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you hadn't made up your mind"
+      ]
     }
   ]
 }

@@ -1,0 +1,125 @@
+{
+  "id": "crisis-democrat-six-in-the-morning",
+  "kind": "crisis",
+  "party": "Democratic",
+  "who": "Warm, steady and slow to raise a voice. Talks to people who are tired the way you'd talk to somebody at the end of a long shift.",
+  "about": "People who work all day shouldn't be poor, and this President wants the wage raised.",
+  "world": "A bad year, with money short and jobs hard. Fits any age and any earlier office.",
+  "stands": [
+    {
+      "law": "raise the federal minimum wage",
+      "stance": "for"
+    }
+  ],
+  "needs": [
+    "The President wants a higher federal minimum wage",
+    "Work or money is short this year (box 10 says so)"
+  ],
+  "quote": "If you work all week, you ought to be able to stop worrying by Friday.",
+  "suits": {
+    "year": "bad",
+    "party": "Democratic",
+    "temper": ["sincere", "comforting", "humble", "duty-bound"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "boxes": [
+    {
+      "to": "people",
+      "text": "Most of the people I want to talk to this morning aren't here. They couldn't get off work. Some of them have been up since four, and they've already opened a kitchen, or cleaned a floor of offices, or gotten somebody's grandmother out of bed and washed and dressed and sat down to her breakfast."
+    },
+    {
+      "to": "families",
+      "text": "If that's you, I hope you've got a radio going, or somebody will tell you about it later. I spent most of last year on the road, and I kept meeting you. I met you at the counter, and at the desk, and on the bus at six in the morning with your head against the window. I always wanted to ask how you were doing, and I was usually afraid I knew."
+    },
+    {
+      "to": "families",
+      "text": "There was a woman who poured my coffee one day. She had two jobs, and she was going from that one to the other one, and she had her second uniform in a bag under the counter. She wasn't complaining to me. I had to ask. She said, \"I'm all right as long as nothing happens.\" I've thought about that all winter. As long as nothing happens. Something always does."
+    },
+    {
+      "to": "country",
+      "text": "We tell our children that if you work hard, you'll be all right. I was told that. I believed it, and I still want to. But there are millions of people in this country who did exactly what we told them, and they're standing in line at a church on Thursday for a bag of groceries, in their work shoes. They didn't break the promise. They kept their end of it."
+    },
+    {
+      "to": "country",
+      "text": "There's a law that says the least a person can be paid for an hour of work. I want to raise it. I know there are other things wrong, and I'll get to them. I'm starting here, because it goes straight to the people who need it, and it doesn't ask them to fill out a form or stand in one more line. If you work all week, you ought to be able to stop worrying by Friday."
+    },
+    {
+      "to": "people",
+      "text": "I know there are people listening who own a diner, or a little shop, and you just felt your stomach drop. You open up yourself in the morning, and some weeks you don't pay yourself. I don't think you're the trouble. We can do this in steps, so that you can see it coming. But I'd ask you to think about who comes through your door. It's the people who work for the man down the street, and when he pays them more, they'll have supper at your place."
+    },
+    {
+      "to": "congress",
+      "text": "It takes Congress to do it. Some of you have been for this a long time, and some of you have been against it, and I'd like to ask one thing of both. Before the vote, go to work with somebody. Pick a person who earns the least the law allows, and go in when they go in, and stay till they get to go home. Then come back here and vote however you think is right.",
+      "swaps": [
+        {
+          "when": "the President's party controls Congress",
+          "text": "It takes Congress to do it, and I'm lucky, because a lot of you ran on this the same as I did. So I'll only say, please don't get comfortable. It's warm in that building, and people bring you lunch. Before the vote, go to work with somebody. Pick a person who earns the least the law allows, and go in when they go in, and stay till they get to go home."
+        }
+      ]
+    },
+    {
+      "to": "vice-president",
+      "text": "I've asked the Vice President to go out and do that, too, all this year, in every part of the country, and to come back and tell me what I'm getting wrong."
+    },
+    {
+      "to": "states",
+      "text": "I'd like to say something to the governors. If you've already raised it in your own state, I'd like to hear how it went, the bad along with the good. And if you've been against it at home, I still want you to come and sit down with me, because I'd rather have the argument with you across a table than read about it."
+    },
+    {
+      "to": "country",
+      "text": "It won't fix everything. If you've lost your job, a better wage doesn't help you yet, and I'm not going to act as if it does. It's been a hard year. There'll be mornings when it looks like nothing we're doing is working. I expect I'll have some of those myself."
+    },
+    {
+      "to": "close",
+      "text": "Tomorrow morning, before it's light, there'll be a kitchen somewhere with one lamp on, and somebody standing at the sink, eating toast and trying not to wake the kids. I'd like you to know that there's a light on at my house, too. I'll be up. Thank you, and God bless you."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out for raising the minimum wage.",
+      "He wants the lowest pay the law allows to go up, all over the country."
+    ],
+    "gist": [
+      "It was about people who work all day and still can't pay for things.",
+      "He talked to the ones who get up at four in the morning. He hardly talked to anybody else."
+    ],
+    "picture": [
+      "The waitress with the other uniform in a bag under the counter. I know about ten of her.",
+      "When he said she's all right as long as nothing happens. I had to go stand in the kitchen for a minute."
+    ],
+    "liked": [
+      "I liked it. He talked to me like he'd worked a day in his life.",
+      "I thought it was kind. I don't know the last time I heard one of them be kind."
+    ],
+    "doubted": [
+      "It's easy to raise somebody's pay when it isn't your money.",
+      "He's a good talker. But if they pay everybody more, everything in the store goes up, and then where are we?"
+    ],
+    "helped": [
+      {
+        "when": "they earn at or near the minimum",
+        "text": "That's me he's talking about. I make the least they're allowed to pay me, and I've been there four years."
+      },
+      {
+        "when": "somebody in their house earns at or near the minimum",
+        "text": "My son's on his feet all day for that kind of money. He could move out, if they paid him right. He'd like to. I'd like him to."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they own a small business with workers",
+        "text": "I've got six people working for me, and I know what I pay them, and I know what's left. I don't know which one of them I'd have to let go."
+      },
+      {
+        "when": "they live on a fixed income",
+        "text": "They'll raise the pay, and then they'll raise the price of my prescriptions and my eggs, and nobody's going to raise my check."
+      }
+    ]
+  },
+  "sources": [
+    "Biden 2021 (presidency.ucsb.edu/documents/inaugural-address-53): speaks straight to somebody at home who is having a bad year.",
+    "Franklin Roosevelt 1933 (inaugural-address-8): people first, plans after.",
+    "Lyndon Johnson 1965 (the-presidents-inaugural-address): fairness said as a plain duty, not a favor."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "crisis-republican-the-checkbook",
+  "kind": "crisis",
+  "party": "Republican",
+  "who": "Dry, careful, uncomfortable with applause. Says a hard thing in the same voice as an easy one, and doesn't go on.",
+  "about": "The government has borrowed more than it can carry, and this President won't agree to borrow more until it spends less.",
+  "world": "A bad year, and a fight coming over the debt. Shortest of the set. Fits a close win and a Congress on either side.",
+  "stands": [
+    {
+      "law": "raise the debt limit only with spending cuts to match",
+      "stance": "for"
+    }
+  ],
+  "needs": [
+    "The President wants spending cuts before the debt limit goes up",
+    "The government is deep in debt"
+  ],
+  "quote": "I'd like us to stop sending the bill to people who are still in school.",
+  "suits": {
+    "year": "bad",
+    "party": "Republican",
+    "temper": ["practical", "meticulous", "blunt", "sincere"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "I'll be brief. It isn't a day for a long speech, and I've never been much good at them."
+    },
+    {
+      "to": "country",
+      "text": "The trouble is that we've been living on borrowed money, and we've borrowed so much that a good part of what you pay in taxes now goes to the interest. It doesn't pave a road. It doesn't buy a soldier a pair of boots. It goes to pay for things we already used up."
+    },
+    {
+      "to": "country",
+      "text": "My party did this, and so did the other one. Each of us was very concerned about it whenever the other one was in charge."
+    },
+    {
+      "to": "congress",
+      "text": "Before long, Congress will be asked to raise the limit on what we can borrow. It's always been done at the last minute, late at night, with everybody saying there's no choice. I'm telling you now, on the first day, so that nobody is surprised. I'll sign it when there are cuts in it to match. I won't sign it without them."
+    },
+    {
+      "to": "people",
+      "text": "That's going to hurt some people. I'd be lying if I told you it was all waste. There's some waste, and we'll find it. But a lot of it is somebody's job, or somebody's town, and they're going to be angry at me, and they'll have a right to be."
+    },
+    {
+      "to": "families",
+      "text": "We won't miss a payment on what we owe, and we won't send anybody's mother a check that bounces. I mean that. If I have to choose who gets a hard phone call from me, it will be the people in the big buildings here, and I'll make a good many of those calls myself."
+    },
+    {
+      "to": "vice-president",
+      "text": "The Vice President starts tomorrow, with the books open."
+    },
+    {
+      "to": "states",
+      "text": "I'd like the governors to send us their budget people. Most of your states have to make it come out even every single year. You've had to stand up in front of a room and say what you were closing. We've gotten out of the habit here, and I think you could teach us."
+    },
+    {
+      "to": "people",
+      "text": "A lot of you voted for somebody else, and some of you did it because you heard me say this and didn't like it. I don't take it that anybody gave me a blank check. That's more or less what I'm against.",
+      "swaps": [
+        {
+          "when": "the President won by very little",
+          "text": "It was close in November. A lot of you voted the other way, and some of you did it because you heard me say this and didn't like it. I don't take it that anybody gave me a blank check. That's more or less what I'm against."
+        },
+        {
+          "when": "the President won by a wide margin",
+          "text": "You gave me a big win in November. I don't take that as a blank check. I don't take it to mean that you'll like this when it gets to your own street. I'll come and explain it to you there."
+        }
+      ]
+    },
+    {
+      "to": "country",
+      "text": "There are children watching this in classrooms today. They'll be paying for a good deal of what we've already done, and nobody has asked them about it. I'd like us to stop sending the bill to people who are still in school."
+    },
+    {
+      "to": "close",
+      "text": "That's all. There are bands coming, and I hope you'll stay for them. I'm going to go in and get started. God bless the United States."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He says he won't let them borrow any more until they cut spending to match.",
+      "He came out for making them cut something every time they want to borrow."
+    ],
+    "gist": [
+      "It was about the debt, and it took him about five minutes.",
+      "He said both parties ran up the bill and now somebody's got to stop."
+    ],
+    "picture": [
+      "He said there are kids sitting in school right now who are going to have to pay for all this.",
+      "When he owned up that his own party did it, too. I turned around and looked at the TV."
+    ],
+    "liked": [
+      "I liked how short it was. He said it was going to hurt, and he sat down.",
+      "Finally, one of them who can do arithmetic."
+    ],
+    "doubted": [
+      "I notice they always find out about the debt right when it's our turn.",
+      "He says he'll start with the big buildings. It never starts with the big buildings."
+    ],
+    "helped": [
+      {
+        "when": "they pay a lot in taxes or worry about the debt on record",
+        "text": "I've been saying this since my kids were little. You can't run a house that way, and you can't run a country that way."
+      },
+      {
+        "when": "they balance a budget for a living",
+        "text": "I close the books every month, and if I did what they do, I'd be in jail. So I was sitting there going, yes. Yes."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they work for the government or a contractor",
+        "text": "You know what a cut to match is? It's me. I'm the cut to match."
+      },
+      {
+        "when": "they or their family depend on a federal program",
+        "text": "My mother's on two of those programs. He said it wouldn't be her. He didn't say how he knew."
+      }
+    ]
+  },
+  "sources": [
+    "Franklin Roosevelt 1933 (presidency.ucsb.edu/documents/inaugural-address-8): the trouble before any comfort.",
+    "Lincoln 1865 (inaugural-address-35): how short a speech can be, and how blame can be put on both sides at once.",
+    "Carter 1977 (inaugural-address-0): a new President saying plainly that there are limits."
+  ]
+}

@@ -3,7 +3,7 @@
   "title": "Folding chairs",
   "stage": "first-talk",
   "pattern": "A47 The first word on the address, ending on the party's next meeting",
-  "place": "The sidewalk outside a church hall, the evening of January 20",
+  "place": "The sidewalk outside a hall in town, the evening of January 20",
   "people": [
     {
       "id": "patrice",
@@ -11,23 +11,18 @@
       "example": "Patrice Odom",
       "age": 47,
       "knows_you": "Never seen you before",
-      "wants": "Forty chairs in the van before the rental place closes, and then anybody at all for Tuesday",
+      "wants": "The chairs in the van, and then anybody at all for the next meeting",
       "knows": "How many people knocked on doors in October, and how many came tonight",
       "has_wrong": "Thinks people quit because she asked too much of them"
     }
   ],
-  "needs": [
-    "The President's party won here or worked hard here",
-    "The county party meets, and its next meeting is on the calendar"
-  ],
-  "writes": [
-    "Patrice Odom rented chairs for a watch party and few people came"
-  ],
+  "needs": ["The President's party has a chapter that meets where you live"],
   "fills": [
-    "Tuesday, the library and the open school board seat are the real next meeting and a real open seat"
+    "Tuesday and the library are the party's real next meeting; the school board seat is a real open seat, or that line is left out",
+    "Said in the scene and not on any record: the party rented chairs for a watch party and few people came. If a record says otherwise, use another talk."
   ],
   "sources": [
-    "Kelly McEvers and Robert Siegel's round of watch parties, January 2017 (npr.org/transcripts/510828590), and Birmingham's packed hall in 2009 (npr.org/transcripts/99634396). Shape taken: watch parties are about who came.",
+    "NPR's round of watch parties, January 2017 (npr.org/transcripts/510828590), and Birmingham's packed hall in 2009 (npr.org/transcripts/99634396). Shape taken: watch parties are about who came.",
     "docs/story/scene-patterns.json, A13 and A14: party rooms and seats that nobody fills."
   ],
   "start": "c1",
@@ -35,7 +30,7 @@
     {
       "id": "c1",
       "who": "narrator",
-      "text": "A woman is trying to hold a church door open with her foot and carry four folding chairs. One of them gets away from her and slides down the steps to you.",
+      "text": "A woman is trying to hold a door open with her foot and carry four folding chairs. One of them gets away from her and slides down the steps to you.",
       "next": "c2"
     },
     {
@@ -48,113 +43,211 @@
           "next": "c3"
         },
         {
-          "text": "It got my shoe. I'm all right.",
-          "next": "c3"
-        },
-        {
-          "text": "How many of these are there?",
-          "next": "c3b"
+          "text": "It got my foot. What is all this?",
+          "next": "c2b"
         }
       ]
+    },
+    {
+      "id": "c2b",
+      "who": "patrice",
+      "text": "I'm so sorry. We had people in to watch the President's speech. They were showing it again at seven, and I thought it'd be nice to all see it together.",
+      "next": "c3"
     },
     {
       "id": "c3",
       "who": "patrice",
-      "text": "In that van. Thank you. The rental place closes at eight, and I've got thirty-six more.",
-      "next": "c4"
-    },
-    {
-      "id": "c3b",
-      "who": "patrice",
-      "text": "Forty. I rented forty. You don't have to help me. But if you did, the van's right there.",
-      "next": "c4"
-    },
-    {
-      "id": "c4",
-      "who": "narrator",
-      "text": "You go in with her. There's a big TV on a cart, a sheet cake that's hardly been cut, and rows and rows of empty chairs.",
-      "next": "c5"
-    },
-    {
-      "id": "c5",
-      "who": "patrice",
-      "text": "It was for the speech. We had them show it on the big screen. I thought everybody would want to see it together. We had sixty people out knocking on doors in October, in the rain, and I couldn't get them to go home. And tonight there were nine. And two of them were married to me and my sister.",
-      "swaps": [
-        {
-          "when": "Patrice isn't married",
-          "text": "It was for the speech. We had them show it on the big screen. I thought everybody would want to see it together. We had sixty people out knocking on doors in October, in the rain, and I couldn't get them to go home. And tonight there were nine. And one of them was only here to lock up."
-        }
-      ],
+      "text": "They go in that van. I've got to have them back tonight, and there's thirty-six more in there. You don't have to help. But if you were going to, I wouldn't stop you.",
       "replies": [
         {
-          "text": "Maybe they figured it's over. You won.",
-          "next": "c6a"
+          "text": "I've got a few minutes.",
+          "next": "d1"
         },
         {
-          "text": "Nine's not so bad on a weeknight.",
-          "next": "c6b"
-        },
-        {
-          "text": "I didn't vote for him, just so you know.",
-          "next": "c6c",
-          "lie": true
+          "text": "I've got to get home. Did it go all right, at least?",
+          "next": "h1"
         }
       ]
     },
     {
-      "id": "c6a",
+      "id": "h1",
       "who": "patrice",
-      "text": "That's just what they figured. That's what Bill said to me, he said, \"We won, Patrice, go lie down.\" And I said, Bill, all we did was win.",
-      "next": "c7"
+      "text": "Nine people. I rented forty chairs. You know what the worst part is? I'd written a welcome, and I'd written it for a crowd, and I couldn't think what to take out. So I just did it.",
+      "replies": [
+        {
+          "text": "All right. Give me some of those.",
+          "next": "d1"
+        },
+        {
+          "text": "Nine's not so bad.",
+          "next": "e4"
+        }
+      ]
     },
     {
-      "id": "c6b",
-      "who": "patrice",
-      "text": "You're nice. It was bad. I did a welcome, and I had it written for a crowd, and I did the whole thing anyway because I couldn't think what to take out.",
-      "next": "c7"
-    },
-    {
-      "id": "c6c",
-      "who": "patrice",
-      "text": "And you're carrying chairs? Well. You've already done more than my cousin.",
-      "next": "c7"
-    },
-    {
-      "id": "c7",
+      "id": "d1",
       "who": "narrator",
-      "text": "It takes the two of you five or six trips. She counts them out loud as they go in, and she loses count, and she starts over.",
-      "next": "c8"
+      "text": "Inside, there's a TV on a cart, a sheet cake that's hardly been cut, and rows of empty chairs. You fold and she carries.",
+      "next": "d2"
     },
     {
-      "id": "c8",
+      "id": "d2",
       "who": "patrice",
-      "text": "Can I ask you something? You don't have to say yes. We've got a meeting Tuesday, at the library. There's a seat on the school board coming open, and I don't have one person. I don't mean to run. I mean to come and sit in the room, so it isn't just me and Bill.",
+      "text": "We had sixty people out knocking on doors in October, in the rain. I couldn't get them to go home. And then we won, and I called every one of them about tonight, and they all said the same thing. \"Oh, Patrice, I'm so tired.\"",
+      "replies": [
+        {
+          "text": "Maybe they figure it's done. You won.",
+          "next": "d3a"
+        },
+        {
+          "text": "I should tell you, I didn't vote for him.",
+          "next": "d3b",
+          "lie": "their record says they voted for the President"
+        },
+        {
+          "text": "What's he going to do first?",
+          "next": "d3c"
+        }
+      ]
+    },
+    {
+      "id": "d3a",
+      "who": "patrice",
+      "text": "It's not done, though. That's what I can't get across to anybody. All he's done so far is stand up there.",
+      "next": "d5"
+    },
+    {
+      "id": "d3b",
+      "who": "patrice",
+      "text": "And you're carrying my chairs? Why?",
+      "replies": [
+        {
+          "text": "You looked like you needed it.",
+          "next": "d4a"
+        },
+        {
+          "heard": "doubted",
+          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "next": "d4b"
+        }
+      ]
+    },
+    {
+      "id": "d4a",
+      "who": "patrice",
+      "text": "Well, I did. I do. I'll tell you, I had a cousin who voted for him and wouldn't come out in the cold.",
+      "next": "d5"
+    },
+    {
+      "id": "d4b",
+      "who": "patrice",
+      "text": "See, I'd rather hear that than \"I'm so tired.\" You could argue with a person who said that. I'd have somebody to argue with.",
+      "next": "d5"
+    },
+    {
+      "id": "d3c",
+      "who": "patrice",
+      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
+      "heard": "stand",
+      "version": 2,
+      "next": "d3c2"
+    },
+    {
+      "id": "d3c2",
+      "who": "patrice",
+      "text": "That's why I did this. That's the whole reason. Are you for that, or am I talking to the wrong person?",
+      "replies": [
+        {
+          "heard": "liked",
+          "text": "He was angry, and I was glad to see it. I've been angry about that for years.",
+          "version": 2,
+          "next": "d4c"
+        },
+        {
+          "heard": "doubted",
+          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "next": "d4b"
+        }
+      ]
+    },
+    {
+      "id": "d4c",
+      "who": "patrice",
+      "text": "You should've come in! We had room.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "It takes six trips. She counts the chairs out loud as they go in the van, loses count, and starts over.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "patrice",
+      "text": "We've got a meeting Tuesday, at the library. There's a school board seat coming open, and I haven't got one person to even talk about it. I'm not asking you to run. I'm asking would you come and sit in the room.",
+      "swaps": [
+        {
+          "when": "chose:d3b",
+          "text": "You're going to say no. But we've got a meeting Tuesday, at the library. It isn't about the President, it's about the school board. There's a seat coming open. Anybody can come. I mean anybody, I'd take you."
+        }
+      ],
       "replies": [
         {
           "text": "I'll come. What time?",
           "next": "e1"
         },
         {
-          "text": "I don't really do politics.",
-          "next": "c9"
+          "text": "Why me? You don't know me.",
+          "next": "f1"
         },
         {
-          "text": "I'll come if there's any of that cake left.",
-          "next": "e2"
+          "text": "I don't really do politics.",
+          "next": "f2"
         }
       ]
     },
     {
-      "id": "c9",
+      "id": "f1",
       "who": "patrice",
-      "text": "No, I know. I didn't either. I came to fix the coffee machine.",
+      "text": "You stopped. Nobody else did.",
       "replies": [
         {
-          "text": "All right. What time Tuesday?",
+          "text": "All right. Tuesday.",
           "next": "e1"
         },
         {
-          "text": "Good luck with it. I mean that.",
+          "text": "I'll think about it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "patrice",
+      "text": "I didn't either. I came in one time to fix the coffee machine. That was nine years ago.",
+      "replies": [
+        {
+          "text": "And did you fix it?",
+          "next": "f3"
+        },
+        {
+          "text": "I'll think about it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "patrice",
+      "text": "No! We've got a new one.",
+      "replies": [
+        {
+          "text": "All right. I'll come see it.",
+          "next": "e1"
+        },
+        {
+          "text": "Good luck Tuesday. I mean that.",
           "next": "e3"
         }
       ]
@@ -162,20 +255,29 @@
     {
       "id": "e1",
       "who": "patrice",
-      "text": "Seven. It's the little room, in back, past the tax forms. What's your name? Let me write it down, or I'll be up all night trying to remember it.",
-      "end": "You said you'd be at the library on Tuesday at seven. Patrice has your name on the back of a rental slip."
-    },
-    {
-      "id": "e2",
-      "who": "patrice",
-      "text": "There's going to be cake till March. Seven o'clock. Here, take some home. Take a lot.",
-      "end": "You said you'd be at the library on Tuesday at seven. You walk home with a third of a sheet cake."
+      "text": "Seven o'clock. It's the little room in the back. Tell me your name, let me write it down. And take some of that cake, please, I can't look at it.",
+      "end": "She writes your name on the back of the rental slip.",
+      "records": [
+        "You told Patrice you'd come to the party's meeting Tuesday at seven",
+        "Patrice has your name"
+      ]
     },
     {
       "id": "e3",
       "who": "patrice",
-      "text": "Thank you. You got me out of here by eight, that's plenty. If you change your mind, it's the little room in back.",
-      "end": "The meeting's still Tuesday, if you want it."
+      "text": "Okay. Well, you know where it is. Take some cake, anyway. You earned it.",
+      "end": "The meeting is Tuesday, if you want it.",
+      "records": [
+        "You helped Patrice load the chairs",
+        "You know when the party's next meeting is"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "patrice",
+      "text": "You're nice to say it. Go on, get home, it's cold.",
+      "end": "She goes back in for the next four.",
+      "records": ["You met Patrice outside the hall and didn't stay"]
     }
   ]
 }

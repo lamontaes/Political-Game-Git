@@ -2,6 +2,7 @@
   "id": "after-speech-mattress",
   "title": "The mattress",
   "stage": "first-talk",
+  "tone": "comic",
   "pattern": "A47 The first word on the address",
   "place": "The stairs of your new apartment building, the weekend after the speech",
   "people": [
@@ -12,19 +13,18 @@
       "age": 56,
       "knows_you": "All your life",
       "wants": "To get the mattress up the stairs without letting on that his back hurts",
-      "knows": "The man he voted for won, for the first time in his life",
+      "knows": "The man he voted for won, and it hasn't happened to him before",
       "has_wrong": "Thinks the turn at the landing is wide enough"
     }
   ],
   "needs": [
-    "Your father is living, on good terms with you, and able to help",
-    "You're moving into your own place, or have just moved",
+    "Your father is living, near enough to help, and on good terms with you",
+    "You've just moved into a place of your own",
     "Your father voted for this President"
   ],
-  "writes": ["Your father has never picked a winner for President before now"],
   "fills": [
-    "If the father voted for the loser, use the swaps",
-    "The unswapped lines work after any speech"
+    "If the father has picked a winner before, use another talk",
+    "Said in the scene and not on any record: every other candidate for President your father voted for lost. If a record says otherwise, use another talk."
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC001 and SBC029: people talking while they handle something heavy or mechanical. Shape taken: directions and the story take turns, and the directions win."
@@ -40,27 +40,11 @@
     {
       "id": "m2",
       "who": "dad",
-      "text": "You know that's the first one I ever picked? Lift. In my whole life. I'm fifty-six years old, and I never voted for a man who won.",
-      "swaps": [
-        {
-          "when": "your father voted for the loser",
-          "text": "You know I've never picked one yet? Lift. In my whole life. I'm fifty-six years old, and I've never voted for a man who won."
-        }
-      ],
+      "text": "You know he's the first one I ever got right? The President. Lift. My whole life, every one I voted for, he lost.",
       "replies": [
         {
           "text": "So how does it feel?",
-          "next": "m3a",
-          "swaps": [
-            {
-              "when": "your father voted for the loser",
-              "text": "You're due, then."
-            }
-          ]
-        },
-        {
-          "text": "Watch the step.",
-          "next": "m3b"
+          "next": "m3a"
         },
         {
           "text": "Dad, turn it. It's not going to go.",
@@ -71,108 +55,133 @@
     {
       "id": "m3a",
       "who": "dad",
-      "text": "Terrible. I watched the whole speech waiting for him to say something I could be mad about. I didn't know what to do with myself. I'm used to yelling at it.",
-      "next": "m4",
-      "swaps": [
-        {
-          "when": "your father voted for the loser",
-          "text": "That's what your mother says. I'll tell you, though, it's restful. I sat there and watched the speech, and I thought, well, whatever happens, it isn't my fault."
-        }
-      ]
-    },
-    {
-      "id": "m3b",
-      "who": "dad",
-      "text": "I've got the step. I watched the whole speech, and I didn't yell once. Your mother came in to see if I was all right.",
-      "next": "m4",
-      "swaps": [
-        {
-          "when": "your father voted for the loser",
-          "text": "I've got the step. I watched the whole speech, and I yelled so much your mother went and sat in the car."
-        }
-      ]
+      "text": "Terrible. I watched the whole speech waiting for him to say something I could holler about, and there wasn't anything. I didn't know what to do with my hands.",
+      "next": "m4"
     },
     {
       "id": "m3c",
       "who": "dad",
-      "text": "It'll go. It's a mattress, it bends. Your mother said the same thing about the piano.",
-      "next": "m4"
+      "text": "It'll go. It's a mattress, it bends. I watched the whole speech, too, and I didn't holler once. Your mother came in to see if I was sick.",
+      "next": "m4",
+      "swaps": [
+        {
+          "when": "your mother has died, or your parents aren't together",
+          "text": "It'll go. It's a mattress, it bends. I watched the whole speech, too, and I didn't holler at it once. The dog came in to see if I was sick."
+        }
+      ]
     },
     {
       "id": "m4",
       "who": "narrator",
-      "text": "It doesn't go. It's stuck at the landing, with him on one side of it and you on the other. You can't see him anymore. You can only hear him.",
+      "text": "It doesn't go. It's stuck at the landing, with him on one side of it and you on the other. You can hear him breathing.",
       "next": "m5"
     },
     {
       "id": "m5",
       "who": "dad",
-      "text": "Okay. Hold it there. Let me think a minute.",
+      "text": "Hold it there a minute. So what about you? Are you with him or not?",
       "replies": [
         {
-          "text": "Is it your back?",
+          "heard": "liked",
+          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
           "next": "m6a"
         },
         {
-          "text": "Take your time. I live here.",
+          "heard": "doubted",
+          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
           "next": "m6b"
+        },
+        {
+          "text": "Is it your back?",
+          "next": "m6c"
         }
       ]
     },
     {
       "id": "m6a",
       "who": "dad",
-      "text": "It's not my back. I'm thinking.",
-      "next": "m7"
+      "text": "You are? Well, I'll be. I don't think we ever agreed on one before.",
+      "replies": [
+        {
+          "text": "On three. One, two, three.",
+          "next": "e1"
+        },
+        {
+          "text": "Do you want to sit down a minute?",
+          "next": "m7"
+        }
+      ]
     },
     {
       "id": "m6b",
       "who": "dad",
-      "text": "That's right, you do, don't you. That's going to take some getting used to.",
-      "next": "m7"
-    },
-    {
-      "id": "m7",
-      "who": "dad",
-      "text": "Anyhow, if this fella turns out to be a crook, I don't want to hear about it from you.",
-      "swaps": [
-        {
-          "when": "your father voted for the loser",
-          "text": "Anyhow, if this fella turns out to be any good, I don't want to hear about it from you."
-        }
-      ],
+      "text": "Well, I'd have said the same thing at your age. I'd have said it last year. I don't know how to be on this side of it.",
       "replies": [
         {
-          "text": "You'll hear about it from me every Sunday.",
-          "next": "e1"
+          "text": "You'll get used to it.",
+          "next": "m7"
         },
         {
-          "text": "On three. One, two...",
-          "next": "e2"
+          "text": "Give it six months. You'll be hollering again.",
+          "next": "m7"
+        }
+      ]
+    },
+    {
+      "id": "m6c",
+      "who": "dad",
+      "text": "It's not my back. I asked you something.",
+      "replies": [
+        {
+          "heard": "liked",
+          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+          "next": "m6a"
         },
         {
-          "text": "Go sit down, Dad. I'll get the guy from downstairs.",
+          "heard": "doubted",
+          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "next": "m6b"
+        },
+        {
+          "text": "It's your back. Sit down on the step.",
           "next": "e3"
         }
       ]
     },
     {
-      "id": "e1",
+      "id": "m7",
       "who": "dad",
-      "text": "Every Sunday. Good. Your mother'll want that in writing. Now push.",
-      "end": "The mattress goes in. You've told your parents you'll come to supper on Sundays."
+      "text": "I might sit down. Just for a minute.",
+      "replies": [
+        {
+          "text": "Then sit down. I'll get somebody from downstairs.",
+          "next": "e3"
+        },
+        {
+          "text": "One more push, and then you're done.",
+          "next": "e1"
+        }
+      ]
     },
     {
-      "id": "e2",
+      "id": "e1",
       "who": "narrator",
-      "text": "Something rips. Then the mattress lets go all at once, and you hear your father land on it.",
-      "end": "The mattress is in, with him on top of it. He says he's going to stay there a minute."
+      "text": "Something rips, and then the mattress lets go all at once. You hear your father land on it.",
+      "end": "The mattress is in. There's a tear down one side of it.",
+      "records": [
+        "Your father helped you move",
+        "Your father knows where you stand on the President, if you told him"
+      ]
     },
     {
       "id": "e3",
       "who": "dad",
-      "text": "I don't need to sit down. What guy? What's his name? You ought to know your neighbors' names.",
-      "end": "You go down and knock. That's how you meet the man in 1B."
+      "text": "What's his name, this fella downstairs? You ought to know that. You live here.",
+      "end": "You go down and knock. That's how you meet the man in 1B.",
+      "records": [
+        "Your father helped you move, and hurt his back",
+        "You met a neighbor in your building"
+      ]
     }
   ]
 }
