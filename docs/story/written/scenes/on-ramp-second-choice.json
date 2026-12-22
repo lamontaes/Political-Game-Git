@@ -149,7 +149,6 @@
       "id": "c3",
       "who": "partner",
       "text": "You're asking? You won't go to the neighbors' cookout.",
-      "next": "c4",
       "replies": [
         {
           "text": "I don't hate people. I hate cookouts.",
@@ -317,7 +316,7 @@
     {
       "id": "e3",
       "who": "recruiter",
-      "text": "Thursday. All right. I'll just sit here a minute, if you don't mind. I've been to eleven houses.",
+      "text": "Thursday. All right. I'll just sit here a minute, if you don't mind. I've been to nine houses.",
       "end": "She falls asleep. You and Robin finish the coffee in the kitchen, whispering about it.",
       "records": [
         "The party has asked you to run for the state house, and you have until Thursday",

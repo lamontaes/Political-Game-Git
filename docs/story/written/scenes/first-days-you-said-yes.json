@@ -25,6 +25,17 @@
       "wants": "To see where they vote",
       "knows": "His dad got a tie for this",
       "has_wrong": ""
+    },
+    {
+      "id": "reggie",
+      "offstage": true,
+      "role": "an old man who gets his hair cut at Andre's",
+      "example": "Reggie Tate",
+      "age": 81,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -87,7 +98,10 @@
         {
           "text": "We're good.",
           "next": "b3",
-          "lie": "You're leaning toward voting to close the street."
+          "lie": "You're leaning toward voting to close the street.",
+          "records": [
+            "You told Andre Whitaker you were with him, and you weren't sure"
+          ]
         },
         {
           "text": "Miles, there's a water fountain down there that squirts.",
@@ -150,7 +164,7 @@
           "next": "d1"
         },
         {
-          "text": "They need the whole street. It's eleven weeks if it's closed, and seven months if it isn't.",
+          "text": "They need the whole street. It's ten weeks if it's closed, and seven months if it isn't.",
           "next": "d2"
         },
         {
@@ -183,7 +197,7 @@
     {
       "id": "d2",
       "who": "man",
-      "text": "I don't have eleven weeks. I've got about four. I showed you the book. I never showed anybody the book.",
+      "text": "I don't have ten weeks. I've got about four. I showed you the book. I never showed anybody the book.",
       "next": "f1"
     },
     {
@@ -282,7 +296,7 @@
     {
       "id": "g1",
       "who": "man",
-      "text": "Rent. Rent on eight shops for eleven weeks. That, and let people park behind the bank. You think they'd do that? Nobody asked us that. They sent us a map.",
+      "text": "Rent. Rent on eight shops for ten weeks. That, and let people park behind the bank. You think they'd do that? Nobody asked us that. They sent us a map.",
       "replies": [
         {
           "text": "I'll put it on the floor right now. No rent money, no closing.",
@@ -332,50 +346,44 @@
       "id": "e1",
       "who": "boy",
       "text": "Did we win?",
-      "end": "You vote to keep it open. It stays open. In October a car goes through the cones, and a man named Terrence loses the use of his hand. Andre sends the family money, and he asks you if you've been to see them.",
+      "end": "You vote to keep it open.",
       "records": [
-        "You kept your word to Andre Whitaker, and Grand Avenue stayed open",
-        "A man on the road crew was hurt after you voted to keep the street open"
+        "You kept your word to Andre Whitaker on Grand Avenue",
+        "You voted to keep Grand Avenue open after the road crew's letter"
       ]
     },
     {
       "id": "e2",
       "who": "narrator",
       "text": "He looks for Miles. He straightens the boy's collar, and it was straight already. \"Let's go see it anyhow,\" he says. \"You got dressed.\"",
-      "end": "They sit in the front row while you vote to close the street. Andre looks at you the whole time. The shop's closed by Thanksgiving.",
+      "end": "They sit in the front row while you vote to close the street. Andre looks at you the whole time.",
       "records": [
-        "You broke your promise to Andre Whitaker, and told him to his face before you did it",
-        "His barbershop closed"
+        "You broke your promise to Andre Whitaker, and told him to his face first"
       ]
     },
     {
       "id": "e3",
       "who": "narrator",
       "text": "Your hand's up before the clerk has finished reading. Nobody new ever does that. The president looks at the attorney, and the attorney shrugs.",
-      "end": "You get six weeks of rent, and not eleven, and the parking. Five of the eight shops make it. Andre's is one of them, and he charges you full price now.",
+      "end": "You move to pay the shops their rent for as long as the street's closed. The president asks if anybody will second that, and it's a while before somebody does.",
       "records": [
-        "You voted to close Grand Avenue, and got the shops some of their rent",
-        "Andre Whitaker says you broke your word, and then tells people the rest of it"
+        "You asked the council to pay the shops' rent on Grand Avenue"
       ]
     },
     {
       "id": "e3c",
       "who": "narrator",
-      "text": "You ask for two weeks. You get one. A councilman you've never talked to says, into the microphone, that some people need more time to read.",
-      "end": "In the week, nobody's hurt. You spend it on the phone. You find the money for the rent, and you lose the vote anyway.",
-      "records": [
-        "You asked the council to wait a week on closing Grand Avenue",
-        "The street was closed without the rent money, and you voted no"
-      ]
+      "text": "You ask for two weeks. A councilman you've never talked to says, into the microphone, that some people need more time to read.",
+      "end": "You're on the phone until midnight, asking people about rent.",
+      "records": ["You asked the council to wait on closing Grand Avenue"]
     },
     {
       "id": "e4",
       "who": "narrator",
       "text": "When they get to your name, you say what you've got to say. You don't look at the front row until after. Miles is still smiling, because he doesn't know which one was which.",
-      "end": "Andre finds you by the elevator. He says, \"You looked right at my kid.\" He doesn't say anything else to you, that day or any other.",
+      "end": "Andre finds you by the elevator. He says, \"You looked right at my kid.\" He doesn't say anything else.",
       "records": [
-        "You told Andre Whitaker you were with him, and ten minutes later you voted to close his street",
-        "The whole block knows"
+        "You told Andre Whitaker you were with him, and ten minutes later you voted to close his street"
       ]
     }
   ]

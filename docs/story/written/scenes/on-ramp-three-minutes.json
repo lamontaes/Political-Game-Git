@@ -38,6 +38,17 @@
       "wants": "",
       "knows": "",
       "has_wrong": ""
+    },
+    {
+      "id": "dennis",
+      "offstage": true,
+      "role": "runs the crew at Public Works",
+      "example": "Dennis Roy",
+      "age": 50,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [

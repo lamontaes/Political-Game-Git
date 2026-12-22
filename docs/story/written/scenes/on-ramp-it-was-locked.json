@@ -15,6 +15,28 @@
       "wants": "The commissioner gone. She'd rather it was tonight.",
       "knows": "He moved the money, and what happened after",
       "has_wrong": "Thinks he meant for somebody to get hurt"
+    },
+    {
+      "id": "danny",
+      "offstage": true,
+      "role": "Marisol's son",
+      "example": "Danny Vega",
+      "age": 24,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "rowe",
+      "offstage": true,
+      "role": "the commissioner who voted to close the shelter",
+      "example": "Commissioner Rowe",
+      "age": 58,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [

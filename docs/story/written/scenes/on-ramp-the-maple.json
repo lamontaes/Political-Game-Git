@@ -176,7 +176,7 @@
       "text": "Don't thank me. It's just how it is. They see me coming, and they turn off the lamp.",
       "replies": [
         {
-          "text": "What else has he done, though? Besides the tree.",
+          "text": "What else has he done, besides the tree?",
           "next": "f1"
         },
         {

@@ -75,7 +75,10 @@
         {
           "text": "I don't know yet.",
           "next": "b1",
-          "lie": "You've had the write-up on your desk since Monday."
+          "lie": "You've had the write-up on your desk since Monday.",
+          "records": [
+            "You told Carla Lindahl you didn't know why the siren failed, and you did"
+          ]
         },
         {
           "text": "It was broken.",
@@ -397,10 +400,10 @@
       "id": "e2",
       "who": "narrator",
       "text": "She thinks about it, and she nods, and she goes and sits down. Somebody moves over for her.",
-      "end": "The first month it takes you two hours and ten minutes. By the fourth month it's forty minutes. Nobody's ever told you it's a good idea.",
+      "end": "The first month, it takes you two hours and ten minutes.",
       "records": [
         "You read out loud every month what's broken in town",
-        "Carla Lindahl comes to every one"
+        "You told the town why the siren didn't go off"
       ]
     },
     {
@@ -417,11 +420,8 @@
       "id": "e4",
       "who": "narrator",
       "text": "They go out past the table. Some of them look at you, and most don't. Jesse's left his paper on the floor, and somebody's stepped on it.",
-      "end": "He quits on Monday. The paper runs his write-up from March on the front page, with the footprint on it.",
-      "records": [
-        "The town thinks you covered up what happened with the siren",
-        "Jesse Kline quit"
-      ]
+      "end": "Somebody turns the lights off on one side. Jesse's still standing by the mats.",
+      "records": ["The town thinks you covered up what happened with the siren"]
     }
   ]
 }

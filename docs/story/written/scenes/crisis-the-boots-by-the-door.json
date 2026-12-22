@@ -24,6 +24,40 @@
       "knows_you": "From the picture at the water office",
       "wants": "You to have the wrong house",
       "knows": "He'd been saying the trench wasn't right",
+      "has_wrong": "",
+      "label": "The woman at the door"
+    },
+    {
+      "id": "cal",
+      "offstage": true,
+      "role": "worked on the city's pipe crew; Tina's husband",
+      "example": "Cal Marrow",
+      "age": 34,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "peg",
+      "offstage": true,
+      "role": "the next-door neighbor",
+      "example": "Peg Doyle",
+      "age": 60,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "ron",
+      "offstage": true,
+      "role": "the crew's boss",
+      "example": "Ron Shea",
+      "age": 51,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
       "has_wrong": ""
     }
   ],

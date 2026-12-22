@@ -130,7 +130,7 @@
     {
       "id": "c1",
       "who": "partner",
-      "text": "You've got the look, though.",
+      "text": "You've got the look.",
       "next": "d1"
     },
     {
@@ -166,7 +166,7 @@
       "text": "You were going to help out. That's what you said, \"I'm just going to help out.\" And I ate supper by myself from April to August, and you had lime in your shoes. I found lime in the bed.",
       "replies": [
         {
-          "text": "I was good at it, though.",
+          "text": "But I was good at it.",
           "next": "f1"
         },
         {
@@ -315,7 +315,7 @@
       "id": "e3",
       "who": "partner",
       "text": "I didn't tell you to do that. I want that written down someplace. I didn't say it.",
-      "end": "You tell her no. The next water bill is higher, and neither of you mentions it.",
+      "end": "You tell her no. Sam does the dishes, and doesn't bring it up.",
       "records": [
         "You turned down a seat on the town council",
         "Sam knows you did it for the two of you"

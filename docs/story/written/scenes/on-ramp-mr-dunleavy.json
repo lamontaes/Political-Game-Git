@@ -25,6 +25,17 @@
       "wants": "Him to stop at two minutes",
       "knows": "He's behind",
       "has_wrong": "Thinks you're another favor"
+    },
+    {
+      "id": "pruitt",
+      "offstage": true,
+      "role": "another student of his, now with the governor",
+      "example": "Kevin Pruitt",
+      "age": 41,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [

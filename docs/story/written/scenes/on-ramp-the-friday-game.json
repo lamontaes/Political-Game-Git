@@ -38,6 +38,17 @@
       "knows": "Your grandfather, he says",
       "has_wrong": "It was somebody else's grandfather",
       "label": "Another card player"
+    },
+    {
+      "id": "rose",
+      "offstage": true,
+      "role": "a woman on Sal's list",
+      "example": "Rose Dombrowski",
+      "age": 84,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -404,7 +415,7 @@
       "id": "e1",
       "who": "bev",
       "text": "Here. Take the red pencil, it's got an eraser. If they've moved, write down where.",
-      "end": "You do six blocks on Saturday. You see Mrs. Dombrowski's feet. Eleven of the crossed-out ones turn out to be alive.",
+      "end": "You do six blocks on Saturday. You see Mrs. Dombrowski's feet. Nine of the crossed-out ones turn out to be alive.",
       "records": [
         "You knocked on doors for the precinct and found voters the party had crossed out",
         "Bev counts on you, and Sal knows your name"

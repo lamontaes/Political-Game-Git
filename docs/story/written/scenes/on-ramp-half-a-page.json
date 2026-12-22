@@ -25,6 +25,17 @@
       "wants": "To make it to his pension",
       "knows": "What was in the wastebasket on the fourth floor",
       "has_wrong": ""
+    },
+    {
+      "id": "rosalie",
+      "offstage": true,
+      "role": "a woman who was let go",
+      "example": "Rosalie Hines",
+      "age": 47,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -250,10 +261,9 @@
       "id": "e2",
       "who": "ben",
       "text": "If they ask me, I found it on the floor.",
-      "end": "It's on the front page on Sunday. On Monday the locks on the fourth floor have been changed, and Ben's been moved to the laundry.",
+      "end": "It's on the front page on Sunday.",
       "records": [
-        "The paper printed the plan to sell the hospital, because of you",
-        "Ben Ostrow was moved off his floor, and he's never said who he gave it to"
+        "The paper printed the plan to sell the hospital, and it came from you"
       ]
     },
     {
@@ -270,7 +280,7 @@
       "id": "e4",
       "who": "yoli",
       "text": "Go on up, then. She's waiting on you.",
-      "end": "In June there's a notice by the time clock. People stand around it with their coats on. Yolanda reads it and goes home without looking for you.",
+      "end": "You don't look back to see if they're still standing there.",
       "records": [
         "You knew the hospital was being sold, and you kept it to yourself"
       ]

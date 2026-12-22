@@ -26,6 +26,17 @@
       "wants": "To see your face",
       "knows": "He signed your name. He's been signing your name since high school.",
       "has_wrong": "Thought it would be funnier than this"
+    },
+    {
+      "id": "strand",
+      "offstage": true,
+      "role": "the only one who'd filed",
+      "example": "Paul Strand",
+      "age": 61,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -268,7 +279,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "You've said it out loud in the hardware store. The girl rings up the seat. \"Good luck,\" she says. \"With both.\"",
-      "end": "It's in the paper the next morning, all of it.",
+      "end": "It's in the paper the next morning, all of it. Rick's name is on the form as your treasurer, and he's stopped laughing.",
       "records": [
         "You're running for the town council, and the whole town knows how it started",
         "Your brother is your campaign treasurer"

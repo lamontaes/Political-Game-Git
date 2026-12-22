@@ -25,6 +25,11 @@ Whole pieces written by hand. Nothing here is code, and nothing in the game play
   A record can also be `{when, text}`: write it down only on that path. `endSwaps` works like
   `swaps`, for the `end` line. Where a swap says how a vote or a count came out, the game decides
   which one is true.
+- A reply can have `records` too. A lie is written down where it's told, so taking it back later is
+  its own record and doesn't erase it.
+- An ending stops where the game takes over: votes, counts, prices, who gets hurt, what a shop does.
+  What came of it is an `endSwaps` line or another scene with that record in its `needs`.
+- Names, 'he' and 'she' for the President, an opponent or anybody the game fills in are stand-ins.
 - A person's `label` is what goes above their line until the text has given their name. If nobody
   ever says the name, the label stays.
 - A number about the world (votes, names on a petition, prices, days left) comes from the world, and

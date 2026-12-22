@@ -16,6 +16,28 @@
       "knows": "He's one short",
       "has_wrong": "Thinks this is how it works in the movies",
       "label": "The man in the jacket"
+    },
+    {
+      "id": "lacy",
+      "offstage": true,
+      "role": "a skater from Harmon",
+      "example": "Lacy Dupree",
+      "age": 31,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "bernice",
+      "offstage": true,
+      "role": "a nurse's aide who walks home from the late shift",
+      "example": "Bernice Tull",
+      "age": 52,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -111,10 +133,6 @@
         {
           "text": "It sounds like an ice rink.",
           "next": "c1"
-        },
-        {
-          "text": "Is Harmon even on the map?",
-          "next": "c2"
         },
         {
           "text": "It's ninety degrees in Harmon.",
@@ -388,48 +406,44 @@
       "id": "e1",
       "who": "narrator",
       "text": "You shake on it. He goes out sideways.",
-      "end": "He votes for your bus. His roommates don't.",
+      "end": "You've got his vote, and he's got yours. He never did say if the roommates are in.",
       "records": [
-        "You traded your vote for an ice rink in Harmon",
-        "Cody Raines gave you one vote out of three, and he owes you"
+        "You promised Cody Raines your vote for the ice rink in Harmon",
+        "Cody Raines promised you his vote for the night bus"
       ]
     },
     {
       "id": "e2",
       "who": "rep",
       "text": "Three. You've got them. I'm making ribs tonight.",
-      "end": "All three of them come through, and the bus bill passes.",
+      "end": "He writes it all down on a paper towel, and he has you both sign it.",
       "records": [
-        "The night bus passed, and so did the rink in Harmon",
-        "Cody Raines keeps his word to you"
+        "You promised Cody Raines your vote for the ice rink in Harmon",
+        "Cody Raines promised you three votes for the night bus"
       ]
     },
     {
       "id": "e3",
       "who": "rep",
       "text": "Sure. Yeah. That's what a grown-up would say.",
-      "end": "By the time you've slept on it, he's traded his vote for a bridge.",
-      "records": [
-        "You waited on Cody Raines, and he made his deal with somebody else"
-      ]
+      "end": "You can hear him knock on the next door.",
+      "records": ["You put off Cody Raines when he wanted to trade votes"]
     },
     {
       "id": "e4",
       "who": "rep",
       "text": "Okay. I'll read it. I'll read the whole thing.",
-      "end": "He reads the whole thing. He votes no. He leaves you a note with three questions in it, and two of them are good.",
-      "records": [
-        "You wouldn't trade votes with Cody Raines, and he voted against you"
-      ]
+      "end": "He takes the bill with him. He's reading it before he gets to the stairs.",
+      "records": ["You wouldn't trade votes with Cody Raines"]
     },
     {
       "id": "e5",
       "who": "narrator",
       "text": "You're in there for an hour. Somebody comes for paper towels, and has to hand them out to herself over the top of him.",
-      "end": "He votes for the bus. You vote against the rink. He says he gets it, and he doesn't sit by you at lunch for a month.",
+      "end": "He says he'll vote for the bus. You tell him you can't vote for the rink, and he nods for a while.",
       "records": [
-        "Cody Raines voted for your night bus because he thought it was right",
-        "You voted against his rink, and he knows it"
+        "Cody Raines told you he'd vote for the night bus because he thought it was right",
+        "You told Cody Raines you couldn't vote for his rink"
       ]
     }
   ]

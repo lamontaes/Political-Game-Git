@@ -36,7 +36,8 @@
   "fills": [
     "The promise and what's left in the budget come from the record; in the lines it's the pool",
     "Which staff a mayor can let go follows the place's own rules",
-    "What it takes to fix the pool comes from the world's prices"
+    "What it takes to fix the pool comes from the world's prices",
+    "The last mayor's name, and 'he' and 'him' for them, come from that person's record"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC018, a front office in the morning. Shape taken: three things getting done at once, and the important one mentioned third."
@@ -159,13 +160,7 @@
         },
         {
           "text": "You voted for him.",
-          "next": "c5",
-          "swaps": [
-            {
-              "when": "the last mayor was a woman",
-              "text": "You voted for her."
-            }
-          ]
+          "next": "c5"
         },
         {
           "text": "I might bring somebody. I haven't decided.",
@@ -189,12 +184,6 @@
       "id": "c5",
       "who": "desk",
       "text": "I had his sign up. You came to my door, actually. I hid in the hall till you left.",
-      "swaps": [
-        {
-          "when": "the last mayor was a woman",
-          "text": "I had her sign up. You came to my door, actually. I hid in the hall till you left."
-        }
-      ],
       "replies": [
         {
           "text": "I know. I could see your feet.",
@@ -287,13 +276,7 @@
       "id": "f1",
       "who": "cfo",
       "text": "The man in the picture that isn't there.",
-      "next": "g1",
-      "swaps": [
-        {
-          "when": "the last mayor was a woman",
-          "text": "The woman in the picture that isn't there."
-        }
-      ]
+      "next": "g1"
     },
     {
       "id": "f2",
@@ -342,25 +325,13 @@
       "id": "h1b",
       "who": "desk",
       "text": "They're going to call him. He'll say you're blaming the firemen.",
-      "next": "i1",
-      "swaps": [
-        {
-          "when": "the last mayor was a woman",
-          "text": "They're going to call her. She'll say you're blaming the firemen."
-        }
-      ]
+      "next": "i1"
     },
     {
       "id": "h2",
       "who": "desk",
       "text": "He always said that. We've got a drawer for it. It's labeled.",
-      "next": "i1",
-      "swaps": [
-        {
-          "when": "the last mayor was a woman",
-          "text": "She always said that. We've got a drawer for it. It's labeled."
-        }
-      ]
+      "next": "i1"
     },
     {
       "id": "h3",
@@ -401,7 +372,7 @@
       "id": "e1",
       "who": "desk",
       "text": "Is that a yes? I just want to make sure. Because I'm going to go call the daycare.",
-      "end": "She calls the daycare. The plant's back by lunch.",
+      "end": "She calls the daycare. The plant's back by lunch. The stapler, it turns out, was the last mayor's, and it's the only good one.",
       "records": [
         "Bri Coleman is staying on, and she'll tell you when you're wrong",
         "You know that the pool money is gone"
@@ -427,16 +398,9 @@
       "id": "e3",
       "who": "cfo",
       "text": "That's what he said, too.",
-      "swaps": [
-        {
-          "when": "the last mayor was a woman",
-          "text": "That's what she said, too."
-        }
-      ],
-      "end": "It comes out the next week. The story has the memo in it, and Bri's initials at the bottom.",
+      "end": "By five o'clock four people have asked you how the pool's coming.",
       "records": [
-        "You found out the pool money was gone, and you kept it quiet, and it came out anyway",
-        "Bri Coleman's name is on the memo in the paper"
+        "You found out the pool money was gone, and you kept it quiet"
       ]
     },
     {

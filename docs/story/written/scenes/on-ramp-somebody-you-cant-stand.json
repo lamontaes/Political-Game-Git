@@ -15,6 +15,17 @@
       "wants": "Her seat to go to somebody who can't be pushed around",
       "knows": "She has until about spring",
       "has_wrong": "Thinks you're only stubborn. You were right about the landfill."
+    },
+    {
+      "id": "crewe",
+      "offstage": true,
+      "role": "the council president",
+      "example": "Lyman Crewe",
+      "age": 68,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -213,7 +224,7 @@
     {
       "id": "f2",
       "who": "vera",
-      "text": "I'd be disappointed if you didn't. Say it was me that was wrong. Say it after, though. Not before.",
+      "text": "I'd be disappointed if you didn't. Say it was me that was wrong. Say it after. Not before.",
       "next": "g1"
     },
     {
@@ -301,20 +312,16 @@
       "id": "e3",
       "who": "vera",
       "text": "No. I didn't think so. I wouldn't have, either.",
-      "end": "In April there's a young man in her chair.",
-      "records": [
-        "You turned down Vera Stahl's help",
-        "Lyman Crewe's nephew has her seat"
-      ]
+      "end": "She has the cat put in the carrier so it won't follow you out.",
+      "records": ["You turned down Vera Stahl's help"]
     },
     {
       "id": "e4",
       "who": "narrator",
       "text": "She does it on Tuesday, sitting down. She says the map was wrong and that you said so at the time, and she has the clerk read back the page. You could hear the clock. Then she names you, and Lyman Crewe drops his pen.",
-      "end": "They dig up the test wells again.",
+      "end": "She has to be helped down the steps afterward. She lets you do it.",
       "records": [
-        "Vera Stahl said in public that you were right about the landfill, and asked for you to have her seat",
-        "The landfill is being looked at again"
+        "Vera Stahl said in public that you were right about the landfill, and asked for you to have her seat"
       ]
     }
   ]

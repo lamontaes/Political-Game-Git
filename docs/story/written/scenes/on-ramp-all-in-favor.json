@@ -121,7 +121,7 @@
     {
       "id": "c1",
       "who": "narrator",
-      "text": "Eleven people say \"Second.\"",
+      "text": "A dozen people say \"Second.\"",
       "next": "c2"
     },
     {
@@ -294,7 +294,7 @@
       "id": "e3",
       "who": "fitz",
       "text": "I'd need letterhead.",
-      "end": "He writes eleven letters that week. The landlord's lawyer calls you and asks if there's any way to make him stop. The heat's on by Thursday.",
+      "end": "He writes fourteen letters that week. The landlord's lawyer calls you and asks if there's any way to make him stop. The heat's on by Thursday.",
       "records": [
         "You're president of your building's tenants, and Gerald Fitch is the secretary",
         "The landlord's lawyer has your number"

@@ -36,6 +36,17 @@
       "knows": "What happens to a seat nobody takes",
       "has_wrong": "",
       "label": "The town clerk"
+    },
+    {
+      "id": "biggs",
+      "offstage": true,
+      "role": "a council member people are tired of",
+      "example": "Lloyd Biggs",
+      "age": 64,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -288,11 +299,8 @@
       "id": "e3",
       "who": "gus",
       "text": "So it's Biggs's brother-in-law.",
-      "end": "In a week Biggs's brother-in-law is on the council.",
-      "records": [
-        "You turned down a council seat you won on write-in votes",
-        "A hundred and twelve people know you did"
-      ]
+      "end": "Opal doesn't say good night to you.",
+      "records": ["You turned down a council seat you won on write-in votes"]
     }
   ]
 }

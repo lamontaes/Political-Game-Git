@@ -13,7 +13,7 @@
       "age": 43,
       "knows_you": "She doesn't. That's the trouble.",
       "wants": "To know what position you played",
-      "knows": "There were eleven people on that team, and she can name them",
+      "knows": "There were ten people on that team, and she can name them",
       "has_wrong": "Thinks she might have forgotten you",
       "label": "The woman in the visor"
     },
@@ -26,15 +26,28 @@
       "wants": "To get you to the tractor pull",
       "knows": "It's on nine thousand flyers",
       "has_wrong": "Thinks it's true"
+    },
+    {
+      "id": "tammy",
+      "offstage": true,
+      "role": "played right field for the team that year",
+      "example": "Tammy Osgood",
+      "age": 44,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
     "You're running for something",
-    "Your flyer says you were on a team that won it all, and it isn't so"
+    "Your flyer says you were on a softball team that won state, and you weren't",
+    "You didn't take the brag back before it was printed"
   ],
   "fills": [
-    "The brag is whatever small thing you've stretched on your record; the softball team is an example",
-    "The team and who was on it come from the record"
+    "The team and who was on it come from the record",
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "Another small brag on the flyer can stand here if somebody who was there can catch it"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC019 and SBC032. Shape taken: people who are trying to place each other, going through names.",
@@ -56,7 +69,8 @@
         {
           "text": "That's right. Good to meet you.",
           "next": "a3",
-          "lie": "You weren't on the team."
+          "lie": "You weren't on the team.",
+          "records": ["You told Dawn Petty that you were on her team"]
         },
         {
           "text": "Where does it say that?",
@@ -169,7 +183,7 @@
     {
       "id": "c2",
       "who": "dot",
-      "text": "There were only eleven of us. There wasn't anybody on the bench but Coach and the cooler.",
+      "text": "There were only ten of us. There wasn't anybody on the bench but Coach and the cooler.",
       "replies": [
         {
           "text": "I was behind the cooler.",
@@ -306,19 +320,19 @@
       "id": "e1",
       "who": "aide",
       "text": "What do I put?",
-      "end": "The new one says \"Kept Score.\" It costs you more than the first ones did.",
+      "end": "The new one says \"Kept Score.\"",
       "records": [
         "You took back a brag about the softball team, and paid to reprint it",
-        "Dawn Petty is telling it all over the county, and she likes you"
+        "Dawn Petty likes you"
       ]
     },
     {
       "id": "e2",
       "who": "aide",
       "text": "Around it.",
-      "end": "He doesn't pull it. Nobody says anything about it for three weeks. Then Whitlock's people have eleven women in visors at a press conference, and Dawn looks like she'd rather be someplace else.",
+      "end": "He doesn't pull it. Dawn buys a pie and goes back to her friends, and you can see all of them reading it.",
       "records": [
-        "The whole team said you were never on it, in front of cameras"
+        "Your flyer still says you were on the team, and Dawn Petty knows you weren't"
       ]
     },
     {

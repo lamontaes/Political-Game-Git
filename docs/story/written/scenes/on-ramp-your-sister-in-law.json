@@ -15,6 +15,28 @@
       "wants": "To eat one dinner without hearing about the state senator",
       "knows": "You're right about him, which makes it worse",
       "has_wrong": "Thinks you'll never do it"
+    },
+    {
+      "id": "teresa",
+      "offstage": true,
+      "role": "finds candidates for a group",
+      "example": "Teresa Lund",
+      "age": 45,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "price",
+      "offstage": true,
+      "role": "the state senator from your own party",
+      "example": "Senator Price",
+      "age": 63,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -235,7 +257,7 @@
       "id": "e1",
       "who": "gail",
       "text": "Don't tell your brother yet. Let him find out. He never listens to either one of us.",
-      "end": "She gets the bell.",
+      "end": "She gets the bell. It's the little one from the good china cabinet, and she rings it at you all through the first interview.",
       "records": [
         "You're running against Senator Price in your own party",
         "Gail Marsh is running your campaign, and she still doesn't like you"
@@ -245,7 +267,7 @@
       "id": "e2",
       "who": "gail",
       "text": "Let her finish her sentence.",
-      "end": "Teresa calls at nine in the morning. You let her finish. She asks you eleven questions, and she's got two pages in front of her the whole time.",
+      "end": "Teresa calls at nine in the morning. You let her finish. She asks you a lot of questions, and she's got two pages in front of her the whole time.",
       "records": [
         "A group that wants to beat Senator Price is talking to you",
         "You know what Gail wrote about you"

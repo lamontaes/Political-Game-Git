@@ -27,6 +27,17 @@
       "knows": "The city's goose ordinance by heart",
       "has_wrong": "Thinks the geese are being fed by the mayor",
       "label": "The man with the geese"
+    },
+    {
+      "id": "tolliver",
+      "offstage": true,
+      "role": "the council president",
+      "example": "Harlan Tolliver",
+      "age": 66,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -210,7 +221,7 @@
     {
       "id": "f4",
       "who": "geese",
-      "text": "I lost. I got more votes than I know people, though.",
+      "text": "I lost. I got more votes than I know people.",
       "replies": [
         {
           "text": "What do you have to do to run?",

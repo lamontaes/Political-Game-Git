@@ -25,6 +25,17 @@
       "wants": "To know if he's got a job in March",
       "knows": "You haven't paid yourself since fall",
       "has_wrong": ""
+    },
+    {
+      "id": "hart",
+      "offstage": true,
+      "role": "the commissioner who's quitting",
+      "example": "Ed Hart",
+      "age": 70,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -34,7 +45,8 @@
   ],
   "fills": [
     "The store, what it sells and what it owes are your record's",
-    "If the chairman isn't on a bank's board, he heard what you owe from somebody who is"
+    "If the chairman isn't on a bank's board, he heard what you owe from somebody who is",
+    "'He' and 'him' for the player are the player's own"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A05: Harry Truman in 1922, with his clothing store going under, asked by a political organization to run for county judge.",
@@ -174,12 +186,6 @@
       "id": "c2",
       "who": "recruiter",
       "text": "I'm on the board over there. I'm just saying that a bank will wait on a man with a steady job. They'll wait a good long time on a commissioner.",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "I'm on the board over there. I'm just saying that a bank will wait on somebody with a steady job. They'll wait a good long time on a commissioner."
-        }
-      ],
       "replies": [
         {
           "text": "And who tells them to wait? You?",
@@ -210,7 +216,7 @@
     {
       "id": "d3",
       "who": "recruiter",
-      "text": "The road contract comes up in the spring. The Pryor boys have had it eleven years, they do nice work. I'd just want somebody in there who's got an open mind about the Pryor boys.",
+      "text": "The road contract comes up in the spring. The Pryor boys have had it ten years, they do nice work. I'd just want somebody in there who's got an open mind about the Pryor boys.",
       "next": "d4"
     },
     {
@@ -312,11 +318,11 @@
       "id": "e1",
       "who": "recruiter",
       "text": "Good. Good. I'll have somebody bring the papers by. And put me down for those brushes, I'll take the lot.",
-      "end": "He pays cash for the brushes. First Farmers sends a letter that says they can see their way to six more months. Luis reads it over your shoulder and doesn't say anything.",
+      "end": "He pays cash for the brushes. Luis rings him up, and doesn't say anything.",
       "records": [
-        "Dale Rusk's party is backing you for the county commission, and you told him you've got nothing against the Pryor brothers",
-        "The bank gave you six more months",
-        "Luis heard all of it"
+        "You told Dale Rusk you've got nothing against the Pryor brothers",
+        "Dale Rusk said he'd put in a word at the bank for you",
+        "Luis Ortega heard all of it"
       ]
     },
     {

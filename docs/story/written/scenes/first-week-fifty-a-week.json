@@ -35,7 +35,8 @@
   ],
   "fills": [
     "Fifty dollars is this world's going price for a room at home; the heater's price is the record's",
-    "What the water heater cost, and what fifty dollars is worth in that house, come from the world's prices"
+    "What the water heater cost, and what fifty dollars is worth in that house, come from the world's prices",
+    "'He' and 'him' for the player are the player's own"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC035, a daughter and her mother arguing in a kitchen with the rest of the family in and out. Shape taken: a younger child keeps getting into it, and the mother answers the thing she's afraid of and not the thing that was said."
@@ -143,14 +144,14 @@
     {
       "id": "b7",
       "who": "mom",
-      "text": "I'm not putting you out. I want to say that. Shannon at work did this with her boy, and he was gone in a week, and now she sees him at Easter.",
+      "text": "I'm not putting you out. I want to say that. A girl at work did this with her boy, and he was gone in a week, and now she sees him at Easter.",
       "replies": [
         {
           "text": "I'm not going anywhere, Mom.",
           "next": "c1"
         },
         {
-          "text": "I've kind of been thinking about it, though.",
+          "text": "I've kind of been thinking about it.",
           "next": "d1"
         },
         {
@@ -162,7 +163,7 @@
     {
       "id": "c1",
       "who": "mom",
-      "text": "Okay. Good. I made it through that whole thing at work today without crying, I practiced it on Shannon.",
+      "text": "Okay. Good. I made it through that whole thing at work today without crying, I practiced it on somebody.",
       "replies": [
         {
           "text": "I can start Friday.",
@@ -305,13 +306,7 @@
       "id": "g3b",
       "who": "mom",
       "text": "All right, smart guy.",
-      "next": "g5",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "All right, smarty."
-        }
-      ]
+      "next": "g5"
     },
     {
       "id": "g3",
@@ -369,7 +364,7 @@
     {
       "id": "e4",
       "who": "mom",
-      "text": "Till summer. That's fair. You tell me before you tell Kayla, though. She's already measuring.",
+      "text": "Till summer. That's fair. You tell me before you tell Kayla. She's already measuring.",
       "end": "You give her fifty dollars that Friday. She writes it down on the calendar and puts \"Casey\" next to it.",
       "records": [
         "You pay your mother fifty dollars a week toward the house",

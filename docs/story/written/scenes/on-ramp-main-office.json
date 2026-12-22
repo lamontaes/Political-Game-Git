@@ -27,6 +27,17 @@
       "knows": "You asked him where the bathroom was",
       "has_wrong": "Nothing. He never thought it was you.",
       "label": "The man with the noodles"
+    },
+    {
+      "id": "rita",
+      "offstage": true,
+      "role": "works at the plant",
+      "example": "Rita Soto",
+      "age": 55,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -35,7 +46,8 @@
   ],
   "fills": [
     "What the place does, and what's wrong with the roof, come from its records",
-    "How many names you need, and who can sign, follow the law where you live"
+    "How many names you need, and who can sign, follow the law where you live",
+    "'He' and 'him' for the player are the player's own"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC014 and SBC018, people at work. Shape taken: everybody already knows what everybody means, and the outsider doesn't."
@@ -104,13 +116,7 @@
       "id": "m1",
       "who": "minh",
       "text": "That's true. I told him where it was.",
-      "next": "m1b",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "That's true. I told her where it was."
-        }
-      ]
+      "next": "m1b"
     },
     {
       "id": "m1b",

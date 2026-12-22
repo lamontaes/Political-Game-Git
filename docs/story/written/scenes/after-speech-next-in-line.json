@@ -141,7 +141,7 @@
           "next": "b1"
         },
         {
-          "text": "I think he's right, though. Somebody has to do it.",
+          "text": "I think he's right. Somebody has to do it.",
           "next": "c1"
         },
         {
@@ -228,7 +228,7 @@
     {
       "id": "b1",
       "who": "andre",
-      "text": "But what do you think, though? You. Do you want him to do it?",
+      "text": "But what do you think? You. Do you want him to do it?",
       "replies": [
         {
           "text": "No. I think it's a mistake.",

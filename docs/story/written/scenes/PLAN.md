@@ -28,51 +28,52 @@ From here on, no more than four comic scenes in any ten.
 
 Made by a script from the scene files, so it can't disagree with them.
 
-| Scene                                | Title                       | Tone    | Pattern                                                                             | Waits on                           |
-| ------------------------------------ | --------------------------- | ------- | ----------------------------------------------------------------------------------- | ---------------------------------- |
-| first-week-fifty-a-week              | Fifty a week                | warm    | First evening of an ordinary life, at home                                          |                                    |
-| first-week-the-five-forty-bus        | The bus from Hadley         | serious | B6-03 Asked along                                                                   |                                    |
-| first-week-the-money-for-the-truck   | Money for the truck         | serious | First week of an ordinary life, somebody asking for something                       |                                    |
-| first-week-the-tank-room             | The tank room               | serious | First week of an ordinary life, somebody asking for something                       |                                    |
-| first-week-working-papers            | Working papers              | serious | First week of an ordinary life, at home with a child                                |                                    |
-| on-ramp-all-in-favor                 | All in favor                | comic   | A08 Your neighbors pick a leader                                                    |                                    |
-| on-ramp-as-a-candidate               | As a candidate              | comic   | A09 Someone put your name in                                                        |                                    |
-| on-ramp-bingo-night                  | B-12                        | comic   | A04 The speaker who never came, second version                                      |                                    |
-| on-ramp-exact-match                  | Exactly as it appears       | light   | A03 Turned away from voting, second version, it's you                               | can turn a voter away at the polls |
-| on-ramp-half-a-page                  | Half a page                 | serious | A06 The regulars want a slate, second version                                       |                                    |
-| on-ramp-it-was-locked                | It was locked               | serious | A07 A neighbor starts a recall, second version                                      |                                    |
-| on-ramp-main-office                  | Main office                 | comic   | Getting on the ballot: the names                                                    |                                    |
-| on-ramp-marsh-with-an-s              | How do you spell that       | comic   | A02 The seat comes to you                                                           | counts write-in votes              |
-| on-ramp-mr-dunleavy                  | He has your essay           | warm    | A10 The mentor who makes a call                                                     |                                    |
-| on-ramp-nine-to-nine                 | Nine to nine                | comic   | A08 Your neighbors pick a leader, second version, a tie                             |                                    |
-| on-ramp-say-something                | Say something               | serious | A04 The speaker who never came                                                      |                                    |
-| on-ramp-second-choice                | Your second choice          | comic   | A05 The party asks you to run, second version                                       |                                    |
-| on-ramp-somebody-you-cant-stand      | Somebody you can't stand    | serious | A10 The mentor who makes a call, second version, from an enemy                      |                                    |
-| on-ramp-the-back-table               | The back table              | comic   | A06 The regulars want a slate                                                       |                                    |
-| on-ramp-the-friday-game              | The Friday game             | comic   | A13 Your first night in the party's room, second version                            |                                    |
-| on-ramp-the-little-room-in-the-back  | The little room in the back | warm    | A13 Your first night in the party's room                                            |                                    |
-| on-ramp-the-man-who-counted-my-stock | Closing sale                | serious | A05 The party asks you to run                                                       |                                    |
-| on-ramp-the-maple                    | The maple                   | comic   | A07 A neighbor starts a recall                                                      |                                    |
-| on-ramp-the-same-fourteen-people     | The same fourteen people    | comic   | A01 Brushed off by the body, second version, from the hallway                       |                                    |
-| on-ramp-the-wrong-book               | Not in the book             | serious | A03 Turned away from voting                                                         | can turn a voter away at the polls |
-| on-ramp-thirty-one-votes             | Thirty-one votes            | warm    | A02 The seat comes to you, second version, at home                                  | counts write-in votes              |
-| on-ramp-three-minutes                | Three minutes               | serious | A01 Brushed off by the body                                                         |                                    |
-| on-ramp-your-sister-in-law           | Every Sunday                | warm    | A09 Someone put your name in, second version, by somebody who can't stand you       |                                    |
-| campaign-forty-names                 | Forty names                 | warm    | Asking for money, the first calls                                                   |                                    |
-| campaign-forty-one-doors             | I told forty-one people     | serious | B14 Your past comes out: the person who repeated it                                 |                                    |
-| campaign-ninety-seconds              | Ninety seconds              | serious | B21 Under the lights                                                                |                                    |
-| campaign-page-four                   | Page four                   | serious | B14 Your past comes out: a lie that comes back                                      |                                    |
-| campaign-the-catcher                 | The catcher                 | comic   | B14 Your past comes out, a small one                                                |                                    |
-| campaign-the-door-with-the-stroller  | The door with the stroller  | serious | B12 Not one of us; a door that goes badly                                           |                                    |
-| campaign-you-have-my-key             | I love you, and no          | serious | A friend who won't back you                                                         |                                    |
-| election-night-the-bowling-alley     | They want you out there     | warm    | Election night, and you win                                                         |                                    |
-| election-night-the-carpet-store      | You lost                    | serious | B34 The concession call                                                             |                                    |
-| election-night-you-first             | You go first                | comic   | B31 The tie, by telephone                                                           |                                    |
-| first-days-the-ice-rink              | What would you want for it? | comic   | B7-04 One section for one vote                                                      |                                    |
-| first-days-the-people-who-were-here  | The people who were here    | warm    | The first week: the staff who were there before you                                 |                                    |
-| first-days-you-said-yes              | You said yes in April       | serious | B44 Your first vote is the big one                                                  |                                    |
-| the-work-it-went-out-in-the-mail     | It went out in the mail     | serious | A hearing, where you ask the questions                                              |                                    |
-| the-work-page-three                  | Page three                  | serious | A floor speech; B7-06 Before the roll is called                                     |                                    |
-| crisis-the-boots-by-the-door         | Somebody has to tell her    | serious | Something terrible in town, and you're the one who has to say something: one person |                                    |
-| crisis-the-gym                       | The gym                     | serious | Something terrible in town, and you're the one who has to say something             |                                    |
-| crisis-why-didnt-it-go-off           | Why didn't it go off?       | serious | Something terrible in town, a week after                                            |                                    |
+| Scene                                | Title                         | Tone    | Pattern                                                                             | Waits on                           |
+| ------------------------------------ | ----------------------------- | ------- | ----------------------------------------------------------------------------------- | ---------------------------------- |
+| first-week-fifty-a-week              | Fifty a week                  | warm    | First evening of an ordinary life, at home                                          |                                    |
+| first-week-the-five-forty-bus        | The bus from Hadley           | serious | B6-03 Asked along                                                                   |                                    |
+| first-week-the-money-for-the-truck   | Money for the truck           | serious | First week of an ordinary life, somebody asking for something                       |                                    |
+| first-week-the-tank-room             | The tank room                 | serious | First week of an ordinary life, somebody asking for something                       |                                    |
+| first-week-working-papers            | Working papers                | serious | First week of an ordinary life, at home with a child                                |                                    |
+| on-ramp-all-in-favor                 | All in favor                  | comic   | A08 Your neighbors pick a leader                                                    |                                    |
+| on-ramp-as-a-candidate               | As a candidate                | comic   | A09 Someone put your name in                                                        |                                    |
+| on-ramp-bingo-night                  | B-12                          | comic   | A04 The speaker who never came, second version                                      |                                    |
+| on-ramp-exact-match                  | Exactly as it appears         | light   | A03 Turned away from voting, second version, it's you                               | can turn a voter away at the polls |
+| on-ramp-half-a-page                  | Half a page                   | serious | A06 The regulars want a slate, second version                                       |                                    |
+| on-ramp-it-was-locked                | It was locked                 | serious | A07 A neighbor starts a recall, second version                                      |                                    |
+| on-ramp-main-office                  | Main office                   | comic   | Getting on the ballot: the names                                                    |                                    |
+| on-ramp-marsh-with-an-s              | How do you spell that         | comic   | A02 The seat comes to you                                                           | counts write-in votes              |
+| on-ramp-mr-dunleavy                  | He has your essay             | warm    | A10 The mentor who makes a call                                                     |                                    |
+| on-ramp-nine-to-nine                 | Nine to nine                  | comic   | A08 Your neighbors pick a leader, second version, a tie                             |                                    |
+| on-ramp-say-something                | Say something                 | serious | A04 The speaker who never came                                                      |                                    |
+| on-ramp-second-choice                | Your second choice            | comic   | A05 The party asks you to run, second version                                       |                                    |
+| on-ramp-somebody-you-cant-stand      | Somebody you can't stand      | serious | A10 The mentor who makes a call, second version, from an enemy                      |                                    |
+| on-ramp-the-back-table               | The back table                | comic   | A06 The regulars want a slate                                                       |                                    |
+| on-ramp-the-friday-game              | The Friday game               | comic   | A13 Your first night in the party's room, second version                            |                                    |
+| on-ramp-the-little-room-in-the-back  | The little room in the back   | warm    | A13 Your first night in the party's room                                            |                                    |
+| on-ramp-the-man-who-counted-my-stock | Closing sale                  | serious | A05 The party asks you to run                                                       |                                    |
+| on-ramp-the-maple                    | The maple                     | comic   | A07 A neighbor starts a recall                                                      |                                    |
+| on-ramp-the-same-fourteen-people     | The same fourteen people      | comic   | A01 Brushed off by the body, second version, from the hallway                       |                                    |
+| on-ramp-the-wrong-book               | Not in the book               | serious | A03 Turned away from voting                                                         | can turn a voter away at the polls |
+| on-ramp-thirty-one-votes             | Thirty-one votes              | warm    | A02 The seat comes to you, second version, at home                                  | counts write-in votes              |
+| on-ramp-three-minutes                | Three minutes                 | serious | A01 Brushed off by the body                                                         |                                    |
+| on-ramp-your-sister-in-law           | Every Sunday                  | warm    | A09 Someone put your name in, second version, by somebody who can't stand you       |                                    |
+| campaign-forty-names                 | Forty names                   | warm    | Asking for money, the first calls                                                   |                                    |
+| campaign-forty-one-doors             | I told forty-one people       | serious | B14 Your past comes out: the person who repeated it                                 |                                    |
+| campaign-ninety-seconds              | Ninety seconds                | serious | B21 Under the lights                                                                |                                    |
+| campaign-page-four                   | Page four                     | serious | B14 Your past comes out: a lie that comes back                                      |                                    |
+| campaign-the-catcher                 | The catcher                   | comic   | B14 Your past comes out, a small one                                                |                                    |
+| campaign-the-door-with-the-stroller  | The door with the stroller    | serious | B12 Not one of us; a door that goes badly                                           |                                    |
+| campaign-the-flyer                   | One more word under your name | light   | A small brag, told on purpose                                                       |                                    |
+| campaign-you-have-my-key             | I love you, and no            | serious | A friend who won't back you                                                         |                                    |
+| election-night-the-bowling-alley     | They want you out there       | warm    | Election night, and you win                                                         |                                    |
+| election-night-the-carpet-store      | You lost                      | serious | B34 The concession call                                                             |                                    |
+| election-night-you-first             | You go first                  | comic   | B31 The tie, by telephone                                                           |                                    |
+| first-days-the-ice-rink              | What would you want for it?   | comic   | B7-04 One section for one vote                                                      |                                    |
+| first-days-the-people-who-were-here  | The people who were here      | warm    | The first week: the staff who were there before you                                 |                                    |
+| first-days-you-said-yes              | You said yes in April         | serious | B44 Your first vote is the big one                                                  |                                    |
+| the-work-it-went-out-in-the-mail     | It went out in the mail       | serious | A hearing, where you ask the questions                                              |                                    |
+| the-work-page-three                  | Page three                    | serious | A floor speech; B7-06 Before the roll is called                                     |                                    |
+| crisis-the-boots-by-the-door         | Somebody has to tell her      | serious | Something terrible in town, and you're the one who has to say something: one person |                                    |
+| crisis-the-gym                       | The gym                       | serious | Something terrible in town, and you're the one who has to say something             |                                    |
+| crisis-why-didnt-it-go-off           | Why didn't it go off?         | serious | Something terrible in town, a week after                                            |                                    |

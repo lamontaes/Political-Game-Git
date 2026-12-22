@@ -26,6 +26,39 @@
       "wants": "",
       "knows": "",
       "has_wrong": ""
+    },
+    {
+      "id": "carl",
+      "offstage": true,
+      "role": "worked the tank room; died",
+      "example": "Carl Dietz",
+      "age": 80,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "whitey",
+      "offstage": true,
+      "role": "worked the tank room",
+      "example": "Whitey Boone",
+      "age": 84,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "kessel",
+      "offstage": true,
+      "role": "ran the plant then",
+      "example": "Mr. Kessel",
+      "age": 90,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -34,7 +67,8 @@
   ],
   "fills": [
     "The plant, the years and the job come from your records",
-    "Who decides a claim like his follows this world's law"
+    "Who decides a claim like his follows this world's law",
+    "'He' and 'him' for the player are the player's own"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC008, a lawyer going over what witnesses saw. Shape taken: a witness finds out in the middle of a talk which part of what they remember matters.",
@@ -93,20 +127,14 @@
     {
       "id": "m2",
       "who": "leon",
-      "text": "Not like I was. You went up on the crane after two years. Get it looked at, though. I'm telling you. Get the picture.",
+      "text": "Not like I was. You went up on the crane after two years. But get it looked at. I'm telling you. Get the picture.",
       "next": "l5"
     },
     {
       "id": "l5",
       "who": "leon",
       "text": "So there's a claim you can put in. There's money for it, it'd take care of Judy. But they want somebody that was there. I need a man to sign that the company never gave us any masks.",
-      "next": "l6",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "So there's a claim you can put in. There's money for it, it'd take care of Judy. But they want somebody that was there. I need somebody to sign that the company never gave us any masks."
-        }
-      ]
+      "next": "l6"
     },
     {
       "id": "l6",

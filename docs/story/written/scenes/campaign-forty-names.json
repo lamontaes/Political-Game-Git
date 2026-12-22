@@ -257,7 +257,7 @@
     {
       "id": "d3",
       "who": "narrator",
-      "text": "You talk for half an hour. She tells you about the bathroom, and a man named Gary. Theo has put down the pencil. He's looking out the window in the door at some kids.",
+      "text": "You talk for half an hour. She tells you about the bathroom, and a man she met at the paint store. Theo has put down the pencil. He's looking out the window in the door at some kids.",
       "next": "f4"
     },
     {
@@ -425,7 +425,7 @@
       "text": "That's thirty-eight more. I moved one of them. It says \"Dad's friend from the bank?\" with a question mark.",
       "swaps": [
         {
-          "when": "met",
+          "when": "your father isn't living",
           "text": "That's thirty-eight more. I moved one of them. It says \"guy with the bank?\" with a question mark."
         }
       ],
@@ -465,7 +465,7 @@
       "id": "e3",
       "who": "theo",
       "text": "Take as long as you want. We've got the room till six.",
-      "end": "You make eleven more calls and quit.",
+      "end": "You make a dozen more calls and quit.",
       "records": [
         "You raised a little, and you still owe people calls",
         "You don't have the money to mail anything"

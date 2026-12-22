@@ -37,6 +37,39 @@
       "knows": "The cat went under the porch",
       "has_wrong": "",
       "label": "His little girl"
+    },
+    {
+      "id": "joey",
+      "offstage": true,
+      "role": "a fireman who went in twice",
+      "example": "Joey Pike",
+      "age": 23,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "kira",
+      "offstage": true,
+      "role": "a night nurse at the home; Neil's wife",
+      "example": "Kira Aoki",
+      "age": 34,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "lindahl",
+      "offstage": true,
+      "role": "an old man at the home; Carla's father",
+      "example": "Mr. Lindahl",
+      "age": 79,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -105,7 +138,7 @@
     {
       "id": "b2",
       "who": "chief",
-      "text": "Mrs. Lindahl. And Joey Pike, he's one of mine. He went in twice. He's twenty-three. I've got to go tell his dad, and I'm talking to you.",
+      "text": "Mr. Lindahl. And Joey Pike, he's one of mine. He went in twice. He's twenty-three. I've got to go tell his dad, and I'm talking to you.",
       "next": "c0"
     },
     {
@@ -189,7 +222,10 @@
         {
           "text": "Everybody's going to be all right.",
           "next": "f3",
-          "lie": "Two people are dead, and you know it."
+          "lie": "Two people are dead, and you know it.",
+          "records": [
+            "You told the gym that everybody was going to be all right, and you knew they weren't"
+          ]
         }
       ]
     },
@@ -234,7 +270,8 @@
         },
         {
           "text": "No. I shouldn't have said that. I don't know that. I want it to be so.",
-          "next": "g0"
+          "next": "g0",
+          "records": ["You took it back in front of everybody"]
         }
       ]
     },
@@ -256,7 +293,10 @@
         {
           "text": "I don't know yet.",
           "next": "h2",
-          "lie": "You know of two."
+          "lie": "You know of two.",
+          "records": [
+            "You told Neil Aoki that you didn't know if anybody was dead, and you did"
+          ]
         },
         {
           "text": "The chief asked me not to answer that until she's talked to some families. I'm not going to answer it. You all know what that means.",
@@ -320,13 +360,17 @@
       "id": "e1",
       "who": "girl",
       "text": "Can the truck get my cat?",
+      "end": "Neil's truck is the first one out of the lot. Poppy stays with you.",
       "endSwaps": [
         {
+          "when": "they find Kira Aoki alive",
+          "text": "Neil's truck is the first one out of the lot. Before it's light he carries Kira in, in the blue thing, and Poppy's asleep on your coat."
+        },
+        {
           "when": "Kira Aoki died",
-          "text": "They get four more out before it's light. None of them is Kira. Neil's truck was the first one there."
+          "text": "Neil's truck is the first one out of the lot. When he comes back in he doesn't say anything. He gets down on the floor next to Poppy, and doesn't wake her up."
         }
       ],
-      "end": "They get four more out before it's light. One of them is Kira Aoki.",
       "records": [
         "You were with the town on the night of the storm, and you put people to work"
       ]
@@ -335,9 +379,9 @@
       "id": "e2",
       "who": "narrator",
       "text": "At ten after four the chief comes in and looks at your arm, and then she says a name, very low. You have to get up now, and go find somebody.",
-      "end": "You do it seven times before it's light. You never use the speaker.",
+      "end": "You tell them yourself, one family at a time. You never use the speaker.",
       "records": [
-        "You sat up with the families on the night of the storm, and told seven of them yourself"
+        "You sat up with the families on the night of the storm, and told them yourself"
       ]
     },
     {

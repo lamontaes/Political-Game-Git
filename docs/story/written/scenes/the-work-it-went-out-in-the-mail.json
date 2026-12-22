@@ -401,10 +401,10 @@
       "id": "e4",
       "who": "narrator",
       "text": "She takes her hand off. \"We're adjourned,\" she says. The room empties from the front. Three reporters come up to the table, and none of them want to talk to you. They want the list.",
-      "end": "Nearly all of them had taken money, and one of them was the chairwoman. She moves you to another committee.",
+      "end": "The chairwoman stays in her chair until they've all gone.",
       "records": [
-        "You gave back the water company's money in public, and made everybody else own up to theirs",
-        "The chairwoman took you off the committee"
+        "You gave back the water company's money in public",
+        "The chairwoman of your committee is angry with you"
       ]
     }
   ]

@@ -33,7 +33,7 @@
       "age": 16,
       "knows_you": "After school, four days a week",
       "wants": "For somebody to say it isn't over",
-      "knows": "She did eleven thousand of them",
+      "knows": "She did six thousand of them",
       "has_wrong": "Thinks they could still find some votes"
     }
   ],
@@ -46,7 +46,8 @@
     "What you and the opponent fought about comes from the race; in the lines it's the bus tax",
     "How far behind you are, and what's left, come from the count",
     "The people in the room are the ones who really worked for you",
-    "How many letters went out is the campaign's own count"
+    "How many letters went out is the campaign's own count",
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B34 and B35.",
@@ -95,12 +96,6 @@
       "id": "a5",
       "who": "mgr",
       "text": "So you call Dana Whitlock first, and tell her that she won. Then you go out and tell them. You do it in that order, so nobody out there hears it from the TV.",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "So you call Dan Whitlock first, and tell him that he won. Then you go out and tell them. You do it in that order, so nobody out there hears it from the TV."
-        }
-      ],
       "replies": [
         {
           "text": "What do I say?",
@@ -110,10 +105,6 @@
           "text": "She called me a liar in front of my mother.",
           "next": "a7",
           "swaps": [
-            {
-              "when": "your opponent is a man",
-              "text": "He called me a liar in front of my mother."
-            },
             {
               "when": "your mother has died",
               "text": "She called me a liar on the radio."
@@ -136,13 +127,7 @@
       "id": "a7",
       "who": "mgr",
       "text": "I know she did.",
-      "next": "a7b",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "I know he did."
-        }
-      ]
+      "next": "a7b"
     },
     {
       "id": "a7b",
@@ -154,13 +139,7 @@
       "id": "b1",
       "who": "narrator",
       "text": "There's a roll of blue carpet, and you sit on that. She picks up on the first ring. There's a lot of noise behind her, and then a door, and then there isn't.",
-      "next": "b2",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "There's a roll of blue carpet, and you sit on that. He picks up on the first ring. There's a lot of noise behind him, and then a door, and then there isn't."
-        }
-      ]
+      "next": "b2"
     },
     {
       "id": "b2",
@@ -169,13 +148,7 @@
       "replies": [
         {
           "text": "Congratulations, Dana. You won.",
-          "next": "c1",
-          "swaps": [
-            {
-              "when": "your opponent is a man",
-              "text": "Congratulations, Dan. You won."
-            }
-          ]
+          "next": "c1"
         },
         {
           "text": "I'm in a carpet store.",
@@ -249,13 +222,7 @@
         },
         {
           "text": "There's something to it. Congratulations, Dana.",
-          "next": "d1",
-          "swaps": [
-            {
-              "when": "your opponent is a man",
-              "text": "There's something to it. Congratulations, Dan."
-            }
-          ]
+          "next": "d1"
         }
       ]
     },
@@ -333,13 +300,7 @@
       "replies": [
         {
           "text": "We lost. I just talked to Dana Whitlock, and I told her congratulations.",
-          "next": "g1",
-          "swaps": [
-            {
-              "when": "your opponent is a man",
-              "text": "We lost. I just talked to Dan Whitlock, and I told him congratulations."
-            }
-          ]
+          "next": "g1"
         },
         {
           "text": "I don't have a speech. I had one, and it was for the other thing.",
@@ -354,13 +315,7 @@
       "replies": [
         {
           "text": "No. Don't do that. She won it, and she's got to get up in the morning and do it.",
-          "next": "h1",
-          "swaps": [
-            {
-              "when": "your opponent is a man",
-              "text": "No. Don't do that. He won it, and he's got to get up in the morning and do it."
-            }
-          ]
+          "next": "h1"
         },
         {
           "text": "Go ahead. Get it out. I did it in the back.",
@@ -390,7 +345,7 @@
       "text": "They're waiting. This is the part you didn't practice.",
       "replies": [
         {
-          "text": "Mina folded eleven thousand letters. She's sixteen, she can't even vote.",
+          "text": "Mina folded six thousand letters. She's sixteen, she can't even vote.",
           "next": "i1"
         },
         {
@@ -451,7 +406,7 @@
     {
       "id": "e1",
       "who": "kid",
-      "text": "It was eleven thousand two hundred.",
+      "text": "It was six thousand two hundred.",
       "end": "People stay until the food's gone. Mina stays to sweep.",
       "records": [
         "You conceded to Dana Whitlock on election night",
@@ -478,11 +433,11 @@
     {
       "id": "e4",
       "who": "narrator",
-      "text": "Somebody writes it on their hand. It isn't a cheer. It's more like people looking for their keys.",
-      "end": "Nine of them come on Tuesday. Dana Whitlock sees all nine of you come in, and moves her water glass.",
+      "text": "Somebody asks what time. It isn't a cheer. It's more like people looking for their keys.",
+      "end": "Nine of them put their names down before they go home.",
       "records": [
         "You conceded to Dana Whitlock on election night",
-        "You and nine of your people are going to the meetings"
+        "You and nine of your people said you'd go to the council's meetings"
       ]
     }
   ]

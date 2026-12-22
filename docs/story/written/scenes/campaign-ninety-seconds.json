@@ -36,7 +36,8 @@
     "The tax, what it was for and what you said come from the record; in the lines it's a sales tax for the buses",
     "Whether it passed comes from the record",
     "Who the opponent is, and how good, comes from their own record",
-    "What the tax comes to on five dollars is the tax's own rate"
+    "What the tax comes to on five dollars is the tax's own rate",
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record"
   ],
   "sources": [
     "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript). Shape taken: an opponent who says your position depends on who's in the room, and a moderator who cuts in with a follow-up.",
@@ -48,13 +49,7 @@
       "id": "a1",
       "who": "narrator",
       "text": "There are two stands and a little clock on the floor that only you two can see. Lena Ortiz, from the radio station, is asking the questions. Your opponent, Dana Whitlock, has no notes. She's already found somebody in the front row and waved.",
-      "next": "a2",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "There are two stands and a little clock on the floor that only you two can see. Lena Ortiz, from the radio station, is asking the questions. Your opponent, Dan Whitlock, has no notes. He's already found somebody in the front row and waved."
-        }
-      ]
+      "next": "a2"
     },
     {
       "id": "a2",
@@ -78,13 +73,7 @@
       "id": "a5",
       "who": "narrator",
       "text": "Some people clap. The clock goes back to ninety. She turns and looks at you, and she looks interested.",
-      "next": "a6",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "Some people clap. The clock goes back to ninety. He turns and looks at you, and he looks interested."
-        }
-      ]
+      "next": "a6"
     },
     {
       "id": "a6",
@@ -98,7 +87,11 @@
         {
           "text": "I've never been for a tax on kids' shoes.",
           "next": "b2",
-          "lie": "You spoke for the bus tax at a public meeting, and it's in the minutes."
+          "lie": "You spoke for the bus tax at a public meeting, and it's in the minutes.",
+          "records": [
+            "You lied at the debate about the bus tax",
+            "You said at the debate that you'd never been for the bus tax"
+          ]
         },
         {
           "text": "I want to talk about who's on that bus.",
@@ -107,7 +100,11 @@
         {
           "text": "I had some questions about it at the time.",
           "next": "b4",
-          "lie": "You didn't have questions. You spoke for it."
+          "lie": "You didn't have questions. You spoke for it.",
+          "records": [
+            "You lied at the debate about the bus tax",
+            "You said at the debate that you'd only had questions about the bus tax"
+          ]
         }
       ]
     },
@@ -140,13 +137,7 @@
       "id": "k1",
       "who": "narrator",
       "text": "Dana has a card in her hand that she hasn't looked at all night. She looks at it now, and puts it back.",
-      "next": "k2",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "Dan has a card in his hand that he hasn't looked at all night. He looks at it now, and puts it back."
-        }
-      ]
+      "next": "k2"
     },
     {
       "id": "k2",
@@ -209,13 +200,7 @@
       "id": "b2",
       "who": "narrator",
       "text": "They like that. It's the first real clapping you've gotten all night. She writes one word on her hand.",
-      "next": "b2b",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "They like that. It's the first real clapping you've gotten all night. He writes one word on his hand."
-        }
-      ]
+      "next": "b2b"
     },
     {
       "id": "b2b",
@@ -319,13 +304,7 @@
       "id": "d4c",
       "who": "narrator",
       "text": "It goes over badly. A man in a bus driver's jacket has folded his arms.",
-      "next": "f0",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "It goes over badly. A man in a bus driver's jacket has folded his arms. Dan sees him, too."
-        }
-      ]
+      "next": "f0"
     },
     {
       "id": "f0",
@@ -351,7 +330,11 @@
         {
           "text": "No.",
           "next": "g2",
-          "lie": "You did, and it's in the minutes."
+          "lie": "You did, and it's in the minutes.",
+          "records": [
+            "You lied at the debate about the bus tax",
+            "You said at the debate that you never asked for the bus tax"
+          ]
         },
         {
           "text": "I said a lot of things that night.",
@@ -386,10 +369,6 @@
       "next": "h0",
       "swaps": [
         {
-          "when": "your opponent is a man",
-          "text": "He had more ready. You can see him put it away."
-        },
-        {
           "when": "chose:b2",
           "text": "It's quiet. Lena looks down at her cards longer than she needs to."
         },
@@ -409,13 +388,7 @@
       "id": "g2b",
       "who": "narrator",
       "text": "That's all of it. She doesn't argue, she doesn't roll her eyes. A woman with a notebook on the aisle writes something down and underlines it.",
-      "next": "h0",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "That's all of it. He doesn't argue, he doesn't roll his eyes. A woman with a notebook on the aisle writes something down and underlines it."
-        }
-      ]
+      "next": "h0"
     },
     {
       "id": "g3",
@@ -427,13 +400,7 @@
       "id": "g4",
       "who": "narrator",
       "text": "People laugh, and then they look at her hand. She holds it up. It says \"minutes.\"",
-      "next": "g4b",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "People laugh, and then they look at his hand. He holds it up. It says \"minutes.\""
-        }
-      ]
+      "next": "g4b"
     },
     {
       "id": "g4b",
@@ -494,13 +461,7 @@
       "replies": [
         {
           "text": "She's right that it costs you something. I'm right that somebody's standing out there.",
-          "next": "e1",
-          "swaps": [
-            {
-              "when": "your opponent is a man",
-              "text": "He's right that it costs you something. I'm right that somebody's standing out there."
-            }
-          ]
+          "next": "e1"
         },
         {
           "text": "And then come vote, even if you lose the argument.",
@@ -521,6 +482,20 @@
               "when": "chose:b1",
               "text": "You asked me why I'm for that tax, and I gave you one reason. I was nervous. I had four."
             }
+          ],
+          "records": [
+            {
+              "when": "chose:b2",
+              "text": "You corrected yourself about the bus tax before the debate was over"
+            },
+            {
+              "when": "chose:b4",
+              "text": "You corrected yourself about the bus tax before the debate was over"
+            },
+            {
+              "when": "chose:g2",
+              "text": "You corrected yourself about the bus tax before the debate was over"
+            }
           ]
         },
         {
@@ -533,29 +508,17 @@
       "id": "e1",
       "who": "narrator",
       "text": "It's over. Everybody's folding chairs. Dana shakes your hand and says, \"That was a real one,\" and goes off to find her kids.",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "It's over. Everybody's folding chairs. Dan shakes your hand and says, \"That was a real one,\" and goes off to find his kids."
-        }
-      ],
-      "end": "The paper gives it to Whitlock by a little. The radio station gives it to you by a little. Everybody you know says you won.",
-      "records": [
-        "You debated Dana Whitlock",
-        {
-          "when": "chose:g2",
-          "text": "You said at the debate that you never asked for the bus tax, and it isn't true"
-        }
-      ]
+      "end": "Everybody you know says you won.",
+      "records": ["You debated Dana Whitlock"]
     },
     {
       "id": "e2",
       "who": "narrator",
       "text": "Nobody claps for a second. Then a few people do, and not all of them are yours.",
-      "end": "It's the line the paper runs, over a picture of you looking at the floor. Some people like you better for it. Dana has it on a flyer by the weekend.",
+      "end": "The woman with the notebook stops you on the way out and asks you to say it again, so she's got it right.",
       "records": [
-        "You said in front of everybody that you'd asked for the bus tax",
-        "Dana Whitlock is using it against you"
+        "You debated Dana Whitlock",
+        "You said in front of everybody that you'd asked for the bus tax"
       ]
     },
     {
@@ -563,13 +526,7 @@
       "who": "opp",
       "text": "You weren't that hard on me.",
       "end": "People laugh, and that's how it ends. The woman with the notebook stays in her seat after the lights come up, going back over a page.",
-      "records": [
-        "You debated Dana Whitlock",
-        {
-          "when": "chose:g2",
-          "text": "You said at the debate that you never asked for the bus tax, and it isn't true"
-        }
-      ]
+      "records": ["You debated Dana Whitlock"]
     }
   ]
 }

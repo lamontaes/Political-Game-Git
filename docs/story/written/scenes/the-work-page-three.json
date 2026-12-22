@@ -26,6 +26,17 @@
       "wants": "For kids like he was to be able to earn",
       "knows": "What it was like to need the money at fourteen",
       "has_wrong": "Thinks a kid can say no to a boss"
+    },
+    {
+      "id": "rosa",
+      "offstage": true,
+      "role": "a girl you know who works at a laundry",
+      "example": "Rosa Delgado",
+      "age": 15,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -282,27 +293,17 @@
       "id": "e1",
       "who": "pres",
       "text": "Ten. And I mean ten.",
-      "end": "They take forty. It comes back without page three, and you and Danny both vote for it.",
+      "end": "They take forty. When it comes back without page three, you and Danny both vote for it.",
       "records": [
-        "You got the machines and the night hours out of the bill, and then voted for it",
-        "Danny Ruiz trusts you"
+        "You and Danny Ruiz took the machines and the night hours out of the bill together"
       ]
     },
     {
       "id": "e2",
       "who": "pres",
       "text": "The clerk will call the roll.",
-      "end": "The bill goes down. By Monday the laundry has let Rosa go.",
-      "endSwaps": [
-        {
-          "when": "the bill passes",
-          "text": "The bill passes. By Monday the laundry has let Rosa go."
-        }
-      ],
-      "records": [
-        "You spoke against the bill on the floor",
-        "You said Rosa Delgado's name on the floor, and she lost her job over it"
-      ]
+      "end": "Danny gets to you before the reporter does. \"You said her name,\" he says.",
+      "records": ["You said Rosa Delgado's name on the floor"]
     },
     {
       "id": "e3",
@@ -314,16 +315,15 @@
           "text": "It goes down. You hear every name. The woman in the second row votes no, and that's against her own side, and she doesn't look at anybody."
         }
       ],
+      "end": "Danny sits down across from you at lunch the next day. He asks if you want his pickle.",
       "endSwaps": [
         {
           "when": "chose:d3",
           "text": "Danny eats at another table the next day."
         }
       ],
-      "end": "Danny sits down across from you at lunch the next day.",
       "records": [
-        "You spoke against the bill on the floor",
-        "A member from the other side voted with you"
+        "You spoke against Danny Ruiz's bill, and didn't name Rosa Delgado"
       ]
     }
   ]

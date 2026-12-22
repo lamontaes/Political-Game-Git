@@ -11,7 +11,7 @@
       "role": "a regular",
       "example": "Norm Beasley",
       "age": 70,
-      "knows_you": "Has had the same breakfast in here for eleven years",
+      "knows_you": "Has had the same breakfast in here for fifteen years",
       "wants": "To be mayor",
       "knows": "Every single thing the mayor has done wrong",
       "has_wrong": "Thinks people would vote for him"
@@ -112,7 +112,7 @@
     {
       "id": "b3",
       "who": "norm",
-      "text": "They painted the curb! Out here! It's yellow from the hydrant to the corner. Where am I supposed to put my truck? I've parked there for eleven years. I went down there and asked them who wanted it, and they said it was a study.",
+      "text": "They painted the curb! Out here! It's yellow from the hydrant to the corner. Where am I supposed to put my truck? I've parked there for fifteen years. I went down there and asked them who wanted it, and they said it was a study.",
       "next": "c1"
     },
     {
@@ -361,10 +361,9 @@
       "id": "e2",
       "who": "norm",
       "text": "That's all right. That's fine. We'll put you down as the location.",
-      "end": "They meet on Tuesdays.",
+      "end": "They meet on Tuesdays. They still split the toast.",
       "records": [
-        "A slate for council meets at your place, and you're not on it",
-        "The mayor has quit coming in himself"
+        "A slate for council meets at your place, and you're not on it"
       ]
     },
     {

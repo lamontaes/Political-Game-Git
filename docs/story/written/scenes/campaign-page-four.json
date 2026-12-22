@@ -19,10 +19,12 @@
   ],
   "needs": [
     "You're running for something",
-    "You said at the debate that you never asked for the bus tax, and it isn't true"
+    "You lied at the debate about the bus tax",
+    "You didn't correct yourself before the debate was over"
   ],
   "fills": [
-    "Another lie told in public, with a record against it, can stand where the bus tax does"
+    "Another lie told in public, with a record against it, can stand where the bus tax does",
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B14, where a letter in the person's own hand shows more than they said.",
@@ -73,6 +75,16 @@
       "id": "a6",
       "who": "rep",
       "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, Whitlock asked you if you did, and you said no.",
+      "swaps": [
+        {
+          "when": "you said at the debate that you'd never been for the bus tax",
+          "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, you said you'd never been for a tax like that."
+        },
+        {
+          "when": "you said at the debate that you'd only had questions about it",
+          "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, you said you'd had some questions."
+        }
+      ],
       "replies": [
         {
           "text": "I know what I said.",
@@ -85,7 +97,10 @@
         {
           "text": "There must be some mistake in the minutes.",
           "next": "b3",
-          "lie": "There's no mistake. You said it."
+          "lie": "There's no mistake. You said it.",
+          "records": [
+            "You told Simone Achebe that the minutes were wrong, and they weren't"
+          ]
         },
         {
           "text": "Are you taping this?",
@@ -106,13 +121,7 @@
       "replies": [
         {
           "text": "I did it, and then I lied about it. She had me, and I panicked.",
-          "next": "c1",
-          "swaps": [
-            {
-              "when": "your opponent is a man",
-              "text": "I did it, and then I lied about it. He had me, and I panicked."
-            }
-          ]
+          "next": "c1"
         },
         {
           "text": "I'm not going to talk about this.",
@@ -126,8 +135,8 @@
       "text": "She said \"yes or no.\" I've got it here, I wrote it down. \"Yes or no. Did you ask them to pass this tax?\" So I don't know what else it could've meant. I tried. I sat in the car and tried to think of one.",
       "swaps": [
         {
-          "when": "your opponent is a man",
-          "text": "He said \"yes or no.\" I've got it here, I wrote it down. \"Yes or no. Did you ask them to pass this tax?\" So I don't know what else it could've meant. I tried. I sat in the car and tried to think of one."
+          "when": "you didn't say no to her straight out",
+          "text": "I've got it here, I wrote it down, just how you said it. So I don't know what else it could've meant. I tried. I sat in the car and tried to think of one."
         }
       ],
       "replies": [
@@ -142,7 +151,10 @@
         {
           "text": "I was thinking about a different meeting.",
           "next": "b2b",
-          "lie": "You knew which meeting she meant."
+          "lie": "You knew which meeting she meant.",
+          "records": [
+            "You told Simone Achebe that you meant another meeting, and there wasn't one"
+          ]
         },
         {
           "text": "I'm not going to talk about this.",
@@ -183,7 +195,10 @@
         {
           "text": "That could be anybody.",
           "next": "d1",
-          "lie": "It's you."
+          "lie": "It's you.",
+          "records": [
+            "You told Simone Achebe that it wasn't your voice on the tape, and it was"
+          ]
         },
         {
           "text": "Who else has this?",
@@ -197,7 +212,7 @@
       "text": "No. I can. I'd tell you. Do you want me to?",
       "replies": [
         {
-          "text": "No. I'd rather just say it. I did ask for the tax, and I said I didn't.",
+          "text": "No. I'd rather just say it. I did ask for the tax, and I lied about it.",
           "next": "c1"
         },
         {
@@ -416,12 +431,6 @@
       "who": "narrator",
       "text": "She writes down one, and then she writes down the other one under it. She reads them both back to you. They don't sound any better in her voice.",
       "end": "It runs on Thursday, both lines, one on top of the other. Whitlock doesn't say anything about it. She doesn't have to.",
-      "endSwaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "It runs on Thursday, both lines, one on top of the other. Whitlock doesn't say anything about it. He doesn't have to."
-        }
-      ],
       "records": [
         "The paper printed that you lied at the debate",
         "You told the paper it was only half a lie"

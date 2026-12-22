@@ -27,6 +27,17 @@
       "knows": "She's never missed one",
       "has_wrong": "Thinks somebody took her name out on purpose",
       "label": "Your grandmother"
+    },
+    {
+      "id": "ray",
+      "offstage": true,
+      "role": "a mailman who was sent home",
+      "example": "Ray Beck",
+      "age": 52,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -274,7 +285,7 @@
       "id": "e3",
       "who": "grandma",
       "text": "It's on the refrigerator. It's under the rooster.",
-      "end": "You get to the county with eleven minutes to spare, and the rooster, because she wouldn't let go of it. She votes there, standing up.",
+      "end": "You get to the county with six minutes to spare, and the rooster, because she wouldn't let go of it. She votes there, standing up.",
       "records": [
         "You got your grandmother to the county office in time to vote",
         "The county has the wrong date for her birthday, and she let them hear about it"

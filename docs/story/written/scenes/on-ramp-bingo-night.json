@@ -35,6 +35,17 @@
       "wants": "One number",
       "knows": "She's been one away for ten minutes",
       "has_wrong": ""
+    },
+    {
+      "id": "bill",
+      "offstage": true,
+      "role": "the candidate asleep in his car",
+      "example": "Bill Yancey",
+      "age": 48,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -44,7 +55,8 @@
   ],
   "fills": [
     "The candidate, Bill Yancey, is the friend's real one",
-    "What he says he's for comes from his record; box g2 takes it"
+    "What he says he's for comes from his record; box g2 takes it",
+    "'He' and 'him' for the player are the player's own"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A04, and its branch where a friend volunteers you out loud.",
@@ -287,13 +299,7 @@
       "id": "i1",
       "who": "caller",
       "text": "Time! That's time. Give him a hand, he's done.",
-      "next": "e1",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "Time! That's time. Give her a hand, she's done."
-        }
-      ]
+      "next": "e1"
     },
     {
       "id": "i2",

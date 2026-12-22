@@ -35,7 +35,8 @@
   "fills": [
     "A sister works the same way",
     "The job and the day it ended come from their record",
-    "What the part and the labor cost comes from the world's prices"
+    "What the part and the labor cost comes from the world's prices",
+    "'He' and 'him' for the player are the player's own"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC029, a man showing another man around under a house. Shape taken: two men talk to the machine and not to each other.",
@@ -296,12 +297,6 @@
       "id": "e1",
       "who": "brother",
       "text": "You're a good brother. I mean it. I'll get it back to you.",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "You're a good sister. I mean it. I'll get it back to you."
-        }
-      ],
       "end": "He backs out at the regular time. On Monday morning you see the truck go by, headed for the lake.",
       "records": [
         "Six hundred dollars of your money is lent to Rick",

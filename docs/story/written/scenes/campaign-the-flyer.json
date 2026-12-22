@@ -1,0 +1,138 @@
+{
+  "id": "campaign-the-flyer",
+  "title": "One more word under your name",
+  "stage": "campaign",
+  "tone": "light",
+  "pattern": "A small brag, told on purpose",
+  "place": "Omar's car, outside the print shop",
+  "people": [
+    {
+      "id": "omar",
+      "role": "the man who runs your campaign",
+      "example": "Omar Said",
+      "age": 33,
+      "knows_you": "Since the summer",
+      "wants": "Something to put in the empty box",
+      "knows": "The printer closes in ten minutes",
+      "has_wrong": "Believes whatever you say next"
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "You haven't printed your first flyer"
+  ],
+  "fills": [
+    "What you really did comes from your record; keeping score for the softball team is an example"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: two people doing a small job together with the engine running."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Omar, who runs your campaign, has the flyer up against the steering wheel. There's your picture, and \"Neighbor,\" and \"Worker,\" and then a box with nothing in it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "omar",
+      "text": "He closes at six. I need one more. What have you ever won?",
+      "replies": [
+        {
+          "text": "A spelling bee, in fifth grade.",
+          "next": "b1"
+        },
+        {
+          "text": "Nothing. Leave it blank.",
+          "next": "b2"
+        },
+        {
+          "text": "I was on the softball team that won state.",
+          "next": "b3",
+          "lie": "You kept the scorebook for a few games. You weren't on the team.",
+          "records": [
+            "Your flyer says you were on a softball team that won state, and you weren't"
+          ]
+        },
+        {
+          "text": "I kept the book for the softball team that won state.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "omar",
+      "text": "I can't put \"Speller.\" Can I? \"Speller.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "omar",
+      "text": "I can't leave it blank, it looks like it fell off.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "omar",
+      "text": "Are you kidding? You never told me that! Why wouldn't you tell me that? What'd you play?",
+      "replies": [
+        {
+          "text": "It was a long time ago.",
+          "next": "e1"
+        },
+        {
+          "text": "Wait. Take that out. I only kept the book.",
+          "next": "b4",
+          "records": [
+            "You took the brag about the team back before it was printed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "omar",
+      "text": "Like, the scores? That's kind of great. That's kind of sad. I don't know which one it is.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "omar",
+      "text": "Okay. \"Fighter.\" Everybody's got \"Fighter.\" Nobody ever asks who you fought.",
+      "replies": [
+        {
+          "text": "Fine. Go. He's turning the sign around.",
+          "next": "e2"
+        },
+        {
+          "text": "No. Put \"Kept Score.\"",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "omar",
+      "text": "I'm putting \"Fighter,\" and I'm putting the team right under it.",
+      "end": "He runs in with it. You can see him through the window, telling the printer.",
+      "records": ["Your first flyer is at the printer"]
+    },
+    {
+      "id": "e2",
+      "who": "omar",
+      "text": "Stay in the car. If anybody comes, say you're waiting on somebody.",
+      "end": "He gets his foot in the door.",
+      "records": ["Your first flyer is at the printer"]
+    },
+    {
+      "id": "e3",
+      "who": "omar",
+      "text": "You're going to have to explain that at every single door.",
+      "end": "He goes in with it anyway.",
+      "records": ["Your first flyer is at the printer"]
+    }
+  ]
+}

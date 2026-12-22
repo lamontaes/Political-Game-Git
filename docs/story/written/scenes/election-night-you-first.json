@@ -252,7 +252,7 @@
       "text": "Yeah. I know you do. I knew it at the forum. I had my little cards, and you had it by heart.",
       "replies": [
         {
-          "text": "You were good, though.",
+          "text": "You were good up there.",
           "next": "g1"
         },
         {
@@ -343,29 +343,25 @@
     {
       "id": "e1",
       "who": "opp",
-      "text": "Deal. I'm going to tell my wife, though.",
-      "end": "By seven in the morning everybody knows. They count it again on Thursday, and it's one.",
+      "text": "Deal. I'm telling my wife.",
+      "end": "It goes around by itself. He told his wife, and you told Sam.",
       "records": [
-        "Your race for office was a tie on the first count",
-        "You and Lyle Fenster are still talking to each other"
+        "You and Lyle Fenster agreed to say nothing until they'd counted again"
       ]
     },
     {
       "id": "e2",
       "who": "opp",
       "text": "I'll bring the signs back.",
-      "end": "You sit together on a bench in the hall for two days, while they count. He brings a deck of cards. When the clerk comes out, you're both scared to stand up.",
-      "records": [
-        "Your race for office was a tie on the first count",
-        "You and Lyle Fenster watched the recount together"
-      ]
+      "end": "You sit together on a bench in the hall while they count. He's brought a deck of cards.",
+      "records": ["You and Lyle Fenster watched the recount together"]
     },
     {
       "id": "e3",
       "who": "opp",
       "text": "You hang up first.",
-      "end": "You find out in the morning.",
-      "records": ["Your race for office was a tie on the first count"]
+      "end": "Neither of you does. After a minute you can hear him eating cereal, too.",
+      "records": ["You and Lyle Fenster are still talking to each other"]
     }
   ]
 }

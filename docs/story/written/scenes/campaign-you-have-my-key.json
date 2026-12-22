@@ -328,21 +328,18 @@
       "id": "e1",
       "who": "friend",
       "text": "Okay. Bring the big bowl.",
-      "end": "You come on Sunday.",
+      "end": "You come on Sunday. You both talk about dogs.",
       "records": [
         "Renee Castillo isn't voting for you, and she told you to your face",
-        "You and Renee are still friends"
+        "You and Renee Castillo are still friends"
       ]
     },
     {
       "id": "e2",
       "who": "friend",
       "text": "Okay.",
-      "end": "You don't call. In October somebody asks you how Renee is, and you say she's good.",
-      "records": [
-        "Renee Castillo isn't voting for you",
-        "You and Renee haven't talked since"
-      ]
+      "end": "You don't call.",
+      "records": ["You and Renee Castillo haven't talked since she told you no"]
     },
     {
       "id": "e3",

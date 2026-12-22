@@ -36,7 +36,9 @@
   "fills": [
     "The mismatch comes from your record; a middle initial is an example",
     "What clears it up follows the law where you live",
-    "Waits until the game can turn a voter away at the polls"
+    "Waits until the game can turn a voter away at the polls",
+    "'He' and 'him' for the player are the player's own",
+    "The middle name is the player's own"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A03, a voting rule on record.",
@@ -96,13 +98,7 @@
       "replies": [
         {
           "text": "James.",
-          "next": "d1",
-          "swaps": [
-            {
-              "when": "you're a woman",
-              "text": "June."
-            }
-          ]
+          "next": "d1"
         },
         {
           "text": "I don't tell people that.",
@@ -124,13 +120,7 @@
       "id": "d2",
       "who": "worker",
       "text": "I called your mother about you often enough. It's James.",
-      "next": "d4",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "I called your mother about you often enough. It's June."
-        }
-      ]
+      "next": "d4"
     },
     {
       "id": "d3",

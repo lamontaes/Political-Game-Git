@@ -22,7 +22,10 @@
     "The paper printed that you lied at the debate",
     "A volunteer of yours has been defending you"
   ],
-  "fills": ["The lie is the one on your record; in the lines it's the bus tax"],
+  "fills": [
+    "The lie is the one on your record; in the lines it's the bus tax",
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record"
+  ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC001 and SBC034. Shape taken: a person who starts with the small thing he can say and gets to the big one late.",
     "docs/story/scene-patterns.json, B14."
@@ -75,12 +78,6 @@
       "id": "b0",
       "who": "gabe",
       "text": "I went home, and I counted. I keep the sheets. It was forty-one houses. I told forty-one people that it was a lie. I called her a liar. I don't even talk like that. I ate the guy's sandwich.",
-      "swaps": [
-        {
-          "when": "your opponent is a man",
-          "text": "I went home, and I counted. I keep the sheets. It was forty-one houses. I told forty-one people that it was a lie. I called him a liar. I don't even talk like that. I ate the guy's sandwich."
-        }
-      ],
       "replies": [
         {
           "text": "You didn't know. That's on me, it isn't on you.",
@@ -273,7 +270,7 @@
       "id": "e2",
       "who": "gabe",
       "text": "I can fold stuff.",
-      "end": "He folds eleven hundred letters. He doesn't read one of them out loud the way he used to.",
+      "end": "He folds nine hundred letters. He doesn't read one of them out loud the way he used to.",
       "records": ["Gabe Linden is still with you, but he won't knock on doors"]
     },
     {
