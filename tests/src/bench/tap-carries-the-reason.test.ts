@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import { drawPlace } from "../../../scripts/core2-year/place";
+import { type DrawnPlace, drawPlace } from "../../../scripts/core2-year/place";
 import { campaignView } from "../../../src/bench/campaign";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { placePopulation } from "../../../src/core2/gov-rules/place-population";
@@ -128,17 +128,27 @@ it(`every door that opened has its own scene the day it was knocked (seed ${seed
   }
 }, 900_000);
 
+/**
+ * A drawn town of `CALLS_TOWN` people or more: a first-time candidate in a
+ * smaller one knows almost no one with money to give.
+ */
+function callsTown(draw: number): DrawnPlace {
+  const purpose = `tap-calls:${draw}`;
+  // The world's seed is the same whatever the draw accepts.
+  const { seed: worldSeed } = drawPlace(seed, purpose);
+  return drawPlace(
+    seed,
+    purpose,
+    (key) => (placePopulation(key, worldSeed) ?? 0) >= CALLS_TOWN,
+  );
+}
+
 it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
   setBookkeeping(false);
   try {
     const passed: string[] = [];
     for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
-      const place = drawPlace(
-        seed,
-        `tap-calls:${draw}`,
-        // A small town's first-time candidate knows almost no one with money to give.
-        (key) => (placePopulation(key, seed) ?? 0) >= CALLS_TOWN,
-      );
+      const place = callsTown(draw);
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const filingId = await announced(place, where, passed);
       if (!filingId) continue;
@@ -202,7 +212,17 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
   }
 }, 900_000);
 
-it(`people met at a supporter's house party or your own event can't be tapped into small talk (seed ${seed})`, async () => {
+/** Nobody met on the day can be tapped, unless a gift of theirs came with an ask (`moment`). */
+function noSmallTalk(day: Json, where: string): string[] {
+  const quiet = ((day?.scene?.people ?? []) as Json[]).filter(
+    (row) => row.reason !== "you" && row.reason !== "moment",
+  );
+  for (const row of quiet)
+    expect(row.talkable, `${where}: ${row.name}`).toBe(false);
+  return quiet.map((row) => row.name as string);
+}
+
+it(`people at a supporter's house party can't be tapped into small talk (seed ${seed})`, async () => {
   setBookkeeping(false);
   try {
     const passed: string[] = [];
@@ -211,40 +231,71 @@ it(`people met at a supporter's house party or your own event can't be tapped in
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const filingId = await announced(place, where, passed);
       if (!filingId) continue;
-      const core = benchWorld().core!;
-      const [stand] = campaignView(core, core.playerId!).campaigns[0]!.stands;
-      await ask("POST", "/api/campaign/platform", {
-        filingId,
-        question: stand!,
-        position: "1",
-      });
-      const said: string[] = [];
-      // The party costs nothing and raises what a hall costs.
-      for (const kind of ["donor-meeting", "event"]) {
-        const day = (await ask("POST", "/api/campaign/day", { filingId, kind }))
-          .body;
-        // Someone whose gift came with an ask of their own has that scene (`moment`); nobody else has one yet.
-        const quiet = ((day?.scene?.people ?? []) as Json[]).filter(
-          (row) => row.reason !== "you" && row.reason !== "moment",
-        );
-        if (!quiet.length) {
-          passed.push(`${where}, ${kind}: ${day?.error ?? "no one came"}`);
-          continue;
-        }
-        for (const row of quiet) {
-          expect(row.talkable, `${where}, ${kind}: ${row.name}`).toBe(false);
-        }
-        said.push(
-          `${kind}: ${quiet.map((row) => row.name).join(", ")} can't be tapped`,
-        );
+      const day = (
+        await ask("POST", "/api/campaign/day", {
+          filingId,
+          kind: "donor-meeting",
+        })
+      ).body;
+      const names = noSmallTalk(day, where);
+      if (!names.length) {
+        passed.push(`${where}: ${day?.error ?? "no one came"}`);
+        continue;
       }
-      if (!said.length) continue;
       process.stdout.write(
-        `TAP-EVENT (GOLDEN_PATH_SEED=${seed}) ${where}: ${said.join("; ")}\npassed over: ${passed.join("; ") || "none"}\n`,
+        `TAP-PARTY (GOLDEN_PATH_SEED=${seed}) ${where}: ${names.join(", ")} can't be tapped\npassed over: ${passed.join("; ") || "none"}\n`,
       );
       return;
     }
-    expect.fail(`Nobody came in any drawn place: ${passed.join("; ")}`);
+    expect.fail(`No drawn place had a party: ${passed.join("; ")}`);
+  } finally {
+    setBookkeeping(true);
+  }
+}, 900_000);
+
+it(`people at your own event can't be tapped into small talk (seed ${seed})`, async () => {
+  setBookkeeping(false);
+  try {
+    const passed: string[] = [];
+    for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
+      const place = callsTown(draw);
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const filingId = await announced(place, where, passed);
+      if (!filingId) continue;
+      // An event needs a stand to speak on and the money for a hall, which the calls raise.
+      const core = benchWorld().core!;
+      const view = () => campaignView(core, core.playerId!).campaigns[0]!;
+      await ask("POST", "/api/campaign/platform", {
+        filingId,
+        question: view().stands[0]!,
+        position: "1",
+      });
+      const hall = () => view().outings.find((o) => o.outing === "event")!;
+      for (let days = 0; days < CALL_DAYS && !hall().available; days += 1) {
+        await ask("POST", "/api/campaign/day", {
+          filingId,
+          kind: "raise-money",
+        });
+        await ask("POST", "/api/advance", { mode: "day" });
+      }
+      if (!hall().available) {
+        passed.push(`${where}: ${JSON.stringify(hall().why)}`);
+        continue;
+      }
+      const day = (
+        await ask("POST", "/api/campaign/day", { filingId, kind: "event" })
+      ).body;
+      const names = noSmallTalk(day, where);
+      if (!names.length) {
+        passed.push(`${where}: ${day?.error ?? "no one came"}`);
+        continue;
+      }
+      process.stdout.write(
+        `TAP-EVENT (GOLDEN_PATH_SEED=${seed}) ${where}: ${names.join(", ")} can't be tapped\npassed over: ${passed.join("; ") || "none"}\n`,
+      );
+      return;
+    }
+    expect.fail(`No drawn place had an event: ${passed.join("; ")}`);
   } finally {
     setBookkeeping(true);
   }
