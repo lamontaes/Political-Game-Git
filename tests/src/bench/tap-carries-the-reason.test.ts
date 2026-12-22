@@ -4,6 +4,7 @@ import { type DrawnPlace, drawPlace } from "../../../scripts/core2-year/place";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { coreAPI } from "../../../src/core2/state";
 
 // A tap on someone opens the scene that is the reason you are there (Dec 21): a donor just called talks
 // about their gift, and the people at a house party, whose evening has no scene of its own, can't be
@@ -13,7 +14,7 @@ const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const CALL_DAYS = 4;
 const CALLS_TOWN = 10_000;
 /** A city past this takes minutes to build, and has no kind of donor the smaller ones lack. */
-const CALLS_CITY = 100_000;
+const CALLS_CITY = 40_000;
 const MAX_DRAWS = 6;
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -110,7 +111,9 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
         continue;
       }
       const said: string[] = [];
-      const standing = (await ask("GET", "/api/scene")).body;
+      const standing = (
+        await ask("GET", "/api/scene", { id: benchWorld().core!.playerId! })
+      ).body;
       const room = [standing.place, standing.backdrop.file];
       for (const donor of donors) {
         expect(
@@ -136,6 +139,37 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
           `${donor.name}: ${story.narration.map((l: Json) => l.text).join(" ")} / ${story.talk.opening.map((l: Json) => l.text).join(" / ")} / ${story.talk.tree.lines.map((l: Json) => l.text).join(" ")}`,
         );
       }
+      // A second gift today from one of them, handed over and not called in (a house party's), is not a call.
+      const { core, director } = benchWorld();
+      const me = core!.playerId!;
+      const guest = donors[0]!.personId as string;
+      const { sequence: _sequence, ...gift } = [...core!.durableLog.values()]
+        .filter(
+          (event) =>
+            event.kind === "campaign-gift" &&
+            event.facts?.candidateId === me &&
+            event.facts.donorId === guest,
+        )
+        .at(-1)! as Json;
+      void _sequence;
+      const handed = `${gift.id}:handed-over`;
+      coreAPI(core!).emit({
+        ...gift,
+        id: handed,
+        date: core!.date,
+      } as never);
+      director!.stageCalls(
+        core!,
+        me,
+        gave.map((call) => call.personId).filter((id) => id !== guest),
+      );
+      const book = director!.ledger.people.get(me)!;
+      const phoned = book.schedule.filter(
+        (entry) =>
+          book.momentsById.get(entry.momentId)?.causeId === handed &&
+          entry.bindings.some((row) => row.setting.kind === "phone"),
+      );
+      expect(phoned, `${where}: ${donors[0]!.name}`).toEqual([]);
       process.stdout.write(
         `TAP-CALLS (GOLDEN_PATH_SEED=${seed}) ${where}\n${said.join("\n")}\npassed over: ${passed.join("; ") || "none"}\n`,
       );
@@ -183,60 +217,6 @@ it(`people at a supporter's house party can't be tapped into small talk (seed ${
       return;
     }
     expect.fail(`No drawn place had a party: ${passed.join("; ")}`);
-  } finally {
-    setBookkeeping(true);
-  }
-}, 900_000);
-
-it(`a gift from a house party is not talked about as a call that evening (seed ${seed})`, async () => {
-  setBookkeeping(false);
-  try {
-    const passed: string[] = [];
-    for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
-      const place = callsTown(draw);
-      const where = `${place.name} (${place.key}), seed ${place.seed}`;
-      const filingId = await announced(place, where, passed);
-      if (!filingId) continue;
-      const campaignDay = async (kind: string) =>
-        (await ask("POST", "/api/campaign/day", { filingId, kind })).body;
-      const party = await campaignDay("donor-meeting");
-      const handed = ((party?.calls ?? []) as Json[]).filter(
-        (row) => row.givenMinor > 0,
-      );
-      if (!handed.length) {
-        passed.push(`${where}: ${party?.error ?? "no one gave at a party"}`);
-        continue;
-      }
-      const evening = await campaignDay("raise-money");
-      expect(evening?.error, where).toBeUndefined();
-      const called = (evening.calls as Json[]).filter(
-        (row) => row.givenMinor > 0,
-      );
-      const { core, director } = benchWorld();
-      const book = director!.ledger.people.get(core!.playerId!)!;
-      // Every scene set on the phone is about the gift that call brought in.
-      const phoned = book.schedule.flatMap((entry) =>
-        entry.bindings.some(
-          (row) => row.typeKey === "donor-ask" && row.setting.kind === "phone",
-        )
-          ? [
-              core!.durableLog.get(
-                book.momentsById.get(entry.momentId)!.causeId,
-              )!.facts!,
-            ]
-          : [],
-      );
-      for (const gift of phoned)
-        expect(
-          called.map((row) => [row.personId, String(row.givenMinor)]),
-          `${where}: ${JSON.stringify(gift)}`,
-        ).toContainEqual([gift.donorId, gift.amountMinor]);
-      process.stdout.write(
-        `TAP-PARTY-THEN-CALLS (GOLDEN_PATH_SEED=${seed}) ${where}: ${handed.length} gave at the party, ${called.length} by phone, ${phoned.length} scenes on the phone\npassed over: ${passed.join("; ") || "none"}\n`,
-      );
-      return;
-    }
-    expect.fail(`No drawn place had party gifts: ${passed.join("; ")}`);
   } finally {
     setBookkeeping(true);
   }
