@@ -3056,35 +3056,34 @@ function localOnBallot(api: CoreAPI, date: string): boolean {
 }
 const localBallotByDay = new WeakMap<object, { key: string; local: boolean }>();
 
-function contestsOn(
-  api: CoreAPI,
-  date: string,
-): readonly {
+/** One race on a day's ballot: its candidates, and how many of them a voter may choose. */
+interface DayRace {
   readonly contest: ContestRow;
   readonly field: readonly FilingRow[];
-}[] {
+  readonly seats: number;
+}
+
+/** A day's races: a body's seats up together are one (`atLargeGroup`), counted once under its first. */
+function contestsOn(api: CoreAPI, date: string): readonly DayRace[] {
   const byKey = ballotsByDay.get(api.state) ?? new Map();
   ballotsByDay.set(api.state, byKey);
   const key = `${api.state.date}|${date}`;
   const hit = byKey.get(key);
   if (hit) return hit;
   const races = contestsOnDate(api, date)
-    .map((contest) => ({ contest, field: ballot(api, contest.id) }))
+    .map((contest) => ({ contest, group: atLargeGroup(api, contest) }))
+    .filter(({ contest, group }) => group[0]!.id === contest.id)
+    .map(({ contest, group }) => ({
+      contest,
+      field: group.flatMap((row) => ballot(api, row.id)),
+      seats: group.length,
+    }))
     .filter((race) => race.field.length > 0);
   byKey.clear();
   byKey.set(key, races);
   return races;
 }
-const ballotsByDay = new WeakMap<
-  object,
-  Map<
-    string,
-    readonly {
-      readonly contest: ContestRow;
-      readonly field: readonly FilingRow[];
-    }[]
-  >
->();
+const ballotsByDay = new WeakMap<object, Map<string, readonly DayRace[]>>();
 
 /** How many times the campaigns of a day's candidates reached a named voter. */
 function contactsOf(
@@ -3191,7 +3190,7 @@ function atThePolls(
   if (named)
     for (const race of races) {
       const { appeal } = appealFor(api, named, race.contest, race.field);
-      interest = Math.max(interest, interestOf(appeal));
+      interest = Math.max(interest, interestOf(appeal, race.seats));
       pledged = Math.max(pledged, heldPledge(appeal));
     }
   else {
@@ -3225,7 +3224,7 @@ function atThePolls(
           divides: true,
         },
       );
-      interest = Math.max(interest, interestOf(appeal));
+      interest = Math.max(interest, interestOf(appeal, race.seats));
       // A door reached one of the households a counted record stands for:
       // its word to vote moves that share of the record (one model, two tiers).
       const weight = (voter as { readonly weight?: number }).weight ?? 1;

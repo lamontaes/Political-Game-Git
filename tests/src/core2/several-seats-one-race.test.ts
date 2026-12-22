@@ -28,10 +28,14 @@ import {
   countedVoters,
   doorAppealOf,
   doorChoicesOf,
+  holdElection,
   seatHolder,
+  VOTING_MODULE_ID,
+  type BallotRow,
 } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
+import { setKeepEveryonesWhy } from "../../../src/core2/why-kept";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 /** Places opened before giving up. */
@@ -254,8 +258,33 @@ it("everyone in a race for several seats is weighed, promised and heard as one r
       expect(told, `${where}: what ${voter} told them`).toContain(
         later.personId,
       );
+    // Election day: the race is worth going out for by the gap between a
+    // voter's first choice and the first person their votes can't reach, over
+    // the whole race. (Another race that day may be worth more to them.)
+    const kept = setKeepEveryonesWhy(true);
+    try {
+      holdElection(api, race[0]!.id);
+    } finally {
+      setKeepEveryonesWhy(kept);
+    }
+    const cast = (
+      api
+        .moduleState(VOTING_MODULE_ID)
+        .table("ballots")
+        .query("byContest", [race[0]!.id]) as unknown as BallotRow[]
+    ).filter((b) => Object.keys(b.appeal).length > race.length);
+    expect(cast.length, `${where}: ballots with reasons`).toBeGreaterThan(0);
+    for (const b of cast) {
+      const totals = Object.values(b.appeal)
+        .map((a) => a.total)
+        .sort((x, y) => y - x);
+      expect(
+        b.turnoutReasons.interest,
+        `${where}: what the race is worth to ${b.voterId}`,
+      ).toBeGreaterThanOrEqual(totals[0]! - totals[race.length]! - 1e-9);
+    }
     process.stdout.write(
-      `SEVERAL SEATS ${where}: ${race.length} seats of ${race[0]!.officeId}; a vote each on ${question}; ${answers.length} answered the first member's doors\n`,
+      `SEVERAL SEATS ${where}: ${race.length} seats of ${race[0]!.officeId}; a vote each on ${question}; ${answers.length} answered the first member's doors; ${cast.length} ballots weighed\n`,
     );
   } finally {
     setBookkeeping(was);

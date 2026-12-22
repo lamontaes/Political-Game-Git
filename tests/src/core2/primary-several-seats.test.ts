@@ -75,9 +75,14 @@ it("a second yes in a primary for several seats never costs the first candidate 
         continue;
       }
       const [first, second] = field as [FilingRow, FilingRow];
+      // Nobody standing gives a yes here: a candidate votes for themselves
+      // first, so two yeses beside that are one more than a two-seat ballot holds.
+      const standing = new Set(field.map((f) => f.personId));
       const residents = [
         ...[...api.state.people.values()]
-          .filter((p) => p.alive && p.id !== core.playerId)
+          .filter(
+            (p) => p.alive && p.id !== core.playerId && !standing.has(p.id),
+          )
           .map((p) => p.id as string),
         ...countedVoters(api).map((v) => v.id as string),
       ];

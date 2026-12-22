@@ -444,8 +444,9 @@ export function expectBestRival(
   contestId: string,
   where: string,
 ) {
-  const rivals = ballot(api, contestId)
-    .map((f) => f.personId)
+  // Everyone standing for any seat of the race, as the reading hears them.
+  const rivals = raceContestIds(api, contestId)
+    .flatMap((id) => ballot(api, id).map((f) => f.personId))
     .filter((id) => id !== candidateId)
     .map((id) => [id, records.toldTo(id).length] as const)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
