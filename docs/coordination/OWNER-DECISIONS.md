@@ -2,6 +2,15 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 22, 2026, 11:04 a.m.: decisions reach the player in a conversation or at the office, and every other screen is redrawn (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **A decision never pops up at the side without context** (11:04 a.m., after seeing a legislator's calendar with nine hearings and a governor's clemency card): "Okay, see, I would want like decisions like that to either be, in a conversation or in a way that the game makes sense. So, in an office and then screen pops up, that's like your stuff to do or whatever. I don't like stuff just popping up on the side. See, the updates are good on the side, like the your office is good, but the 9 hearings and stuff and clemency grant with no context, that doesn't make any sense."
+  - It fits "a scene when something needs you; no pop-up lists" (Oct 20). It is newer than "Remove them all" (Oct 1, about the "waiting on you" tabs), so a list of things to do is allowed at the office and nowhere else.
+  - CTO's reading, not his words: a duty with a person in it can open as a conversation. The rest wait on one screen at the office, each with who it is about and the facts needed to answer. A note at the side may tell the player something; it never asks for an answer.
+- **The calendar's look stands for now, with no hours on it except where the game keeps one** (same message): "What happened to the time? Oh. Okay, I see. The times went away. That's fine, I guess. The look, I guess, is fine. You can go with that screen for now."
+- **Every other screen is redrawn, by the CTO** (same message): "I would like every other screen redesigned by Opus. It can look, I've described most, if not all, of these screens before. So wherever it's keeping its history, it can find it."
+  - CTO's reading, not his words: every screen takes the calendar's look. The CTO finds what he already said about each one and does not ask him again. He sees a drawing before anybody builds it.
+
 ## Dec 22, 2026, morning: the calendar is a week in rows, and department head meetings leave the game; playable comes first (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
 
 - **The calendar he picked** (9:46 a.m., from three drawings): "Week in rows". And: "But There needs to be some kind of delineation. Right now it looks like a bunch of stuff placed in a block. I don't just want lines everywhere, but you get what I mean."
