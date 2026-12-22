@@ -2873,14 +2873,12 @@ body:not(.dev) .dev-only {
 }
 #ballot .acts,
 #meeting > .acts,
+/* A duty's answers sit side by side, each as wide as its words, so a chair's nine committees fit the panel whole. */
 #desk .acts {
   display: grid;
-  gap: 6px;
-}
-/* A duty's answers sit side by side, so a chair's nine committees fit the panel whole. */
-#desk .acts {
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-columns: max-content;
+  gap: 6px;
 }
 #desk-items > .plate {
   padding-block: 0;

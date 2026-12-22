@@ -1672,7 +1672,7 @@
   },
   "orders": {
     "ownPick": "Decided for me",
-    "openBudget": "Back to the budget",
+    "openBudget": "Change it",
     "answers": {
       "propose-budget": {
         "issue": "send-budget",
