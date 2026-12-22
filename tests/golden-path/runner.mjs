@@ -83,6 +83,23 @@ export function specBudget(row, policy = policies) {
     Math.ceil(row.measuredMilliseconds * policy.specBudgetRatio),
   );
 }
+/**
+ * The job a spec runs in: one named by its row (`job`, a spec that is a whole
+ * job by itself, as the played path is), else the long job for a played year,
+ * else the quick one.
+ */
+export function jobOf(row) {
+  return row.job ?? (row.longRunning === true ? "long" : "quick");
+}
+/**
+ * The place a spec was playing when it ended: one that passes over places says
+ * each as it starts it (`golden-path place: <key> <name>`), so its last such
+ * line is the place, and the draw's own place is where it began.
+ */
+export function placePlayed(place, output) {
+  const last = [...output.matchAll(/^golden-path place: (\S+) (.+)$/gm)].at(-1);
+  return last ? { ...place, key: last[1], name: last[2] } : place;
+}
 async function runBatch(rows, { cwd, milliseconds, env, execute }) {
   const directory = mkdtempSync(join(tmpdir(), "golden-vitest-")),
     outputFile = join(directory, "report.json");
@@ -140,13 +157,17 @@ export async function runSuite({
   policy = policies,
 }) {
   // "quick" leaves out the long-running specs (a played year), which run as
-  // their own job with their own budget ("long"); "all" runs both.
+  // their own job with their own budget ("long"), and a spec with a job of its
+  // own runs only under that job's name; "all" runs every one.
   const features = validateFeatures(document).filter(
-      (r) => only === "all" || (only === "long") === (r.longRunning === true),
+      (r) => only === "all" || jobOf(r) === only,
     ),
     started = performance.now(),
     results = [],
     batchRows = features.filter((r) => r.command && vitestBatch(r.command));
+  // A job that plays nothing would pass: a misspelled name is an error.
+  if (only !== "all" && !features.length)
+    throw new Error(`No spec runs in the ${only} job.`);
   let batch = null;
   // Accepted specs first, each on its own clock; then the goals, which share
   // what is left of the job's clock. Within each group the long ones (a
@@ -204,13 +225,15 @@ export async function runSuite({
       id: row.id,
       accepted: row.passes,
       command: row.command,
-      place,
+      place: placePlayed(place, receipt.output ?? ""),
       status,
       ...(row.passes && row.command
         ? { budgetMilliseconds: specBudget(row, policy) }
         : {}),
       ...receipt,
-      output: status === "passed" ? "" : receipt.output,
+      // A spec with a job of its own is read for how far it got and how long
+      // each part took, passed or not.
+      output: status === "passed" && !row.job ? "" : receipt.output,
     });
   }
   return {
@@ -238,12 +261,14 @@ export function summary(receipt) {
 export async function main() {
   const args = process.argv.slice(2),
     mode = args.includes("--nightly") ? "nightly" : "pr",
-    only = args.includes("--only-long")
-      ? "long"
-      : args.includes("--skip-long")
-        ? "quick"
-        : "all",
-    value = (flag) => args[args.indexOf(flag) + 1];
+    value = (flag) => args[args.indexOf(flag) + 1],
+    only = args.includes("--job")
+      ? value("--job")
+      : args.includes("--only-long")
+        ? "long"
+        : args.includes("--skip-long")
+          ? "quick"
+          : "all";
   const cwd = process.cwd(),
     commit = args.includes("--commit")
       ? value("--commit")
@@ -273,6 +298,8 @@ export async function main() {
     encoding: "utf8",
   }).trim();
   const text = summary(receipt);
+  for (const row of receipt.results)
+    if (row.output) process.stdout.write(`--- ${row.id} ---\n${row.output}\n`);
   process.stdout.write(text);
   if (process.env.GITHUB_STEP_SUMMARY)
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
