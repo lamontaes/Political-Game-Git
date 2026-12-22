@@ -4,7 +4,7 @@ Written from `docs/current.json` by `node --import tsx scripts/current/write.ts`
 
 Owner, Nov 11, 2026: "updates all documents so that nothing is pointing at anything old, and have somewhere as like a master updater or something, to where in the future old things aren't pointing at all different things at all different times."
 
-**The rule.** Whoever replaces or removes something adds its old path to the replaced list below and fixes every pointer to it, in the same pull request. A guard (`tests/guards/current-pointers.test.ts`) fails when a document, rule, skill or code comment names a path that is not in the repository, and when something new appears at the top of the repository with no row here. The skill `current-pointers` says how.
+**The rule.** Whoever replaces or removes something adds its old path to the replaced list below and fixes every pointer to it, in the same pull request. A guard (`tests/guards/current-pointers.test.ts`) fails when a document, rule, skill or code comment names a path that is not in the repository, and when something new appears at the top of the repository with no row here. After adding the row, run `node --import tsx scripts/current/repoint.ts`, fix by hand what it leaves, then write this page again.
 
 ## The current thing, by kind
 
@@ -62,7 +62,6 @@ Owner, Nov 11, 2026: "updates all documents so that nothing is pointing at anyth
 | This file's readable form | `docs/CURRENT.md` |
 | Where everything the owner said about words is kept | `docs/english/his-words.md` |
 | The owner's verdicts on lines he heard played | `docs/english/owner-grades.md` |
-| The owner's words that only the old skills held, for the CTO to log | `docs/coordination/OWNER-WORDS-FROM-SKILLS.md` |
 
 ## The top of the repository
 
@@ -987,3 +986,5 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 | `scripts/prose-eval/portability.test.ts` | removed; nothing replaces it | 2026-12-21 | The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests. |
 | `scripts/prose-eval/fixtures` | removed; nothing replaces it | 2026-12-21 | The blind test of the civic-prose skill, last used in September. Nothing ran it but its own tests. |
 | `.agents/workflows` | `AGENTS.md` | 2026-12-21 | Its steps are the guide's own; it sent readers to a rule file that is gone. |
+| `docs/coordination/OWNER-WORDS-FROM-SKILLS.md` | `docs/coordination/OWNER-DECISIONS.md` | 2026-12-21 | The CTO moved the owner's words into the log, at its end, each at its own date. |
+| `docs/coordination/wave-dec1/check-in.md` | `AGENTS.md` | 2026-12-21 | It told the paused Dec 1 crew to follow it over the guide. No session works that way now. |
