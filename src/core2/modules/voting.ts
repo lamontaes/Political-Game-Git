@@ -4941,11 +4941,13 @@ function publicReasons(
 const samples = new WeakMap<object, Map<string, readonly SampleVoter[]>>();
 
 /**
- * The town's counted adults as the places counted coarsely see them (its
- * named adults where it has no counted residents): each one's rank in the
- * town's lean order, readiness to vote apart from the race (duty and
+ * The town's adults as the places counted coarsely see them: each one's rank
+ * in the town's lean order, readiness to vote apart from the race (duty and
  * engagement less the cost of voting that day, with what the election adds
- * to it), and the incumbent side of their traits.
+ * to it), and the incumbent side of their traits. Named adults stand in it
+ * beside the counted ones. A knock at the door fills a counted household in
+ * as named people, so a sample of the counted alone shrank as a campaign
+ * worked, and a hard-worked town left a handful to stand for a district.
  */
 export function electorateSample(
   api: CoreAPI,
@@ -4960,24 +4962,22 @@ export function electorateSample(
   const { townPlaceId } = town(api);
   const adultAge = api.parameter("votingAge");
   const today = api.state.date;
-  const counted = countedVoters(api).filter(
-    (v) => v.placeId === townPlaceId && ageOn(v, today) >= adultAge,
-  );
-  const voters: {
+  const voters: readonly {
     id: string;
     traits: Readonly<Record<string, number>>;
     birthDate: string;
     weeklyMinutes?: number;
     weight?: number;
-  }[] = counted.length
-    ? counted
-    : [...api.state.people.values()].filter(
-        (p) =>
-          p.alive &&
-          p.placeId === townPlaceId &&
-          ageOn(p, today) >= adultAge &&
-          !barredFromVoting(api, p.id),
-      );
+  }[] = [
+    // The counted list is a day's: someone met since stands as themselves.
+    ...countedVoters(api).filter(
+      (v) =>
+        v.placeId === townPlaceId &&
+        ageOn(v, today) >= adultAge &&
+        !api.state.people.has(v.id),
+    ),
+    ...townAdults(api),
+  ];
   const lean0 = townLean(api);
   const rows = voters
     .map((voter) => {

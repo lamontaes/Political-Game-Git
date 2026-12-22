@@ -106,7 +106,13 @@ it("counts each counted voter as many times as its household stands for, and a t
   const after = electorateSample(coreAPI(scaled), date, 0);
   expect(after.map((v) => v.id)).toEqual(before.map((v) => v.id));
   for (const voter of before) expect(voter.weight).toBe(1);
+  // The named adults stand in the line as one person each, whatever the scale.
   const weightOf = new Map(heavy.map((v) => [v.id, v.weight]));
+  for (const v of after)
+    if (!weightOf.has(v.id)) {
+      expect(scaled.people.has(v.id), `${where}: ${v.id}`).toBe(true);
+      weightOf.set(v.id, 1);
+    }
   const total = after.reduce((n, v) => n + weightOf.get(v.id)!, 0);
   let passed = 0;
   const expected = after.map((voter) => {
