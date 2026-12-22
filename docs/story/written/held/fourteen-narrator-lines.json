@@ -1,0 +1,1027 @@
+{
+  "about": "The 37 narrator lines of the fourteen scenes, held for a rewrite: each names things the screen does not show (chairs, cups, a coat, a folder, people in the hall). The 1,032 spoken parts are in the game without them. When rewritten they go into data/english/parts/scene-talk.json as they are here.",
+  "parts": [
+    {
+      "key": "scene-talk.narrate-narrate.marisol-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} knocks on the door, even though it's open.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "constituent-help.marisol"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.marisol-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name}'s phone is on your desk, with a picture of the notice already pulled up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "constituent-help.marisol",
+          "excludesFacts": [
+            "at-call",
+            "at-want",
+            "at-want2",
+            "at-words",
+            "at-shoes",
+            "at-scared",
+            "at-second",
+            "at-keep",
+            "at-courtk",
+            "at-morning",
+            "at-fund",
+            "at-name",
+            "at-three",
+            "at-fill",
+            "at-aide",
+            "at-aide2",
+            "at-person",
+            "at-comeback",
+            "at-honest",
+            "at-law",
+            "at-time",
+            "at-say",
+            "at-asks",
+            "at-better",
+            "at-court",
+            "at-judge",
+            "at-receipts",
+            "at-phone",
+            "at-days",
+            "at-plan",
+            "at-once",
+            "at-leave",
+            "at-cant"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.marisol-call-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} has stopped looking at the door.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "constituent-help.marisol",
+          "onlyWhen": [
+            "at-call"
+          ],
+          "excludesFacts": [
+            "at-want2",
+            "at-keep",
+            "at-fund"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.andre-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} is already halfway through a sentence when the door opens.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-vote.andre"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.andre-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} sits down, gets up, and sits down again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "ask-vote.andre",
+          "excludesFacts": [
+            "at-undecided",
+            "at-pays",
+            "at-face",
+            "at-five",
+            "at-needed",
+            "at-heard",
+            "at-out",
+            "at-yes",
+            "at-thought",
+            "at-explain",
+            "at-mad",
+            "at-people",
+            "at-no",
+            "at-cost",
+            "at-chair",
+            "at-idea",
+            "at-okay",
+            "at-eat",
+            "at-next",
+            "at-mine",
+            "at-why",
+            "at-yes2",
+            "at-want",
+            "at-some",
+            "at-no2",
+            "at-stay",
+            "at-spend",
+            "at-year",
+            "at-deal",
+            "at-hope"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.andre-undecided-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} pulls the chair around to your side of the desk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "ask-vote.andre",
+          "onlyWhen": [
+            "at-undecided"
+          ],
+          "excludesFacts": [
+            "at-pays",
+            "at-face",
+            "at-needed"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.andre-no-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} looks at the list and folds it up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "ask-vote.andre",
+          "onlyWhen": [
+            "at-no"
+          ],
+          "excludesFacts": [
+            "at-cost",
+            "at-okay",
+            "at-mine"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.andre-why-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "Somebody goes by in the hall. {name} waits until they're gone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "ask-vote.andre",
+          "onlyWhen": [
+            "at-why"
+          ],
+          "excludesFacts": [
+            "at-yes2",
+            "at-no2",
+            "at-year"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.dale-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} has a notebook out before you've even got your coat on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "press-comment.dale"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.jo-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} is up before you are and has already poured two cups.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-absence.jo",
+          "excludesFacts": [
+            "kin"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.jo-long-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "The coffee's getting cold. Neither of you has touched it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "family-absence.jo",
+          "onlyWhen": [
+            "at-long"
+          ],
+          "excludesFacts": [
+            "at-night",
+            "at-pick",
+            "at-sorry",
+            "at-knew"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.jo-what-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} gets up and puts the cups in the microwave, both of them at once.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "family-absence.jo",
+          "onlyWhen": [
+            "at-what"
+          ],
+          "excludesFacts": [
+            "at-askme",
+            "at-miss"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.aunt-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} sees you first and crosses over with the paper already folded open.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches.aunt",
+          "onlyWhen": [
+            "kin"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.aunt-hear-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "Two people walk around you. {name} doesn't move.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "law-reaches.aunt",
+          "onlyWhen": [
+            "at-hear"
+          ],
+          "excludesFacts": [
+            "at-mind",
+            "at-think"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.grant-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} has everything typed up, and hands you the paper before sitting down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "desk-visit.grant"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.grant-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "You're still on the first page. {name} is watching you turn it over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "desk-visit.grant",
+          "excludesFacts": [
+            "at-money",
+            "at-nocost",
+            "at-whose",
+            "at-cut",
+            "at-look",
+            "at-jobs",
+            "at-skip",
+            "at-other",
+            "at-noes",
+            "at-sign",
+            "at-sign2",
+            "at-sign3",
+            "at-sign4",
+            "at-sign5",
+            "at-veto",
+            "at-veto2",
+            "at-veto3",
+            "at-veto5",
+            "at-come-first",
+            "at-leave"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.grant-money-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} finds the line on page two and puts a finger on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "desk-visit.grant",
+          "onlyWhen": [
+            "at-money"
+          ],
+          "excludesFacts": [
+            "at-cut",
+            "at-skip",
+            "at-sign2",
+            "at-veto2"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.grant-other-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} looks like that one still stings a little.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "desk-visit.grant",
+          "onlyWhen": [
+            "at-other"
+          ],
+          "excludesFacts": [
+            "at-noes",
+            "at-sign2",
+            "at-veto2"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.gary-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} has brought a folder, and it's thick.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "constituent-help.gary"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.gary-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "The top page in the folder is one of the letters. It's two sentences long.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "constituent-help.gary",
+          "excludesFacts": [
+            "at-letter",
+            "at-anybody",
+            "at-lousy",
+            "at-last",
+            "at-fromhere",
+            "at-tie",
+            "at-tieon",
+            "at-pick",
+            "at-goodat",
+            "at-school",
+            "at-piece",
+            "at-door",
+            "at-sign",
+            "at-ran",
+            "at-notyet",
+            "at-nopamphlet",
+            "at-budget",
+            "at-aloud",
+            "at-quick",
+            "at-paper",
+            "at-toldme",
+            "at-person",
+            "at-folder",
+            "at-cantmake",
+            "at-none",
+            "at-works",
+            "at-dunno",
+            "at-everybody",
+            "at-sorry"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.gary-letter-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} lines the four of them up on your desk to show you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "constituent-help.gary",
+          "onlyWhen": [
+            "at-letter"
+          ],
+          "excludesFacts": [
+            "at-anybody",
+            "at-person",
+            "at-lousy",
+            "at-none"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.stranger-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "Somebody you've never met has stopped a few feet away, trying to decide if it's you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches.stranger",
+          "onlyWhen": [
+            "stranger",
+            "in-force",
+            "law",
+            "read-law-moved"
+          ],
+          "excludesFacts": [
+            "read-law-less"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.stranger-do-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "Whoever they came with is waiting by the door and pretending not to listen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "law-reaches.stranger",
+          "onlyWhen": [
+            "at-do"
+          ],
+          "excludesFacts": [
+            "at-never",
+            "at-paying",
+            "at-still"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.tyrese-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} takes the chair closest to the way out and doesn't take off the coat.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "constituent-help.tyrese"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.tyrese-want-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "Somebody laughs out in the hall, and {name} turns around to look.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "constituent-help.tyrese",
+          "onlyWhen": [
+            "at-want"
+          ],
+          "excludesFacts": [
+            "at-mad",
+            "at-like",
+            "at-both"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.tyrese-books-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} unzips the coat about halfway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "constituent-help.tyrese",
+          "onlyWhen": [
+            "at-books"
+          ],
+          "excludesFacts": [
+            "at-go",
+            "at-others"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.hector-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} stops in the doorway and doesn't come in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-vote.hector",
+          "onlyWhen": [
+            "refused-before"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.hector-whyme-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} comes in after all and takes the chair without being asked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "ask-vote.hector",
+          "onlyWhen": [
+            "at-whyme"
+          ],
+          "excludesFacts": [
+            "at-cost",
+            "at-yes",
+            "at-trade",
+            "at-bill"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.hector-like2-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} is almost laughing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "ask-vote.hector",
+          "onlyWhen": [
+            "at-like2"
+          ],
+          "excludesFacts": [
+            "at-bad",
+            "at-week"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.renewal-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} walks past, stops, and comes back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches.renewal",
+          "onlyWhen": [
+            "read-law-rent-held",
+            "in-force"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.renewal-real-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} has the letter, folded up small, and doesn't take it all the way out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "law-reaches.renewal",
+          "onlyWhen": [
+            "at-real"
+          ],
+          "excludesFacts": [
+            "at-keep",
+            "at-point",
+            "at-staying"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.mistake-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} is grinning before you've even said hello.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches.mistake",
+          "onlyWhen": [
+            "read-law-less",
+            "in-force"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.mistake-goback-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} isn't grinning now, but stays right there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "law-reaches.mistake",
+          "onlyWhen": [
+            "at-goback"
+          ],
+          "excludesFacts": [
+            "at-justthat",
+            "at-nobody"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.estate-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} waits for the people you're with to go on ahead.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches.estate",
+          "onlyWhen": [
+            "read-law-estate",
+            "in-force"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.estate-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} laughs a little at that, and then has to stop and look at the street for a second.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "law-reaches.estate",
+          "excludesFacts": [
+            "at-hurry",
+            "at-bemad",
+            "at-service",
+            "at-sorry",
+            "at-like",
+            "at-fair",
+            "at-nothing",
+            "at-chance",
+            "at-badday",
+            "at-noanswer",
+            "at-you",
+            "at-higher",
+            "at-line",
+            "at-want",
+            "at-way",
+            "at-slower",
+            "at-change",
+            "at-rid",
+            "at-higher2"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.twice-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} sees you, looks away, and then decides to come over anyway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "law-reaches.twice",
+          "onlyWhen": [
+            "helped-before",
+            "acted"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.beat-beat.twice-think-b",
+      "move": "beat-beat",
+      "kind": "narration",
+      "text": "{name} is holding the strap of a bag with both hands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "beat",
+          "move": "beat",
+          "role": "narrator",
+          "purpose": "law-reaches.twice",
+          "onlyWhen": [
+            "at-think"
+          ],
+          "excludesFacts": [
+            "at-hurts",
+            "at-part",
+            "at-wrong",
+            "at-coming"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    }
+  ]
+}
