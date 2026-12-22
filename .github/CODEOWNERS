@@ -1326,6 +1326,7 @@
 /tests/src/core2/housing-*.ts @lamontaes
 /src/core2/hud-rents.ts @lamontaes
 /tests/src/core2/hud-rents.ts @lamontaes
+/tests/src/core2/housing-dead-not-evicted.test.ts @lamontaes
 /tests/src/core2/housing.test.ts @lamontaes
 /tests/src/core2/renter-housing-pull.test.ts @lamontaes
 

@@ -112,6 +112,7 @@ import {
   countedFacts,
   countedLate,
   countedOwed,
+  livingMemberIds,
   nextDue,
   placeRemovedHousehold,
   removeCountedHousehold,
@@ -2757,7 +2758,8 @@ function remove(api: CoreAPI, caseId: string, owed: number): void {
   // The household as the housing rules read it: the live counted record
   // where there is one (a household returned to the counts keeps its full
   // record, and its people their husk records), else the full one. Its place
-  // is that record's. The event names every member with a record: a person
+  // is that record's. The dead are not evicted: only those still living there
+  // are read (`livingMemberIds`). The event names each with a record: a person
   // record, or a husk (a relative a full person knows, kept until met), as a
   // counted death names its own (births-counted `notifyCountedDeaths`), so the
   // full people who follow that relative read it. Members still counted are
@@ -2767,9 +2769,7 @@ function remove(api: CoreAPI, caseId: string, owed: number): void {
   const countedStore = residentsRuntime(c)?.store;
   const counted = countedStore?.liveHousehold(row.householdId);
   const household = counted ? undefined : c.households.get(row.householdId);
-  const memberIds = counted
-    ? countedStore!.memberIdsOf(counted)
-    : (household?.memberIds ?? []);
+  const memberIds = livingMemberIds(api, row.householdId);
   const evicted = new Set(memberIds);
   const witnessIds = [
     ...new Set(

@@ -464,6 +464,17 @@ function viewOf(
 }
 
 /**
+ * Who lives in a household today, by the read its placement uses: a full
+ * person who has died stays on the household's record and is not among them.
+ */
+export function livingMemberIds(
+  api: CoreAPI,
+  householdId: string,
+): readonly PersonId[] {
+  return viewOf(api, householdId)?.memberIds ?? [];
+}
+
+/**
  * A removed household goes where its records take it: a relative with room,
  * a shelter bed in the place, else the street. A counted household is read
  * from its record (`countedView`) by the same rule.
