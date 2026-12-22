@@ -77,22 +77,67 @@ World `a4d025df501c8bab`, Upton, Wyoming (5679125). President Deborah Hardy, Dem
 
 For her to say "we did this, and we did this", the four years need things she did in them. The Congress votes above are the nearest thing. If a bill that passed both chambers went to the President who held office then, the game would have a signature or a veto to name. That is a change to `src/core2/past-laws.ts`, and I haven't made it.
 
-## 2 to 4. Unfinished
+## 2. A campaign, step by step
 
-**Paused December 22, 2026.** These are notes, not checked findings.
+Played on main at `7475071617` in one drawn town: Pulaski, Iowa (1965055), seed `157a1d2ebb6d2ec801901704d4f90d34ed144f1c44d6c0ed70c387b4bce3bdd3`. The player is Melanie Pollard, running for mayor in the November 4, 2025 election. The run goes from January 20 to November 25. She lost to Willie Stephenson. One town shows what plays, not how often. Another race can differ.
 
-**The campaign, step by step.** Pulaski, Iowa (1965055), seed `157a1d2ebb6d2ec801901704d4f90d34ed144f1c44d6c0ed70c387b4bce3bdd3`, mayor's race on November 4, 2025. Played from January 20 to August 5 so far.
+"Scene" means people talk and the player answers. "Screen" means the player picks from a page and reads a result.
 
-- Announcing: no scene. The race page records it.
-- Doors, filing at the counter, an offer to manage the campaign, an interview invitation and word from a rival's campaign: a scene plays (`door-first`, `door-petition`, `candidate-filed`, `volunteer-offered`, `interview-invited`, `rival-word`).
-- Donor calls, asking for volunteers, a campaign event and a forum: a result on a screen so far. No scene played.
-- Not reached yet: a debate, a rally speech, election day, election night and the days after.
+| Step | What happens | Scene kind | What the person knows, from the record |
+| --- | --- | --- | --- |
+| Announcing | Screen only | none | Nobody says anything about it at the time. |
+| Taking a position | Screen only | none | Later doors, interviews and the debate read it. |
+| Doors, first visit | Scene | `door-first` | The office, the vote date, the main rival, one question they care about and their side of it, and the player's position and whether the two agree. |
+| Doors, for a signature | Scene | `door-petition` | The same, plus the petition's due date and whether they sign. |
+| Doors, a return visit | Scene | `door-again` | The same as the first visit, plus that the player has knocked before. |
+| Filing | Scene at the counter | `candidate-filed` | The clerk knows the office, the names needed (10 here), the due date, the vote date, and whether this is a first filing. |
+| Signatures | Scenes at the door, then a count on the race page | `door-petition` | As above. |
+| Donors | Screen only, for calls and for meetings | none | The result gives each person's reason, such as not knowing the player well enough or having no money to spare. Nobody says it. |
+| Volunteers, when one offers | Scene | `volunteer-offered` | How they know the player (kin or a friend), the office, and the job they want (campaign manager here). |
+| Volunteers and endorsements, when the player asks | Screen only | none | A reason per person, as with donors. |
+| Interview, when the outlet asks | Scene, then a sitting with questions | `interview-invited`, then `interview-accepted` | The reporter's name, the outlet, the office. In the sitting, the questions and the rival's positions on them. |
+| Interview, when the player asks | Screen only | none | The outlet said no here: not newsworthy enough. |
+| Word of a rival | Scene | `rival-word` | Which rival, how the message came, the question it was about, the player's own position, and which way it moved the person who tells it. |
+| Debate | Scene, then a sitting with questions | `debate-invited`, then `debate-accepted` | The outlet and the office. In the sitting, the rival's positions. The invitation's record holds how many candidates are asked (4 here), but the caller isn't given it to say. |
+| Campaign event and forum | Screen only | none | A result with who came around and who didn't. |
+| Rally speech | Screen: the player builds it line by line | none | The result counts who heard it, who warmed and who cooled, each with a cause. No one in the crowd speaks. |
+| Election Day | Screen | none | The poll worker's name, the ballot, and the manager saying there's time for a few more doors. One person asks who has the player's vote. |
+| Election night | Screen: the count comes in | none | The totals, a step at a time. |
+| The day after | Scene | `election-result` | The winner, the margin (about 90 votes), the winner's share (80 percent), turnout (30 percent), no recount, and that the player's own paid poll had it closer. |
+| Later days, to November 25 | No scene about the race | none | The results page stays. |
 
-**The four things.**
+Three more things a writer should know:
 
-- Nobody comes to a mayor before a vote: looks true. The asks before a vote go only to members of the body. The executive's visit comes after the bill has passed.
-- A promise to veto isn't remembered: looks true, with one exception. The word a candidate gives to win a running mate is settled by a later signature or veto.
-- No way to put a vote off: looks true. No motion or button for it was found.
-- No way to add a piece to a bill: true for the player only. The player can raise or lower an amount in a section. The game does add a section when a member trades a vote for it. The player can say "Carry my amendment", and nothing found so far acts on it.
+- The party's chair phones about its meetings through the year (`party-meeting-invited`). They know the date and that the player isn't a member. They don't mention the race.
+- Interviews and the debate use the talk engine, not the scene engine. Their questions are policy questions, one after another.
+- A family scene after a loss (`family-loss`) exists. It didn't play in this run.
 
-**One moment, ten people.** No script does this. A throwaway count of ten drawn players was under way and isn't finished.
+## 3. Four things confirmed on main
+
+Read in the code. The first two were also played with a mayor in Silver Firs, Washington (seed `8dd4b8e4c0f54b2f`) and Ocoee, Tennessee (seed `81f5544edeaadcad`).
+
+1. **Nobody comes to a mayor before a vote: true.** The scenes before a vote go only to members of the body that votes. The first person to see a mayor about a bill comes once it has passed and is on the desk.
+2. **A promise to veto isn't remembered: true, with one exception.** Saying it in a speech leaves no record that anything reads later. The exception is a candidate who gives their word on a question to win a running mate. A later vote, signature or veto on that question keeps it or breaks it. Signing or vetoing during the desk visit is the act itself, not a promise.
+3. **There's no way to put a vote off: true.** No motion, button or record does it. The vote's date comes from the calendar and the notice the law requires.
+4. **There's no way to add a piece to a bill: true for the player, not for the game.** The player can only raise or lower an amount already in a bill. A member can get a section added by trading a vote for it (`section-bargain`). The player can ask for the same, "Carry my amendment onto {bill}", but the reply changes nothing in the bill.
+
+## 4. One moment, ten people
+
+**No script does this.** The closest is `scripts/words/scene-samples.ts`, which prints scenes from one drawn world for each run. The walks beside it follow one kind of ask through one world. The checks in `scripts/sameness/` compare speeches and Journal text, not one scene.
+
+What's missing is one runner that draws ten players, puts each in the same scene, prints the words side by side and counts the repeats. Everything it needs exists: worlds can be drawn, and dev mode can bring on a scene.
+
+A throwaway count did it once, for ten players in Maloata, American Samoa; Hagåtña, Guam; Rancho Viejo, Texas; Gas City, Indiana; Golden, Colorado; Big Lagoon, California; Pontotoc, Oklahoma; Mead, Nebraska; Washington, D.C.; and Sacred Heart University, Connecticut. A town's own name doesn't count as a difference. The last line before the player answers carries the ask, so it is counted by itself.
+
+| Moment | Played | Different openings | Different last lines | Different sets of replies |
+| --- | --- | --- | --- | --- |
+| Asked for an endorsement | 10 of 10 | 1 | 1 | 4 |
+| Asked to run by the party | 10 of 10 | 9 | 3 | 10 |
+| A breakup | 10 of 10 | 9 | 3 | 10 |
+| After a rescue | 10 of 10 | 10 | 4 | 10 |
+| Asked for a vote on a bill | 9 of 10 | 9 | 9 | 9 |
+
+- **The endorsement ask is the worst.** All ten heard the same words: "We don't know each other well. Your word carries here. I'm asking for it."
+- The vote ask looks better than it is, because each one names a different bill. Eight of the nine open with "I'm down to one name on {bill}. It's yours." Without the bill's name, there are four versions.
+- The party's ask gave six of the ten the same last line.
+- The party's welcome and an apology couldn't be counted. The welcome never opened into a talk, and none of these worlds held a cause for an apology.
