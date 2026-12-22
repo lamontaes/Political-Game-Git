@@ -8,7 +8,7 @@
       "by": "owner (spoken, Oct 14, 2026, evening); restored Nov 8, 2026 (batch-9)",
       "line": "Thank you all for being here.",
       "note": "Fine. (batch 9 item 55)",
-      "parts": ["speech-stages.stage-opener.thank-you-all-for-being-here"],
+      "parts": ["outline-local.greeting.thank-you-all-for-being-here-in"],
       "restoredFrom": "address.hearing-open.thank-you-all-for-being-here"
     },
     {
@@ -53,7 +53,7 @@
       "by": "owner (spoken, Oct 14, 2026, evening); restored Nov 8, 2026 (batch-9)",
       "line": "All right.",
       "note": "Acceptable phrases; nothing to judge; each should appear once in a batch. (batch 9 item 38)",
-      "parts": ["scene-talk.state-accept-terms.all-right"],
+      "parts": ["scene-talk.state-accept-terms.alright"],
       "restoredFrom": "hearing.chair-procedure.all-right"
     },
     {
@@ -71,7 +71,7 @@
       "by": "owner (spoken, Oct 14, 2026, evening); restored Nov 8, 2026 (batch-9)",
       "line": "We didn't win.",
       "note": "Liked; that is a speech part. (batch 9 item 70) Moved to the loss-night talk at home (family-loss), where the player says it after the count.",
-      "parts": ["scene-talk.reply-tell.we-didnt-win"],
+      "parts": ["scene-talk.reply-tell.we-didn-t-win-office"],
       "restoredFrom": "address.concession-concede.we-didnt-win"
     },
     {
@@ -80,7 +80,7 @@
       "by": "owner (spoken, Oct 14, 2026, evening); restored Nov 8, 2026 (batch-9)",
       "line": "This is not the end.",
       "note": "Good. (batch 9 item 74) Moved to the loss-night talk at home (family-loss).",
-      "parts": ["scene-talk.reply-promise.this-is-not-the-end"],
+      "parts": ["scene-talk.reply-promise.this-is-not-the-end-for-office"],
       "restoredFrom": "address.concession-concede.this-is-not-the-end"
     },
     {
@@ -89,7 +89,7 @@
       "by": "owner (spoken, Oct 14, 2026, evening); restored Nov 8, 2026 (batch-9)",
       "line": "We will be back.",
       "note": "Good. (batch 9 item 75) Moved to the loss-night talk at home (family-loss).",
-      "parts": ["scene-talk.reply-promise.we-will-be-back"],
+      "parts": ["scene-talk.reply-promise.we-will-be-back-for-office"],
       "restoredFrom": "address.concession-concede.we-will-be-back"
     },
     {
@@ -98,7 +98,9 @@
       "by": "owner (spoken, Oct 14, 2026, evening); restored Nov 8, 2026 (batch-9)",
       "line": "Thank you for everything.",
       "note": "Good. (batch 9 item 76) Moved to the loss-night talk at home (family-loss).",
-      "parts": ["scene-talk.reply-thank.thank-you-for-everything"],
+      "parts": [
+        "scene-talk.reply-thank.thank-you-for-everything-you-did-for-office"
+      ],
       "restoredFrom": "address.concession-concede.thank-you-for-everything"
     },
     {
@@ -107,7 +109,7 @@
       "by": "owner (spoken, Oct 14, 2026, evening); restored Nov 8, 2026 (batch-9)",
       "line": "I'm honored.",
       "note": "Fine. (batch 9 item 81) Moved to the victory-night talk, an answer to what the winner will say first.",
-      "parts": ["scene-talk.reply-answer.im-honored"],
+      "parts": ["scene-talk.reply-answer.i-m-honored-to-win-office"],
       "restoredFrom": "address.victory-claim.im-honored"
     },
     {
@@ -704,6 +706,56 @@
       "note": "The old line had no insert; this piece says it with one.",
       "parts": ["outline-local.send-off.thank-you-all-realm"],
       "restoredFrom": "speech-stages.stage-closer.thank-you-all"
+    },
+    {
+      "i": 71,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
+      "line": "Did you see the President's speech?",
+      "parts": [
+        "conversation.address-ask-seen.did-you-see-the-president-s-speech-when"
+      ],
+      "restoredFrom": "conversation.address-ask-seen.did-you-see-the-president-s-speech"
+    },
+    {
+      "i": 73,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
+      "line": "You have been charged with a crime.",
+      "parts": [
+        "scene-words.cause-feeling:event:justice.charged-self.you-have-been-charged-with-offense"
+      ],
+      "restoredFrom": "scene-words.cause-charged-self.you-have-been-charged-with-offense"
+    },
+    {
+      "i": 74,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
+      "line": "Runnemede election office: NOTICE OF ELECTION / NOTICE IS HEREBY GIVEN that an election will be held in Runnemede on November 6, 2029 for the following Officers: Governor, Lieutenant Governor, Council member, Commissioner, Sheriff, County clerk, County treasurer and County assessor.",
+      "parts": [
+        "notice.election.notice-is-hereby-given-that-an-election-will-be-held-in-place-on-date-for-the-following-officers-office"
+      ],
+      "restoredFrom": "notice.election.notice-of-election"
+    },
+    {
+      "i": 75,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
+      "line": "You have been acquitted.",
+      "parts": [
+        "scene-words.cause-feeling:event:justice.acquitted-self.you-have-been-acquitted-of-offense"
+      ],
+      "restoredFrom": "scene-words.cause-acquitted-self.you-have-been-acquitted-of-offense"
+    },
+    {
+      "i": 77,
+      "grade": "good",
+      "by": "owner (graded the old words); carried to this piece Dec 22, 2026 (the owner, Nov 27: \"Bring them back\")",
+      "line": "You have been convicted.",
+      "parts": [
+        "scene-words.cause-feeling:event:justice.convicted-self.you-have-been-convicted-of-offense"
+      ],
+      "restoredFrom": "scene-words.cause-convicted-self.you-have-been-convicted-of-offense"
     }
   ]
 }

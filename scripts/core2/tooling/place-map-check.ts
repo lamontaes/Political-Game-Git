@@ -2,7 +2,8 @@
  * One check over every row of the place map: each place has its parents, law
  * chain, budget, offices and election calendar. Prints every gap by name and
  * writes the list to docs/reports/place-map-gaps.md. A gap is reported, never
- * filled with a national number. `--strict` exits 1 when any gap is left.
+ * filled with a national number. `--strict` writes nothing and
+ * exits 1 when any gap is left.
  */
 import { writeFileSync } from "node:fs";
 import { allPlaces, placeChain } from "../../../src/core2/place-map";
@@ -66,11 +67,13 @@ const LOOKED: Readonly<Record<string, string>> = {
 for (const [slot, note] of Object.entries(LOOKED))
   if (gaps.has(slot)) lines.push(note, "");
 if (gaps.size === 0) lines.push("No gaps.", "");
-writeFileSync(
-  new URL("../../../docs/reports/place-map-gaps.md", import.meta.url),
-  lines.join("\n"),
-);
+const strict = process.argv.includes("--strict");
+if (!strict)
+  writeFileSync(
+    new URL("../../../docs/reports/place-map-gaps.md", import.meta.url),
+    lines.join("\n"),
+  );
 console.log(
   `${rows.length} places; gaps: ${[...gaps].map(([s, n]) => `${s} ${n.length}`).join(", ") || "none"}`,
 );
-if (process.argv.includes("--strict") && gaps.size > 0) process.exit(1);
+if (strict && gaps.size > 0) process.exit(1);

@@ -3001,21 +3001,9 @@ function serveStanding(
   };
 }
 
-/**
- * A post's title as one title a person can say: the research gives some
- * posts two names ("Revenue / Tax Commissioner", "Agriculture
- * Commissioner/Director"), and a person says the first, with the post's
- * role word where the first name is only its field ("revenue commissioner").
- * A note in parentheses is not said.
- */
-function postTitleSaid(title: string): string {
-  const plain = title.replace(/\s*\([^)]*\)/g, "").trim();
-  const names = plain.split("/").map((name) => name.trim());
-  const first = names[P.zero]!;
-  if (names.length < P.two || /\s/.test(first)) return first;
-  const role = plain.split(/\s+/).at(P.negativeOne)!;
-  return `${first} ${role}`;
-}
+/** A post's title as a person says it: a note in parentheses is not said. */
+const postTitleSaid = (title: string): string =>
+  title.replace(/\s*\([^)]*\)/g, "").trim();
 
 /**
  * An office as a person says it aloud (Words lead, rule 100): "lieutenant

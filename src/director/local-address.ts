@@ -10,6 +10,7 @@
  * recorded as a public event the news carries and the household watching it
  * can bring up, like the President's.
  */
+import { townNameOf } from "../core2/place-lookup";
 import { placeStateKey } from "../core2/place-map";
 import { LAWS_MODULE_ID } from "../core2/modules/laws";
 import { OFFICES_MODULE_ID, townSeats } from "../core2/modules/offices";
@@ -121,7 +122,7 @@ const HEADS = DATA.levels.town.heads!;
 /** The place a local government governs, as its people say it: the town's own name, else the township's or the county's. */
 function realmSaid(core: CoreState, office: TownSeat["office"]): string | null {
   return office.level === "city"
-    ? ((core.placeMetadata.placeName ?? "").split(",")[P.zero]?.trim() ?? null)
+    ? townNameOf(core)
     : realmOfForm(
         governmentProperName(office.governmentName, office.jurisdiction),
       );
