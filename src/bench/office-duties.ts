@@ -10,7 +10,6 @@ import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { townNameOf } from "../core2/place-lookup";
 import { capitalized, dateWords } from "../english/plain-words.mjs";
 import {
-  appointmentsIn,
   orderQuestionOf,
   postsToFill,
   statePostsToFill,
@@ -44,7 +43,6 @@ import {
 } from "../core2/modules/office-day";
 import { officeById } from "../core2/modules/offices";
 import { custodyPersonOf } from "../core2/modules/justice";
-import { lawChain } from "../core2/modules/laws";
 import { ribbonsToCut } from "../core2/budgets-treasury";
 import { outletTelling } from "../core2/modules/press";
 import { partyName } from "../core2/party-sides";
@@ -145,15 +143,6 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       const outlet = interviewOutlet(api, personId);
       return say(kind, {
         outlet: outlet && outletSaid(core, outlet.organizationId),
-      });
-    }
-    case "meet-department-head": {
-      const head = appointmentsIn(api, lawChain(api).townPlaceId).find(
-        (row) => row.holderId === targetId,
-      );
-      return say(kind, {
-        name: personName(core, targetId),
-        title: head && officeInSentence(head.title),
       });
     }
     case "talk-to-colleague":

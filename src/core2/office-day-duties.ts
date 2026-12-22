@@ -16,7 +16,7 @@ import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
 import { allBills } from "./modules/bodies-reads";
 import type { BillRow } from "./modules/legislature";
 import { memberKey, members } from "./modules/legislature";
-import { appointmentsIn, postsToFill } from "./modules/executive";
+import { postsToFill } from "./modules/executive";
 import { officeById, servingTermsOf } from "./modules/offices";
 import {
   BUDGETS_MODULE_ID,
@@ -25,7 +25,6 @@ import {
 } from "./modules/budgets";
 import { followersOf, interviewsFor, outletsHere } from "./modules/press";
 import { executiveRow, headsLocalExecutive } from "./offices-executives";
-import { lawChain } from "./modules/laws";
 import { ribbonsToCut } from "./budgets-treasury";
 import { federalHoliday } from "./office-day-federal-calendar";
 import { officeDayParameter } from "./office-day-calendar";
@@ -42,7 +41,6 @@ export const DUTY_ORDER = [
   "office-hours",
   "cut-ribbon",
   "interview",
-  "meet-department-head",
   "talk-to-colleague",
 ] as const;
 export type DutyKind = (typeof DUTY_ORDER)[number];
@@ -53,7 +51,7 @@ export interface Duty {
   readonly id: string;
   readonly personId: string;
   readonly kind: DutyKind;
-  /** Who or what it is with: a department head, a post, a finished project, a colleague; the office itself otherwise. */
+  /** Who or what it is with: a post, a finished project, a colleague; the office itself otherwise. */
   readonly targetId: string;
   readonly date: string;
 }
@@ -183,7 +181,6 @@ const DUE_INTERVALS: Readonly<Record<string, string>> = {
   "office-hours": "officeHoursIntervalDays",
   "town-hall": "townHallIntervalDays",
   interview: "interviewIntervalDays",
-  "meet-department-head": "meetHeadIntervalDays",
 };
 
 /** The days between two acts of a kind that comes round on a schedule; undefined for one that waits on a record. */
@@ -335,27 +332,6 @@ function comingDue(
       due: budget.opens,
       by: budget.closes,
     });
-  // Each department head in turn: the first round is spread over the interval, one after another.
-  // One who has gone keeps their turn, so the others' days stand.
-  const town = lawChain(api).townPlaceId;
-  const heads = appointmentsIn(api, town).filter(
-    (row) => row.holderId !== personId,
-  );
-  heads.forEach((row, at) => {
-    const holder = api.state.people.get(row.holderId);
-    if (!holder?.alive || holder.placeId !== town) return;
-    const kind = "meet-department-head";
-    const interval = dutyInterval(api, kind)!;
-    const last = host.lastGiven(api, personId, kind, row.holderId);
-    const since = row.since > served ? row.since : served;
-    out.push({
-      kind,
-      targetId: row.holderId,
-      due: last
-        ? day(last, interval)
-        : day(since, notice + Math.floor((at * interval) / heads.length)),
-    });
-  });
   // What is waiting now: an open post, a finished project's ribbon.
   for (const post of postsToFill(api, personId))
     out.push({ kind: "name-department-head", targetId: post.key, due: from });

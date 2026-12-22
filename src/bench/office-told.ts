@@ -75,8 +75,6 @@ function actLine(core: CoreState, act: OfficeActRow): string | null {
         { outlet: outlet && outletSaid(core, outlet.organizationId) },
       );
     }
-    case "meet-department-head":
-      return say(act.kind, { name: personName(core, act.recordId) });
     case "talk-to-colleague":
       return say(act.kind, {
         name: personName(core, act.recordId.split("|").at(-1)!),
@@ -163,7 +161,6 @@ function seasonEnd(api: CoreAPI, row: PutOffRow): string | undefined {
 
 /** The duties whose act names the one person or work it was for; any other act of the kind is the duty itself. */
 const FOR_ONE: ReadonlySet<string> = new Set([
-  "meet-department-head",
   "talk-to-colleague",
   "cut-ribbon",
   "name-department-head",
@@ -228,10 +225,7 @@ function passedLine(
 ): string {
   if (missed) return say(`${kind}:missed`);
   const line = say(`${kind}:passed`, {
-    name:
-      kind === "meet-department-head" || kind === "talk-to-colleague"
-        ? personName(core, targetId)
-        : undefined,
+    name: kind === "talk-to-colleague" ? personName(core, targetId) : undefined,
   });
   return next === undefined
     ? line

@@ -431,7 +431,6 @@ export const STOP_SWITCHES = [
   { key: "committee", kinds: ["committee"] },
   { key: "caucus", kinds: ["caucus"] },
   { key: "leaders", kinds: ["legislative-leaders"] },
-  { key: "heads", kinds: ["meet-department-head"] },
   { key: "colleagues", kinds: ["talk-to-colleague"] },
   { key: "interview", kinds: ["interview"] },
   { key: "ribbon", kinds: ["cut-ribbon"] },
@@ -644,19 +643,11 @@ function doneLately(core: CoreState, personId: string) {
     ...oneForEachTalk(officeActsOf(coreAPI(core), personId), true)
       .filter((act) => act.date >= since)
       .map((act) =>
-        act.kind === "meet-department-head"
-          ? { ...act, withName: headName(core, act.recordId) }
-          : act.kind === "committee" || act.kind === "interim-committee"
-            ? { ...act, heading: committeeHeading(act.recordId) }
-            : act,
+        act.kind === "committee" || act.kind === "interim-committee"
+          ? { ...act, heading: committeeHeading(act.recordId) }
+          : act,
       ),
   ].sort((a, b) => b.date.localeCompare(a.date));
-}
-
-/** A department head's name for a meeting row, or "" when the record holds no name for them (the row then says "a department head"). */
-function headName(core: CoreState, personId: string): string {
-  const name = personName(core, personId);
-  return name === personId ? "" : name;
 }
 
 /** The most candidates the office screen lists for the player's staff. Engineering value (a screen's page). */

@@ -34,7 +34,6 @@ const NOT_BOOKED = new Set(["vote", "sign", "veto", "item-veto", "speak"]);
 const DUTY_ACTS: ReadonlySet<string> = new Set(DUTY_ORDER);
 // A duty with one person or thing: the calendar named that one, and no other.
 const WITH = new Set([
-  "meet-department-head",
   "talk-to-colleague",
   "cut-ribbon",
   "name-department-head",
@@ -99,8 +98,7 @@ const weighedAndLeft = (
 
 // A public works director moved away overnight, the job opened, and the county
 // board member had filled it before any calendar showed it (Beacon Square,
-// Florida, draw 1a64b46f92389c15). A death on the eve of a head's meeting does
-// that, and leaves the meeting's day free for the next one to slide onto.
+// Florida, draw 1a64b46f92389c15). A death the evening before a duty's day does that.
 describe("a department head gone overnight", () => {
   it(`never brings a duty on a day the calendar had not shown it (draw ${seed})`, () => {
     const passed: string[] = [];
@@ -114,25 +112,24 @@ describe("a department head gone overnight", () => {
           mornings.set(date, items);
       };
       const alive = () => !!core.people.get(personId as never)?.alive;
-      /** The head they meet tomorrow, whose job is theirs to fill. */
-      const met = () => {
-        const next = dutiesAhead(api, officeHost, personId)[0];
-        return next?.kind === "meet-department-head" &&
-          next.date === addDaysText(core.date, 1) &&
-          appointmentsIn(api, lawChain(api).townPlaceId).some(
-            (row) =>
-              row.holderId === next.targetId && row.appointedBy === personId,
-          )
-          ? next
+      /** A head whose job is theirs to fill, the evening before a duty of the office. */
+      const onTheEve = () =>
+        dutiesAhead(api, officeHost, personId)[0]?.date ===
+        addDaysText(core.date, 1)
+          ? appointmentsIn(api, lawChain(api).townPlaceId).find(
+              (row) =>
+                row.appointedBy === personId &&
+                core.people.get(row.holderId as never)?.alive,
+            )
           : undefined;
-      };
-      for (let days = 0; days < 25 && alive() && !met(); days += 1) more(1);
-      const next = alive() ? met() : undefined;
-      if (!next) {
+      for (let days = 0; days < 25 && alive() && !onTheEve(); days += 1)
+        more(1);
+      const gone = alive() ? onTheEve() : undefined;
+      if (!gone) {
         passed.push(where);
         continue;
       }
-      const head = core.people.get(next.targetId as never) as PersonState;
+      const head = core.people.get(gone.holderId as never) as PersonState;
       head.alive = false;
       head.diedOn = makeIsoDate(core.date);
       if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
@@ -147,18 +144,14 @@ describe("a department head gone overnight", () => {
       );
       onAnEarlierCalendar(mornings, acts, where);
       expect(
-        acts
-          .filter((act) => act.date === next.date)
-          .map((act) => act.kind + act.recordId),
-        `${where}: ${next.date}, whose meeting fell through`,
-      ).toEqual([]);
-      expect(
         acts.map((act) => act.kind),
         where,
       ).toContain("name-department-head");
       return;
     }
-    throw new Error(`No mayor met a head they name: ${passed.join("; ")}`);
+    throw new Error(
+      `No mayor had a head they name and a duty the next day: ${passed.join("; ")}`,
+    );
   }, 240_000);
 });
 

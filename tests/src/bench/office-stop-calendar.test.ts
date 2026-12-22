@@ -45,7 +45,6 @@ describe(`meetings switch with an empty calendar (${PLACE.name}, seed ${PLACE.se
       { key: "meetings", on: true },
       { key: "town-hall", on: true },
       { key: "cases", on: true },
-      { key: "heads", on: false },
       { key: "colleagues", on: false },
       { key: "interview", on: false },
       { key: "ribbon", on: false },

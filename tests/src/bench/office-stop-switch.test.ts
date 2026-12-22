@@ -20,7 +20,6 @@ import { buildBenchWorld } from "../../../src/bench/world";
 const COUNCIL_DUTIES = [
   { key: "town-hall", on: true },
   { key: "cases", on: true },
-  { key: "heads", on: false },
   { key: "colleagues", on: false },
   { key: "interview", on: false },
   { key: "ribbon", on: false },

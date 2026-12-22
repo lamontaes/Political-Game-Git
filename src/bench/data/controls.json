@@ -637,13 +637,6 @@
     "nextMeeting": "next meeting",
     "ownChoice": "Decided for me",
     "adjourned": "Cast when you adjourned",
-    "meet": {
-      "half": "half an hour",
-      "one": "an hour",
-      "many": "{hours} hours",
-      "withName": "{duration} with {name}",
-      "withoutName": "{duration} with a department head"
-    },
     "votes": {
       "yes": "Yes",
       "no": "No",
@@ -706,7 +699,6 @@
       "committee": "Committees",
       "caucus": "Caucuses",
       "leaders": "Legislative leaders",
-      "heads": "Department heads",
       "colleagues": "Colleagues",
       "interview": "Interviews",
       "ribbon": "Ribbon cuttings"
@@ -844,8 +836,6 @@
       "interview": "interview with {outlet} given",
       "interview:declined": "{outlet} turned down an interview",
       "interview:passed": "interview let go by",
-      "meet-department-head": "met with {name}",
-      "meet-department-head:passed": "meeting with {name} let go by",
       "talk-to-colleague": "talked with {name}",
       "talk-to-colleague:passed": "talk with {name} let go by",
       "cut-ribbon": "ribbon cut",
@@ -895,7 +885,6 @@
       "office-hours-with": "office hours with {names}",
       "town-hall": "town hall in {place}",
       "interview": "ask {outlet} for an interview",
-      "meet-department-head": "meeting with {name}, {title}",
       "talk-to-colleague": "talk with {name} about {bill}",
       "cut-ribbon": "ribbon cutting for {work}",
       "name-department-head": "fill the job of {title}",
@@ -1744,10 +1733,6 @@
         "pass": "pass"
       },
       "legislative-leaders": {
-        "issue": "meet",
-        "pass": "pass"
-      },
-      "meet-department-head": {
         "issue": "meet",
         "pass": "pass"
       },

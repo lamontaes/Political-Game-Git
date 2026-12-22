@@ -69,13 +69,7 @@ describe("a town act's detail key reads as words", () => {
         );
   });
 
-  it("a department-head meeting's hour count and a state act keep their own words", () => {
-    expect(actValue({ kind: "meet-department-head", detail: "0" }, words)).toBe(
-      "0",
-    );
-    expect(actValue({ kind: "meet-department-head", detail: "2" }, words)).toBe(
-      "2",
-    );
+  it("a vote and an interview keep their own words", () => {
     expect(actValue({ kind: "vote", detail: "abstain" }, words)).toBe(
       "Abstained",
     );
@@ -170,8 +164,8 @@ describe("a council member's acts at places drawn from all 56", () => {
             ? ((words.absent as Record<string, string>)[act.detail] ?? "")
             : actValue(act, words);
         expect(said, note).not.toBe("");
-        // A department-head meeting's count and an interview or address keep their own text.
-        if (!["meet-department-head", "interview"].includes(act.kind))
+        // An interview or address keeps its own text.
+        if (act.kind !== "interview")
           expect(said, note).not.toMatch(/[:{}]|undefined/);
         seen.add(`${act.kind}:${act.detail}`);
       }

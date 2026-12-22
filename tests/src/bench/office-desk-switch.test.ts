@@ -134,7 +134,6 @@ it(`the desk switch: ${PLACE.name}, seed ${PLACE.seed}`, () => {
     "posts",
     "town-hall",
     "cases",
-    "heads",
     "colleagues",
     "interview",
     "ribbon",

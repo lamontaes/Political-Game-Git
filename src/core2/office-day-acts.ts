@@ -1,9 +1,9 @@
 /**
  * Acts of office in the day's choices (office play, OFFICE-LOCAL): office
- * hours with the office's casework, a town hall, an interview and a meeting
- * with a department head. They are offered to the officeholder the player
- * controls, take the hours their row names, and run through the engines
- * that own each act (constituent cases, meetings, the press, relationships).
+ * hours with the office's casework, a town hall and an interview. They are
+ * offered to the officeholder the player controls, take the hours their row
+ * names, and run through the engines that own each act (constituent cases,
+ * meetings, the press).
  *
  * Doing or simulating: the player may prepare what they will say or decide
  * (`prepareAct`); whatever they leave is the character's own, by the same
@@ -82,7 +82,6 @@ export const OFFICE_DUTY = "office-duty";
  * children at home put the dependents need on them.
  */
 export const OFFICE_DUTY_NEED = "duty";
-const DEPARTMENT_HEAD = "department-head";
 const TOWN_POST = "town-post";
 const COLLEAGUE = "colleague";
 const PUBLIC_PROJECT = "public-project";
@@ -123,12 +122,6 @@ export const OFFICE_ACTS: readonly ActionDefinition[] = [
   ]),
   act("town-hall", "townHallActHours", ["speak-out", "engage", "take-risk"]),
   act("interview", "interviewActHours", ["speak-out", "take-risk"]),
-  act(
-    "meet-department-head",
-    "meetHeadActHours",
-    ["cooperate", "engage"],
-    DEPARTMENT_HEAD,
-  ),
   act("state-of-the-city", "stateOfCityActHours", [
     "speak-out",
     "engage",
@@ -209,14 +202,6 @@ const LOCAL_PARAMETERS = {
     estimatedFrom: "Checked against a played year's recorded acts.",
     spread: [14, 45],
   },
-  meetHeadIntervalDays: {
-    value: 45,
-    tag: "TUNABLE",
-    citation:
-      "Unverified estimate (builder, Nov 14, 2026): days over which a meeting with a department head comes fully due again. No published count was fetched or found; it stands only on the played-year check at three drawn places.",
-    estimatedFrom: "Checked against a played year's recorded acts.",
-    spread: [14, 90],
-  },
   interviewIntervalDays: {
     value: 91,
     tag: "TUNABLE",
@@ -289,12 +274,6 @@ const LOCAL_PARAMETERS = {
     "An appointing official's choice of a department head: interviewing and checking the leading candidates takes about an hour for the final choice.",
     "Typical final interview and decision for a local department head.",
     [0.5, 3],
-  ),
-  meetHeadActHours: HOURS(
-    1,
-    "A standing meeting between an elected official and a department head: about an hour.",
-    "Typical one-on-one briefing length.",
-    [0.5, 2],
   ),
 } as unknown as CoreData["parameters"];
 
@@ -420,9 +399,8 @@ export interface Prepared {
 }
 
 /**
- * The scheduled acts the seat's duty is made of. Meetings are with each head
- * in turn, offered when that head's meeting has come due, and an interview
- * waits on the paper, so neither is read as a standing duty of the seat.
+ * The scheduled acts the seat's duty is made of. An interview waits on the
+ * paper, so it is not read as a standing duty of the seat.
  */
 const DUTY_KINDS: readonly string[] = ["office-hours", "town-hall"];
 
@@ -432,10 +410,9 @@ function dueOf(
   api: CoreAPI,
   personId: string,
   kind: string,
-  targetId?: string,
 ): number {
   const interval = dutyInterval(api, kind);
-  const last = host.lastGiven(api, personId, kind, targetId);
+  const last = host.lastGiven(api, personId, kind);
   return !interval || !last
     ? 1
     : Math.min(1, daysBetweenText(last, api.state.date) / interval);
@@ -457,13 +434,7 @@ export function officeActReasons(host: OfficeActHost) {
       binding: { readonly arguments?: Readonly<Record<string, string>> },
     ) => {
       const kind = binding.arguments?.act ?? "";
-      const due = dueOf(
-        host,
-        api,
-        actor.id,
-        kind,
-        kind === "meet-department-head" ? offer.targetId : undefined,
-      );
+      const due = dueOf(host, api, actor.id, kind);
       return { value: due, sourceIds: [actor.id] };
     },
   };
@@ -493,7 +464,6 @@ export function officeActProviders(host: OfficeActHost) {
       : [];
   return {
     [OFFICE_DUTY]: offers,
-    [DEPARTMENT_HEAD]: offers,
     [TOWN_POST]: offers,
     // Each finished public work of the town's governments whose ribbon is still open.
     [PUBLIC_PROJECT]: offers,
@@ -942,27 +912,6 @@ function nameDepartmentHeadAct(host: OfficeActHost) {
   };
 }
 
-/** An hour with a department head: they come to know each other. */
-function meetDepartmentHeadAct(host: OfficeActHost) {
-  return (api: CoreAPI, actorId: string, offer: ActOffer) => {
-    const hours = api.parameter("meetHeadActHours");
-    api.relationship(actorId, offer.targetId, "contact", hours);
-    host.keep(api, {
-      personId: actorId,
-      kind: "meet-department-head",
-      how: host.prepared(api, actorId, "meet-department-head")
-        ? "did"
-        : "own-choice",
-      recordId: offer.targetId,
-      position: null,
-      // The hours as a number: the office screen words them with the plural
-      // by count and names the department head from the record id.
-      detail: String(hours),
-    });
-    host.clearPrepared(api, actorId, "meet-department-head");
-  };
-}
-
 export function officeActHandlers(host: OfficeActHost) {
   return {
     "office-hours": officeHoursAct(host),
@@ -973,7 +922,6 @@ export function officeActHandlers(host: OfficeActHost) {
     "propose-budget": proposeBudgetAct(host),
     "cut-ribbon": cutRibbonAct(host),
     "name-department-head": nameDepartmentHeadAct(host),
-    "meet-department-head": meetDepartmentHeadAct(host),
   };
 }
 

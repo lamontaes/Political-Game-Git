@@ -180,7 +180,7 @@ export interface MeetingRow {
 export interface OfficeActRow {
   readonly id: string;
   readonly personId: string;
-  /** vote, sign, veto, case, town-hall, interview, meet-department-head, name-department-head. */
+  /** vote, sign, veto, case, town-hall, interview, name-department-head. */
   readonly kind: string;
   /** absent: the player was not at the vote (detail "stop-off", or "district" for a member of Congress at home). */
   readonly how: "did" | "own-choice" | "adjourned" | "absent";
@@ -375,7 +375,6 @@ export const OFFICE_DAY_MODULE: CoreModule = {
     { kind: "office-hours", byDefault: true },
     { kind: "cut-ribbon", byDefault: false },
     { kind: "interview", byDefault: false },
-    { kind: "meet-department-head", byDefault: false },
     { kind: "talk-to-colleague", byDefault: false },
   ],
   // A plain field, not a getter: the finance engine's read check walks the
