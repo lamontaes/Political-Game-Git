@@ -96,6 +96,6 @@ describe.each(ROLES)("a %s's month", (role) => {
     for (const items of mornings.values())
       for (const item of items)
         if (item.kind === "duty")
-          expect(item.line, where).not.toMatch(/[_{}]|\w:\w|\d{4}-\d{2}/);
+          expect(item.line, where).not.toMatch(/[_{}/]|\w:\w|\d{4}-\d{2}/);
   }, 240_000);
 });

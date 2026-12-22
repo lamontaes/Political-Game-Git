@@ -2,7 +2,12 @@
 import { describe, expect, it } from "vitest";
 import controls from "../../../src/bench/data/controls.json";
 import { policyNames } from "../../../src/bench/words";
-import { orderQuestionOf } from "../../../src/core2/modules/executive";
+import { lineName } from "../../../src/bench/budget";
+import {
+  GOVERNOR_ORDERS,
+  orderQuestionOf,
+} from "../../../src/core2/modules/executive";
+import projects from "../../../src/core2/data/projects/parameters.json";
 import { CABINET_POSTS } from "../../../src/core2/office-day-federal-president";
 import { cabinetTitle } from "../../../src/core2/modules/office-day";
 import committees from "../../../src/core2/data/legislature/committees.json";
@@ -19,16 +24,23 @@ describe("the words of the coming duties", () => {
     );
   });
   it("name every order a governor can issue", () => {
-    const orders = [
-      ...new Set(
-        JSON.stringify(powers).match(
-          /restore-voting-after-sentence|public-employee-collective-bargaining-recognition/g,
-        ),
-      ),
-    ];
-    expect(orders.length).toBeGreaterThan(0);
-    for (const order of orders)
+    expect(GOVERNOR_ORDERS.length).toBeGreaterThan(0);
+    for (const order of GOVERNOR_ORDERS)
       expect(policyNames()[orderQuestionOf(order)!], order).toBeTruthy();
+  });
+  it("name every budget line a ribbon can be cut for", () => {
+    expect(projects.lines.length).toBeGreaterThan(0);
+    for (const line of projects.lines)
+      expect(lineName(line), line).toBeTruthy();
+  });
+  it("give every state post one name", () => {
+    const posts = Object.values(powers.places).flatMap(
+      (place) =>
+        (place as { cabinet?: { positions?: { title: string }[] } }).cabinet
+          ?.positions ?? [],
+    );
+    expect(posts.length).toBeGreaterThan(0);
+    for (const { title } of posts) expect(title).not.toContain("/");
   });
   it("name every cabinet post", () => {
     expect(CABINET_POSTS.length).toBeGreaterThan(0);

@@ -5,6 +5,9 @@
  * The words are the labels in controls.json; nothing here is stored.
  */
 import { spokenDesignation } from "../english/bill-names";
+import { officeInSentence } from "../core2/person-work";
+import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
+import { townNameOf } from "../core2/place-lookup";
 import { capitalized, dateWords } from "../english/plain-words.mjs";
 import {
   appointmentsIn,
@@ -23,7 +26,7 @@ import {
   cabinetOf,
   cabinetTitle,
   deskWaiting,
-  dutiesAhead,
+  dutyPlan,
   federalDaysAhead,
   firstOpenDay,
   interviewOutlet,
@@ -37,6 +40,7 @@ import {
   type Duty,
   type DutyKind,
   type FederalDuty,
+  type NoDay,
   type StateDayEntry,
 } from "../core2/modules/office-day";
 import { officeById } from "../core2/modules/offices";
@@ -70,7 +74,6 @@ type LineKey =
   | "office-hours-with"
   | "desk"
   | StateDayEntry["kind"]
-  | "legislative-leaders-unnamed"
   | FederalDuty["kind"]
   | "nominations";
 const LINES: Readonly<Record<LineKey, string>> = controls.officeDuties.lines;
@@ -101,6 +104,15 @@ const namesSaid = (names: readonly string[]): string =>
       : names,
   );
 
+/** An open post's title as a sentence says it. */
+const titleOf = (
+  posts: readonly { readonly key: string; readonly title: string }[],
+  key: string,
+): string | undefined => {
+  const post = posts.find((row) => row.key === key);
+  return post && officeInSentence(post.title);
+};
+
 /** What a local duty is, in the words of the record it comes from. */
 export function dutyLine(core: CoreState, duty: Duty): string {
   const api = coreAPI(core);
@@ -117,7 +129,7 @@ export function dutyLine(core: CoreState, duty: Duty): string {
         : say(kind);
     }
     case "town-hall":
-      return say(kind, { place: townName(core) });
+      return say(kind, { place: townNameOf(core) });
     case "interview": {
       const outlet = interviewOutlet(api, personId);
       const name =
@@ -136,20 +148,14 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       );
       return say(kind, {
         name: personName(core, targetId),
-        title: head?.title.toLowerCase(),
+        title: head && officeInSentence(head.title),
       });
     }
-    case "talk-to-colleague": {
-      const bill = pendingBillsOf(api, personId).find((row) =>
-        members(api, row.bodyOfficeId).some(
-          (term) => memberKey(term) === targetId,
-        ),
-      );
+    case "talk-to-colleague":
       return say(kind, {
         name: personName(core, targetId),
-        bill: bill && spokenDesignation(bill.number, bill.form.kind),
+        bill: billWith(core, duty),
       });
-    }
     case "cut-ribbon": {
       const project = ribbonsToCut(api).find((row) => row.id === targetId);
       return say(kind, {
@@ -158,15 +164,13 @@ export function dutyLine(core: CoreState, duty: Duty): string {
     }
     case "name-department-head":
       return say(kind, {
-        title: postsToFill(api, personId)
-          .find((post) => post.key === targetId)
-          ?.title.toLowerCase(),
+        title: titleOf(postsToFill(api, personId), targetId),
       });
     case "state-of-the-city": {
       const office = officeById(api, targetId);
       return say(kind, {
         place:
-          office?.level === "county" ? office.governmentName : townName(core),
+          office?.level === "county" ? office.governmentName : townNameOf(core),
       });
     }
     case "propose-budget": {
@@ -178,9 +182,47 @@ export function dutyLine(core: CoreState, duty: Duty): string {
   }
 }
 
-/** The town's own name, without its state. */
-const townName = (core: CoreState): string =>
-  String(core.placeMetadata.placeName).split(",")[0]!;
+/**
+ * The duties that find no day, each told with why. The colleagues a full week
+ * leaves out of one bill's talks are one line.
+ */
+function noDayItems(core: CoreState, rows: readonly NoDay[]): DutyItem[] {
+  const told = (row: NoDay, line: string, series: string): DutyItem => ({
+    date: row.date,
+    line: `${line}: ${controls.officeDuties.noDay[row.kind === "state-of-the-city" && row.why === "late" ? "season" : row.why]}`,
+    recordId: `no-day:${row.id}`,
+    series: `no-day:${series}`,
+  });
+  const talks = new Map<
+    string,
+    { row: NoDay; names: string[]; bill: string }
+  >();
+  const out: DutyItem[] = [];
+  for (const row of rows) {
+    if (row.kind !== "talk-to-colleague") {
+      out.push(told(row, dutyLine(core, row), row.id));
+      continue;
+    }
+    const bill = billWith(core, row);
+    const key = `${row.why}:${bill}`;
+    const talk = talks.get(key) ?? { row, names: [], bill };
+    talk.names.push(personName(core, row.targetId));
+    talks.set(key, talk);
+  }
+  for (const [key, { row, names, bill }] of talks)
+    out.push(told(row, say(row.kind, { name: namesSaid(names), bill }), key));
+  return out;
+}
+
+/** The holder's bill a colleague votes on, as a clerk reads its number. */
+function billWith(core: CoreState, { personId, targetId }: Duty): string {
+  const api = coreAPI(core);
+  const bill = pendingBillsOf(api, personId).find((row) =>
+    members(api, row.bodyOfficeId).some((term) => memberKey(term) === targetId),
+  );
+  if (!bill) throw new Error(`No bill to talk to ${targetId} about`);
+  return spokenDesignation(bill.number, bill.form.kind);
+}
 
 /** A state officeholder's entry, in the words of the record it comes from. */
 function stateLine(
@@ -204,9 +246,7 @@ function stateLine(
       return say(entry.kind, { party: partyName(office.party) ?? undefined });
     case "appointment":
       return say(entry.kind, {
-        title: statePostsToFill(api, personId)
-          .find((post) => post.key === entry.subject)
-          ?.title.toLowerCase(),
+        title: titleOf(statePostsToFill(api, personId), entry.subject),
       });
     case "executive-order":
       return say(entry.kind, {
@@ -214,11 +254,11 @@ function stateLine(
       });
     case "legislative-leaders": {
       const leaders = legislativeLeaders(api, office.stateKey);
-      return leaders.length
-        ? say("legislative-leaders", {
-            names: namesSaid(leaders.map((id) => personName(core, id))),
-          })
-        : say("legislative-leaders-unnamed");
+      return say(entry.kind, {
+        names: leaders.length
+          ? namesSaid(leaders.map((id) => personName(core, id)))
+          : undefined,
+      });
     }
     case "clemency": {
       const petitioner = petitionerOf(api, office.stateKey, entry.subject);
@@ -232,9 +272,9 @@ function stateLine(
 }
 
 /**
- * Every coming duty of the offices the person holds, through a date, each on
- * its day: the local acts, the bills on the desk by their last day, and the
- * state or federal days.
+ * Every coming duty of the offices the person being played holds, through a
+ * date, each on its day: the local acts, the bills on the desk by their last
+ * day, and the state or federal days. Nobody else's: the plan is the player's.
  */
 export function officeDutyItems(
   core: CoreState,
@@ -243,16 +283,21 @@ export function officeDutyItems(
 ): DutyItem[] {
   if (!core.modules.has(OFFICE_DAY_MODULE_ID)) return [];
   const api = coreAPI(core);
+  // Before the first day is played nobody is controlled yet, and the asker is the one about to be.
+  const played = snapshotExplicitControlV1(core).personId ?? personId;
+  if (played !== personId) return [];
   if (!officeHost.officesOf(api, personId).length) return [];
   const from = firstOpenDay(api, personId);
-  const out: DutyItem[] = dutiesAhead(api, officeHost, personId)
-    .filter((duty) => duty.date <= through)
-    .map((duty) => ({
+  const plan = dutyPlan(api, officeHost, personId);
+  const out: DutyItem[] = [
+    ...plan.booked.map((duty) => ({
       date: duty.date,
       line: dutyLine(core, duty),
       recordId: duty.id,
       series: duty.id,
-    }));
+    })),
+    ...noDayItems(core, plan.noDay),
+  ].filter((duty) => duty.date <= through);
   for (const bill of deskWaiting(api) as (BillRow & { signBy?: string })[])
     if (bill.signBy && bill.signBy >= core.date && bill.signBy <= through)
       out.push({

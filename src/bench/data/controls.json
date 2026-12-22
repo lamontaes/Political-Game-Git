@@ -827,6 +827,12 @@
   },
   "officeDuties": {
     "namesMore": "{n} more",
+    "noDay": {
+      "work": "no day for it, your job fills the week",
+      "late": "no day for it, the hearing is too close",
+      "season": "no day for it before the season ends",
+      "full": "no day for it this week, your days are full"
+    },
     "lines": {
       "office-hours": "office hours",
       "office-hours-with": "office hours with {names}",
@@ -849,7 +855,6 @@
       "appointment": "fill the job of {title}",
       "budget-proposal": "send the state budget to the legislature",
       "legislative-leaders": "meeting with {names}, leaders of the legislature",
-      "legislative-leaders-unnamed": "meeting with the leaders of the legislature",
       "clemency": "clemency request from {name}",
       "chamber-session": "{body} session",
       "daily-brief": "daily briefing",

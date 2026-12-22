@@ -246,6 +246,14 @@ const LOCAL_PARAMETERS = {
     estimatedFrom: "The season most annual addresses fall in.",
     spread: [2, 6],
   },
+  stateOfCityFirstDay: {
+    value: 15,
+    tag: "ESTIMATED",
+    citation:
+      "The day of the month a mayor or county executive gives a first yearly address, in the season's middle month (stateOfCityLastMonth): published addresses fall on every part of the month, so the month's middle is taken. From then on the day of their last address is their custom.",
+    estimatedFrom: "The middle of the season's middle month.",
+    spread: [1, 28],
+  },
   proposeBudgetActHours: HOURS(
     2,
     "A mayor or county executive sending the budget to the council or board: the signing and transmittal take about two hours once the departments' requests are in.",

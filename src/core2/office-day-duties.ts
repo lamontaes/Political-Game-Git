@@ -55,6 +55,20 @@ export interface Duty {
   readonly date: string;
 }
 
+/** Why a duty that has come due has no day: the holder's own job leaves none, its last day comes first, or the other duties take the week. */
+export type NoDayReason = "work" | "late" | "full";
+
+/** A duty that has come due and finds no day, with the day it had to be on. */
+export interface NoDay extends Duty {
+  readonly why: NoDayReason;
+}
+
+/** The coming duties: those with a day, and those that find none. */
+export interface DutyPlan {
+  readonly booked: readonly Duty[];
+  readonly noDay: readonly NoDay[];
+}
+
 interface Due {
   readonly kind: DutyKind;
   readonly targetId: string;
@@ -149,8 +163,8 @@ const localExecutiveKind = (
 
 /**
  * When a mayor or county executive next gives the yearly address: the day of
- * the year they last gave it, inside its season, or the season's middle for
- * one who has not given one. Null for any other office.
+ * the year they last gave it, inside its season, or the day in the season's
+ * middle month (`stateOfCityFirstDay`) for one who has not given one. Null for any other office.
  */
 export function addressSeason(
   api: CoreAPI,
@@ -164,7 +178,7 @@ export function addressSeason(
   const last = host.lastGiven(api, personId, "state-of-the-city");
   const custom = last
     ? last.slice(5).replace("02-29", "02-28")
-    : `${two(Math.ceil(season / 2))}-15`;
+    : `${two(Math.ceil(season / 2))}-${two(api.parameter("stateOfCityFirstDay"))}`;
   const firstYear = Number(from.slice(0, 4));
   for (const year of [firstYear, firstYear + 1]) {
     const by = addDays(makeIsoDate(`${year}-${two(season + 1)}-01`), -1);
@@ -324,7 +338,11 @@ function colleaguesToSee(
       )
         out.add(key);
     }
-  return [...out].sort();
+  // Someone a deal is set for comes first: the week may not hold them all.
+  return [...out].sort(
+    (a, b) =>
+      Number(!!deals[b]) - Number(!!deals[a]) || (a < b ? -1 : a > b ? 1 : 0),
+  );
 }
 
 /**
@@ -365,15 +383,17 @@ function roomAfterWork(
  * The holder's coming local duties in date order, from the first day their
  * clock has open (`from`): each the next of its kind, on its day or the next
  * free working day, one a day. Talks with colleagues about a bill take the
- * days of the coming week the rest leave free.
+ * days of the coming week the rest leave free. One that finds no day is kept
+ * with the reason, for the calendar to tell the player.
  */
-export function dutiesAhead(
+export function dutyPlan(
   api: CoreAPI,
   host: OfficeActHost,
   personId: string,
   from: string = firstOpenDay(api, personId),
-): readonly Duty[] {
-  if (host.officesOf(api, personId).length === 0) return [];
+): DutyPlan {
+  if (host.officesOf(api, personId).length === 0)
+    return { booked: [], noDay: [] };
   // A day that already held one of them holds no second.
   const start = DUTY_ORDER.some(
     (kind) => host.lastGiven(api, personId, kind) === from,
@@ -381,30 +401,43 @@ export function dutiesAhead(
     ? day(from, 1)
     : from;
   const out: Duty[] = [];
+  const noDay: NoDay[] = [];
   const taken = new Set<string>();
   const daysPerWeek = api.parameter("daysPerWeek");
   const roomOn = roomAfterWork(api, personId);
-  const book = (row: Due, first: string, last?: string): void => {
-    // A weekday their own job leaves time on; in a week whose weekdays it
-    // fills to the end, a day off. A week with no time at all promises no day.
-    let date: string | undefined;
-    for (let week = first; date === undefined; week = day(week, daysPerWeek)) {
-      const open = Array.from({ length: daysPerWeek }, (_, at) =>
-        day(week, at),
-      ).filter((on) => roomOn(on, row.kind));
-      if (!open.length) return;
-      const weekdays = open.filter(workingDay);
-      date = (weekdays.length ? weekdays : open).find((on) => !taken.has(on));
-    }
-    if (last !== undefined && date > last) return;
-    taken.add(date);
-    out.push({
+  const book = (
+    row: Due,
+    first: string,
+    last: string | undefined,
+    past: NoDayReason,
+  ): void => {
+    const duty = (date: string): Duty => ({
       id: `duty:${personId}:${row.kind}:${row.targetId}`,
       personId,
       kind: row.kind,
       targetId: row.targetId,
       date,
     });
+    // A weekday their own job leaves time on; in a week whose weekdays it
+    // fills to the end, a day off. A week with no time at all has no day.
+    let date: string | undefined;
+    for (let week = first; date === undefined; week = day(week, daysPerWeek)) {
+      const open = Array.from({ length: daysPerWeek }, (_, at) =>
+        day(week, at),
+      ).filter((on) => roomOn(on, row.kind));
+      if (!open.length) {
+        noDay.push({ ...duty(first), why: "work" });
+        return;
+      }
+      const weekdays = open.filter(workingDay);
+      date = (weekdays.length ? weekdays : open).find((on) => !taken.has(on));
+    }
+    if (last !== undefined && date > last) {
+      noDay.push({ ...duty(last), why: past });
+      return;
+    }
+    taken.add(date);
+    out.push(duty(date));
   };
   const passed = new Map(
     host
@@ -426,14 +459,24 @@ export function dutiesAhead(
         DUTY_ORDER.indexOf(a.kind) - DUTY_ORDER.indexOf(b.kind) ||
         a.targetId.localeCompare(b.targetId),
     );
-  for (const row of rows) book(row, row.due > start ? row.due : start, row.by);
+  for (const row of rows)
+    book(row, row.due > start ? row.due : start, row.by, "late");
   const week = day(start, daysPerWeek - 1);
   for (const targetId of colleaguesToSee(api, host, personId)) {
     const row: Due = { kind: "talk-to-colleague", targetId, due: start };
-    book(row, dueOn(row), week);
+    // One let go by this week is due next week, and has no day to miss before.
+    if (dueOn(row) <= week) book(row, dueOn(row), week, "full");
   }
-  return out.sort((a, b) => a.date.localeCompare(b.date));
+  return { booked: out.sort((a, b) => a.date.localeCompare(b.date)), noDay };
 }
+
+/** The coming duties that have a day (`dutyPlan`). */
+export const dutiesAhead = (
+  api: CoreAPI,
+  host: OfficeActHost,
+  personId: string,
+  from?: string,
+): readonly Duty[] => dutyPlan(api, host, personId, from).booked;
 
 /** The holder's local duties on the day they are living. */
 export function dutiesToday(
