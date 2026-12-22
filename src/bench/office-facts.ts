@@ -47,18 +47,25 @@ import { employerName } from "./card";
 import { billPaper, personName } from "./legislature";
 import { faceOf, scenePlace } from "./scene";
 
+/** The error for a fact the records should hold: what is missing, and on which record. */
+const missing = (what: string, record: string) =>
+  new Error(`Missing from the record: ${what}, on ${record}`);
+
 /** A fact the records should hold: the value, or an error naming what is missing. */
-function onRecord<T>(value: T | null | undefined, what: string): T {
+function onRecord<T>(
+  value: T | null | undefined,
+  what: string,
+  record: string,
+): T {
   if (value === null || value === undefined || value === "")
-    throw new Error(`Missing from the record: ${what}`);
+    throw missing(what, record);
   return value;
 }
 
 /** Someone by their id and name. */
 const who = (core: CoreState, id: string) => {
   const name = personName(core, id);
-  if (name === id)
-    throw new Error(`Missing from the record: the name of ${id}`);
+  if (name === id) throw missing("a name", id);
   return { personId: id, name };
 };
 
@@ -66,8 +73,7 @@ const who = (core: CoreState, id: string) => {
 function billFacts(core: CoreState, bill: BillRow) {
   const { title, spoken } = billPaper(core, bill.id);
   // A bill nothing is known of but its number has only that for a title.
-  if (title === spoken)
-    throw new Error(`Missing from the record: what ${bill.id} does`);
+  if (title === spoken) throw missing("what a bill does", bill.id);
   return {
     billId: bill.id,
     number: spoken,
@@ -89,7 +95,7 @@ function promisedOn(core: CoreState, api: CoreAPI, me: string, bill: BillRow) {
     )
     .map((row) => ({
       to: who(core, row.otherId),
-      side: onRecord(row.side, `the side promised in ${row.id}`),
+      side: onRecord(row.side, "the side promised", row.id),
       since: row.since,
     }));
 }
@@ -105,10 +111,7 @@ function toSign(core: CoreState, api: CoreAPI, me: string) {
           vote: row.vote,
         })),
     );
-    if (!votes.length)
-      throw new Error(
-        `Missing from the record: the vote that passed ${bill.id}`,
-      );
+    if (!votes.length) throw missing("the vote that passed a bill", bill.id);
     return {
       kind: "bill-to-sign" as const,
       ...billFacts(core, bill),
@@ -116,7 +119,8 @@ function toSign(core: CoreState, api: CoreAPI, me: string) {
       promised: promisedOn(core, api, me, bill),
       lastDay: onRecord(
         (bill as BillRow & { signBy?: string }).signBy,
-        `the last day to sign ${bill.id}`,
+        "the last day to sign",
+        bill.id,
       ),
     };
   });
@@ -124,8 +128,7 @@ function toSign(core: CoreState, api: CoreAPI, me: string) {
 
 /** The number behind a problem someone brings. */
 function numberBehind(core: CoreState, row: ResidentCase) {
-  const kept = (key: string) =>
-    onRecord(row.facts[key], `${key} on ${row.id} (${row.problem})`);
+  const kept = (key: string) => onRecord(row.facts[key], key, row.id);
   switch (row.problem) {
     case "looking-for-work":
       return { monthsOfSavings: Number(kept("cushionMonths")) };
@@ -159,7 +162,7 @@ function officeHours(core: CoreState, api: CoreAPI, me: string) {
       {
         caseId: row.id,
         ...who(core, person.id),
-        face: onRecord(faceOf(core, person.id, place), `${person.id}'s face`),
+        face: onRecord(faceOf(core, person.id, place), "a face", person.id),
         problem: row.problem,
         ...numberBehind(core, row),
         answerBy: row.respondBy,
@@ -172,11 +175,11 @@ function officeHours(core: CoreState, api: CoreAPI, me: string) {
 /** The job someone holds now and who it is with; "none" for someone who holds none. */
 function workOf(core: CoreState, personId: string) {
   const person = core.people.get(personId);
-  if (!person) throw new Error(`Missing from the record: ${personId}`);
+  if (!person) throw missing("the person", personId);
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
   if (job && job.endsAt === undefined)
     return {
-      title: onRecord(job.title, `the title of ${job.id}`),
+      title: onRecord(job.title, "the title of a job", job.id),
       // Work paid from outside the town names no employer.
       employer:
         employerName(core, job.organizationId) ?? ("out of town" as const),
@@ -188,7 +191,11 @@ function workOf(core: CoreState, personId: string) {
   if (office)
     return {
       title: office.title,
-      employer: onRecord(office.governmentName, `whose ${office.officeId} is`),
+      employer: onRecord(
+        office.governmentName,
+        "whose office it is",
+        office.officeId,
+      ),
     };
   const post = appointmentHeld(api, personId);
   if (post)
@@ -198,7 +205,8 @@ function workOf(core: CoreState, personId: string) {
         governments(api).find((row) =>
           [row.id, row.jurisdictionId].includes(post.government),
         )?.name,
-        `whose ${post.id} is`,
+        "whose post it is",
+        post.id,
       ),
     };
   const press = pressPostOf(api, personId);
@@ -247,7 +255,7 @@ function plea(core: CoreState, api: CoreAPI, entry: StateDayEntry) {
     entryId: entry.id,
     ...who(core, custody.personId),
     crimes: trial.crimeIds.map((id) => {
-      const crime = onRecord(crimeRecord(api, id), `the crime ${id}`);
+      const crime = onRecord(crimeRecord(api, id), "the crime", id);
       return {
         crime: crime.kind,
         date: crime.date,
@@ -321,7 +329,7 @@ function votes(core: CoreState, api: CoreAPI, me: string) {
         side,
         date,
       })),
-      aide: onRecord(aide, `the aide's guess on ${bill.id}`),
+      aide: onRecord(aide, "the aide's guess", bill.id),
       promised: promisedOn(core, api, me, bill),
     };
   });

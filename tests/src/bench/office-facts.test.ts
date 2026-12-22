@@ -21,7 +21,7 @@ import {
   servingTerms,
   servingTermsOf,
 } from "../../../src/core2/modules/offices";
-import { pressPostOf } from "../../../src/core2/modules/press";
+import { PRESS_MODULE_ID } from "../../../src/core2/modules/press";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 import {
   CASES_MODULE_ID,
@@ -96,13 +96,25 @@ function agrees(play: OfficePlay, row: Facts) {
     }
   } else if (row.kind === "job-to-fill") {
     // Someone who runs a station, sits on a board or holds a post is never told as out of work.
-    for (const { personId: id, name, work } of row.candidates)
-      if (
-        pressPostOf(api, id) ||
-        appointmentHeld(api, id) ||
-        servingTermsOf(api, id).length
-      )
-        expect(work, `${at}: ${name}`).not.toBe("none");
+    for (const { personId: id, name, work } of row.candidates) {
+      const press = api.moduleState(PRESS_MODULE_ID);
+      const post = press.table("staff").get(id);
+      const outlet = post && press.table("outlets").get(String(post.outletId))!;
+      const seated =
+        appointmentHeld(api, id) !== undefined ||
+        servingTermsOf(api, id).length > 0;
+      if (outlet || seated) expect(work, `${at}: ${name}`).not.toBe("none");
+      // Only their outlet employs them: the name on its door is the one told.
+      if (outlet && !seated && !core.people.get(id as never)?.jobId)
+        expect(work, `${at}: ${name}`).toMatchObject({
+          employer: core.organizations.get(outlet.organizationId as never)!
+            .name,
+        });
+      // A work place with no name reads as a hole in the sentence.
+      expect(JSON.stringify(work), `${at}: ${name}`).not.toMatch(
+        /undefined|null|""/,
+      );
+    }
   } else if (row.kind === "clemency") {
     expect(row.crimes.length, at).toBeGreaterThan(0);
     expect(row.release > core.date, at).toBe(true);
@@ -377,7 +389,7 @@ describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => 
       const cases = coreAPI(core).moduleState(JUSTICE_MODULE_ID).table("cases");
       cases.put({ ...cases.get("case:facts")!, crimeIds: ["crime:gone"] });
       expect(plea, where).toThrow(
-        "Missing from the record: the crime crime:gone",
+        "Missing from the record: the crime, on crime:gone",
       );
       return;
     }
