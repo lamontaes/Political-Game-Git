@@ -3671,6 +3671,8 @@ const sheets = {
                 columns: 1,
                 rowHeight: 52,
                 gap: 2,
+                growRows: true,
+                wholeRows: true,
                 className: "bsdepts",
               }),
             ),

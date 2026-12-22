@@ -35,3 +35,5 @@ source: Found building #9530 (Nov 15), Train b22cd350
 **Files.** src/core2/modules/work.ts; src/core2/finance-plan.ts; src/bench/handler.ts
 
 **Notes.** Nov 15: filed by the "Let people bring up election results" thread.
+
+Dec 21: the row is the player's own `affect` (their mood and stress). `prepareWorkChoiceV1` seals it with the day's shift, and any talk that moves the player's mood before the shift ends replaces it, so the next move of the clock fails at `verifyPreparedWorkChoice` (src/core2/modules/work.ts, line 445). Met twice: answering a goodbye at 10 in the morning on May 1, 2025 in Hillsborough, New Hampshire (3336020), place seed 14885319b2cb9eec62df31b04babe26b44eabee3d1044c3d621cd8b938a3a1f7, by `tests/src/bench/stops-answerable.test.ts` with tracing on; and in Mount Wilson, Nevada (3249425), by another session. With tracing off, as the running game has it, the same life goes on.
