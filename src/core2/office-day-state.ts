@@ -671,10 +671,14 @@ export function stateDaysAhead(
 ): readonly StateDayEntry[] {
   const office = stateOfficeOf(api, personId);
   if (!office) return [];
-  const out: StateDayEntry[] = [];
+  // The first day was set the evening before: its entries are the ones on record.
+  const out: StateDayEntry[] = waitingEntries(api, personId).filter(
+    (entry) => entry.date === from,
+  );
+  const set = new Set(out.map((entry) => `${entry.kind}:${entry.subject}`));
   let deskDone = false;
   let petitionDone = false;
-  for (let date = from; date <= through;) {
+  for (let date = addDays(makeIsoDate(from), 1); date <= through;) {
     const day = weekday(date);
     const review: boolean =
       !petitionDone && day === stateDayParameter("clemencyReviewWeekday");
@@ -685,18 +689,18 @@ export function stateDaysAhead(
       (!deskDone || review);
     for (const entry of stateDay(api, office, date, { waiting })) {
       if (
-        deskDone &&
-        (entry.kind === "appointment" || entry.kind === "executive-order")
+        (entry.kind === "appointment" || entry.kind === "executive-order") &&
+        (deskDone || set.has(`${entry.kind}:${entry.subject}`))
       )
         continue;
-      if (!table(api, "results").get(entry.id)) out.push(entry);
+      out.push(entry);
     }
-    // Today's desk was set last evening; what waits now is the next working day's.
-    if (waiting && date > api.state.date) {
+    // What waits on the desk now comes on the next working day.
+    if (waiting) {
       deskDone = true;
       petitionDone ||= review;
     }
-    date = addDays(makeIsoDate(date), 1);
+    date = addDays(date, 1);
   }
   return out;
 }

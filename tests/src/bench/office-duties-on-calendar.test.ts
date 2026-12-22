@@ -2,6 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { officeActsOf } from "../../../src/core2/modules/office-day";
+import { addDaysText } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import { playAs, playDays, type OfficeRole } from "../../support/office-play";
 
@@ -74,6 +75,23 @@ describe.each(ROLES)("a %s's month", (role) => {
         `${where}: ${act.kind} (${act.recordId}) on ${act.date} was on no earlier calendar`,
       ).toBe(true);
     }
+    // And back: a state office's day that was on the calendar came.
+    if (role === "legislator" || role === "governor")
+      for (const [morning, items] of mornings)
+        for (const item of items) {
+          const id = item.recordIds[0]!;
+          if (
+            item.kind !== "duty" ||
+            item.date !== addDaysText(morning, 1) ||
+            item.date >= core.date ||
+            !id.includes(`:${item.date}:`)
+          )
+            continue;
+          expect(
+            acts.some((act) => act.recordId === id),
+            `${where}: ${item.line} on ${item.date} never happened`,
+          ).toBe(true);
+        }
     // Words, never an engine's key or id.
     for (const items of mornings.values())
       for (const item of items)
