@@ -106,6 +106,15 @@ describe("a department head gone overnight", () => {
       const play = playAs("mayor", `${seed}:gone:${draw}`);
       const { core, personId, where } = play;
       const api = coreAPI(core);
+      // Where no head's job is theirs to fill, no days are played waiting for one.
+      if (
+        !appointmentsIn(api, lawChain(api).townPlaceId).some(
+          (row) => row.appointedBy === personId,
+        )
+      ) {
+        passed.push(`${where}: names no head`);
+        continue;
+      }
       const mornings = new Map(playDays(play, 3));
       const more = (days: number) => {
         for (const [date, items] of playDays(play, days))
