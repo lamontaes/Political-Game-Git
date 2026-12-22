@@ -36,9 +36,9 @@ export function recordStopgapsIn(hits: Set<string>): void {
 // Kept only while dev mode or a test watches; ordinary play keeps nothing.
 let ran: Map<string, number> | undefined;
 
-/** Starts a fresh watch of the markers that run, or stops watching. */
+/** Watches the markers that run, from the first time it is asked to until it is told to stop. */
 export function watchStopgaps(on: boolean): void {
-  ran = on ? new Map() : undefined;
+  ran = on ? (ran ?? new Map()) : undefined;
 }
 
 /** The markers that ran since the watch began, most often first, by whether their row is still open. */

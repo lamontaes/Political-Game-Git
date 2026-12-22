@@ -1,6 +1,5 @@
 /**
- * Dev mode's Guesses view: every stand-in marker that has run since dev mode was turned on (or the
- * page last loaded), how many times, and whether its row in the register is still open
+ * Dev mode's Guesses view: every stand-in marker that has run since dev mode was turned on, how many times, and whether its row in the register is still open
  * (`stopgapsRan`, src/core2/stopgaps.ts). Read-only; the page part is src/bench/ui/dev-guesses.mjs,
  * on the Calendar sheet.
  */

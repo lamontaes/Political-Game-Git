@@ -30,11 +30,14 @@ it("lists a marker that ran by its row's status, with how many times", () => {
   expect([...world.stopgapHits]).toEqual([open]);
 });
 
-it("keeps nothing when nobody watches, and starts afresh when someone does", () => {
+it("keeps nothing when nobody watches, and keeps its list when asked to watch again", () => {
   stopgap(resolved);
   expect(stopgapsRan()).toEqual({ open: [], resolved: [] });
   watchStopgaps(true);
   stopgap(resolved);
+  // The page says dev mode is on each time it loads.
   watchStopgaps(true);
-  expect(stopgapsRan().resolved).toEqual([]);
+  expect(stopgapsRan().resolved.map((r) => r.id)).toEqual([resolved]);
+  watchStopgaps(false);
+  expect(stopgapsRan()).toEqual({ open: [], resolved: [] });
 });
