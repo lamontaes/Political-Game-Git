@@ -17,7 +17,7 @@ describe("Your office", () => {
     );
     const { switches } = controls.officeStops;
     for (const { key } of STOP_SWITCHES)
-      expect(switches[key], key).toMatch(/^[A-Z][A-Za-z' ]+$/);
+      expect(switches[key], key).toMatch(/^[A-Z][a-z ]+$/);
     expect(office).toMatch(/officeStops\?\.switches|words\.switches/);
     expect(office).not.toMatch(/stop\.key\}\s*[`"]?\s*\)?\s*;?\s*textContent/);
   });

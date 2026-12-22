@@ -8,7 +8,8 @@ import {
   type PlayerPacketV1,
   type PlayerMomentV1,
 } from "../core2/modules/world";
-import { holdDuties } from "../core2/modules/office-day";
+import { dropFallen, holdDuties } from "../core2/modules/office-day";
+import { OFFICE_DAY_STATE_MODULE_ID } from "../core2/office-day-state";
 import { parameter } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import { resolveSavedTraceV1 } from "../core2/saved-trace-v1";
@@ -446,6 +447,12 @@ export class BenchPlayer {
   /** The player's answer, then onward to the same destination. */
   resume(input: Parameters<typeof resumePlayerV1>[1]) {
     const answeredBefore = this.selfChosen.length;
+    // A duty that fell through since its stop was set (the petitioner died) has nothing to answer, and holds no one.
+    if (
+      input.kind === "stop" &&
+      this.core.modules.has(OFFICE_DAY_STATE_MODULE_ID)
+    )
+      dropFallen(coreAPI(this.core), this.personId!);
     const packet = resumePlayerV1(this.core, input);
     this.packet = packet;
     if (this.destination) this.run(packet, packet.at);

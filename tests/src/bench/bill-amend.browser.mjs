@@ -158,7 +158,7 @@ try {
         }
         const pass = page
           .locator("#desk-items")
-          .getByRole("button", { name: /Let the day pass/ });
+          .getByRole("button", { name: /Let it pass/ });
         // One hearing stop stands for each committee the player sits on, and resuming does not
         // clear the others: let every one pass before the day moves on.
         for (let i = 0; i < 20 && (await pass.count()) > 0; i += 1) {
