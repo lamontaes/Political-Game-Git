@@ -1,0 +1,284 @@
+{
+  "id": "thread-luke-the-dish",
+  "title": "There were paper clips in it",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Thread: your brother's supper table",
+  "place": "The front room of your office",
+  "people": [
+    {
+      "id": "carol",
+      "role": "your brother's wife",
+      "example": "Carol Marsh",
+      "age": 40,
+      "knows_you": "Sixteen years of holidays",
+      "wants": "Her dish, and for you to call him without saying she came",
+      "knows": "Luke's been out of work since the store closed, and he told you he was fine",
+      "has_wrong": "Thinks you knew, and didn't call",
+      "label": "Luke's wife"
+    },
+    {
+      "id": "brent",
+      "role": "answers the phone in your office",
+      "example": "Brent Coyle",
+      "age": 26,
+      "knows_you": "Two years on your phones",
+      "wants": "To have done the right thing",
+      "knows": "What Luke said when he called, because he wrote it down",
+      "has_wrong": "Thinks you read the note",
+      "label": "The young man at the front desk"
+    }
+  ],
+  "needs": [
+    "You're in Congress, or you're the governor",
+    "You've got Luke Marsh's wife's good dish",
+    "Your brother has lost his job"
+  ],
+  "fills": [
+    "Where Luke worked and why it ended come from his record; a store that closed is an example",
+    "Who answers your phone comes from your payroll"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016 and SBC028. Shape taken: somebody comes for a thing, and stays on after they've gotten it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "When you come in, your brother Luke's wife is standing at the front desk with her good dish upside down over the wastebasket. She's shaking paper clips out of it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "carol",
+      "text": "There were paper clips in it.",
+      "replies": [
+        {
+          "text": "Carol! What are you doing here?",
+          "next": "a3"
+        },
+        {
+          "text": "I was going to bring that back.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "carol",
+      "text": "I had a day off. I got on a bus. I've never been on a bus that long, a man ate a whole chicken.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "carol",
+      "text": "You were going to bring it at Easter, and then you were going to bring it on the Fourth. It's got my name on the bottom.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "brent",
+      "text": "That was me. The paper clips. I thought it was the office's. I'm Brent, ma'am, we've talked on the phone. How's Mr. Marsh doing with his knee?",
+      "replies": [
+        {
+          "text": "Yes, how is he?",
+          "next": "b2"
+        },
+        {
+          "text": "Come in and sit down, Carol.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "carol",
+      "text": "His knee's wonderful. He's got all day to sit on it.",
+      "replies": [
+        {
+          "text": "What do you mean, all day?",
+          "next": "c1"
+        },
+        {
+          "text": "Did something happen?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "carol",
+      "text": "I can't stay. I've got a bus at three. I only came for the dish.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "She sits down. She's got the dish on her lap with both arms around it. Brent goes to get coffee, and doesn't go very far.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "carol",
+      "text": "He's been home since the store shut. They told them on a Friday. I figured you knew it. He said he'd called you.",
+      "replies": [
+        {
+          "text": "He told me he was fine.",
+          "next": "c2"
+        },
+        {
+          "text": "Nobody told me that.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "carol",
+      "text": "Well, he would. What did you think he'd say? He'd say he was fine if he was on fire.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "carol",
+      "text": "He said that you were busy. He said it like it was good news. \"They're real busy up there.\"",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "brent",
+      "text": "He did call. I wrote it down. It's on your desk, I put it on your chair first and then I moved it to your desk. It says, \"Brother, no longer at store, says don't make a fuss.\"",
+      "replies": [
+        {
+          "text": "When was that?",
+          "next": "d2"
+        },
+        {
+          "text": "I saw it. I meant to call.",
+          "next": "d3"
+        },
+        {
+          "text": "I never saw it, Carol.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "brent",
+      "text": "The ninth. Of last month.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "carol",
+      "text": "Okay. Well, thank you for saying so. I'd have gone home thinking about that.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "carol",
+      "text": "I believe you. I'd like it better if I didn't, I had a whole bus ride to be mad on.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "carol",
+      "text": "I'm not here to ask for anything. I want to say that. Everybody I sat next to asked me what I was coming here to ask for.",
+      "replies": [
+        {
+          "text": "What does he need?",
+          "next": "f2"
+        },
+        {
+          "text": "I could find him something.",
+          "next": "f3"
+        },
+        {
+          "text": "Then I'm asking you. Would he come and stay a week?",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "carol",
+      "text": "He needs somebody to beat at cards. He's beating me, and he feels bad about it.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "carol",
+      "text": "Don't you dare. He'd know it in a minute. He'd fold his arms at me until Christmas.",
+      "next": "g1"
+    },
+    {
+      "id": "f4",
+      "who": "carol",
+      "text": "And do what? Sit in there with Brent?",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "carol",
+      "text": "You call him. On a regular day, for no reason. And you can't say I was here. He thinks I'm at the outlets.",
+      "replies": [
+        {
+          "text": "I'll call him tonight.",
+          "next": "e1"
+        },
+        {
+          "text": "What do I say, if he tells me he's fine?",
+          "next": "g2"
+        },
+        {
+          "text": "I'll go on Saturday. I'll bring the dish back myself.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll call him, but I'm not going to lie to him about how I know.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "carol",
+      "text": "Say, \"No, you're not.\" And then don't talk. He can't stand it. He'll last about as long as an egg.",
+      "replies": [
+        {
+          "text": "All right. Tonight.",
+          "next": "e1"
+        },
+        {
+          "text": "I'd rather do that in person. Leave me the dish.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "carol",
+      "text": "Not too early. He's got the dogs out till seven.",
+      "end": "She takes the dish home with her on her lap. You call at ten after seven. He says he's fine. You don't say anything, and you can hear the dogs' feet on the porch.",
+      "records": [
+        "You called Luke Marsh for no reason, because Carol asked you to"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "carol",
+      "text": "You'd better not put anything in it.",
+      "end": "She leaves it on your desk, on top of the note. Brent goes out at lunch and comes back with a box for the paper clips.",
+      "records": ["You told Carol Marsh you'd bring the dish back on Saturday"]
+    },
+    {
+      "id": "e3",
+      "who": "carol",
+      "text": "Then tell him. Tell him I went on a bus with a chicken. Maybe he'll laugh.",
+      "end": "She's halfway down the steps when Brent runs after her. She's forgotten the lid.",
+      "records": ["You told Carol Marsh you'd tell Luke she'd come to see you"]
+    }
+  ]
+}

@@ -102,7 +102,7 @@
     {
       "id": "b1",
       "who": "priya",
-      "text": "Okay. That's not what I asked you, though. Do you know him?",
+      "text": "Okay. That's not what I asked. Do you know him?",
       "replies": [
         {
           "text": "Yes. He's married to my sister. He's here.",
@@ -296,7 +296,7 @@
       "id": "e2",
       "who": "priya",
       "text": "No, I'd like to hear about the rock.",
-      "end": "He tells it. It takes a while. Ed has put his cards back in his pocket.",
+      "end": "He tells it. It takes a while. The man running the night has put his cards back in his pocket.",
       "records": [
         "You said in public that Tom Vance is family, and that you hadn't told the council"
       ]

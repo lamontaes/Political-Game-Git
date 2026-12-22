@@ -202,4 +202,13 @@ He stood there with a mop when you turned the party down, and he put up your sig
 | 2     | I've got a dentist now (`thread-luis-the-counter`)     | Luis Ortega offered to put up signs for you            | Closing sale           |
 | 3     | Are you using the stakes? (`thread-luis-sixty-stakes`) | You told Luis Ortega you wouldn't do anything about it | I've got a dentist now |
 
-Records written by all scenes: 654. Records a later scene uses: 93.
+## Carol's good dish
+
+Your brother asked you to supper, and you took it with you in a dish. She comes a long way on a bus for it, and it isn't what she came for.
+
+| Order | Scene                                                 | Opened by                                | Which comes from |
+| ----- | ----------------------------------------------------- | ---------------------------------------- | ---------------- |
+| 1     | It's your plane (`in-office-pot-roast`)               |                                          |                  |
+| 2     | There were paper clips in it (`thread-luke-the-dish`) | You've got Luke Marsh's wife's good dish | It's your plane  |
+
+Records written by all scenes: 657. Records a later scene uses: 94.
