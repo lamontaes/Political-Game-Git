@@ -323,6 +323,8 @@ export interface ScheduleEntry {
   stopsBecause?: (
     "impact" | "household" | "own-record" | "met-here" | "tie" | "stops-day"
   )[];
+  /** The scene the game starts with: shown before the player does anything, and never a stop on the clock. */
+  opensTheGame?: true;
   stopsSkip: boolean;
   /** The core player stop registered for this moment, when its person is controlled. */
   stop?: { recordId: string; at: { date: IsoDate; minuteOfDay: number } };

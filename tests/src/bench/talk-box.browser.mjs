@@ -19,6 +19,13 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const shown = async (id) => page.locator(`#${id}`).isVisible();
 try {
+  const pinned = process.env.GOLDEN_PATH_SEED;
+  if (pinned)
+    await page.route("**/api/newlife?*", (route) => {
+      const url = new URL(route.request().url());
+      url.searchParams.set("seed", pinned);
+      return route.continue({ url: url.href });
+    });
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
   await page.goto(`http://localhost:${process.env.BENCH_PORT ?? 3000}/play`);
   await ready;
@@ -35,6 +42,13 @@ try {
     document.getElementById("card-name").textContent.trim(),
   );
   console.log("Place:", await page.locator("#card-place").innerText());
+  // A new game opens on the President's address, so its first box comes before anything is pressed.
+  await page
+    .locator("#talk")
+    .waitFor({ state: "visible" })
+    .catch((error) => {
+      throw new Error(`the opening box never came: ${error.message}`);
+    });
   /** Continue and no other control: there is nobody to leave and nothing to answer. */
   const continueAlone = async (where) => {
     assert.ok(await shown("talk-next"), `no Continue ${where}`);
@@ -126,6 +140,9 @@ try {
       (r) => new URL(r.url()).pathname === "/api/advance",
       { timeout: 600000 },
     );
+    // A press that fails is thrown below with its own error; this wait would
+    // otherwise fail first, when the browser closes, and hide it.
+    moved.catch(() => {});
     await page.locator("#week").click();
     await moved;
     await page.waitForTimeout(1500);
