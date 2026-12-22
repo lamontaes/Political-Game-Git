@@ -9652,6 +9652,30 @@
         "move": "headline",
         "key": "news-received"
       }
+    },
+    {
+      "key": "headlines.honor.name-wins-the-place-spelling-bee",
+      "move": "honor",
+      "kind": "written",
+      "text": "{name} wins the {place} spelling bee",
+      "uses": [
+        {
+          "move": "honor",
+          "subject": "headline",
+          "role": "honor",
+          "choice": "headline",
+          "requiresFacts": ["bee-local", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Words session",
+      "date": "2026-10-29",
+      "tag": {
+        "move": "headline",
+        "key": "news-received"
+      },
+      "restoredOn": "2026-12-22",
+      "elements": ["proclamation-and-family-surprise-in-one-paragraph"]
     }
   ]
 }
