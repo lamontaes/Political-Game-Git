@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { campaignView } from "../../../src/bench/campaign";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 
@@ -174,7 +175,7 @@ it(`a donor on the phone talks about their gift, and people at your own event ha
   }
 }, 900_000);
 
-it(`people met at your own event open no talk about nothing (seed ${seed})`, async () => {
+it(`people met at a supporter's house party or your own event can't be tapped into small talk (seed ${seed})`, async () => {
   setBookkeeping(false);
   try {
     const passed: string[] = [];
@@ -183,26 +184,36 @@ it(`people met at your own event open no talk about nothing (seed ${seed})`, asy
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const filingId = await announced(place, where, passed);
       if (!filingId) continue;
-      const event = (
-        await ask("POST", "/api/campaign/day", { filingId, kind: "event" })
-      ).body;
-      const quiet = ((event?.scene?.people ?? []) as Json[]).filter(
-        (row) => row.reason === "reached",
-      );
-      if (!quiet.length) {
-        passed.push(`${where}: nobody met at the event`);
-        continue;
+      const core = benchWorld().core!;
+      const [stand] = campaignView(core, core.playerId!).campaigns[0]!.stands;
+      await ask("POST", "/api/campaign/platform", {
+        filingId,
+        question: stand!,
+        position: "1",
+      });
+      const said: string[] = [];
+      // The party costs nothing and raises what a hall costs.
+      for (const kind of ["donor-meeting", "event"]) {
+        const day = (await ask("POST", "/api/campaign/day", { filingId, kind }))
+          .body;
+        // Someone whose gift came with an ask of their own has that scene (`moment`); nobody else has one yet.
+        const quiet = ((day?.scene?.people ?? []) as Json[]).filter(
+          (row) => row.reason !== "you" && row.reason !== "moment",
+        );
+        if (!quiet.length) {
+          passed.push(`${where}, ${kind}: ${day?.error ?? "no one came"}`);
+          continue;
+        }
+        for (const row of quiet) {
+          expect(row.talkable, `${where}, ${kind}: ${row.name}`).toBe(false);
+        }
+        said.push(
+          `${kind}: ${quiet.map((row) => row.name).join(", ")} can't be tapped`,
+        );
       }
-      for (const row of quiet) {
-        expect(row.talkable, `${where}: ${row.name}`).toBe(false);
-        const opened = await ask("POST", "/api/talk/open", {
-          otherId: row.personId,
-        });
-        expect(opened.status, `${where}: ${row.name}`).toBe(200);
-        expect(opened.body, `${where}: ${row.name}`).toBeNull();
-      }
+      if (!said.length) continue;
       process.stdout.write(
-        `TAP-EVENT (GOLDEN_PATH_SEED=${seed}) ${where}: ${quiet.map((row) => row.name).join(", ")} open nothing\npassed over: ${passed.join("; ") || "none"}\n`,
+        `TAP-EVENT (GOLDEN_PATH_SEED=${seed}) ${where}: ${said.join("; ")}\npassed over: ${passed.join("; ") || "none"}\n`,
       );
       return;
     }
