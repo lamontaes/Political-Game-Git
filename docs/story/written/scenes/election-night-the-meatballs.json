@@ -290,6 +290,7 @@
           "text": "I'm from Billing.",
           "next": "e5",
           "lie": "You don't work for the phone company.",
+          "insteadOf": 1,
           "records": [
             "You told a room full of people from the phone company that you're from Billing"
           ]

@@ -316,6 +316,7 @@
           "text": "By Thursday.",
           "next": "f2",
           "lie": "You don't know where you'd get one.",
+          "insteadOf": 2,
           "records": [
             "You told Joanie Pell you'd have two votes for her by Thursday"
           ]

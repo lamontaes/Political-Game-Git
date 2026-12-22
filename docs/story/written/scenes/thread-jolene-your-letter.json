@@ -149,6 +149,7 @@
           "text": "We help a lot of people. I'd have to look it up.",
           "next": "d1",
           "lie": "You remember it very well",
+          "insteadOf": 1,
           "records": [
             "You told Carol Yount that you'd have to look up who Jolene Vance was"
           ]
@@ -157,7 +158,12 @@
           "text": "Mr. Tate must have hit the wrong key.",
           "next": "d2",
           "lie": "It was your letter",
+          "insteadOf": 4,
           "records": ["You let Mr. Tate take the blame for your letter"]
+        },
+        {
+          "text": "That's my letter. Mr. Tate did what it asked him to.",
+          "next": "c2"
         }
       ]
     },
@@ -280,7 +286,9 @@
       "replies": [
         {
           "text": "I can't help you with that.",
-          "next": "x3"
+          "next": "x3",
+          "lie": "Jolene told you herself.",
+          "insteadOf": 2
         },
         {
           "text": "It's the daughter. She told me herself.",

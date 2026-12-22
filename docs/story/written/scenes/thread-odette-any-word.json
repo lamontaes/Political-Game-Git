@@ -79,6 +79,7 @@
           "text": "Not yet.",
           "next": "b1",
           "lie": "There's no word to wait for.",
+          "insteadOf": 3,
           "records": ["You told Isaac Freeman there was no word yet"]
         },
         {
@@ -128,6 +129,7 @@
           "text": "I'll make sure they see it.",
           "next": "d1",
           "lie": "There's nobody to show it to.",
+          "insteadOf": 1,
           "records": ["You told Isaac Freeman you'd show them his list"]
         },
         {
@@ -176,6 +178,7 @@
           "text": "It's a warehouse.",
           "next": "d7",
           "lie": "It isn't anything.",
+          "insteadOf": 3,
           "records": ["You told the Freemans it was a warehouse"]
         },
         {
@@ -211,6 +214,7 @@
           "text": "It fell through.",
           "next": "c3",
           "lie": "There was nothing to fall through.",
+          "insteadOf": 1,
           "records": ["You told Isaac Freeman that it fell through"]
         }
       ]

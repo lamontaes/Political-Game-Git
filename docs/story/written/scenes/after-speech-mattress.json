@@ -91,6 +91,7 @@
           "text": "I didn't vote for him.",
           "next": "v1",
           "lie": "their record says they voted for the President",
+          "insteadOf": 1,
           "records": [
             {
               "when": "the player's record says they voted for the President",
@@ -181,12 +182,18 @@
           "text": "No. I didn't vote for him.",
           "next": "v1",
           "lie": "their record says they voted for the President",
+          "insteadOf": 3,
           "records": [
             {
               "when": "the player's record says they voted for the President",
               "text": "You told your father you didn't vote for the President, and you did"
             }
           ]
+        },
+        {
+          "text": "I voted for him. I just don't want to wear it.",
+          "next": "n3",
+          "when": "their record says they voted for the President"
         }
       ]
     },

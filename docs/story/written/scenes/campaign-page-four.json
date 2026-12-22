@@ -102,6 +102,7 @@
           "text": "There must be some mistake in the minutes.",
           "next": "b3",
           "lie": "There's no mistake. You said it.",
+          "insteadOf": 1,
           "records": [
             "You told Simone Achebe that the minutes were wrong, and they weren't"
           ]
@@ -156,6 +157,7 @@
           "text": "I was thinking about a different meeting.",
           "next": "b2b",
           "lie": "You knew which meeting she meant.",
+          "insteadOf": 1,
           "records": [
             "You told Simone Achebe that you meant another meeting, and there wasn't one"
           ]
@@ -200,6 +202,7 @@
           "text": "That could be anybody.",
           "next": "d1",
           "lie": "It's you.",
+          "insteadOf": 1,
           "records": [
             "You told Simone Achebe that it wasn't your voice on the tape, and it was"
           ]

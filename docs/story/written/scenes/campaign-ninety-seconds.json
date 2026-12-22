@@ -88,6 +88,7 @@
           "text": "I've never been for a tax on kids' shoes.",
           "next": "b2",
           "lie": "You spoke for the bus tax at a public meeting, and it's in the minutes.",
+          "insteadOf": 1,
           "records": [
             "You lied at the debate about the bus tax",
             "You said at the debate that you'd never been for the bus tax"
@@ -101,6 +102,7 @@
           "text": "I had some questions about it at the time.",
           "next": "b4",
           "lie": "You didn't have questions. You spoke for it.",
+          "insteadOf": 3,
           "records": [
             "You lied at the debate about the bus tax",
             "You said at the debate that you'd only had questions about the bus tax"
@@ -353,6 +355,7 @@
           "text": "No.",
           "next": "g2",
           "lie": "You did, and it's in the minutes.",
+          "insteadOf": 1,
           "records": [
             "You lied at the debate about the bus tax",
             "You said at the debate that you never asked for the bus tax"

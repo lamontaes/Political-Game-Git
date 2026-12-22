@@ -114,6 +114,7 @@
           "text": "That's right.",
           "next": "b6",
           "lie": "You haven't been home in two years.",
+          "insteadOf": 2,
           "records": ["You let them say you come home every chance you get"]
         }
       ]

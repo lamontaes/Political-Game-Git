@@ -155,6 +155,7 @@
           "text": "I wouldn't worry about it. Maybe she likes the biscuits.",
           "next": "d1",
           "lie": "You know what it is.",
+          "insteadOf": 2,
           "records": ["You told Shay Burdette not to worry about Trish"]
         },
         {
@@ -217,9 +218,14 @@
           "text": "I don't know. Just ask her.",
           "next": "d2c",
           "lie": "You do know.",
+          "insteadOf": 3,
           "records": [
             "You told Shay Burdette you didn't know what was the matter with Trish"
           ]
+        },
+        {
+          "text": "She ought to be the one to tell you.",
+          "next": "d2c"
         }
       ]
     },
@@ -283,6 +289,7 @@
           "text": "She didn't say.",
           "next": "e4",
           "lie": "She said.",
+          "insteadOf": 1,
           "records": ["You told Shay Burdette that Trish didn't say who"]
         }
       ]

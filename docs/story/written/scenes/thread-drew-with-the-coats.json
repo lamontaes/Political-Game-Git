@@ -236,6 +236,7 @@
           "text": "Yes. Sales.",
           "next": "s1",
           "lie": "You're in the state legislature.",
+          "insteadOf": 2,
           "records": ["You told Kiersten Lau you were in sales"]
         },
         {
@@ -258,6 +259,7 @@
           "text": "It's kind of like sales.",
           "next": "s1",
           "lie": "You're in the state legislature.",
+          "insteadOf": 2,
           "records": ["You told Kiersten Lau you were in sales"]
         },
         {

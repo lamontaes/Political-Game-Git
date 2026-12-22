@@ -148,12 +148,18 @@
         {
           "text": "I voted for him, you know.",
           "next": "f3",
-          "lie": "You didn't vote for the President"
+          "lie": "You didn't vote for the President",
+          "insteadOf": 2
         },
         {
           "text": "I voted the same as you.",
           "next": "f4",
-          "lie": "You didn't vote for the one who lost"
+          "lie": "You didn't vote for the one who lost",
+          "insteadOf": 5
+        },
+        {
+          "text": "Here, let me try.",
+          "next": "f5"
         }
       ]
     },

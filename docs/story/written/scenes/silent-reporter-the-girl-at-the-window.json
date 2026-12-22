@@ -215,6 +215,7 @@
           "text": "It's called Fly-In. It's pretty new.",
           "next": "d2",
           "lie": "There isn't any program.",
+          "insteadOf": 1,
           "records": ["You told Imani Brooks the name of a program there isn't"]
         },
         {

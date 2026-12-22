@@ -207,6 +207,7 @@
           "text": "(Into the bullhorn.) TYLER'S NEXT!",
           "next": "e1",
           "lie": "You don't know what's next.",
+          "insteadOf": 2,
           "records": [
             "You told people on the side of the road that Tyler Street was next"
           ]

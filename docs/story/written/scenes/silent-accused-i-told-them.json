@@ -86,6 +86,7 @@
           "text": "What money?",
           "next": "c1",
           "lie": "You know what money.",
+          "insteadOf": 2,
           "records": [
             "You told Helen Sturgis you didn't know what money she meant"
           ]
@@ -147,6 +148,7 @@
           "text": "I was going to give it back.",
           "next": "e2",
           "lie": "You weren't.",
+          "insteadOf": 4,
           "records": [
             "You told Helen Sturgis you'd been going to give the money back"
           ]

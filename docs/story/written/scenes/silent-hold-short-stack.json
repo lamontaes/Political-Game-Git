@@ -183,6 +183,7 @@
           "text": "I didn't know he'd given me anything.",
           "next": "c2",
           "lie": "Your name's at the bottom of the report.",
+          "insteadOf": 1,
           "records": [
             "You told Nell Sabine you didn't know Harmon Quill had given you money"
           ]

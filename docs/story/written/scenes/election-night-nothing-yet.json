@@ -84,6 +84,7 @@
           "text": "Nothing yet.",
           "next": "b1",
           "lie": "It just came in.",
+          "insteadOf": 1,
           "records": [
             "You told Monique Barnes there was nothing yet, and you knew she'd lost"
           ]
@@ -234,9 +235,14 @@
           "text": "Mine didn't have it yet.",
           "next": "e6",
           "lie": "It did.",
+          "insteadOf": 1,
           "records": [
             "You told Monique Barnes your phone didn't have it yet, and it did"
           ]
+        },
+        {
+          "text": "You were telling me about the nurse. I didn't want to stop you.",
+          "next": "e5"
         }
       ]
     },
@@ -253,6 +259,7 @@
           "text": "Just now.",
           "next": "a1",
           "lie": "It came in before she sat down.",
+          "insteadOf": 1,
           "records": [
             "You told Monique Barnes that it had just come in, and it hadn't"
           ]

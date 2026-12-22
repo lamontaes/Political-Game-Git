@@ -138,6 +138,7 @@
           "text": "Nothing. Get in.",
           "next": "e1",
           "lie": "It's all your pictures.",
+          "insteadOf": 2,
           "records": ["You told Russ Tilden there was nothing in the boxes"]
         },
         {

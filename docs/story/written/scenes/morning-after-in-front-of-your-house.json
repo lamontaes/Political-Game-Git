@@ -88,6 +88,7 @@
           "text": "I'm on the town council. Leave the car where it is.",
           "next": "j1",
           "lie": "You haven't been sworn in yet.",
+          "insteadOf": 1,
           "records": [
             "You told a tow truck driver you were on the town council, and you hadn't been sworn in"
           ]

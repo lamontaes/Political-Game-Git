@@ -168,6 +168,7 @@
           "text": "I don't remember what I said.",
           "next": "c3",
           "lie": "You remember.",
+          "insteadOf": 1,
           "records": [
             "You said on the floor that you didn't remember what you'd told the teachers"
           ]

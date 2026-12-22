@@ -48,6 +48,7 @@
           "text": "I was on the softball team that won state.",
           "next": "b3",
           "lie": "You kept the scorebook for a few games. You weren't on the team.",
+          "insteadOf": 3,
           "records": [
             "You told Omar Said you were on the softball team that won state, and you weren't"
           ]
@@ -71,6 +72,7 @@
           "text": "I was on a softball team once. We won state.",
           "next": "b3",
           "lie": "You kept the scorebook for a few games. You weren't on the team.",
+          "insteadOf": 2,
           "records": [
             "You told Omar Said you were on the softball team that won state, and you weren't"
           ]

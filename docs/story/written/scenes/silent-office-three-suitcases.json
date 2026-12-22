@@ -165,6 +165,7 @@
           "text": "It's full right now.",
           "next": "b2",
           "lie": "There isn't any program.",
+          "insteadOf": 2,
           "records": [
             "You told three people from the hotel that the program was full"
           ]
@@ -199,6 +200,7 @@
           "text": "It's full right now. I'm sorry.",
           "next": "b2",
           "lie": "There isn't any program.",
+          "insteadOf": 1,
           "records": [
             "You told three people from the hotel that the program was full"
           ]
@@ -293,6 +295,7 @@
           "text": "Somebody helped him out.",
           "next": "d3",
           "lie": "Nobody did.",
+          "insteadOf": 2,
           "records": [
             "You told three people from the hotel that somebody paid Ruben Salcedo's way"
           ]

@@ -195,6 +195,7 @@
           "text": "I'll look into it.",
           "next": "g1",
           "lie": "It's in your desk.",
+          "insteadOf": 1,
           "records": [
             "You told Tina Marrow you'd look for the yellow slip, and it was in your desk"
           ]
@@ -203,8 +204,33 @@
           "text": "Ron's got it. Ask Ron.",
           "next": "h1",
           "lie": "Ron gave it to you.",
+          "insteadOf": 4,
           "records": [
             "You told Tina Marrow that Ron Shea had the yellow slip, and you had it"
+          ]
+        },
+        {
+          "text": "What would you do with it?",
+          "next": "d1w"
+        }
+      ]
+    },
+    {
+      "id": "d1w",
+      "who": "tina",
+      "text": "I'd put it with mine and take them both to the state. They'd have to look at it then. Why?",
+      "replies": [
+        {
+          "text": "Because I've got the yellow one. I've had it the whole time.",
+          "next": "f1"
+        },
+        {
+          "text": "I was only asking. I'll look into it.",
+          "next": "g1",
+          "lie": "It's in your desk.",
+          "insteadOf": 1,
+          "records": [
+            "You told Tina Marrow you'd look for the yellow slip, and it was in your desk"
           ]
         }
       ]

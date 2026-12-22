@@ -295,6 +295,7 @@
           "text": "Not long.",
           "next": "e1d",
           "lie": "It's been a while.",
+          "insteadOf": 2,
           "records": [
             "You told Carter Blaine you hadn't been on the phone long with his daughter"
           ]

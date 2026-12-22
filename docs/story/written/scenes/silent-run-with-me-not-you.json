@@ -214,6 +214,7 @@
           "text": "We're not going to lose.",
           "next": "d2",
           "lie": "You're behind.",
+          "insteadOf": 2,
           "records": ["You told Ingrid Sather you weren't going to lose"]
         },
         {
@@ -281,6 +282,7 @@
           "text": "I need to know tonight, Ingrid. There's somebody else.",
           "next": "f4",
           "lie": "There isn't anybody else.",
+          "insteadOf": 1,
           "records": [
             "You told Ingrid Sather there was somebody else you could ask"
           ]

@@ -289,6 +289,7 @@
           "text": "That was all.",
           "next": "e4",
           "lie": "He said he had to walk out, because the truck wouldn't go.",
+          "insteadOf": 2,
           "records": [
             "You told Toby Reinhart that was all his cousin said, and it wasn't"
           ]

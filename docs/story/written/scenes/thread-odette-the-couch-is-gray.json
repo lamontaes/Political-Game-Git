@@ -222,6 +222,7 @@
           "text": "Hang on to that couch. There's something coming. I can't say what yet.",
           "next": "f1",
           "lie": "Nothing's coming that you know of.",
+          "insteadOf": 2,
           "records": [
             "You told Odette Freeman on the radio that something was coming"
           ]
@@ -253,6 +254,7 @@
           "text": "There's something coming. I can't say what yet.",
           "next": "f1",
           "lie": "Nothing's coming that you know of.",
+          "insteadOf": 3,
           "records": [
             "You told Odette Freeman on the radio that something was coming"
           ]
@@ -288,6 +290,7 @@
           "text": "No. Odette, hang on. There's something coming. I can't say what yet.",
           "next": "f1",
           "lie": "Nothing's coming that you know of.",
+          "insteadOf": 3,
           "records": [
             "You told Odette Freeman on the radio that something was coming"
           ]

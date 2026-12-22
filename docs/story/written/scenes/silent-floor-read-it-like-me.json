@@ -267,6 +267,7 @@
           "text": "That's all of it.",
           "next": "d6",
           "lie": "You skipped the part he crossed out.",
+          "insteadOf": 2,
           "records": [
             "You told the council that was all of Arthur Nyquist's speech"
           ]

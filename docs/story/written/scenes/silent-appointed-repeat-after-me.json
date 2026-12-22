@@ -269,6 +269,7 @@
           "text": "I want you to run it with me, Emmett. I'll find the money.",
           "next": "e4",
           "lie": "You don't know that there's any money.",
+          "insteadOf": 1,
           "records": ["You told Emmett Rand you'd find the money to hire him"]
         }
       ]

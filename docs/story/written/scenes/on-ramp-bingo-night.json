@@ -172,6 +172,7 @@
           "text": "He got held up. He's sorry he missed you.",
           "next": "f1",
           "lie": "He's asleep in his car in the parking lot.",
+          "insteadOf": 2,
           "records": [
             "You told the people at bingo that Bill Yancey got held up, and he was asleep in his car"
           ]
@@ -201,6 +202,7 @@
           "text": "That must be somebody who works for him.",
           "next": "f3",
           "lie": "It's Bill Yancey.",
+          "insteadOf": 1,
           "records": [
             "You told the people at bingo that the man asleep in the car wasn't Bill Yancey"
           ]

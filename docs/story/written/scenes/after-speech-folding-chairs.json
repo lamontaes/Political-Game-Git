@@ -110,6 +110,7 @@
           "text": "I should tell you, I didn't vote for him.",
           "next": "d3b",
           "lie": "their record says they voted for the President",
+          "insteadOf": 1,
           "records": [
             {
               "when": "the player's record says they voted for the President",

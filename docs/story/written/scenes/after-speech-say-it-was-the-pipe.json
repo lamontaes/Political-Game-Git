@@ -157,6 +157,7 @@
           "text": "It's bad. There was water all over.",
           "next": "l1",
           "lie": "No pipe broke.",
+          "insteadOf": 3,
           "records": [
             "You told Keisha Rollins that a pipe broke, and it didn't"
           ]
@@ -186,6 +187,7 @@
           "text": "He cleaned it all up.",
           "next": "l3",
           "lie": "No pipe broke.",
+          "insteadOf": 2,
           "records": [
             "You told Keisha Rollins that Vic Samaras cleaned up the water, and there wasn't any"
           ]

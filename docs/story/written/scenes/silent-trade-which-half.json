@@ -124,6 +124,7 @@
           "text": "Forty.",
           "next": "b2b",
           "lie": "The bill pays for twenty-six.",
+          "insteadOf": 2,
           "records": [
             "You told Ida Moorhead the clinic bill pays for forty nurses"
           ]

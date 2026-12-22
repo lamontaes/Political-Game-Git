@@ -189,7 +189,8 @@
         {
           "text": "Madam Chairwoman, I don't think he can hear you.",
           "next": "d4",
-          "lie": "He can hear fine"
+          "lie": "He can hear fine",
+          "insteadOf": 1
         }
       ]
     },

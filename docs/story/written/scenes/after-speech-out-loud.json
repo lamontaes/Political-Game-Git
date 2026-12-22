@@ -59,6 +59,7 @@
           "text": "Yes. I did.",
           "next": "y1",
           "lie": "their record says they didn't vote for the President",
+          "insteadOf": 3,
           "records": [
             {
               "when": "the player's record says they didn't vote for the President",
@@ -70,6 +71,7 @@
           "text": "No. I didn't.",
           "next": "n1",
           "lie": "their record says they voted for the President",
+          "insteadOf": 2,
           "records": [
             {
               "when": "the player's record says they voted for the President",
@@ -92,6 +94,7 @@
           "text": "Yes. I did.",
           "next": "y1",
           "lie": "their record says they didn't vote for the President",
+          "insteadOf": 2,
           "records": [
             {
               "when": "the player's record says they didn't vote for the President",
@@ -103,6 +106,7 @@
           "text": "No. I didn't.",
           "next": "n1",
           "lie": "their record says they voted for the President",
+          "insteadOf": 1,
           "records": [
             {
               "when": "the player's record says they voted for the President",
@@ -385,6 +389,7 @@
           "text": "It's a no. I just don't like being asked.",
           "next": "n1",
           "lie": "their record says they voted for the President",
+          "insteadOf": 3,
           "records": [
             {
               "when": "the player's record says they voted for the President",
@@ -396,6 +401,7 @@
           "text": "Yes. Now you know.",
           "next": "y1",
           "lie": "their record says they didn't vote for the President",
+          "insteadOf": 2,
           "records": [
             {
               "when": "the player's record says they didn't vote for the President",

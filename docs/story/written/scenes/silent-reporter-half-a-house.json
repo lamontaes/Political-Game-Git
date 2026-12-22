@@ -83,6 +83,7 @@
           "text": "You can finish it.",
           "next": "b1",
           "lie": "The bill doesn't say.",
+          "insteadOf": 4,
           "records": [
             "You told Corinne Haas that a half-built house could be finished"
           ]
@@ -91,6 +92,7 @@
           "text": "You'd have to stop.",
           "next": "b2",
           "lie": "The bill doesn't say.",
+          "insteadOf": 3,
           "records": [
             "You told Corinne Haas that a half-built house would have to stop"
           ]
@@ -220,6 +222,7 @@
           "text": "He can finish it.",
           "next": "b1",
           "lie": "The bill doesn't say.",
+          "insteadOf": 3,
           "records": [
             "You told Corinne Haas that a half-built house could be finished"
           ]
@@ -227,6 +230,10 @@
         {
           "text": "What did everybody else say?",
           "next": "c1"
+        },
+        {
+          "text": "I don't know what to tell him.",
+          "next": "b4"
         }
       ]
     },
@@ -351,6 +358,7 @@
           "text": "Take it. You can finish your house.",
           "next": "e1",
           "lie": "You don't know that he can.",
+          "insteadOf": 3,
           "records": ["You told Wendell Gaines he could finish his house"]
         },
         {

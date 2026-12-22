@@ -221,6 +221,7 @@
           "text": "It's all right.",
           "next": "d3",
           "lie": "You told him it was a bad idea.",
+          "insteadOf": 1,
           "records": ["You told Walt Sorensen his parks bill was all right"]
         }
       ]

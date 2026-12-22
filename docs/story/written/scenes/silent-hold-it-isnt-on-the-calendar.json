@@ -120,6 +120,7 @@
           "text": "I've got six bills ahead of yours.",
           "next": "b3",
           "lie": "Yours to hear or not. Nothing's ahead of it.",
+          "insteadOf": 1,
           "records": [
             "You told Beulah Nance there were six bills ahead of hers"
           ]

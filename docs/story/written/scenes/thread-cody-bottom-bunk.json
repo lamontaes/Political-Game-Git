@@ -184,6 +184,7 @@
           "text": "She says it ought to be for the kids.",
           "next": "f2",
           "lie": "That's not what she said",
+          "insteadOf": 1,
           "records": ["You told Cody Raines that Lacy was only being modest"]
         }
       ]

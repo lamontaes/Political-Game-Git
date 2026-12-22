@@ -168,6 +168,7 @@
           "text": "It looks fine.",
           "next": "e4",
           "lie": "The house across the street hasn't been touched.",
+          "insteadOf": 1,
           "records": [
             "You told Paulette Simms the contract looked fine, and you'd seen the house across the street"
           ]

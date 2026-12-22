@@ -400,6 +400,7 @@
           "text": "He's probably only tired.",
           "next": "h2",
           "lie": "You don't know that.",
+          "insteadOf": 3,
           "records": [
             "You told Loretta Finney that Dwayne was probably only tired"
           ]

@@ -219,6 +219,7 @@
           "text": "Then it wasn't going to.",
           "next": "e1b",
           "lie": "You don't know that.",
+          "insteadOf": 2,
           "records": ["You told Shay Burdette it wouldn't be because of her"]
         },
         {

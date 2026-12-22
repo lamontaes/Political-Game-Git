@@ -177,6 +177,7 @@
           "text": "I sell insurance.",
           "next": "d2",
           "lie": "You're in Congress.",
+          "insteadOf": 3,
           "records": ["You told Ruben Salcedo you sold insurance"]
         },
         {

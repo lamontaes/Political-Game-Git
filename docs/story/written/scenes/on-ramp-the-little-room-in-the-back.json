@@ -262,6 +262,7 @@
           "text": "I ought to tell you, I didn't vote for your President.",
           "next": "k1",
           "lie": "their record says they voted for the President",
+          "insteadOf": 1,
           "records": [
             {
               "when": "the player's record says they voted for the President",

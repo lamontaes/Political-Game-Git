@@ -128,6 +128,7 @@
           "text": "I didn't really understand what she was saying.",
           "next": "d2",
           "lie": "Trish told you who it would be.",
+          "insteadOf": 1,
           "records": [
             "You told Shay Burdette you hadn't understood what Trish said"
           ]
@@ -136,7 +137,13 @@
           "text": "She must have it mixed up.",
           "next": "d3",
           "lie": "She doesn't.",
+          "insteadOf": 4,
           "records": ["You told Shay Burdette that Trish had it mixed up"]
+        },
+        {
+          "text": "She doesn't have it mixed up.",
+          "next": "d1",
+          "records": ["You told Shay Burdette you'd known"]
         }
       ]
     },

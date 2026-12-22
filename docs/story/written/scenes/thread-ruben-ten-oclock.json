@@ -77,6 +77,7 @@
           "text": "You take him. Tell him I'm on a call.",
           "next": "z1",
           "lie": "You aren't on a call.",
+          "insteadOf": 1,
           "records": [
             "You had Lindsay Tran tell Ruben Salcedo you were on a call"
           ]
@@ -100,6 +101,7 @@
           "text": "You take him. Tell him I'm on a call.",
           "next": "z1",
           "lie": "You aren't on a call.",
+          "insteadOf": 1,
           "records": [
             "You had Lindsay Tran tell Ruben Salcedo you were on a call"
           ]
@@ -125,9 +127,14 @@
           "text": "That's why you're going to take him. I'm on a call.",
           "next": "z1",
           "lie": "You aren't on a call.",
+          "insteadOf": 3,
           "records": [
             "You had Lindsay Tran tell Ruben Salcedo you were on a call"
           ]
+        },
+        {
+          "text": "I didn't have the nerve. Send him in.",
+          "next": "b1"
         }
       ]
     },

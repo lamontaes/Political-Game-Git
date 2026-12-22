@@ -98,6 +98,7 @@
           "text": "I'm sorry. I meet so many people.",
           "next": "b2",
           "lie": "You remember him.",
+          "insteadOf": 1,
           "records": [
             "You told Yesenia Salcedo you didn't remember her husband"
           ]
@@ -172,6 +173,7 @@
           "text": "I'd have to look it up.",
           "next": "f2",
           "lie": "There isn't any program.",
+          "insteadOf": 3,
           "records": [
             "You told Yesenia Salcedo you'd look up the program that flew Ruben out"
           ]

@@ -94,6 +94,7 @@
           "text": "Who was that?",
           "next": "b2",
           "lie": "You know who it was.",
+          "insteadOf": 3,
           "records": [
             "You asked a room full of people who'd booed, and it was Drew"
           ]
@@ -224,6 +225,7 @@
           "text": "I said you'd be thorough.",
           "next": "d6",
           "lie": "You said she'd go on about the swing for an hour.",
+          "insteadOf": 1,
           "records": [
             "You told Maxine Albrecht you hadn't said it, in front of Drew"
           ]

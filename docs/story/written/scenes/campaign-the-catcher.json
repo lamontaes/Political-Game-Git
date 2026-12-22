@@ -69,6 +69,7 @@
           "text": "That's right. Good to meet you.",
           "next": "a3",
           "lie": "You weren't on the team.",
+          "insteadOf": 2,
           "records": ["You told Dawn Petty that you were on her team"]
         },
         {
@@ -126,12 +127,14 @@
           "text": "Outfield.",
           "next": "c1",
           "lie": "You didn't play.",
+          "insteadOf": 4,
           "records": ["You told Dawn Petty that you played outfield"]
         },
         {
           "text": "I was more of a bench person.",
           "next": "c2",
           "lie": "You weren't on the bench, either.",
+          "insteadOf": 3,
           "records": ["You told Dawn Petty that you sat on the bench"]
         },
         {
@@ -153,6 +156,7 @@
           "text": "Right.",
           "next": "c1b",
           "lie": "You didn't play.",
+          "insteadOf": 2,
           "records": ["You told Dawn Petty that you played right field"]
         },
         {

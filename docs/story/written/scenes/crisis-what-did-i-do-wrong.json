@@ -127,6 +127,7 @@
           "text": "I know people up there.",
           "next": "e2",
           "lie": "You don't know anybody there.",
+          "insteadOf": 2,
           "records": [
             "You told Bernadette Cole you knew people who could fix it, and you don't"
           ]

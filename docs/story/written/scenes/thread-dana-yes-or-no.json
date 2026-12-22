@@ -159,6 +159,7 @@
           "text": "Yes.",
           "next": "f1",
           "lie": "She didn't. You found out twenty minutes ago.",
+          "insteadOf": 1,
           "records": [
             "You said under oath that Dana Whitlock had told the council about the second report, and she hadn't"
           ]

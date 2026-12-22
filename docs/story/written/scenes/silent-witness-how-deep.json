@@ -326,6 +326,7 @@
           "text": "He says he couldn't ask for a better boss.",
           "next": "e4c",
           "lie": "That isn't what he told you.",
+          "insteadOf": 2,
           "records": [
             "You told Warren Cates that Dwight Embry was only praising him"
           ]

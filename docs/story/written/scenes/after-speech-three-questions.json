@@ -79,7 +79,8 @@
         {
           "text": "None of it.",
           "next": "c1",
-          "lie": "You watched it."
+          "lie": "You watched it.",
+          "insteadOf": 1
         }
       ]
     },
@@ -125,7 +126,8 @@
         {
           "text": "None of it.",
           "next": "c1",
-          "lie": "You watched it."
+          "lie": "You watched it.",
+          "insteadOf": 2
         },
         {
           "text": "No, I can't do it. All of it.",
@@ -168,7 +170,8 @@
           "next": "c3",
           "lie": "You watched it."
         }
-      ]
+      ],
+      "scales": "tipped"
     },
     {
       "id": "c2",
@@ -178,7 +181,8 @@
         {
           "text": "No.",
           "next": "c4",
-          "lie": "You watched it."
+          "lie": "You watched it.",
+          "insteadOf": 2
         },
         {
           "text": "I heard one part of it.",
@@ -226,11 +230,16 @@
         {
           "text": "Somebody told me.",
           "next": "c4",
-          "lie": "You heard it yourself."
+          "lie": "You heard it yourself.",
+          "insteadOf": 3
         },
         {
           "text": "I've got a good memory for things I didn't watch.",
           "next": "c4"
+        },
+        {
+          "text": "I can't keep this up. I watched it.",
+          "next": "b4"
         }
       ]
     },

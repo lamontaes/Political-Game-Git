@@ -254,6 +254,7 @@
           "text": "Nothing's the matter. You're right on time.",
           "next": "f1",
           "lie": "Her boss just told you she's the one who'll be let go.",
+          "insteadOf": 2,
           "records": ["You told Shay Burdette nothing was the matter"]
         },
         {

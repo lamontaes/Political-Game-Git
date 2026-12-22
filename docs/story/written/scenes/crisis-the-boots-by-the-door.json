@@ -172,6 +172,7 @@
           "text": "He was hurt.",
           "next": "b4b",
           "lie": "He's dead.",
+          "insteadOf": 1,
           "records": [
             "You told Tina Marrow that Cal was hurt, when you knew he was dead"
           ]

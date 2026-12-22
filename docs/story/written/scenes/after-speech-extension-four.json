@@ -109,6 +109,7 @@
           "text": "They've got the wrong person.",
           "next": "d2",
           "lie": "You owe on the loan",
+          "insteadOf": 1,
           "records": [
             "You told your boss the loan company had the wrong person"
           ]

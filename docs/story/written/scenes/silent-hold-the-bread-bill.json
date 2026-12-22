@@ -229,6 +229,7 @@
           "text": "Yes.",
           "next": "e1b",
           "lie": "You had all session, and you didn't.",
+          "insteadOf": 2,
           "records": ["You told Burl Haskins you'd have heard it anyway"]
         },
         {

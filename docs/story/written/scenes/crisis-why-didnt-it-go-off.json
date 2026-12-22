@@ -76,6 +76,7 @@
           "text": "I don't know yet.",
           "next": "b1",
           "lie": "You've had the write-up on your desk since Monday.",
+          "insteadOf": 2,
           "records": [
             "You told Carla Lindahl you didn't know why the siren failed, and you did"
           ]

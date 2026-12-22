@@ -157,6 +157,7 @@
           "text": "I voted for him, too.",
           "next": "g8a",
           "lie": "their record says they didn't vote for the President",
+          "insteadOf": 2,
           "records": [
             {
               "when": "the player's record says they didn't vote for the President",

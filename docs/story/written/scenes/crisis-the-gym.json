@@ -223,6 +223,7 @@
           "text": "Everybody's going to be all right.",
           "next": "f3",
           "lie": "Two people are dead, and you know it.",
+          "insteadOf": 1,
           "records": [
             "You told the gym that everybody was going to be all right, and you knew they weren't"
           ]
@@ -296,6 +297,7 @@
           "text": "I don't know yet.",
           "next": "h2",
           "lie": "You know of two.",
+          "insteadOf": 1,
           "records": [
             "You told Neil Aoki that you didn't know if anybody was dead, and you did"
           ]
