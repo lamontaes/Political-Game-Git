@@ -562,6 +562,11 @@ const storyPhoto = (story) => story.picture?.url;
 function hideNewsToast() {
   hideToast($("news-surface"));
 }
+/** When the player moves time on, what the day opened with goes: the news and who they are. */
+function hideDaysNotes() {
+  hideNewsToast();
+  hideToast($("you-note"));
+}
 /**
  * The night's paper: the news engine's stories the player heard, newest
  * first, only those still news on its date (the archive keeps the rest).
@@ -591,6 +596,28 @@ function showNewsSurface(news) {
   };
   $("news-surface-close").onclick = hideNewsToast;
   showToast($("news-surface"));
+}
+/**
+ * Who the player is and where, for the first evening: their name, the first line their own
+ * card says of them (card.ts summaryOf) and the town they live in. It tells and asks nothing.
+ */
+async function showYouNote() {
+  const you = await api(
+    `/api/known?${new URLSearchParams({ id: me.id, other: me.id })}`,
+  );
+  const [line] = you.summary;
+  $("you-note-label").textContent = you.name;
+  $("you-note-line").textContent = line;
+  $("you-note-place").textContent = you.home;
+  // A line that already names the town isn't followed by it.
+  $("you-note-place").hidden = !you.home || line.includes(you.home);
+  $("you-note-open").onclick = () => {
+    hideToast($("you-note"));
+    void openSheet("who");
+  };
+  $("you-note-close").setAttribute("aria-label", controls.opening.closeYou);
+  $("you-note-close").onclick = () => hideToast($("you-note"));
+  showToast($("you-note"));
 }
 // Escape closes the top thing that is open and restores focus; only when nothing is open does it
 // open Options (owner, Sept 20: "Escape dismisses the top applicable transient context and
@@ -1772,14 +1799,14 @@ function atThePolls(scene) {
 for (const mode of ["day", "week"])
   $(mode).addEventListener("click", () => {
     // Living on puts the evening's paper away.
-    hideNewsToast();
+    hideDaysNotes();
     return act(`/api/advance?mode=${mode}`);
   });
 // Hour lets an hour go by where the player stands (the clock's own wait, /api/wait):
 // the people at a place are those there at that hour, so waiting is how a player
 // lets the shift change. A scene the director fires stops it there, as with Day.
 $("hour").addEventListener("click", () => {
-  hideNewsToast();
+  hideDaysNotes();
   return act("/api/wait?hours=1");
 });
 // Stories News held when it was last open: a dot on the rail's News icon until it is read.
@@ -6980,18 +7007,49 @@ async function offerPlayAs(life) {
 }
 async function enterAs(life, personId) {
   frontPanel(null);
-  const value = await post(`/api/play?id=${encodeURIComponent(personId)}`);
+  try {
+    await openLife({
+      ...life,
+      ...(await post(
+        `/api/play?${new URLSearchParams({ id: personId, opens: "1" })}`,
+      )),
+    });
+  } catch (error) {
+    $("front-status").textContent = error.message;
+    show("front-status", true);
+    frontPanel("front-pick");
+  }
+}
+/**
+ * A game opens on this person's evening: the player New game made, or whoever was picked in Play as.
+ * Everything is made ready behind the loading card, which goes when the first box is drawn.
+ */
+async function openLife(life) {
+  const opening = await api(
+    `/api/opening?id=${encodeURIComponent(life.personId)}`,
+  );
   me = {
-    id: value.personId,
+    id: life.personId,
     placeName: life.placeName,
     date: life.date,
     names: life.names,
   };
+  if (opening?.home) me.minuteOfDay = opening.home.minuteOfDay;
+  renderPacket(life.packet);
+  await refresh({ keepBackdrop: Boolean(life.sceneMomentId) });
+  const news = await nightsNews(life.personId);
+  // The address the director staged for the evening plays first and sets the one
+  // backdrop the opening loads. The night's news waits until the speech ends (C5;
+  // owner, Nov 7: "News pop-ups wait until the scene ends"). The scene says its own
+  // arrival; nothing lands the player twice (owner, Nov 23, P7 and P19: "I thought I
+  // was sitting at the kitchen table"). The server names no scene only for a President,
+  // who gives the address.
+  if (life.sceneMomentId) await showStory(life.sceneMomentId);
   show("front", false);
   for (const id of ["rings", "card"]) show(id, true);
   $("game").classList.add("in-play");
-  renderPacket(value.packet);
-  await refresh();
+  await showYouNote();
+  showNewsSurface(news);
 }
 
 /**
@@ -7185,7 +7243,7 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     let life;
     try {
       life = await post(
-        `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}) })}`,
+        `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}), ...(pick ? { pick: "1" } : {}) })}`,
       );
     } finally {
       progress.stop();
@@ -7195,7 +7253,8 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     if (loadingTitle && life.placeName)
       loadingTitle.textContent = life.placeName;
     if (life.capitol) $("backdrop").src = capitolSrc(life.capitol);
-    // The story plays to its end (or a click) before the life opens.
+    // The story plays to its end (or a click) before the life opens (Advanced has none:
+    // nobody is picked yet).
     await playStory();
     show("loading-story", false);
     // Advanced: the world is built; choose whom to play, with no address.
@@ -7203,33 +7262,7 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
       await offerPlayAs(life);
       return;
     }
-    const opening = await api(
-      `/api/opening?id=${encodeURIComponent(life.personId)}`,
-    );
-    me = {
-      id: life.personId,
-      placeName: life.placeName,
-      date: life.date,
-      names: life.names,
-    };
-    if (opening?.home) me.minuteOfDay = opening.home.minuteOfDay;
-    // Home that evening (the server's rule for the opening day), made ready behind
-    // the loading card.
-    renderPacket(life.packet);
-    await refresh({ keepBackdrop: true });
-    const news = await nightsNews(life.personId);
-    // The scene the director staged for the evening (the address) plays first
-    // and sets the one backdrop the opening loads. The night's news pops up
-    // after it opens, so it waits until the speech ends (C5; owner, Nov 7:
-    // "News pop-ups wait until the scene ends").
-    // The address scene says its own arrival; nothing lands the player twice
-    // (owner, Nov 23, P7 and P19: "I thought I was sitting at the kitchen table").
-    await showStory(life.sceneMomentId);
-    // The first box is drawn: the loading card goes, and the game is on screen with it.
-    show("front", false);
-    for (const id of ["rings", "card"]) show(id, true);
-    $("game").classList.add("in-play");
-    showNewsSurface(news);
+    await openLife(life);
   } catch (error) {
     bar.hidden = true;
     $("front-status").textContent = error.message;

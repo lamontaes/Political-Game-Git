@@ -15,8 +15,8 @@ const arrivals = new WeakMap<CoreState, Map<string, number>>();
 
 /**
  * When the player lands at home on the opening day (owner, Oct 14: home after
- * the address): once the household's last shift that day has ended, from each
- * member's own work spans, and never before the address airs at the player's
+ * the address): once their own shift and the household's that evening
+ * have ended, from each member's own work spans, and never before the address airs at the player's
  * own clock (src/core2/data/opening/address-airing.json), the hour a household with no
  * one at work sits down to it.
  */
@@ -30,14 +30,23 @@ export function openingArrivalMinute(
   const household = core.households.get(
     core.people.get(playerId)?.householdId ?? "",
   );
-  const ends = (household?.memberIds ?? [playerId])
-    .filter((id) => core.people.get(id)?.alive)
-    .flatMap((id) => workSpansOf(core, id, core.date) ?? [])
-    .map((span) => span.endMinute);
   const airs = addressAiring(
     core,
     core.people.get(playerId)?.placeId ?? "",
   ).minuteOfDay;
+  const ends = (household?.memberIds ?? [playerId])
+    .filter((id) => core.people.get(id)?.alive)
+    .flatMap((id) =>
+      (workSpansOf(core, id, core.date) ?? [])
+        // A shift that starts later that night begins from home. Someone else
+        // at work through midnight isn't home that evening to wait for.
+        .filter(
+          (span) =>
+            span.startMinute < airs &&
+            (id === playerId || span.endMinute < MINUTES_PER_DAY),
+        )
+        .map((span) => span.endMinute),
+    );
   const minute = Math.min(Math.max(airs, ...ends), MINUTES_PER_DAY - 1);
   if (!arrivals.has(core)) arrivals.set(core, new Map());
   arrivals.get(core)!.set(key, minute);

@@ -143,6 +143,8 @@ export interface OpeningStory {
   };
   /** The handoff: the player's household at home on the evening of day one. */
   readonly home: {
+    /** Whom the game opens on: the player New game made, or the person picked in Play as. */
+    readonly personId: PersonId;
     readonly date: string;
     readonly householdId: string;
     readonly memberIds: readonly PersonId[];
@@ -272,6 +274,7 @@ export function composeOpeningStory(
       sourceRecordIds: allIds,
     },
     home: {
+      personId: playerId,
       date: core.date,
       householdId: player.householdId,
       memberIds: (household?.memberIds ?? []).filter(

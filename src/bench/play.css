@@ -2288,6 +2288,7 @@ body:not(.dev) .dev-only {
 #game.sheet-open #person,
 #game.sheet-open #journal-note,
 #game.sheet-open #news-surface,
+#game.sheet-open #you-note,
 #game.sheet-open #filing-note,
 #game.sheet-open #office-note {
   visibility: hidden;
@@ -2563,6 +2564,7 @@ body:not(.dev) .dev-only {
   margin: 0;
 }
 #game.person-open #news-surface,
+#game.person-open #you-note,
 #game.person-open #filing-note,
 #game.person-open #office-note {
   visibility: hidden;
@@ -2632,6 +2634,26 @@ body:not(.dev) .dev-only {
   max-width: 340px;
   padding: 12px 12px 12px 16px;
 }
+/* The bottom corner the date and time leave free: the Journal's new line, and
+   under it who you are on the first evening. */
+#corner-notes {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 26px;
+  z-index: 4;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+#corner-notes > .toast {
+  position: static;
+}
+#you-note {
+  gap: 4px;
+  width: max-content;
+  max-width: min(420px, calc(var(--vw) - 2 * var(--gutter)));
+  padding: 12px 12px 12px 16px;
+}
 /* The filing note takes the other top corner. */
 #filing-note {
   right: auto;
@@ -2650,6 +2672,7 @@ body:not(.dev) .dev-only {
   gap: 4px;
 }
 #news-surface-open,
+#you-note-open,
 #filing-note-open,
 #office-note-open {
   display: grid;
@@ -3073,6 +3096,7 @@ body:not(.dev) .dev-only {
   text-align: right;
 }
 #game.sheet-open #news-surface,
+#game.sheet-open #you-note,
 #game.sheet-open #filing-note,
 #game.sheet-open #office-note {
   visibility: hidden;

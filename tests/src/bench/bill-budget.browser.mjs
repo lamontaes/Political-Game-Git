@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -91,21 +92,7 @@ try {
     "Player:",
     names[at],
   );
-  for (let i = 0; i < 20; i += 1) {
-    // A colleague asks for your vote the evening before: refuse ("I can't vote for it"), the reply
-    // that leaves the vote the player's own to cast; agreeing would choose the side asked for.
-    const replies = page.locator("#talk-choices .reply");
-    if ((await replies.count()) > 0 && (await replies.first().isVisible())) {
-      const undecided = replies.filter({ hasText: /can.t vote|undecided/i });
-      await (
-        (await undecided.count()) ? undecided.first() : replies.first()
-      ).click();
-    } else if (await visible("talk-next")) await tap("talk-next");
-    else if (await visible("talk-leave")) await tap("talk-leave");
-    else if (await visible("continue")) await tap("continue");
-    else if (!(await page.locator("#week").isDisabled())) break;
-    await page.waitForTimeout(800);
-  }
+  await playThroughOpening(page);
   // Play days until the evening before a floor day holds the player for a bill.
   let held = false;
   for (let day = 0; day < 400 && !held; day += 1) {

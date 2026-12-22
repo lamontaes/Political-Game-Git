@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -73,20 +74,7 @@ try {
     "Player:",
     names[at],
   );
-  for (let i = 0; i < 20; i += 1) {
-    if (await visible("talk-next"))
-      await page
-        .locator("#talk-next")
-        .click({ timeout: 5000 })
-        .catch(() => {});
-    else if (await visible("continue"))
-      await page
-        .locator("#continue")
-        .click({ timeout: 5000 })
-        .catch(() => {});
-    else if (!(await page.locator("#week").isDisabled())) break;
-    await page.waitForTimeout(800);
-  }
+  await playThroughOpening(page);
   const openOffice = async () => {
     await page
       .locator('#rings [data-tab="politics"]')
