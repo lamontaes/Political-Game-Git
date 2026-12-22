@@ -1,0 +1,83 @@
+{
+  "id": "combative-democrat-one-railroad",
+  "kind": "combative",
+  "party": "Democratic",
+  "who": "Early fifties, a lawyer who used to take companies to court. Blunt, quick, a reader of history, and better at saying who is responsible than at soothing anybody.",
+  "about": "A few companies have gotten so big that people have to take whatever they're handed. The country broke that kind of power once, and this President means to do it again.",
+  "world": "A first term, in a year when people feel squeezed. No fresh disaster and no new war. Works when this President wants tougher rules on very large companies, insurers or mergers.",
+  "needs": [
+    "This is the President's first inauguration",
+    "The President used to be a lawyer who took companies to court",
+    "The President wants tougher limits on very large companies",
+    "The old federal laws against monopolies are still in force",
+    "Large companies in the world have been buying up smaller ones, and some hospitals have closed",
+    "Box 8's swap: the President's party has a wide margin in the Senate, so a tie is unlikely"
+  ],
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "Thank you. Please, sit down, if you've got a chair. I can see from here that most of you don't. The chairs are all up on this side, with the people who can already get somebody to call them back. You're the ones who rode a bus all night and have been on your feet since before the sun came up. So if it's all right with the folks behind me, I'm going to talk to you."
+    },
+    {
+      "to": "country",
+      "text": "There was a time in this country when a farmer would load up a whole year's wheat and drive it to the railroad, and there was only the one railroad. The man at the window told him what it would cost to ship. It didn't matter if it was fair. If he didn't care for the price, he could turn the wagon around and take his wheat home. Out on the plains, there were winters when families burned their own corn in the stove, because it cost them less than coal and nobody would pay them enough to haul it."
+    },
+    {
+      "to": "people",
+      "text": "Those people didn't have money, and they didn't have friends in this city. They met in schoolhouses, after the milking was done, and sat at desks that were too small for them. The newspapers the railroads owned had a fine time laughing at them. They kept meeting. It took them most of their lives. But they got their laws, and they got them passed in this building behind me. And what those laws said was that in a free country, no private man gets to be so strong that everybody else has to take what he gives them."
+    },
+    {
+      "to": "country",
+      "text": "Well, there's only the one railroad again. Now it's the bank on your corner, which got bought, and then the bank that bought it got bought. It's the drugstore, and the meatpacker, and the outfit that sells a farmer his seed. Every time, somebody came to this city in a good suit and promised that you'd be better off. And every time, somebody up here believed him, or found it convenient to say so. Some of them were in my party. I'm not going to stand here and pretend they weren't."
+    },
+    {
+      "to": "families",
+      "text": "I was a lawyer before I did this. A man came to see me once with a letter from his insurance company. He'd opened it and folded it up again so many times that it was coming apart, and he'd put tape on it. It was about his wife. It said no. I turned it over looking for a name, so I'd know who to call, and there wasn't one. I've read a lot of those letters since then. I've never found a name on any of them."
+    },
+    {
+      "to": "people",
+      "text": "The people who send those letters are watching this today. I spent a good part of my life across a table from you, so you know I'll say it to your face. I don't hate you, and I'm not after what you earned. Build something good, get rich, and I'll shake your hand. But you got so big that you quit having to be any good. When you treat people badly, they can't take their business across the street. You bought the other side of the street."
+    },
+    {
+      "to": "congress",
+      "text": "The laws those farmers won are still the law. They've been sitting in a drawer a few blocks from here, and a few minutes ago I swore to see the laws carried out, so I'm going to go and open it. I can start that by myself. I can't finish it without Congress. When my bill gets to you, the hall outside your office is going to fill up with very pleasant people in very good shoes, and they'll have a sheet of paper that explains why this isn't the time. Walk past them. Shut your door, and call somebody back home, and ask them how long they've been on hold."
+    },
+    {
+      "to": "vice-president",
+      "text": "It may come down to one vote. If the Senate splits even, that vote belongs to the Vice President, and I thought hard about that when I was choosing. I didn't want somebody who would have to call me to find out what to do. I've watched this Vice President tell powerful people no, and then stay in the room while they yelled about it. I don't expect to get that call.",
+      "swaps": [
+        {
+          "when": "the President's party has a wide margin in the Senate",
+          "text": "The Vice President is going to be in the middle of this with me. A lot of people advised me to pick somebody who'd make the big companies feel calmer. I've watched this Vice President tell powerful people no, and then stay in the room while they yelled about it. So if anybody is planning to go down the hall and look for the easy one in this administration, I'd save the trip."
+        }
+      ]
+    },
+    {
+      "to": "people",
+      "text": "I've been told that talking this way divides the country. I'd ask anybody who thinks so to go to a town where the hospital closed. In a lot of those places it was making money. It just wasn't making enough to suit somebody who had never set foot in it. So now a woman has her baby in the front seat of a car, forty miles up a dark road, and I'm told the trouble started when I brought it up. The country was already divided. I'm talking about who did it."
+    },
+    {
+      "to": "states",
+      "text": "I'd like the governors to come in on this with me. You've had these companies in your offices. They ask what you'll give them, and they tell you the state next door is offering more, and then they go next door and say the same thing about you. So you've had to sit there and bid against your own neighbors, with money that was supposed to go to your schools. The next time one of them calls, call each other first. Then call me. I'd like to see them do the bidding for once."
+    },
+    {
+      "to": "people",
+      "text": "Some of you own a business, and you voted against me, and you've been standing there with your arms folded this whole time. I don't blame you. You've heard politicians talk about business before. But I think you know this better than anybody. You know what it is to have one supplier, and one place to sell, and a phone call that says the terms have changed. You did everything right and you got squeezed anyway. You don't have to like me. Just watch what I do, and see who it helps."
+    },
+    {
+      "to": "families",
+      "text": "And the rest of you, don't wait for me. You've been sitting at the kitchen table with those letters thinking it was only you, or that you'd filled something out wrong. You didn't. Ask next door. I'd bet you anything there's one in their drawer, too. Those farmers thought it was just them, until somebody finally stood up in a schoolhouse and read the bill out loud."
+    },
+    {
+      "to": "close",
+      "text": "I'm not going to win every one of these. They've got more lawyers than I do, and they can afford to wait. But here's what I can give you, and it's something you'll never get from them. When I make a decision that touches your life, my name will be on it. If I'm wrong, you'll know who was wrong, and in four years you can throw me out for it. Nobody ever let you vote on them. You can vote on me. So let's get started. Thank you, God bless you, and God bless the United States of America."
+    }
+  ],
+  "sources": [
+    "Franklin Roosevelt 1933 (presidency.ucsb.edu/documents/inaugural-address-8): names who failed the country, then turns to what will be done, and says what can be done without waiting on Congress.",
+    "Trump 2017 (inaugural-address-14): opens by turning from the platform to the crowd and says who did well while others paid.",
+    "Clinton 1993 (inaugural-address-51): criticizes the capital, the speaker's own side included, while standing in it.",
+    "Lincoln 1865 (inaugural-address-35): goes back to how the quarrel began before saying what to do about it.",
+    "The farmers' fight with the railroads is the Granger and Alliance movement of the 1870s to 1890s, which led to the Interstate Commerce Act (1887) and helped make the ground for the Sherman Act (1890). Burning corn for fuel on the plains in those years is well recorded."
+  ]
+}
