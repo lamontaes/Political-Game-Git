@@ -57,10 +57,12 @@ export interface PersonWork {
  * words reader, Nov 14). A title that does not begin with "City", or one at an
  * employer whose name carries no kind, is as stored.
  */
-export function jobTitleByKind(
+function jobTitleByKind(
   title: string,
   employer: string | null | undefined,
 ): string {
+  if (RECORD_KIND.test(title))
+    throw new Error(`"${title}" is a record's kind, not a job's title.`);
   const rest = /^city (?<role>\S.*)$/i.exec(title)?.groups?.role;
   const kind = employer
     ? /^(?:(?:charter|civil|metro) )?(?<kind>town|city|village|borough|township|plantation) of /i
@@ -71,6 +73,9 @@ export function jobTitleByKind(
   return `${kind.charAt(0).toUpperCase()}${kind.slice(1)} ${rest}`;
 }
 
+/** A record's own word for a kind ("legislature-lower"), which nobody is called. */
+const RECORD_KIND = /^[a-z\d]+(?:-[a-z\d]+)+$/;
+
 /** A held job's title, said by the kind of government that employs them. */
 export function jobTitleSaid(
   core: CoreState,
@@ -80,6 +85,29 @@ export function jobTitleSaid(
     job.title,
     core.organizations.get(job.organizationId as never)?.name,
   );
+}
+
+/**
+ * A job as its holder says it, before its article: an office only one person
+ * holds is "the governor"; a seat on a body, and any other job, takes "a" or
+ * "an" from the English engine (`withArticle` leaves "the" as it is).
+ */
+export function jobPositionSaid(
+  core: CoreState,
+  job: {
+    readonly id: string;
+    readonly personId: string;
+    readonly title: string;
+    readonly organizationId: string;
+  },
+): string {
+  if (!seatJobOf(job.id)) return jobTitleSaid(core, job);
+  const said = officeInSentence(jobTitleSaid(core, job));
+  // The one of their offices that is also their job.
+  const seat = personWorkOf(core, job.personId).offices.find(
+    (office) => office.organizationId,
+  );
+  return seat?.seats === 1 ? `the ${said}` : said;
 }
 
 /** A title that names a body of several members, not one seat in it. */

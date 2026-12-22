@@ -6,7 +6,18 @@
  * SG-CORE-outside-governments covers it until every government that
  * acts here keeps a treasury.
  */
+import { corePlaceStateIdentities } from "./place-lookup";
 import type { CoreAPI, Source } from "./types";
+
+/** A government's name from its key: a state's or territory's as people write it ("Ohio"); the nation's is its key ("US"). */
+function governmentName(governmentKey: string): string {
+  if (governmentKey === "US") return governmentKey;
+  const state = corePlaceStateIdentities().find(
+    (row) => row.jurisdictionKey === governmentKey,
+  );
+  if (!state) throw new Error(`No state or territory ${governmentKey}.`);
+  return state.name;
+}
 
 export function outsideGovernment(api: CoreAPI, governmentKey: string): string {
   const id = `organization:outside-government:${governmentKey}`;
@@ -22,7 +33,7 @@ export function outsideGovernment(api: CoreAPI, governmentKey: string): string {
     api.addOrganization({
       id,
       placeId: governmentKey,
-      name: governmentKey,
+      name: governmentName(governmentKey),
       kind: "government-outside",
       liquidMinor: 0,
       outsideFlow: source,

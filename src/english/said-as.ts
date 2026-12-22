@@ -560,27 +560,37 @@ function placeOnce(now: string, before: string): string {
  * every later whole-word mention in these texts, in order, becomes the word
  * for it ("a day off from work", "Work wears me out."). `named` says whether
  * an earlier text already named it; it returns the texts and whether the name
- * has now been said.
+ * has now been said. A name inside one of the `titles` is part of a job's title
+ * ("the state" in "the state auditor") and stays.
  */
 export function nameOnceThen(
   texts: readonly string[],
   name: string,
   tie: "student" | "worker",
   named: boolean,
+  titles: readonly string[] = [],
 ): { texts: string[]; named: boolean } {
   const word = ownPlaceSaid(tie);
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`(?<![\\w'])${escaped}(?![\\w'])`, "gi");
+  const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escaped = literal(name);
+  const inTitle = titles
+    .filter((title) => title.toLowerCase() !== name.toLowerCase())
+    .flatMap((title) => {
+      const at = title.toLowerCase().indexOf(name.toLowerCase());
+      if (at < 0) return [];
+      const before = literal(title.slice(0, at));
+      const after = literal(title.slice(at + name.length));
+      return [`(?!(?<=${before})${escaped}${after}(?![\\w']))`];
+    })
+    .join("");
+  const mention = `(?<![\\w'])${inTitle}${escaped}(?![\\w'])`;
+  const pattern = new RegExp(mention, "gi");
   // A worker's later mention after a frame that already says work, or that
   // takes "with" or "for", is "there" (said-as.json ownPlaceThere).
   const frames =
     tie === "worker"
       ? data.ownPlaceThere.frames.map(
-          (frame) =>
-            new RegExp(
-              frame.replace("{name}", `(?<![\\w'])${escaped}(?![\\w'])`),
-              "gi",
-            ),
+          (frame) => new RegExp(frame.replace("{name}", mention), "gi"),
         )
       : [];
   let said = named;

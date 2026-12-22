@@ -44,6 +44,8 @@ import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, Source } from "../types";
 import { giveLivingCost, spendLivingCost } from "../official-living";
 import payFacts from "../../../data/source/official-office-pay/facts.json" with { type: "json" };
+import { officeById, termById } from "../offices-reads";
+import { congressTitle } from "../offices-state";
 import { outsideGovernment } from "../outside-governments";
 import { placeStateKey } from "../place-map";
 import { keepsWhy } from "../why-kept";
@@ -310,6 +312,20 @@ function countedUntilMet(api: CoreAPI, row: OfficialRow): boolean {
   return !keepsWhy(core, row.id);
 }
 
+/**
+ * The title of the office an official holds, as its own record spells it for
+ * that state. A member of Congress from another state has no office record
+ * here, so theirs is their delegation's.
+ */
+function officeTitleOf(api: CoreAPI, row: OfficialRow): string {
+  const term = row.termId ? termById(api, row.termId) : undefined;
+  const title = term ? officeById(api, term.officeId)?.title : undefined;
+  if (title) return title;
+  if (row.bodyKind === "us-senate" || row.bodyKind === "us-house")
+    return congressTitle(row.stateKey, row.bodyKind);
+  throw new Error(`No office on record for ${row.id} in ${row.seatId}.`);
+}
+
 function seat(api: CoreAPI, row: OfficialRow): void {
   const person = api.state.people.get(row.id);
   if (!person?.alive || table(api, "pay").get(row.id)) return;
@@ -344,7 +360,7 @@ function seat(api: CoreAPI, row: OfficialRow): void {
       id: jobId,
       personId: row.id,
       organizationId: payerId,
-      title: row.officeKind,
+      title: officeTitleOf(api, row),
       wageDailyMinor: Math.round(salary.annualMinor / 365),
       hoursDaily: 0,
       source,

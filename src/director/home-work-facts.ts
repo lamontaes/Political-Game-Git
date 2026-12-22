@@ -14,6 +14,7 @@ import { ageOnDate, daysBetweenText } from "../core2/kernel/dates";
 import { FAMILY_QUARREL } from "../core2/modules/people";
 import { unionStart } from "../core2/modules/partnerships";
 import { P } from "../core2/parameters";
+import { jobPositionSaid } from "../core2/person-work";
 import { coreAPI } from "../core2/state";
 import { DEATH_CAUSE_FACT_KEY } from "../core2/modules/health";
 import type { CoreState, PersonId } from "../core2/types";
@@ -117,7 +118,7 @@ function workFacts(
   };
   if (sayableJobTitle(held.job.title))
     facts.position = {
-      text: withArticle(held.job.title),
+      text: withArticle(jobPositionSaid(core, held.job)),
       sourceRecordIds: [causeId, held.job.id],
     };
   return facts;

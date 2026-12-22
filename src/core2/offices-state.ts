@@ -446,6 +446,15 @@ function seatElectionYear(
     : year + 2;
 }
 
+/** What a state's or territory's member of each house of Congress is called ("Delegate", "Resident Commissioner"). */
+export const congressTitle = (
+  stateKey: string,
+  body: "us-senate" | "us-house",
+): string =>
+  body === "us-senate"
+    ? "U.S. Senator"
+    : (REPRESENTATION[stateKey]?.houseMember ?? "U.S. Representative");
+
 /** Federal offices covering the town. */
 export function federalOffices(
   stateKey: string,
@@ -506,7 +515,7 @@ export function federalOffices(
         governmentName: "United States Senate",
         bodyName: "United States Senate",
         kind: "us-senate",
-        title: "U.S. Senator",
+        title: congressTitle(stateKey, "us-senate"),
         seats: 2,
         termYears: 6,
         termStarts: "01-03",
@@ -547,7 +556,7 @@ export function federalOffices(
       governmentName: "United States House of Representatives",
       bodyName: "United States House of Representatives",
       kind: delegate ? "us-house-delegate" : "us-house",
-      title: special?.houseMember ?? "U.S. Representative",
+      title: congressTitle(stateKey, "us-house"),
       seats: Math.max(house.length, 1),
       termYears: houseTerm,
       // Every seat is up together: terms end at noon on January 3 of an odd
