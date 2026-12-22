@@ -23,6 +23,7 @@ import {
 import { livingCostParts, outsideCostParts } from "../living-cost-split";
 import { splitMarketDemand } from "../business-books";
 import { openingWorkCommitments } from "../work-reads";
+import { drawnRoom } from "./counted-moves";
 import { coreAPI } from "../state";
 import { OUTSIDE_MARKET_KIND } from "../opening-outside-market";
 import { notifyCountedWages, notifySalesReceipt } from "../finance-notices";
@@ -1969,8 +1970,41 @@ function releaseToOne(
   filled: boolean,
 ): void {
   const held = heldJobHeads(rt, h);
+  if (rt.store.weightOf(h) > 1)
+    keepBuildingRecord(core, rt, h, rt.store.countedMembers(h));
   rt.store.releaseWeight(h, filled);
   keepJobHeads(core, rt, h, held);
+}
+
+/**
+ * The last record of a building (a town's group home, prison or dormitory) is
+ * about to hand over people it stood for. They still live there, so a record
+ * of their own is drawn in the building. It stands for nobody until they are
+ * handed to it, and it holds the same group's money, which is theirs.
+ */
+function keepBuildingRecord(
+  core: CoreState,
+  rt: ResidentsRuntime,
+  h: CountedHousehold,
+  /** The members of the record that those left behind are like. */
+  members: readonly number[],
+): void {
+  if (!h.quarters || !members.length) return;
+  const store = rt.store;
+  for (const other of store.liveHouseholds())
+    if (
+      other !== h &&
+      other.placeId === h.placeId &&
+      other.quarters === h.quarters &&
+      store.countedCount(other)
+    )
+      return;
+  const record = drawnRoom(coreAPI(core), rt, h, members);
+  admitCountedHousehold(core, record, 0);
+  store.regroup(
+    store.liveHousehold(record.household.id)!,
+    store.groups[h.group]!,
+  );
 }
 
 /**
@@ -2790,6 +2824,12 @@ export function countedPartDeath(
   h.workCommitments = h.workCommitments.filter((row) => !ended.has(row.jobId));
   // The heads are set against the weight the record stood for, then the
   // record's weight falls by the share (so the default heads fall with it).
+  keepBuildingRecord(
+    core,
+    rt,
+    h,
+    store.countedMembers(h).filter((member) => member !== m),
+  );
   store.dieInPart(h, share);
   for (const row of left) {
     const job = h.jobs.find((candidate) => candidate.id === row.id)!;

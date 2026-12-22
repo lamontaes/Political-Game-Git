@@ -411,14 +411,33 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
       }
     }
     // No unexplained rooms: the rooms at the year's end are the opening's
-    // (deaths may empty one) or ones the waiting list filled, none of the
-    // opening's with more members than it opened with, and none outside the
-    // civilian labor force holds a job or a share of the unplaced workers.
+    // (deaths may empty one), ones the waiting list filled, or one drawn for
+    // the people a building's last counted room stood for, which names that
+    // room. None of the opening's has more members than it opened
+    // with, and none outside the civilian labor force holds a job or a share
+    // of the unplaced workers.
+    const explained = (
+      id: string,
+      quarters: string,
+      estimatedFrom?: string,
+    ): boolean => {
+      if (opening.has(id) || admitted.has(id)) return true;
+      const like = /^Like the counted room (\S+)\.$/.exec(
+        estimatedFrom ?? "",
+      )?.[1];
+      if (!like) return false;
+      const room = store.households[store.householdOf.get(like) ?? -1];
+      expect(room?.quarters, `${id}, drawn for the rest of ${like}`).toBe(
+        quarters,
+      );
+      return explained(like, quarters, room?.source.estimatedFrom);
+    };
     let outside = 0;
     for (const h of store.liveHouseholds()) {
       if (!h.quarters) continue;
-      // A room not in the opening is one the waiting list filled.
-      expect(opening.has(h.id) || admitted.has(h.id), h.id).toBe(true);
+      expect(explained(h.id, h.quarters, h.source.estimatedFrom), h.id).toBe(
+        true,
+      );
       if (opening.has(h.id))
         expect(store.countedCount(h), h.id).toBeLessThanOrEqual(
           members.get(h.id) ?? 0,
@@ -435,7 +454,10 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
     }
     for (const home of core.households.values()) {
       if (!home.quarters) continue;
-      expect(opening.has(home.id) || admitted.has(home.id), home.id).toBe(true);
+      expect(
+        explained(home.id, home.quarters, home.source.estimatedFrom),
+        home.id,
+      ).toBe(true);
       const alive = home.memberIds.filter((id) => core.people.get(id)?.alive);
       expect(alive.length, home.id).toBeLessThanOrEqual(
         members.get(home.id) ?? Infinity,

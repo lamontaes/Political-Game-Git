@@ -22,7 +22,10 @@ import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { lawChain } from "../../../src/core2/modules/laws";
-import { residentsRuntime } from "../../../src/core2/modules/residents";
+import {
+  countedPartDeath,
+  residentsRuntime,
+} from "../../../src/core2/modules/residents";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
 
 /** The month's deaths are kept only with bookkeeping on (births-counted.ts). */
@@ -227,7 +230,7 @@ it("the town pays for everyone who dies with a record that goes whole, month aft
   );
 }, 300_000);
 
-it("meeting every resident of a town's group homes takes nobody else off its counts", () => {
+it("meeting every resident of a town's group homes leaves the rest counted in the same building", () => {
   const passedOver: string[] = [];
   for (let n = 0; n < 6; n += 1) {
     const { place, where } = draw("homes", n);
@@ -240,16 +243,58 @@ it("meeting every resident of a town's group homes takes nobody else off its cou
       passedOver.push(`${where}: no group homes`);
       continue;
     }
+    const living = (quarters: string) =>
+      [...store.liveHouseholds()]
+        .filter((h) => h.placeId === placeId && h.quarters === quarters)
+        .reduce((n, h) => n + store.weightedCount(h), 0);
+    const opened = store.householdOf.size;
+    let deaths = 0;
     // Down to the last of each kind, whose neighbors of its kind are all met.
     for (const h of residents) {
+      // One of two roommates dies in part of a building's last record: the
+      // other stays there too.
+      const alone = !residents.some(
+        (x) => x !== h && !x.gone && x.quarters === h.quarters,
+      );
+      if (alone && store.countedCount(h) === 2) {
+        const all = store.weightedPeople(placeId);
+        const there = living(h.quarters!);
+        countedPartDeath(core, store.memberIdsOf(h)[0]!, 1);
+        expect(
+          all - store.weightedPeople(placeId),
+          `${where}: dead`,
+        ).toBeCloseTo(1, 6);
+        expect(
+          there - living(h.quarters!),
+          `${where}: dead inside`,
+        ).toBeCloseTo(1, 6);
+        deaths += 1;
+      }
       const before = store.weightedPeople(placeId);
+      const inside = living(h.quarters!);
       const members = store.memberIdsOf(h);
+      const group = h.group;
+      const last = store.householdOf.size;
       fillInPerson(core, members[0]!);
       expect(
         before - store.weightedPeople(placeId),
         `${where}: people off the counts when ${h.id} (${h.quarters}) was met`,
       ).toBeCloseTo(members.length, 6);
+      expect(
+        inside - living(h.quarters!),
+        `${where}: people gone from the building when ${h.id} (${h.quarters}) was met`,
+      ).toBeCloseTo(members.length, 6);
+      // Whoever was drawn for the rest shares the money they already had.
+      for (const drawn of store.households.slice(last))
+        expect(drawn.group, `${where}: ${drawn.id}'s money`).toBe(group);
     }
+    const drawn = store.householdOf.size - opened;
+    expect(drawn, `${where}: buildings left with no record`).toBe(
+      new Set(residents.map((h) => h.quarters)).size,
+    );
+    process.stdout.write(
+      `buildings: ${where}; met all ${residents.length} rooms of ${drawn} buildings, with a death in the last room of ${deaths}\n`,
+    );
     return;
   }
   throw new Error(`no drawn town had group homes: ${passedOver.join("; ")}`);

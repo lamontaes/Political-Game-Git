@@ -5078,9 +5078,12 @@ export function electorateSample(
       householdsStoodFor(api.state as CoreState, v.id as PersonId),
     ]),
   );
-  const all = rows.reduce((n, r) => n + weightOf.get(r.id)!, 0);
+  // Someone drawn into a building since stands for people a met resident
+  // already speaks for, so they are no one more.
+  const spoken = rows.filter((r) => weightOf.get(r.id)! > 1e-9);
+  const all = spoken.reduce((n, r) => n + weightOf.get(r.id)!, 0);
   let before = 0;
-  const sample = rows.map((row) => {
+  const sample = spoken.map((row) => {
     const weight = weightOf.get(row.id)!;
     const rank = (before + weight / 2) / all;
     before += weight;

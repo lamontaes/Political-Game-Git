@@ -716,22 +716,14 @@ export class CountedStore {
       [...(group?.households ?? [])].map((i) => this.households[i]!),
     );
     // Alone in its group: the place's other records of its kind, rooms of
-    // its group-quarters type or households, so each type's count holds.
+    // its group-quarters type or households, so each type's count holds. A
+    // building's last record has one drawn beside it first (`keepBuildingRecord`).
     if (!found.size)
       found = near(
         [...this.liveHouseholds()].filter(
           (x) => x.placeId === h.placeId && x.quarters === h.quarters,
         ),
       );
-    // The only record of its kind here (a town's one group home): they join the
-    // place's other homes, so meeting its one resident takes nobody off the counts.
-    if (!found.size) {
-      // stopgapId: SG-GQ-last-room-to-homes
-      stopgap("SG-GQ-last-room-to-homes");
-      found = near(
-        [...this.liveHouseholds()].filter((x) => x.placeId === h.placeId),
-      );
-    }
     if (!found.size) return people;
     const added = people / found.size;
     this.version++;

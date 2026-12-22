@@ -159,12 +159,19 @@ it.each([
         continue;
       }
 
-      // The case is the one asked for: those met had stood for several.
-      if (countScale)
-        for (const id of filledIn)
-          expect(opened.get(id), `${where}: ${id} as counted`).toBeGreaterThan(
-            1,
-          );
+      // Nobody is a part of a person. A home that was lost since the opening
+      // stands for that one home, so the case asked for is that some of those
+      // met had stood for several.
+      for (const id of filledIn)
+        expect(
+          opened.get(id),
+          `${where}: ${id} as counted`,
+        ).toBeGreaterThanOrEqual(1);
+      const several = filledIn.filter((id) => opened.get(id)! > 1).length;
+      if (countScale && !several) {
+        passedOver.push(`${where}: nobody met had stood for several`);
+        continue;
+      }
       expect(new Set(after.map((v) => v.id)), where).toEqual(inSample);
       expect(after.length, `${where}: someone stands twice`).toBe(
         before.length,
@@ -265,8 +272,8 @@ it.each([
             platform: [],
           })),
         ).cast;
-      console.log(
-        `district sample: ${where}; ${filledIn.length} of ${before.length} voters met at the door, ${settled.size} in a household with work away from town; votes cast afar ${cast(before)}, then ${cast(after)}`,
+      process.stdout.write(
+        `district sample: ${where}; ${filledIn.length} of ${before.length} voters met at the door, ${several} of them having stood for several, ${settled.size} in a household with work away from town; votes cast afar ${cast(before)}, then ${cast(after)}; passed over: ${passedOver.join("; ") || "none"}\n`,
       );
       return;
     }
