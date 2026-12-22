@@ -1,3 +1,4 @@
+/* global console, process */
 /**
  * Ships Story's written speeches and scenes into the game.
  *

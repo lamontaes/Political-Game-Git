@@ -11,6 +11,7 @@ import { DevMode, type RunEvent, type LawLevel } from "./dev-mode";
 import { traceReport } from "./dev-trace";
 import { devViewList, devViewRoute, loadDevViews } from "./dev-views";
 import { compareProofs, recordProof, type RecordProof } from "./dev-proof";
+import { WRITTEN_SPEECHES } from "../director/written/bank";
 import type { CoreState } from "../core2/types";
 import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
@@ -91,6 +92,14 @@ export async function handleDev(
     // The views registered from src/bench/dev-views/ (dev-views.ts), for the page's slots; no town needed.
     await loadDevViews();
     send(200, devViewList());
+    return true;
+  }
+  if (route === "GET written-speeches") {
+    // The written speeches a new world may open on; no town needed.
+    send(
+      200,
+      WRITTEN_SPEECHES.map((row) => row.id),
+    );
     return true;
   }
   const here = world();
@@ -259,6 +268,14 @@ export async function handleDev(
     case "GET scenes":
       send(200, mode.scenes());
       return true;
+    case "GET written-scenes":
+      send(200, mode.writtenScenes());
+      return true;
+    case "POST written-scene": {
+      const input = await body(request);
+      send(200, mode.playWritten(String(input.sceneId)));
+      return true;
+    }
     case "GET waiting-scenes":
       send(200, mode.waitingScenes());
       return true;

@@ -921,7 +921,8 @@ function* benchWorldStages(
   // President's address and that night's news, composed once while the
   // world loads and kept on the director's ledger for the screens.
   if (playerId)
-    director.ledger.opening = recordOpeningStory(core, playerId) ?? undefined;
+    director.ledger.opening =
+      recordOpeningStory(core, playerId, settings.writtenSpeech) ?? undefined;
   const placeId = place.context.jurisdiction.id;
   const residents = [...core.people.values()]
     .filter((person) => person.placeId === placeId)

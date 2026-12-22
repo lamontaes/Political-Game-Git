@@ -19,6 +19,13 @@ import {
 import { backdropFor, peopleHere, type StageReason } from "./scene";
 import type { CoreState, PersonId } from "../core2/types";
 import type { Director } from "../director/ledger";
+import type { ScheduleEntry } from "../director/scheduling";
+import {
+  partName,
+  replyInWritten,
+  stagingOf,
+  talkOf,
+} from "../director/written/stage";
 
 /**
  * Dev mode's "why this reply": the scene's facts with the records each cites,
@@ -117,6 +124,41 @@ const STAGE_REASON: Readonly<Record<string, StageReason>> = {
   "former-coworkers": "coworker",
 };
 
+/** A written scene, staged: its picture, its people and its boxes, every word Story's. */
+function writtenStory(
+  core: CoreState,
+  personId: PersonId,
+  entry: ScheduleEntry,
+  minuteOfDay: number,
+) {
+  const { sceneId, cast } = entry.written!;
+  const { place } = stagingOf(sceneId);
+  const backdrop = backdropFor(core, place, minuteOfDay, personId);
+  const player = core.people.get(personId)!;
+  const written = talkOf(core, personId, entry);
+  // Nobody here has given the player a name, so each is said as Story says them.
+  const parts = Object.entries(cast).map(([part, id]) => ({
+    id,
+    name: partName(sceneId, part),
+    reason: "moment" as StageReason,
+  }));
+  const you = {
+    id: personId,
+    name: `${player.givenName} ${player.familyName}`,
+    reason: "you" as StageReason,
+  };
+  return {
+    momentId: entry.momentId,
+    place,
+    backdrop,
+    apart: false,
+    people: peopleHere(core, backdrop.file, [you, ...parts]).people,
+    narration: [],
+    written,
+    names: Object.fromEntries([you, ...parts].map((row) => [row.id, row.name])),
+  };
+}
+
 /** A big moment, staged: its setting's picture, the people there, the narration. */
 export function storyScene(
   core: CoreState,
@@ -133,6 +175,8 @@ export function storyScene(
   const book = director.ledger.people.get(personId);
   const entry = book?.schedule.find((row) => row.momentId === momentId);
   if (!entry) throw new Error("No scheduled moment with that id.");
+  if (entry.written)
+    return writtenStory(core, personId as PersonId, entry, minuteOfDay);
   // A scene with a purpose plays as its exchange: the asker's open and
   // statement, the replies the player taps, the answers, to its close. Its
   // situation is the one staged (a filing's household at home, not the clerk).
@@ -357,19 +401,14 @@ export function storyReply(
     .get(personId)
     ?.schedule.find((row) => row.momentId === momentId);
   if (!entry) throw new Error("No scheduled moment with that id.");
-  const recordId = replyInScene(
-    core,
-    director,
-    personId as PersonId,
-    entry,
-    path,
-    {
-      ...(options.held ? { includeHeld: true } : {}),
-      // The scene the reply was said in, so the next one of the moment
-      // does not take its place partway through.
-      ...(options.typeKey ? { typeKey: options.typeKey } : {}),
-    },
-  );
+  const recordId = entry.written
+    ? replyInWritten(core, personId as PersonId, entry, path)
+    : replyInScene(core, director, personId as PersonId, entry, path, {
+        ...(options.held ? { includeHeld: true } : {}),
+        // The scene the reply was said in, so the next one of the moment
+        // does not take its place partway through.
+        ...(options.typeKey ? { typeKey: options.typeKey } : {}),
+      });
   if (!recordId) throw new Error("Not a reply the scene offers.");
   return { recordId };
 }

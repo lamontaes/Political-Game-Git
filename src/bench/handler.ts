@@ -40,6 +40,7 @@ import {
 } from "./world";
 import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
+import { speechGiven } from "../director/written/stage";
 import { openingArrivalMinute, openingFrames } from "./opening";
 import { loadingStory } from "./loading";
 import { faceOf, scenePlace } from "./scene";
@@ -216,12 +217,17 @@ const ROUTES: readonly Route[] = [
         state.buildProgress = { stage: "done", done: 0, total: 0 };
         // A scene the director already staged for today (the address the
         // household watches that evening) plays first.
+        const written = speechGiven(world.director) !== null;
         const staged = world.director.ledger.people
           .get(entrant.personId)
           ?.schedule.find(
             (row) =>
               row.date === world.core.date &&
-              row.outcome.startsWith("scene") &&
+              // A written speech dev mode asked for is shown even in a life
+              // whose board passes the address over that day.
+              (row.outcome.startsWith("scene") ||
+                (written &&
+                  row.momentId.endsWith(world.director.ledger.opening!.id))) &&
               row.bindings.length > 0,
           );
         // Shown now, it is opened: the director's waiting list does not stop

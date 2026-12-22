@@ -1,0 +1,6 @@
+{
+  "about": "Where and when each written scene is played: the picture it's shown in (art/backdrops/manifest.json) and the minute of the day it stops the clock. A scene the bank holds with no row here is a fault.",
+  "scenes": {
+    "after-speech-five-sentences": { "place": "park", "minuteOfDay": 960 }
+  }
+}

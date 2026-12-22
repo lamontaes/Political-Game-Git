@@ -355,6 +355,12 @@ export interface ScheduleEntry {
    * the player met it ("not met in time"). Its outcome is then a journal line.
    */
   closed?: string;
+  /** A scene played from Story's own file (src/director/written/stage.ts), with who plays each part. */
+  written?: {
+    sceneId: string;
+    speechId: string;
+    cast: Readonly<Record<string, PersonId>>;
+  };
 }
 
 /** About how many scenes a year this life carries now, by band of childhood agency. */

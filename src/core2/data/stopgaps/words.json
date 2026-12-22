@@ -673,5 +673,18 @@
     "replacement": "The Journal writer fills outline-journal for every chapter-opening move, every chapter-opening moment goes through the planner, and the row composer's opener lines and this fallback are deleted.",
     "status": "open",
     "area": "director"
+  },
+  {
+    "id": "SG-WORDS-written-small-business-worker",
+    "kind": "missing-mechanic",
+    "file": "src/director/written/conditions.ts",
+    "line": 1,
+    "whatItFakes": "Nothing: a written line for somebody who works at a small business says they were the last one hired and that the owner isn't paying themselves now, and the line stays shut.",
+    "why": "The business engine writes what an owner draws in a month but keeps no record of a month they drew nothing, so nobody can be found that the line is true of.",
+    "addedBy": "Checks session",
+    "addedAt": "2026-12-22",
+    "replacement": "The business engine records a month an owner goes unpaid, and the condition reads it with the job records' last start date.",
+    "status": "open",
+    "area": "director"
   }
 ]
