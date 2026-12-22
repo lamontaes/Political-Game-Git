@@ -100,6 +100,16 @@ try {
     .first()
     .click();
   await page.waitForTimeout(2500);
+  // A mayor with no seat asks a member to carry it.
+  const carriers = page.locator("#sheet-body button", {
+    hasText: /most likely/i,
+  });
+  if (await carriers.count()) {
+    await carriers.first().click();
+    await page.waitForTimeout(2500);
+    if (SHOTS)
+      await page.screenshot({ path: `${SHOTS}/meeting-bill-carried.png` });
+  }
   await page.locator("#sheet-close").click();
   // On to the meeting.
   let panel = false;
@@ -149,15 +159,20 @@ try {
       0,
       "the talk moved the meeting on",
     );
+    await page.waitForTimeout(1500);
     if (SHOTS)
       await page.screenshot({ path: `${SHOTS}/meeting-after-ask.png` });
+    assert.ok(
+      (await page.locator("#here .busts-person").count()) > 0,
+      "the members are gone from the room after the talk",
+    );
   } else console.log("nobody at this meeting could be asked");
   const first = page.locator("#meeting-items .meeting-item").first();
   const seen = await page.evaluate(() => ({
     title: document.getElementById("meeting-title").textContent.trim(),
-    faces: document.querySelectorAll(
-      "#meeting-items .meeting-item:first-child .meeting-member",
-    ).length,
+    faces: document
+      .querySelector("#meeting-items .meeting-item")
+      .querySelectorAll(".meeting-member").length,
   }));
   console.log(`panel "${seen.title}": ${seen.faces} members as faces`);
   assert.ok(seen.title, "the panel has no title");
@@ -167,35 +182,51 @@ try {
     0,
     "a result before any vote",
   );
-  await first.locator(".meeting-acts button", { hasText: /^Yes$/ }).click();
-  await page.waitForTimeout(2500);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/meeting-after-vote.png` });
-  const after = await page.evaluate(() => {
-    const item = document.querySelector("#meeting-items .meeting-item");
-    return {
-      result: item.querySelector(".meeting-result")?.textContent.trim() ?? "",
-      bar: Boolean(item.querySelector(".meeting-tally")),
-      ringed: item.querySelectorAll(
-        ".meeting-member.vote-yes, .meeting-member.vote-no, .meeting-member.vote-abstain",
-      ).length,
-      members: item.querySelectorAll(".meeting-member").length,
-    };
-  });
-  console.log("after the vote:", after);
-  assert.ok(after.result, "no result after the vote");
-  // The owner's ruling (Nov 8: no sliders, bars, checkboxes or chevrons): the tally is told
-  // in words in the result line, never drawn as a bar.
-  assert.ok(!after.bar, "the tally is drawn as a bar");
-  assert.match(after.result, /\d/, "the result does not state the count");
-  assert.equal(
-    after.ringed,
-    after.members,
-    "every member is ringed by their vote",
-  );
-  assert.deepEqual(errors, [], "page errors");
-  console.log(
-    "ok: the meeting shows its members, then the tally in words and the result",
-  );
+  // A member votes; a mayor with no seat goes on and hears the count.
+  const yes = first.locator(".meeting-acts button", { hasText: /^Yes$/ });
+  const acts = await page.locator("#meeting button:enabled").allInnerTexts();
+  console.log("at the meeting, the player can press:", acts);
+  const votes = (await yes.count()) > 0;
+  if (!votes) {
+    assert.ok(mayor, "a member has no vote to press");
+    assert.ok(
+      !(await visible("meeting-adjourn-note")),
+      "someone with no vote is told how they vote",
+    );
+    assert.deepEqual(errors, [], "page errors");
+    console.log("ok: the mayor is at the meeting on their bill, with no vote");
+  } else {
+    await yes.click();
+    await page.waitForTimeout(2500);
+    if (SHOTS)
+      await page.screenshot({ path: `${SHOTS}/meeting-after-vote.png` });
+    const after = await page.evaluate(() => {
+      const item = document.querySelector("#meeting-items .meeting-item");
+      return {
+        result: item.querySelector(".meeting-result")?.textContent.trim() ?? "",
+        bar: Boolean(item.querySelector(".meeting-tally")),
+        ringed: item.querySelectorAll(
+          ".meeting-member.vote-yes, .meeting-member.vote-no, .meeting-member.vote-abstain",
+        ).length,
+        members: item.querySelectorAll(".meeting-member").length,
+      };
+    });
+    console.log("after the vote:", after);
+    assert.ok(after.result, "no result after the vote");
+    // The owner's ruling (Nov 8: no sliders, bars, checkboxes or chevrons): the tally is told
+    // in words in the result line, never drawn as a bar.
+    assert.ok(!after.bar, "the tally is drawn as a bar");
+    assert.match(after.result, /\d/, "the result does not state the count");
+    assert.equal(
+      after.ringed,
+      after.members,
+      "every member is ringed by their vote",
+    );
+    assert.deepEqual(errors, [], "page errors");
+    console.log(
+      "ok: the meeting shows its members, then the tally in words and the result",
+    );
+  }
 } finally {
   await browser.close();
 }

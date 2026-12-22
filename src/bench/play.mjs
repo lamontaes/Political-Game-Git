@@ -1198,9 +1198,9 @@ function inMeeting() {
       // A resident's one line under the title: an empty agenda, or what they can do here.
       if (scene.note)
         $("meeting-items").prepend(prose(scene.note, "meeting-note"));
-      // Said before the press: what Adjourn does with the items still open.
+      // Said before the press, to someone with a vote: what Adjourn does with the items still open.
       $("meeting-adjourn-note")?.remove();
-      if (scene.items.some((item) => !item.takenUp))
+      if (scene.seated && scene.items.some((item) => !item.takenUp))
         $("meeting-adjourn").before(
           Object.assign(prose(words.adjournNote ?? "", "meeting-note"), {
             id: "meeting-adjourn-note",
