@@ -13,6 +13,7 @@
 // the world's build ten).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 
 const SEED = process.env.BENCH_SEED || "";
 const started = Date.now();
@@ -28,11 +29,6 @@ async function run() {
   page.setDefaultTimeout(120000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  const visible = (id) =>
-    page
-      .locator(`#${id}`)
-      .isVisible()
-      .catch(() => false);
   try {
     // A drawn place by default; BENCH_SEED replays one world to reproduce a red.
     const drawnSeed = SEED || crypto.randomUUID();
@@ -67,13 +63,7 @@ async function run() {
     );
     const place = await page.locator("#card-place").innerText();
     console.log("Seed:", drawnSeed, "Place:", place, "Player:", names[at]);
-    for (let i = 0; i < 20; i += 1) {
-      if (await visible("talk-next")) await page.locator("#talk-next").click();
-      else if (await visible("continue"))
-        await page.locator("#continue").click();
-      else if (!(await page.locator("#week").isDisabled())) break;
-      await page.waitForTimeout(800);
-    }
+    await playThroughOpening(page);
     await page
       .locator('#rings [data-tab="politics"]')
       .first()

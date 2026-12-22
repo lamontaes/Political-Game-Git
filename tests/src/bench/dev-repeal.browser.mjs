@@ -11,6 +11,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 import { devModeOn } from "../../support/dev-setup.mjs";
 
 const SEED = "3ce25319db8dc798de341066399b70e7baea6bfc0a3ff07fb957f8d73f740178";
@@ -64,12 +65,7 @@ try {
   );
   const place = await page.locator("#card-place").innerText();
   console.log("Seed:", SEED, "Place:", place, "Player:", names[at]);
-  for (let i = 0; i < 20; i += 1) {
-    if (await visible("talk-next")) await page.locator("#talk-next").click();
-    else if (await visible("continue")) await page.locator("#continue").click();
-    else if (!(await page.locator("#week").isDisabled())) break;
-    await page.waitForTimeout(800);
-  }
+  await playThroughOpening(page);
   await devModeOn(page);
   // The repeal, as the dev bills panel's Repeal sends it, decided through the game's own votes.
   const billId = await page.evaluate(async (body) => {

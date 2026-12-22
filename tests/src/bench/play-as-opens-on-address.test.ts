@@ -28,8 +28,10 @@ it("opens on the address for the person picked, once", async () => {
   let place = "";
   let holders: { personId: string; title: string }[] = [];
   const titled = (title: string) => holders.find((row) => row.title === title);
-  for (let draw = 0; draw < DRAWS && !titled("Mayor"); draw++) {
-    seed = process.env.GOLDEN_PATH_SEED ?? randomUUID();
+  // A pinned town is that town: only a drawn one is drawn again.
+  const pinned = process.env.GOLDEN_PATH_SEED;
+  for (let draw = 0; draw < (pinned ? 1 : DRAWS) && !titled("Mayor"); draw++) {
+    seed = pinned ?? randomUUID();
     const world = await ask("POST", "/api/newlife", { seed, pick: "1" });
     place = world.placeName;
     expect(world.sceneMomentId, "nobody is picked yet").toBeUndefined();
@@ -37,6 +39,7 @@ it("opens on the address for the person picked, once", async () => {
     console.log(`${place}, seed ${seed}: mayor ${titled("Mayor")?.personId}`);
   }
   const where = `${place}, seed ${seed}`;
+  if (!titled("Mayor")) throw new Error(`${where} has no mayor`);
   const mayor = titled("Mayor")!.personId;
   const opened = await ask("POST", "/api/play", { id: mayor, opens: "1" });
   expect(opened.personId, where).toBe(mayor);

@@ -7,6 +7,7 @@
 // Run against a fresh bench with UI_LOOK_SHOTS set: node tests/src/bench/office-look.browser.mjs
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 
 const SHOTS = process.env.UI_LOOK_SHOTS;
 if (!SHOTS) {
@@ -87,7 +88,7 @@ async function picture(seat) {
     await page.waitForFunction(() =>
       document.getElementById("card-name").textContent.trim(),
     );
-    await clearTheDay();
+    await playThroughOpening(page);
     // Control binds when the clock next advances: play a week, then clear what it brings.
     await page.locator("#week").click();
     await clearTheDay();
