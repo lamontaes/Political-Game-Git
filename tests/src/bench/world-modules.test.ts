@@ -37,6 +37,19 @@ const EXEMPT: Readonly<Record<string, string>> = {
     "a query (contests whose filing is open today), not an installer",
   openRegional:
     "the macro engine opens the regions itself when it starts (MACRO_MODULE)",
+  candidacyModule: "the voting engine registers it itself (openVoting's setup)",
+  openHousing:
+    "HOUSING_MODULE calls it itself, and that module is what must be installed",
+  openPetition:
+    "elections' own step when a filing needs signatures, not an installer",
+  openToRecall:
+    "a question (may this official be recalled yet), not an installer",
+  openCasesOf: "a query (an official's open cases), not an installer",
+  openVacancies: "a query (the seats standing empty), not an installer",
+  openWholePast:
+    "people's own step the first time someone is opened, not an installer",
+  openPastTerms:
+    "offices' own step the first time an officeholder is opened, not an installer",
 };
 
 const ENTRY =
