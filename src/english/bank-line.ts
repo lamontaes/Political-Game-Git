@@ -25,6 +25,8 @@ export interface Fact {
   phrases?: GroundedEnglishFact["phrases"];
   /** What a second use of the slot in one line says (grounded-english.ts `repeat`). */
   repeat?: string;
+  /** A place the scene is not set in: said again it keeps its name, never "here". */
+  elsewhere?: boolean;
 }
 export interface Variant {
   key: string;
