@@ -42,7 +42,7 @@ import {
   townEngagementCenter,
   countPlaces,
   countedAppeal,
-  countedBallotRule,
+  blockShares,
   countedChoice,
   countedChoices,
   countedResidents,
@@ -430,8 +430,8 @@ export interface CountedBallotsRow {
   readonly warmths?: readonly (Readonly<Record<string, number>> | null)[];
   /** What the groups whose cause each voter shares brought them, by candidate (null where none; absent on rows kept before groups reached the counted). */
   readonly endorsed?: readonly (Readonly<Record<string, number>> | null)[];
-  /** Where one household of a record's several gave a door "yes", the field index it voted for on its word (-1 otherwise). */
-  readonly pledgedChoice?: readonly number[];
+  /** Where one household of a record's several gave a door "yes", the field indexes it voted for, first choice first (none otherwise). */
+  readonly pledgedChoices?: readonly (readonly number[])[];
   /**
    * Each record's voters for each candidate before turnout, in field order:
    * its unpledged weight divided by the race's rule (`countedShareRule`: each
@@ -1244,17 +1244,17 @@ function namedPledges(
   api: CoreAPI,
   voter: Readonly<PersonState>,
   lean: number,
-  contestId: string,
+  filings: readonly FilingRow[],
   field: readonly CountedFieldEntry[],
 ): Readonly<Record<string, number>> | undefined {
   // Only a "yes" to a candidate on this ballot counts, whichever of the
-  // race's seats they filed for (`raceContestIds`).
+  // race's seats they filed for.
   const given = pledgesOf(api, voter.id);
   if (!given.length) return undefined;
-  const race = raceContestIds(api, contestId);
-  const pledges = given.filter(
-    (p) =>
-      race.includes(p.contestId) && field.some((f) => f.id === p.candidateId),
+  const pledges = given.filter((p) =>
+    filings.some(
+      (f) => f.personId === p.candidateId && f.contestId === p.contestId,
+    ),
   );
   if (!pledges.length) return undefined;
   const held: Record<string, number> = {};
@@ -1340,17 +1340,17 @@ function countedPledges(
   api: CoreAPI,
   voterId: string,
   trust: number,
-  contestId: string,
+  filings: readonly FilingRow[],
   field: readonly CountedFieldEntry[],
 ): Readonly<Record<string, number>> | undefined {
   // Only a "yes" to a candidate on this ballot counts, whichever of the
-  // race's seats they filed for (`raceContestIds`).
+  // race's seats they filed for.
   const given = pledgesOf(api, voterId);
   if (!given.length) return undefined;
-  const race = raceContestIds(api, contestId);
-  const pledges = given.filter(
-    (p) =>
-      race.includes(p.contestId) && field.some((f) => f.id === p.candidateId),
+  const pledges = given.filter((p) =>
+    filings.some(
+      (f) => f.personId === p.candidateId && f.contestId === p.contestId,
+    ),
   );
   if (!pledges.length) return undefined;
   const scandalFull = appealOfShare(electorateParameter("scandalShare"));
@@ -1365,8 +1365,8 @@ function countedPledges(
 
 /** How a counted record's voters divide among the candidates, before turnout. */
 export interface CountedDivision {
-  /** The candidate a household that gave its word at a door votes for on it (null where none did, or its word backs no one now). */
-  readonly pledged: string | null;
+  /** Whom a household that gave its word at a door votes for, first choice first (none where no one did, or its word backs no one now). */
+  readonly pledged: readonly string[];
   /** Whether the whole record is that household (it stands for one or fewer). */
   readonly wholePledged: boolean;
   /** Each candidate's voters from the record, pledged household included. */
@@ -1403,7 +1403,7 @@ export function countedDivision(
   if (held && weight <= 1) {
     const choices = countedChoices(appeal, seats);
     return {
-      pledged: choices[0] ?? null,
+      pledged: choices,
       wholePledged: true,
       votes: Object.fromEntries(choices.map((id) => [id, weight])),
     };
@@ -1415,7 +1415,7 @@ export function countedDivision(
   const parts = shares(rest);
   for (const id of Object.keys(parts)) votes[id] = parts[id]! * restWeight;
   for (const id of choices) votes[id] = (votes[id] ?? 0) + 1;
-  return { pledged: choices[0] ?? null, wholePledged: false, votes };
+  return { pledged: choices, wholePledged: false, votes };
 }
 
 /** How a voter stands with a candidate they know personally, -1 to 1. */
@@ -1464,7 +1464,7 @@ function appealFor(
 ) {
   const lean = voterLean(api, voter);
   const view = contestView(api, contest, filings);
-  const pledgesHeld = namedPledges(api, voter, lean, contest.id, view.field);
+  const pledgesHeld = namedPledges(api, voter, lean, filings, view.field);
   const base = countedAppeal(lean, view.field, {
     inTown: true,
     local: true,
@@ -2021,7 +2021,7 @@ export function doorAppealOf(
       api,
       voter.id,
       trustWeight(api, lean),
-      contestId,
+      filings,
       field,
     ),
     warmths: countedWarmths(api, voter, field),
@@ -2812,7 +2812,7 @@ function countPrimary(
         ),
         divides: true,
       };
-      const pledges = countedPledges(api, voter.id, trust, contest.id, entries);
+      const pledges = countedPledges(api, voter.id, trust, field, entries);
       const appeal = countedAppeal(leanOf.get(voter.id) ?? 0, entries, {
         ...where,
         pledges,
@@ -3212,7 +3212,7 @@ function atThePolls(
             api,
             voter.id,
             1,
-            race.contest.id,
+            race.field,
             countedField(api, race.contest, race.field),
           ),
           divides: true,
@@ -4224,15 +4224,20 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     warmths: [] as (Readonly<Record<string, number>> | null)[],
     /** What the groups whose cause each voter shares brought them, by candidate (null where none). */
     endorsed: [] as (Readonly<Record<string, number>> | null)[],
-    /** Where one household of a record's several gave a door "yes": the field index it voted for on its word (-1 otherwise). */
-    pledgedChoice: [] as number[],
+    /** Where one household of a record's several gave a door "yes": the field indexes it voted for, first choice first (none otherwise). */
+    pledgedChoices: [] as number[][],
     /** Each record's voters for each candidate before turnout, in field order (`countedDivision`). */
     split: [] as number[][],
   };
   const countedAdults = wards > 0 ? countedAdultsToday(api) : 0;
   let countedAdultIndex = 0;
   // How a record's people divide in this race, read once for the count.
-  const shares = countedBallotRule(field, seats);
+  const oneSeat = countedShareRule(field);
+  const shares =
+    seats > 1
+      ? (appeal: Parameters<typeof oneSeat>[0]) =>
+          blockShares(oneSeat(appeal), seats)
+      : oneSeat;
   for (const voter of countedVoters(api)) {
     if (voter.placeId !== townPlaceId) continue;
     const age = ageOn(voter, date);
@@ -4256,7 +4261,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
       api,
       voter.id,
       trustWeight(api, lean),
-      counting.id,
+      filings,
       field,
     );
     const warmths = countedWarmths(api, voter, field);
@@ -4315,10 +4320,10 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     kept.pledges.push(division.wholePledged ? (pledges ?? null) : null);
     kept.warmths.push(warmths ?? null);
     kept.endorsed.push(endorsed ?? null);
-    kept.pledgedChoice.push(
-      !division.wholePledged && division.pledged
-        ? field.findIndex((f) => f.id === division.pledged)
-        : -1,
+    kept.pledgedChoices.push(
+      division.wholePledged
+        ? []
+        : division.pledged.map((id) => field.findIndex((f) => f.id === id)),
     );
     countedVoted += t.propensity * voter.weight;
     for (const [backed, weight] of Object.entries(division.votes))

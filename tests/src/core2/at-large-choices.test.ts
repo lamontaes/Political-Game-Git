@@ -8,7 +8,6 @@
 import { describe, expect, it } from "vitest";
 import {
   blockShares,
-  countedBallotRule,
   countedChoice,
   countedChoices,
   countedShareRule,
@@ -61,13 +60,6 @@ describe("an at-large ballot's choice and shares", () => {
         Object.keys(r).sort((x, y) => r[y]! - r[x]! || x.localeCompare(y));
       expect(order(parts)).toEqual(order(shares));
     }
-    // With party labels the record goes whole to its first places, one a seat.
-    expect(
-      countedBallotRule(
-        [{ side: 1 }, { side: -1 }, { side: 1 }],
-        2,
-      )(appeal({ a: 0.9, b: 0.2, c: 0.4 })),
-    ).toEqual({ a: 1, c: 1 });
     // A small lead moves a little of the record, not the whole of it.
     const even = blockShares(
       countedShareRule([{ side: 0 }, { side: 0 }, { side: 0 }])(

@@ -1091,7 +1091,8 @@ function doorChoicesOf(
 /**
  * A new word given to one candidate takes back an earlier one to a rival in
  * the same race the voter no longer has a vote for: with one seat that is any
- * rival; where the race fills several, one outside `choices`.
+ * rival; where the race fills several, one outside the first places left in
+ * `choices` once the new word has its vote.
  */
 function takeBackWords(
   api: CoreAPI,
@@ -1100,11 +1101,14 @@ function takeBackWords(
   choices: readonly string[],
 ): void {
   const race = raceContestIds(api, campaign.contestId);
+  const left = choices
+    .filter((id) => id !== campaign.candidateId)
+    .slice(0, race.length - 1);
   for (const earlier of pledgesOf(api, voterId))
     if (
       race.includes(earlier.contestId) &&
       earlier.candidateId !== campaign.candidateId &&
-      !choices.includes(earlier.candidateId)
+      !left.includes(earlier.candidateId)
     )
       table(api, "pledges").remove(earlier.id);
 }

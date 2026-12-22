@@ -178,7 +178,7 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
       () => appeal,
       shares,
     );
-    expect(division.pledged).toBe("other");
+    expect(division.pledged).toEqual(["other"]);
     expect(division.wholePledged).toBe(false);
     expect(division.votes.other).toBeCloseTo(1 + 9 * (1 - exact), 9);
     expect(division.votes.leader).toBeCloseTo(9 * exact, 9);
@@ -198,7 +198,7 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
         () => appeal,
         shares,
       );
-      expect(free.pledged).toBeNull();
+      expect(free.pledged).toEqual([]);
       expect(free.wholePledged).toBe(false);
       expect(free.votes.leader).toBeCloseTo(weight * exact, 9);
       expect(free.votes.other).toBeCloseTo(weight * (1 - exact), 9);
@@ -300,7 +300,7 @@ interface KeptCounted {
   readonly voted: readonly number[];
   readonly weight: readonly number[];
   readonly pledges: readonly (Readonly<Record<string, number>> | null)[];
-  readonly pledgedChoice: readonly number[];
+  readonly pledgedChoices: readonly (readonly number[])[];
   readonly split: readonly (readonly number[])[];
 }
 
@@ -363,9 +363,8 @@ it(`(d) a played local contested race's tally is the records' shares times their
           appeal: Readonly<Record<string, { readonly total: number }>>,
         ): Record<string, number> => {
           if (!labelled) return blockVotes(formulaShares(appeal), seats);
-          return Object.fromEntries(
-            countedChoices(appeal, seats).map((id) => [id, 1]),
-          );
+          const first = countedChoice(appeal);
+          return first ? { [first]: 1 } : {};
         };
         const ballots = countedBallotsOf(api, contest.id);
         // Records whose people divide strictly inside, not near all one way.
@@ -383,22 +382,11 @@ it(`(d) a played local contested race's tally is the records' shares times their
           if (kept.pledges[i]) {
             for (const id of countedChoices(b.appeal, seats)) add(id, w);
           } else {
-            const restWeight = kept.pledgedChoice[i]! >= 0 ? w - 1 : w;
-            // Its word first, then its next places, one a seat.
-            const word = ids[kept.pledgedChoice[i]!];
-            if (word)
-              for (const id of [
-                word,
-                ...(seats > 1
-                  ? countedChoices(
-                      Object.fromEntries(
-                        Object.entries(b.appeal).filter(([id]) => id !== word),
-                      ),
-                      seats - 1,
-                    )
-                  : []),
-              ])
-                add(id, 1);
+            // The household that gave its word votes as one person does; the
+            // rest of the record divides as if it had not.
+            const household = kept.pledgedChoices[i]!;
+            const restWeight = household.length ? w - 1 : w;
+            for (const at of household) add(ids[at]!, 1);
             for (const [id, s] of Object.entries(divide(b.appeal)))
               add(id, s * restWeight);
           }
