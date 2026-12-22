@@ -11,7 +11,7 @@ import { chromium } from "playwright";
 const shots = process.argv[2];
 const WEEKS = Number(process.env.TALK_BOX_WEEKS ?? 30);
 const browser = await chromium.launch({
-  executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
+  executablePath: process.env.BENCH_BROWSER ?? undefined,
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(120000);
@@ -19,6 +19,13 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const shown = async (id) => page.locator(`#${id}`).isVisible();
 try {
+  const pinned = process.env.GOLDEN_PATH_SEED;
+  if (pinned)
+    await page.route("**/api/newlife?*", (route) => {
+      const url = new URL(route.request().url());
+      url.searchParams.set("seed", pinned);
+      return route.continue({ url: url.href });
+    });
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
   await page.goto(`http://localhost:${process.env.BENCH_PORT ?? 3000}/play`);
   await ready;
@@ -35,6 +42,19 @@ try {
     document.getElementById("card-name").textContent.trim(),
   );
   console.log("Place:", await page.locator("#card-place").innerText());
+  // A new game opens on the President's address, so its first box comes before anything is pressed.
+  await page
+    .locator("#talk")
+    .waitFor({ state: "visible" })
+    .catch((error) => {
+      throw new Error(`the opening box never came: ${error.message}`);
+    });
+  /** Continue and no other control: there is nobody to leave and nothing to answer. */
+  const continueAlone = async (where) => {
+    assert.ok(await shown("talk-next"), `no Continue ${where}`);
+    for (const id of ["talk-silent", "talk-leave", "talk-lie"])
+      assert.equal(await shown(id), false, `${id} beside Continue ${where}`);
+  };
   let narration = false;
   let conversation = false;
   // The narrator speaks first and alone; Continue, then the person (owner,
@@ -50,7 +70,7 @@ try {
       const lines = await page.locator("#talk-lines > li").count();
       const narrated = await page.locator("#talk-lines > li.narration").count();
       if (!replies && lines && narrated === lines && !narratorFirst) {
-        assert.ok(await shown("talk-next"), "no Continue after the narrator");
+        await continueAlone("while the narrator speaks");
         if (shots)
           await page.screenshot({ path: `${shots}/talk-narrator-first.png` });
         await page.locator("#talk-next").click();
@@ -75,9 +95,7 @@ try {
       if (!replies && !narration) {
         // Nothing to answer: Continue alone, at the bottom left of the box.
         narration = true;
-        assert.ok(await shown("talk-next"), "no Continue");
-        for (const id of ["talk-silent", "talk-leave", "talk-lie"])
-          assert.equal(await shown(id), false, `${id} beside Continue`);
+        await continueAlone("with nothing to answer");
         const box = await page.locator("#talk").boundingBox();
         const next = await page.locator("#talk-next").boundingBox();
         assert.ok(
@@ -122,6 +140,9 @@ try {
       (r) => new URL(r.url()).pathname === "/api/advance",
       { timeout: 600000 },
     );
+    // A press that fails is thrown below with its own error; this wait would
+    // otherwise fail first, when the browser closes, and hide it.
+    moved.catch(() => {});
     await page.locator("#week").click();
     await moved;
     await page.waitForTimeout(1500);

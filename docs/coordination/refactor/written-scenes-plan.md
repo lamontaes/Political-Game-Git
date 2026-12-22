@@ -6,7 +6,7 @@ Dec 22, 2026. Checked against main at `2c2a6c4817`. No code in this pull request
 
 **Changed the same night.** Where the page below says otherwise, this wins:
 
-1. **The writer's file is the only master.** It stays under `docs/story/written/`. What the game loads is made from it by a script, and records the commit it came from. Nobody edits a second copy by hand.
+1. **The writer's file is the only master.** It stays under `docs/story/written/` (new). What the game loads is made from it by a script, and records the commit it came from. Nobody edits a second copy by hand.
 2. **Conditions are plain sentences.** One table goes from each exact sentence to the check that answers it. A sentence that isn't in the table fails the build. It is never skipped and never counted as true. The list is `written-scenes-conditions.md` in this folder, on its way in from the branch `claude/dec22-conditions-list`.
 3. **A fact opens a scene. An amount only makes it likelier,** and never opens or shuts one at a number.
 4. **A scene may record what the player said, did or promised. It may not make something true about the world.** The game's own events do that, and the scene is about them.

@@ -2,6 +2,27 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 22, 2026, morning: the calendar is a week in rows, and department head meetings leave the game; playable comes first (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **The calendar he picked** (9:46 a.m., from three drawings): "Week in rows". And: "But There needs to be some kind of delineation. Right now it looks like a bunch of stuff placed in a block. I don't just want lines everywhere, but you get what I mean."
+  - CTO's reading, not his words: seven rows, one for each day, each its own soft band with a gap between, and no lines.
+- **Everybody who is part of an event shows** (9:56 a.m., on the next drawing): "Better, but why is there only one face on there? Yeah, exactly. Why is the clerk's portrait there? Why not everybody else's who's relevant?"
+- **A face opens that person's profile** (10:09 a.m.): "Okay, so I assume hovering or clicking on those people would open their profile or whatever."
+  - CTO's reading, not his words: a click opens it and closing it returns to the same day. Hovering shows the name and role only.
+- **No meetings with department heads until there is something to do in one** (10:18 a.m., when Duet said the calendar still waited on his yes): "Yeah, so remove fire, chief clerk, and other department heads. Don't put them in until there's something actually to do."
+  - CTO's reading, not his words: the "Yeah" is the go-ahead to build the calendar. The routine meeting leaves the game for every mayor and county executive, not only the picture. Filling an open department job stays, because the player chooses somebody.
+- **Playable and understandable comes before fuller days** (10:21 a.m., when Duet told him a mayor's days would look emptier): "Days will get populated once I can actually play the game. But since the beginning of development in August, the game is literally unplayable and unintelligible."
+  - It restates "I really just want to make the game playable" (Nov 7). On Dec 21 he asked for a full day's feel ("it's got to give that vibe"); that comes later, and never as filler.
+  - CTO's reading, not his words: every session works toward one stretch of play, a new game through its first two weeks, as a mayor and as somebody with no office. It holds when a session that did not build it plays it in places drawn at random and is never lost. Work that is not on that stretch waits.
+
+## Dec 22, 2026, morning: the opening speech is an inaugural (owner, verbatim, in the CTO's thread; recorded by the CTO)
+
+- **The opening speech is a presidential inaugural address, and this is settled** (between 9:44 and 9:50 a.m., while the CTO had a picture open of a written speech about the minimum wage playing in the game; the CTO takes him to mean that one): "That speech is terrible." And: "Oh my God, here we go again. This debate. So is it an inaugural? Is it a presidential talk, fireside chat? What is it? I keep deciding on this."
+  - It restates "A. Keep the inaugural on Jan 20, with the montage back." (Nov 23) and "There needs to be some gravitas and some actual imagery with the words." (Dec 2). Nobody asks him again.
+  - CTO's reading, not his words: all 20 written speeches were built on one law each, and most sound like talk across a kitchen table. The CTO's brief caused it by asking for one theme. An inaugural opens on the occasion, makes two or three large points about the country and the term, names a policy in a sentence without explaining it, and is sure of itself. One is written first, for him to judge, before the rest are redone.
+- **Nobody speaks about something the screen doesn't show** (9:47 a.m., about the speeches): "and the shit like take a seat and all that. None of that works because it's not being shown on screen. So stop saying that."
+  - CTO's reading, not his words: the screen shows a place, the speaker's face and the words. So a speaker never tells people to sit, or points at a chair, a crowd or a paper in hand. The reason is the same in a scene, so its spoken lines follow it too. A narrator may still say what somebody does, where a scene needs it.
+
 ## Dec 22, 2026, early morning: how talk should sound, and one session in charge of story (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
 
 - **The tryout scenes did not sound like people** (1:14 a.m., after reading the second round): "These are very unnatural. I didn't really notice any difference in either of them. I guess the first one was worse, but they were both pretty bad. I could understand the premise that they were trying to say, and they were good. It's just the words, and it was not good. Like it says, you tell me why, Dale. How do you know that guy's name is Dale?"

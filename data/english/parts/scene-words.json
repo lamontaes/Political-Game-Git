@@ -9009,6 +9009,52 @@
       "tag": {
         "move": "narrate"
       }
+    },
+    {
+      "key": "scene-words.cause-feeling:event:justice.acquitted-self.you-have-been-acquitted-of-offense",
+      "move": "cause-feeling:event:justice.acquitted-self",
+      "text": "You have been acquitted of {offense}.",
+      "uses": [
+        {
+          "move": "cause-feeling:event:justice.acquitted-self",
+          "subject": "cause",
+          "role": "feeling:event:justice.acquitted",
+          "choice": "self"
+        }
+      ],
+      "kind": "spoken",
+      "tag": {
+        "move": "deliver-news"
+      },
+      "origin": "authored",
+      "author": "Words builder W2 (scene lines from the cause record)",
+      "date": "2026-11-12",
+      "restoredFrom": "scene-words.cause-acquitted-self.you-have-been-acquitted-of-offense",
+      "restoredOn": "2026-12-22",
+      "elements": ["pattern-c23-the-case-against-you"]
+    },
+    {
+      "key": "scene-words.cause-feeling:event:justice.convicted-self.you-have-been-convicted-of-offense",
+      "move": "cause-feeling:event:justice.convicted-self",
+      "text": "You have been convicted of {offense}.",
+      "uses": [
+        {
+          "move": "cause-feeling:event:justice.convicted-self",
+          "subject": "cause",
+          "role": "feeling:event:justice.convicted",
+          "choice": "self"
+        }
+      ],
+      "kind": "spoken",
+      "tag": {
+        "move": "deliver-news"
+      },
+      "origin": "authored",
+      "author": "Words builder W2 (scene lines from the cause record)",
+      "date": "2026-11-12",
+      "restoredFrom": "scene-words.cause-convicted-self.you-have-been-convicted-of-offense",
+      "restoredOn": "2026-12-22",
+      "elements": ["pattern-c23-the-case-against-you"]
     }
   ]
 }
