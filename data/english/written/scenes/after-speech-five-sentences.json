@@ -1,0 +1,308 @@
+{
+  "id": "after-speech-five-sentences",
+  "title": "Five sentences",
+  "stage": "first-talk",
+  "needs": [
+    "It's the day after the speech and school is in session",
+    "The speech wasn't about people who had just died"
+  ],
+  "people": [
+    {
+      "id": "boy",
+      "role": "a boy you've never met, doing homework on the bench; he doesn't give his name",
+      "age": 10
+    },
+    {
+      "id": "mother",
+      "role": "his mother, loading groceries into a car across from the bench",
+      "age": 36
+    }
+  ],
+  "start": "k1",
+  "nodes": [
+    {
+      "id": "k1",
+      "who": "narrator",
+      "text": "There's a boy at the other end of the bench, nine or ten years old, with a notebook on his knees. He's been looking at you for a while.",
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "boy",
+      "text": "Did you see the President's speech yesterday?",
+      "replies": [
+        {
+          "text": "Yeah, I saw it.",
+          "next": "k3"
+        },
+        {
+          "text": "Where's your mom or dad?",
+          "next": "k2b"
+        }
+      ]
+    },
+    {
+      "id": "k2b",
+      "who": "boy",
+      "text": "She's right there. She said I could ask people if I stay on the bench.",
+      "next": "k2c"
+    },
+    {
+      "id": "k2c",
+      "who": "narrator",
+      "text": "Across the way, a woman putting groceries in a car looks up and waves.",
+      "next": "k3"
+    },
+    {
+      "id": "k3",
+      "who": "boy",
+      "text": "I have to write five sentences about it, and we didn't have it on. I've got two. \"The President gave a speech.\" \"It was in Washington.\"",
+      "replies": [
+        {
+          "text": "What do you need to know?",
+          "next": "k5"
+        },
+        {
+          "text": "What would you have said, if you were President?",
+          "next": "v1"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "who": "boy",
+      "text": "Me? I'd say everybody gets a day off. And I'd say about dogs, that you can't leave them outside when it's cold.",
+      "replies": [
+        {
+          "text": "Write that down. That's better than most of them.",
+          "next": "v2"
+        },
+        {
+          "text": "That's good. But your teacher wants to know what {he} said.",
+          "next": "k5"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "who": "boy",
+      "text": "Can I? It's supposed to be about {him}.",
+      "replies": [
+        {
+          "text": "Say, \"If I were President, I would...\" and go from there.",
+          "next": "v3"
+        },
+        {
+          "text": "You're right. Ask me about {him}.",
+          "next": "k5"
+        }
+      ]
+    },
+    {
+      "id": "v3",
+      "who": "narrator",
+      "text": "He bends over the notebook. He writes for so long that his mother comes over to see what's holding him up. She reads it over his shoulder.",
+      "next": "v4"
+    },
+    {
+      "id": "v4",
+      "who": "mother",
+      "text": "Is this what the teacher asked for?",
+      "replies": [
+        {
+          "text": "It was my idea. I thought it was pretty good.",
+          "next": "e5"
+        },
+        {
+          "text": "Not exactly. I got him off the subject. Sorry.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "k5",
+      "who": "boy",
+      "text": "What was it about?",
+      "replies": [
+        {
+          "heard": "gist",
+          "next": "k6a"
+        },
+        {
+          "heard": "picture",
+          "next": "k6b"
+        },
+        {
+          "text": "A lot of people in good coats stood outside, and one of them talked.",
+          "next": "k6c"
+        }
+      ]
+    },
+    {
+      "id": "k6a",
+      "who": "boy",
+      "text": "That's long. Can I just put the first part?",
+      "replies": [
+        {
+          "text": "Sure. Stop when your hand gets tired.",
+          "next": "k7"
+        },
+        {
+          "text": "Put it in your own words. That's what she wants anyway.",
+          "next": "k7"
+        }
+      ]
+    },
+    {
+      "id": "k6b",
+      "who": "boy",
+      "text": "Is that what it was about, or is that just a thing in it?",
+      "replies": [
+        {
+          "text": "It's just a thing in it. But it's the part I remember.",
+          "next": "k7"
+        },
+        {
+          "text": "I think it was kind of the whole speech.",
+          "next": "k7"
+        }
+      ]
+    },
+    {
+      "id": "k6c",
+      "who": "boy",
+      "text": "She's going to know I didn't see it if I put that.",
+      "replies": [
+        {
+          "heard": "gist",
+          "next": "k7"
+        },
+        {
+          "text": "She might like it.",
+          "next": "k7"
+        }
+      ]
+    },
+    {
+      "id": "k7",
+      "who": "narrator",
+      "text": "He writes, pushing down hard, and counts the lines with the end of his pencil.",
+      "next": "k8"
+    },
+    {
+      "id": "k8",
+      "who": "boy",
+      "text": "One more, and it has to be what somebody thought of it. Did you like it?",
+      "replies": [
+        {
+          "heard": "liked",
+          "next": "k9a"
+        },
+        {
+          "heard": "doubted",
+          "next": "k9b"
+        },
+        {
+          "text": "I'm still making up my mind.",
+          "next": "k9c"
+        }
+      ]
+    },
+    {
+      "id": "k9a",
+      "who": "boy",
+      "text": "Okay. My grandpa doesn't like {him}. He says a word every time {he}'s on.",
+      "next": "k10"
+    },
+    {
+      "id": "k9b",
+      "who": "boy",
+      "text": "So that's a no?",
+      "replies": [
+        {
+          "text": "That's a no.",
+          "next": "k10"
+        },
+        {
+          "text": "It's a \"we'll see.\" Don't put no.",
+          "next": "k10"
+        }
+      ]
+    },
+    {
+      "id": "k9c",
+      "who": "boy",
+      "text": "Can you hurry up? It's getting cold.",
+      "next": "k10"
+    },
+    {
+      "id": "k10",
+      "who": "boy",
+      "text": "I have to say who said it. What's your name?",
+      "replies": [
+        {
+          "text": "{player}. {spelled}.",
+          "next": "e1"
+        },
+        {
+          "text": "Just put \"somebody in town.\"",
+          "next": "e2"
+        },
+        {
+          "text": "Do you want to say it was your mom?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "He writes it down, saying the letters to himself, and shuts the notebook. \"That's five,\" he says, and he runs to the car.",
+      "end": "His teacher reads it out to the class, with your name.",
+      "records": [
+        "A boy wrote down what you thought of the speech, and your name with it",
+        "Five sentences: the boy's teacher and his class have heard your name"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "boy",
+      "text": "She's going to ask me who. I'll say you had a hat on.",
+      "end": "He takes the notebook to the car to show his mother.",
+      "records": [
+        "You helped a boy with his homework about the speech",
+        "You wouldn't give your name"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "boy",
+      "text": "She didn't see it either. She'd get mad.",
+      "end": "He writes \"a person on a bench\" and goes to show his mother.",
+      "records": [
+        "You helped a boy with his homework about the speech",
+        "You wouldn't give your name"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "mother",
+      "text": "Dogs. Okay. Well, it's five sentences. It's more than five, he's never done more than five of anything.",
+      "end": "She asks you your name, and tells you hers.",
+      "records": [
+        "You talked a boy into writing what he'd do as President",
+        "The boy's mother knows your name"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "mother",
+      "text": "No, it's all right. He'll have to write the other one after supper, is all. Say thank you.",
+      "end": "He says thank you, and he takes the page with the dogs on it with him.",
+      "records": [
+        "You talked a boy into writing what he'd do as President",
+        "The boy had to do his homework over"
+      ]
+    }
+  ]
+}

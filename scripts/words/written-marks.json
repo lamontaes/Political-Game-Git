@@ -1,0 +1,236 @@
+{
+  "about": "Every capitalized name, number and he or she in Story's written files, line by line: `slots` are the words the world fills, with Story's example of each; `plain` are only words here. ship-written.mjs reads it.",
+  "ships": [
+    "speeches/crisis-democrat-six-in-the-morning.json",
+    "scenes/after-speech-five-sentences.json"
+  ],
+  "lines": {
+    "speeches/crisis-democrat-six-in-the-morning.json": {
+      "Most of the people I want to talk to this morning aren't here. They couldn't get off work. Some of them have been up since four, and they've already opened a kitchen, or cleaned a floor of offices, or gotten somebody's grandmother out of bed and washed and dressed and sat down to her breakfast.": {
+        "plain": ["four", "her"]
+      },
+      "If that's you, I hope you've got a radio going, or somebody will tell you about it later. I spent most of last year on the road, and I kept meeting you. I met you at the counter, and at the desk, and on the bus at six in the morning with your head against the window. I always wanted to ask how you were doing, and I was usually afraid I knew.": {
+        "plain": ["six"]
+      },
+      "There was a woman who poured my coffee one day. She had two jobs, and she was going from that one to the other one, and she had her second uniform in a bag under the counter. She wasn't complaining to me. I had to ask. She said, \"I'm all right as long as nothing happens.\" I've thought about that all winter. As long as nothing happens. Something always does.": {
+        "plain": [
+          "one",
+          "two",
+          "one",
+          "one",
+          "She",
+          "she",
+          "she",
+          "her",
+          "She",
+          "She"
+        ]
+      },
+      "We tell our children that if you work hard, you'll be all right. I was told that. I believed it, and I still want to. But there are millions of people in this country who did exactly what we told them, and they're standing in line at a church on Thursday for a bag of groceries, in their work shoes. They didn't break the promise. They kept their end of it.": {
+        "plain": ["Thursday", "millions"]
+      },
+      "There's a law that says the least a person can be paid for an hour of work. I want to raise it. I know there are other things wrong, and I'll get to them. I'm starting here, because it goes straight to the people who need it, and it doesn't ask them to fill out a form or stand in one more line. If you work all week, you ought to be able to stop worrying by Friday.": {
+        "plain": ["Friday", "one"]
+      },
+      "I know there are people listening who own a diner, or a little shop, and you just felt your stomach drop. You open up yourself in the morning, and some weeks you don't pay yourself. I don't think you're the trouble. We can do this in steps, so that you can see it coming. But I'd ask you to think about who comes through your door. It's the people who work for the man down the street, and when he pays them more, they'll have supper at your place.": {
+        "plain": ["he"]
+      },
+      "It takes Congress to do it. Some of you have been for this a long time, and some of you have been against it, and I'd like to ask one thing of both. Before the vote, go to work with somebody. Pick a person who earns the least the law allows, and go in when they go in, and stay till they get to go home. Then come back here and vote however you think is right.": {
+        "plain": ["Congress", "one"]
+      },
+      "It takes Congress to do it, and I'm lucky, because a lot of you ran on this the same as I did. So I'll only say, please don't get comfortable. It's warm in that building, and people bring you lunch. Before the vote, go to work with somebody. Pick a person who earns the least the law allows, and go in when they go in, and stay till they get to go home.": {
+        "plain": ["Congress"]
+      },
+      "I've asked the Vice President to go out and do that, too, all this year, in every part of the country, and to come back and tell me what I'm getting wrong.": {
+        "plain": ["Vice", "President"]
+      },
+      "Tomorrow morning, before it's light, you'll be standing at the sink, eating a piece of toast and trying not to wake the kids. I'd like you to know that I'll be up, too, and that I'll be working on this. Thank you, and God bless you.": {
+        "plain": ["God"]
+      },
+      "If you work all week, you ought to be able to stop worrying by Friday.": {
+        "plain": ["Friday"]
+      },
+      "He came out for raising the minimum wage.": {
+        "ships": "{He} came out for raising the minimum wage.",
+        "slots": {
+          "He": "He"
+        }
+      },
+      "He wants the lowest pay the law allows to go up, all over the country.": {
+        "ships": "{He} wants the lowest pay the law allows to go up, all over the country.",
+        "slots": {
+          "He": "He"
+        }
+      },
+      "It was about people who work all day and still can't pay for things.": {
+        "ships": "It was about people who work all day and still can't pay for things.",
+        "slots": {}
+      },
+      "He talked to the ones who get up at four in the morning. He hardly talked to anybody else.": {
+        "ships": "{He} talked to the ones who get up at four in the morning. {He} hardly talked to anybody else.",
+        "slots": {
+          "He": "He"
+        },
+        "plain": ["four"]
+      },
+      "When he said she's all right as long as nothing happens. That's just how it is.": {
+        "ships": "When {he} said she's all right as long as nothing happens. That's just how it is.",
+        "slots": {
+          "he": "he"
+        },
+        "plain": ["she"]
+      },
+      "I liked it. He talked like he'd worked a day in his life.": {
+        "ships": "I liked it. {He} talked like {he}'d worked a day in {his} life.",
+        "slots": {
+          "He": "He",
+          "he": "he",
+          "his": "his"
+        }
+      },
+      "I thought it was kind. I don't know the last time I heard one of them be kind.": {
+        "plain": ["one"]
+      },
+      "He's a good talker. But if they pay everybody more, everything in the store goes up, and then where are we?": {
+        "ships": "{He}'s a good talker. But if they pay everybody more, everything in the store goes up, and then where are we?",
+        "slots": {
+          "He": "He"
+        }
+      },
+      "That's me he's talking about. I make the least they're allowed to pay me, and I've been there four years.": {
+        "ships": "That's me {he}'s talking about. I make the least they're allowed to pay me, and I've been there {years}.",
+        "slots": {
+          "he": "he",
+          "years": "four years"
+        }
+      },
+      "My son's on his feet all day for that kind of money. He could move out, if they paid him right. He'd like to. I'd like him to.": {
+        "plain": ["his", "He", "him", "He", "him"]
+      },
+      "I've got six people working for me, and I know what I pay them, and I know what's left. I don't know which one of them I'd have to let go.": {
+        "ships": "I've got {people} working for me, and I know what I pay them, and I know what's left. I don't know which one of them I'd have to let go.",
+        "slots": {
+          "people": "six people"
+        },
+        "plain": ["one"]
+      },
+      "There's six of us where I work, and I'm the last one hired. She's not even paying herself right now. If she has to pay all of us more, I know who she's letting go.": {
+        "ships": "There's {number} of us where I work, and I'm the last one hired. {Boss}'s not even paying {bossself} right now. If {boss} has to pay all of us more, I know who {boss}'s letting go.",
+        "slots": {
+          "number": "six",
+          "Boss": "She",
+          "bossself": "herself",
+          "boss": "she"
+        },
+        "plain": ["one"]
+      }
+    },
+    "scenes/after-speech-five-sentences.json": {
+      "There's a boy at the other end of the bench, nine or ten years old, with a notebook on his knees. He's been looking at you for a while.": {
+        "plain": ["nine", "ten", "his", "He"]
+      },
+      "Did you see the President's speech yesterday?": {
+        "plain": ["President"]
+      },
+      "She's right there. She said I could ask people if I stay on the bench.": {
+        "plain": ["She", "She"]
+      },
+      "I have to write five sentences about it, and we didn't have it on. I've got two. \"The President gave a speech.\" \"It was in Washington.\"": {
+        "plain": ["President", "Washington", "five", "two"]
+      },
+      "What would you have said, if you were President?": {
+        "plain": ["President"]
+      },
+      "That's good. But your teacher wants to know what he said.": {
+        "ships": "That's good. But your teacher wants to know what {he} said.",
+        "slots": {
+          "he": "he"
+        }
+      },
+      "Can I? It's supposed to be about him.": {
+        "ships": "Can I? It's supposed to be about {him}.",
+        "slots": {
+          "him": "him"
+        }
+      },
+      "Say, \"If I were President, I would...\" and go from there.": {
+        "plain": ["President"]
+      },
+      "You're right. Ask me about him.": {
+        "ships": "You're right. Ask me about {him}.",
+        "slots": {
+          "him": "him"
+        }
+      },
+      "He bends over the notebook. He writes for so long that his mother comes over to see what's holding him up. She reads it over his shoulder.": {
+        "plain": ["He", "He", "his", "him", "She", "his"]
+      },
+      "Not exactly. I got him off the subject. Sorry.": {
+        "plain": ["him"]
+      },
+      "A lot of people in good coats stood outside, and one of them talked.": {
+        "plain": ["one"]
+      },
+      "Put it in your own words. That's what she wants anyway.": {
+        "plain": ["she"]
+      },
+      "She's going to know I didn't see it if I put that.": {
+        "plain": ["She"]
+      },
+      "She might like it.": {
+        "plain": ["She"]
+      },
+      "He writes, pushing down hard, and counts the lines with the end of his pencil.": {
+        "plain": ["He", "his"]
+      },
+      "One more, and it has to be what somebody thought of it. Did you like it?": {
+        "plain": ["One"]
+      },
+      "Okay. My grandpa doesn't like him. He says a word every time he's on.": {
+        "ships": "Okay. My grandpa doesn't like {him}. He says a word every time {he}'s on.",
+        "slots": {
+          "him": "him",
+          "he": "he"
+        },
+        "plain": ["He"]
+      },
+      "Casey Marsh. M, A, R, S, H.": {
+        "ships": "{player}. {spelled}.",
+        "slots": {
+          "player": "Casey Marsh",
+          "spelled": "M, A, R, S, H"
+        }
+      },
+      "He writes it down, saying the letters to himself, and shuts the notebook. \"That's five,\" he says, and he runs to the car.": {
+        "plain": ["five", "He", "himself", "he", "he"]
+      },
+      "His teacher reads it out to the class, with your name.": {
+        "plain": ["His"]
+      },
+      "She's going to ask me who. I'll say you had a hat on.": {
+        "plain": ["She"]
+      },
+      "He takes the notebook to the car to show his mother.": {
+        "plain": ["He", "his"]
+      },
+      "She didn't see it either. She'd get mad.": {
+        "plain": ["She", "She"]
+      },
+      "He writes \"a person on a bench\" and goes to show his mother.": {
+        "plain": ["He", "his"]
+      },
+      "Dogs. Okay. Well, it's five sentences. It's more than five, he's never done more than five of anything.": {
+        "plain": ["five", "five", "five", "he"]
+      },
+      "She asks you your name, and tells you hers.": {
+        "plain": ["She", "hers"]
+      },
+      "No, it's all right. He'll have to write the other one after supper, is all. Say thank you.": {
+        "plain": ["one", "He"]
+      },
+      "He says thank you, and he takes the page with the dogs on it with him.": {
+        "plain": ["He", "he", "him"]
+      }
+    }
+  }
+}

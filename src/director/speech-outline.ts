@@ -349,7 +349,7 @@ interface Country {
  * cited by the months it compares. No figure is a fact: the address tells
  * the year in words.
  */
-function countryFacts(core: CoreState, sinceDate: string): Country {
+export function countryFacts(core: CoreState, sinceDate: string): Country {
   const months = macroMonths(core);
   const api = coreAPI(core);
   const areas = countryTermRead(api, sinceDate);

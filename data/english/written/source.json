@@ -1,0 +1,15 @@
+{
+  "commit": "d2dbc79f7e3bc31ec7da9e69152eed8adff4d88a",
+  "files": {
+    "speeches/crisis-democrat-six-in-the-morning.json": {
+      "from": "docs/story/written/speeches/crisis-democrat-six-in-the-morning.json",
+      "blob": "03f69c049a642633a8f4a68140892d169a2a8e89",
+      "sha256": "e6f33e7e4fe0272d86b443f155974a843b12353195d0cd1d2844c58aad4cdd47"
+    },
+    "scenes/after-speech-five-sentences.json": {
+      "from": "docs/story/written/scenes/after-speech-five-sentences.json",
+      "blob": "fbffa297ae058923ab52c67359212f8c853fafb8",
+      "sha256": "cbece5e33fbd34f3a64803dba68bd4adc085c4d498f1eec4cb27382fdaa87777"
+    }
+  }
+}
