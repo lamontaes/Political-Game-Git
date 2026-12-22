@@ -11,7 +11,7 @@ import { chromium } from "playwright";
 const shots = process.argv[2];
 const WEEKS = Number(process.env.TALK_BOX_WEEKS ?? 30);
 const browser = await chromium.launch({
-  executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
+  executablePath: process.env.BENCH_BROWSER ?? undefined,
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(120000);

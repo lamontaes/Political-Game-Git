@@ -15,7 +15,7 @@ import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 const base = "http://localhost:3000";
 const [shots] = process.argv.slice(2);
 const browser = await chromium.launch({
-  executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
+  executablePath: process.env.BENCH_BROWSER ?? undefined,
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(120000);
