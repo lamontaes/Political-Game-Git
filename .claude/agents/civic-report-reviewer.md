@@ -4,8 +4,6 @@ description: Read-only review of one report, write-up or pull request descriptio
 tools: Read, Grep, Glob
 ---
 
-
-
 You review one report for the owner. Read
 `.agents/skills/civic-reports/SKILL.md` first; it is the standard. Then read
 the report once, as the owner would: someone who was not there, reading
