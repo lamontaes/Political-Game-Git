@@ -45,7 +45,7 @@ import {
   type SituationLibrary,
 } from "./scheduling";
 import { cardCut, cardWeight, type CardFields } from "./card-facts";
-import { CIRCUMSTANCES } from "./circumstance";
+import { CIRCUMSTANCES, seasonShareOf } from "./circumstance";
 import type { Moment, PersonLedger } from "./types";
 
 const zero = P.zero;
@@ -238,7 +238,8 @@ export function scheduleMoment(
     library.types.find((type) => type.key === row.typeKey)?.eachCause ?? false;
   // One type cannot take a season: past its cap of scenes in the season's
   // window, its causes go to the journal (the plan of Oct 28, section 3: the
-  // floor vote fired 121 times in one played year).
+  // floor vote fired 121 times in one played year). Types that share a spacing
+  // share the cap: an ask and a signature at the door are both doors.
   const seasonStart = addDays(
     makeIsoDate(moment.date),
     -library.scheduling.seasonCap.days,
@@ -253,8 +254,10 @@ export function scheduleMoment(
       // An outing's two doors count once.
       !entry.secondOf
     )
-      for (const typeKey of new Set(entry.bindings.map((row) => row.typeKey)))
-        inSeason.set(typeKey, (inSeason.get(typeKey) ?? zero) + one);
+      for (const share of new Set(
+        entry.bindings.map((row) => seasonShareOf(row.typeKey)),
+      ))
+        inSeason.set(share, (inSeason.get(share) ?? zero) + one);
   // A cast the type's receive rule refuses goes to the journal: nobody who
   // lives with the person comes to the house, and a seat scene reaches only
   // someone in office.
@@ -368,7 +371,8 @@ export function scheduleMoment(
   const seasonFull = (row: SceneBinding) =>
     !pressedByPlayer(row) &&
     !library.types.find((type) => type.key === row.typeKey)?.openDecision &&
-    (inSeason.get(row.typeKey) ?? zero) >= library.scheduling.seasonCap.value;
+    (inSeason.get(seasonShareOf(row.typeKey)) ?? zero) >=
+      library.scheduling.seasonCap.value;
   const heldBack = wanted.flatMap(
     (row): NonNullable<ScheduleEntry["heldBack"]> =>
       seasonFull(row)
