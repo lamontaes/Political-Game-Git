@@ -441,7 +441,7 @@ for (const place of TEEN_BEDROOM.places) BEDROOMS.add(place);
 const isBedroom = (place: string) => BEDROOMS.has(place);
 
 /** Every room of the person's home, for telling whether a scene is at home. */
-function homeRooms(core: CoreState, personId: string): Set<string> {
+export function homeRooms(core: CoreState, personId: string): Set<string> {
   return new Set(
     ROOM_BY_HOUR.map((row) => homeOf(core, personId, row.fromHour * 60)),
   );
@@ -603,6 +603,10 @@ export function workersAt(core: CoreState, organizationId: string) {
   return { full: full.sort(), counted: counted.sort() };
 }
 
+/** Whether what puts the player somewhere is a shift at their job. */
+export const isWorkShift = (why: string) =>
+  why === "work-shift" || why === "attend-scheduled-work-date-segment";
+
 /** Who is there: the household at home, coworkers at work, else the act's other person. */
 export function presentIds(
   core: CoreState,
@@ -619,7 +623,7 @@ export function presentIds(
 ): string[] {
   const person = core.people.get(personId)!;
   const alive = (id: string) => core.people.get(id)?.alive === true;
-  if (why === "work-shift" || why === "attend-scheduled-work-date-segment") {
+  if (isWorkShift(why)) {
     const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
     if (!job) return [];
     const staff = workersAt(core, job.organizationId);
@@ -862,8 +866,7 @@ export function benchScene(
     minute,
     openingEvening !== undefined,
   );
-  const working =
-    why === "work-shift" || why === "attend-scheduled-work-date-segment";
+  const working = isWorkShift(why);
   const ids = [personId, ...roomIds(core, personId, packet, openingEvening)];
   const backdrop = backdropFor(core, place, minute, personId);
   const { people, more } = peopleHere(

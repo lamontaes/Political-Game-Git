@@ -1,4 +1,4 @@
-import { purposeScene } from "../director/purpose-scene";
+import { purposeScene, sentencesOf } from "../director/purpose-scene";
 import { composeScene } from "../director/scene";
 import { openConversation } from "../director/conversation";
 import { SITUATION_LIBRARY } from "../director/scheduling";
@@ -751,10 +751,16 @@ function* benchWorldStages(
   const director = createDirector({
     watch: [],
     storyWords: wordPrintedStory,
-    // A purpose stop opens only when its talk can be worded.
-    wordsPurpose: (state, self, personId, entry) =>
-      purposeScene(state, self, personId, entry, { includeHeld: true })
-        ?.kind !== "skipped",
+    // A purpose stop opens only when its talk can be worded, as play words it.
+    purposeWords: (state, self, personId, entry, { keep }) => {
+      const scene = purposeScene(state, self, personId, entry, {
+        look: !keep,
+      });
+      if (!scene) return null;
+      return scene.kind === "skipped"
+        ? { skipped: scene.reason }
+        : { said: sentencesOf(scene.scene) };
+    },
     // A scene that opens a talk stops the day only when the talk says
     // something past its opener: the talk's own composer, looking only, with
     // the one the scene opens with and the moment as its occasion.
