@@ -7,6 +7,9 @@ import { makeButton } from "./button.mjs";
 import { picture } from "./picture.mjs";
 import { stripSection } from "./strips.mjs";
 
+/** More tiles than this need the wide panel and shorter tiles to show without scrolling. */
+const MANY = 20;
+
 /** The groups, each with its heading and its tiles. */
 function grouped(entries) {
   const groups = [];
@@ -149,7 +152,10 @@ export function travelScreen({ entries, labels, selectedTitle }) {
   return [
     el(
       "div",
-      { className: "travel-screen" },
+      {
+        className:
+          entries.length > MANY ? "travel-screen many" : "travel-screen",
+      },
       el("div", { className: "travel-left" }, tiles),
       detail,
     ),
