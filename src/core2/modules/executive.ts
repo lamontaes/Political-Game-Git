@@ -700,11 +700,15 @@ function townPostInput(
   const pool = shown.length ? shown : adults;
   // The whole town can supply a head: three residents of the wider population drawn for the post
   // (as for a cabinet), scored by the one rule; only the one named is admitted and filled in.
+  // Drawn for this vacancy: a post opened again the same day by a new head's going draws others,
+  // never the people already in the town's counts from the first search.
+  const left = appointmentsIn(api, town).find((a) => a.post === spec.key);
+  const vacancy = left ? `${date}:${left.holderId}` : date;
   const residents = drawn
     ? [0, 1, 2].flatMap((n) => {
         const record = drawnAdult(
           api,
-          `town:${town}:${spec.key}:${date}:${n}`,
+          `town:${town}:${spec.key}:${vacancy}:${n}`,
           CABINET_AGE,
           town,
         );

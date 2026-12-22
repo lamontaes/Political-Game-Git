@@ -229,18 +229,76 @@ export async function newLifeWithARace(
 }
 
 /**
+ * The filing window this player has next, from the races the game lists for
+ * them at home (`/api/government/local-races`): of the ones the game says they
+ * may file for now, or could once its window opens (`mayAnnounce`), the first to
+ * open, and the first to close of those. Null when the game holds
+ * no race they could file for.
+ */
+async function nextOwnWindow(page) {
+  return page.evaluate(async () => {
+    const { races } = await (await fetch("/api/government/local-races")).json();
+    const [next] = races
+      .filter(
+        (race) =>
+          !race.filingClosed &&
+          (race.mayAnnounce || (race.playerMayFile && !race.cannotFile)),
+      )
+      .map((race) => ({
+        title: race.title,
+        opens: race.filingOpens ?? "",
+        closes: race.filingDeadline,
+      }))
+      .sort(
+        (x, y) =>
+          x.opens.localeCompare(y.opens) || x.closes.localeCompare(y.closes),
+      );
+    return next ?? null;
+  });
+}
+
+/** A week on, or the day the window opens or closes when that comes sooner. */
+function nextStep(now, window) {
+  const week = new Date(Date.parse(`${now}T00:00:00Z`) + 7 * 86400000)
+    .toISOString()
+    .slice(0, 10);
+  const stop = [window?.opens, window?.closes].find(
+    (day) => day && day > now && day < week,
+  );
+  return stop ? `mode=calendar&date=${stop}` : "mode=week";
+}
+
+/**
  * Files the player for the first race the records let them file for, as the
  * filing screens do. Filing opens on a set day (elections-filing-window-opens),
  * so when nothing is open yet the weeks go by, as the Week control plays them
- * (each stop resumed as Continue does), until a race opens: the browser
- * checks' form of campaigns.test.ts's wait (#7171). Reloads the page and
- * continues the life when weeks passed, so the screens show the new date.
- * Returns { contestId, filingId, date, weeks, tried }; contestId is null when
- * nothing opened in `maxWeeks`.
+ * (each stop resumed as Continue does), then the days to the opening itself, so
+ * a window of a few days is never stepped over. It waits to the last day of the
+ * player's own next window (`nextOwnWindow`, read once, on the first day) and no
+ * longer: a place that votes every two years cannot miss one filing and pass on
+ * the next, and one that votes every four (Puerto Rico) gets its four. Reloads
+ * the page and continues the life when weeks passed, so the screens show the
+ * new date. Returns { contestId, filingId, date, weeks, tried }; contestId is
+ * null when the window went by with nothing filed.
  */
-export async function fileWhenFilingOpens(page, { maxWeeks = 104 } = {}) {
+export async function fileWhenFilingOpens(page) {
+  const today = () =>
+    page.evaluate(
+      async () => (await (await fetch("/api/title")).json()).life?.date ?? null,
+    );
+  const firstDay = await today();
+  const window = await nextOwnWindow(page);
   const tried = [];
-  for (let weeks = 0; weeks <= maxWeeks; weeks += 1) {
+  tried.push(
+    window
+      ? `began ${firstDay}; ${window.title} files ${window.opens} to ${window.closes}`
+      : `began ${firstDay}; the game lists no race here this player could file for`,
+  );
+  for (
+    let weeks = 0, now = firstDay;
+    weeks === 0 || (window && now <= window.closes);
+    weeks += 1, now = await today()
+  ) {
     const attempt = await page.evaluate(async () => {
       const gov = await (await fetch("/api/government")).json();
       const notes = [];
@@ -267,7 +325,9 @@ export async function fileWhenFilingOpens(page, { maxWeeks = 104 } = {}) {
       }
       return { contestId: null, notes, count: (gov.contests ?? []).length };
     });
-    if (weeks === 0) tried.push(...attempt.notes);
+    // What each race answered, on the first day and on every day of the window.
+    if (weeks === 0 || now >= window.opens)
+      tried.push(...attempt.notes.map((note) => `${now}: ${note}`));
     if (attempt.contestId) {
       const date = await page.evaluate(
         async () =>
@@ -290,9 +350,10 @@ export async function fileWhenFilingOpens(page, { maxWeeks = 104 } = {}) {
       return { ...attempt, date, weeks, tried };
     }
     if (weeks === 0)
-      tried.unshift(`${attempt.count} contests, none open on the first day`);
-    await page.evaluate(async () => {
-      let res = await fetch("/api/advance?mode=week", { method: "POST" });
+      tried.push(`${attempt.count} contests open on the first day`);
+    const step = nextStep(now, window);
+    await page.evaluate(async (query) => {
+      let res = await fetch(`/api/advance?${query}`, { method: "POST" });
       let body = await res.json();
       for (
         let stops = 0;
@@ -326,13 +387,13 @@ export async function fileWhenFilingOpens(page, { maxWeeks = 104 } = {}) {
       }
       if (!res.ok)
         throw new Error(`A week of play failed: ${JSON.stringify(body)}`);
-    });
+    }, step);
   }
   return {
     contestId: null,
     filingId: null,
     date: null,
-    weeks: maxWeeks,
+    weeks: null,
     tried,
   };
 }
