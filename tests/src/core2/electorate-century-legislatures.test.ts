@@ -13,6 +13,7 @@ import { partySide } from "../../../src/core2/appointments";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { setCenturyOpening } from "../../../src/core2/century-opening";
 import {
+  centuryDistrictLean,
   centuryLegislatures,
   centuryOf,
 } from "../../../src/core2/electorate-century";
@@ -100,7 +101,6 @@ describe("the century elects day one's state legislatures", () => {
         passed.push(`${where}: no one to play (every adult in group quarters)`);
         continue;
       }
-      const century = centuryOf(place.seed, gameStartDate());
       const legislatures = centuryLegislatures(place.seed, gameStartDate());
       const mine = [...legislatures.values()].filter((seat) => !seat.hidden);
       // A state whose chambers are not elected on the two national sides keeps its record.
@@ -168,9 +168,9 @@ describe("the century elects day one's state legislatures", () => {
         null,
         place.seed,
       );
-      expect(district?.rightShare, `${where}: ${seat.key}`).toBe(
-        century.districtLeans[seat.key],
-      );
+      const left = centuryDistrictLean(place.seed, { seatId: seat.key });
+      expect(left, `${where}: ${seat.key}`).toBeDefined();
+      expect(district?.rightShare, `${where}: ${seat.key}`).toBe(left);
     }
     expect(
       worlds,
