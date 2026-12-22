@@ -1,12 +1,12 @@
 /* global process, URL, console, document, fetch */
 // The governor's state budget (legislation, Nov 8): the player steps in as the governor, the day the budget
-// is due holds them, the screen lists each line with a change, and sending it closes the panel.
+// is due opens the Budgets screen on the state's books, a line is raised there, closing it brings the
+// question, and sending the budget closes the panel.
 // BENCH_SEED and BENCH_PLACEKEY replay a world; SHOTS_DIR saves the screen.
 // Run against a fresh bench: node tests/src/bench/bill-budget.browser.mjs
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
-import { chooseIndex } from "../../support/choice.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -109,6 +109,11 @@ try {
   // Play days until the evening before a floor day holds the player for a bill.
   let held = false;
   for (let day = 0; day < 400 && !held; day += 1) {
+    // The budget's day opens the Budgets screen on its own.
+    if (await visible("sheet")) {
+      held = true;
+      break;
+    }
     if (await visible("desk")) {
       // The State of the State holds the governor first: give the address, then the days go on.
       const address = page.locator("#desk-items .action", {
@@ -119,12 +124,12 @@ try {
         await page.waitForTimeout(1500);
         continue;
       }
-      // A state of emergency waits for the governor's word: let it pass, and the days go on.
-      const emergency = page.locator("#desk-items .action", {
-        hasText: /^Let it pass$/,
+      // An emergency or another duty waits for the governor's word: let it go by, and the days go on.
+      const pass = page.locator("#desk-items .action", {
+        hasText: /^(Let it pass|Leave it open|Set it aside|Turn it down)$/,
       });
-      if (await emergency.count()) {
-        await emergency.first().click();
+      if (await pass.count()) {
+        await pass.first().click();
         await page.waitForTimeout(1500);
         continue;
       }
@@ -197,17 +202,22 @@ try {
     );
   }
   assert.ok(held, "the state budget held the governor within 400 days");
-  const bills = await page.locator("#desk-items").innerText();
-  console.log("floor screen:", bills.slice(0, 400));
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget.png` });
-  assert.match(bills, /budget/i, "the screen is the state budget");
-  // Change the first line, then send the budget.
-  await chooseIndex(page.locator("#desk-items .choice-menu").first(), 4);
-  await page.waitForTimeout(500);
-  await page
-    .locator("#desk-items .action", { hasText: /send the budget/i })
-    .first()
-    .click();
+  // Raise the open line, see the change on the page, then close the books.
+  const raise = page.locator('#sheet button[aria-label^="Increase"]').first();
+  assert.ok(await raise.count(), "the books open on lines that can be raised");
+  await raise.click();
+  await page.locator("#sheet", { hasText: "My change" }).waitFor();
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget-raised.png` });
+  await page.locator('[data-testid="sheet-close"]').click();
+  const send = page.locator("#desk-items .action", {
+    hasText: /^Send the budget$/,
+  });
+  await send.waitFor();
+  const asked = await page.locator("#desk-items").innerText();
+  console.log("the question:", asked.replace(/\n/g, " | "));
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget-question.png` });
+  await send.click();
   await page.waitForTimeout(1500);
   assert.ok(
     !(await visible("desk")),

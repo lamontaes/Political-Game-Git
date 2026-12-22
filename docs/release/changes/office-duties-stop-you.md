@@ -1,0 +1,8 @@
+---
+id: office-duties-stop-you
+impact: minor
+section: Added
+title: The game stops and asks before doing your office's duties for you
+---
+
+When a duty of your office comes up, the game now stops after your own work is done and asks: do it, or let it pass. Your budget opens the Budgets screen, where you set each line before you send it. What you let pass, or press past, is left to your character or comes round again, and a line tells you which and when. Each kind of duty has its own switch under "Stop me for". Office hours, staff meetings and ribbon cuttings are a town's or a county's own now, so a governor or the President no longer runs their home town's. A resident's case ends if they die before you answer it.
