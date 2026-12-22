@@ -1,6 +1,6 @@
 /**
  * Planted review batches for a judged rule, so a builder never judges its
- * own lines (story skill, "Keeping line-rules green").
+ * own lines.
  *
  *   npm run words:review -- --sheets <dir> --out <dir> [--sample <n>]
  *       turns the sheets `npm run words:pairs` wrote into batch files a
@@ -362,7 +362,7 @@ export const PLANTS: Readonly<Record<string, readonly Plant[]>> = {
 /**
  * What each rule does not judge, said on every batch: a reviewer left to
  * guess judges fit instead (40 of 81 noes on Nov 14 were about fit, not the
- * rule; story skill).
+ * rule).
  */
 export const NOT_JUDGED: Readonly<Record<string, string>> = {
   "speech-has-a-core":

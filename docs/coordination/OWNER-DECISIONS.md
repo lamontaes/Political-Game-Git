@@ -4962,9 +4962,9 @@ Binds (at the time): the finding penalty is unverified. Superseded by item 6 (de
 
 Method: 23 Drive searches, 10 files read (items 1, 4, 5, 8, 9, 11, 12, 14, 17, 18), the rest from search snippets and marked as such. Dates are the dates written inside each document where given, otherwise the Drive date. Nothing was edited outside this file.
 
-## Older words, found Dec 21, 2026 in the skills deleted that day (Oct 14 to Nov 24, 2026; owner, as those files quoted him; recorded by the CTO)
+## Older words, found Dec 21, 2026 in the skills deleted that day (Oct 13 to Dec 2, 2026, and a few undated; owner, as those files quoted him; recorded by the CTO)
 
-These 74 are old and were never logged. Each counts at its own date, not at Dec 21, so any newer ruling above wins. "..." may be the old file's cut or his own. The file named after each is where it stood, and git keeps it at commit `e54aee9c6c`. Nine more quotes stood near his name without plainly being his, so they are not here.
+The 74 quotes in the lists by subject are old and were never logged. Each counts at its own date, not at Dec 21, so any newer ruling above wins. **Only the words inside quotation marks are his.** The few words before each quote are a builder's label for finding it. A label is not a ruling: some quotes are a complaint about one line or one screen, and the label can make them sound wider than they are. "..." may be the old file's cut or his own. The file named after each is where it stood, and git keeps it at commit `e54aee9c6c`. Nine more quotes stood near his name without plainly being his, so they are not here.
 
 **Game**
 
@@ -5062,3 +5062,5 @@ These 74 are old and were never logged. Each counts at its own date, not at Dec 
 
 - Oct 13, the game's title: it isn't shown to anyone outside the project; say "the game". This is the CTO's summary, not his words.
 - Dec 1, the advisor tool, about the Dec 1 crew: "they will all have fable advisor so tell them to abuse the button." (`docs/coordination/wave-dec1/check-in.md`)
+- Dec 1, about that crew's usage: "So currently on that account, the 5-hour limit resets at 10:20 p.m. Eastern. So the first trigger will be for 10:22, and then every 5 hours after that." and "DO NOT LOSE TRACK OF THE ULTRA ACCOUNT. IT NEEDS TO WORK TO COMPLETION. ALL OF THEM". Dec 2, why the Story sessions woke twice an hour: "so that way they'll all keep working and grading". That crew has been paused since Dec 12, so these ask for nothing now. (Same file.)
+- Undated, five phrases the old prose skill listed as flagged by the owner and rejected. They are game lines, not his words, and stay out of the game: "changes the shape of the conversation"; "say the plain thing"; "you stand there, holding the sentence"; "that is not the version Aaron just put in the room"; "the one you've met exactly once". (`skills/civic-prose/references/prose-contract.md`)

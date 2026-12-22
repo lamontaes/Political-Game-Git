@@ -4,7 +4,7 @@
  *
  *   npm run words:grade
  *
- * Runs, in the order the story skill gives, each as its own process:
+ * Runs, in this order, each as its own process:
  *   1. apply-grades: folds every grade file into data/english/part-grades.json.
  *   2. run-rules: runs every rule over every line, writes
  *      data/english/awaiting-verdicts.json and a Markdown report, and fails

@@ -49,8 +49,8 @@ export function readingLineProblem(body) {
   if (/Read: OWNER-DECISIONS/.test(section)) return null;
   return (
     "The OWNER DECISIONS NEEDED section asks something but has no reading line. " +
-    "End each question with `Read: OWNER-DECISIONS (<newest ruling read>), DECISION-REGISTER, " +
-    "LAW; searched: <terms>` after searching the record, " +
+    "End each question with `Read: OWNER-DECISIONS (<newest ruling read>), DECISION-REGISTER; " +
+    "searched: <terms>` after searching the record, " +
     'or write "None." if nothing is asked.'
   );
 }
