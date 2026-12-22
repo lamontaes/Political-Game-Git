@@ -37,32 +37,25 @@ describe("a town hall is held on a cadence", () => {
         });
         const core = world.core;
         const api = coreAPI(core);
-        const seat = townSeats(api).find(
-          ({ office, seat }) =>
-            ["council", "mayor"].includes(office.kind) &&
-            (
-              api
-                .moduleState(OFFICES_MODULE_ID)
-                .table("terms")
-                .query("bySeatStatus", [
-                  seat.id,
-                  "serving",
-                ]) as unknown as TermRow[]
-            )[0]?.personId,
-        );
-        expect(
-          seat,
-          `${place.name}: a council or mayor seat held`,
-        ).toBeDefined();
-        const member = (
-          api
+        // The official whose next town hall comes due soonest, so few days are played.
+        const members = townSeats(api).flatMap(({ office, seat }) => {
+          if (!["council", "mayor"].includes(office.kind)) return [];
+          const [term] = api
             .moduleState(OFFICES_MODULE_ID)
             .table("terms")
             .query("bySeatStatus", [
-              seat!.seat.id,
+              seat.id,
               "serving",
-            ]) as unknown as TermRow[]
-        )[0]!.personId!;
+            ]) as unknown as TermRow[];
+          return term?.personId ? [term.personId] : [];
+        });
+        const lastOf = (id: string) =>
+          officeHost.lastGiven(api, id, "town-hall") ?? "";
+        const [member] = members.sort((x, y) =>
+          lastOf(x).localeCompare(lastOf(y)),
+        );
+        if (!member)
+          throw new Error(`${place.name}: no council or mayor seat held`);
         const offered = () => (townHallDue(api, officeHost, member) ? 1 : 0);
         const interval = api.parameter("townHallIntervalDays");
         const date = (days: number) => {
