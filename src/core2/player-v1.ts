@@ -720,9 +720,18 @@ function resumePlayerV1Impl(
         through: s.at,
       });
       // Owners can release held stops; clients cannot waive remaining ones. The packet
-      // then names only what still holds the clock, never a row already done.
+      // then names only what still holds the clock, never a row already done, and any added since.
       if (actual.some((row) => row.hold)) {
-        if (actual.length === pending.packet.stop.modules.length)
+        // Compared by record, not by count: finishing one can add another at this same minute.
+        const named = pending.packet.stop.modules;
+        if (
+          actual.length === named.length &&
+          actual.every(
+            (row, index) =>
+              row.moduleId === named[index]!.moduleId &&
+              row.recordId === named[index]!.recordId,
+          )
+        )
           return pending.packet;
         const packet = Object.freeze({
           ...pending.packet,

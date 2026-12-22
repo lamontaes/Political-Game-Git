@@ -259,7 +259,7 @@ describe("controlled player clock contracts", () => {
       }),
     ).toThrow();
   });
-  it("names only what still holds the clock once one of two held stops is done", () => {
+  it("names what holds the clock now, once one of two held stops is done or another takes its place", () => {
     const core = fresh(),
       hold = (recordId: string) =>
         registerModuleStopV1(core, {
@@ -288,7 +288,17 @@ describe("controlled player clock contracts", () => {
     packet = answer(core, packet);
     expect(held(packet)).toEqual(["a-vote"]);
     expect(answer(core, packet)).toBe(packet);
+    // The count alone would not show this one: as many as before, one of them new.
+    const motion = hold("b-motion");
+    packet = answer(core, packet);
+    expect(held(packet)).toEqual(["a-vote", "b-motion"]);
     releaseModuleStopV1(core, vote);
+    const veto = hold("c-veto");
+    packet = answer(core, packet);
+    expect(held(packet)).toEqual(["b-motion", "c-veto"]);
+    expect(answer(core, packet)).toBe(packet);
+    releaseModuleStopV1(core, motion);
+    releaseModuleStopV1(core, veto);
     packet = answer(core, packet);
     expect(packet.kind).not.toBe("stop");
   });
