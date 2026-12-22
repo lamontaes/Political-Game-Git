@@ -7,7 +7,6 @@
 import { randomBytes } from "node:crypto";
 import { afterAll, expect, it } from "vitest";
 import stateOfficeResearch from "../../../data/research/offices/state-offices.json" with { type: "json" };
-import statewideParties from "../../../data/research/offices/statewide-executive-parties-2026.json" with { type: "json" };
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -22,6 +21,7 @@ import {
   type SeatInput as SeatRow,
   type TermRow,
 } from "../../../src/core2/modules/offices";
+import { partisanBallot } from "../../../src/core2/offices-state";
 import { coreAPI, type CoreState } from "../../../src/core2/state";
 
 interface ResearchExecutive {
@@ -34,16 +34,11 @@ const PLACES = (
     places: Record<string, { executives?: readonly ResearchExecutive[] }>;
   }
 ).places;
-const PARTISAN = (
-  statewideParties as unknown as {
-    places: Record<string, Record<string, { partisanElection?: boolean }>>;
-  }
-).places;
 
 /** A state's boards of several seats that its voters elect on a party ballot. */
 function partisanBoardsOf(stateKey: string): readonly ResearchExecutive[] {
   return (PLACES[stateKey]?.executives ?? []).filter(
-    (e) => (e.seats ?? 1) > 1 && PARTISAN[stateKey]?.[e.key]?.partisanElection,
+    (e) => (e.seats ?? 1) > 1 && partisanBallot(stateKey, e.key),
   );
 }
 

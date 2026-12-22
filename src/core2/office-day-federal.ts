@@ -20,7 +20,12 @@
  * a vote, the voting engine's rule for an incumbent who does not file).
  * Nothing is rolled; nothing names a place.
  */
-import { dayParts, worldParts } from "./office-day-federal-parts";
+import {
+  aheadParts,
+  dayParts,
+  worldParts,
+  type FederalDuty,
+} from "./office-day-federal-parts";
 import { registerModule } from "./state";
 import type {
   ActionDefinition,
@@ -78,6 +83,7 @@ import federalCommittees from "./data/office-day/federal-committees.json" with {
 import federalParameters from "./data/office-day/federal-parameters.json" with { type: "json" };
 import {
   addDays,
+  chamberSits,
   washingtonWeek,
   weekOf,
   type FederalChamber,
@@ -744,9 +750,34 @@ addFederalActs({
 // ---- The day ---------------------------------------------------------------------
 
 export {
+  addFederalAhead,
   addFederalDayPart,
   addFederalWorldPart,
 } from "./office-day-federal-parts";
+
+/** What the calendar already holds for a federal officeholder from one date through another. */
+export function federalDaysAhead(
+  api: CoreAPI,
+  personId: string,
+  from: string,
+  through: string,
+): readonly FederalDuty[] {
+  const seat = federalSeatOf(api, personId);
+  if (!seat) return [];
+  const chamber = chamberOf(seat.kind);
+  const out: FederalDuty[] = [];
+  for (let date = from; date <= through; date = addDays(date, 1)) {
+    const rows = [
+      ...(chamber && chamberSits(chamber, date).sits
+        ? [{ kind: "chamber-session" as const, subject: chamber }]
+        : []),
+      ...aheadParts.flatMap((part) => part(api, personId, date, from)),
+    ];
+    for (const row of rows)
+      out.push({ ...row, date, id: `${row.kind}:${row.subject}:${date}` });
+  }
+  return out;
+}
 
 /** Each day: what happens whoever the player is, then the day of the federal officeholder the player controls. */
 function federalDay(api: CoreAPI): void {

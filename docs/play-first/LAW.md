@@ -1,8 +1,10 @@
 # The play-first lane's law
 
+**An older page. `docs/coordination/CURRENT-RULINGS.md` holds the rulings in force, and it wins wherever the two differ.** Most of this page stopped on Oct 24, 2026.
+
 Current as of 2026-10-24, 20:30 UTC (the acting CTO's lane PR; OWNER-DECISIONS.md, DECISION-REGISTER.md and the prior-rulings digests as on main at that hour)
 
-Every ruling the owner made about the game as it is played, in his words or the recorded words, with the date and the line it comes from. The lane does not argue with this file. When an item's text and a line here disagree, this file wins and the agent writes the disagreement in its handoff line. A new ruling is added here only after it is in `docs/coordination/OWNER-DECISIONS.md`; nobody writes a ruling here first.
+Every ruling the owner made about the game as it is played, in his words or the recorded words, with the date and the line it comes from. The lane does not argue with this file. When an item's text and a line here disagree, check `docs/coordination/CURRENT-RULINGS.md` and write the disagreement in the pull request. A new ruling is added here only after it is in `docs/coordination/OWNER-DECISIONS.md`; nobody writes a ruling here first.
 
 Sources are cited as `file:line` on main at the time above: `OD` is `docs/coordination/OWNER-DECISIONS.md`, `REG` is `docs/coordination/DECISION-REGISTER.md`, `PR-screens`, `PR-people`, `PR-opening` and `PR-words` were the digests of `docs/coordination/prior-rulings/` (removed), moved word for word on Dec 7, 2026 into `OD`'s last section, "Earlier rulings by area"; their line numbers are the old files'.
 

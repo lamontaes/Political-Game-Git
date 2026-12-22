@@ -27,7 +27,12 @@ import { default as countryParameters } from "./data/country/parameters.json";
 import { centuryMonths } from "./macro-model";
 import { parameter, type Parameter } from "./parameters";
 import { ssa2023AnnualProbability } from "./health-mortality-table";
-import { allPlaces, placeRow, placeStateKey } from "./place-map";
+import {
+  allPlaces,
+  placeCountyLandShares,
+  placeRow,
+  placeStateKey,
+} from "./place-map";
 import { corePlaceByKey } from "./place-lookup";
 import { seededUnit } from "./seeded";
 import { gameStartDate } from "./game-start";
@@ -84,6 +89,8 @@ export interface TownCentury {
   readonly originShares: readonly number[];
   /** Share of the town's people born abroad. */
   readonly foreignBornShare: number;
+  /** Share of the town's people born in another state or territory of the country. */
+  readonly bornOtherStateShare: number;
   /** Share of the town's adults who are citizens. */
   readonly adultCitizenShare: number;
   /** Adults (18 and over). */
@@ -396,6 +403,9 @@ function runTown(geoid: string, seed: string): TownCentury {
     );
   foreignBorn = Math.min(foreignBorn, size0 * k.mostForeignBornShare);
   let noncitizens = foreignBorn * k.noncitizenShareOfForeignBorn1925;
+  // People born in another state: none counted in 1925. The century makes
+  // them from its own moves, and those alive in 1925 are gone by day one.
+  let bornOtherState = 0;
   // The town's own pull on movers and arrivals (its setting, its harbor or
   // crossroads): generation of what the place is, fixed for the century.
   const pull =
@@ -408,6 +418,8 @@ function runTown(geoid: string, seed: string): TownCentury {
   const populationByYear: number[] = [];
   const originBirths = ORIGIN_BIRTHS.map((name) => c(name));
   const originArrivals = ORIGIN_ARRIVALS.map((name) => c(name));
+  // Of the town's net movers, the share who cross a state line (the country tier's own strength).
+  const interstateShare = macroP("countryInterstateShareOfMoves");
 
   for (const year of years) {
     let total = 0;
@@ -502,6 +514,19 @@ function runTown(geoid: string, seed: string): TownCentury {
     );
     foreignBorn = Math.min(foreignBorn, after);
     noncitizens = Math.min(noncitizens, foreignBorn);
+    // Born in another state: they die and move away with the town, and of
+    // the town's own net movers in, the share who come across a state line.
+    // Children born in the town are born here.
+    bornOtherState = Math.max(
+      k.zero,
+      Math.min(
+        after - foreignBorn,
+        bornOtherState *
+          (k.one - adultDeathShare) *
+          (netMoves < 0 ? keepShare : 1) +
+          Math.max(0, netMoves) * interstateShare,
+      ),
+    );
     populationByYear.push(after);
   }
 
@@ -519,6 +544,10 @@ function runTown(geoid: string, seed: string): TownCentury {
   adults += (ageBands[childBands - 1] ?? 0) * k.adultShareOfBand15To19;
   adults = Math.round(adults);
   const foreignBornShare = Math.min(k.one, foreignBorn / total);
+  const bornOtherStateShare = Math.min(
+    k.one - foreignBornShare,
+    bornOtherState / total,
+  );
   const adultCitizenShare =
     adults > 0
       ? Math.min(
@@ -534,6 +563,7 @@ function runTown(geoid: string, seed: string): TownCentury {
     ageBands,
     originShares,
     foreignBornShare,
+    bornOtherStateShare,
     adultCitizenShare,
     adults,
     householdShares: householdSharesOf(ageBands, years),
@@ -698,6 +728,7 @@ export interface PeopleSummary {
   /** In `ORIGINS` order, summing to 1. */
   readonly originShares: readonly number[];
   readonly foreignBornShare: number;
+  readonly bornOtherStateShare: number;
   readonly adultCitizenShare: number;
 }
 
@@ -716,6 +747,7 @@ export function stateTownsSummary(
   let population = 0;
   let adults = 0;
   let foreignBorn = 0;
+  let bornOtherState = 0;
   let citizens = 0;
   const origins = ORIGINS.map(() => 0);
   for (const id of ids) {
@@ -723,6 +755,7 @@ export function stateTownsSummary(
     population += town.population;
     adults += town.adults;
     foreignBorn += town.foreignBornShare * town.population;
+    bornOtherState += town.bornOtherStateShare * town.population;
     citizens += town.adultCitizenShare * town.adults;
     town.originShares.forEach((share, i) => {
       origins[i] = origins[i]! + share * town.population;
@@ -733,12 +766,58 @@ export function stateTownsSummary(
     adults,
     originShares: origins.map((n) => (population > 0 ? n / population : 0)),
     foreignBornShare: population > 0 ? foreignBorn / population : 0,
+    bornOtherStateShare: population > 0 ? bornOtherState / population : 0,
     adultCitizenShare: adults > 0 ? citizens / adults : 1,
   };
   if (summaries.size >= c("worldsKept") * c("statesAndTerritoriesKept"))
     summaries.delete(summaries.keys().next().value!);
   summaries.set(key, summary);
   return summary;
+}
+
+let townsByCounty: ReadonlyMap<
+  string,
+  readonly (readonly [town: string, share: number])[]
+> | null = null;
+
+/** Each county's towns on the map, with the share of each town's land that lies in it. */
+function countyTowns(
+  countyGeoid: string,
+): readonly (readonly [town: string, share: number])[] {
+  if (!townsByCounty) {
+    const map = new Map<string, [string, number][]>();
+    for (const row of allPlaces()) {
+      if (row.level !== "town") continue;
+      for (const [county, share] of placeCountyLandShares(row.id)) {
+        const list = map.get(county);
+        if (list) list.push([row.id, share]);
+        else map.set(county, [[row.id, share]]);
+      }
+    }
+    townsByCounty = map;
+  }
+  return townsByCounty.get(countyGeoid) ?? [];
+}
+
+const counties = new Map<string, number>();
+
+/**
+ * A county's people in this world: its towns' centuries, each town counted by
+ * the share of its land that lies in the county. Zero for a county with no
+ * town on the map.
+ */
+export function countyCentury(countyGeoid: string, seed: string): number {
+  const key = `${seed}|${countyGeoid}`;
+  const known = counties.get(key);
+  if (known !== undefined) return known;
+  let people = 0;
+  for (const [town, share] of countyTowns(countyGeoid))
+    people += townCentury(town, seed).population * share;
+  people = Math.round(people);
+  if (counties.size >= c("townsKept"))
+    counties.delete(counties.keys().next().value!);
+  counties.set(key, people);
+  return people;
 }
 
 /** The age, whole years, of a person drawn from a town's own people at or above `youngest` (generation of who exists): a band by its count, then a year inside it. */

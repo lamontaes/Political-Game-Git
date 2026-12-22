@@ -23,7 +23,6 @@ import { corePlaceByKey } from "../place-lookup";
 import { placeLocalGovernmentUnits } from "./executive";
 import budgetBases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import federalLines from "../data/country/federal-lines.json" with { type: "json" };
-import openingCash from "../../../data/research/money/treasury-opening-cash.json" with { type: "json" };
 import localYears from "../data/budgets/local-fiscal-years.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../kernel/dates";
 import { roundExactProduct } from "../kernel/fixed-point";
@@ -50,7 +49,6 @@ import {
   countyGovernmentUnit,
   governmentUnitJurisdictionId,
   islandMunicipalityResidents,
-  type GovernmentUnitType,
 } from "../reference/government-units";
 import {
   LAWS_MODULE_ID,
@@ -89,6 +87,9 @@ import {
   closeTreasuries,
   treasuryMonthsOf,
   treasuryMonthsPerYear,
+  treasuryParameter,
+  payrollReserve,
+  standingReserve,
   notePublicPay,
   openOutsideAccountOf,
   sameGovernment,
@@ -608,7 +609,6 @@ function government(
   api: CoreAPI,
   row: Omit<GovernmentRow, "organizationId" | "jurisdictionId">,
   unitId?: string,
-  unitType?: GovernmentUnitType,
   /** A local government's jurisdiction when it is not the one that runs the town. */
   unitJurisdictionId?: string,
 ): GovernmentRow {
@@ -628,7 +628,7 @@ function government(
       placeId: lawChain(api).townPlaceId,
       name: `${row.name} treasury`,
       kind: "government-treasury",
-      // stopgapId: SG-WORLD-government-opening-fund-balance
+      // Opened empty; `openTreasury` deposits what its own close keeps.
       liquidMinor: 0,
       source: {
         tag: "SOURCED",
@@ -653,83 +653,76 @@ function government(
         ? row.id
         : lawChain(api).townPlaceId),
   };
-  const full: GovernmentRow = {
-    ...identity,
-    openingCash:
-      previous?.openingCash ??
-      fundOpeningTreasury(api, identity, unitType ?? row.level),
-  };
+  // A government reopened keeps the cash it opened with: no second deposit.
+  const full: GovernmentRow = previous?.openingCash
+    ? { ...identity, openingCash: previous.openingCash }
+    : identity;
   table(api, "governments").put(full as unknown as ModuleRow);
   return full;
 }
 
-/** Opening stock uses the same balanced transfer writer as later payments. */
-function fundOpeningTreasury(
+/**
+ * A treasury opens holding what its own monthly close keeps (day-one-in-motion:
+ * the opening stock is the engine's own steady state, never a typed figure). A
+ * state or local close keeps the coming month's payroll and reserveMonthsOfSpending
+ * of its year's spending, and invests the rest outside (`sweepReserves` in
+ * budgets-treasury.ts); the U.S. Treasury keeps a month of its standing payments
+ * and borrows the rest (`repayFederalSurplus`, `fundFederalStanding`). So the
+ * opening is what a treasury that had been running those closes for years would
+ * hold on day one, from this world's opening budget and its own payroll, paid
+ * from the outside account by the same balanced transfer writer as later payments.
+ */
+function openTreasury(
   api: CoreAPI,
   government: GovernmentRow,
-  profile: string,
-): GovernmentRow["openingCash"] {
-  const calibration = (
-    openingCash.profiles as Record<
-      string,
-      (typeof openingCash.profiles)["federal"] | undefined
-    >
-  )[profile];
-  if (!calibration)
-    throw new Error(`No opening cash calibration for ${profile}`);
+  budget: Pick<BudgetRow, "id" | "spendingMinor">,
+): GovernmentRow {
+  if (government.openingCash) return government;
   const { id: governmentId, organizationId } = government;
-  const outside = openOutsideAccountOf(api);
-  api.stopgap(calibration.stopgapId);
-  const offset = worldOffsetUnit(
-    api.state.seed,
-    `opening-cash:${governmentId}`,
-  );
-  const estimate =
-    calibration.value +
-    offset *
-      (offset < 0
-        ? calibration.value - calibration.spread.low
-        : calibration.spread.high - calibration.value);
-  const budget = baseBudget(
-    api,
-    government,
-    fiscalYearOf(api.state.date, government.fiscalYearStart),
-  );
-  const basis: Record<string, number> = {
-    dollars: 100,
-    annualRevenue: Object.values(budget.revenueMinor).reduce(
-      (sum, n) => sum + n,
-      0,
-    ),
-    annualSpending: Object.values(budget.spendingMinor).reduce(
-      (sum, n) => sum + n,
-      0,
-    ),
-  };
-  // Net reserves can be negative; a deficit is not spendable cash.
-  const amountMinor = Math.round(
-    Math.max(0, estimate) * basis[calibration.basis]!,
-  );
   const accounts = api.accounts();
-  const receipt = accounts.transfer({
-    id: `opening-treasury:${governmentId}`,
-    from: accounts.main(outside),
-    to: accounts.main(organizationId),
-    amountMinor,
-    reasonKey: "opening-treasury-balance",
-    source: {
-      tag: "ESTIMATED",
-      citation: calibration.citation,
-      asOf: api.state.date,
-      estimatedFrom: calibration.estimatedFrom,
+  const main = accounts.main(organizationId);
+  const yearly = Object.values(budget.spendingMinor).reduce(
+    (sum, n) => sum + n,
+    0,
+  );
+  const months = treasuryMonthsPerYear();
+  const amountMinor =
+    government.level === "federal"
+      ? standingReserve(api, main)
+      : Math.round(
+          (yearly / months) * treasuryParameter("reserveMonthsOfSpending") +
+            payrollReserve(api, government),
+        );
+  const receipt =
+    amountMinor > 0
+      ? accounts.transfer({
+          id: `opening-treasury:${governmentId}`,
+          from: accounts.main(openOutsideAccountOf(api)),
+          to: main,
+          amountMinor,
+          reasonKey: "opening-treasury-balance",
+          source: {
+            tag: "ESTIMATED",
+            citation: `What ${government.name}'s monthly close keeps, at its opening budget ${budget.id}`,
+            asOf: api.state.date,
+            estimatedFrom:
+              government.level === "federal"
+                ? "A month of the standing payments out of the U.S. Treasury's account, the reserve its close keeps before it borrows the rest."
+                : "The coming month's wages of the employees the treasury pays, and reserveMonthsOfSpending of its opening budget's yearly spending: the reserve its close keeps before investing the rest.",
+          },
+        })
+      : undefined;
+  const opened: GovernmentRow = {
+    ...government,
+    openingCash: {
+      minor: receipt?.paidMinor ?? 0,
+      ...(receipt?.journalSequence !== undefined
+        ? { journalSequence: receipt.journalSequence }
+        : {}),
     },
-  });
-  return {
-    minor: receipt.paidMinor,
-    ...(receipt.journalSequence !== undefined
-      ? { journalSequence: receipt.journalSequence }
-      : {}),
   };
+  table(api, "governments").put(opened as unknown as ModuleRow);
+  return opened;
 }
 
 /**
@@ -1010,7 +1003,6 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
           base: city ? "county" : "county-whole",
         },
         countyUnit.id,
-        undefined,
         city ? governmentUnitJurisdictionId(countyUnit) : undefined,
       ),
     );
@@ -1036,7 +1028,6 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
           base: city ? "county" : "county-whole",
         },
         municipio.id,
-        undefined,
         city ? governmentUnitJurisdictionId(municipio) : undefined,
       ),
     );
@@ -1059,7 +1050,6 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
           residents: islandMunicipalityResidents(city.id) ?? townResidents,
         },
         city.id,
-        city.unitType,
       ),
     );
   // The opening's public employers (the county's offices, schools, police)
@@ -1075,6 +1065,7 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
       api.fundPublicPay(authority.id, treasury.organizationId, employer.source);
   }
   const calendar = api.moduleCalendar(BUDGETS_MODULE_ID);
+  const openingBudgets = new Map<string, BudgetRow>();
   for (const gov of govs) {
     const fy = fiscalYearOf(core.date, gov.fiscalYearStart);
     const opening = budgetFor(
@@ -1093,6 +1084,7 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
         : {}),
       revenuePlanMonth: opening.startsOn.slice(0, 7),
     } as unknown as ModuleRow);
+    openingBudgets.set(gov.id, opening);
     calendar.schedule({
       key: `adopt:${gov.id}:${fy + 1}`,
       date: `${fy + 1}-${gov.fiscalYearStart}`,
@@ -1109,11 +1101,15 @@ export function openBudgets(core: CoreState): readonly GovernmentRow[] {
     });
     scheduleBudgetHearing(api, gov, fy + 1, core.date);
   }
+  // Funded once every treasury's payroll is linked and its opening budget stands.
+  const opened = govs.map((gov) =>
+    openTreasury(api, gov, openingBudgets.get(gov.id)!),
+  );
   syncSalesTax(api);
   syncServiceCharges(api);
   scheduleOutsideRevenue(api, core.date);
   scheduleLocalSalesTaxResync(api, core.date);
-  return govs;
+  return opened;
 }
 
 /**

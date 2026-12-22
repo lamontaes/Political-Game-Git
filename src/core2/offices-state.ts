@@ -6,18 +6,17 @@
  *
  * Structures come from `data/research/offices/state-offices.json` (constitutions,
  * statutes, legislature and secretary of state pages); district geography from
- * the Census Gazetteer relationship files (`src/districts`); which party holds
- * each seat from the public-domain rosters in
- * `data/research/offices/legislature-party-counts-2026.json`.
+ * the Census Gazetteer relationship files (`src/districts`); how many members
+ * each district elects and which ballots carry party labels from
+ * `data/research/offices/seats-and-ballots.json`. No seat holds a party here:
+ * each world's history from 1925 seats them (electorate-century.ts, read by
+ * modules/offices.ts `worldParties`).
  */
 import { corePlaceStateIdentities } from "./place-lookup";
 import representation from "./data/offices/federal-representation.json" with { type: "json" };
 import stateOfficeResearch from "../../data/research/offices/state-offices.json" with { type: "json" };
-import calibration from "../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
-import federalExecutiveResearch from "../../data/research/offices/federal-executive-2026.json" with { type: "json" };
-import partyCounts from "../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
+import seatsAndBallots from "../../data/research/offices/seats-and-ballots.json" with { type: "json" };
 import filingResearch from "../../data/research/elections/filing-requirements.json" with { type: "json" };
-import statewideParties from "../../data/research/offices/statewide-executive-parties-2026.json" with { type: "json" };
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import { districtIdentityCatalog } from "../districts/catalog";
 import { placeDistrictJoin } from "../districts/place-membership";
@@ -64,7 +63,11 @@ export interface SeatInput {
   readonly coversTown: boolean;
   /** The seat's next regular election year, where it differs from the office's. */
   readonly electionYear?: number;
-  /** The party holding the seat in the real roster at the start, where read. */
+  /**
+   * The party holding the seat: none here, where only the seat's structure is
+   * read; each world's century seats the parties (modules/offices.ts
+   * `worldParties`).
+   */
   readonly party: string | null;
 }
 
@@ -118,29 +121,69 @@ interface ResearchPlace {
 const research = (
   stateOfficeResearch as unknown as { places: Record<string, ResearchPlace> }
 ).places;
-const parties = partyCounts as unknown as {
-  places: Record<
-    string,
-    Record<string, { seatParties: Record<string, string[]> }>
-  >;
-  congress: Record<string, Record<string, string[]>>;
-};
-/** The party holding each governorship at the start (National Governors Association). */
-const governorParty = new Map(
-  (
-    calibration as unknown as {
-      governors: { stateUsps: string; party: string | null }[];
-    }
-  ).governors.map((g) => [
-    `US-${g.stateUsps}`,
-    g.party ? g.party[0]!.toUpperCase() + g.party.slice(1) : null,
-  ]),
-);
+type RosterChamber = "upper" | "lower" | "legislature";
+/** How each place's chambers seat their members and which ballots carry party labels. */
+const SEATS_AND_BALLOTS = (
+  seatsAndBallots as unknown as {
+    places: Record<
+      string,
+      {
+        sideLabels?: Record<string, string>;
+        chambers?: Partial<
+          Record<
+            RosterChamber,
+            {
+              partisanBallot: boolean;
+              districtSeats: Record<string, number>;
+            }
+          >
+        >;
+        partisanExecutives?: string[];
+      }
+    >;
+  }
+).places;
 
-const federalExecutive = federalExecutiveResearch as unknown as Record<
-  "president" | "vicePresident",
-  { party: string }
->;
+/** The chamber of `seats-and-ballots.json` a legislature office's kind names. */
+function rosterChamberOf(officeKind: string): RosterChamber | undefined {
+  if (officeKind === "legislature-unicameral") return "legislature";
+  if (officeKind === "legislature-upper") return "upper";
+  if (officeKind === "legislature-lower") return "lower";
+  return undefined;
+}
+
+/**
+ * Whether an office of a place is elected on a ballot that carries party
+ * labels: every federal office and every governor's; a legislature's by its
+ * chamber, another statewide office by its own ballot
+ * (data/research/offices/seats-and-ballots.json). Which offices parties
+ * contest, never who holds them.
+ */
+export function partisanBallot(stateKey: string, officeKind: string): boolean {
+  const place = SEATS_AND_BALLOTS[stateKey];
+  const chamber = rosterChamberOf(officeKind);
+  if (chamber) return place?.chambers?.[chamber]?.partisanBallot ?? true;
+  if (
+    officeKind === "governor" ||
+    officeKind === "president" ||
+    officeKind === "vice-president" ||
+    officeKind.startsWith("us-")
+  )
+    return true;
+  return place?.partisanExecutives?.includes(officeKind) ?? false;
+}
+
+/**
+ * The name a place's own affiliate of a national side goes by on its ballot
+ * (Minnesota's Democratic-Farmer-Labor, Puerto Rico's two status parties),
+ * where it has one (data/research/offices/seats-and-ballots.json).
+ */
+export function placeSideLabel(
+  stateKey: string,
+  side: number,
+): string | undefined {
+  return SEATS_AND_BALLOTS[stateKey]?.sideLabels?.[String(Math.sign(side))];
+}
 /** Places represented in Congress differently from a state (data, never a name in logic). */
 const REPRESENTATION = (
   representation as unknown as {
@@ -246,13 +289,11 @@ function districtKey(text: string, sorted = true): string {
   return (sorted ? words.sort() : words).join(" ");
 }
 
-type Roster = Readonly<Record<string, readonly string[]>>;
+/** A chamber's districts as the chamber names them, each with the members it elects. */
+type Roster = Readonly<Record<string, number>>;
 
-function roster(
-  stateKey: string,
-  chamber: "upper" | "lower" | "legislature",
-): Roster {
-  return parties.places[stateKey]?.[chamber]?.seatParties ?? {};
+function roster(stateKey: string, chamber: RosterChamber): Roster {
+  return SEATS_AND_BALLOTS[stateKey]?.chambers?.[chamber]?.districtSeats ?? {};
 }
 
 /**
@@ -447,9 +488,7 @@ export function federalOffices(
         district: null,
         index: 0,
         coversTown: REPRESENTATION[stateKey]?.presidentialElectors ?? true,
-        party:
-          federalExecutive[kind === "president" ? "president" : "vicePresident"]
-            .party,
+        party: null,
       },
     ],
   });
@@ -457,7 +496,6 @@ export function federalOffices(
     executive("president", "President"),
     executive("vice-president", "Vice President"),
   );
-  const congress = parties.congress[stateKey] ?? {};
   if ((REPRESENTATION[stateKey]?.senators ?? 2) > 0) {
     const id = `office:${stateKey}:us-senate`;
     offices.push({
@@ -484,17 +522,15 @@ export function federalOffices(
           estimate: true,
         }),
       },
-      seats: senateSeats(stateKey, congress.senate ?? []).map(
-        ({ index, electionYear }) => ({
-          id: `seat:${stateKey}:us-senate:${index}`,
-          officeId: id,
-          district: null,
-          index,
-          coversTown: true,
-          party: congress.senate?.[index] ?? null,
-          ...(electionYear !== undefined ? { electionYear } : {}),
-        }),
-      ),
+      seats: senateSeats(stateKey).map(({ index, electionYear }) => ({
+        id: `seat:${stateKey}:us-senate:${index}`,
+        officeId: id,
+        district: null,
+        index,
+        coversTown: true,
+        party: null,
+        ...(electionYear !== undefined ? { electionYear } : {}),
+      })),
     });
   }
   const house = districts(usps, "congressional");
@@ -537,30 +573,10 @@ export function federalOffices(
       district: d?.districtCode ?? null,
       index,
       coversTown: d === null || d.geoid === mine?.geoid,
-      party:
-        congress[String(Number(d?.districtCode ?? 0))]?.[0] ??
-        congress["0"]?.[0] ??
-        null,
+      party: null,
     })),
   });
   return offices;
-}
-
-const STATEWIDE = statewideParties as unknown as {
-  places: Record<
-    string,
-    Record<string, { party: string | null; partisanElection: boolean }>
-  >;
-};
-/**
- * The party holding a statewide executive office at the start, where its
- * election carries party labels (null for a nonpartisan office, or a body no
- * party holds a majority of). Every row was checked against a live page.
- */
-function statewidePartyOf(stateKey: string, key: string): string | null {
-  const row = STATEWIDE.places[stateKey]?.[key];
-  if (!row?.partisanElection) return null;
-  return row.party;
 }
 
 /** A state's statewide elected office (the governor, another executive, or a multi-seat board) with its seats. */
@@ -584,10 +600,6 @@ function executiveOffice(
         startYear,
       )
     : undefined;
-  const party =
-    executive.key === "governor"
-      ? (governorParty.get(stateKey) ?? null)
-      : statewidePartyOf(stateKey, executive.key);
   const cycles = Math.floor(termYears / 2);
   if (staggered && nextElectionYear !== undefined) {
     // stopgapId: SG-GOV-statewide-board-century-and-stagger
@@ -605,7 +617,7 @@ function executiveOffice(
     ...(staggered && nextElectionYear !== undefined
       ? { electionYear: nextElectionYear + (index % cycles) * 2 }
       : {}),
-    party,
+    party: null,
   }));
   return {
     office: {
@@ -648,7 +660,7 @@ function chamberOffice(
   place: ResearchPlace,
   key: string,
   chamber: DistrictChamber | null,
-  rosterChamber: "upper" | "lower" | "legislature",
+  rosterChamber: RosterChamber,
 ): OfficeWithSeats | undefined {
   const usps = stateKey.slice(3);
   const chamberRead = place.legislature?.chambers?.find(
@@ -658,20 +670,20 @@ function chamberOffice(
   if (!chamberRead && geography.length === 0) return undefined;
   const mine = chamber ? townDistrict(placeGeoid, usps, chamber, date) : null;
   const id = `office:${stateKey}:legislature-${key}`;
-  // One seat per member each district elects: the members the real roster
-  // seats there (a multi-member district holds several), at least one.
-  // Roster seats with no district geography (Puerto Rico's at-large
-  // members) are elected by the whole state, the town included.
+  // One seat per member each district elects (a multi-member district holds
+  // several), at least one. Districts with no district geography (Puerto
+  // Rico's at-large members) are elected by the whole state, the town
+  // included.
   const rows = roster(stateKey, rosterChamber);
   const matched = new Set<string>();
   const seats: SeatInput[] = [];
   const add = (
     district: string,
-    members: readonly (string | null)[],
+    members: number,
     covers: boolean,
     name: string = district,
-  ) =>
-    members.forEach((party, member) =>
+  ) => {
+    for (let member = 0; member < members; member++)
       seats.push({
         id: `seat:${stateKey}:${key}:${district}:${member}`,
         officeId: id,
@@ -685,16 +697,16 @@ function chamberOffice(
           district,
           Number(date.slice(0, 4)),
         ),
-        party,
-      }),
-    );
+        party: null,
+      });
+  };
   for (const d of geography) {
     const names = rosterDistricts(rows, d);
     for (const name of names) matched.add(name);
-    const members = names.flatMap((name) => rows[name]!);
+    const members = names.reduce((sum, name) => sum + rows[name]!, 0);
     add(
       d.districtCode,
-      members.length ? members : [null],
+      Math.max(members, 1),
       d.geoid === mine?.geoid,
       d.sourceName ?? d.districtCode,
     );
@@ -718,11 +730,7 @@ function chamberOffice(
   // until the districts are read, so the body can meet and vote.
   if (!seats.length && chamberRead?.seats) {
     stopgap("SG-GOV-territory-legislature-districts");
-    add(
-      "At-large",
-      Array.from({ length: chamberRead.seats }, () => null),
-      true,
-    );
+    add("At-large", chamberRead.seats, true);
   }
   // A one-chamber legislature is called by the legislature's own name
   // ("Legislature of the Virgin Islands"); a chamber of two, by its own.
@@ -780,12 +788,8 @@ export function stateOffices(
     place.legislature?.chambers?.find((c) => c.chamber === chamber);
   const unicameral =
     read("unicameral") !== undefined ||
-    parties.places[stateKey]?.legislature !== undefined;
-  const chambers: [
-    string,
-    DistrictChamber | null,
-    "upper" | "lower" | "legislature",
-  ][] = unicameral
+    SEATS_AND_BALLOTS[stateKey]?.chambers?.legislature !== undefined;
+  const chambers: [string, DistrictChamber | null, RosterChamber][] = unicameral
     ? [["unicameral", "state-upper", "legislature"]]
     : [
         ["upper", "state-upper", "upper"],
@@ -808,30 +812,28 @@ export function stateOffices(
 
 const senateClassRows = (
   senateClasses as unknown as {
-    states: Record<string, { party: string; nextElection: number }[]>;
+    states: Record<string, { class: number; nextElection: number }[]>;
   }
 ).states;
 
 /**
  * A state's two Senate seats with each one's next regular (or special)
- * election from its real class, matched to the seat by its holder's party
- * as the world's races are (`world-races.ts`).
+ * election from its class: the first seat holds the class elected first, the
+ * second the next, as the century seats them (electorate-century.ts
+ * `openingSeats`).
  */
-function senateSeats(
+export function senateSeats(
   stateKey: string,
-  parties: readonly string[],
-): { index: number; electionYear?: number }[] {
-  const used = new Set<number>();
-  const years = new Map<number, number>();
-  for (const cls of senateClassRows[stateKey] ?? []) {
-    const index = [0, 1].find((i) => parties[i] === cls.party && !used.has(i));
-    if (index === undefined) continue;
-    used.add(index);
-    years.set(index, cls.nextElection);
-  }
-  return [0, 1].map((index) =>
-    years.has(index) ? { index, electionYear: years.get(index)! } : { index },
-  );
+): { index: number; electionYear?: number; senateClass?: number }[] {
+  const classes = [...(senateClassRows[stateKey] ?? [])]
+    .sort((a, b) => a.nextElection - b.nextElection)
+    .slice(0, 2);
+  return [0, 1].map((index) => {
+    const cls = classes[index];
+    return cls
+      ? { index, electionYear: cls.nextElection, senateClass: cls.class }
+      : { index };
+  });
 }
 
 /**

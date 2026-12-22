@@ -35,4 +35,4 @@ claimed-at: 2026-11-11T05:34:11.508Z
 
 **Waits on.** Early-access preparation (AGENTS.md: saves and release work wait for it) and the weekly reschedule.
 
-**Files.** docs/packages/M7-early-access.md, .agents/skills/asset-scene-admission/SKILL.md, docs/roadmap/later-specs-draft.md
+**Files.** docs/packages/M7-early-access.md, .agents/skills/screens/SKILL.md, docs/roadmap/later-specs-draft.md

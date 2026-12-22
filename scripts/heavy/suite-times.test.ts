@@ -28,7 +28,7 @@ describe("nightly full-suite failure reporting", () => {
     );
     expect(result.failed).toBe(true);
     expect(result.lines).toContain(
-      "- `src/core2/modules/crime.test.ts` — Laws, justice and their effects",
+      "- `src/core2/modules/crime.test.ts` — Courts, police, crime and corruption",
     );
     expect(result.lines.filter((line) => line.startsWith("- "))).toHaveLength(
       1,

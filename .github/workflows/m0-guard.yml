@@ -55,7 +55,7 @@ jobs:
     # else plays the golden path. Only a cancelled run does not run it.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35 # policies.json goldenJobMinutes; includes dependency setup
+    timeout-minutes: 35 # includes dependency setup
     steps:
       - name: Docs-only pull request
         if: ${{ needs.scope.outputs.docs_only == 'true' }}
@@ -98,7 +98,7 @@ jobs:
     # A job skipped by its condition still satisfies the required check (#10643, Nov 26).
     if: ${{ !cancelled() && needs.scope.outputs.docs_only != 'true' && (github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35 # policies.json goldenJobMinutes; includes dependency setup
+    timeout-minutes: 35 # includes dependency setup
     steps:
       - uses: actions/checkout@v4
         with:

@@ -27,7 +27,7 @@ root: day-one-in-motion
 
 **Time box.** 2 hours for one Sonnet session at low effort. When it runs out, write what was read in this item and stop.
 
-**Rules.** Day one in motion (`.agents/skills/day-one-in-motion/SKILL.md`): the world is in motion on day one and the player picks who they are before their first day; replace, never layer: the later call in the route is deleted in the same change.
+**Rules.** Day one in motion (`.agents/skills/day-one-in-motion/SKILL.md` (removed)): the world is in motion on day one and the player picks who they are before their first day; replace, never layer: the later call in the route is deleted in the same change.
 
 **Done when.** A second session, not the builder, starts a new game from the creator with a chosen name and birthday at a drawn place and seed it names, and sees the player as that person on Jan 20, 2025 with the world warmed up (a budget in force and a cabinet by record id); `tests/src/bench/creator-identity.test.ts` passes at its pinned place.
 
