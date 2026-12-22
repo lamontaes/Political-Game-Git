@@ -74,13 +74,17 @@ export function vitestBatch(command) {
 }
 /**
  * An accepted spec's own budget: the longest time measured for it times the
- * ratio in the policies file, never under the floor. It does not depend on
- * what any other spec used, so the last spec cannot be starved.
+ * ratio in the policies file (its job's own ratio where the job has one), never
+ * under the floor. It does not depend on what any other spec used, so the last
+ * spec cannot be starved.
  */
 export function specBudget(row, policy = policies) {
   return Math.max(
     policy.specBudgetFloorMilliseconds,
-    Math.ceil(row.measuredMilliseconds * policy.specBudgetRatio),
+    Math.ceil(
+      row.measuredMilliseconds *
+        (policy.jobSpecBudgetRatio?.[row.job] ?? policy.specBudgetRatio),
+    ),
   );
 }
 /**
@@ -246,16 +250,48 @@ export async function runSuite({
     results,
   };
 }
-export function summary(receipt) {
+/**
+ * What a spec stopped by its clock says, so nobody reads it as a broken game:
+ * how long it had, where it was playing and the last line it printed. It is
+ * still red. Null for a spec that ended by itself.
+ */
+export function ranOutOfTime(row) {
+  if (row.status !== "timeout") return null;
+  const seconds = (milliseconds) => Math.round(milliseconds / 1000),
+    limit = row.budgetMilliseconds ?? row.milliseconds,
+    // The place is said on its own, so its marker line is not the progress.
+    last = (row.output ?? "")
+      .split("\n")
+      .filter((line) => line.trim() && !line.startsWith("golden-path place:"))
+      .at(-1)
+      ?.trim();
   return (
-    `## Golden path: ${receipt.regression ? "REGRESSION" : "no accepted regression"}\n\n${receipt.configuredCommands} registered commands. Unaccepted results are goals, not acceptance.\n\n| Spec | Acceptance | Result | Place / seed | ms |\n|---|---|---|---|---|\n` +
+    `${row.id} RAN OUT OF TIME. It was stopped after ${seconds(row.milliseconds)} s; it is given ${seconds(limit)} s. ` +
+    `The clock stopped it, not a check that failed. ` +
+    `Place: ${row.place.name} (${row.place.key}), seed ${row.place.seed}. ` +
+    (last ? `How far it got: ${last}` : "It had printed nothing yet.")
+  );
+}
+export function summary(receipt) {
+  const red = receipt.results.filter(
+      (r) => r.accepted && r.status !== "passed",
+    ),
+    stopped = receipt.results.map(ranOutOfTime).filter(Boolean),
+    verdict = !receipt.regression
+      ? "no accepted regression"
+      : red.every((r) => r.status === "timeout")
+        ? "RED, RAN OUT OF TIME"
+        : "REGRESSION";
+  return (
+    `## Golden path: ${verdict}\n\n${receipt.configuredCommands} registered commands. Unaccepted results are goals, not acceptance.\n\n| Spec | Acceptance | Result | Place / seed | ms |\n|---|---|---|---|---|\n` +
     receipt.results
       .map(
         (r) =>
-          `| ${r.id} | ${r.accepted ? "accepted" : "goal"} | ${r.status} | ${r.place.name.replaceAll("|", "\\|")} / ${r.place.seed} | ${Math.round(r.milliseconds)} |`,
+          `| ${r.id} | ${r.accepted ? "accepted" : "goal"} | ${r.status === "timeout" ? "ran out of time" : r.status} | ${r.place.name.replaceAll("|", "\\|")} / ${r.place.seed} | ${Math.round(r.milliseconds)} |`,
       )
       .join("\n") +
-    "\n"
+    "\n" +
+    stopped.map((line) => `\n${line}\n`).join("")
   );
 }
 export async function main() {
