@@ -484,7 +484,8 @@
       "cast": "a resident who opened their door to the player's own canvass for the first time, the one whose agreement with the player's platform, for or against, is the day's strongest",
       "typeKey": "door-ask",
       "impactParameter": "directorCircumstanceDoorImpact",
-      "everyParameter": "directorCircumstanceDoorEveryDays"
+      "everyParameter": "directorCircumstanceDoorEveryDays",
+      "spacedAs": "door"
     },
     {
       "id": "door-again",
@@ -507,7 +508,8 @@
       "cast": "a resident the player's canvass has knocked on before, who opens the door again, the one whose agreement with the player's platform, for or against, is the day's strongest",
       "typeKey": "door-ask",
       "impactParameter": "directorCircumstanceDoorImpact",
-      "everyParameter": "directorCircumstanceDoorEveryDays"
+      "everyParameter": "directorCircumstanceDoorEveryDays",
+      "spacedAs": "door"
     },
     {
       "id": "door-petition",
@@ -529,7 +531,8 @@
       "cast": "a resident who opened their door to the player's own canvass while the player's petition circulates, the one whose agreement with the player's platform, for or against, is the day's strongest; the campaign engine asked them to sign, and the record says whether they did",
       "typeKey": "door-signature",
       "impactParameter": "directorCircumstanceDoorImpact",
-      "everyParameter": "directorCircumstanceDoorEveryDays"
+      "everyParameter": "directorCircumstanceDoorEveryDays",
+      "spacedAs": "door"
     },
     {
       "id": "override-whip",
