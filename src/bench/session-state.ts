@@ -9,7 +9,7 @@ import { type BenchFilingVisit } from "./filing";
 import type { SpeechBuild } from "../director/speech-builder";
 import { type LoadingStory } from "./loading";
 import type { openingFrames } from "./opening";
-import { openingArrivalMinute } from "./opening";
+import { openingArrivalMinute } from "../director/opening-evening";
 import { DevMode } from "./dev-mode";
 import { type Game } from "../core2/saves";
 import { playerNowV1 } from "../core2/player-stops-v1";
