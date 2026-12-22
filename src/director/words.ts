@@ -65,32 +65,75 @@ export function possessive(name: string): string {
   return name.endsWith("s") ? `${name}'` : `${name}'s`;
 }
 
+/** Whether the bare day is enough: one this year, or less than a year ahead. */
+const bareDay = (iso: string, today: string): boolean =>
+  yearOf(iso) === yearOf(today) ||
+  (iso >= today && iso < addMonths(today, P.monthsPerYear));
+const yearOf = (date: string): number =>
+  Number(date.slice(P.zero, date.indexOf("-")));
+
+/** A date as something written keeps it (the Journal): with its year, unless the bare day is enough. */
+export function writtenDate(iso: string, today: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    ...(bareDay(iso, today) ? {} : { year: "numeric" as const }),
+    timeZone: "UTC",
+  });
+}
+
 /**
- * A date as people say it, never with the year's number (owner, Oct 15 and 19:
- * "Nobody says a date in speech"): the bare day for one this year or less than
- * a year ahead ("April 7", said in a January), and for any other, where the
- * bare day would be read as another one, how far off its year is ("November 3
- * next year"), from `./data/spoken-when.json`.
+ * A date as people say it aloud, never with the year's number: the bare day
+ * where that is enough, "next year" or "last year" for the years either side,
+ * and past those the time that really passes ("November 7, about four years
+ * from now"). The day of the month stays in every form because the lines say
+ * "on {day}" as well as "by", "before" and "until". The words are in
+ * `./data/spoken-when.json`.
  */
 export function spokenDate(iso: string, today: string): string {
-  const yearOf = (date: string) =>
-    Number(date.slice(P.zero, date.indexOf("-")));
-  const years = yearOf(iso) - yearOf(today);
   const day = new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     timeZone: "UTC",
   });
-  if (!years || (iso >= today && iso < addMonths(today, P.monthsPerYear)))
-    return day;
-  const { next, last, ahead, ago } = SPOKEN_WHEN.otherYear;
-  const said = {
-    [P.one]: next,
-    [-P.one]: last,
-  }[years];
-  return (said ?? (years > P.zero ? ahead : ago))
+  if (bareDay(iso, today)) return day;
+  const words = SPOKEN_WHEN.otherYear;
+  const years = yearOf(iso) - yearOf(today);
+  const form =
+    years === P.one
+      ? words.next
+      : years === -P.one
+        ? words.last
+        : years > P.zero
+          ? words.ahead
+          : words.ago;
+  const [from, to] = iso < today ? [iso, today] : [today, iso];
+  return form
     .replace("{day}", day)
-    .replace("{years}", numberWord(Math.abs(years)));
+    .replace("{span}", yearsApartSaid(monthsApart(from, to)));
+}
+
+/** The whole months from one day to a later one. */
+function monthsApart(from: string, to: string): number {
+  const monthOf = (date: string) =>
+    Number(date.slice(date.indexOf("-") + P.one, date.lastIndexOf("-")));
+  const months =
+    (yearOf(to) - yearOf(from)) * P.monthsPerYear + monthOf(to) - monthOf(from);
+  const dayOf = (date: string) => date.slice(date.lastIndexOf("-"));
+  return dayOf(to) < dayOf(from) ? months - P.one : months;
+}
+
+/** A gap of a year or more, to the nearest half year: "about two and a half years". */
+function yearsApartSaid(months: number): string {
+  const { spans, years, half } = SPOKEN_WHEN.otherYear;
+  const near = spans.find((row) => months < row.underMonths);
+  if (near) return near.said;
+  const halves = Math.round((months * P.two) / P.monthsPerYear);
+  const whole = numberWord(Math.floor(halves / P.two));
+  return years.replace(
+    "{count}",
+    halves % P.two ? half.replace("{count}", whole) : whole,
+  );
 }
 
 /**

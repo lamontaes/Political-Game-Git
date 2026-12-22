@@ -5,7 +5,15 @@ import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import type { PersonId } from "../../../src/core2/types";
-import { heardAtDoorsBefore } from "../../../src/director/talk-heard";
+import {
+  hearAtDoor,
+  heardAtDoorsBefore,
+} from "../../../src/director/talk-heard";
+import {
+  wordSceneMove,
+  type BankPart,
+  type SceneMove,
+} from "../../../src/english/scene-talk-words";
 
 // A door keeps only the lines the player read as heard (the CTO, Dec 22, 2026: every line of every
 // branch was marked, so two or three outings used up the bank and one line opened three doors of
@@ -177,3 +185,51 @@ it(`a door keeps what the player read, and nothing else (seed ${seed})`, async (
     setBookkeeping(true);
   }
 }, 1_800_000);
+
+it(`a line read on two days waits behind the one read between them (seed ${seed})`, async () => {
+  const place = drawPlace(seed, "door-line-read-twice");
+  const where = `${place.name}, ${place.state} (${place.key}), run seed ${seed}, place seed ${place.seed}`;
+  await ask("POST", "/api/newlife", { seed: place.seed, placeKey: place.key });
+  const core = benchWorld().core!;
+  const me = core.playerId!;
+  const move: SceneMove = {
+    step: "state",
+    move: "tell-test",
+    role: "asker",
+    purpose: "door-test",
+    key: "routine",
+  };
+  const parts = ["twice", "between"].map((key): BankPart => ({
+    key,
+    text: `Line ${key}.`,
+    uses: [
+      {
+        subject: "scene",
+        purpose: "door-test",
+        step: "state",
+        move: "tell-test",
+        role: "asker",
+      },
+    ],
+  }));
+  /** The line the next door opens with, of the two that fit there. */
+  const next = () => {
+    const worded = wordSceneMove({
+      move,
+      facts: {},
+      seed: place.seed,
+      speakerId: me,
+      traits: {},
+      momentKey: "door",
+      said: new Set(),
+      options: { parts, lastRead: heardAtDoorsBefore(core, me, core.date) },
+    });
+    return worded && "pieceKey" in worded ? worded.pieceKey : undefined;
+  };
+  for (const key of ["twice", "between", "twice"]) {
+    hearAtDoor(core, me, [key], `door:${core.date}`);
+    await ask("POST", "/api/advance", { mode: "day" });
+  }
+  expect(next(), where).toBe("between");
+  process.stdout.write(`DOOR-LINE-TWICE ${where}, ${core.date}: ${next()}\n`);
+}, 600_000);
