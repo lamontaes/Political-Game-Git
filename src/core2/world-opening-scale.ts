@@ -88,13 +88,19 @@ export function dollarsOfPayHours(
 /**
  * Dollars in this world for a figure the game holds against the price index (a basket of goods
  * measured as index points): the same relationship for things priced like goods, not like work.
+ * The points were measured against the published index; a world's own starts at 100 in 1925, so
+ * `worldPointsPerPublishedPricePoint` puts one on the other's scale.
  */
 export function dollarsOfPriceUnits(
   units: number,
   seed: string,
   startedAt: string,
 ): number {
-  return units * worldOpeningScale(seed, startedAt).priceIndex;
+  return (
+    units *
+    parameter("worldPointsPerPublishedPricePoint") *
+    worldOpeningScale(seed, startedAt).priceIndex
+  );
 }
 
 /**
