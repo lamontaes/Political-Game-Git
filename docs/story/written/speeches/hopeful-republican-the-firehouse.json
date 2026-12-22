@@ -88,7 +88,7 @@
   "suits": {
     "year": "any",
     "party": "Republican",
-    "temper": ["easygoing", "friendly", "light-hearted"],
+    "temper": ["calm", "friendly", "light-hearted"],
     "congress": "any",
     "margin": "any"
   },

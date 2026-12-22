@@ -43,7 +43,7 @@
   "needs": [
     "You're not in office",
     "You've spoken at three or more council meetings about the same thing",
-    "The thing hasn't been fixed"
+    "No bill on it has passed since you first spoke"
   ],
   "fills": [
     "What you've been asking for comes from your record; the ditch is an example",

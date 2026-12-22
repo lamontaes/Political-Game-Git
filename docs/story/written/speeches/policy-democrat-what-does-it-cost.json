@@ -57,7 +57,7 @@
       "text": "And who'll be in the room? The Vice President will. I've watched the Vice President buy a used car. We're going to be fine.",
       "swaps": [
         {
-          "when": "the President is serious and never jokes",
+          "when": "the President is serious",
           "text": "And who'll be in the room? The Vice President will, from the first day, and I've asked for a report every week on what they wanted and what we said."
         }
       ]

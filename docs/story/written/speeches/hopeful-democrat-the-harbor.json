@@ -15,7 +15,7 @@
   "suits": {
     "year": "good",
     "party": "Democratic",
-    "temper": ["imaginative", "charming", "friendly", "solemn"],
+    "temper": ["imaginative", "charming", "friendly", "serious"],
     "congress": "any",
     "margin": "any"
   },
@@ -109,7 +109,7 @@
     ],
     "hurt": [
       {
-        "when": "their work pays little or is easy to replace",
+        "when": "their work pays little",
         "text": "I don't have anything against anybody. But I do drywall, and every time they open that door, I get paid less.",
         "afraid": "job"
       },

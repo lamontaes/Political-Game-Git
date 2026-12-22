@@ -47,7 +47,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "There's a stump in front of Arlene's house, and a card table next to the stump, and Arlene is at the card table. She's put a black ribbon around the stump.",
+      "text": "There's a stump in front of your neighbor Arlene's house, and a card table next to the stump, and Arlene is at the card table. She's put a black ribbon around the stump.",
       "next": "a2"
     },
     {

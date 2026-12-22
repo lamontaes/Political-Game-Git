@@ -17,7 +17,7 @@
       "has_wrong": "Thought she could read the last question without hearing the answer"
     }
   ],
-  "needs": ["You have a phone"],
+  "needs": [],
   "suits": {
     "speech": [
       "combative",

@@ -20,11 +20,13 @@
   "needs": [
     "You're running for something",
     "The paper printed that you lied at the debate",
-    "A volunteer of yours has been defending you"
+    "A volunteer of yours spent an evening knocking on doors for you since the debate"
   ],
   "fills": [
     "The lie is the one on your record; in the lines it's the bus tax",
-    "The opponent's name, and 'she' and 'her' for them, come from that person's record"
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "Forty-one is how many doors that volunteer knocked on that one evening; the game keeps that number with the evening",
+    "Nineteen, in the ending, is a little under half of those doors"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC001 and SBC034. Shape taken: a person who starts with the small thing he can say and gets to the big one late.",
@@ -35,7 +37,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Gabe is sitting on the bumper of his car with the back open and your signs in it. He usually has a list by now and a joke about somebody's dog. He's got the newspaper folded up small.",
+      "text": "Gabe Linden, your best volunteer, is sitting on the bumper of his car with the back open and your signs in it. He usually has a list by now and a joke about somebody's dog. He's got the newspaper folded up small.",
       "next": "a2"
     },
     {

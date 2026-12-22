@@ -21,7 +21,10 @@
     "The campaign's over",
     "Gabe Linden quit your campaign because you lied"
   ],
-  "fills": ["What a patch costs comes from the shop"],
+  "fills": [
+    "What a patch costs comes from the shop",
+    "Forty-one is how many doors Gabe Linden knocked on for you that one evening in the campaign; the game keeps that number with the evening"
+  ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC016, two people across a shop counter. Shape taken: a man who sticks to the job."
   ],

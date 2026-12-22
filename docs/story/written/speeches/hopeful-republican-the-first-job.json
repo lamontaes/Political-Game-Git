@@ -15,7 +15,7 @@
   "suits": {
     "year": "any",
     "party": "Republican",
-    "temper": ["proud", "bold", "solemn", "stubborn"],
+    "temper": ["proud", "brave", "serious", "stubborn"],
     "congress": "any",
     "margin": "any"
   },

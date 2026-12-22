@@ -18,15 +18,15 @@
       "label": "The poll worker"
     },
     {
-      "id": "grandma",
-      "role": "your grandmother",
+      "id": "mom",
+      "role": "your mother, a widow",
       "example": "Lucille Marsh",
       "age": 84,
       "knows_you": "All your life",
       "wants": "To vote where she's voted since she got married",
       "knows": "She's never missed one",
       "has_wrong": "Thinks somebody took her name out on purpose",
-      "label": "Your grandmother"
+      "label": "Your mother"
     },
     {
       "id": "ray",
@@ -42,13 +42,13 @@
   ],
   "needs": [
     "It's Election Day",
-    "Your grandmother is living, and her name isn't on the rolls where she votes",
+    "Your mother is living, a widow past seventy, and her name isn't on the rolls where she votes",
     "You're not in office"
   ],
   "fills": [
     "Why she isn't in the book comes from her record: a move, a dropped name, a rule about not voting",
     "What she can still do today, and until when, follows the law where she lives",
-    "If your grandmother has died, use your mother, father or another close relative past seventy",
+    "Eighty-four is her age, from her own record",
     "Waits until the game can turn a voter away at the polls"
   ],
   "sources": [
@@ -60,7 +60,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You drove your grandmother to vote. She has on her good coat and a pin. The man at the table has gone down the same page of the book three times with a ruler.",
+      "text": "You drove your mother to vote. She has on her good coat and a pin. The man at the table has gone down the same page of the book three times with a ruler.",
       "next": "a2"
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "id": "a3",
-      "who": "grandma",
+      "who": "mom",
       "text": "I'm on Dover Street. I've stood right here since before they put this floor in.",
       "next": "a4"
     },
@@ -114,7 +114,7 @@
     },
     {
       "id": "c1",
-      "who": "grandma",
+      "who": "mom",
       "text": "I voted in the snow. I voted the day after I buried my husband, I had my black dress on. You ask anybody.",
       "next": "c2"
     },
@@ -126,23 +126,23 @@
     },
     {
       "id": "c3",
-      "who": "grandma",
+      "who": "mom",
       "text": "Then put me down!",
       "next": "c4"
     },
     {
       "id": "c4",
       "who": "narrator",
-      "text": "It isn't a big gym. The line behind you has quit talking. Your grandmother takes hold of your sleeve.",
+      "text": "It isn't a big gym. The line behind you has quit talking. Your mother takes hold of your sleeve.",
       "next": "c5"
     },
     {
       "id": "c5",
-      "who": "grandma",
+      "who": "mom",
       "text": "Let's go. Take me home. I'm not going to stand here and be looked at.",
       "replies": [
         {
-          "text": "We're not going home, Grandma.",
+          "text": "We're not going home, Mom.",
           "next": "d1"
         },
         {
@@ -246,7 +246,7 @@
       "text": "County. They're there till five. But she'd have to go in person, with something that's got her name on it.",
       "replies": [
         {
-          "text": "Grandma, have you got your light bill at home?",
+          "text": "Mom, have you got your light bill at home?",
           "next": "e3"
         },
         {
@@ -263,11 +263,11 @@
     },
     {
       "id": "e1",
-      "who": "grandma",
+      "who": "mom",
       "text": "Well, they can check. I'm not going anywhere.",
       "end": "The letter comes in the mail. It says her vote was counted.",
       "records": [
-        "Your grandmother voted, because you wouldn't leave",
+        "Your mother voted, because you wouldn't leave",
         "You know how a vote gets lost, and how to get it back"
       ]
     },
@@ -275,20 +275,18 @@
       "id": "e2",
       "who": "narrator",
       "text": "He goes to the phone in the coach's office with the door open. \"Ray? It's Glenn, from this morning. Come back down here. No, I was wrong. I was wrong, Ray.\"",
-      "end": "Your grandmother votes. Three of the four come back before the doors close.",
+      "end": "Your mother votes. Three of the four come back before the doors close.",
       "records": [
-        "Your grandmother voted, and so did three people who'd been sent home",
+        "Your mother voted, and so did three people who'd been sent home",
         "Glenn Avery won't forget your face"
       ]
     },
     {
       "id": "e3",
-      "who": "grandma",
+      "who": "mom",
       "text": "It's on the refrigerator. It's under the rooster.",
       "end": "You get to the county with six minutes to spare, and the rooster, because she wouldn't let go of it. She votes there, standing up.",
-      "records": [
-        "You got your grandmother to the county office in time to vote"
-      ]
+      "records": ["You got your mother to the county office in time to vote"]
     },
     {
       "id": "e4",
@@ -296,7 +294,7 @@
       "text": "She doesn't say anything in the car. When you stop in front of her house she takes the pin off and puts it in her purse.",
       "end": "She tells people she had a cold that day.",
       "records": [
-        "Your grandmother was turned away from voting, and you took her home"
+        "Your mother was turned away from voting, and you took her home"
       ]
     }
   ]

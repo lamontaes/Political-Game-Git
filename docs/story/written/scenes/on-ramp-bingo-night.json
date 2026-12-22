@@ -67,7 +67,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You came to play bingo. Nadia is coming between the tables toward you with a clipboard and a look you've seen before.",
+      "text": "You came to play bingo. Your friend Nadia is coming between the tables toward you with a clipboard and a look you've seen before.",
       "next": "a2"
     },
     {

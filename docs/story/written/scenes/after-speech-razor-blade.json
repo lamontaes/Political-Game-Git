@@ -138,7 +138,8 @@
       "replies": [
         {
           "text": "Did you ever ask anybody about the grapefruit?",
-          "next": "f1"
+          "next": "f1",
+          "when": "chose:c1"
         },
         {
           "text": "Leave it on. You've got a right to it.",
@@ -153,10 +154,6 @@
           "text": "I voted the same as you.",
           "next": "f4",
           "lie": "You didn't vote for the one who lost"
-        },
-        {
-          "text": "Give me the blade. I'll do it.",
-          "next": "f5"
         }
       ]
     },
@@ -184,7 +181,13 @@
     {
       "id": "f2",
       "who": "hana",
-      "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with a grapefruit.",
+      "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with that on my car.",
+      "swaps": [
+        {
+          "when": "chose:c1",
+          "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with a grapefruit."
+        }
+      ],
       "replies": [
         {
           "text": "I'll drive you tomorrow.",
@@ -193,6 +196,10 @@
         {
           "text": "Then take it off. I'll hold the light.",
           "next": "z3"
+        },
+        {
+          "text": "Give me the blade. I'll do it.",
+          "next": "f5"
         }
       ]
     },

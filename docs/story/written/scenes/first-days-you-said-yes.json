@@ -29,7 +29,7 @@
     {
       "id": "reggie",
       "offstage": true,
-      "role": "an old man who gets his hair cut at Andre's",
+      "role": "an old man who gets his hair cut at Andre's, a widower",
       "example": "Reggie Tate",
       "age": 81,
       "knows_you": "",
@@ -41,7 +41,7 @@
   "needs": [
     "You're new on the council, and your first big vote is on the calendar",
     "You promised somebody, by name, how you'd vote",
-    "You've heard something since that makes you want to vote the other way"
+    "Somebody spoke against it after you promised"
   ],
   "fills": [
     "The promise and the vote come from the record; in the lines it's letting shops stay open on Grand Avenue while the road is torn up",
@@ -99,7 +99,7 @@
         {
           "text": "We're good.",
           "next": "b3",
-          "lie": "You're leaning toward voting to close the street.",
+          "lie": "You've marked a vote to close the street.",
           "records": [
             "You told Andre Whitaker you were with him, and you weren't sure"
           ]

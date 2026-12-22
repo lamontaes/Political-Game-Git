@@ -279,7 +279,7 @@
       "next": "w1",
       "swaps": [
         {
-          "when": "the party has gained in the neighborhood",
+          "when": "the party has gained in the town since the last election",
           "text": "Dead or in Florida. And there's new ones who came over to us, and nobody's written them in. There's more every time. Don't say it loud. He thinks we've still got them."
         }
       ]
@@ -299,14 +299,14 @@
     {
       "id": "w1",
       "who": "sal",
-      "text": "What's she telling you?",
+      "text": "What's Bev telling you?",
       "replies": [
         {
           "text": "She says you're losing the neighborhood.",
           "next": "x1",
           "swaps": [
             {
-              "when": "the party has gained in the neighborhood",
+              "when": "the party has gained in the town since the last election",
               "text": "She says there are people for you that you don't even know about."
             }
           ]

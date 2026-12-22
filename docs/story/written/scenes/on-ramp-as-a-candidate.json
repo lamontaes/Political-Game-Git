@@ -131,7 +131,7 @@
     {
       "id": "c1",
       "who": "narrator",
-      "text": "You call Rick on the other line. He picks up before it rings, and he's already laughing.",
+      "text": "You call your brother Rick on the other line. He picks up before it rings, and he's already laughing.",
       "next": "c1b"
     },
     {

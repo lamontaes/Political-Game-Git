@@ -21,7 +21,7 @@
   "needs": [
     "The President came out for a change, and not against one",
     "The speech has a \"hurt\" line marked \"afraid\"",
-    "Somebody here in their twenties has the record that line asks for"
+    "Somebody here in their twenties fits the `when` on that \"hurt\" line"
   ],
   "suits": {
     "speech": [
@@ -48,7 +48,7 @@
     {
       "id": "t1",
       "who": "narrator",
-      "text": "You've got number eighty-one. They're on sixty-four. The man next to you is in his twenties, with a folder on his lap, and his knee won't stop going.",
+      "text": "You've got number eighty-one. They're on sixty-four. The man next to you is in his twenties, with a folder on his lap, and his knee won't stop going. The tab on the folder says \"Andre Baptiste.\"",
       "next": "t2"
     },
     {

@@ -30,7 +30,7 @@
   "needs": [
     "You're not in office",
     "You've helped a candidate this year",
-    "There's something in your life the race is about: a closed hospital, a cut route, a mill, a school"
+    "You've taken a side on a question in the race"
   ],
   "fills": [
     "What you talk about comes from your record; the hospital is an example, and so are the numbers of miles"
@@ -44,7 +44,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Two hundred people are eating off paper plates. Joan Pickett comes around the side of the stage fast, with her notes rolled up in her hand, and looks at everybody standing there, and stops at you. Virgil Tate, who's running the picnic, is right behind her, looking up at the sky.",
+      "text": "Two hundred people are eating off paper plates. Joan Pickett, the candidate you put up signs for, comes around the side of the stage fast, with her notes rolled up in her hand, and looks at everybody standing there, and stops at you. Virgil Tate, who's running the picnic, is right behind her, looking up at the sky.",
       "next": "a2"
     },
     {

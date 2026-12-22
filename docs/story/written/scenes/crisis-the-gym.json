@@ -355,8 +355,14 @@
     {
       "id": "i2",
       "who": "narrator",
-      "text": "You sit down on a folding chair, by the door. People come up one at a time and tell you a name, and you write them all down. It goes up your arm.",
-      "next": "e2"
+      "text": "You sit down on a folding chair, by the door. People come up one at a time and tell you a name, and you write them all down. The man with the keys goes first. \"Kira Aoki,\" he says, and he watches you spell it. \"I'm Neil. I'm right over there.\" By the end it goes all the way up your arm.",
+      "next": "e2",
+      "swaps": [
+        {
+          "when": "chose:c3",
+          "text": "You sit down on a folding chair, by the door. People come up one at a time and tell you a name, and you write them all down. The man with the keys goes first. \"You've got Kira,\" he says. \"I'm Neil. I'm right over there.\" By the end it goes all the way up your arm."
+        }
+      ]
     },
     {
       "id": "i3",
