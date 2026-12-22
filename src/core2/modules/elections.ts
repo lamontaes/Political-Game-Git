@@ -303,6 +303,7 @@ export interface RequirementCheck {
     | "party-member"
     | "term-limit"
     | "one-seat-per-body"
+    | "one-race-per-body"
     | "one-office-per-ballot"
     | "district-residency";
   readonly met: boolean;
@@ -1628,7 +1629,7 @@ export function filingsOfPerson(
 }
 
 /**
- * A person never holds two seats on one body (owner, Nov 27): a sitting member
+ * A person never holds two seats on one body (the CTO's rule): a sitting member
  * may file only for their own seat, for re-election. An at-large body's seats
  * up on one day are one race (`atLargeGroup`), so a member whose seat is in
  * the contest's race stands in it; any other seat of the same office is
@@ -1702,6 +1703,8 @@ export function racesOpenTo(
     (row) =>
       !standingIn.has(row.id) &&
       !holdsAnotherSeatOnBody(api, row, personId) &&
+      // Where the place's law bars standing for two offices, the second is not offered.
+      !otherRaceOnBallot(api, personId, row) &&
       (filedWith === undefined ||
         filingOfficeFor(api, row.id).filedWith === filedWith),
   );
@@ -1918,18 +1921,24 @@ export function checkEligibility(
   }
   // A person never holds two seats on one body: the clerk refuses a sitting
   // member's filing for a seat that isn't their own race.
-  // Nor do they stand for two: whoever has filed for one of its seats up that
-  // day is refused the next.
-  const holds = holdsAnotherSeatOnBody(api, contest, personId);
-  if (holds || filedForAnotherSeat(api, contest, personId))
+  if (holdsAnotherSeatOnBody(api, contest, personId))
     checks.push({
       rule: "one-seat-per-body",
       met: false,
       required: "one seat on a body",
-      actual: holds
-        ? "holds another seat on this body"
-        : "stands for another seat on this body",
-      source: "A person never holds two seats on one body (owner, Nov 27)",
+      actual: "holds another seat on this body",
+      source: "A person never holds two seats on one body (CTO's rule)",
+    });
+  // Nor do they stand for two: whoever has filed for one of its seats up that
+  // day is refused the next.
+  if (filedForAnotherSeat(api, contest, personId))
+    checks.push({
+      rule: "one-race-per-body",
+      met: false,
+      required: "one race for a body on one day",
+      actual: "stands for another seat on this body",
+      source:
+        '"I should only be able to run for one council seat." (owner, Nov 1); the same for every candidate (CTO\'s rule)',
     });
   // One office on a ballot where the place's law says so (E6, Dec 3): a
   // person already standing in another race on the same election day is

@@ -2553,13 +2553,19 @@ function fileNominees(api: CoreAPI, contest: ContestRow): void {
   // same rules any candidate meets, and the filing is announced. A full
   // person who doesn't meet the rules isn't put on the ballot. The party's
   // nomination is made when filing closes, so its filing counts as on time.
+  const refused = (
+    personId: string,
+    party: string,
+    skipped: readonly string[],
+  ) =>
+    checkEligibility(api, personId, contestId, party).filter(
+      (c) => !c.met && !skipped.includes(c.rule),
+    );
   const put = (personId: string, party: string) => {
     if (ballot(api, contestId).some((f) => f.personId === personId)) return;
     if (
       api.state.people.has(personId) &&
-      checkEligibility(api, personId, contestId, party).some(
-        (c) => !c.met && c.rule !== "filing-deadline",
-      )
+      refused(personId, party, ["filing-deadline"]).length
     )
       return;
     // stopgapId: SG-GOV-who-runs-stand-in
@@ -2601,8 +2607,19 @@ function fileNominees(api: CoreAPI, contest: ContestRow): void {
       )
     ) {
       const nominee =
-        officialCandidate(api, contest, party) ??
-        officialCandidateId(`nominee:${party}:${contest.id}`);
+        // The party passes over anyone who already stands for another of the
+        // body's seats, or whom the rules refuse, for its next choice. A
+        // nominee joins the party on being picked, so that rule waits.
+        officialCandidate(
+          api,
+          contest,
+          party,
+          undefined,
+          undefined,
+          undefined,
+          (id) =>
+            !refused(id, party, ["filing-deadline", "party-member"]).length,
+        ) ?? officialCandidateId(`nominee:${party}:${contest.id}`);
       // The party's nominee is its member: a person filled in to run for it
       // joins it the day they file.
       const partyHere = api.state.modules.has(PARTIES_MODULE_ID)

@@ -358,7 +358,11 @@ export function pickContest(
         ? { "no-actual": { text: "yes", sourceRecordIds: [visit.playerId] } }
         : { actual: { text: actual, sourceRecordIds: [visit.playerId] } }),
     });
-    if (line) visit.lines.push({ speaker: "clerk", ...line });
+    if (!line)
+      throw new Error(
+        `The clerk has no line for a filing refused by ${check.rule} (${contestId})`,
+      );
+    visit.lines.push({ speaker: "clerk", ...line });
   }
   // A rule stops the filing: the player takes the refusal, in their own
   // words; the transcript shows only the line they chose.
