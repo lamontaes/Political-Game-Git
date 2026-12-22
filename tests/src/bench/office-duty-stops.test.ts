@@ -100,8 +100,24 @@ describe("a duty that needs the player", () => {
       }
       const lines = told(play, from);
       expect(lines.length, where).toBeGreaterThanOrEqual(offered.length);
-      for (const line of lines)
-        expect(line, where).not.toMatch(/Decided for me/);
+      // Office hours no one brings a case to ask nothing of the player; nothing else is decided for them.
+      const own = officeActsOf(coreAPI(core), play.personId).filter(
+        (act) =>
+          act.date >= from &&
+          act.how === "own-choice" &&
+          EVERY.some((kind) => kind === act.kind),
+      );
+      for (const act of own) {
+        expect(act.kind, `${where}: ${act.date}`).toBe("office-hours");
+        expect(
+          offered.some((row) => row.date === act.date),
+          `${where}: ${act.date}`,
+        ).toBe(false);
+      }
+      expect(
+        lines.filter((line) => /Decided for me/.test(line)).length,
+        where,
+      ).toBe(own.length);
     },
     LIMIT,
   );

@@ -401,7 +401,7 @@ export function leaveHoldsToCharacter(core: CoreState, holderId?: string) {
  * The rest are duties of the office, one switch for each kind: off, the character sees to it by
  * their own judgment and the player is told in a line (office-told.ts).
  */
-const STOP_SWITCHES = [
+export const STOP_SWITCHES = [
   // The own-bill and deciding-vote stops are moments of the same meetings and floor votes: left on
   // under an Off switch they would still hold the player at some of them.
   {
