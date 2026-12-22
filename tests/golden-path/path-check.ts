@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { coreAPI, personOrFillIn } from "../../src/core2/state";
 import { LAWS_MODULE_ID } from "../../src/core2/modules/laws";
 import {
+  petitionAskedOf,
   resultOf,
   VOTING_MODULE_ID,
   type BallotRow,
@@ -21,7 +22,7 @@ import { billTally } from "../support/bill-tally";
 import { buildBenchWorld } from "../../src/bench/world";
 import { gameStartDate } from "../../src/core2/game-start";
 import { BenchPlayer } from "../../src/bench/player";
-import { governmentView } from "../../src/bench/government";
+import { governmentView, joinPartyAs } from "../../src/bench/government";
 import { chooseAtCounter, openBenchFilingVisit } from "../../src/bench/filing";
 import {
   campaignAct,
@@ -382,11 +383,34 @@ function waitForRace(): Enterable | undefined {
   return undefined;
 }
 
+/**
+ * A player in no party joins one first, from the Party menu, where its line on
+ * the ballot asks fewer signatures than running alone does (a North Carolina
+ * county seat asks an unaffiliated candidate for 336 and a party's for none).
+ */
+function joinToFile(enterable: Enterable): void {
+  const api = coreAPI(w.core);
+  const party = governmentView(w.core, me).party;
+  if (!party || party.member) return;
+  const asks = (name: string | null) =>
+    petitionAskedOf(api, enterable.contest.id, name) ?? 0;
+  const alone = asks(null);
+  const least = party.parties
+    .map((row) => ({ ...row, asks: asks(row.name) }))
+    .sort((a, b) => a.asks - b.asks)[0];
+  if (!least || least.asks >= alone) return;
+  joinPartyAs(w.core, me, least.id);
+  tell(
+    `joined the ${least.name}: ${least.asks} signatures asked of its line, ${alone} of a candidate alone`,
+  );
+}
+
 /** Steps 3 to 5: file for a contest the player can enter, campaign, live to the election and read it. */
 function stand(enterable: Enterable): {
   held: boolean;
   takesOffice: string | null;
 } {
+  joinToFile(enterable);
   let visit = openBenchFilingVisit(
     w.core,
     me,
@@ -418,7 +442,11 @@ function stand(enterable: Enterable): {
     null,
     contestPositions(coreAPI(w.core), enterable.contest),
   ).map((stance) => `${stance.question}=${stance.position}`);
-  if (file) visit = chooseAtCounter(w.core, visit, file.key, { platform });
+  // The party the player belongs to goes on the papers, as the counter's screen sends it.
+  visit = chooseAtCounter(w.core, visit, file.key, {
+    platform,
+    party: visit.overlay?.party ?? null,
+  });
   tell(`platform ${platform.join(", ") || "none"}`);
   tell(
     `filed ${enterable.contest.title} with ${enterable.filingOffice.filedWith}: ${(visit.result as { status?: string } | undefined)?.status ?? "no filing"}`,
