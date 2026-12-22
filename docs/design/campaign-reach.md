@@ -65,7 +65,7 @@ It is one rule for every race and every candidate. It uses no fixed bonus, no ch
 
 **Speed.** The work is one small sum when a campaign acts, and one lookup per candidate and place on election day. I will prove it with `npm run speed:year`.
 
-**Parts.** Item 6 goes first in its own pull request, because it moves every race, primaries too. Then items 1 to 5, once the CTO has chosen a column below.
+**Parts.** Item 6 goes first in its own pull request, because it moves every race, primaries too. Then items 1 to 5, as the CTO chose below.
 
 ## The design, measured
 
@@ -99,7 +99,12 @@ In Stateline the opponents are different people now. A Democrat alone faces the 
 
 The last two columns give the platform's pull only among people who have heard it: at a door, at an event, in an interview or in a story about something the candidate stands for. The name still counts for what a name is worth. People you have met already work this way: the game keeps "has heard of them" and "knows their platform" apart. With that change the gap opens in all seven races.
 
-**What I recommend: (a) with the platform heard, and groups left alone.** It opens the gap without a new way of dividing a group. Its fault is that results jump: when a whole group votes one way, a candidate can go from 0% to 42%, as in Hoven. The last column is smoother and opens a gap in all seven too, so it is the one to take if those jumps are not acceptable. I have not built either. **The CTO chooses.**
+**The CTO's choice, Dec 21: build items 1 to 5 with the platform heard, and leave groups as they are.** That is column (a) with the platform heard. It is the base of both columns, so nothing built is lost.
+
+**Still open, and the CTO's to decide: whether a group splits by who has heard.** Whole groups make results jump: a candidate can go from 0% to 42%, as in Hoven. Split groups are smoother. Both open the gap, so the gap can't settle it. Two answers go on this page before item 5 is built:
+
+1. Whether a Democrat or Republican who works does better outside town than one who only files. Every candidate above has no major party.
+2. Every candidate's share and the winner in all seven races, under each rule, and whether shares that large are believable for that much work.
 
 "Idle" is not nothing. The world still gives an idle candidate a few volunteers, who knocked on 1,705 to 10,345 doors.
 
