@@ -6,7 +6,7 @@ Dec 22, 2026. A plan. No code comes with it.
 
 What a player would see change: a President's speech or card could say where they grew up, how far they went in school, whether they served and whether they lost a spouse. Today the card can also hold a prison term from a year they were in office.
 
-**One question here is the owner's:** should officials have the jobs they held before office? It is the last section but one. Nothing before step 6 waits for it.
+**Steps 1 to 5 are approved** (CTO, Dec 22, 2026). Step 6, the jobs officials held before office, is parked. The last section but one says why.
 
 Three things need fixing first:
 
@@ -124,7 +124,7 @@ Opening that Vice President's card writes this record, so it is there for the ca
 1. **The smallest first pull request: an official's job says the day they took office.** The prison rule then works, and the service rule reads the same day. Its test draws a world, opens every member of Congress, the President and the Vice President, and fails if anyone is in prison or in uniform during their term. On main it would have failed in seven of the eight worlds I drew: prison in five, a uniform in seven.
 2. **A home town.** It is picked once and kept as their birthplace record. School and moves read it. Each state's list of towns is worked out once.
 3. **Whoever needs a life asks for the whole life.** The opening speech, and any other reader, reads it in that one way. After steps 1 and 2 it can say where a President grew up, how far they went in school, whether they served and whether they lost a spouse.
-4. **Earlier offices with dates**, from the world's own past elections, in the offices' records. This takes the count of real Presidents out.
+4. **Earlier offices with dates**, from the world's own past elections, in the offices' records. This takes the count of real Presidents out. Pull request 11653 already does part of it for the President, so start from that one.
 5. **Parents**, made by the same rules as a townsperson's.
 6. **Work before office**, last, and only once an employer can be named.
 
@@ -132,14 +132,11 @@ Opening that Vice President's card writes this record, so it is there for the ca
 
 Steps 1, 2, 4, 5 and 6 are in the officials and past engines. Step 3 is in the story system. None of those files are mine, so the CTO says who builds each.
 
-## One thing to settle
+## Work before office is parked (CTO, Dec 22, 2026)
 
-OWNER DECISIONS NEEDED: does work before office (step 6) come back?
-
-- On Nov 10, 2026 a stand-in for past working lives was closed as "too in depth". Its list of things dropped included officials' careers (`SG-HIST-past-work-day-one-town`, `src/core2/data/stopgaps/hist.json`).
-- His words that day were a general rule: work counts where the player sees or feels it. They don't mention officials.
-- A President's speech and card are places a player would see it.
-- Steps 1 to 5 don't wait for the answer.
+- On Nov 10, 2026 a stand-in for past working lives was closed as "too in depth". Its list of things dropped included officials' careers (`SG-HIST-past-work-day-one-town`, `src/core2/data/stopgaps/hist.json`). That was a triage under the owner's general rule. He said nothing about officials, so this isn't a question for him.
+- It stays parked because the trial gave a bad result, no employer can be named yet, and an earlier office with dates (step 4) says more about an official than a list of jobs.
+- It comes back when an employer elsewhere can be named.
 
 Read: OWNER-DECISIONS (Dec 22, 2026), DECISION-REGISTER; searched: past-officials, too in depth, whole life, looked up, named person.
 
