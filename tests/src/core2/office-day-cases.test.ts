@@ -17,6 +17,8 @@ import { coreAPI } from "../../../src/core2/state";
 import {
   CASES_MODULE_ID,
   allCases,
+  casesOpenFor,
+  caseWarmthsOf,
   ownCaseDecision,
   type CaseRow,
 } from "../../../src/core2/modules/constituent-cases";
@@ -90,5 +92,42 @@ describe(`office hours (${place.name}, seed ${seed})`, () => {
     )!;
     expect(act.how).toBe("own-choice");
     expect(act.position).toBe(own.duty);
+  });
+
+  it("ends with the person who brought it, and no office answers for them", () => {
+    const official = officialIn(api)!;
+    const officials = new Set(townSeats(api).map((s) => s.holder?.personId));
+    const resident = [...core.people.values()].findLast(
+      (p) => p.alive && p.tier !== "husk" && !officials.has(p.id),
+    )!;
+    const id = `case:${resident.id}:died`;
+    api
+      .moduleState(CASES_MODULE_ID)
+      .table("cases")
+      .put({
+        id,
+        personId: resident.id,
+        officialId: official,
+        problem: "looking-for-work",
+        severity: 0.5,
+        standing: 0,
+        facts: { cushionMonths: 1 },
+        opened: core.date,
+        respondBy: addDays(core.date, 7),
+        status: "open",
+        handledBy: null,
+        outcome: null,
+      } satisfies CaseRow as unknown as ModuleRow);
+    expect(casesOpenFor(api, official).map((row) => row.id)).toContain(id);
+    api.emit({
+      id: `life.death:${resident.id}`,
+      date: core.date,
+      kind: "life.death",
+      personIds: [resident.id],
+      placeId: resident.placeId,
+      source: { tag: "SOURCED", citation: "Fixture death", asOf: core.date },
+    });
+    expect(casesOpenFor(api, official).map((row) => row.id)).not.toContain(id);
+    expect(caseWarmthsOf(api, resident.id)[official]).toBeUndefined();
   });
 });
