@@ -19,15 +19,15 @@ _Jayden Silva, 18, in Milwaukee, North Carolina. No job. Lives with a mother, a 
 **Taylor:** I figured she'd be at work. I picked it on purpose, and I'm not proud of that. I've got something to ask her, and I wanted to say it out loud to somebody first.
 
 > **1. "Say it to me, then."**
-> **Taylor:** Okay. I practiced it on the way over. It was shorter on the way over.
+> **Taylor:** Okay. I had it all worked out on the way over, too.
 >
 > **2. "Is it bad?"**
-> **Taylor:** Nobody's sick. I should have said that first. It's my place.
+> **Taylor:** Nobody's sick. I should have said that first. It's where I live. I'm about to lose it.
 >
 > **3. "You could've called her."**
 > **Taylor:** I could. But then I'd get her on the phone and I'd ask her how work was. I know me.
 
-**Taylor:** I got a notice. I've got ten days to pay what I owe, and after that they go to a judge. I read the thing twice, and then I went back up to the top to see whose name was on it.
+**Taylor:** I got a notice about the rent. They give you ten days to pay what you owe, and some of that's gone already, and after that they go to a judge. I read the thing twice, and then I went back up to the top to see whose name was on it.
 
 > **1. "How far behind are you?"**
 > **Taylor:** Two months. I missed January, and I thought, I'll catch it in February. And then it's February, and they want February, too. I don't know why that surprised me.
@@ -41,10 +41,10 @@ _Jayden Silva, 18, in Milwaukee, North Carolina. No job. Lives with a mother, a 
 > **4. "I don't have any money. I just got offered a job at the market, but I haven't said yes."**
 > **Taylor:** Did you? Well, good for you. Is it days? No, I'm not asking you for money. Lord. I got off the subject.
 
-**Taylor:** It's been just me since August, since we split up. So I haven't had anybody to talk it over with, and I've been going around and around with it by myself. I was going to ask your mother if I could stay here. For a while. I don't know how long, and she's going to ask me how long.
+**Taylor:** It's been just me since August, since my wife and I split up. So I haven't had anybody to talk it over with, and I've been going around and around with it by myself. I was going to ask your mother if I could stay here. For a while. I don't know how long, and she's going to ask me how long.
 
 > **1. "I'll talk to her tonight."**
-> **Taylor:** Would you? Don't make it sound better than it is. She'll find out, and then she'll be mad at the both of us. Tell her two months.
+> **Taylor:** Would you? Don't make it sound better than it is. She'll find out, and then she'll be mad at the both of us. Tell her I'm two months behind, and tell her I said so.
 > **Narrator:** He asks what you've been doing with yourself, and he lets you tell him.
 > _Ends. Kept: you told your uncle you'd ask your mother if he could stay._
 >
@@ -121,15 +121,15 @@ _Alexander Santos, 18, in Pinehurst, Idaho. No job. Lives with both parents and 
 > **Alex:** Till I pay it, or they take me to the judge. And I can't pay it. I'm retired. Nobody's going to give me extra hours.
 >
 > **3. "Where will they go?"**
-> **Alex:** They're grown men. I'll tell them tomorrow. I'm asking for me this time. I don't much like how that sounds.
+> **Alex:** They're grown men. I'll tell them tomorrow. This time I'm calling about me. I don't much like how that sounds.
 >
 > **4. "Who else knows?"**
-> **Alex:** You. And whoever typed it up.
+> **Alex:** Just you. I haven't even told your uncles.
 
 **Alex:** I'd like to come and stay at your dad's. That's what it is. And I thought you could tell me how he'd be about it. I'm his father and I don't know. He's careful. He'll have questions, and I won't have the answers.
 
 > **1. "I'll talk to him."**
-> **Alex:** Say hello to him first. Don't start right in with it. And tell him three days, because he'll think it's thirty, too.
+> **Alex:** Ask him how his day was first. Don't start right in with it. And tell him three days, because he'll think it's thirty, too.
 > **Narrator:** He asks how your brother is. Then he says he'd better get off the phone.
 > _Ends. Kept: you told your grandfather you'd ask your father if he could stay._
 >
@@ -140,7 +140,7 @@ _Alexander Santos, 18, in Pinehurst, Idaho. No job. Lives with both parents and 
 > > **Alex:** Would you? You wouldn't have to say anything. Just be in the house.
 > >
 > > **"Let him ask his questions. That's just how he is."**
-> > **Alex:** That's right. And I'll say "I don't know" to every one of them. All right. When's a good time to catch him?
+> > **Alex:** That's right. And I'll say "I don't know" to every one of them. All right. I'll call him, before I talk myself out of it.
 >
 > _Ends. Kept: you told your grandfather to ask your father himself. If you offered to be there, that's kept too._
 >
@@ -149,7 +149,7 @@ _Alexander Santos, 18, in Pinehurst, Idaho. No job. Lives with both parents and 
 > _Ends. Kept: you told your grandfather your father wouldn't turn him away._
 >
 > **4. "I don't know where we'd put you."**
-> **Alex:** I don't either. There's four of you. I don't take up much room, I've been in a trailer. But I'm going to have to ask him. I didn't want you to be surprised.
+> **Alex:** I don't either. There's four of you. I don't take up much room, I've been in a trailer. But I'm going to have to ask him. I haven't got anybody else to ask.
 > _Ends. Kept: you told your grandfather you didn't know where he'd go._
 
 ### The facts it used, and where each is kept
@@ -186,8 +186,8 @@ _Sophia Luna, 18, in Disputanta, Virginia. No job. Lives alone in a rented trail
 > **2. "Is Mom okay?"**
 > **Aaron:** She's all right. Your brother's all right. It's not that.
 >
-> **3. "You could've just called."**
-> **Aaron:** I'd have hung up.
+> **3. "What do you need at the store?"**
+> **Aaron:** Nothing. I don't know. Milk.
 
 **Aaron:** We got a notice. It says fourteen days. I didn't tell you right off, because I thought I'd fix it. I didn't fix it.
 
@@ -195,10 +195,10 @@ _Sophia Luna, 18, in Disputanta, Virginia. No job. Lives alone in a rented trail
 > **Aaron:** Three months. I let January go, and then I didn't look at it. You know how I am. I'd think, I'll do it tomorrow.
 >
 > **2. "Aren't you both working?"**
-> **Aaron:** We are. We're both working, and we're three months down. I wish somebody would explain it to me.
+> **Aaron:** We are. Both of us. And we're still three months down.
 >
 > **3. "Does he know? My brother?"**
-> **Aaron:** He hasn't said one word about it. So, yeah. He knows.
+> **Aaron:** He's got to. We weren't quiet about it.
 >
 > **4. "Dad, I got one, too."** _(Goes to "If you told him before he asked.")_
 
@@ -208,7 +208,7 @@ _Sophia Luna, 18, in Disputanta, Virginia. No job. Lives alone in a rented trail
 
 > **1. "Yes. Come here."**
 > **Aaron:** You didn't ask me how long. I don't know how long. I wanted you to know that I don't know.
-> **Narrator:** He goes to tell your mother. Then he comes back, because he forgot to say thank you.
+> **Narrator:** He says he'd better go home and tell your mother. He says thank you twice.
 > _Ends. Kept: you told your father the three of them could stay. You didn't tell him you'd had a notice yourself._
 >
 > **2. "I can't. I got a notice, too."**
@@ -219,7 +219,7 @@ _Sophia Luna, 18, in Disputanta, Virginia. No job. Lives alone in a rented trail
 > > **"Two months. We need to tell Mom about mine."** _(Goes to "Tell your mother.")_
 > >
 > > **"Two months. I'm sorry, Dad."**
-> > **Aaron:** Don't you be sorry. I came over here and asked you for a place to stay. Two months. I'd have told you to call me, and I didn't call you.
+> > **Aaron:** Don't you be sorry. I came over here and asked you for a place to stay. Two months. You should've called me. I know. I should've called you.
 > > _Ends. Kept: you told your father about your notice, and that they couldn't stay._
 >
 > **3. "Let me think about it."**
@@ -239,7 +239,7 @@ _Sophia Luna, 18, in Disputanta, Virginia. No job. Lives alone in a rented trail
 > **Aaron:** Yeah. Okay.
 >
 > **2. "I just got it. I owe two months."**
-> **Aaron:** Two months. I'd have told you to call me. I'd have told you that, and I didn't call you.
+> **Aaron:** Two months. You should've called me. I know. I should've called you.
 
 **Aaron:** I came over here to ask if the three of us could stay with you. I don't know what I'm asking now.
 
