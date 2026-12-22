@@ -9,7 +9,11 @@ import { buildPopulation, inHousehold } from "./population";
 import { enrichCivicInputs } from "./civic-inputs";
 import { initialFocusPeople } from "./focus";
 import { buildOpeningEconomy } from "./opening-economy";
-import { collapseToTwoLevels, fullPeople } from "./residents";
+import {
+  collapseToTwoLevels,
+  fullPeople,
+  withRelativesKeptLightly,
+} from "./residents";
 import { addOutsideMarket } from "./opening-outside-market";
 import { parameter } from "./parameters";
 import { gameStartDate } from "./game-start";
@@ -115,6 +119,7 @@ function buildOpening(
       },
     };
   }
+  input = withRelativesKeptLightly(input, keep);
   const countedHouseholdIds = keep
     ? new Set(
         input.households

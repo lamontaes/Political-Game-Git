@@ -42,6 +42,7 @@ import {
   outsideLaborForce,
   placeNoninstitutionalQuartersShare,
 } from "./gov-rules/place-population";
+import { OPENING_KIN } from "./opening-kin";
 import { huskOf } from "./person-husk";
 import { DAYS_PER_YEAR } from "./household-income";
 import { corePlaceByKey } from "./place-lookup";
@@ -258,6 +259,28 @@ export function fullPeople(input: CoreInput): Set<PersonId> {
     if (home.memberIds.some((id) => keep.has(id)))
       for (const id of home.memberIds) keep.add(id);
   return keep;
+}
+
+/**
+ * A relative living outside the town who keeps a record of their own is kept
+ * lightly: they work and retire by monthly pulls that move no money
+ * (jobs-elsewhere.ts), so they are given no cost of living and no cash, and
+ * with those no rent, no mortgage and no bills. Someone who moves away leaves
+ * the same way (modules/moves.ts `leave`). Relatives in the counts keep both:
+ * the place's work pays them there.
+ */
+export function withRelativesKeptLightly(
+  input: CoreInput,
+  keep?: ReadonlySet<PersonId>,
+): CoreInput {
+  return {
+    ...input,
+    people: input.people.map((row) =>
+      row.tier === OPENING_KIN.kinTier && (!keep || keep.has(row.id))
+        ? { ...row, liquidMinor: 0, livingCostDailyMinor: 0 }
+        : row,
+    ),
+  };
 }
 
 /**

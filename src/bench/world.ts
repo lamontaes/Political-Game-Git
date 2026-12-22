@@ -95,6 +95,7 @@ import type { CoreInput, CoreModule, CoreState } from "../core2/types";
 import { OPENING_KIN } from "../core2/opening-kin";
 import { scaleFirmsToCensus } from "../core2/modules/business";
 import { collapseToTwoLevels, fullPeople } from "../core2/modules/health";
+import { withRelativesKeptLightly } from "../core2/residents";
 import { buildOpeningEconomy } from "../core2/opening-economy";
 import {
   addOutsideMarket,
@@ -684,6 +685,7 @@ function* benchWorldStages(
         representativeStrata: JSON.stringify(sample.strata),
       },
     };
+    withPlayer = withRelativesKeptLightly(withPlayer, kept);
     const countedHouseholdIds = new Set(
       withPlayer.households
         .filter((home) => !home.memberIds.some((id) => kept.has(id)))
@@ -732,13 +734,15 @@ function* benchWorldStages(
         ),
       ),
     );
-  } else
+  } else {
+    const whole = withRelativesKeptLightly(input);
     opening = withWorldEconomy(
       withPrivateTuition({
-        ...withOrigins(input),
-        finance: createOpeningFinance(input),
+        ...withOrigins(whole),
+        finance: createOpeningFinance(whole),
       }),
     );
+  }
   yield "core";
   options.onOpening?.(opening);
   // A talk at home can raise a printed story by its headline, in the words
