@@ -6,10 +6,9 @@ import {
   officeActsOf,
   officeHost,
   setStops,
-  type DutyKind,
 } from "../../../src/core2/modules/office-day";
 import { resultsOf } from "../../../src/core2/office-day-state";
-import { dutiesAhead } from "../../../src/core2/office-day-duties";
+import { DUTY_ORDER, dutiesAhead } from "../../../src/core2/office-day-duties";
 import { workSpansOnDateV1 } from "../../../src/core2/work-spans-v1";
 import { availableActs } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
@@ -26,13 +25,7 @@ import {
 // said so afterward (CTO's play, Dec 21; owner, OWNER-DECISIONS.md:2329). A
 // duty now stops them, offers to do it or let it pass, and tells what came of it.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const EVERY: readonly DutyKind[] = [
-  "office-hours",
-  "town-hall",
-  "interview",
-  "state-of-the-city",
-  "meet-department-head",
-];
+const EVERY = DUTY_ORDER;
 const STATE = [
   "caucus",
   "clemency",
