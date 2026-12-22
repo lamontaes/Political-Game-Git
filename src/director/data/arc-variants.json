@@ -1,6 +1,21 @@
 {
   "schema": "director-arc-variants/1",
-  "note": "One kind of scene, several arcs (owner, Nov 8, 9:50 voice note: 'they've gotta have like a variance. So even though there's only 5 in corruption scenes right now, you could get, I'm just making a number up, 30 different scenes within there'). A family is a purpose in purpose-arcs.json; its variants are the arcs it can play. src/director/arc-variant.ts scores each variant from the records, as an address's kind is scored (address-kinds.json): a variant's score is its base plus each term's weight times a read between 0 and 1 (`low` reads one minus the read), never below nothing, times one plus the asker's pull toward it (the mean of the personality facets listed). The highest score plays and a tie goes to the name first in the alphabet; no roll, no threshold. A read looks at the records in one of six ways: a number kept on a module's row that the cause record names (`record`), a number the cause record itself carries (`fact`), how close the two people are (`closeness`), how many earlier records of some kinds name both people, optionally only those whose facts match (`history`), the asker's money pressure (`strain`), or where the scene is set (`setting`). A variant holds the arc (state, replies, follow, again, endings: moves only, no sentence) and the purpose id its bank pieces are written under; the family's own pieces serve where it has none of its own. Ending ids the engines read downstream (took-it, put-off, left-there, said-you-would-report) keep their meaning in every variant; a variant's other endings are refusals to the engine. Every weight is TUNABLE and registered as SG-STORY-arc-variant-weights. A variant whose own opening needs something of the scene itself (the player's vote, a relative, an earlier no) names it in `onlyFor` or `forCause` as `has-<fact>`, \"yes\" or \"no\" (purpose-scene.ts sceneFactsNamed), and is closed where the scene does not hold it.",
+  "note": "One kind of scene, several arcs (owner, Nov 8, 9:50 voice note: 'they've gotta have like a variance. So even though there's only 5 in corruption scenes right now, you could get, I'm just making a number up, 30 different scenes within there'). A family is a purpose in purpose-arcs.json; its variants are the arcs it can play. src/director/arc-variant.ts scores each variant from the records, as an address's kind is scored (address-kinds.json): a variant's score is its base plus each term's weight times a read between 0 and 1 (`low` reads one minus the read), never below nothing, times one plus the asker's pull toward it (the mean of the personality facets listed). The highest score plays and a tie goes to the name first in the alphabet; no roll, no threshold. A read looks at the records in one of six ways: a number kept on a module's row that the cause record names (`record`), a number the cause record itself carries (`fact`), how close the two people are (`closeness`), how many earlier records of some kinds name both people, optionally only those whose facts match (`history`), the asker's money pressure (`strain`), or where the scene is set (`setting`). A variant holds the arc (state, replies, follow, again, endings: moves only, no sentence) and the purpose id its bank pieces are written under; the family's own pieces serve where it has none of its own. Ending ids the engines read downstream (took-it, put-off, left-there, said-you-would-report) keep their meaning in every variant; a variant's other endings are refusals to the engine. Every weight is TUNABLE and registered as SG-STORY-arc-variant-weights. A variant whose own opening needs something of the scene itself (the player's vote, a relative, an earlier no) names it in `onlyFor` or `forCause` as `has-<fact>`, \"yes\" or \"no\" (purpose-scene.ts sceneFactsNamed), and is closed where the scene does not hold it. A version with no words in the bank for the scene's facts is passed over for the next one down (purpose-scene.ts versionThatOpens).",
+  "wholeScenes": {
+    "about": "A version written whole (`whole`) says the same words whoever comes, so once the player has been told it, it waits its turn: this long before another person may say it, and this long before the same person may come back to it (their return has lines of its own, such as the reporter who was told no comment last time). Until then the next version down plays, and where no other has words the visit is left to the official's own docket, with no scene (purpose-scene.ts versionThatOpens).",
+    "anotherPersonDays": {
+      "value": 365,
+      "tag": "TUNABLE",
+      "spread": [180, 730],
+      "checkedAgainst": "Two people who say one long scene word for word read as one person; four job seekers came to one California office on a single day (Chualar, seed 90eb31f5...). A year apart, a player in a two-year term meets each whole scene twice at most."
+    },
+    "samePersonDays": {
+      "value": 91,
+      "tag": "TUNABLE",
+      "spread": [30, 180],
+      "checkedAgainst": "A reporter who calls after each vote is expected back; a season keeps two of their calls from reading as one."
+    }
+  },
   "reads": {
     "tie": {
       "kind": "record",
@@ -1759,7 +1774,8 @@
                 "move": "answer"
               }
             ]
-          }
+          },
+          "whole": true
         }
       }
     },
@@ -2283,7 +2299,8 @@
                 "move": "tell"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "hector": {
           "purpose": "ask-vote.hector",
@@ -2411,7 +2428,8 @@
                 "move": "answer"
               }
             ]
-          }
+          },
+          "whole": true
         }
       }
     },
@@ -3379,7 +3397,8 @@
                 "move": "answer"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "gary": {
           "purpose": "constituent-help.gary",
@@ -3496,7 +3515,8 @@
                 "move": "tell"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "tyrese": {
           "purpose": "constituent-help.tyrese",
@@ -3589,7 +3609,8 @@
                 "move": "answer"
               }
             ]
-          }
+          },
+          "whole": true
         }
       }
     },
@@ -5246,7 +5267,8 @@
               ]
             },
             "actEnds": ["deadline"]
-          }
+          },
+          "whole": true
         }
       }
     },
@@ -5362,7 +5384,8 @@
                 "move": "answer"
               }
             ]
-          }
+          },
+          "whole": true
         }
       }
     },
@@ -5477,7 +5500,8 @@
                 "move": "tell"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "stranger": {
           "purpose": "law-reaches.stranger",
@@ -5588,7 +5612,8 @@
                 "move": "tell"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "renewal": {
           "purpose": "law-reaches.renewal",
@@ -5686,7 +5711,8 @@
                 "move": "tell"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "mistake": {
           "purpose": "law-reaches.mistake",
@@ -5774,7 +5800,8 @@
                 "move": "ask"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "estate": {
           "purpose": "law-reaches.estate",
@@ -5867,7 +5894,8 @@
                 "move": "ask"
               }
             ]
-          }
+          },
+          "whole": true
         },
         "twice": {
           "purpose": "law-reaches.twice",
@@ -5960,7 +5988,8 @@
                 "move": "confess"
               }
             ]
-          }
+          },
+          "whole": true
         }
       }
     }

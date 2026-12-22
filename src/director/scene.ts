@@ -251,6 +251,18 @@ export function composeScene(
           // happening (a tie that grew, a speech heard) opens on the plain
           // first line. The day it happened is not said: the line already
           // opens with today (Words lead, Nov 15).
+          // Someone who comes to the official's own office: the player does not
+          // go to see them there, so a first line that says so is ruled out.
+          const cause = core.durableLog.get(moment.causeId)?.facts;
+          if (
+            kind === "office" &&
+            !opener?.personIds.includes(personId) &&
+            (cause?.officialId === personId || cause?.executiveId === personId)
+          )
+            facts["own-office"] = {
+              text: "yes",
+              sourceRecordIds: [moment.causeId],
+            };
           const happened = happenedSaid(fromRecord());
           if (happened) facts.happened = happened;
           if (meeting) {

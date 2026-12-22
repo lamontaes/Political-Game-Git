@@ -593,7 +593,8 @@
           "move": "arrival-office-other",
           "subject": "arrival",
           "role": "office",
-          "choice": "other"
+          "choice": "other",
+          "excludesFacts": ["own-office"]
         }
       ],
       "origin": "authored",
@@ -1613,7 +1614,8 @@
           "move": "arrival-office-other",
           "subject": "arrival",
           "role": "office",
-          "choice": "other"
+          "choice": "other",
+          "excludesFacts": ["own-office"]
         }
       ],
       "origin": "authored",
@@ -1633,7 +1635,8 @@
           "move": "arrival-office-other",
           "subject": "arrival",
           "role": "office",
-          "choice": "other"
+          "choice": "other",
+          "excludesFacts": ["own-office"]
         }
       ],
       "origin": "authored",
@@ -1693,7 +1696,8 @@
           "move": "arrival-office-other",
           "subject": "arrival",
           "role": "office",
-          "choice": "other"
+          "choice": "other",
+          "excludesFacts": ["own-office"]
         }
       ],
       "origin": "authored",
@@ -1713,7 +1717,8 @@
           "move": "arrival-office-other",
           "subject": "arrival",
           "role": "office",
-          "choice": "other"
+          "choice": "other",
+          "excludesFacts": ["own-office"]
         }
       ],
       "origin": "authored",
