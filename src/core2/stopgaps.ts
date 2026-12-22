@@ -69,9 +69,10 @@ export function stopgap(
 export function developerBanners(context: {
   stopgapHits: ReadonlySet<string>;
 }) {
+  // Read, not run: listing a marker is no hit of its own.
   return [...context.stopgapHits].sort().map((id) => ({
     color: "red" as const,
-    ...stopgap(id),
+    ...byId.get(id)!,
   }));
 }
 
