@@ -1,33 +1,34 @@
 {
   "id": "after-speech-the-pool",
-  "title": "The pool",
+  "title": "It's a good mustache",
   "stage": "first-talk",
   "pattern": "A47 The first word on the address",
-  "place": "Work, by the time clock, the morning after the speech",
+  "place": "The break room at work, by the microwave, a day or two after the speech",
   "people": [
     {
-      "id": "lorraine",
-      "role": "a coworker who runs every pool in the place",
-      "example": "Lorraine Betts",
-      "age": 54,
-      "knows_you": "Has worked in the same building as you for a while; likes you fine",
-      "wants": "To pay out the money and be done before the shift starts",
-      "knows": "Exactly how long the speech ran. She timed it.",
-      "has_wrong": "Nothing. She has it in writing."
-    },
-    {
       "id": "hector",
-      "role": "another coworker, married",
+      "role": "a coworker who voted for the President",
       "example": "Hector Ruiz",
       "age": 38,
       "knows_you": "Says hello",
-      "wants": "The money, and somebody to agree with him about the speech",
-      "knows": "What the speech said; he watched it with his wife",
-      "has_wrong": "Thinks the blessing at the end doesn't count"
+      "wants": "To know who did it",
+      "knows": "It was clean when he hung it up",
+      "has_wrong": "Thinks it was you, for about a minute"
+    },
+    {
+      "id": "lorraine",
+      "role": "another coworker, who didn't",
+      "example": "Lorraine Betts",
+      "age": 54,
+      "knows_you": "Has worked in the same building as you for a while; likes you fine",
+      "wants": "For him not to ask to see her pens",
+      "knows": "Who did it",
+      "has_wrong": "Thinks nobody saw the pen"
     }
   ],
   "needs": [
-    "You work somewhere people clock in: a warehouse, a plant, a hospital, a big store",
+    "You work with other people",
+    "Two people you work with voted different ways",
     "The speech wasn't about people who had just died"
   ],
   "suits": {
@@ -35,266 +36,289 @@
   },
   "fills": [
     "Casey stands in for the player's own first name",
-    "The length is the speech's real running time in this world, with the two guesses on either side of it",
+    "If the President's a woman, the picture gets the same mustache",
     "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
-    "Santa Barbara Corpus of Spoken American English, SBC014, loan officers going over a file, and SBC018, a vet's office. Shape taken: at work people start in the middle and check each other's figures.",
-    "docs/story/scene-patterns.json, A47: at work, people who disagree drop it fast."
+    "Santa Barbara Corpus of Spoken American English, SBC014 and SBC018. Shape taken: at work people start in the middle, and everybody has something in their hands."
   ],
-  "start": "p1",
+  "tone": "comic",
+  "start": "a1",
   "nodes": [
     {
-      "id": "p1",
+      "id": "a1",
       "who": "narrator",
-      "text": "Lorraine, who runs all the pools at work, is waiting for you by the time clock. She's got an envelope in one hand and a legal pad in the other.",
-      "swaps": [
-        {
-          "when": "met",
-          "text": "Lorraine is waiting for you by the time clock. She's got an envelope in one hand and a legal pad in the other."
-        }
-      ],
-      "next": "p2"
+      "text": "Hector, from work, is standing at the break room microwave with a cold burrito in his hand. He's taped the President's picture up over it, out of the newspaper. Somebody has drawn a mustache on it, a big one that curls.",
+      "next": "a2"
     },
     {
-      "id": "p2",
-      "who": "lorraine",
-      "text": "The President talked for eleven minutes and forty seconds. I stood there and timed it. I put you down for twelve, because you never got around to it, and I paid your two dollars. So that's you.",
+      "id": "a2",
+      "who": "hector",
+      "text": "Did you do this?",
       "replies": [
         {
-          "text": "I won? How much?",
-          "next": "p3a"
+          "text": "No.",
+          "next": "a3"
         },
         {
-          "text": "Did you count the part where he stood there waiting for people to sit down?",
-          "next": "p3b"
+          "text": "It's a good mustache.",
+          "next": "a4"
         }
       ]
     },
     {
-      "id": "p3a",
-      "who": "lorraine",
-      "text": "Forty-four dollars. And you owe me two. Don't wave it around. Hector had eleven, and he's been after me since I got out of my car.",
-      "next": "p4"
+      "id": "a3",
+      "who": "hector",
+      "text": "I'm asking everybody. I'm not mad. I just want to know who does that.",
+      "next": "b1"
     },
     {
-      "id": "p3b",
-      "who": "lorraine",
-      "text": "I started when he opened his mouth. It's right here on the top line. Why are you arguing? You won. Hector had eleven, and he's the one who ought to be arguing.",
-      "next": "p4"
+      "id": "a4",
+      "who": "hector",
+      "text": "It is! That's what makes me mad. Somebody took their time.",
+      "next": "b1"
     },
     {
-      "id": "p4",
+      "id": "b1",
       "who": "narrator",
-      "text": "Hector, who loads trucks on your shift, comes around the corner, eating an egg sandwich out of the paper. He sees the envelope.",
-      "next": "p5"
+      "text": "Lorraine, who works down the hall from you both, comes in for her soup. She looks at the picture, and then she looks at it from closer up.",
+      "next": "b2"
     },
     {
-      "id": "p5",
-      "who": "hector",
-      "text": "Did she tell you about the God bless you? Because the speech was over, and then he said God bless you. That's not the speech. That's after.",
-      "replies": [
-        {
-          "text": "He was still talking. It counts.",
-          "next": "f1"
-        },
-        {
-          "text": "Forget the clock. What about what he said?",
-          "next": "g1"
-        },
-        {
-          "text": "You want to split it?",
-          "next": "h1"
-        }
-      ]
-    },
-    {
-      "id": "f1",
-      "who": "hector",
-      "text": "You would say that. I'd say it too, if I had twelve.",
-      "next": "f2"
-    },
-    {
-      "id": "f2",
+      "id": "b2",
       "who": "lorraine",
-      "text": "It takes five seconds to say God bless you, Hector. You're still off by half a minute.",
+      "text": "Well, that's terrible. Who'd do a thing like that?",
       "replies": [
         {
-          "text": "Did either of you listen to it, or just time it?",
-          "next": "g1"
+          "text": "(Look at the purple pen behind her ear.)",
+          "next": "b3"
         },
         {
-          "text": "Thanks, Lorraine.",
-          "next": "e1"
+          "text": "Hector thinks it was me.",
+          "next": "b4"
         }
       ]
     },
     {
-      "id": "g1",
+      "id": "b3",
+      "who": "narrator",
+      "text": "The mustache is purple. She sees you looking. She takes the pen out from behind her ear and puts it in her soup bag.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "lorraine",
+      "text": "Casey? No. Casey can't draw.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "She's got a purple pen behind her ear. The mustache is purple.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "hector",
+      "text": "I put that up because I liked what he said. That's all. I didn't put it up at anybody.",
+      "replies": [
+        {
+          "text": "What did he say that you liked?",
+          "next": "c2"
+        },
+        {
+          "text": "You put it up over the microwave, Hector. Everybody's got to look at him to get lunch.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
       "who": "hector",
       "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
-      "heard": "liked",
-      "next": "g1b"
+      "next": "c4",
+      "heard": "liked"
     },
     {
-      "id": "g1b",
+      "id": "c3",
       "who": "hector",
-      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
-      "heard": "stand",
-      "version": 2,
-      "next": "g2"
+      "text": "That's where the tape was!",
+      "next": "c4"
     },
     {
-      "id": "g2",
+      "id": "c4",
       "who": "lorraine",
       "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
       "heard": "doubted",
-      "next": "g2b"
+      "next": "c5"
     },
     {
-      "id": "g2b",
+      "id": "c5",
       "who": "hector",
-      "text": "Well, that's two against one, Lorraine. Casey's with me.",
-      "next": "g3"
+      "text": "So you don't like him.",
+      "next": "c6"
     },
     {
-      "id": "g3",
-      "who": "narrator",
-      "text": "He hasn't asked you. Lorraine looks at you over the legal pad.",
+      "id": "c6",
+      "who": "lorraine",
+      "text": "I didn't say I drew on him.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "hector",
+      "text": "I didn't say you did.",
       "replies": [
         {
-          "text": "(Let him say it.)",
-          "next": "g4a"
+          "text": "(Say nothing. Heat up your lunch.)",
+          "next": "d1"
         },
         {
-          "text": "When did I say that?",
-          "next": "g4b"
+          "text": "It was me, Hector.",
+          "next": "d2",
+          "lie": "You didn't draw it.",
+          "records": [
+            "You told Hector Ruiz you drew on the President's picture, and you didn't"
+          ]
         },
         {
-          "text": "I'm with the forty-four dollars.",
-          "next": "g4c"
+          "text": "Lorraine, can I borrow a pen?",
+          "next": "d3"
+        },
+        {
+          "text": "Take it down, and nobody has to have done it.",
+          "next": "d4"
         }
       ]
     },
     {
-      "id": "g4a",
+      "id": "d1",
+      "who": "narrator",
+      "text": "The microwave goes around. All three of you watch it, because the only other thing to look at is the mustache.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
       "who": "hector",
-      "text": "See? And my wife makes three.",
+      "text": "It does look like my uncle.",
+      "next": "e1"
+    },
+    {
+      "id": "d2",
+      "who": "hector",
+      "text": "You said it wasn't.",
       "replies": [
         {
-          "text": "What did your wife like about it?",
-          "next": "g5a"
+          "text": "I got scared.",
+          "next": "d5"
         },
         {
-          "text": "We'd better clock in.",
+          "text": "I didn't think you'd take it so hard.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "lorraine",
+      "text": "Oh, for heaven's sake. It was me. I was waiting on my soup.",
+      "replies": [
+        {
+          "text": "I know it was.",
+          "next": "e2"
+        },
+        {
+          "text": "You could've said so before I did.",
           "next": "e2"
         }
       ]
     },
     {
-      "id": "g5a",
-      "who": "hector",
-      "text": "She got one look at him and said, \"That one had a strict mother.\" I don't know. She just says things like that. But she shut off the stove and sat down for it, and she doesn't sit down.",
+      "id": "d3",
+      "who": "lorraine",
+      "text": "What for?",
+      "replies": [
+        {
+          "text": "I've got to sign something.",
+          "next": "d6"
+        },
+        {
+          "text": "I thought he could use some glasses.",
+          "next": "d7"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "She digs in the bag for a long time. She comes up with a blue one, and the purple one comes up with it and rolls right over to Hector's shoe.",
       "next": "e2"
     },
     {
-      "id": "g4b",
+      "id": "d7",
+      "who": "hector",
+      "text": "Don't you touch him.",
+      "next": "d7b"
+    },
+    {
+      "id": "d7b",
       "who": "lorraine",
-      "text": "He never did, Hector. You just heard it. I'm not saying the President's a bad person. I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me.",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "She never did, Hector. You just heard it. I'm not saying the President's a bad person. I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me."
-        }
-      ],
+      "text": "Round ones. He'd look good in round ones.",
+      "next": "e2"
+    },
+    {
+      "id": "d4",
+      "who": "hector",
+      "text": "Why should I take it down? I didn't do anything.",
       "replies": [
         {
-          "text": "It is still here.",
-          "next": "g5b"
+          "text": "Then put it on your own locker.",
+          "next": "e3"
         },
         {
-          "text": "Which one was that?",
-          "next": "g5b"
-        }
-      ]
-    },
-    {
-      "id": "g5b",
-      "who": "lorraine",
-      "text": "Half of it is. You never saw it with the second shift running.",
-      "next": "e3"
-    },
-    {
-      "id": "g4c",
-      "who": "lorraine",
-      "text": "Smart. That's how I've lasted.",
-      "next": "e1"
-    },
-    {
-      "id": "h1",
-      "who": "hector",
-      "text": "Wait, seriously?",
-      "replies": [
-        {
-          "text": "Sure. You were closer than anybody else.",
-          "next": "h2"
+          "text": "Because I want to eat my lunch without him.",
+          "next": "e4"
         },
         {
-          "text": "Half. And then I don't hear about it again.",
-          "next": "h3"
+          "text": "Then leave it up. It's your tape.",
+          "next": "e1"
         }
       ]
-    },
-    {
-      "id": "h2",
-      "who": "lorraine",
-      "text": "He was not. The girl in the office had eleven fifteen. Don't tell her I said so, I already threw out her slip.",
-      "next": "e4"
-    },
-    {
-      "id": "h3",
-      "who": "hector",
-      "text": "You won't hear one word. I'll tell everybody else, but you won't hear it.",
-      "next": "e4"
     },
     {
       "id": "e1",
       "who": "hector",
-      "text": "Go ahead, take it. You can buy the doughnuts.",
-      "end": "You're forty-two dollars ahead.",
+      "text": "I'm leaving it. I'm leaving the mustache, too. Let them see what they did.",
+      "end": "By Friday he's got glasses and a parrot. Only the mustache is purple.",
       "records": [
-        "You came out 42 dollars ahead in the pool at work",
-        "You didn't say what you thought of the speech"
+        "The President's picture is still up at work, and you didn't say who drew on it"
       ]
     },
     {
       "id": "e2",
-      "who": "narrator",
-      "text": "The horn goes. Hector folds the last of the sandwich into his mouth and holds the door for you with his foot.",
-      "end": "You're forty-two dollars ahead. Hector counts you as somebody who agrees with him.",
+      "who": "hector",
+      "text": "Lorraine. Thirty times I've carried your boxes.",
+      "end": "She brings him a clean one the next morning, cut out with good scissors. He hangs it in the same place. She has her soup cold for a week.",
       "records": [
-        "You came out 42 dollars ahead in the pool at work",
-        "Hector tells people you're with the President, and you let him"
+        "Hector Ruiz knows Lorraine Betts drew on the President's picture"
       ]
     },
     {
       "id": "e3",
-      "who": "lorraine",
-      "text": "Anyway. That's your money. Go on, before they dock you.",
-      "end": "You're forty-two dollars ahead. Lorraine tells you more than she used to.",
+      "who": "hector",
+      "text": "He'd be looking at my socks.",
+      "end": "It goes up inside his locker, mustache and all. You hear him laugh at it once when he thinks he's by himself.",
       "records": [
-        "You came out 42 dollars ahead in the pool at work",
-        "You wouldn't let Hector say you were with the President"
+        "Hector Ruiz took the President's picture down because you asked him to"
       ]
     },
     {
       "id": "e4",
-      "who": "narrator",
-      "text": "Lorraine counts it out twice, twenty-two and twenty-two, and makes you both sign the pad.",
-      "end": "You and Hector each come out twenty dollars ahead.",
+      "who": "hector",
+      "text": "So that's how it is with you. Okay. I just like to know.",
+      "end": "He peels the tape off one corner at a time, so it won't tear. There's a clean square on the wall where it was.",
       "records": [
-        "You split your winnings with Hector",
-        "You came out 20 dollars ahead in the pool at work"
+        "Hector Ruiz took the President's picture down, and he thinks you're against him"
       ]
     }
   ]
