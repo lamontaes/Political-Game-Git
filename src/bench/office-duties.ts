@@ -113,6 +113,17 @@ const titleOf = (
   return post && officeInSentence(post.title);
 };
 
+/** An outlet's name as a sentence says it ("the Wendell Gazette", "KTVX"). */
+export function outletSaid(
+  core: CoreState,
+  organizationId: string,
+): string | undefined {
+  const name = core.organizations.get(organizationId as EntityId)?.name;
+  return name && outletTelling(coreAPI(core), organizationId, name)?.the
+    ? `the ${name}`
+    : name;
+}
+
 /** What a local duty is, in the words of the record it comes from. */
 export function dutyLine(core: CoreState, duty: Duty): string {
   const api = coreAPI(core);
@@ -132,14 +143,8 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       return say(kind, { place: townNameOf(core) });
     case "interview": {
       const outlet = interviewOutlet(api, personId);
-      const name =
-        outlet &&
-        core.organizations.get(outlet.organizationId as EntityId)?.name;
       return say(kind, {
-        outlet:
-          name && outletTelling(api, outlet.organizationId, name)?.the
-            ? `the ${name}`
-            : name,
+        outlet: outlet && outletSaid(core, outlet.organizationId),
       });
     }
     case "meet-department-head": {
@@ -261,7 +266,7 @@ export function stateDutyLine(
       });
     }
     case "clemency": {
-      const petitioner = petitionerOf(api, office.stateKey, entry.subject);
+      const petitioner = petitionerOf(api, entry.subject);
       return say(entry.kind, {
         name: petitioner && personName(core, petitioner),
       });

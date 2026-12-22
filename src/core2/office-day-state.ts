@@ -1373,14 +1373,15 @@ export function legislativeLeaders(
   return [...out];
 }
 
-/** The prisoner a governor's clemency entry is about. */
+/** The prisoner a governor's clemency entry is about, in prison or since let go. */
 export function petitionerOf(
   api: CoreAPI,
-  stateKey: string,
   custodyId: string,
 ): string | undefined {
-  return prisonersServing(api, stateKey).find((row) => row.id === custodyId)
-    ?.personId;
+  return (
+    api.moduleState(JUSTICE_MODULE_ID).table("custody").get(custodyId) as
+      { readonly personId?: string } | undefined
+  )?.personId;
 }
 
 /** A person's strongest stances: what they'd make the State of the State about. */

@@ -78,7 +78,6 @@ export function doDuty(
     actorId: personId,
     date: core.date,
     selected: offer,
-    selectedReasons: [],
     reasonKey: `controlled:${duty.kind}:${duty.targetId}`,
   });
 }

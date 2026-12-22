@@ -18,9 +18,9 @@ import {
   askHead,
   officeStops,
   hireAide,
-  budgetLinePick,
   colleagueDeal,
 } from "../office";
+import { officeTold } from "../office-told";
 import { calendarItems } from "../calendar";
 import type { PersonId } from "../../core2/types";
 import { applyForOpeningAs, leaveJobAs } from "../openings";
@@ -209,19 +209,20 @@ export const meetingRoutes: readonly Route[] = [
       return;
     },
   },
+  // What the player's office came to since a day: done, decided for them or let go by.
   {
     match: ({ request, url }) =>
-      request.method === "POST" && url.pathname === "/api/office/budget-line",
+      request.method === "GET" && url.pathname === "/api/office/told",
     run: async ({ url, send }) => {
-      if (!state.player?.personId) throw new Error("Choose a resident first.");
       send(
         200,
-        budgetLinePick(
-          requireCore(),
-          state.player.personId,
-          url.searchParams.get("line") ?? "",
-          Number(url.searchParams.get("changeMinor")),
-        ),
+        state.player?.personId
+          ? officeTold(
+              requireCore(),
+              state.player.personId,
+              url.searchParams.get("since") ?? requireCore().date,
+            )
+          : [],
       );
       return;
     },
