@@ -81,8 +81,6 @@ import { OFFICE_ACT, OFFICE_DAY_MODULE_ID } from "../core2/modules/office-day";
 const SCHOOL_FINISHED = "event:school.finished";
 /** A letter from a relative who lives elsewhere (the kin-contact record). */
 const KIN_LETTER = "event:family.contact";
-/** The id prefix of the past-work engine's records (src/core2/past-work.ts). */
-const PAST_WORK_PREFIX = "past-work:";
 /** The facts that say when, not what: two tellings differing only in these are one. */
 /** The facts that say how old the person was, which an age frame has already said. */
 const AGE_FACTS = new Set(["age", "age-then"]);
@@ -91,8 +89,6 @@ const TIME_FACTS = new Set(["age", "span", "when", "held"]);
 const rewordings = P.two * P.two * P.two;
 const zero = P.zero;
 const one = P.one;
-/** A letter's own record id begins with its kind. */
-const KIN_LETTER_RECORD = `${KIN_LETTER.slice(KIN_LETTER.indexOf(":") + one)}:`;
 
 export interface JournalLine {
   id: string;
@@ -109,16 +105,17 @@ export interface JournalLine {
 }
 
 /**
- * Why one line follows another (director-journal-one-story): its records
- * name the earlier line's records or share a fact with them (the same
- * contest, the same bill), the person's mood moved the same way, or only
- * time passed. The joining words read it; it decides nothing.
+ * Why one line follows another (director-journal-one-story): a record this
+ * line tells names a record the earlier line tells as its cause, the
+ * person's mood moved the same way, or only time passed. A fact two records
+ * share (one contest, one bill) is never a cause. The joining words read it;
+ * it decides nothing.
  */
 export interface JournalLink {
   by: "cause" | "feeling" | "time";
   /** The line it follows. */
   earlierId: string;
-  /** The records that join them: the shared record or fact's records, or the two lines' own. */
+  /** For a cause, the earlier record and the one naming it; else the two lines' first records. */
   recordIds: readonly string[];
   /** Days from the earlier line. */
   days: number;
@@ -2570,7 +2567,7 @@ function journalTold(
   if (evening) chapters.push(evening);
   const kept = chapters.filter((row) => row.lines.length > zero);
   // Every moment the entries tell, the ledger's and the history's, so a
-  // line whose record the one before caused is joined by that cause.
+  // line whose record names the one before as its cause is joined by it.
   linkLines(
     core,
     momentsById,
@@ -2613,15 +2610,6 @@ function journalTold(
   return { chapters: kept, openers };
 }
 
-/** The names a record carries: its own id, its people and its facts' ids. */
-function namesOf(core: Readonly<CoreState>, recordId: string): Set<string> {
-  const record = core.durableLog.get(recordId as never);
-  const names = new Set<string>([recordId]);
-  for (const value of Object.values(record?.facts ?? {}))
-    if (typeof value === "string" && value.includes(":")) names.add(value);
-  return names;
-}
-
 /** The person's mood in a moment, by the sign of its channels' sum. */
 function moodOf(
   moment: { readonly channels?: Moment["channels"] } | undefined,
@@ -2635,20 +2623,32 @@ function moodOf(
 
 /**
  * Links each line to the line told before it, across chapters, by cause,
- * feeling or time (see JournalLink).
+ * feeling or time (see JournalLink). A cause is only what the history reader
+ * says one (`causeIds`): the record the line opens on names a record of the
+ * line before.
  */
 function linkLines(
   core: Readonly<CoreState>,
   moments: ReadonlyMap<
     string,
-    {
-      readonly echoes: Moment["echoes"];
+    Pick<JournalMoment, "causeId" | "causeFactId"> & {
       readonly channels?: Moment["channels"];
     }
   >,
   chapters: JournalChapter[],
   playBegins: string,
 ): void {
+  // The records a moment tells: the event's, and the fact it stands on. A
+  // line with no moment (a law's) tells the records it cites.
+  const recordsOf = (line: JournalLine, momentIds: readonly string[]) =>
+    momentIds.length
+      ? momentIds.flatMap((id) => {
+          const moment = moments.get(id);
+          return moment
+            ? [moment.causeId, moment.causeFactId ?? moment.causeId]
+            : [id];
+        })
+      : line.sourceRecordIds;
   let before: JournalLine | undefined;
   for (const line of chapters.flatMap((chapter) => chapter.lines)) {
     // The first line of the life as it is played follows nothing: the line
@@ -2663,84 +2663,36 @@ function linkLines(
         makeIsoDate(earlier.date),
         makeIsoDate(line.date),
       );
-      // A person or a place both lines name (the player, their town) is
-      // who and where, never a cause.
-      const theirs = new Map<string, string>();
-      for (const id of earlier.sourceRecordIds)
-        for (const name of namesOf(core, id))
-          if (
-            !core.people.has(name as never) &&
-            !corePlaceByJurisdictionId(name as never) &&
-            !core.households.has(name)
-          )
-            theirs.set(name, id);
-      // Two lines of a working life (both told from the past-work records)
-      // are one life, never one causing the other: a hire does not cause the
-      // layoff from that job, and a layoff does not cause the next hire. They
-      // are joined by the time between them.
-      const work = (ids: readonly string[]) =>
-        ids.some((id) => id.startsWith(PAST_WORK_PREFIX));
-      const letters = (ids: readonly string[]) =>
-        ids.some((id) => id.startsWith(KIN_LETTER_RECORD));
-      const working =
-        work(line.sourceRecordIds) && work(earlier.sourceRecordIds);
-      // Two lines of letters are one correspondence: a letter does not
-      // cause the next season's, whatever the ledger links (Bradford, New
-      // Hampshire, seed jy-1751: "As a result, my uncle wrote to me again
-      // that fall"). They are joined by the time between them.
-      const writing =
-        letters(line.sourceRecordIds) && letters(earlier.sourceRecordIds);
-      // A record the line before already cites as its own reason ("when my
-      // daughter was born, I left ...") is the same event told twice, never
-      // its effect: the later telling joins by time.
-      const toldBefore = (name: string) =>
-        line.sourceRecordIds.includes(name) &&
-        earlier.sourceRecordIds.includes(name);
-      const shared =
-        working || writing
-          ? []
-          : line.sourceRecordIds.flatMap((id) =>
-              [...namesOf(core, id)]
-                .filter((name) => theirs.has(name) && !toldBefore(name))
-                .flatMap((name) => [theirs.get(name)!, id]),
-            );
-      const echoed =
-        !writing &&
-        line.momentIds.some((id) =>
-          moments
-            .get(id)
-            ?.echoes.some((echo) => earlier.momentIds.includes(echo.earlierId)),
-        );
+      const told = new Set(recordsOf(earlier, earlier.momentIds));
+      // The joining words open the line, so it is the record the line opens
+      // on that must name the cause. A cause the line already cites is one it
+      // says itself ("when my daughter was born, I left ..."), never said
+      // twice.
+      const pair = recordsOf(line, line.momentIds.slice(zero, one))
+        .flatMap((effect) =>
+          (historyEvent(core as CoreState, effect)?.causeIds ?? [])
+            .filter(
+              (cause) =>
+                told.has(cause) && !line.sourceRecordIds.includes(cause),
+            )
+            .map((cause) => [cause, effect]),
+        )
+        .at(zero);
       const mood = moodOf(moments.get(line.momentIds[zero] ?? ""));
       const felt =
         mood !== zero &&
         mood === moodOf(moments.get(earlier.momentIds[zero] ?? ""));
-      line.link =
-        shared.length || echoed
-          ? {
-              by: "cause",
-              earlierId: earlier.id,
-              recordIds: shared.length
-                ? [...new Set(shared)]
-                : [
-                    ...new Set([
-                      ...earlier.sourceRecordIds.slice(zero, one),
-                      ...line.sourceRecordIds.slice(zero, one),
-                    ]),
-                  ],
-              days,
-            }
-          : {
-              by: felt ? "feeling" : "time",
-              earlierId: earlier.id,
-              recordIds: [
-                ...new Set([
-                  ...earlier.sourceRecordIds.slice(zero, one),
-                  ...line.sourceRecordIds.slice(zero, one),
-                ]),
-              ],
-              days,
-            };
+      line.link = {
+        by: pair ? "cause" : felt ? "feeling" : "time",
+        earlierId: earlier.id,
+        recordIds: pair ?? [
+          ...new Set([
+            ...earlier.sourceRecordIds.slice(zero, one),
+            ...line.sourceRecordIds.slice(zero, one),
+          ]),
+        ],
+        days,
+      };
     }
     before = line;
   }
