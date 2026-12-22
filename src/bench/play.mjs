@@ -560,6 +560,11 @@ const storyPhoto = (story) => story.picture?.url;
 function hideNewsToast() {
   hideToast($("news-surface"));
 }
+/** When the player moves time on, what the day opened with goes: the news and who they are. */
+function hideDaysNotes() {
+  hideNewsToast();
+  hideToast($("you-note"));
+}
 /**
  * The night's paper: the news engine's stories the player heard, newest
  * first, only those still news on its date (the archive keeps the rest).
@@ -589,6 +594,28 @@ function showNewsSurface(news) {
   };
   $("news-surface-close").onclick = hideNewsToast;
   showToast($("news-surface"));
+}
+/**
+ * Who the player is and where, for the first evening: their name, the first line their own
+ * card says of them (card.ts summaryOf) and the town they live in. It tells and asks nothing.
+ */
+async function showYouNote() {
+  const you = await api(
+    `/api/known?${new URLSearchParams({ id: me.id, other: me.id })}`,
+  );
+  const [line] = you.summary;
+  $("you-note-label").textContent = you.name;
+  $("you-note-line").textContent = line;
+  $("you-note-place").textContent = you.home;
+  // A line that already names the town isn't followed by it.
+  $("you-note-place").hidden = !you.home || line.includes(you.home);
+  $("you-note-open").onclick = () => {
+    hideToast($("you-note"));
+    void openSheet("who");
+  };
+  $("you-note-close").setAttribute("aria-label", controls.opening.closeYou);
+  $("you-note-close").onclick = () => hideToast($("you-note"));
+  showToast($("you-note"));
 }
 // Escape closes the top thing that is open and restores focus; only when nothing is open does it
 // open Options (owner, Sept 20: "Escape dismisses the top applicable transient context and
@@ -1765,14 +1792,14 @@ function atThePolls(scene) {
 for (const mode of ["day", "week"])
   $(mode).addEventListener("click", () => {
     // Living on puts the evening's paper away.
-    hideNewsToast();
+    hideDaysNotes();
     return act(`/api/advance?mode=${mode}`);
   });
 // Hour lets an hour go by where the player stands (the clock's own wait, /api/wait):
 // the people at a place are those there at that hour, so waiting is how a player
 // lets the shift change. A scene the director fires stops it there, as with Day.
 $("hour").addEventListener("click", () => {
-  hideNewsToast();
+  hideDaysNotes();
   return act("/api/wait?hours=1");
 });
 // Stories News held when it was last open: a dot on the rail's News icon until it is read.
@@ -6994,6 +7021,7 @@ async function openLife(life) {
   show("front", false);
   for (const id of ["rings", "card"]) show(id, true);
   $("game").classList.add("in-play");
+  await showYouNote();
   showNewsSurface(news);
 }
 

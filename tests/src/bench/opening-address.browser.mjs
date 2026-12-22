@@ -1,4 +1,4 @@
-/* global process, console, document, getComputedStyle, innerHeight, innerWidth, MutationObserver, URL, window */
+/* global process, console, document, getComputedStyle, innerHeight, innerWidth, MutationObserver, URL, URLSearchParams, window */
 // The opening (wire-opening-and-home, engine map line 1): a new life opens on
 // the President's address in the talk box, staged by the director as the
 // `address` scene at home, in the President's own recorded words, before the
@@ -109,6 +109,7 @@ try {
       const life = await (await played).json();
       return {
         ...life,
+        placeName: world.placeName,
         where: `Play as the mayor, ${world.placeName}, seed ${seed}`,
       };
     }
@@ -226,6 +227,73 @@ try {
       !(await page.locator("#talk").isVisible()) || (await line()) !== last,
       "Skip scene ended the address",
     );
+    // The first screen after it says who the player is and where (the CTO, Dec 22;
+    // Story's first play of the stretch, point 10: "Nothing says I'm the mayor").
+    // Read as a player reads it: whole, on the screen, at both sizes.
+    const note = page.locator("#you-note");
+    await note.waitFor({ state: "visible" }).catch(() => {
+      throw new Error(`${where}: nothing on the first screen says who I am`);
+    });
+    const told = (await note.innerText()).replace(/\s+/g, " ").trim();
+    const me = await (
+      await page.request.get(
+        `${base}/api/known?${new URLSearchParams({ id: life.personId, other: life.personId })}`,
+      )
+    ).json();
+    assert.ok(
+      told.toLowerCase().includes(me.name.toLowerCase()),
+      `${where}: "${told}" doesn't name ${me.name}`,
+    );
+    assert.ok(
+      told.includes(life.placeName),
+      `${where}: "${told}" doesn't say ${life.placeName}`,
+    );
+    if (enter === playAsMayor)
+      assert.match(told, /\bmayor\b/, `${where}: "${told}" never says mayor`);
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      if (shots)
+        await page.screenshot({
+          path: `${shots}/${enter === newGame ? "new-game" : "play-as"}-${width}x${height}-after.png`,
+        });
+      const over = await page.evaluate(() => {
+        const box = (node) => node.getBoundingClientRect();
+        const note = document.getElementById("you-note");
+        const own = box(note);
+        const wrong = [];
+        if (own.left < 0 || own.top < 0) wrong.push("off the window");
+        if (own.right > innerWidth || own.bottom > innerHeight)
+          wrong.push("off the window");
+        for (const node of note.querySelectorAll("span:not([data-close])"))
+          if (node.checkVisibility() && node.scrollWidth > node.clientWidth + 1)
+            if (getComputedStyle(node).display !== "inline")
+              wrong.push(`cut off: ${node.textContent}`);
+        for (const id of [
+          "filing-note",
+          "news-surface",
+          "here",
+          "rings",
+          "card",
+        ])
+          for (const node of [document.getElementById(id)]) {
+            if (!node?.checkVisibility()) continue;
+            const other = box(node);
+            if (
+              own.left < other.right &&
+              other.left < own.right &&
+              own.top < other.bottom &&
+              other.top < own.bottom
+            )
+              wrong.push(`over ${id}`);
+          }
+        return wrong;
+      });
+      assert.deepEqual(over, [], `${where} at ${width}x${height}: the note`);
+    }
+    // The Journal's note uses the same corner once days pass.
+    await page.locator("#hour").click();
+    await note.waitFor({ state: "hidden" });
+    console.log(`${where}: the first screen says "${told}"`);
     assert.deepEqual(errors, []);
     console.log(`${where}: ${parts} boxes at two sizes, pass`);
   };
