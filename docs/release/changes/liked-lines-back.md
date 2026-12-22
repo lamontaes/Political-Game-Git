@@ -2,7 +2,7 @@
 id: liked-lines-back
 impact: patch
 section: Fixed
-title: Five lines you liked are back
+title: More to hear about failed bills, trials and old friends
 ---
 
-Five lines you had graded good and that were deleted in November are said again: a friend's sorry about an ordinance that failed, a question about someone you both know, a spelling bee headline, and the words for an acquittal and a conviction.
+A friend can tell you they're sorry when your ordinance fails, and someone you've just met may ask about a person you both know. The local paper runs a headline on the spelling bee, and people have their own words for an acquittal and for a conviction.
