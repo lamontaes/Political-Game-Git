@@ -44,6 +44,8 @@ import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, Source } from "../types";
 import { giveLivingCost, spendLivingCost } from "../official-living";
 import payFacts from "../../../data/source/official-office-pay/facts.json" with { type: "json" };
+import { OFFICES_MODULE_ID, officeById, termById } from "../offices-reads";
+import { cabinetSeatTitle, congressTitle } from "../offices-state";
 import { outsideGovernment } from "../outside-governments";
 import { placeStateKey } from "../place-map";
 import { keepsWhy } from "../why-kept";
@@ -310,6 +312,32 @@ function countedUntilMet(api: CoreAPI, row: OfficialRow): boolean {
   return !keepsWhy(core, row.id);
 }
 
+/**
+ * The title of the office an official holds, as its own record spells it for
+ * that state: by their term, or for one named to a vacancy before a term is
+ * written, by the office of that kind. A member of Congress is called what
+ * their own state's or territory's member is (every House seat outside the
+ * town is one kind, a delegate's too), and a cabinet post what the law says.
+ */
+function officeTitleOf(api: CoreAPI, row: OfficialRow): string {
+  if (row.bodyKind === "us-senate" || row.bodyKind === "us-house")
+    return congressTitle(row.stateKey, row.bodyKind);
+  const term = row.termId ? termById(api, row.termId) : undefined;
+  const office = term
+    ? officeById(api, term.officeId)
+    : (
+        api
+          .moduleState(OFFICES_MODULE_ID)
+          .table("offices")
+          .query("byJurisdiction", [
+            isFederal(row) ? "US" : row.stateKey,
+          ]) as unknown as { kind: string; title: string }[]
+      ).find((held) => held.kind === row.officeKind);
+  const title = office?.title ?? cabinetSeatTitle(row.seatId);
+  if (title) return title;
+  throw new Error(`No office on record for ${row.id} in ${row.seatId}.`);
+}
+
 function seat(api: CoreAPI, row: OfficialRow): void {
   const person = api.state.people.get(row.id);
   if (!person?.alive || table(api, "pay").get(row.id)) return;
@@ -344,7 +372,7 @@ function seat(api: CoreAPI, row: OfficialRow): void {
       id: jobId,
       personId: row.id,
       organizationId: payerId,
-      title: row.officeKind,
+      title: officeTitleOf(api, row),
       wageDailyMinor: Math.round(salary.annualMinor / 365),
       hoursDaily: 0,
       source,

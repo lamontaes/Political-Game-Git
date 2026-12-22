@@ -32,7 +32,7 @@ import { sharedHoursBetween } from "../core2/closeness";
 import { lastContact, relationFacts } from "./relation-facts";
 import { seriousIllnessOf } from "../core2/modules/health";
 import { familyFactsOf, meetInTalk } from "../core2/modules/people";
-import { jobTitleByKind } from "../core2/person-work";
+import { jobPositionSaid } from "../core2/person-work";
 import { PERSON_MOVED_IN, historyOf, schoolsAttended } from "../core2/past";
 import {
   addDays,
@@ -531,9 +531,7 @@ function jobOf(core: Readonly<CoreState>, person: Readonly<PersonState>) {
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
   const org = job ? core.organizations.get(job.organizationId) : undefined;
   // The title as people say it of that kind of government ("town clerk").
-  return job && org
-    ? { job, org, title: jobTitleByKind(job.title, org.name) }
-    : null;
+  return job && org ? { job, org, title: jobPositionSaid(core, job) } : null;
 }
 
 /** A person's job and its employer as said, when the employer can be named. */
@@ -2818,7 +2816,7 @@ export function subjectsBetween(
     // What the new job is, from its record, for the listener who asks
     // ("What will you be doing there?"): a question is never left unanswered.
     const position = sayableTitle(startedJob.title)
-      ? withArticle(startedJob.title)
+      ? withArticle(jobPositionSaid(core, startedJob))
       : undefined;
     if (position)
       out.push({
@@ -6352,7 +6350,16 @@ function laterMentions(
   conversation: Conversation,
   from: number,
 ): void {
-  employerOnce(conversation, from, publicEmployerFor(core, conversation, from));
+  employerOnce(
+    conversation,
+    from,
+    publicEmployerFor(core, conversation, from),
+    [conversation.playerId, conversation.otherId].flatMap((id) => {
+      const person = core.people.get(id);
+      const job = person && jobOf(core, person);
+      return job ? [job.title] : [];
+    }),
+  );
   presidentOnce(core, conversation, from);
   questionOnce(conversation);
 }
@@ -6465,7 +6472,9 @@ function employerOnce(
   conversation: Conversation,
   from: number,
   /** A government as the talk now says it ("the township"), named once like a business. */
-  spoken: readonly string[] = [],
+  spoken: readonly string[],
+  /** The two people's job titles, which can hold a government's name ("the state auditor"). */
+  titles: readonly string[],
 ): void {
   const names = new Set([
     ...[conversation.topicFacts?.employer, conversation.last?.facts.employer]
@@ -6483,6 +6492,7 @@ function employerOnce(
       name,
       "worker",
       before,
+      titles,
     );
     lines.forEach((line, at) => (line.text = said.texts[at]!));
     for (const choice of [...conversation.choices, ...conversation.lies])
@@ -6491,6 +6501,7 @@ function employerOnce(
         name,
         "worker",
         said.named,
+        titles,
       ).texts[zero]!;
   }
 }

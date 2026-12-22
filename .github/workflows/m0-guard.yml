@@ -74,7 +74,7 @@ jobs:
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
       - name: Detector contract tests
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
-        run: node --import tsx --test tests/golden-path/runner.node-test.mjs scripts/core2-guard/compare.node-test.mjs scripts/core2-guard/paired.node-test.mjs
+        run: node --import tsx --test tests/golden-path/runner.node-test.mjs scripts/core2-guard/compare.node-test.mjs scripts/core2-guard/paired.node-test.mjs scripts/guards/no-doc-proof-images.node-test.mjs scripts/secrets/scan-tracked-secrets.test.mjs tests/src/bench/place-selection.test.mjs
       - name: Golden-path commands
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
         env:
