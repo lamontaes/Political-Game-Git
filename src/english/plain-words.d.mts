@@ -8,6 +8,8 @@ export declare function dateWords(
   },
 ): string;
 export declare function monthWords(iso: string): string;
+export declare function monthName(iso: string): string;
+export declare function capitalized(text: string): string;
 export declare function timeWords(minuteOfDay: number): string;
 export declare function moneyWords(
   minor: number,

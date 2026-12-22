@@ -20,7 +20,7 @@ checked:
 ---
 
 **What.** Every world opens with a Republican President in a second term, read from one data file, so no world can have had a century of the other party. The owner ruled that history is simulated from 1925 and day one is what it produced.
-Seen: every drawn world on main seats the President from data/research/offices/federal-executive-2026.json.
+Seen: every drawn world on main seats the President from data/research/offices/federal-executive-2026.json (removed).
 
 **Cause.** Found in code: src/core2/offices-state.ts line 449 sets the President's and Vice President's seat party from `federalExecutive`, and src/core2/modules/offices.ts `pastTerms` keeps "the federal executive's real record"; src/core2/past-elections.ts `buildPriorElections` sizes the race behind the term from the real 2024 result (`realResult`), and src/core2/officials-president.ts `worldMap` is the real 2024 map.
 

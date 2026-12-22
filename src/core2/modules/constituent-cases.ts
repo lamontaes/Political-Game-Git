@@ -32,7 +32,11 @@ import type {
 import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
 import { campaignParameter } from "../campaign-data";
-import { leanedYes } from "../trait-decisions";
+import {
+  decisionLean,
+  decisionTraitWeight,
+  leanedYes,
+} from "../trait-decisions";
 import { lawChain, lawInForce } from "./laws-reads";
 import { raiseOne } from "../wage-floor";
 import type { TermRow } from "./offices";
@@ -45,6 +49,12 @@ import { JOBS_MODULE_ID, recordReferral } from "./jobs";
 import { allCountedSeekers } from "../jobs-reads";
 import { referCustody, servingCustodyOf } from "./justice";
 import { residentsRuntime } from "../residents-reads";
+import {
+  openCountedEvictionCases,
+  openEvictionCaseOf,
+  type EvictionCaseRow,
+} from "../housing-reads";
+import { referRentNotice } from "../housing-writes";
 import { makeCase, SPEECH_MODULE_ID } from "./people";
 import problemQuestions from "../data/constituent-cases/problem-questions.json" with { type: "json" };
 import SCENE_ENDINGS from "../data/constituent-cases/scene-endings.json" with { type: "json" };
@@ -52,7 +62,10 @@ import SCENE_ENDINGS from "../data/constituent-cases/scene-endings.json" with { 
 export const CASES_MODULE_ID = "core2-constituent-cases-v1";
 
 export type Problem =
-  "looking-for-work" | "paid-under-minimum-wage" | "family-in-custody";
+  | "looking-for-work"
+  | "paid-under-minimum-wage"
+  | "family-in-custody"
+  | "rent-notice";
 
 const PROBLEM_QUESTIONS = (
   problemQuestions as unknown as {
@@ -241,6 +254,19 @@ export function problemOf(
         floorMinor: floor,
       },
     };
+  // A notice to pay or leave served on their household: what it asks
+  // against the cash the household holds presses on them.
+  const notice = openEvictionCaseOf(api, person.householdId);
+  if (notice) {
+    let cash = 0;
+    for (const id of state.households.get(person.householdId)?.memberIds ??
+      []) {
+      const member = state.people.get(id);
+      if (member?.alive) cash += Math.max(0, member.liquidMinor);
+    }
+    const pressed = rentNoticeProblem(notice, cash);
+    if (pressed) return pressed;
+  }
   if (
     jobs.length ||
     person.jobId ||
@@ -291,16 +317,43 @@ function officeHours(api: CoreAPI): void {
   bringCases(api);
 }
 
-/** Residents with a problem bring it to the official they know best among those it concerns. */
-export function bringCases(api: CoreAPI): void {
+/** A resident the office hours weigh: who they are, the problem their records show, how closely they follow politics, and the officials it concerns. */
+interface CaseToWeigh {
+  readonly seeker: CaseSeeker;
+  readonly problem: {
+    problem: Problem;
+    severity: number;
+    facts: Record<string, string | number>;
+  };
+  readonly engagement: number;
+  readonly officials: readonly TermRow[];
+}
+
+/** Why a resident is not weighing a case today. */
+type NotWeighed =
+  | "holds an office it would go to"
+  | "has a case open or brought lately"
+  | "has no problem their records show"
+  | "has no official to bring it to";
+
+/**
+ * Each resident of the town the office hours weigh, in the order they are
+ * weighed: full residents first, then the wider population (a counted
+ * resident with a rent notice, then one out of work). One with nothing to
+ * weigh comes with the reason. `bringCases` weighs them; dev mode reads the
+ * same list (`caseWeighingOf`), so the two never differ.
+ */
+function* casesToWeigh(
+  api: CoreAPI,
+): Generator<
+  | { readonly personId: string; readonly weigh: CaseToWeigh }
+  | { readonly personId: string; readonly not: NotWeighed }
+> {
   const local = localOfficials(api);
   const federal = federalOfficials(api);
   if (!local.length && !federal.length) return;
   const officials = [...local, ...federal];
   const town = lawChain(api).townPlaceId;
-  const effort = campaignParameter("caseEffort");
-  // How closely a resident follows politics makes reaching an official easier.
-  const engagementWeight = campaignParameter("caseEngagementWeight");
   const recent = (personId: string) =>
     (table(api).query("byPerson", [personId]) as unknown as CaseRow[]).some(
       (c) =>
@@ -311,10 +364,19 @@ export function bringCases(api: CoreAPI): void {
   for (const person of [...api.state.people.values()]
     .filter((p) => p.alive && p.placeId === town)
     .sort((a, b) => a.id.localeCompare(b.id))) {
-    if (officials.some((o) => o.personId === person.id)) continue;
-    if (recent(person.id)) continue;
+    if (officials.some((o) => o.personId === person.id)) {
+      yield { personId: person.id, not: "holds an office it would go to" };
+      continue;
+    }
+    if (recent(person.id)) {
+      yield { personId: person.id, not: "has a case open or brought lately" };
+      continue;
+    }
     const problem = problemOf(api, person);
-    if (!problem) continue;
+    if (!problem) {
+      yield { personId: person.id, not: "has no problem their records show" };
+      continue;
+    }
     // A wage complaint under the federal floor goes to the town's members of
     // Congress; every other problem goes to the officials nearest to home.
     // With no one to hear it there is nothing to weigh.
@@ -323,56 +385,129 @@ export function bringCases(api: CoreAPI): void {
       federal.length > 0 &&
       lawInForce(api, "minimum-wage").governing?.level === "federal";
     const pool = federalFloor ? federal : local;
-    if (!pool.length) continue;
-    if (
-      !leanedYes(
-        api.state,
-        person,
-        "constituent-cases.bring-case",
-        "bring",
-        "let-it-go",
-        problem.severity -
-          effort +
-          engagementWeight *
-            (engagementOf(api.state as CoreState, person) ?? 0),
-      )
-    )
+    if (!pool.length) {
+      yield { personId: person.id, not: "has no official to bring it to" };
       continue;
-    bringCase(api, person, problem, pool, town);
+    }
+    yield {
+      personId: person.id,
+      weigh: {
+        seeker: person,
+        problem,
+        engagement: engagementOf(api.state as CoreState, person) ?? 0,
+        officials: pool,
+      },
+    };
   }
   // The wider population brings problems from the same records: a counted
   // resident out of work, with the cushion their group's fund leaves them.
   // They stay counted (two-level population, owner, Oct 11): the case is kept
   // by their id and decided by the same rule, and they are filled in only
   // when the official who hears it is the player, or the player opens them.
-  if (local.length)
-    for (const seeker of countedOutOfWork(api, town)) {
-      if (recent(seeker.personId)) continue;
-      if (
-        !leanedYes(
-          api.state,
-          { id: seeker.personId, traits: seeker.traits },
-          "constituent-cases.bring-case",
-          "bring",
-          "let-it-go",
-          seeker.problem.severity -
-            effort +
-            engagementWeight * seeker.engagement,
-        )
-      )
-        continue;
-      bringCase(
-        api,
-        {
+  if (!local.length) return;
+  // The same order a full resident's problems are read in (`problemOf`):
+  // a rent notice before being out of work.
+  for (const seeker of [
+    ...countedWithRentNotice(api, town),
+    ...countedOutOfWork(api, town),
+  ]) {
+    if (recent(seeker.personId)) {
+      yield {
+        personId: seeker.personId,
+        not: "has a case open or brought lately",
+      };
+      continue;
+    }
+    yield {
+      personId: seeker.personId,
+      weigh: {
+        seeker: {
           id: seeker.personId,
           traits: seeker.traits,
           countedLean: seeker.lean,
         },
-        seeker.problem,
-        local,
-        town,
-      );
+        problem: seeker.problem,
+        engagement: seeker.engagement,
+        officials: local,
+      },
+    };
+  }
+}
+
+/** The case for bringing a problem before personality: its severity less the effort, plus how closely the resident follows politics. */
+function caseFor(weigh: CaseToWeigh): number {
+  return (
+    weigh.problem.severity -
+    campaignParameter("caseEffort") +
+    campaignParameter("caseEngagementWeight") * weigh.engagement
+  );
+}
+
+/** Residents with a problem bring it to the official they know best among those it concerns. */
+export function bringCases(api: CoreAPI): void {
+  const town = lawChain(api).townPlaceId;
+  for (const entry of casesToWeigh(api)) {
+    if (!("weigh" in entry)) continue;
+    const { seeker, problem, officials } = entry.weigh;
+    if (
+      !leanedYes(
+        api.state,
+        seeker,
+        "constituent-cases.bring-case",
+        "bring",
+        "let-it-go",
+        caseFor(entry.weigh),
+      )
+    )
+      continue;
+    bringCase(api, seeker, problem, officials, town);
+  }
+}
+
+/**
+ * Why a resident would or would not bring their problem to office hours
+ * today, read the way `bringCases` weighs it: the problem and its severity,
+ * the case for bringing it, their traits' lean, and the official they would
+ * go to; or, with nothing to weigh, the reason. For dev mode; it writes
+ * nothing (the lean is read without the record a weighing keeps).
+ */
+export function caseWeighingOf(
+  api: CoreAPI,
+  personId: string,
+):
+  | {
+      readonly problem: Problem;
+      readonly severity: number;
+      readonly caseFor: number;
+      readonly traitTerm: number;
+      readonly brings: boolean;
+      readonly officialId: string;
     }
+  | { readonly not: NotWeighed | "is not a resident the office hours weigh" } {
+  if (!api.state.modules.has(CASES_MODULE_ID))
+    return { not: "is not a resident the office hours weigh" };
+  for (const entry of casesToWeigh(api)) {
+    if (entry.personId !== personId) continue;
+    if (!("weigh" in entry)) return { not: entry.not };
+    const bare = caseFor(entry.weigh);
+    const traitTerm =
+      decisionLean(
+        api.state,
+        entry.weigh.seeker,
+        "constituent-cases.bring-case",
+        "bring",
+        "let-it-go",
+      ) * decisionTraitWeight(api.state, "constituent-cases.bring-case");
+    return {
+      problem: entry.weigh.problem.problem,
+      severity: entry.weigh.problem.severity,
+      caseFor: bare,
+      traitTerm,
+      brings: bare + traitTerm > api.parameter("zero"),
+      officialId: officialFor(api, personId, entry.weigh.officials).personId!,
+    };
+  }
+  return { not: "is not a resident the office hours weigh" };
 }
 
 /**
@@ -395,7 +530,7 @@ function countedOutOfWork(
   problem: {
     problem: Problem;
     severity: number;
-    facts: Record<string, number>;
+    facts: Record<string, string | number>;
   };
 }[] {
   const state = api.state as CoreState;
@@ -457,6 +592,112 @@ function countedOutOfWork(
   return out;
 }
 
+/**
+ * A rent notice as a problem: the share of what it asks that the
+ * household's cash cannot cover. A household that can pay it has no problem
+ * to bring.
+ */
+function rentNoticeProblem(
+  notice: EvictionCaseRow,
+  cashMinor: number,
+): {
+  problem: Problem;
+  severity: number;
+  facts: Record<string, string | number>;
+} | null {
+  const owed = Number(notice.owedAtNoticeMinor ?? 0);
+  const severity =
+    owed > 0 ? Math.max(0, Math.min(1, 1 - cashMinor / owed)) : 0;
+  return severity > 0
+    ? {
+        problem: "rent-notice",
+        severity,
+        facts: {
+          caseId: notice.id,
+          owedMinor: owed,
+          cureBy: String(notice.cureBy ?? ""),
+        },
+      }
+    : null;
+}
+
+/**
+ * Counted adults of the town whose household holds an open rent notice,
+ * each with the problem their records show: the notice against their
+ * household's share of the group's fund, the same measure a full household's
+ * own cash gives. Read from the open cases, never a scan of everyone.
+ */
+function countedWithRentNotice(
+  api: CoreAPI,
+  town: string,
+): ReturnType<typeof countedOutOfWork> {
+  const state = api.state as CoreState;
+  const rt = residentsRuntime(state);
+  if (!rt) return [];
+  const date = state.date;
+  const adultAge = api.parameter("votingAge");
+  const store = rt.store;
+  const out: ReturnType<typeof countedOutOfWork> = [];
+  for (const notice of openCountedEvictionCases(api)) {
+    const h = store.liveHousehold(notice.householdId);
+    if (!h || h.placeId !== town) continue;
+    let people = 0;
+    for (const index of store.groups[h.group]!.households)
+      people += store.countedCount(store.households[index]!);
+    const cash = people
+      ? (fundBalance(api, rt, h.group) / people) * store.countedCount(h)
+      : 0;
+    const problem = rentNoticeProblem(notice, Math.max(0, cash));
+    if (!problem) continue;
+    for (const m of store.countedMembers(h)) {
+      const personId = store.ids[m]!;
+      if (state.people.has(personId)) continue;
+      if (ageOn({ birthDate: store.born[m]! }, date) < adultAge) continue;
+      const facts = store.factsOf(m);
+      out.push({
+        personId,
+        traits: facts.traits,
+        lean: countedLean(api, facts),
+        engagement:
+          engagementOf(state, {
+            id: personId,
+            birthDate: store.born[m]!,
+            placeId: town,
+          }) ?? 0,
+        problem,
+      });
+    }
+  }
+  return out;
+}
+
+/** The official a resident takes a problem to: the one they know best; knowing none, the office with the fewest cases open, then the senior one. */
+function officialFor(
+  api: CoreAPI,
+  personId: string,
+  officials: readonly TermRow[],
+): TermRow {
+  const state = api.state as CoreState;
+  const level = new Map(
+    officials.map((t) => [
+      t.id,
+      closenessBetween(state, personId, t.personId!),
+    ]),
+  );
+  const open = new Map(
+    officials.map((t) => [t.id, openCasesOf(api, t.personId!)]),
+  );
+  return [...officials].sort(
+    (a, b) =>
+      level.get(b.id)! - level.get(a.id)! ||
+      open.get(a.id)! - open.get(b.id)! ||
+      (a.serviceStart ?? a.startDate).localeCompare(
+        b.serviceStart ?? b.startDate,
+      ) ||
+      a.id.localeCompare(b.id),
+  )[0]!;
+}
+
 /** A resident brings a problem to the official they know best: the case, their standing with them, their argument. */
 function bringCase(
   api: CoreAPI,
@@ -470,26 +711,9 @@ function bringCase(
   town: string,
 ): void {
   const state = api.state as CoreState;
-  // They go to the official they know best; knowing none, to the office
-  // with the fewest cases open, then the senior one.
-  const level = new Map(
-    officials.map((t) => [
-      t.id,
-      closenessBetween(state, person.id, t.personId!),
-    ]),
-  );
-  const open = new Map(
-    officials.map((t) => [t.id, openCasesOf(api, t.personId!)]),
-  );
-  const official = [...officials].sort(
-    (a, b) =>
-      level.get(b.id)! - level.get(a.id)! ||
-      open.get(a.id)! - open.get(b.id)! ||
-      (a.serviceStart ?? a.startDate).localeCompare(
-        b.serviceStart ?? b.startDate,
-      ) ||
-      a.id.localeCompare(b.id),
-  )[0]!;
+  const official = officialFor(api, person.id, officials);
+  // How well they know that official, read before any fill-in.
+  const standing = closenessBetween(state, person.id, official.personId!);
   // A counted resident whose case reaches an official the player holds or
   // deals with (`keepsWhy`: the player, their family, the people they know)
   // is someone the player can meet there, so filled in now, before the
@@ -504,7 +728,7 @@ function bringCase(
     officialId: official.personId!,
     problem: problem.problem,
     severity: problem.severity,
-    standing: level.get(official.id)!,
+    standing,
     facts: problem.facts,
     opened: api.state.date,
     respondBy: addDays(api.state.date, campaignParameter("caseResponseDays")),
@@ -716,6 +940,15 @@ function resolve(
       officialId: row.officialId,
     });
     outcome = "referred-to-custody-review";
+  } else if (decision === "help" && row.problem === "rent-notice") {
+    // The rent assistance engine reads the referral on its next payment day:
+    // the household is served first while its notice stays open.
+    outcome = referRentNotice(api, String(row.facts.caseId), {
+      caseId: row.id,
+      officialId: row.officialId,
+    })
+      ? "referred-to-rent-assistance"
+      : "referred-notice-closed";
   } else if (decision === "help") {
     // The jobs engine reads the referral when an employer chooses among
     // applicants.

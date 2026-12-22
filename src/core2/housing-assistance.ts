@@ -42,6 +42,7 @@ export function payRentAssistance(
   const today = makeIsoDate(c.date);
   const funded = new Set<string>();
   let renters: ReturnType<typeof tenants> | undefined;
+  let referred: ReadonlySet<string> | undefined;
   for (const gov of governments(api)) {
     const budget = budgetToday(api, gov);
     if (!budget) continue;
@@ -62,12 +63,17 @@ export function payRentAssistance(
       mechanicRow(api, housingLineMeasureId(gov.id))?.facts.lawId ?? budget.id,
     );
     renters ??= tenants(api);
+    referred ??= referredRenters(api);
+    // A household an official referred at office hours, with its notice still
+    // open, is served first; then the least income per member.
     const ranked = renters
       .filter((t) => t.memberIds.length > 0)
       .sort(
         (a, b) =>
+          Number(referred!.has(b.id)) - Number(referred!.has(a.id)) ||
           a.incomeMinor / a.memberIds.length -
-            b.incomeMinor / b.memberIds.length || a.id.localeCompare(b.id),
+            b.incomeMinor / b.memberIds.length ||
+          a.id.localeCompare(b.id),
       );
     for (const tenant of ranked) {
       if (slots <= 0) break;
@@ -139,6 +145,20 @@ export function payRentAssistance(
     if (!funded.has(row.targetId))
       lawNoLongerApplies(api, HOUSING_ASSISTANCE_KEY, row.targetId);
   payHousingVouchers(api, funded, townMedianPayMinor);
+}
+
+/** Households whose open eviction case an official referred at office hours (`referRentNotice`). */
+function referredRenters(api: CoreAPI): ReadonlySet<string> {
+  const out = new Set<string>();
+  for (const row of api
+    .moduleState("housing")
+    .table("cases")
+    .query("byOpen", [true]) as unknown as {
+    householdId: string;
+    referredBy?: string;
+  }[])
+    if (row.referredBy) out.add(row.householdId);
+  return out;
 }
 
 /** The federal question that makes a housing voucher an entitlement. */

@@ -5,7 +5,7 @@ area: world
 kind: bug
 priority: 2
 size: S
-status: open
+status: dropped
 standard: 2
 claimed-by:
 pr:
@@ -42,3 +42,5 @@ checked: fable 2026-11-10
 **Notes (re-run, 2026-11-11, main 79d23fa596).** `WEIGHT_RELEASE_KEY=1150000 WEIGHT_RELEASE_SEED=dc-closures-a npx vitest run tests/src/core2/counted-weight-release.test.ts` (Washington, D.C.): still red: "expected 4.482247597547775 to be less than or equal to 1.6780313630358783" (organization_62c301b7c927f6ee 55.4/12.4, organization_40122d8e46bcac2a 1354.3/334.6). `WEIGHT_RELEASE_KEY=2079000 WEIGHT_RELEASE_SEED=0930f1635339f81e` (Wichita, Kansas): the Washington case fails the same way, and the pinned case fails: "the sample world's weights: expected 1327.941996153882 to be 1". Fresh draw `GOLDEN_PATH_SEED=17d959027ccbe10f`: the Washington case fails the same way. Still red. Each run took 12 to 14 minutes.
 
 Nov 11 (cause finder for Fable B): traced on main d64255aa with a probe that logged the worst employers' heads and `salesStaff` over a played year at Census size, then proved by removing the `openingScale` division in a working copy. The Washington case passed, and the change was undone. A first guess, the per-record `unplacedWorkers` fix from world-census-scale-foundings-above-sample, did not turn this test green on its own, so the two causes are separate.
+
+Dec 10 (CTO): dropped. Its cause, openingScale in jobs.ts, is gone from main (git grep openingScale -- src finds nothing; Backlog's check, #10703 comment 7601656229).

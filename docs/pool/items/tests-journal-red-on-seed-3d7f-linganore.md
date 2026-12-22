@@ -5,7 +5,7 @@ area: words
 kind: bug
 priority: 2
 size: M
-status: open
+status: done
 standard: 2
 claimed-by:
 pr: #8798
@@ -52,3 +52,5 @@ Cause finder (Nov 11, 2026, for Fable B): reran all four seeds on main 556c4ae7;
 Claimed by next for opus-d23b (Claude Opus 5.5 in Claude Code (cloud session), tier top) (2026-11-11 10:29 UTC) on branch claude/pool-tests-journal-red-on-seed-3d7f-linganore.
 
 Released by next (2026-11-13): no push to claude/pool-tests-journal-red-on-seed-3d7f-linganore since 2026-11-11 10:45 UTC, more than twice its 3-hour time box. Continue on branch claude/pool-tests-journal-red-on-seed-3d7f-linganore and pull request #8798.
+
+Dec 10 (CTO): closed done. journal.test.ts passes 6 of 6 on main at all four of its seeds and two fresh draws (Backlog's check, #10703 comment 7601656229).

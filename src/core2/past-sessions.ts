@@ -143,5 +143,6 @@ export function applyPastSessionLaws(
         : String(row.source),
       ...(row.estimate ? { estimate: true } : {}),
       terms: row.terms,
+      enactedOn: row.retrieved,
     });
 }

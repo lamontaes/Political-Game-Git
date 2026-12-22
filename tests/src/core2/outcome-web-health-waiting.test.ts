@@ -1,9 +1,9 @@
 /**
  * The health links that wait, each with the one reason it cannot reach a
- * person's records yet (web-health-waiting-links-named). Each cites the
- * health engine's own stopgap in the unwired list, that stopgap names it, and
- * the reason holds in the code: no engine records the outcome, the link has
- * no size (or about zero), or its cause is not recorded on the person. The
+ * person's records yet (web-health-waiting-links-named). Each is on the
+ * unwired list under its outcome's own open row, the health engine's stopgap
+ * names it, and the reason holds in the code: no engine records the outcome,
+ * the link has no size (or about zero), or its cause is not recorded on the person. The
  * day an engine reads any of these outcomes, or an unsized link gets a size,
  * this test fails and says to wire the link.
  */
@@ -73,15 +73,20 @@ describe("health links that wait, and why", () => {
   for (const [stopgapId, keys] of Object.entries(WAITING))
     for (const key of keys)
       it(`${key} waits on ${stopgapId}`, () => {
-        // The unwired list files it under the health engine's own stopgap,
-        // and that open row names it.
-        expect(
-          rows.find((row) => row.link === key)?.stopgapId,
-          `${key} in unwired.json`,
-        ).toBe(stopgapId);
-        const row = (
-          stopgaps as { id: string; status?: string; whatItFakes?: string }[]
-        ).find((one) => one.id === stopgapId)!;
+        // The unwired list files it under its outcome's own open row, which the
+        // list's writer makes (scripts/outcome-web/write-unwired.ts) and which
+        // names the link; the health engine's stopgap keeps the reason.
+        const filed = rows.find((row) => row.link === key)?.stopgapId;
+        expect(filed, `${key} in unwired.json`).toBe(
+          `SG-WEB-unread-${link(key).to.replaceAll(".", "-")}`,
+        );
+        const rowOf = (id: string | undefined) =>
+          (
+            stopgaps as { id: string; status?: string; whatItFakes?: string }[]
+          ).find((one) => one.id === id)!;
+        expect(rowOf(filed).status, filed).toBe("open");
+        expect(rowOf(filed).whatItFakes, filed).toContain(key);
+        const row = rowOf(stopgapId);
         // Open, or dropped by the Nov 10 stand-in triage (the estimate stays).
         expect(["open", "resolved"], stopgapId).toContain(row.status);
         expect(row.whatItFakes, stopgapId).toContain(`(${key})`);

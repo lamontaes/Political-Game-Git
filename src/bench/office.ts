@@ -54,7 +54,7 @@ import {
 import { officeById, termsOfPerson } from "../core2/modules/offices";
 import { billOf as legislatureBillOf } from "../core2/modules/legislature";
 import { deskVetoReasons } from "../core2/modules/office-day";
-import type { CoreState } from "../core2/types";
+import type { CoreAPI, CoreState } from "../core2/types";
 import {
   billOf,
   bodyOf,
@@ -568,8 +568,19 @@ export function officeView(core: CoreState, personId: string) {
     acts: officeActsOf(api, personId)
       .slice()
       .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 20),
+      .slice(0, 20)
+      .map((act) =>
+        act.kind === "meet-department-head"
+          ? { ...act, withName: headName(core, act.recordId) }
+          : act,
+      ),
   };
+}
+
+/** A department head's name for a meeting row, or "" when the record holds no name for them (the row then says "a department head"). */
+function headName(core: CoreState, personId: string): string {
+  const name = personName(core, personId);
+  return name === personId ? "" : name;
 }
 
 /** The most candidates the office screen lists for the player's staff. Engineering value (a screen's page). */
@@ -759,6 +770,13 @@ export function colleagueDeal(
   return officeView(core, personId);
 }
 
+/** The title of the open cabinet post an entry is about; an entry whose post is filled is no duty (`waitingEntries`). */
+function openPostTitle(api: CoreAPI, governorId: string, post: string): string {
+  const open = statePostsToFill(api, governorId).find((p) => p.key === post);
+  if (!open) throw new Error(`The post ${post} on the desk is not open`);
+  return open.title;
+}
+
 /** What the governor's staff has brought for the player to decide today: executive orders. */
 export function ordersView(core: CoreState) {
   const api = coreAPI(core);
@@ -809,10 +827,7 @@ export function ordersView(core: CoreState) {
               entryId: entry.id,
               kind: "post" as const,
               order: entry.subject,
-              name:
-                statePostsToFill(api, person).find(
-                  (p) => p.key === entry.subject,
-                )?.title ?? null,
+              name: openPostTitle(api, person, entry.subject),
               revoke: false,
               // Only someone who may be asked now is offered; a no stands for
               // a while. Everyone the post could go to, best first.

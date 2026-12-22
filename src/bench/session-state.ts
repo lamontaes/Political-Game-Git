@@ -1,6 +1,7 @@
 // The play server's shared state and the few helpers the route files call, in the one module both handler.ts
 // and src/bench/routes/ import (a route file never imports handler.ts). Moved by scripts/screens/split-routes.mjs.
 import type { CoreState, PersonId } from "../core2/types";
+import { fullName } from "../english/said-as";
 import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";
 import { type Conversation, openConversation } from "../director/conversation";
@@ -150,7 +151,7 @@ export const talkView = (value: Conversation | undefined) =>
       ...line,
       speaker: (() => {
         const person = requireCore().people.get(line.speakerId);
-        return person && `${person.givenName} ${person.familyName}`;
+        return person && fullName(person);
       })(),
     })),
     choices: value.choices,
@@ -192,7 +193,7 @@ export function namesFor(value: unknown): Record<string, string> {
   }[]) {
     const person = current.people.get(targetId);
     const org = current.organizations.get(targetId);
-    if (person) out[targetId] = `${person.givenName} ${person.familyName}`;
+    if (person) out[targetId] = fullName(person);
     else if (org) out[targetId] = org.name;
     // The choice's own name, from OPUS-WORDS' mined bank where it has one.
     const named = choiceName(actionId, out[targetId]);

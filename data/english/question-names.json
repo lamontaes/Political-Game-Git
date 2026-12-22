@@ -1277,7 +1277,7 @@
       "todayMore": {
         "without": {
           "for": [
-            "The federal floor under pay has sat still for years while rent and groceries kept climbing.",
+            "The federal minimum wage has sat still for years while rent and groceries kept climbing.",
             "A full-time worker at the federal minimum still falls short of a living."
           ],
           "against": [
@@ -1288,11 +1288,11 @@
         "with": {
           "for": [
             "Full-time work at the federal minimum now pays more than it did.",
-            "The federal floor under pay has finally moved up."
+            "The federal minimum wage went up."
           ],
           "against": [
             "The federal minimum is higher now, and some small shops have stopped hiring.",
-            "A higher federal floor has cost some young people their first job."
+            "A higher federal minimum wage has cost some young people their first job."
           ]
         }
       },
