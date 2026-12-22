@@ -11,7 +11,6 @@ import {
   noteSceneHeard,
 } from "../../director/conversation";
 import { parameter } from "../../core2/parameters";
-import { makeIsoDate } from "../../core2/kernel/dates";
 import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
 import { chapterPicture } from "../journal-pictures";

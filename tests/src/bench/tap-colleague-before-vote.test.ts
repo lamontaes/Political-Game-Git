@@ -131,6 +131,13 @@ it(`a tap on a colleague before the vote opens the vote (seed ${seed})`, () => {
       expect(words.join(" "), where).toContain(vote.bill.number);
       // Nobody counted the votes, so nobody may say it is close.
       expect(words.join(" "), where).not.toContain("a vote or two");
+      // It is ten in the morning, not the evening before.
+      expect(words.join(" "), where).not.toContain("evening");
+      // Asked, and not answered yet: another tap still opens nothing but this.
+      expect(
+        tapOpens(core, director, player, colleague, office),
+        where,
+      ).not.toBe("talk");
       process.stdout.write(
         `TAP-COLLEAGUE (GOLDEN_PATH_SEED=${seed}) ${where}, ${core.date}, vote ${vote.floorDate}\n${words.join("\n")}\npassed over: ${passed.join("; ") || "none"}\n`,
       );

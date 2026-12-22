@@ -7,6 +7,7 @@ import { makeIsoDate } from "../core2/kernel/dates";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { Director, MeetingAt } from "../director/ledger";
+import { purposeScene } from "../director/purpose-scene";
 import { voteAnswerWorded } from "../director/vote-ask-facts";
 
 /** Where the player and the people around them are. */
@@ -36,6 +37,16 @@ const meetingAt = (at: Together): MeetingAt => ({
   minuteOfDay: at.minuteOfDay,
   settings: SETTINGS[at.where],
 });
+
+/** Whether the scene this record caused has been answered. */
+const playedOut = (director: Director, personId: PersonId, causeId: string) => {
+  const book = director.ledger.people.get(personId);
+  return !!book?.schedule.some(
+    (row) =>
+      book.momentsById.get(row.momentId)?.causeId === causeId &&
+      !!row.answered?.length,
+  );
+};
 
 /**
  * "scene": the reason they are together has its own scene, which plays.
@@ -80,6 +91,8 @@ export function tapOpens(
         ))
       ? "scene"
       : "none";
+  // Asked, and the scene of it has not been played: there is no other talk to have first.
+  if (vote && !playedOut(director, personId, vote.askId)) return "none";
   // The player's own aide, who is there for the office's work.
   if (servingStaffOf(api, personId).some((row) => row.personId === otherId))
     return "none";
@@ -100,5 +113,8 @@ export function openReason(
   const staged = askId
     ? director.stageOwnPress(core, personId, askId)
     : undefined;
-  return staged?.bindings.length ? staged.momentId : undefined;
+  return staged &&
+    purposeScene(core, director, personId, staged)?.kind === "composed"
+    ? staged.momentId
+    : undefined;
 }

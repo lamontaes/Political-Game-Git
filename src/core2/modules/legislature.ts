@@ -1110,7 +1110,7 @@ export function voteBetween(
   api: CoreAPI,
   personId: string,
   otherId: string,
-): (AskAhead & { readonly asked: boolean }) | null {
+): (AskAhead & { readonly askId: string; readonly asked: boolean }) | null {
   if (
     !api.state.modules.has(LEGISLATURE_MODULE_ID) ||
     !servingTermsOf(api, personId).length ||
@@ -1126,7 +1126,8 @@ export function voteBetween(
       if (!seated.has(personId) || !seated.has(otherId)) continue;
       const askedId = bill.sponsorId === personId ? otherId : personId;
       const ask = { bill, chamber, askedId, floorDate };
-      return { ...ask, asked: !!table(api, "voteAsks").get(askIdOf(ask)) };
+      const askId = askIdOf(ask);
+      return { ...ask, askId, asked: !!table(api, "voteAsks").get(askId) };
     }
   return null;
 }

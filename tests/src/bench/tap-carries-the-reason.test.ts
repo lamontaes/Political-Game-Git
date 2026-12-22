@@ -3,7 +3,6 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import type { CoreState } from "../../../src/core2/types";
 
 // A tap on someone opens the scene that is the reason you are there (Dec 21): after a morning at the
 // doors every resident who opened has their own door scene that same day, never small talk, and the
@@ -30,6 +29,32 @@ async function ask(
   return { status: reply.status, body: text ? JSON.parse(text) : null };
 }
 
+/** A new life in the place, running for the first office it may announce for; null where there is none. */
+async function announced(
+  place: { seed: string; key: string },
+  where: string,
+  passed: string[],
+): Promise<string | null> {
+  const made = await ask("POST", "/api/newlife", {
+    seed: place.seed,
+    placeKey: place.key,
+  });
+  if (made.status !== 200) {
+    passed.push(`${where}: ${JSON.stringify(made.body)}`);
+    return null;
+  }
+  const races = (await ask("GET", "/api/government/local-races")).body?.races;
+  const race = (races as Json[] | undefined)?.find((row) => row.mayAnnounce);
+  if (!race) {
+    passed.push(`${where}: no race to announce for`);
+    return null;
+  }
+  const reply = await ask("POST", "/api/announce", {
+    contestId: race.contestId,
+  });
+  return reply.body.filing.id as string;
+}
+
 it(`every door that opened has its own scene the day it was knocked (seed ${seed})`, async () => {
   setBookkeeping(false);
   try {
@@ -37,29 +62,9 @@ it(`every door that opened has its own scene the day it was knocked (seed ${seed
     for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
       const place = drawPlace(seed, `tap-door:${draw}`);
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
-      const made = await ask("POST", "/api/newlife", {
-        seed: place.seed,
-        placeKey: place.key,
-      });
-      if (made.status !== 200) {
-        passed.push(`${where}: ${JSON.stringify(made.body)}`);
-        continue;
-      }
-      const core = benchWorld().core! as CoreState;
-      const me = core.playerId!;
-      const races = (await ask("GET", "/api/government/local-races")).body
-        ?.races;
-      const race = (races as Json[] | undefined)?.find(
-        (row) => row.mayAnnounce,
-      );
-      if (!race) {
-        passed.push(`${where}: no race to announce for`);
-        continue;
-      }
-      const announced = await ask("POST", "/api/announce", {
-        contestId: race.contestId,
-      });
-      const filingId = announced.body.filing.id as string;
+      const filingId = await announced(place, where, passed);
+      if (!filingId) continue;
+      const me = benchWorld().core!.playerId!;
       const day = (
         await ask("POST", "/api/campaign/day", { filingId, kind: "canvass" })
       ).body;
@@ -111,6 +116,97 @@ it(`every door that opened has its own scene the day it was knocked (seed ${seed
       return;
     }
     expect.fail(`No drawn place had two more doors: ${passed.join("; ")}`);
+  } finally {
+    setBookkeeping(true);
+  }
+}, 900_000);
+
+it(`a donor on the phone talks about their gift, and people at your own event have no small talk (seed ${seed})`, async () => {
+  setBookkeeping(false);
+  try {
+    const passed: string[] = [];
+    for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
+      const place = drawPlace(seed, `tap-calls:${draw}`);
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const filingId = await announced(place, where, passed);
+      if (!filingId) continue;
+      const day = (
+        await ask("POST", "/api/campaign/day", {
+          filingId,
+          kind: "raise-money",
+        })
+      ).body;
+      const gave = (day.calls as Json[]).filter((call) => call.givenMinor > 0);
+      if (!gave.length) {
+        passed.push(`${where}: no one called gave`);
+        continue;
+      }
+      const people = (day.scene?.people ?? []) as Json[];
+      const donors = people.filter((row) => row.talkable !== false);
+      expect(donors.length, `${where}: a donor to talk to`).toBeGreaterThan(0);
+      const said: string[] = [];
+      for (const donor of donors) {
+        expect(
+          gave.map((call) => call.personId),
+          where,
+        ).toContain(donor.personId);
+        const opened = (
+          await ask("POST", "/api/talk/open", { otherId: donor.personId })
+        ).body;
+        expect(opened?.sceneMomentId, `${where}: ${donor.name}`).toBeTruthy();
+        const story = (
+          await ask("GET", "/api/story", { momentId: opened.sceneMomentId })
+        ).body;
+        expect(story.talk.askerId, where).toBe(donor.personId);
+        expect(String(story.talk.typeKey), where).toContain("donor-ask");
+        said.push(
+          `${donor.name}: ${story.narration.map((l: Json) => l.text).join(" ")} / ${story.talk.opening.map((l: Json) => l.text).join(" / ")} / ${story.talk.tree.lines.map((l: Json) => l.text).join(" ")}`,
+        );
+      }
+      process.stdout.write(
+        `TAP-CALLS (GOLDEN_PATH_SEED=${seed}) ${where}\n${said.join("\n")}\npassed over: ${passed.join("; ") || "none"}\n`,
+      );
+      return;
+    }
+    expect.fail(`No drawn place had a donor: ${passed.join("; ")}`);
+  } finally {
+    setBookkeeping(true);
+  }
+}, 900_000);
+
+it(`people met at your own event open no talk about nothing (seed ${seed})`, async () => {
+  setBookkeeping(false);
+  try {
+    const passed: string[] = [];
+    for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
+      const place = drawPlace(seed, `tap-event:${draw}`);
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const filingId = await announced(place, where, passed);
+      if (!filingId) continue;
+      const event = (
+        await ask("POST", "/api/campaign/day", { filingId, kind: "event" })
+      ).body;
+      const quiet = ((event?.scene?.people ?? []) as Json[]).filter(
+        (row) => row.reason === "reached",
+      );
+      if (!quiet.length) {
+        passed.push(`${where}: nobody met at the event`);
+        continue;
+      }
+      for (const row of quiet) {
+        expect(row.talkable, `${where}: ${row.name}`).toBe(false);
+        const opened = await ask("POST", "/api/talk/open", {
+          otherId: row.personId,
+        });
+        expect(opened.status, `${where}: ${row.name}`).toBe(200);
+        expect(opened.body, `${where}: ${row.name}`).toBeNull();
+      }
+      process.stdout.write(
+        `TAP-EVENT (GOLDEN_PATH_SEED=${seed}) ${where}: ${quiet.map((row) => row.name).join(", ")} open nothing\npassed over: ${passed.join("; ") || "none"}\n`,
+      );
+      return;
+    }
+    expect.fail(`Nobody came in any drawn place: ${passed.join("; ")}`);
   } finally {
     setBookkeeping(true);
   }

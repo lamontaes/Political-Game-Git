@@ -450,6 +450,7 @@
           "move": "narrate",
           "role": "narrator",
           "purpose": "ask-vote",
+          "onlyWhen": ["evening"],
           "requiresFacts": ["vote-tomorrow"],
           "key": "vote-sought",
           "excludesFacts": ["asked-before"]
