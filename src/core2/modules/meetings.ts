@@ -21,6 +21,7 @@
  *   and a debate no one sat for is held on the eve of the election
  *   (`debateEve`).
  */
+import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 import rows from "../data/meetings/parameters.json" with { type: "json" };
 import { coreAPI, registerModule } from "../state";
 import { addDays, ageInYears, makeIsoDate } from "../kernel/dates";
@@ -67,13 +68,11 @@ import {
   type BillRow,
 } from "./legislature";
 import {
-  ACCEPTING_MOVES,
   candidateAnswers,
   followersOf,
   interviewQuestions,
   outletsHere,
   platformAnswers,
-  REFUSING_MOVES,
   type InterviewAnswer,
 } from "./press";
 import { closenessBetween } from "../closeness";
@@ -160,7 +159,9 @@ const MEETINGS_MODULE: CoreModule = {
   onCalendarWork: (api, work) =>
     work.kind === DEBATE_EVE_WORK
       ? debateEve(api, work)
-      : debateWeek(api, work),
+      : work.kind === NO_STANDS_WORK
+        ? turnDownDebate(api, work.sourceRecordIds[0] ?? "")
+        : debateWeek(api, work),
   // The player answers a debate's invitation in the scene it stages.
   eventKinds: ["scene.reply"],
   onEvent: (api, event) => answerDebateInvitation(api, event),
@@ -1428,10 +1429,23 @@ function answerDebateInvitation(
   const candidateId = String(cause.facts?.invitedId ?? "");
   if (row?.status !== "invited" || !event.personIds.includes(candidateId))
     return;
-  const move = String(facts.move);
-  if (ACCEPTING_MOVES.has(move))
-    debateAccepted(api, row, cause, candidateId, event.id);
-  else if (REFUSING_MOVES.has(move)) holdDebate(api, row, []);
+  answerByReply(api, MEETINGS_MODULE_ID, event, cause.id, {
+    yes: () => debateAccepted(api, row, cause, candidateId, event.id),
+    no: () => turnDownDebate(api, cause.id),
+  });
+}
+
+/** The no to a debate stands, unless it was already accepted or held: it goes on without them. */
+function turnDownDebate(api: CoreAPI, invitationId: string): void {
+  const cause = api.state.durableLog.get(invitationId);
+  const row = table(api, "debates").get(
+    String(cause?.facts?.debateId ?? ""),
+  ) as unknown as DebateRow | undefined;
+  if (
+    row?.status === "invited" &&
+    !api.state.durableLog.has(`${DEBATE_ACCEPTED_EVENT}:${row.id}`)
+  )
+    holdDebate(api, row, []);
 }
 
 /**

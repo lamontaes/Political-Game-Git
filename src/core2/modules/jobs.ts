@@ -9,6 +9,7 @@
  * its best-placed applicant, and the applicant accepts or declines. Every
  * job change is a record with its reason and, for a layoff, who decided it.
  */
+import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 import type { ModuleTable } from "../module-state";
 import { addDays, daysBetweenText, makeIsoDate } from "../kernel/dates";
 import { SeededRng } from "../kernel/rng";
@@ -4745,10 +4746,6 @@ function roleTemplate(
 
 /** The kind of an employer's offer of a job to the person the player controls. */
 export const JOB_OFFERED_EVENT = "job-offered";
-/** The replies in an offer's scene that take the job (the same moves an invitation's scene reads). */
-const ACCEPTING_REPLIES: ReadonlySet<string> = new Set(["agree", "relent"]);
-/** The replies in an offer's scene that turn it down. */
-const REFUSING_REPLIES: ReadonlySet<string> = new Set(["decline"]);
 
 /**
  * Who makes an offer at an employer: the full person, other than the
@@ -4993,10 +4990,11 @@ function answerOffer(api: CoreAPI, event: Readonly<CoreEventInput>): void {
   if (offer?.kind !== JOB_OFFERED_EVENT) return;
   const invitedId = String(offer.facts?.invitedId ?? "");
   if (!event.personIds.includes(invitedId)) return;
-  const move = String(facts.move);
   const offerId = String(offer.facts?.offerId ?? "");
-  if (ACCEPTING_REPLIES.has(move)) acceptJobOffer(api, offerId);
-  else if (REFUSING_REPLIES.has(move)) declineJobOffer(api, offerId);
+  answerByReply(api, JOBS_MODULE_ID, event, offer.id, {
+    yes: () => acceptJobOffer(api, offerId),
+    no: () => declineJobOffer(api, offerId),
+  });
 }
 
 /** Closes an offer: its position free for others again. */
@@ -5805,7 +5803,12 @@ export const JOBS_MODULE: CoreModule = {
     }
   },
   onCalendarWork(api, work) {
-    if (work.kind === "jobs-end") {
+    if (work.kind === NO_STANDS_WORK) {
+      const offer = core(api).durableLog.get(
+        (work.sourceRecordIds[0] ?? "") as never,
+      );
+      declineJobOffer(api, String(offer?.facts?.offerId ?? ""));
+    } else if (work.kind === "jobs-end") {
       const job = core(api).jobs.get(work.sourceRecordIds[0] ?? "");
       if (job && job.endsAt === undefined)
         api.endJob(job.id, work.sourceRecordIds[1] ?? work.key);
