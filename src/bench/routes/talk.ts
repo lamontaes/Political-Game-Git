@@ -76,7 +76,7 @@ export const talkRoutes: readonly Route[] = [
         openingDay ? minuteOfDay : undefined,
       );
       // The scene that is the reason the two of them are together (a door the
-      // player knocked, a colleague before a vote, a mentor who waited to see
+      // player knocked, a donor on the phone, a mentor who waited to see
       // them) plays now, in place of the talk; a reason with no scene here
       // opens nothing. A talk a scene opens about its own moment is that
       // scene's, never another's.

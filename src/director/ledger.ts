@@ -408,14 +408,14 @@ export function createDirector(
   const pending = new Map<PersonId, Pending>();
   /** Today's interrupting moments, registered as player stops once the day's measuring ends. */
   const interrupts: { moment: Moment; entry: ScheduleEntry }[] = [];
+  /** The gifts just taken on the phone (`stageCalls`), by record: each has its scene, however little the gift moves the player. */
+  let calls: ReadonlySet<string> = new Set();
   /**
    * Each watched person's scenes that wait for them (outcome
    * `scene-waiting`), by moment id in the order they were staged: the one
    * list `registerWaiting` and `waitingScenes` read, so nothing scans a
    * schedule. Rebuilt from the schedules on `restore`.
    */
-  /** The gifts just taken on the phone (`stageCalls`), by record: each has its scene, however little the gift moves the player. */
-  let calls: ReadonlySet<string> = new Set();
   /** Each watched person's moments waiting on today's board, as they were weighed. */
   const onBoard = new Map<PersonId, ScheduleEntry[]>();
   const onTheBoard = (personId: PersonId) => {

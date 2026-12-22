@@ -79,7 +79,7 @@ function callsTown(draw: number): DrawnPlace {
 const HANDED_OVER = ":handed-over";
 
 /** People the player knows each hand over $15 today, away from the phone (as at a supporter's house party). */
-function giftsHandedOver(filingId: string): void {
+function giftsHandedOver(filingId: string): readonly string[] {
   const core = benchWorld().core!;
   const me = core.playerId!;
   const api = coreAPI(core);
@@ -87,6 +87,25 @@ function giftsHandedOver(filingId: string): void {
     .moduleState("core2-elections-v1")
     .table("filings")
     .get(filingId) as unknown as { contestId: string };
+  const { officeId } = api
+    .moduleState("core2-elections-v1")
+    .table("contests")
+    .get(contestId) as unknown as { officeId: string };
+  // The bill they want to talk about, as a real gift's record names it.
+  const bill = (
+    api
+      .moduleState("core2-legislature-v1")
+      .table("bills")
+      .rows() as unknown as {
+      id: string;
+      number?: string;
+      status: string;
+      bodyOfficeId: string;
+    }[]
+  ).find(
+    (row) =>
+      row.bodyOfficeId === officeId && row.status === "drafted" && row.number,
+  );
   const givers = [...core.people.get(me)!.knownIds]
     .filter((id) => id !== me && core.people.get(id)?.alive)
     .slice(0, GUESTS);
@@ -112,8 +131,10 @@ function giftsHandedOver(filingId: string): void {
         totalMinor: "1500",
         raisedMinor: "1500",
         share: "1",
+        ...(bill ? { billId: bill.id, number: bill.number! } : {}),
       },
     } as never);
+  return givers;
 }
 
 it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
@@ -127,11 +148,12 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
       if (!filingId) continue;
       // Calls are made day after day until someone gives and wants something back.
       let gave: Json[] = [];
+      let guests: readonly string[] = [];
       let donors: Json[] = [];
       const tried = new Set<string>();
       for (let days = 0; days < CALL_DAYS && !donors.length; days += 1) {
         if (days) await ask("POST", "/api/advance", { mode: "day" });
-        giftsHandedOver(filingId);
+        guests = giftsHandedOver(filingId);
         const day = (
           await ask("POST", "/api/campaign/day", {
             filingId,
@@ -153,6 +175,16 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
         continue;
       }
       const said: string[] = [];
+      // Someone who handed over a gift and was not called has nothing to say on the phone.
+      const called = gave.map((call) => call.personId);
+      for (const id of guests.filter((guest) => !called.includes(guest))) {
+        const tapped = (await ask("POST", "/api/talk/open", { otherId: id }))
+          .body;
+        expect(
+          tapped?.sceneMomentId,
+          `${where}: ${id} handed a gift over and was not called`,
+        ).toBeFalsy();
+      }
       const standing = (
         await ask("GET", "/api/scene", { id: benchWorld().core!.playerId! })
       ).body;
@@ -170,6 +202,16 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
           await ask("GET", "/api/story", { momentId: opened.sceneMomentId })
         ).body;
         expect(story.talk.askerId, where).toBe(donor.personId);
+        // The scene is about the gift that call brought in, not the one they handed over that day.
+        const { core, director } = benchWorld();
+        const cause = director!.ledger.people
+          .get(core!.playerId!)!
+          .momentsById.get(opened.sceneMomentId)!.causeId;
+        expect(cause, `${where}: ${donor.name}`).not.toContain(HANDED_OVER);
+        expect(
+          core!.durableLog.get(cause as never)?.facts?.donorId,
+          `${where}: ${cause}`,
+        ).toBe(donor.personId);
         // The room the player is standing in stays.
         expect([story.place, story.backdrop.file], where).toEqual(room);
         expect(String(story.talk.typeKey), where).toContain("donor-ask");
@@ -181,21 +223,6 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
           `${donor.name}: ${story.narration.map((l: Json) => l.text).join(" ")} / ${story.talk.opening.map((l: Json) => l.text).join(" / ")} / ${story.talk.tree.lines.map((l: Json) => l.text).join(" ")}`,
         );
       }
-      // Every scene on the phone is about the gift that call brought in, never one handed over that day.
-      const { core, director } = benchWorld();
-      const book = director!.ledger.people.get(core!.playerId!)!;
-      const phoned = book.schedule.flatMap((entry) =>
-        entry.bindings.some(
-          (row) => row.typeKey === "donor-ask" && row.setting.kind === "phone",
-        )
-          ? [book.momentsById.get(entry.momentId)!.causeId]
-          : [],
-      );
-      expect(phoned.length, where).toBeGreaterThan(0);
-      expect(
-        phoned.filter((id) => id.endsWith(HANDED_OVER)),
-        `${where}: gifts no call brought in, talked about on the phone`,
-      ).toEqual([]);
       process.stdout.write(
         `TAP-CALLS (GOLDEN_PATH_SEED=${seed}) ${where}\n${said.join("\n")}\npassed over: ${passed.join("; ") || "none"}\n`,
       );
