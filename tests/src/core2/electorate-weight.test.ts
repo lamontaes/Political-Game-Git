@@ -97,7 +97,12 @@ function sameTownAtTwoSizes(seed: string) {
     const onlyIn = (a: typeof base, b: typeof base) =>
       [...a.people.keys()].filter((id) => !b.people.has(id));
     const differ = [...onlyIn(scaled, base), ...onlyIn(base, scaled)];
-    if (!differ.length) return { base, scaled, where };
+    if (!differ.length) {
+      process.stdout.write(
+        `weighed: ${where}; passed over: ${passedOver.join("; ") || "none"}\n`,
+      );
+      return { base, scaled, where };
+    }
     passedOver.push(`${where}: ${differ.length} people named in one only`);
   }
   throw new Error(
