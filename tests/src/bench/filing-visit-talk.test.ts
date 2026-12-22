@@ -150,6 +150,22 @@ it(`a first visit asks for the papers, the player says only what they chose, and
         greeting.toLowerCase().includes(spokenOffice(filedWith).toLowerCase()),
       `${where}: ${greeting}`,
     ).toBe(true);
+    // The clerk says "Morning." only in the morning (the CTO, Dec 22, 2026):
+    // the same counter in the afternoon, asked by many residents, since each
+    // is greeted in their own words.
+    let greeted = 0;
+    for (const person of grown.slice(0, 80)) {
+      core.playerId = person.id as PersonId;
+      try {
+        const later = openBenchFilingVisit(core, person.id, filedWith, 15 * 60);
+        greeted += 1;
+        expect(later.visit.lines[0]!.text, where).not.toMatch(/morning/i);
+      } catch (error) {
+        if (!(error instanceof NothingAtCounter)) throw error;
+      }
+    }
+    core.playerId = me;
+    expect(greeted, where).toBeGreaterThan(20);
     // The first visit: no folder of forms, no petition yet.
     const intro = state.intro.map((line) => line.text).join(" ");
     process.stdout.write(`${where} ${filedWith} first visit: ${intro}\n`);

@@ -36,6 +36,19 @@ export function sceneMinute(
   return now?.date === core.date ? now.minuteOfDay : undefined;
 }
 
+/** The marks of an hour as facts a line can be held to, each citing the record the scene stands on. */
+export function hourFacts(
+  minute: number,
+  sourceRecordId: string,
+): Record<string, { text: string; sourceRecordIds: readonly string[] }> {
+  return Object.fromEntries(
+    dayParts(minute).map((mark) => [
+      mark,
+      { text: "yes", sourceRecordIds: [sourceRecordId] },
+    ]),
+  );
+}
+
 /**
  * The facts every home-alone arrival line reads, from every caller (the
  * opening's landing and a later scene at home): the day as it is said after

@@ -58,7 +58,7 @@ import { addDays, daysBetweenText, makeIsoDate } from "../core2/kernel/dates";
 import { dayAhead, inNextMonth } from "../english/day-words";
 import { P, parameter } from "../core2/parameters";
 import { ENCOUNTERS, meetAtMeeting } from "../core2/modules/people";
-import { dayParts, sceneMinute } from "./day-part";
+import { hourFacts, sceneMinute } from "./day-part";
 import {
   corePlaceByJurisdictionId,
   coreStateKeyOfJurisdictionId,
@@ -1347,7 +1347,7 @@ function composeBinding(
     };
     if (said.favor === "contract")
       facts.contract = {
-        text: contractSaid(said.contractLine ?? ""),
+        text: contractSaid(said.contractLine),
         sourceRecordIds: [moment.causeId, said.contractId ?? moment.causeId],
       };
     const wanted = said.favor === "vote" ? facts.bill : facts.contract;
@@ -1389,10 +1389,10 @@ function composeBinding(
     const runsOn = said.runsOn ? dayAhead(said.runsOn, core.date) : null;
     if (runsOn)
       facts["runs-on"] = { text: runsOn, sourceRecordIds: [moment.causeId] };
-    if (exposed.contractLine)
+    if (exposed.contractId)
       facts.contract = {
         text: contractSaid(exposed.contractLine),
-        sourceRecordIds: [...cited, exposed.contractId ?? exposed.recordId],
+        sourceRecordIds: [...cited, exposed.contractId],
       };
     if (exposed.found === "bribe") {
       const wanted = facts.bill ?? facts.contract;
@@ -2382,12 +2382,15 @@ function composeBinding(
   // The scene's narration opens at the same hour (scene.ts): the player's
   // clock, else the hour of the stop, else the start of the player's day, so
   // a line that fits only the evening never plays under "First thing on...".
-  for (const mark of dayParts(
-    sceneMinute(core, personId) ??
-      options.stopMinute ??
-      core.data.parameters.playerDayStartMinute!.value,
-  ))
-    facts[mark] = { text: "yes", sourceRecordIds: [moment.causeId] };
+  Object.assign(
+    facts,
+    hourFacts(
+      sceneMinute(core, personId) ??
+        options.stopMinute ??
+        core.data.parameters.playerDayStartMinute!.value,
+      moment.causeId,
+    ),
+  );
 
   const wording = options.includeHeld ? { includeHeld: true } : {};
   // A door on the player's own canvass: where the knock left the resident,

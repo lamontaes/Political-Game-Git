@@ -1,0 +1,8 @@
+---
+id: lines-that-fit
+impact: patch
+section: Fixed
+title: Clerks know the hour, and contracts and job offers are named
+---
+
+The filing clerk no longer says "Morning." in the afternoon. A contractor's offer names what the contract is for, such as police supply or fire department work, where it used to say only "the contract". Someone offering you a job answers the question you asked.

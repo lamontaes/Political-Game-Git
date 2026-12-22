@@ -2389,15 +2389,14 @@
     },
     "job-offer": {
       "state": "request",
-      "replies": ["ask", "agree", "decline", "offer"],
+      "replies": ["ask", "agree", "decline"],
       "follow": {
         "ask": ["answer"],
         "agree": ["thank"],
-        "decline": ["press", "accept"],
-        "offer": ["accept"]
+        "decline": ["press", "accept"]
       },
       "again": {
-        "answer": ["agree", "decline", "offer"],
+        "answer": ["agree", "decline"],
         "press": ["agree", "decline"]
       },
       "endings": [

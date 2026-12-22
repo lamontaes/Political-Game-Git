@@ -492,7 +492,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: pick.row.id,
         officialId: me,
         stakeMinor: pick.stake,
-        subjectId: `contract:arc-variant-${index}`,
+        subjectId: `contract:arc-variant-${index}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (record?.pending) crimes.push({ id: record.id, offerer: pick.row.id });
@@ -549,7 +549,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: offerer.id,
         officialId: me,
         stakeMinor: 3_000_000,
-        subjectId: `contract:first-${offerer.id}`,
+        subjectId: `contract:first-${offerer.id}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (!first?.pending) continue;
@@ -587,7 +587,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: offerer.id,
         officialId: me,
         stakeMinor: 3_000_000,
-        subjectId: `contract:second-${offerer.id}`,
+        subjectId: `contract:second-${offerer.id}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (!second?.pending) {
@@ -641,7 +641,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: offerer.id,
         officialId: me,
         stakeMinor: 600_000_000,
-        subjectId: `contract:pressed-${offerer.id}`,
+        subjectId: `contract:pressed-${offerer.id}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (!offer?.pending) continue;
