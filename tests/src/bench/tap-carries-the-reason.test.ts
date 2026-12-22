@@ -76,6 +76,25 @@ function callsTown(draw: number): DrawnPlace {
   });
 }
 
+/**
+ * Everybody the player knows has spent a work week with them. A first-time
+ * candidate nobody knows well can call for days and get nothing; each person
+ * still gives by their own reasons and from their own money.
+ */
+function friends(): void {
+  const core = benchWorld().core!;
+  const me = core.playerId!;
+  const api = coreAPI(core);
+  for (const id of [...core.people.get(me)!.knownIds])
+    if (id !== me && core.people.get(id)?.alive)
+      api.meet(id, me, {
+        placeId: core.people.get(id)!.householdId,
+        sourceId: `test:${id}`,
+        cause: "neighbors",
+        hours: 40,
+      });
+}
+
 const HANDED_OVER = ":handed-over";
 
 /** People the player knows each hand over $15 today, away from the phone (as at a supporter's house party). */
@@ -146,6 +165,7 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const filingId = await announced(place, where, passed);
       if (!filingId) continue;
+      friends();
       // Calls are made day after day until someone gives and wants something back.
       let gave: Json[] = [];
       let guests: readonly string[] = [];
