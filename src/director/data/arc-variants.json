@@ -1,6 +1,6 @@
 {
   "schema": "director-arc-variants/1",
-  "note": "One kind of scene, several arcs (owner, Nov 8, 9:50 voice note: 'they've gotta have like a variance. So even though there's only 5 in corruption scenes right now, you could get, I'm just making a number up, 30 different scenes within there'). A family is a purpose in purpose-arcs.json; its variants are the arcs it can play. src/director/arc-variant.ts scores each variant from the records, as an address's kind is scored (address-kinds.json): a variant's score is its base plus each term's weight times a read between 0 and 1 (`low` reads one minus the read), never below nothing, times one plus the asker's pull toward it (the mean of the personality facets listed). The highest score plays and a tie goes to the name first in the alphabet; no roll, no threshold. A read looks at the records in one of six ways: a number kept on a module's row that the cause record names (`record`), a number the cause record itself carries (`fact`), how close the two people are (`closeness`), how many earlier records of some kinds name both people, optionally only those whose facts match (`history`), the asker's money pressure (`strain`), or where the scene is set (`setting`). A variant holds the arc (state, replies, follow, again, endings: moves only, no sentence) and the purpose id its bank pieces are written under; the family's own pieces serve where it has none of its own. Ending ids the engines read downstream (took-it, put-off, left-there, said-you-would-report) keep their meaning in every variant; a variant's other endings are refusals to the engine. Every weight is TUNABLE and registered as SG-STORY-arc-variant-weights.",
+  "note": "One kind of scene, several arcs (owner, Nov 8, 9:50 voice note: 'they've gotta have like a variance. So even though there's only 5 in corruption scenes right now, you could get, I'm just making a number up, 30 different scenes within there'). A family is a purpose in purpose-arcs.json; its variants are the arcs it can play. src/director/arc-variant.ts scores each variant from the records, as an address's kind is scored (address-kinds.json): a variant's score is its base plus each term's weight times a read between 0 and 1 (`low` reads one minus the read), never below nothing, times one plus the asker's pull toward it (the mean of the personality facets listed). The highest score plays and a tie goes to the name first in the alphabet; no roll, no threshold. A read looks at the records in one of six ways: a number kept on a module's row that the cause record names (`record`), a number the cause record itself carries (`fact`), how close the two people are (`closeness`), how many earlier records of some kinds name both people, optionally only those whose facts match (`history`), the asker's money pressure (`strain`), or where the scene is set (`setting`). A variant holds the arc (state, replies, follow, again, endings: moves only, no sentence) and the purpose id its bank pieces are written under; the family's own pieces serve where it has none of its own. Ending ids the engines read downstream (took-it, put-off, left-there, said-you-would-report) keep their meaning in every variant; a variant's other endings are refusals to the engine. Every weight is TUNABLE and registered as SG-STORY-arc-variant-weights. A variant whose own opening needs something of the scene itself (the player's vote, a relative, an earlier no) names it in `onlyFor` or `forCause` as `has-<fact>`, \"yes\" or \"no\" (purpose-scene.ts sceneFactsNamed), and is closed where the scene does not hold it.",
   "reads": {
     "tie": {
       "kind": "record",
@@ -1655,6 +1655,14 @@
         "dale": {
           "purpose": "press-comment.dale",
           "base": 0.35,
+          "onlyFor": {
+            "fact": "has-acted",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-outlet",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "answered-before",
@@ -2164,6 +2172,10 @@
         "andre": {
           "purpose": "ask-vote.andre",
           "base": 0,
+          "onlyFor": {
+            "fact": "has-vote-tomorrow",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "close",
@@ -2276,6 +2288,10 @@
         "hector": {
           "purpose": "ask-vote.hector",
           "base": 0,
+          "onlyFor": {
+            "fact": "has-refused-before",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "told-no-before",
@@ -5129,6 +5145,14 @@
         "grant": {
           "purpose": "desk-visit.grant",
           "base": 0.3,
+          "onlyFor": {
+            "fact": "has-for",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-purpose",
+            "is": "yes"
+          },
           "terms": [],
           "arc": {
             "state": "request",
@@ -5235,6 +5259,10 @@
         "jo": {
           "purpose": "family-absence.jo",
           "base": 0.4,
+          "onlyFor": {
+            "fact": "has-kin",
+            "is": "no"
+          },
           "terms": [],
           "arc": {
             "state": "confront",
@@ -5347,6 +5375,14 @@
         "aunt": {
           "purpose": "law-reaches.aunt",
           "base": 0,
+          "onlyFor": {
+            "fact": "has-kin",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-acted",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "close",
@@ -5446,6 +5482,14 @@
         "stranger": {
           "purpose": "law-reaches.stranger",
           "base": 0.1,
+          "onlyFor": {
+            "fact": "has-stranger",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "law-moved",
@@ -5549,6 +5593,10 @@
         "renewal": {
           "purpose": "law-reaches.renewal",
           "base": 0,
+          "onlyFor": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "law-rent-held",
@@ -5643,6 +5691,10 @@
         "mistake": {
           "purpose": "law-reaches.mistake",
           "base": 0,
+          "onlyFor": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "law-less",
@@ -5727,6 +5779,10 @@
         "estate": {
           "purpose": "law-reaches.estate",
           "base": 0,
+          "onlyFor": {
+            "fact": "has-in-force",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "law-estate",
@@ -5816,6 +5872,14 @@
         "twice": {
           "purpose": "law-reaches.twice",
           "base": 0,
+          "onlyFor": {
+            "fact": "has-helped-before",
+            "is": "yes"
+          },
+          "forCause": {
+            "fact": "has-acted",
+            "is": "yes"
+          },
           "terms": [
             {
               "read": "helped-at-office",

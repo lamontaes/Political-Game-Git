@@ -174,6 +174,7 @@ import { rescueFacts } from "./rescue-facts";
 import { birthFacts } from "./birth-facts";
 import { constituentFacts } from "./constituent-help-facts";
 import { CASES_MODULE_ID, handleCase } from "../core2/modules/offices";
+import arcVariants from "./data/arc-variants.json" with { type: "json" };
 import purposeArcs from "./data/purpose-arcs.json" with { type: "json" };
 import {
   OFFICE_DAY_MODULE_ID,
@@ -2732,7 +2733,11 @@ function composeBinding(
   // talk about (a layoff, a rent notice, an illness in the house); on a
   // second knock they raise the next record down, so the same door is not
   // the same scene twice.
-  const variantFacts = door ? { ...said, ...door.knock } : said;
+  const variantFacts = {
+    ...said,
+    ...(door ? door.knock : {}),
+    ...sceneFactsNamed(type.purpose, facts),
+  };
   // A cause no variant was written for (a speech heard, for the door
   // families, whose variants are a resident's records at a door) plays the
   // purpose's own arc and its own lines; a purpose with neither is not
@@ -3711,6 +3716,41 @@ function doorPiecesEarlierToday(
     for (const part of parts) out.set(part, date);
   }
   return out;
+}
+
+/** How a variant's row names a fact of the scene itself, rather than of its cause's record. */
+const SCENE_FACT = "has-";
+
+/**
+ * What the variants of a purpose ask of the scene itself (arc-variants.json
+ * `onlyFor` and `forCause` on a `has-<fact>`): "yes" where the scene holds
+ * that fact, "no" where it does not. A variant whose own first lines need the
+ * player's vote, or a relative, is closed where the scene has none, so it is
+ * never chosen for a scene it cannot open.
+ */
+function sceneFactsNamed(
+  family: string | undefined,
+  facts: Readonly<Record<string, Fact>>,
+): Record<string, string> {
+  const rows = family
+    ? (
+        arcVariants.families as Record<
+          string,
+          { variants: Record<string, VariantConditions> } | undefined
+        >
+      )[family]
+    : undefined;
+  const named: Record<string, string> = {};
+  for (const row of Object.values(rows?.variants ?? {}))
+    for (const name of [row.onlyFor?.fact, row.forCause?.fact])
+      if (name?.startsWith(SCENE_FACT))
+        named[name] = facts[name.slice(SCENE_FACT.length)] ? "yes" : "no";
+  return named;
+}
+
+interface VariantConditions {
+  readonly onlyFor?: { readonly fact: string };
+  readonly forCause?: { readonly fact: string };
 }
 
 /** Every sentence the one the scene is with may say in it, whatever the player answers. */
