@@ -50,7 +50,7 @@ For more on a subject, search `docs/coordination/OWNER-DECISIONS.md` (the full l
 6. **Open one pull request for each job,** ready for review, small enough to read. Start with what changes for the player, then how it was proven, then what is not done. Every change needs a note in `docs/release/changes/` (see the README there).
 7. **The CTO merges.** Don't merge, push to main, force-push, or close someone else's pull request.
 
-A question for the owner goes in the pull request under `OWNER DECISIONS NEEDED`, and ends with where you looked: `Read: OWNER-DECISIONS (<date of the newest ruling read>), DECISION-REGISTER, LAW; searched: <terms>`. A check looks for that line. Then build the simplest version that settles nothing, or move to your next job. Don't wait. Background mechanics are worked out from research, not asked.
+A question for the owner goes in the pull request under `OWNER DECISIONS NEEDED`, and ends with where you looked: `Read: OWNER-DECISIONS (<date of the newest ruling read>), DECISION-REGISTER; searched: <terms>`. A check looks for that line. Then build the simplest version that settles nothing, or move to your next job. Don't wait. Background mechanics are worked out from research, not asked.
 
 Give a helper one bounded job and read its work before you rely on it. A helper makes no second copy of the repository, because copies have filled a session's disk. This repository is public: no secrets or private notes in commits, comments or pull requests. The game's title never appears in anything made for people outside this project; say "the game".
 
