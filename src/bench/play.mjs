@@ -71,7 +71,7 @@ import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
-import { tvGlass, tvSet } from "./ui/tv-set.mjs";
+import { tvGlass } from "./ui/tv-set.mjs";
 import { calendarScreen } from "./ui/calendar.mjs";
 import {
   dateWords,
@@ -509,18 +509,6 @@ function drawTalkStrip() {
   $("talk-strip").replaceChildren(node);
 }
 
-/**
- * A speech heard on television (the speech's own record says its station and
- * medium): the speaker's bust on a set over the room, with the station under
- * their name and Live over it. Anything else clears it.
- */
-/** The television set holds the corner's top right; the room's people stand just below it. */
-new ResizeObserver(() =>
-  $("game").style.setProperty(
-    "--tv-bottom",
-    `${Math.round($("tv").getBoundingClientRect().bottom)}px`,
-  ),
-).observe($("tv"));
 let tvRequest = 0;
 /** The glass of the television the shown picture paints, when it paints one. */
 let backdropScreen;
@@ -528,35 +516,25 @@ function setBackdrop(backdrop) {
   $("backdrop").src = backdrop.url;
   backdropScreen = backdrop.screen;
 }
+/**
+ * A speech heard on television, in a room that paints its own set: the speaker is on its glass,
+ * not a blank or static screen (C18, Nov 23), placed by the picture's own row. Anywhere else the
+ * speaker is on the talk box alone (owner, Nov 23). Anything else clears the glass.
+ */
 async function drawTv(speech, name, on) {
   const request = ++tvRequest;
-  const set = $("tv");
-  set.hidden = true;
-  set.replaceChildren();
   $("tv-screen")?.remove();
-  if (!on || on.medium !== "television") return;
+  if (on?.medium !== "television" || !backdropScreen) return;
   const c = await api(
     `/api/known?${new URLSearchParams({ id: me.id, other: speech.speakerId })}`,
   ).catch(() => undefined);
   if (!c?.face || request !== tvRequest) return;
-  set.replaceChildren(
-    ...tvSet({
-      live: controls.tv.live,
+  $("stage").append(
+    tvGlass({
+      rect: backdropScreen,
       speaker: { personId: speech.speakerId, name, face: c.face },
-      station: on.station,
-      onClick: (person) => showPerson({ personId: person.personId }),
     }),
   );
-  set.hidden = false;
-  // A room that paints its own set shows the broadcast on it, not a blank or
-  // static screen (C18, Nov 23): the glass is the picture's own row.
-  if (backdropScreen)
-    $("stage").append(
-      tvGlass({
-        rect: backdropScreen,
-        speaker: { personId: speech.speakerId, name, face: c.face },
-      }),
-    );
 }
 
 // Each Continue clears the set before the next part draws its own, so the
@@ -2475,7 +2453,7 @@ async function showStory(momentId) {
       // tiny radio/TV icon, the station, and the line").
       const on = story.speech.heardOn;
       // The address cuts away from the chamber to the country and to homes:
-      // there it is heard on a set, the speaker on it with Live over them.
+      // a room that paints a set shows the speaker on it.
       drawTv(
         story.speech,
         story.names[story.speech.speakerId],
