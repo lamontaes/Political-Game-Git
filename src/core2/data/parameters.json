@@ -65,6 +65,18 @@
       "citation": "Between 6:00 AM and 8:00 AM, the span of typical workday wake times in American Time Use Survey diaries."
     }
   },
+  "playerOwnTimeStartMinute": {
+    "value": 540,
+    "tag": "TUNABLE",
+    "role": "level",
+    "citation": "The minute of the day (9:00 AM) from which the controlled person does things of their own: a visit, an interview, an errand. It is when offices and shops open, so whoever they go to is there. Before it nothing of the day has been done, and nothing is told as done.",
+    "spread": {
+      "low": 480,
+      "high": 600,
+      "unit": "minutes after midnight",
+      "citation": "Between 8:00 AM and 10:00 AM, the span of common office and shop opening hours."
+    }
+  },
   "talkMinutesPerLine": {
     "value": 2,
     "role": "coefficient",

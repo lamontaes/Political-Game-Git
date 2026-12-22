@@ -245,7 +245,8 @@ describe("controlled player clock contracts", () => {
     expect(boundary(core)).toEqual(before);
     releaseModuleStopV1(core, token);
     packet = answer(core, packet);
-    expect(packet.at).toEqual(minute("2021-01-02", 60));
+    // The shift ends in the small hours, and nothing of their own waits then.
+    expect(packet.at).toEqual(minute("2021-01-02", 120));
     expect(() =>
       registerModuleStopV1(core, {
         moduleId: "fixture-director",
@@ -421,14 +422,16 @@ describe("controlled player clock contracts", () => {
     expect(packet.kind).toBe("complete");
     expect(core.work.lastAttendanceByJob.get("job")?.absentMinutes).toBe(60);
   });
-  it("cites and guards the person's own act length", () => {
-    const core = fresh();
+  it("cites and guards the person's own act length, chosen once the day opens", () => {
+    const core = fresh(),
+      opens = p("playerOwnTimeStartMinute");
     let packet = advancePlayerV1(core, {
       controlledPersonId: "worker",
-      through: minute("2021-01-02", 120),
+      through: minute("2021-01-02", opens + p("minutesPerHour")),
     });
     packet = answer(core, packet);
     expect(packet.kind).toBe("choice");
+    expect(packet.at).toEqual(minute("2021-01-02", opens));
     if (packet.kind !== "choice")
       throw new Error("Expected discretionary choice");
     const rest = packet.offers.find((o) => o.actionId === "rest")!;

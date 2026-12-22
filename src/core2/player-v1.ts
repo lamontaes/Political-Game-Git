@@ -380,6 +380,13 @@ function publishChoice(
   };
   return packet;
 }
+/**
+ * The minute of the day a character first does something of their own: a visit, an interview or a
+ * stop at someone's office needs the other person up and at it, so nothing is done overnight.
+ */
+// stopgapId: SG-PLAY-own-time-start
+const ownTimeStart = (core: CoreState) =>
+  parameter("playerOwnTimeStartMinute", core.data.parameters);
 function readyChoice(
   core: CoreState,
   s: Session,
@@ -424,7 +431,8 @@ function readyChoice(
     day.discretionaryOffered ||
     day.work.length ||
     day.preparedIds.size < day.owners.filter((o) => o.spans.length).length ||
-    s.at.date !== day.date
+    s.at.date !== day.date ||
+    s.at.minuteOfDay < ownTimeStart(core)
   )
     return;
   const actor = core.people.get(s.personId)!;
@@ -443,7 +451,8 @@ function readyChoice(
         offer.effortHours * m <= remaining,
     );
   if (!offers.length) {
-    day.discretionaryOffered = true;
+    // A stop still ahead today cut the time short: what didn't fit before it may fit after.
+    if (next?.at.date !== day.date) day.discretionaryOffered = true;
     return;
   }
   const decision = chooseAct(core, s.personId, offers, undefined, false, false);
@@ -615,10 +624,16 @@ function drive(core: CoreState, s: Session): PlayerPacketV1 {
         ),
       )
       .filter((at) => compare(at, s.at) > 0);
+    const starts = endOf(core, day.date, ownTimeStart(core));
+    const ownTime =
+      !day.discretionaryOffered && compare(starts, s.at) > 0
+        ? starts
+        : undefined;
     const candidates = [
       endOf(core, day.date, dayMinutes(core)),
       stop?.at,
       ...shiftStarts,
+      ownTime,
       ...day.work.map((row) => row.end),
       day.action?.end,
     ].filter((at): at is PlayerMomentV1 => at !== undefined);

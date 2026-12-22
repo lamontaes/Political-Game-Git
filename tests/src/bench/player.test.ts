@@ -119,6 +119,8 @@ describe("bench public player adapter", () => {
   });
   it("lets the character answer its own choices when the day advances", () => {
     const { player, core } = fixture("1980-01-01", false);
+    // The first press reaches the first morning, before the day has opened: nothing is done yet.
+    expect(player.advance("day").selfChosen).toEqual([]);
     const day = player.advance("day");
     // Day never opens a choice list (owner, Oct 14, 2026).
     expect(day.packet.kind).toBe("complete");
