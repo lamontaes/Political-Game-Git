@@ -2,19 +2,45 @@
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { decideHearing, officeFacts } from "../../../src/bench/office-facts";
-import { billPaper } from "../../../src/bench/legislature";
-import { addDaysText, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { billPaper, seatView } from "../../../src/bench/legislature";
+import {
+  addDays,
+  addDaysText,
+  makeIsoDate,
+} from "../../../src/core2/kernel/dates";
 import { considerBribe } from "../../../src/core2/modules/corruption";
-import { appointmentsIn } from "../../../src/core2/modules/executive";
+import {
+  appointmentHeld,
+  appointmentsIn,
+  clemencyAuthority,
+  GOVERNOR_DECIDES_CLEMENCY,
+} from "../../../src/core2/modules/executive";
 import { JUSTICE_MODULE_ID } from "../../../src/core2/modules/justice";
 import { lawChain } from "../../../src/core2/modules/laws";
-import { servingTerms } from "../../../src/core2/modules/offices";
+import {
+  servingTerms,
+  servingTermsOf,
+} from "../../../src/core2/modules/offices";
+import { pressPostOf } from "../../../src/core2/modules/press";
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 import {
   CASES_MODULE_ID,
   casesOpenFor,
 } from "../../../src/core2/modules/constituent-cases";
-import { committeeRecords } from "../../../src/core2/modules/legislature";
+import {
+  committeeAgendaOn,
+  committeeRecords,
+  draftBill,
+  memberKey,
+  members,
+  nextSittingOf,
+  scheduleVote,
+} from "../../../src/core2/modules/legislature";
+import {
+  committeeAssignment,
+  committeeRoster,
+  LEADERSHIP_MODULE_ID,
+} from "../../../src/core2/modules/leadership";
 import { deskWaiting } from "../../../src/core2/modules/office-day";
 import { coreAPI, fillInCount } from "../../../src/core2/state";
 import {
@@ -69,9 +95,14 @@ function agrees(play: OfficePlay, row: Facts) {
       expect(person.face.bust, at).toBeTruthy();
     }
   } else if (row.kind === "job-to-fill") {
-    expect(row.candidates.length, at).toBeGreaterThan(0);
-    for (const candidate of row.candidates)
-      expect(candidate.work, `${at}: ${candidate.name}`).toBeTruthy();
+    // Someone who runs a station, sits on a board or holds a post is never told as out of work.
+    for (const { personId: id, name, work } of row.candidates)
+      if (
+        pressPostOf(api, id) ||
+        appointmentHeld(api, id) ||
+        servingTermsOf(api, id).length
+      )
+        expect(work, `${at}: ${name}`).not.toBe("none");
   } else if (row.kind === "clemency") {
     expect(row.crimes.length, at).toBeGreaterThan(0);
     expect(row.release > core.date, at).toBe(true);
@@ -112,6 +143,7 @@ function aPrisoner({ core, personId }: OfficePlay): string | undefined {
         offererId: offerer.id,
         officialId,
         stakeMinor: 50_000_000,
+        pick: { offer: true, take: false },
         subjectId: `favor:${offerer.id}:${officialId}`,
       });
   if (!crime) return undefined;
@@ -226,8 +258,52 @@ const WANTED: readonly (readonly [
   ["legislator", 30, ["committee", "vote"], () => undefined],
 ];
 
-/** A committee's day tells something only with a bill before it. */
-const tells = (row: Facts) => row.kind !== "committee" || row.bills.length > 0;
+/** The player files bills with their chamber, a question each, until one committee has two before it (`busy`). */
+function twoBillsFiled<T>(
+  { core, personId }: OfficePlay,
+  busy: () => T | undefined,
+): T | undefined {
+  const api = coreAPI(core);
+  const { bodies, questions } = seatView(core, personId);
+  const body = bodies.find((row) => row.members.length > 1);
+  // Between sessions no sitting is on the calendar for a bill to be put down for.
+  if (!body || !nextSittingOf(api, body.officeId)) return undefined;
+  for (const question of questions) {
+    const bill = draftBill(api, {
+      bodyOfficeId: body.officeId,
+      sponsorId: personId,
+      provisions: [{ kind: "policy-question", question, value: 1 }],
+    });
+    if (bill.status !== "drafted") continue;
+    scheduleVote(api, bill.id);
+    const found = busy();
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** The chamber's leadership gives the player the chair of one of its committees. */
+function seatAsChair(
+  { core, personId }: OfficePlay,
+  chamber: string,
+  committee: string,
+) {
+  const api = coreAPI(core);
+  const seated = committeeRoster(api, chamber, committee)!;
+  const { id } = committeeAssignment(api, chamber, committee)!;
+  const table = api.moduleState(LEADERSHIP_MODULE_ID).table("committees");
+  table.put({
+    ...table.get(id)!,
+    memberIds: [...new Set([personId, ...seated.memberIds])],
+    chairId: personId,
+  });
+}
+
+/** A committee's day tells something only with a bill before it, and an open job only with someone to give it to. */
+const tells = (row: Facts) =>
+  row.kind === "committee"
+    ? row.bills.length > 0
+    : row.kind !== "job-to-fill" || row.candidates.length > 0;
 
 describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => {
   for (const [role, days, wanted, opens] of WANTED)
@@ -242,6 +318,8 @@ describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => 
       ) {
         const play = playAs(role, `${seed}:${role}:${draw}`);
         places.push(play.where);
+        // The player's hand is on the clock from the first day played.
+        playDays(play, 1);
         opens(play);
         mornings(play, days, (facts) => {
           const people = fillInCount(play.core);
@@ -273,7 +351,12 @@ describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => 
     for (let draw = 0; draw < 8; draw += 1) {
       const play = playAs("governor", `${seed}:missing:${draw}`);
       const { core, where } = play;
-      const named = aPrisoner(play);
+      playDays(play, 1);
+      const named = GOVERNOR_DECIDES_CLEMENCY.includes(
+        clemencyAuthority(lawChain(coreAPI(core)).stateKey) ?? "",
+      )
+        ? aPrisoner(play)
+        : undefined;
       const plea = () =>
         officeFacts(core).find((row) => row.kind === "clemency");
       const before = named ? plea() : undefined;
@@ -305,38 +388,64 @@ describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => 
     const passed: string[] = [];
     for (let draw = 0; draw < 8; draw += 1) {
       const play = playAs("legislator", `${seed}:chair:${draw}`);
-      const { core, where } = play;
-      let picked: { hear?: string; hold?: string; chamber: string } | undefined;
-      mornings(play, 60, (facts) => {
-        if (picked) return;
-        for (const row of facts)
-          if (row.kind === "committee") {
-            const mine = row.bills.filter((bill) => bill.hearing);
-            if (mine.length < 2) continue;
-            const [first, second] = mine as [
-              (typeof mine)[0],
-              (typeof mine)[0],
-            ];
-            // Each the other way from the chair's own lean, so the word is what decides.
-            decideHearing(core, first.billId, true);
-            decideHearing(core, second.billId, false);
-            picked = {
-              hear: first.billId,
-              hold: second.billId,
-              chamber: row.chamber,
-            };
-            return;
+      const { core, personId, where } = play;
+      const api = coreAPI(core);
+      playDays(play, 1);
+      /** A committee of the player's own chamber with two bills or more before it in the days ahead. */
+      const busy = () => {
+        for (let ahead = 2; ahead <= 7; ahead += 1) {
+          const load = new Map<string, number>();
+          for (const { chamber, committee } of committeeAgendaOn(
+            api,
+            addDays(makeIsoDate(core.date), ahead),
+          )) {
+            if (
+              !members(api, chamber).some((row) => memberKey(row) === personId)
+            )
+              continue;
+            const id = `${chamber}|${committee}`;
+            const count = (load.get(id) ?? 0) + 1;
+            if (count > 1) return { chamber, committee };
+            load.set(id, count);
           }
-      });
-      if (!picked) {
-        passed.push(where);
+        }
+        return undefined;
+      };
+      let found = busy();
+      for (let day = 0; day < 20 && !found; day += 1) {
+        found = twoBillsFiled(play, busy) ?? busy();
+        if (!found) playDays(play, 1);
+      }
+      if (!found) {
+        passed.push(`${where}: no committee with two bills by ${core.date}`);
         continue;
       }
-      const met = committeeRecords(coreAPI(core));
-      const of = (id: string) => met.find((row) => row.billId === id);
-      expect(of(picked.hear!)?.heard, `${where}: ${picked.hear}`).toBe(true);
-      expect(of(picked.hold!)?.heard, `${where}: ${picked.hold}`).toBe(false);
-      return;
+      seatAsChair(play, found.chamber, found.committee);
+      for (let day = 0; day < 8; day += 1) {
+        const mine = officeFacts(core).flatMap((row) =>
+          row.kind === "committee"
+            ? row.bills.filter((bill) => bill.hearing)
+            : [],
+        );
+        const [first, second] = mine;
+        if (!first || !second) {
+          playDays(play, 1);
+          continue;
+        }
+        decideHearing(core, first.billId, true);
+        decideHearing(core, second.billId, false);
+        playDays(play, 8);
+        const of = (id: string) => committeeRecords(api, id)[0];
+        expect(of(first.billId)?.heard, `${where}: ${first.billId}`).toBe(true);
+        expect(of(second.billId)?.heard, `${where}: ${second.billId}`).toBe(
+          false,
+        );
+        process.stdout.write(
+          `FACTS chair, ${where} by ${core.date}: heard ${first.does} Held ${second.does}\n`,
+        );
+        return;
+      }
+      passed.push(`${where}: never two bills at once in the chair`);
     }
     throw new Error(`No chair with two bills on a day: ${passed.join("; ")}`);
   }, 900_000);

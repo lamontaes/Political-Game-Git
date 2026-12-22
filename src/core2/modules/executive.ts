@@ -1450,6 +1450,17 @@ export function agencyHeadsIn(
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/** The appointed post someone holds, in any government. */
+export function appointmentHeld(
+  api: CoreAPI,
+  personId: string,
+): AppointmentRow | undefined {
+  if (!api.state.modules.has(EXECUTIVE_MODULE_ID)) return undefined;
+  return (
+    table(api, "appointments").rows() as unknown as AppointmentRow[]
+  ).find((row) => row.holderId === personId);
+}
+
 export function appointmentsIn(
   api: CoreAPI,
   government: string,

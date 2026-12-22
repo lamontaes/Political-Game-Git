@@ -4,7 +4,9 @@
  * reads it for whoever the player is, so no screen or talk works a fact out again. Each fact is the
  * record's own; one that should be there and isn't is an error naming it, never a blank.
  */
+import { governments } from "../core2/modules/budgets";
 import {
+  appointmentHeld,
   headCandidates,
   postsToFill,
   stateCandidates,
@@ -33,9 +35,11 @@ import {
   stateDaysAhead,
   type StateDayEntry,
 } from "../core2/modules/office-day";
+import { pressPostOf } from "../core2/modules/press";
 import { promisesOf } from "../core2/modules/promises";
 import { termsOfSentence } from "../core2/modules/justice";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
+import { personWorkOf, workHeld } from "../core2/person-work";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import { billStage } from "./bill-stage";
@@ -170,16 +174,42 @@ function workOf(core: CoreState, personId: string) {
   const person = core.people.get(personId);
   if (!person) throw new Error(`Missing from the record: ${personId}`);
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
-  if (!job || job.endsAt !== undefined) return "none" as const;
-  return {
-    title: onRecord(job.title, `the title of ${job.id}`),
-    // Work paid from outside the town names no employer.
-    employer:
-      employerName(core, job.organizationId) ?? ("out of town" as const),
-  };
+  if (job && job.endsAt === undefined)
+    return {
+      title: onRecord(job.title, `the title of ${job.id}`),
+      // Work paid from outside the town names no employer.
+      employer:
+        employerName(core, job.organizationId) ?? ("out of town" as const),
+    };
+  // Work that is no job on the town's books: a seat, an appointed post, a post at an outlet, or the
+  // work they do where they live.
+  const api = coreAPI(core);
+  const [office] = personWorkOf(core, personId).offices;
+  if (office)
+    return {
+      title: office.title,
+      employer: onRecord(office.governmentName, `whose ${office.officeId} is`),
+    };
+  const post = appointmentHeld(api, personId);
+  if (post)
+    return {
+      title: post.title,
+      employer: onRecord(
+        governments(api).find((row) =>
+          [row.id, row.jurisdictionId].includes(post.government),
+        )?.name,
+        `whose ${post.id} is`,
+      ),
+    };
+  const press = pressPostOf(api, personId);
+  if (press) return { title: press.title, employer: press.outlet };
+  const kept = workHeld(core, personId);
+  return kept
+    ? { title: kept.title, employer: "out of town" as const }
+    : ("none" as const);
 }
 
-/** Each open job the officeholder fills, and what everyone it could go to does now. */
+/** Each open job the officeholder fills, and what everyone it could go to does now; nobody, where nobody there could take it. */
 function jobsToFill(core: CoreState, api: CoreAPI, me: string) {
   const town = postsToFill(api, me).map((post) => ({
     kind: "job-to-fill" as const,
@@ -205,9 +235,6 @@ function jobsToFill(core: CoreState, api: CoreAPI, me: string) {
       }),
     };
   });
-  for (const post of [...town, ...state])
-    if (!post.candidates.length)
-      throw new Error(`Missing from the record: anyone for ${post.post}`);
   return [...town, ...state];
 }
 
@@ -328,12 +355,16 @@ export function officeFacts(core: CoreState) {
 /** The chair's word on one bill before the player's own committee: hear it, or hold it back. */
 export function decideHearing(core: CoreState, billId: string, hear: boolean) {
   const api = coreAPI(core);
-  const mine = officeFacts(core).find(
-    (row) =>
-      row.kind === "committee" &&
-      row.bills.some((bill) => bill.billId === billId && bill.hearing),
-  );
-  if (mine?.kind !== "committee")
+  const me = controlledPerson(api);
+  const before = Array.from({ length: 8 }, (_, ahead) =>
+    committeeAgendaOn(api, addDays(makeIsoDate(core.date), ahead)),
+  )
+    .flat()
+    .find((row) => row.bill.id === billId);
+  if (
+    !before ||
+    memberKey(chairHears(api, before.bill, before.chamber).chair) !== me
+  )
     throw new Error("That bill is not before a committee you chair.");
-  castChairHearing(api, billId, mine.chamber, hear);
+  castChairHearing(api, billId, before.chamber, hear);
 }

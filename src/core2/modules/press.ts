@@ -4606,6 +4606,21 @@ export function storiesOfWire(
   ]) as unknown as PrintedStory[];
 }
 
+/** The post someone holds at an outlet, by its title, wherever they live and whoever pays them; null for anyone else. */
+export function pressPostOf(
+  api: CoreAPI,
+  personId: string,
+): { readonly title: string; readonly outlet: string } | null {
+  if (!api.state.modules.has(PRESS_MODULE_ID)) return null;
+  const row = table(api, "staff").get(personId) as unknown as
+    StaffRow | undefined;
+  const role = row && STAFF_ROLES.find((each) => each.id === row.role);
+  const outlet = row && table(api, "outlets").get(row.outletId);
+  return role && outlet
+    ? { title: role.title, outlet: String(outlet.name) }
+    : null;
+}
+
 /** A town outlet's people: its head and reporters, with their roles. */
 export function deskOf(api: CoreAPI, outletId: string): readonly StaffRow[] {
   if (!api.state.modules.has(PRESS_MODULE_ID)) return [];
