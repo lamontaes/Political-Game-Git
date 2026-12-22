@@ -130,7 +130,7 @@ describe("a town act's detail key reads as words", () => {
 });
 
 describe("a council member's acts at places drawn from all 56", () => {
-  it("reads every act it keeps as words, no key and no colon", () => {
+  it(`reads every act it keeps as words, no key and no colon (seed ${seed})`, () => {
     setBookkeeping(false);
     const passedOver: string[] = [];
     const tested: string[] = [];
@@ -161,7 +161,8 @@ describe("a council member's acts at places drawn from all 56", () => {
       const player = new BenchPlayer(w.core, w.director);
       player.select(id);
       let result: ReturnType<typeof player.advance> = player.advance("week");
-      for (let g = 0, weeks = 1; weeks < 12 && g < 5000; g++) {
+      const alive = () => w.core.people.get(id)!.alive;
+      for (let g = 0, weeks = 1; weeks < 12 && g < 5000 && alive(); g++) {
         if (player.pollingPlace) player.leavePolls();
         if (result.packet.kind === "complete") {
           result = player.advance("week");
@@ -173,6 +174,13 @@ describe("a council member's acts at places drawn from all 56", () => {
           ...result,
           ...player.resume({ kind: "stop", pauseId: result.packet.pauseId }),
         };
+      }
+      // A member who dies in those weeks has no office left to read: another is drawn.
+      if (!alive()) {
+        passedOver.push(
+          `${place.name} (${place.seed}): the member died by ${w.core.date}`,
+        );
+        continue;
       }
       const acts = officeView(w.core, id).acts as Array<{
         kind: string;
@@ -208,7 +216,7 @@ describe("a council member's acts at places drawn from all 56", () => {
     }
     expect(
       tested.length,
-      `fewer than three drawn places gave acts; passed over: ${passedOver.join("; ")}`,
+      `seed ${seed}: fewer than three drawn places gave acts; passed over: ${passedOver.join("; ")}`,
     ).toBe(3);
     process.stdout.write(
       `town act words: ${tested.join("; ")}; passed over: ${passedOver.join("; ") || "none"}; acts seen: ${[...seen].sort().join(", ")}\n`,
