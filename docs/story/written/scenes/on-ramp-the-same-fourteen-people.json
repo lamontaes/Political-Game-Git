@@ -1,0 +1,311 @@
+{
+  "id": "on-ramp-the-same-fourteen-people",
+  "title": "The same fourteen people",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A01 Brushed off by the body, second version, from the hallway",
+  "place": "The hall outside the council room, during a recess",
+  "people": [
+    {
+      "id": "clerk",
+      "role": "the city clerk",
+      "example": "Yvonne Tibbs",
+      "age": 58,
+      "knows_you": "You've signed her sheet four times",
+      "wants": "To get her coffee before they start again",
+      "knows": "Where everything is and who's asleep in there",
+      "has_wrong": "Nothing, and she'll tell you so"
+    },
+    {
+      "id": "geese",
+      "role": "a man who comes to every meeting about the geese",
+      "example": "Mr. Lindqvist",
+      "age": 74,
+      "knows_you": "Sits next to you",
+      "wants": "The geese gone",
+      "knows": "The city's goose ordinance by heart",
+      "has_wrong": "Thinks the geese are being fed by the mayor"
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "You've spoken at three or more council meetings about the same thing",
+    "The thing hasn't been fixed"
+  ],
+  "fills": [
+    "What you've been asking for comes from your record; the ditch is an example",
+    "The next council race and what it takes to file are the place's own"
+  ],
+  "sources": [
+    "Donna Boelen on The Bottom-Up Revolution (strongtowns.org, September 2025). Shape taken: the staff get to know her before the council does, and she starts reading the code.",
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting where people from the floor tell a story when they were asked for a question."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The council has taken ten minutes. The clerk is at the coffee machine in the hall, hitting it on the side with the flat of her hand.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "clerk",
+      "text": "You're the ditch.",
+      "replies": [
+        {
+          "text": "I'm the ditch.",
+          "next": "a3"
+        },
+        {
+          "text": "I've got a name.",
+          "next": "a3b"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "geese",
+      "text": "I'm the geese.",
+      "next": "a4"
+    },
+    {
+      "id": "a3b",
+      "who": "clerk",
+      "text": "I know it. I've typed it four times. It goes in the minutes. \"Spoke about a ditch.\"",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "clerk",
+      "text": "You know how many people come to these? Fourteen. It's the same fourteen. And you two are the only ones who aren't getting paid or serving a sentence.",
+      "replies": [
+        {
+          "text": "Who's serving a sentence?",
+          "next": "b1"
+        },
+        {
+          "text": "Does it do any good, coming?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "clerk",
+      "text": "That boy in the last row. Judge gave him six meetings. He says he'd have rather had jail.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "clerk",
+      "text": "You want the truth? They decided it on Thursday. They have the agenda talk on Thursday at four, in the little room, and it's open to anybody, and there's never been one person come.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "geese",
+      "text": "Ask her about the mayor and the bread.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "clerk",
+      "text": "The mayor isn't feeding the geese, Mr. Lindqvist.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "geese",
+      "text": "Somebody's feeding them. They come right up to that window. They know what time he eats.",
+      "replies": [
+        {
+          "text": "What's in the code about ditches?",
+          "next": "d1"
+        },
+        {
+          "text": "I've seen him with a sandwich out there.",
+          "next": "d2"
+        },
+        {
+          "text": "Four times, and nobody's done a thing. What am I doing wrong?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "You shouldn't have said it. Mr. Lindqvist takes out a small notebook and asks you what kind of sandwich.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "clerk",
+      "text": "Now look what you did. He'll have that in there by Tuesday, and I'll have to type it.",
+      "next": "d3b"
+    },
+    {
+      "id": "d1",
+      "who": "clerk",
+      "text": "Chapter eleven. I'll run you a copy. It says they've got ninety days. Nobody ever told them that you can read.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3",
+      "who": "clerk",
+      "text": "You're too nice. You say thank you when the light goes off. I've got it in the minutes. \"Speaker thanked the council.\"",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "narrator",
+      "text": "The coffee comes out all at once, and there isn't any cup. She watches it go down the drain.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "clerk",
+      "text": "You know Biggs is up this fall. His seat.",
+      "replies": [
+        {
+          "text": "Is somebody running?",
+          "next": "f1"
+        },
+        {
+          "text": "Why are you telling me that?",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "clerk",
+      "text": "He is.",
+      "next": "f3"
+    },
+    {
+      "id": "f2",
+      "who": "clerk",
+      "text": "I'm not telling you anything. I tell everybody when the seats are up. It's my job. I've got a poster.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "geese",
+      "text": "I ran in the spring. The other time.",
+      "replies": [
+        {
+          "text": "How'd you do?",
+          "next": "f4"
+        },
+        {
+          "text": "On the geese?",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "geese",
+      "text": "Sixty-one votes. I only knew about forty people.",
+      "replies": [
+        {
+          "text": "What do you have to do to run?",
+          "next": "g1"
+        },
+        {
+          "text": "I just want them to fix the ditch.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "clerk",
+      "text": "You get your neighbors to sign, and you bring it to me, and I check it. If there's a wrong zip code I send it back. I send them all back once. It's good for people.",
+      "replies": [
+        {
+          "text": "Have you got the form?",
+          "next": "e1"
+        },
+        {
+          "text": "And if I did win, I'd have to sit in there.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "clerk",
+      "text": "Every other Tuesday. You get a chair with arms.",
+      "replies": [
+        {
+          "text": "Let me have the form. I'm just going to look at it.",
+          "next": "e1"
+        },
+        {
+          "text": "I'd rather go to the thing on Thursday.",
+          "next": "e2",
+          "swaps": [
+            {
+              "when": "chose:b1",
+              "text": "Isn't there someplace they talk about it before? I'd rather go to that."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "clerk",
+      "text": "Everybody just wants the one thing. That's who I'd vote for, if I was allowed to say, and I'm not.",
+      "replies": [
+        {
+          "text": "When's the next one of those little meetings?",
+          "next": "e2"
+        },
+        {
+          "text": "What would you want fixed?",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "clerk",
+      "text": "That machine.",
+      "next": "e3"
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "She has one in her pocket, folded in four. It's been in there a while.",
+      "end": "They call you all back in. The form's in your coat.",
+      "records": [
+        "You have the papers to run for the council from the clerk herself",
+        "The clerk is on your side, and she isn't allowed to say so"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "clerk",
+      "text": "Thursday, four o'clock. Bring your own chair.",
+      "end": "You bring your own chair. When you walk in, three council members stop talking. One of them says, \"Can we help you?\"",
+      "records": [
+        "You found out where the council really decides things, and you went",
+        "The council has started to watch what it says around you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You hit it once, up high, where the dent is. It makes a noise it hasn't made before, and a cup comes down.",
+      "end": "She gives you the cup. On Thursday a copy of chapter eleven comes in the mail, with one line underlined in red.",
+      "records": [
+        "You fixed the coffee machine at city hall",
+        "The clerk sent you the rule the council has been breaking"
+      ]
+    }
+  ]
+}

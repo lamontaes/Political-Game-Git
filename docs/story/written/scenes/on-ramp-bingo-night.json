@@ -1,0 +1,332 @@
+{
+  "id": "on-ramp-bingo-night",
+  "title": "B-12",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A04 The speaker who never came, second version",
+  "place": "Bingo night at the lodge",
+  "people": [
+    {
+      "id": "friend",
+      "role": "a friend of yours, working for a candidate",
+      "example": "Nadia Haddad",
+      "age": 34,
+      "knows_you": "Since you worked together",
+      "wants": "Somebody up there for two minutes between games",
+      "knows": "The candidate is asleep in his car",
+      "has_wrong": "Thinks the crowd is there for politics"
+    },
+    {
+      "id": "caller",
+      "role": "the bingo caller",
+      "example": "Earl Whitcomb",
+      "age": 76,
+      "knows_you": "Not at all",
+      "wants": "To call the coverall on time",
+      "knows": "What this room does to people who hold up the game",
+      "has_wrong": ""
+    },
+    {
+      "id": "lady",
+      "role": "a woman with nine cards",
+      "example": "Mrs. Petrakis",
+      "age": 81,
+      "knows_you": "Not at all",
+      "wants": "One number",
+      "knows": "She's been one away for ten minutes",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "A friend of yours works for a candidate for the city council",
+    "There's a lodge, a church or a hall that runs a game"
+  ],
+  "fills": [
+    "The candidate, Bill Yancey, is the friend's real one",
+    "What he says he's for comes from his record; box g2 takes it"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A04, and its branch where a friend volunteers you out loud.",
+    "Santa Barbara Corpus of Spoken American English, SBC032 and SBC011, for how older people let a stranger know they'd like him to hurry up."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You came to play bingo. Nadia is coming between the tables toward you with a clipboard and a look you've seen before.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "friend",
+      "text": "You're going to be so mad at me.",
+      "replies": [
+        {
+          "text": "What did you do?",
+          "next": "a3"
+        },
+        {
+          "text": "No.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "friend",
+      "text": "I got Bill two minutes with the microphone, between games, and he's in the parking lot asleep. I knocked on the window. He rolled over.",
+      "replies": [
+        {
+          "text": "So wake him up.",
+          "next": "b1"
+        },
+        {
+          "text": "So you do it.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "friend",
+      "text": "He's been up since Monday. He tried to shake hands with a coat rack.",
+      "next": "c0"
+    },
+    {
+      "id": "b2",
+      "who": "friend",
+      "text": "I can't, I'm staff. And I told Earl your name.",
+      "next": "c0"
+    },
+    {
+      "id": "c0",
+      "who": "caller",
+      "text": "We've got a word here from a Casey Marsh. Make it quick, we've got the coverall coming up.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "A hundred and forty people turn around in their chairs. None of them are smiling. Every one of them has a marker in their hand with the cap off.",
+      "replies": [
+        {
+          "text": "(Get up there.)",
+          "next": "d1"
+        },
+        {
+          "text": "(Point at Nadia.)",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "friend",
+      "text": "I'm staff!",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "caller",
+      "text": "There you go. Talk right into it. Don't touch the cage.",
+      "replies": [
+        {
+          "text": "Good evening. I'm here for Bill Yancey. He's running for city council.",
+          "next": "f1"
+        },
+        {
+          "text": "I don't know what I'm doing up here, either.",
+          "next": "f2"
+        },
+        {
+          "text": "B-12.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "lady",
+      "text": "Where is he?",
+      "replies": [
+        {
+          "text": "He's outside.",
+          "next": "f1b"
+        },
+        {
+          "text": "He's asleep in his car.",
+          "next": "f1c"
+        }
+      ]
+    },
+    {
+      "id": "f1b",
+      "who": "lady",
+      "text": "Well, what's he doing outside?",
+      "next": "g1"
+    },
+    {
+      "id": "f1c",
+      "who": "lady",
+      "text": "Good. Mine's asleep in the recliner. I got him the ride so he'd stay home.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "lady",
+      "text": "Then sit down.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "Two women mark it. A man yells \"Bingo!\" and stands up with his arms over his head.",
+      "next": "f3b"
+    },
+    {
+      "id": "f3b",
+      "who": "caller",
+      "text": "That wasn't a number! That was not a number! Nobody mark that!",
+      "next": "f3c"
+    },
+    {
+      "id": "f3c",
+      "who": "lady",
+      "text": "I marked it.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "caller",
+      "text": "A minute and a half.",
+      "replies": [
+        {
+          "text": "What's the worst thing about this town? Somebody tell me.",
+          "next": "h1"
+        },
+        {
+          "text": "Bill wants to fix the sidewalks.",
+          "next": "g2"
+        },
+        {
+          "text": "That's all I've got. Vote for Bill.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "lady",
+      "text": "Which ones?",
+      "replies": [
+        {
+          "text": "All of them, I think.",
+          "next": "g3"
+        },
+        {
+          "text": "Which ones are bad?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "lady",
+      "text": "You think.",
+      "next": "h2"
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "Nine people start talking at once. It's the parking, and it's the light at Fourth Street that's too short to get across on a walker, and it's the parking.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "lady",
+      "text": "I'll tell you what he can do. I fell in front of the bank. I lay there and looked up at the mayor's picture. He was smiling.",
+      "replies": [
+        {
+          "text": "Did they ever fix it?",
+          "next": "h3"
+        },
+        {
+          "text": "When was this?",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "lady",
+      "text": "They put a cone on it. The cone's been there two years. We hang a wreath on it at Christmas.",
+      "replies": [
+        {
+          "text": "Then I'll tell Bill the first thing he does is that cone.",
+          "next": "i1"
+        },
+        {
+          "text": "I'll go look at it tomorrow myself.",
+          "next": "i2"
+        },
+        {
+          "text": "Somebody should just run on the cone.",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "caller",
+      "text": "Time! That's time. Give him a hand, he's done.",
+      "next": "e1",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "Time! That's time. Give her a hand, she's done."
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "lady",
+      "text": "Bring a tape measure. They're going to tell you it's under an inch.",
+      "next": "e2"
+    },
+    {
+      "id": "i3",
+      "who": "lady",
+      "text": "I'd vote for that. I'd vote for whoever said that. Who are you, again?",
+      "next": "e2"
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "They do give you a hand. It's short, because they need their hands. Mrs. Petrakis gets N-41 on the next ball and screams.",
+      "end": "Bill wakes up at ten and asks how he did. Nadia tells him he's for the cone.",
+      "records": [
+        "You spoke for Bill Yancey at bingo, and now he's promised to fix a sidewalk",
+        "Mrs. Petrakis knows your name"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "lady",
+      "text": "Casey what? How do you spell it?",
+      "end": "She writes it on the back of a bingo card. In the morning you go down and measure. It's two and a quarter inches.",
+      "records": [
+        "People at the lodge heard your name, and not the candidate's",
+        "You measured the broken sidewalk by the bank"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "caller",
+      "text": "That's the best one we've ever had. Ladies and gentlemen, the coverall.",
+      "end": "It took twenty-two seconds. Three people come up to you later and say they liked that you were short.",
+      "records": ["You said a few words for Bill Yancey at bingo"]
+    }
+  ]
+}

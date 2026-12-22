@@ -1,0 +1,328 @@
+{
+  "id": "on-ramp-second-choice",
+  "title": "Your second choice",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A05 The party asks you to run, second version",
+  "place": "Your front room, on a Sunday",
+  "people": [
+    {
+      "id": "recruiter",
+      "role": "a woman from the party's candidate committee",
+      "example": "Phyllis Dorn",
+      "age": 64,
+      "knows_you": "Has your address as 'spouse'",
+      "wants": "A name on the ballot by Friday, and at this point any name",
+      "knows": "Five people have said no",
+      "has_wrong": "Came for your wife or husband"
+    },
+    {
+      "id": "partner",
+      "role": "your husband, wife or partner",
+      "example": "Robin Keane",
+      "age": 47,
+      "knows_you": "Twenty-two years",
+      "wants": "To be asked, and to say no, and to have that be the end of it",
+      "knows": "Exactly how good they'd have been",
+      "has_wrong": "Thought you'd say no, too"
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "You live with a partner better known in town than you are",
+    "The party has nobody for a seat on the next ballot"
+  ],
+  "fills": [
+    "What your partner is known for comes from their record; running the food pantry is an example"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A05, the branch where they come for somebody else in the house first: Ann Richards, 1975.",
+    "Santa Barbara Corpus of Spoken American English, SBC034, a couple who each say half of a thing."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Phyllis Dorn, from the party, is on your couch with a folder on her knees. She's been telling Robin what a wonderful job Robin does at the food pantry. You brought in the coffee, and nobody's looked at you since.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "recruiter",
+      "text": "And we all just thought, who could do it better? For the state house. It would be such an honor for the district.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "partner",
+      "text": "Oh, Phyllis. Oh, that's so nice. No.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "recruiter",
+      "text": "You don't want to think it over?",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "partner",
+      "text": "I've got two hundred families on Thursdays. I couldn't possibly. But I'm very flattered. I'll be flattered all week.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "narrator",
+      "text": "Phyllis nods for a while. She looks in the folder, and there doesn't seem to be anything else in it. Then she looks at you.",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "recruiter",
+      "text": "What do you do?",
+      "replies": [
+        {
+          "text": "I bring in the coffee.",
+          "next": "b1"
+        },
+        {
+          "text": "I manage the freight yard, out past the lake.",
+          "next": "b2"
+        },
+        {
+          "text": "No.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "recruiter",
+      "text": "And it's very good coffee.",
+      "next": "b4"
+    },
+    {
+      "id": "b2",
+      "who": "recruiter",
+      "text": "Do you! And do you speak? In public?",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "partner",
+      "text": "You don't even know what she's going to ask.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "partner",
+      "text": "Phyllis. You're not serious.",
+      "replies": [
+        {
+          "text": "What do you mean, she's not serious?",
+          "next": "c1"
+        },
+        {
+          "text": "She's not serious.",
+          "next": "c2"
+        },
+        {
+          "text": "What would I have to do?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "partner",
+      "text": "I just mean, you hate people.",
+      "next": "c4"
+    },
+    {
+      "id": "c2",
+      "who": "recruiter",
+      "text": "Well, it's due on Friday.",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "partner",
+      "text": "You're asking? You won't go to the neighbors' cookout.",
+      "next": "c4",
+      "replies": [
+        {
+          "text": "I don't hate people. I hate cookouts.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "Robin has put the coffee cup down and is sitting up very straight.",
+      "replies": [
+        {
+          "text": "I don't hate people. I hate standing around.",
+          "next": "d1"
+        },
+        {
+          "text": "How many people did you ask before Robin?",
+          "next": "d2"
+        },
+        {
+          "text": "You just said you didn't want it.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "recruiter",
+      "text": "You'd be sitting, mostly. It's a sitting job.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "recruiter",
+      "text": "Four. And one of them had moved.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "partner",
+      "text": "I don't want it! I never said I wanted it. I'm only surprised it went from me to you that fast.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "partner",
+      "text": "I'm the one who knows everybody.",
+      "replies": [
+        {
+          "text": "You are. You'd have to take me around and tell me their names.",
+          "next": "f1"
+        },
+        {
+          "text": "So change your mind. You'd be better at it. I mean that.",
+          "next": "f2"
+        },
+        {
+          "text": "Maybe they'd like somebody who doesn't.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "partner",
+      "text": "I'd have to pick out your clothes.",
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "recruiter",
+      "text": "That's wonderful. You two could do a picture.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "partner",
+      "text": "Don't be nice about it, I'll cry. No. I meant what I said. I don't want it. I wanted to be the one who didn't want it.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "recruiter",
+      "text": "I'm going to need somebody by Friday.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "partner",
+      "text": "That's what I'm afraid of. They will. They'll love you. You'll say four words, and they'll say, isn't that refreshing.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "recruiter",
+      "text": "I'll be honest with both of you, we lose that seat by twenty points. We always do. It's more that there ought to be a name on the line.",
+      "replies": [
+        {
+          "text": "Then why would I do it?",
+          "next": "h1"
+        },
+        {
+          "text": "Twenty points? Who's counting it?",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "recruiter",
+      "text": "So he has to go to the fair. If nobody files, he doesn't even go to the fair.",
+      "next": "h3"
+    },
+    {
+      "id": "h2",
+      "who": "recruiter",
+      "text": "He got to go fishing on Election Day last time. There's a picture of it. He had it framed.",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "You and Robin look at each other. It's the first time today you've both thought the same thing.",
+      "next": "h4"
+    },
+    {
+      "id": "h4",
+      "who": "partner",
+      "text": "What kind of fish?",
+      "replies": [
+        {
+          "text": "Put my name down.",
+          "next": "e1"
+        },
+        {
+          "text": "Put Robin's name down.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll tell you by Thursday, Phyllis.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "recruiter",
+      "text": "Oh, thank God. Could I use your bathroom?",
+      "end": "Robin tells everybody at the pantry on Thursday. The way Robin tells it, it was Robin's idea.",
+      "records": [
+        "You're the party's candidate for the state house, and you were the sixth one asked",
+        "Robin is helping you, and picking out your clothes"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "partner",
+      "text": "I said no! Did I not say no? How much time does it take, Phyllis?",
+      "end": "Robin files on Friday with an hour to go. You've been told you're managing it. Nobody asked you.",
+      "records": [
+        "Robin is running for the state house, and you're the campaign manager"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "recruiter",
+      "text": "Thursday. All right. I'll just sit here a minute, if you don't mind. I've been to eleven houses.",
+      "end": "She falls asleep. You and Robin finish the coffee in the kitchen, whispering about it.",
+      "records": [
+        "The party has asked you to run for the state house, and you have until Thursday",
+        "Robin's feelings are a little hurt"
+      ]
+    }
+  ]
+}

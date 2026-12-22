@@ -1,0 +1,308 @@
+{
+  "id": "on-ramp-say-something",
+  "title": "Say something",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "A04 The speaker who never came",
+  "place": "The fairgrounds, a candidate's picnic",
+  "people": [
+    {
+      "id": "candidate",
+      "role": "a candidate for the state house",
+      "example": "Joan Pickett",
+      "age": 52,
+      "knows_you": "You put up signs for her",
+      "wants": "Somebody who isn't a politician to say why this matters",
+      "knows": "Her introducer has a flat tire forty miles away",
+      "has_wrong": "Thinks anyone who cares about a thing can talk about it"
+    },
+    {
+      "id": "host",
+      "role": "the man running the picnic",
+      "example": "Virgil Tate",
+      "age": 69,
+      "knows_you": "Not at all",
+      "wants": "To get it over with before the rain",
+      "knows": "There are two hundred people and one microphone",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "You've helped a candidate this year",
+    "There's something in your life the race is about: a closed hospital, a cut route, a mill, a school"
+  ],
+  "fills": [
+    "What you talk about comes from your record; the hospital is an example, and so are the numbers of miles"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A04: Lyndon Johnson at a speaking in Blanco, Texas, in 1930. The scene is about what an unready person does with a microphone.",
+    "Santa Barbara Corpus of Spoken American English, SBC026: people who aren't used to talking in public start with their name and their street, and then forget the point and tell what happened."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Two hundred people are eating off paper plates. Joan Pickett comes around the side of the stage fast, with her notes rolled up in her hand, and looks at everybody standing there, and stops at you.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "candidate",
+      "text": "Can you talk?",
+      "replies": [
+        {
+          "text": "About what?",
+          "next": "a3"
+        },
+        {
+          "text": "Me? No.",
+          "next": "a3b"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "candidate",
+      "text": "The hospital. Dr. Amin was going to introduce me, and he's on the side of the road by the county line with a flat. You told me about your dad, the day we did the signs.",
+      "next": "a4"
+    },
+    {
+      "id": "a3b",
+      "who": "candidate",
+      "text": "You talked my ear off about the hospital the whole time we were doing signs. Just do that. Dr. Amin's got a flat.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "host",
+      "text": "It's going to rain in fifteen minutes. I don't care who it is.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "candidate",
+      "text": "I can go up there and say it, but I'm running for something. They'll know that I'm running for something.",
+      "replies": [
+        {
+          "text": "What do I say?",
+          "next": "b1"
+        },
+        {
+          "text": "All right. Give me the microphone.",
+          "next": "c1"
+        },
+        {
+          "text": "I can't, Joan. I'd mess it up for you.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "candidate",
+      "text": "Say who you are. Say what happened. And then say my name and get off. That's all he was going to do.",
+      "replies": [
+        {
+          "text": "All right.",
+          "next": "c1"
+        },
+        {
+          "text": "I can't. I'm sorry.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "You go up. The microphone is set for somebody taller. You say hello, and it squeals, and two hundred people look up from their potato salad.",
+      "replies": [
+        {
+          "text": "I'm Casey Marsh. I live out on the lake road.",
+          "next": "d1"
+        },
+        {
+          "text": "I'm not supposed to be up here.",
+          "next": "d2"
+        },
+        {
+          "text": "(Wait for them to get quiet.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "A man near the front says, \"Which house?\" and you tell him, and he nods. That's better. That's one person.",
+      "next": "f0"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "They laugh, and not in a bad way. Somebody says, \"Me neither.\"",
+      "next": "f0"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "It takes a long time. A baby is the last one to stop.",
+      "next": "f0"
+    },
+    {
+      "id": "f0",
+      "who": "narrator",
+      "text": "Now you have to say it.",
+      "replies": [
+        {
+          "text": "My father had a heart attack in February, and it's fifty-one miles now.",
+          "next": "g1"
+        },
+        {
+          "text": "They closed our hospital, and nobody ever told us why.",
+          "next": "g2"
+        },
+        {
+          "text": "Everybody here knows somebody who had to be driven.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Nobody's eating.",
+      "replies": [
+        {
+          "text": "He didn't make it. My mother was driving.",
+          "next": "g1b",
+          "swaps": [
+            {
+              "when": "your father lived",
+              "text": "He made it. My mother drove ninety the whole way, and he yelled at her about it."
+            }
+          ]
+        },
+        {
+          "text": "I followed behind them the whole way. I could see his hand on the window.",
+          "next": "g1b"
+        }
+      ]
+    },
+    {
+      "id": "g1b",
+      "who": "narrator",
+      "text": "You hadn't ever said that to anybody. It comes out about as loud as if you were talking to one person. A woman at the second table puts her hand on the arm of the man next to her.",
+      "next": "h0"
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "A man yells, \"Money!\"",
+      "replies": [
+        {
+          "text": "That's right. They said it wasn't making enough. It was making some.",
+          "next": "g2b"
+        },
+        {
+          "text": "Then I wish they'd said so. We'd have had a bake sale.",
+          "next": "g2c"
+        }
+      ]
+    },
+    {
+      "id": "g2b",
+      "who": "narrator",
+      "text": "\"That's right,\" somebody else says, and then a few of them say it. You can feel them get ahead of you.",
+      "next": "h0"
+    },
+    {
+      "id": "g2c",
+      "who": "narrator",
+      "text": "That gets a real laugh. You look over, and Virgil Tate is laughing with his mouth full.",
+      "next": "h0"
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "A few heads go up and down.",
+      "replies": [
+        {
+          "text": "Put your hand up if you had to be the one driving.",
+          "next": "g3b"
+        },
+        {
+          "text": "I did. I'll bet some of you did, too.",
+          "next": "g3b"
+        }
+      ]
+    },
+    {
+      "id": "g3b",
+      "who": "narrator",
+      "text": "Hands go up. It's more than you thought. They look around at each other, and it gets quiet, and you don't have anything ready for after that.",
+      "next": "h0"
+    },
+    {
+      "id": "h0",
+      "who": "narrator",
+      "text": "The first drops of rain hit the stage. Joan is standing at the bottom of the steps with her notes, and she isn't looking at them.",
+      "replies": [
+        {
+          "text": "That's all I know. Here's Joan Pickett. She'll tell you what she's going to do about it.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm not done. Somebody ought to have to answer for it.",
+          "next": "e2"
+        },
+        {
+          "text": "(You forget her name.)",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "She comes up and holds your arm a second before she lets go of it. She puts her notes in her pocket. She's a lot better without them.",
+      "end": "Virgil finds you by the trucks after and asks if you'd do it again Thursday, in Milford. A woman you don't know hands you a pie.",
+      "records": [
+        "You spoke at Joan Pickett's picnic, and they listened",
+        "Joan Pickett wants you with her on the road"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You go on another four minutes in the rain. You say some of it twice. Nobody gets up until you're done, and then everybody does, because it's pouring.",
+      "end": "Joan never gets to speak. She says it's all right. In the paper there's a picture of you with your mouth open, and her name is in the last line.",
+      "records": [
+        "You spoke at Joan Pickett's picnic, and the paper ran your picture instead of hers",
+        "Joan Pickett is a little sore at you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You say, \"And here's,\" and then there's nothing there at all. You look at her. She looks at you. \"Joan!\" somebody yells. \"Joan!\" you say.",
+      "end": "She tells that story at every stop for the rest of the summer. She has you stand up when she does it.",
+      "records": [
+        "You forgot Joan Pickett's name in front of two hundred people",
+        "Joan Pickett likes you"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "candidate",
+      "text": "Okay. No, that's okay. Virgil, I'll just go.",
+      "end": "She goes up and does it herself. She tells them about your father, without his name. She does it well, and it isn't how it was.",
+      "records": [
+        "You wouldn't speak at Joan Pickett's picnic",
+        "Joan Pickett told your story for you"
+      ]
+    }
+  ]
+}

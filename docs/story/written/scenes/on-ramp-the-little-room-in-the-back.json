@@ -121,7 +121,13 @@
     {
       "id": "a4",
       "who": "walt",
-      "text": "I was not asleep. Next is stamps.",
+      "text": "Next is stamps.",
+      "swaps": [
+        {
+          "when": "chose:b1",
+          "text": "I was not asleep. Next is stamps."
+        }
+      ],
       "next": "a5"
     },
     {

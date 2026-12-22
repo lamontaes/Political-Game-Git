@@ -1,0 +1,316 @@
+{
+  "id": "on-ramp-three-minutes",
+  "title": "Three minutes",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "A01 Brushed off by the body",
+  "place": "A council meeting, the public comment",
+  "people": [
+    {
+      "id": "chair",
+      "role": "the council president",
+      "example": "Harlan Biggs",
+      "age": 66,
+      "knows_you": "By your address, off the sign-in sheet",
+      "wants": "To be home by nine",
+      "knows": "The ditch is the city's. The attorney told him not to say so.",
+      "has_wrong": "Thinks people come up there because they like to talk"
+    },
+    {
+      "id": "ruiz",
+      "role": "the council member for your district",
+      "example": "Councilwoman Ruiz",
+      "age": 45,
+      "knows_you": "Not at all",
+      "wants": "For somebody else to bring it up",
+      "knows": "There's money left in the drainage budget",
+      "has_wrong": ""
+    },
+    {
+      "id": "boy",
+      "role": "a boy on your street",
+      "offstage": true,
+      "example": "Owen Teller",
+      "age": 4,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "A drainage ditch, a culvert or a storm drain near you is on record as the city's to fix",
+    "A council meeting with public comment is on the calendar"
+  ],
+  "fills": [
+    "The council, its officers and its rules for speakers are the place's own",
+    "If the record holds another hazard, the boxes about the ditch take that instead"
+  ],
+  "sources": [
+    "Donna Boelen, who went from public comment to a council seat in Bloomington, Illinois, on The Bottom-Up Revolution (strongtowns.org, September 2025). Shape taken: a ditch behind the house, a worry about small children, getting upset at the microphone, and years of coming back.",
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting where people from the floor tell a story when they were asked for a question."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a timer on the table with a green light, a yellow light and a red one. A man ahead of you has just finished talking about geese. The council president looks at the sheet and reads your name wrong.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "chair",
+      "text": "Three minutes. Say your address for the record.",
+      "replies": [
+        {
+          "text": "(Tell them about Owen.)",
+          "next": "b1"
+        },
+        {
+          "text": "(Tell them it's their ditch.)",
+          "next": "b2"
+        },
+        {
+          "text": "Is this thing on?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "chair",
+      "text": "It's on. You've used eight seconds.",
+      "replies": [
+        {
+          "text": "(Tell them about Owen.)",
+          "next": "b1"
+        },
+        {
+          "text": "(Tell them it's their ditch.)",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "You tell them about the ditch behind your house. It's five feet deep, and it stays full now. On Sunday a ball went in, and Owen Teller, who's four, went in after it. His mother got him by the hood.",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "chair",
+      "text": "Is the boy all right?",
+      "replies": [
+        {
+          "text": "He's all right. He lost a shoe. It's still down there.",
+          "next": "c1"
+        },
+        {
+          "text": "This time.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You brought the map. You hold it up, and nobody can see it from there. You read them the line that says who owns it, and it's them.",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "chair",
+      "text": "We don't discuss legal matters from the dais.",
+      "replies": [
+        {
+          "text": "It's a ditch. It's not a legal matter.",
+          "next": "c2"
+        },
+        {
+          "text": "A four-year-old fell in it on Sunday.",
+          "next": "b1b"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "chair",
+      "text": "Well, thank God for that. We'd ask parents to keep an eye on their children around the water. I'm not being smart. I raised four.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "chair",
+      "text": "Everything's a legal matter. You'll find that out. Thank you for bringing in the map.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "The light goes yellow. The councilwoman from your part of town is writing something. The president has picked up the next sheet.",
+      "replies": [
+        {
+          "text": "So who fixes it?",
+          "next": "f1"
+        },
+        {
+          "text": "Councilwoman, that's your district. Do you know the ditch I mean?",
+          "next": "g1"
+        },
+        {
+          "text": "You raised four. How many of them did you have to pull out by the hood?",
+          "next": "h1",
+          "swaps": [
+            {
+              "when": "chose:c2",
+              "text": "Would you let your grandchildren play back there?"
+            }
+          ]
+        },
+        {
+          "text": "Thank you for your time.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "chair",
+      "text": "It'd be referred to staff.",
+      "replies": [
+        {
+          "text": "Which one? What's their name?",
+          "next": "f2"
+        },
+        {
+          "text": "When?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "chair",
+      "text": "I don't have that in front of me.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "chair",
+      "text": "In the ordinary course.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "The light goes red, and something under the table buzzes. He looks sorry about the buzzer, and not about anything else.",
+      "replies": [
+        {
+          "text": "I'll be back in two weeks, then.",
+          "next": "e2"
+        },
+        {
+          "text": "I've got a minute of my own I can stand here and wait.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "ruiz",
+      "text": "I know where it is. I've driven by it.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "chair",
+      "text": "We don't go back and forth with speakers, Councilwoman.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "ruiz",
+      "text": "I know we don't. I'm just saying that I've driven by it.",
+      "replies": [
+        {
+          "text": "Then would you walk back there with me?",
+          "next": "e4"
+        },
+        {
+          "text": "And what did you think when you drove by?",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "narrator",
+      "text": "She looks at the president, and at the attorney, who is shaking his head very slightly. \"I thought it looked deep,\" she says.",
+      "next": "f4"
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "Somebody in back laughs. The president's neck gets red above his collar.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "chair",
+      "text": "That's time.",
+      "replies": [
+        {
+          "text": "The light's still yellow.",
+          "next": "e3"
+        },
+        {
+          "text": "All right. I'll see you in two weeks.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "\"Thank you,\" he says. \"Next.\" You sit down next to the man with the geese. \"They never do anything,\" he tells you. \"I've been coming since spring.\"",
+      "end": "The ditch is still full. Owen's other shoe turns up in the grate a month later.",
+      "records": [
+        "You spoke to the council about the ditch, and they passed over it",
+        "The council president knows your name, wrong"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "chair",
+      "text": "We look forward to it.",
+      "end": "He doesn't look forward to it. In two weeks he sees you come in and says something to the clerk, and she writes your name down before you've signed anything.",
+      "records": [
+        "You told the council you'd be back about the ditch",
+        "The council president knows your name"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You stand there. Nobody has ever stood there before, and nobody knows what comes next. The attorney looks in a book. After a while the clerk says, very quietly, \"It's Public Works. It's Dennis. He's in at seven.\"",
+      "end": "You have Dennis's name and the time he gets in. The paper runs two lines about it.",
+      "records": [
+        "You wouldn't leave the microphone at a council meeting, and the paper printed it",
+        "The clerk gave you the name of the man who can fix the ditch"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "ruiz",
+      "text": "Saturday. I've got boots in the car.",
+      "end": "She comes. She goes in up to her knee, and she says a word they don't use on the council.",
+      "records": [
+        "Councilwoman Ruiz has seen the ditch with you",
+        "She owes you an answer about it"
+      ]
+    }
+  ]
+}

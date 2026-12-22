@@ -1,0 +1,287 @@
+{
+  "id": "on-ramp-exact-match",
+  "title": "Exactly as it appears",
+  "stage": "on-ramp",
+  "tone": "light",
+  "pattern": "A03 Turned away from voting, second version, it's you",
+  "place": "The polling place, a little after six in the morning",
+  "people": [
+    {
+      "id": "worker",
+      "role": "a poll worker",
+      "example": "Doris Hahn",
+      "age": 68,
+      "knows_you": "Taught you in third grade",
+      "wants": "For the rule to be the rule",
+      "knows": "Exactly who you are",
+      "has_wrong": "Thinks that knowing you has nothing to do with it"
+    },
+    {
+      "id": "behind",
+      "role": "the woman next in line",
+      "example": "Tanya Fields",
+      "age": 39,
+      "knows_you": "Not at all",
+      "wants": "To vote and be at work by seven",
+      "knows": "She got married in June, and her license hasn't caught up",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "It's Election Day",
+    "The state asks for an ID that matches the book",
+    "Your name in the book and on your ID aren't quite the same"
+  ],
+  "fills": [
+    "The mismatch comes from your record; a middle initial is an example",
+    "What clears it up follows the law where you live"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A03, a voting rule on record.",
+    "Santa Barbara Corpus of Spoken American English, SBC018, people at a front counter going over what the form says and what it means."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Mrs. Hahn taught you in third grade. She has your license in one hand and the book open under the other, and she's looking from one to the other over her glasses.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "worker",
+      "text": "This says Casey J. Marsh. The book says Casey Marsh.",
+      "replies": [
+        {
+          "text": "That's me. Both of those.",
+          "next": "b1"
+        },
+        {
+          "text": "Mrs. Hahn. You know who I am.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "worker",
+      "text": "It says the name shall be exactly as it appears. It's got \"exactly\" underlined.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "worker",
+      "text": "Of course I know who you are. You ate paste.",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "worker",
+      "text": "That doesn't have anything to do with it. It says exactly as it appears.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "behind",
+      "text": "Is this going to be long? I've got to be at work at seven.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "worker",
+      "text": "It's as long as it is. What's the J for?",
+      "replies": [
+        {
+          "text": "James.",
+          "next": "d1",
+          "swaps": [
+            {
+              "when": "you're a woman",
+              "text": "June."
+            }
+          ]
+        },
+        {
+          "text": "I don't tell people that.",
+          "next": "d2"
+        },
+        {
+          "text": "Why does it matter?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "worker",
+      "text": "Well, that isn't in here.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "worker",
+      "text": "I called your mother about you often enough. It's James.",
+      "next": "d4",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "I called your mother about you often enough. It's June."
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "worker",
+      "text": "Because if I let it go for you, then I've got to let it go for the next one, and I don't know what the next one ate.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "behind",
+      "text": "Hold on. Mine says Fields, and I'm in there under Boyle. I just got married. Is that going to be a thing?",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "worker",
+      "text": "Oh, honey.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "There are nine people in line behind her now. A man at the end of it looks at his watch and leaves.",
+      "replies": [
+        {
+          "text": "What can she do, if it doesn't match?",
+          "next": "e0"
+        },
+        {
+          "text": "Is there a form for it? There's always a form.",
+          "next": "f1"
+        },
+        {
+          "text": "This is ridiculous.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "e0",
+      "who": "worker",
+      "text": "She can sign a paper that says she's her. And then somebody at the county looks at it.",
+      "next": "f2"
+    },
+    {
+      "id": "f1",
+      "who": "worker",
+      "text": "There's a pink one. It says \"I am the person I say I am.\" I thought it was silly when I read it.",
+      "next": "f2"
+    },
+    {
+      "id": "g1",
+      "who": "worker",
+      "text": "You may say so. You said that about long division.",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "behind",
+      "text": "Is it something we sign? Just tell me where to sign.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "The pink forms are at the bottom of a box, under the stickers. She gets out two of them. She puts one in front of you and one in front of the woman.",
+      "replies": [
+        {
+          "text": "Let her go first. She's got work.",
+          "next": "h1"
+        },
+        {
+          "text": "(Sign it.)",
+          "next": "h2"
+        },
+        {
+          "text": "How many of those have you got?",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "behind",
+      "text": "Thank you. Seriously. They dock me.",
+      "next": "h3b"
+    },
+    {
+      "id": "h2",
+      "who": "worker",
+      "text": "Neater than that. That's not a signature, that's a worm.",
+      "next": "h3b"
+    },
+    {
+      "id": "h3",
+      "who": "worker",
+      "text": "Twenty. For the whole day.",
+      "next": "h3b"
+    },
+    {
+      "id": "h3b",
+      "who": "narrator",
+      "text": "You look back down the line. It's out the door. Almost everybody in it is over thirty, and about half of them have been married.",
+      "replies": [
+        {
+          "text": "Do you want me to run to the county and get more?",
+          "next": "e1"
+        },
+        {
+          "text": "I'll go down the line and tell them what to have ready.",
+          "next": "e2"
+        },
+        {
+          "text": "(Vote, and go to work.)",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "worker",
+      "text": "You'd be late for whatever it is you do.",
+      "end": "You bring back four hundred. By suppertime she's used three hundred and eleven of them.",
+      "records": [
+        "You went and got the forms, and three hundred and eleven people voted who might not have",
+        "Mrs. Hahn has told everybody about it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "worker",
+      "text": "Use your inside voice.",
+      "end": "You do the whole line twice before you have to go. Nobody gives up and leaves after that. A woman from the paper asks how you spell your name, and you tell her both ways.",
+      "records": [
+        "You kept people in line to vote, and the paper has your name",
+        "Tanya Fields voted and got to work on time"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "worker",
+      "text": "Here's your sticker. Tell your mother I said hello.",
+      "swaps": [
+        {
+          "when": "your mother has died",
+          "text": "Here's your sticker. I thought a lot of your mother."
+        }
+      ],
+      "end": "They run out of pink forms at ten thirty. You hear about it that night on the news.",
+      "records": [
+        "You voted",
+        "The polling place ran out of forms, and people were sent home"
+      ]
+    }
+  ]
+}

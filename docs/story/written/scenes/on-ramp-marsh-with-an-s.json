@@ -1,0 +1,295 @@
+{
+  "id": "on-ramp-marsh-with-an-s",
+  "title": "How do you spell that",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A02 The seat comes to you",
+  "place": "The counting room, late",
+  "people": [
+    {
+      "id": "opal",
+      "role": "a poll worker reading the write-ins out loud",
+      "example": "Opal Finch",
+      "age": 77,
+      "knows_you": "You sat next to her all day",
+      "wants": "To do this right and go to bed",
+      "knows": "You have to read a write-in exactly the way it's written",
+      "has_wrong": "Thinks you must have put your cousins up to it"
+    },
+    {
+      "id": "gus",
+      "role": "another poll worker, making the marks",
+      "example": "Gus Hanley",
+      "age": 62,
+      "knows_you": "You sat across from him all day",
+      "wants": "His pen back",
+      "knows": "Two people filed for three seats",
+      "has_wrong": "Thinks you knew"
+    },
+    {
+      "id": "clerk",
+      "role": "the town clerk",
+      "example": "Marjorie Kent",
+      "age": 60,
+      "knows_you": "Swore you in as a poll worker this morning",
+      "wants": "Three people for three seats",
+      "knows": "What happens to a seat nobody takes",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "You worked at the polls today",
+    "Fewer people filed than there were seats",
+    "Enough write-in votes on the count are for you"
+  ],
+  "fills": [
+    "The count, the seats and who wrote you in come from the real ballots",
+    "How a write-in with a wrong spelling is counted follows the law where you live"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A02: Boonsboro, Maryland, 2022, where a man helping count ballots kept hearing his own name and ended up taking the seat."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The doors are locked, the coffee's gone, and there are three of you left at the table. Opal reads the write-ins out loud, and Gus makes the marks.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "opal",
+      "text": "Town council. \"Mickey Mouse.\" Town council. \"Anybody else.\" Town council. \"Casey Marsh.\"",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "Gus makes the mark. Then he looks at you.",
+      "replies": [
+        {
+          "text": "There must be another one.",
+          "next": "a4"
+        },
+        {
+          "text": "Who wrote that?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "gus",
+      "text": "Another Casey Marsh. In this town. All right.",
+      "next": "a6"
+    },
+    {
+      "id": "a5",
+      "who": "opal",
+      "text": "I can't tell you who wrote it, and I wouldn't, and it's in purple ink.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "opal",
+      "text": "\"Casey Marsh.\" \"Casey Marsh.\" \"Kasey with a K.\" \"That Casey who shoveled my walk.\"",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "gus",
+      "text": "Do I count that one?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "b1"
+        },
+        {
+          "text": "How many people did you shovel out? Ask her.",
+          "next": "b2",
+          "swaps": [
+            {
+              "when": "chose:a4",
+              "text": "I didn't shovel anybody's walk but Mrs. Dunn's."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "opal",
+      "text": "You don't get a say. You're the candidate. Move your chair back.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "opal",
+      "text": "You can't talk to me about it now. You're the candidate. Move your chair back.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "You move your chair back. From there you can't see the ballots, only Opal's glasses and Gus's arm going up and down. She reads for twenty minutes. She does the misspelled ones slowly.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "opal",
+      "text": "\"Marsh.\" \"Marsh, C.\" \"Not Biggs.\" \"Not Biggs, put in Marsh.\"",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "gus",
+      "text": "Did you have cards printed up?",
+      "replies": [
+        {
+          "text": "I had no idea about this.",
+          "next": "c1"
+        },
+        {
+          "text": "I've been sitting next to you since six in the morning, Gus.",
+          "next": "c1"
+        },
+        {
+          "text": "I may have said something at the post office.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "opal",
+      "text": "What did you say?",
+      "replies": [
+        {
+          "text": "That I could do it better than whoever's doing it.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "opal",
+      "text": "Well, there you go. People listen at the post office.",
+      "next": "c4"
+    },
+    {
+      "id": "c1",
+      "who": "gus",
+      "text": "You brought doughnuts. I thought that was funny. Nobody brings doughnuts.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "The clerk comes in with her coat on. She reads the sheet, and turns it over, and reads the front of it again.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "clerk",
+      "text": "Two people filed for three seats. You've got a hundred and twelve. The next one down is the mouse.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "clerk",
+      "text": "You don't have to take it. I have to ask you, and you have to say yes or no, and I'd like to lock up.",
+      "replies": [
+        {
+          "text": "What if I say no?",
+          "next": "d1"
+        },
+        {
+          "text": "A hundred and twelve people?",
+          "next": "d2"
+        },
+        {
+          "text": "Can I sleep on it?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "clerk",
+      "text": "Then the council picks somebody. It'll be Biggs's brother-in-law. It's always Biggs's brother-in-law.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "opal",
+      "text": "A hundred and fourteen, with the shoveling. She doesn't count shoveling.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "clerk",
+      "text": "You can have till Friday noon. After that I've got to put it down as declined.",
+      "replies": [
+        {
+          "text": "Then I'll come in Friday.",
+          "next": "e2"
+        },
+        {
+          "text": "No. I'd just lie there. Let me think a minute.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "gus",
+      "text": "It's Tuesdays. I'd have to see you every Tuesday. I'm the one who runs the sound.",
+      "replies": [
+        {
+          "text": "All right. Yes. I'll do it.",
+          "next": "e1"
+        },
+        {
+          "text": "I can't. I've got enough on my plate. Give it to somebody who wants it.",
+          "next": "e3"
+        },
+        {
+          "text": "I'll come in Friday and tell you.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "The clerk writes it down and has you sign. Opal gets up, comes around the table and shakes your hand. She has purple ink on her thumb.",
+      "end": "You drive home a member of the town council. Nobody's awake to tell.",
+      "records": [
+        "You won a seat on the town council on write-in votes, and you took it",
+        "Opal Finch wrote you in, and she'll never admit it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "clerk",
+      "text": "Noon. I mean it. I've got a dentist at one.",
+      "end": "By morning everybody in town has heard, and four of them tell you what they'd like done about parking.",
+      "records": [
+        "You have until Friday to take a seat you won on write-in votes",
+        "The town knows you were asked"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "gus",
+      "text": "So it's Biggs's brother-in-law.",
+      "end": "Opal doesn't say good night to you. In a week there's a man named Dwight on the council, and he wants to know what he's supposed to do.",
+      "records": [
+        "You turned down a council seat you won on write-in votes",
+        "A hundred and twelve people know you did"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "id": "on-ramp-the-man-who-counted-my-stock",
+  "title": "Closing sale",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "A05 The party asks you to run",
+  "place": "Your store, after closing",
+  "people": [
+    {
+      "id": "recruiter",
+      "role": "the county party chairman",
+      "example": "Dale Rusk",
+      "age": 60,
+      "knows_you": "Buys his paint from you",
+      "wants": "A name people like, for a seat he can't win with his own friends",
+      "knows": "What you owe, because he's on the bank's board",
+      "has_wrong": "Thinks everybody has a price, and that yours is on the counter"
+    },
+    {
+      "id": "worker",
+      "role": "the kid who works for you",
+      "example": "Luis Ortega",
+      "age": 19,
+      "knows_you": "Two years behind your counter",
+      "wants": "To know if he's got a job in March",
+      "knows": "You haven't paid yourself since fall",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You own a store or a shop, and it's failing",
+    "You're in the party, or lean to it",
+    "A county commission seat is on the next ballot"
+  ],
+  "fills": [
+    "The store, what it sells and what it owes are your record's",
+    "If the chairman isn't on a bank's board, he heard what you owe from somebody who is"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A05: Harry Truman in 1922, with his clothing store going under, asked by a political organization to run for county judge.",
+    "Santa Barbara Corpus of Spoken American English, SBC016, a salesman and a customer. Shape taken: how a man selling something agrees with every single thing you say."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a sign in your window that says EVERYTHING MUST GO. Dale Rusk, who runs the county party, has been in the paint aisle for ten minutes, reading the backs of cans. Luis is waiting to mop.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "recruiter",
+      "text": "You had a good store here. My wife did our whole upstairs out of this aisle.",
+      "replies": [
+        {
+          "text": "I've still got it till the end of the month.",
+          "next": "a3"
+        },
+        {
+          "text": "Are you buying something, Dale?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "recruiter",
+      "text": "That's right. That's right. You never know.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "recruiter",
+      "text": "I might. I might take the brushes.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "recruiter",
+      "text": "Did you ever think about the county commission?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "b2"
+        },
+        {
+          "text": "I think about them every time I pay my taxes.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "recruiter",
+      "text": "You ought to. That's just the kind of person who ought to.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "recruiter",
+      "text": "There you go! See, that's good. You could say that. That's exactly what people want to hear.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "recruiter",
+      "text": "Ed Hart's quitting. It's open. And I've been asking around, I said, who is it that people like? Who do they trust? And I kept hearing the same name. You sold everybody in this county their first can of paint.",
+      "replies": [
+        {
+          "text": "And they bought the second one someplace else.",
+          "next": "b5"
+        },
+        {
+          "text": "What's it pay?",
+          "next": "b6"
+        },
+        {
+          "text": "What do you get out of it?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "who": "recruiter",
+      "text": "That's right. They feel bad about it, too. You know what people do when they feel bad? They vote.",
+      "next": "b7"
+    },
+    {
+      "id": "b6",
+      "who": "recruiter",
+      "text": "Thirty-one thousand. And the insurance.",
+      "next": "b7"
+    },
+    {
+      "id": "b7",
+      "who": "worker",
+      "text": "What about the insurance here?",
+      "next": "b8"
+    },
+    {
+      "id": "b8",
+      "who": "narrator",
+      "text": "You don't have any here. Luis knows it. He starts mopping where he already mopped.",
+      "next": "b9"
+    },
+    {
+      "id": "b9",
+      "who": "recruiter",
+      "text": "I know it's none of my business what you've got on the books at First Farmers.",
+      "replies": [
+        {
+          "text": "Then don't make it your business.",
+          "next": "c2"
+        },
+        {
+          "text": "How do you know what I've got at First Farmers?",
+          "next": "c2"
+        },
+        {
+          "text": "It's forty thousand. Everybody else knows, so go ahead.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "recruiter",
+      "text": "Me? I get a good commissioner. That's all I ever wanted for this county.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "recruiter",
+      "text": "I'm on the board over there. I'm just saying that a bank will wait on a man with a steady job. They'll wait a good long time on a commissioner.",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "I'm on the board over there. I'm just saying that a bank will wait on somebody with a steady job. They'll wait a good long time on a commissioner."
+        }
+      ],
+      "replies": [
+        {
+          "text": "And who tells them to wait? You?",
+          "next": "d1"
+        },
+        {
+          "text": "What would I have to do for that?",
+          "next": "d2"
+        },
+        {
+          "text": "Get out of my store, Dale.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "recruiter",
+      "text": "I might say a word. Friends do that.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "recruiter",
+      "text": "Nothing! Nothing. Be yourself.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "recruiter",
+      "text": "The road contract comes up in the spring. The Pryor boys have had it eleven years, they do nice work. I'd just want somebody in there who's got an open mind about the Pryor boys.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "worker",
+      "text": "They did our road. It's got a hole in it you could lose a dog in.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "recruiter",
+      "text": "Son, are you about done with that floor?",
+      "replies": [
+        {
+          "text": "He's all right where he is. He lives on that road.",
+          "next": "f1"
+        },
+        {
+          "text": "If I ran, I'd put the road out for bids.",
+          "next": "f2"
+        },
+        {
+          "text": "Let me think about it, Dale.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "recruiter",
+      "text": "I'm sure they'll get to it. What do you say?",
+      "replies": [
+        {
+          "text": "I'd run. But I'd put that contract out for bids.",
+          "next": "f2"
+        },
+        {
+          "text": "I'd be glad to have the job. I've got nothing against the Pryors.",
+          "next": "e1"
+        },
+        {
+          "text": "No.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "recruiter",
+      "text": "Now, see, you don't want to go and say that right off.",
+      "replies": [
+        {
+          "text": "It's what I'd do. You asked if people trust me.",
+          "next": "f3"
+        },
+        {
+          "text": "Then find somebody else.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "He picks up a brush and bends the bristles back with his thumb. He's thinking about how many other names he has. You watch him run out.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "recruiter",
+      "text": "I can't put a dime behind you if you go around saying that.",
+      "replies": [
+        {
+          "text": "I didn't ask you for a dime.",
+          "next": "e2"
+        },
+        {
+          "text": "And the bank?",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "recruiter",
+      "text": "That'd be up to the bank.",
+      "replies": [
+        {
+          "text": "Then I'll take my chances.",
+          "next": "e2"
+        },
+        {
+          "text": "Let me think about it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "recruiter",
+      "text": "Good. Good. I'll have somebody bring the papers by. And put me down for those brushes, I'll take the lot.",
+      "end": "He pays cash for the brushes. First Farmers sends a letter that says they can see their way to six more months. Luis reads it over your shoulder and doesn't say anything.",
+      "records": [
+        "Dale Rusk's party is backing you for the county commission, and you told him you've got nothing against the Pryor brothers",
+        "The bank gave you six more months",
+        "Luis heard all of it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "recruiter",
+      "text": "You'll lose by forty points.",
+      "end": "He puts the brush back. When he's gone, Luis asks if you need anybody to put up signs. He's got a cousin on that road, too. He's got a lot of cousins on that road.",
+      "records": [
+        "You're running for the county commission without the party's money, and you said why",
+        "Luis and his whole road are with you",
+        "The bank hasn't changed its mind about your store"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "recruiter",
+      "text": "You take your time. I've got till the fifteenth.",
+      "end": "He buys one brush. The bank calls on the tenth, just to see how you're doing.",
+      "records": [
+        "Dale Rusk has asked you to run for the county commission, and he's waiting to hear",
+        "You know what he'd want for it"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "recruiter",
+      "text": "No hard feelings. You've got a temper, that's all. People don't mind that.",
+      "end": "He leaves the brushes on the counter. By Friday he's asked the man who owns the car wash.",
+      "records": [
+        "You turned down Dale Rusk and the county commission",
+        "Luis has been telling people about it"
+      ]
+    }
+  ]
+}

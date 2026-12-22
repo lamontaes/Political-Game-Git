@@ -1,0 +1,290 @@
+{
+  "id": "on-ramp-the-wrong-book",
+  "title": "Not in the book",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "A03 Turned away from voting",
+  "place": "A school gym, on Election Day",
+  "people": [
+    {
+      "id": "worker",
+      "role": "a poll worker with the book of names",
+      "example": "Glenn Avery",
+      "age": 70,
+      "knows_you": "Not at all",
+      "wants": "To follow the sheet they gave him at the training",
+      "knows": "How to look up a name. Not much past that.",
+      "has_wrong": "Thinks there's nothing he can do"
+    },
+    {
+      "id": "grandma",
+      "role": "your grandmother",
+      "example": "Lucille Marsh",
+      "age": 84,
+      "knows_you": "All your life",
+      "wants": "To vote where she's voted since she got married",
+      "knows": "She's never missed one",
+      "has_wrong": "Thinks somebody took her name out on purpose"
+    }
+  ],
+  "needs": [
+    "It's Election Day",
+    "Your grandmother is living, and her name isn't on the rolls where she votes",
+    "You're not in office"
+  ],
+  "fills": [
+    "Why she isn't in the book comes from her record: a move, a dropped name, a rule about not voting",
+    "What she can still do today, and until when, follows the law where she lives",
+    "If your grandmother has died, use your mother, father or another close relative past seventy"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A03, on what a voter can still do: a provisional ballot, the rule in writing, the clerk's office before the polls close.",
+    "Santa Barbara Corpus of Spoken American English, SBC008, for the way a frightened person goes over what happened in order."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You drove your grandmother to vote. She has on her good coat and a pin. The man at the table has gone down the same page of the book three times with a ruler.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "worker",
+      "text": "I've got a Lucas Marsh. I've got a Lyle.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "grandma",
+      "text": "Lucille. L, U, C. I've stood right here since before they put this floor in.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "worker",
+      "text": "Yes, ma'am. You're not in the book, is all.",
+      "replies": [
+        {
+          "text": "Look under her maiden name.",
+          "next": "b1"
+        },
+        {
+          "text": "What does that mean, she's not in the book?",
+          "next": "b2"
+        },
+        {
+          "text": "Is there somebody we can talk to?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "worker",
+      "text": "That'd be the other table. No, I've got them both here. No, ma'am. I'm sorry.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "worker",
+      "text": "It means that I can't give her a ballot. There's a line on my sheet. If they're not in the book, you say you're sorry and you send them home to call the county.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "worker",
+      "text": "The lady who runs it went to get more pens.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "grandma",
+      "text": "I voted in the snow. I voted the day after I buried my husband, I had my black dress on. You ask anybody.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "worker",
+      "text": "I believe you.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "grandma",
+      "text": "Then put me down!",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "It isn't a big gym. The line behind you has quit talking. Your grandmother takes hold of your sleeve.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "grandma",
+      "text": "Let's go. Take me home. I'm not going to stand here and be looked at.",
+      "replies": [
+        {
+          "text": "We're not going home, Grandma.",
+          "next": "d1"
+        },
+        {
+          "text": "Sit down a minute. Let me find out.",
+          "next": "d1"
+        },
+        {
+          "text": "All right. Let's go.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "You get her to a chair under the basketball hoop. She holds her purse on her knees with both hands. When you get back to the table, the man has shut the book.",
+      "replies": [
+        {
+          "text": "There's a ballot you give people when you're not sure. I want one of those.",
+          "next": "f1"
+        },
+        {
+          "text": "Show me where it says that. The rule. In writing.",
+          "next": "g1"
+        },
+        {
+          "text": "What time does the county office close?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "worker",
+      "text": "That's for if they moved.",
+      "replies": [
+        {
+          "text": "Did they tell you that, or are you guessing?",
+          "next": "f2"
+        },
+        {
+          "text": "She's not leaving here without one.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "He gets out a blue folder and turns pages. He turns one page back. The skin over his collar goes red.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "worker",
+      "text": "No. It says anybody. If they say that they're registered. I sent four people home this morning.",
+      "replies": [
+        {
+          "text": "Do you know who they were?",
+          "next": "f4"
+        },
+        {
+          "text": "Then get the ballot. She's eighty-four, and she's sitting under a hoop.",
+          "next": "k1"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "worker",
+      "text": "One of them was my mailman.",
+      "replies": [
+        {
+          "text": "Call him. Call whoever you can. And give me the ballot.",
+          "next": "e2"
+        },
+        {
+          "text": "You didn't know. Get her the ballot.",
+          "next": "k1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "worker",
+      "text": "I've just got the sheet.",
+      "replies": [
+        {
+          "text": "Then read me the sheet.",
+          "next": "f2"
+        },
+        {
+          "text": "Then who wrote the sheet?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "worker",
+      "text": "County. They're there till five. But she'd have to go in person, with something that's got her name on it.",
+      "replies": [
+        {
+          "text": "Grandma, have you got your light bill at home?",
+          "next": "e3"
+        },
+        {
+          "text": "That's forty minutes from here. Look in your folder first.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "who": "narrator",
+      "text": "She does it at a table by herself with her glasses on. She reads every word, both sides. It goes in a separate envelope with her name on it, and he has to tell her that it might not be counted until somebody checks.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "grandma",
+      "text": "Well, they can check. I'm not going anywhere.",
+      "end": "The letter comes in nine days. It says her vote was counted. She puts it in the Bible.",
+      "records": [
+        "Your grandmother voted, because you wouldn't leave",
+        "You know how a vote gets lost, and how to get it back"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He goes to the phone in the coach's office with the door open. \"Ray? It's Glenn, from this morning. Come back down here. No, I was wrong. I was wrong, Ray.\"",
+      "end": "Your grandmother votes. Three of the four come back before the doors close.",
+      "records": [
+        "Your grandmother voted, and so did three people who'd been sent home",
+        "Glenn Avery won't forget your face"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "grandma",
+      "text": "It's on the refrigerator. It's under the rooster.",
+      "end": "You get to the county with eleven minutes to spare, and the rooster, because she wouldn't let go of it. She votes there, standing up.",
+      "records": [
+        "You got your grandmother to the county office in time to vote",
+        "The county has the wrong date for her birthday, and she let them hear about it"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "She doesn't say anything in the car. When you stop in front of her house she takes the pin off and puts it in her purse.",
+      "end": "She tells people she had a cold that day.",
+      "records": [
+        "Your grandmother was turned away from voting, and you took her home"
+      ]
+    }
+  ]
+}

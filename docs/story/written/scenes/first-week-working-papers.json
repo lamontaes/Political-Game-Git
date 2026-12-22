@@ -124,6 +124,12 @@
       "id": "t6",
       "who": "narrator",
       "text": "She picks up the pen and holds it out to you. She doesn't look at you when she does it.",
+      "swaps": [
+        {
+          "when": "chose:s1",
+          "text": "She holds out her hand for the paper. You don't give it to her."
+        }
+      ],
       "replies": [
         {
           "text": "What's it for, Tess? What do you want to buy?",
@@ -297,7 +303,7 @@
       "id": "e1",
       "who": "tess",
       "text": "Three nights.",
-      "end": "You sign it for two nights and Saturday. She does the first week and comes home smelling like onions, very pleased.",
+      "end": "You write in two nights and Saturday. She does the first week and comes home smelling like onions, very pleased.",
       "records": [
         "You signed for Tess to work at the diner, and she keeps what she makes",
         "Tess knows how far behind you are"
