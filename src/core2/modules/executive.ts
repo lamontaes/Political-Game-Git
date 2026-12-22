@@ -164,6 +164,9 @@ const ORDERABLE: Readonly<Record<string, string>> = {
     "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
 };
 
+/** Every order a governor can issue, by its key. */
+export const GOVERNOR_ORDERS: readonly string[] = Object.keys(ORDERABLE);
+
 /** The policy question an executive order answers, by the order's key (for a screen to name it). */
 export const orderQuestionOf = (order: string): string | undefined =>
   ORDERABLE[order];

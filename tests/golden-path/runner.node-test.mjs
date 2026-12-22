@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
   jobOf,
+  ranOutOfTime,
   runSuite,
   specBudget,
   summary,
@@ -14,6 +15,7 @@ import {
 } from "./runner.mjs";
 import { drawPlace } from "./place.ts";
 import { runCommand } from "../../scripts/core2-guard/process.mjs";
+import policies from "../../scripts/core2-guard/policies.json" with { type: "json" };
 const fixturePlace = () => ({
   seed: "fixture",
   key: "fixture",
@@ -341,8 +343,11 @@ test("every accepted spec's own budget, added up, fits its own job's time limit 
   const minutes = jobMinutes();
   for (const job of new Set(rows.map(jobOf))) {
     assert.ok(minutes.get(job) > 5, `${job} job: no time limit in a workflow`);
-    // A job's limit includes five minutes of dependency setup.
-    const limit = (minutes.get(job) - 5) * 60000;
+    // A job's limit includes its setup: the slowest measured, else five minutes. A job with its
+    // own measured setup keeps a minute more, for the runner to say what happened and the upload.
+    const measured = policies.jobSetupMilliseconds[job];
+    const setup = measured === undefined ? 5 * 60000 : measured + 60000;
+    const limit = minutes.get(job) * 60000 - setup;
     const total = rows
       .filter((row) => jobOf(row) === job)
       .reduce((sum, row) => sum + specBudget(row), 0);
@@ -368,4 +373,46 @@ test("a stopped spec's row names the place it was playing, not the first drawn",
   assert.equal(receipt.results[0].status, "timeout");
   assert.equal(receipt.results[0].place.name, "Second, Iowa");
   assert.match(summary(receipt), /Second, Iowa/);
+});
+test("the played path's slowest place can finish on the slowest machine measured", () => {
+  const row = JSON.parse(
+    readFileSync(resolve("docs/roadmap/features.json"), "utf8"),
+  ).features.find((r) => r.job === "played-path");
+  // One place, two machines: East Alto Bonito, Texas took 59 s on one and 347 s on the other.
+  assert.ok(specBudget(row) >= row.measuredMilliseconds * (347 / 59));
+  // The other jobs' specs keep the ordinary ratio.
+  assert.equal(
+    specBudget({ measuredMilliseconds: 100000 }),
+    100000 * policies.specBudgetRatio,
+  );
+});
+test("a spec stopped by its clock says it ran out of time and how far it got, and is still red", async () => {
+  const says = (line) => [
+    process.execPath,
+    "-e",
+    `console.log(${JSON.stringify(line)});console.log("golden-path place: 7 Drawn, Ohio");setInterval(()=>{},1000)`,
+  ];
+  const slow = await suite([
+    spec(
+      "slow",
+      true,
+      says("path-check [2 s, 2025-03-04] filed for the seat"),
+      500,
+    ),
+  ]);
+  assert.equal(slow.regression, true);
+  const said = summary(slow);
+  assert.match(said, /Golden path: RED, RAN OUT OF TIME/);
+  assert.doesNotMatch(said, /REGRESSION/);
+  assert.match(
+    said,
+    /slow RAN OUT OF TIME\. .*Place: Drawn, Ohio \(7\), seed fixture\. How far it got: path-check \[2 s, 2025-03-04\] filed for the seat/,
+  );
+  // A check that failed is a regression, whatever else ran out of time.
+  const both = await suite([
+    spec("slow", true, says("still going"), 500),
+    spec("broken", true, [process.execPath, "-e", "process.exit(1)"]),
+  ]);
+  assert.match(summary(both), /Golden path: REGRESSION/);
+  assert.equal(ranOutOfTime(both.results.find((r) => r.id === "broken")), null);
 });

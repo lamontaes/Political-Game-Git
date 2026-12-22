@@ -28,6 +28,7 @@
  * The research behind the rows is docs/research/speech-structure-2026-11-12.md.
  * Nothing here reads a dice roll; ties go by name.
  */
+import { townNameOf } from "../core2/place-lookup";
 import { factsMadeWith } from "./life-news";
 import { coreAPI } from "../core2/state";
 import { historyOf } from "../core2/past";
@@ -2343,9 +2344,7 @@ export function planSpeech(
     ? null
     : level === "state"
       ? coreStateName((speaker.jurisdiction ?? "").replace(/^US-/, ""))
-      : (local?.realmName ??
-        (core.placeMetadata.placeName ?? "").split(",")[P.zero]?.trim() ??
-        null);
+      : (local?.realmName ?? townNameOf(core));
   const world: Facts = federal
     ? worldFacts(core, person)
     : {
