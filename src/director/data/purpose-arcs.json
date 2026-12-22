@@ -3015,19 +3015,19 @@
       },
       "endings": [
         {
-          "id": "held-the-line",
-          "label": "You held the line",
-          "keeps": "relationship-strained",
-          "when": {
-            "anyReply": ["refuse"]
-          }
-        },
-        {
           "id": "said-you-would-report",
           "label": "You said you would report it",
           "keeps": "relationship-strained",
           "when": {
             "anyReply": ["confront"]
+          }
+        },
+        {
+          "id": "held-the-line",
+          "label": "You held the line",
+          "keeps": "relationship-strained",
+          "when": {
+            "anyReply": ["refuse"]
           }
         },
         {

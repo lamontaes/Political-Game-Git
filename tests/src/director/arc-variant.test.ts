@@ -674,6 +674,27 @@ describe(`variants in a played year (seed ${seed})`, () => {
         scene.variant!.scores.map((row) => row.variant).sort(),
         where,
       ).toEqual(Object.keys(FAMILIES["bribe-pressed"]!.variants).sort());
+      // Saying "I'm reporting it" and then refusing again is still saying it:
+      // every way through that says so ends in the report, unless the last
+      // words take it back kindly (comfort, "I won't tell anyone you came").
+      const unheard: string[] = [];
+      let saidIt = 0;
+      const walk = (node: TreeNode, said: readonly string[]): void => {
+        if (
+          node.end &&
+          said.includes("confront") &&
+          said.at(-1) !== "comfort"
+        ) {
+          saidIt += 1;
+          if (node.end.ending?.id !== "said-you-would-report")
+            unheard.push(`${said.join(" > ")}: ${node.end.ending?.id}`);
+        }
+        for (const reply of node.replies)
+          if (reply.next) walk(reply.next, [...said, reply.line.move]);
+      };
+      walk(scene.talk.tree, []);
+      expect(saidIt, `${where}: ways to say it`).toBeGreaterThan(0);
+      expect(unheard, `${where}: said it, and not kept`).toEqual([]);
       const path = pathTo(scene.talk.tree, "said-you-would-report");
       expect(path, `${where}: a reply that reports`).toBeTruthy();
       const before = played.logByKind.get("scandal.reported")?.size ?? 0;

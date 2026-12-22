@@ -108750,10 +108750,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-one-office-per-ballot.the-law-here-won-t-put-you-on-one-ballot-for-seat-and-the-office-you-re-already-ru",
+      "key": "scene-talk.state-rule-one-office-per-ballot.the-law-here-won-t-put-you-on-one-ballot-for-seat-and-the-office-you-re-already",
       "move": "state-rule-one-office-per-ballot",
       "kind": "spoken",
-      "text": "The law here won't put you on one ballot for {seat} and the office you're already running for. I can't take your papers.",
+      "text": "The law here won't put you on one ballot for {seat} and the office you're already running for. I can't file you.",
       "uses": [
         {
           "subject": "scene",
@@ -108831,7 +108831,7 @@
       "key": "scene-talk.state-rule-one-race-per-body.you-re-already-running-for-another-seat-on-the-body-nobody-runs-for-two-at-once",
       "move": "state-rule-one-race-per-body",
       "kind": "spoken",
-      "text": "You're already running for another seat on the {body}. Nobody runs for two at once, so I can't take your papers for {seat}.",
+      "text": "You're already running for another seat on the {body}. Nobody runs for two at once, so I can't file you for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -108880,10 +108880,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-one-race-per-body.you-ve-already-filed-for-one-seat-there-and-you-can-only-run-for-one-i-can-t-tak",
+      "key": "scene-talk.state-rule-one-race-per-body.you-ve-already-filed-for-one-seat-there-and-you-can-only-run-for-one-i-can-t-fil",
       "move": "state-rule-one-race-per-body",
       "kind": "spoken",
-      "text": "You've already filed for one seat there, and you can only run for one. I can't take your papers for {seat}.",
+      "text": "You've already filed for one seat there, and you can only run for one. I can't file you for {seat}.",
       "uses": [
         {
           "subject": "scene",
