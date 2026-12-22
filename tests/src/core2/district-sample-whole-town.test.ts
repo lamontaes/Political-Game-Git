@@ -29,161 +29,196 @@ import {
 import { coreAPI } from "../../../src/core2/state";
 import { advanceToFilingOpen } from "../../support/gov-test-clock";
 
-it("people met at their doors still stand for the rest of the district", () => {
-  const seed =
-    process.env.GOLDEN_PATH_SEED ||
-    process.env.DISTRICT_SAMPLE_SEED ||
-    randomBytes(8).toString("hex");
-  const passedOver: string[] = [];
-  for (let draw = 0; draw < 6; draw += 1) {
-    const place = drawPlace(`${seed}:${draw}`, "district-sample");
-    const where = `${place.name} (${place.key}), seed ${seed}:${draw}`;
-    setBookkeeping(false);
-    const { core, playerId } = buildBenchWorld(place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: place.key,
-      playerBirthDate: "1980-06-01",
-    });
-    advanceToFilingOpen(core);
-    const api = coreAPI(core);
-    let filingId: string | null = null;
-    let contestId = "";
-    for (const contest of openContests(api)) {
-      const result = fileCandidacy(api, {
-        personId: playerId,
-        contestId: contest.id,
-        platform: [],
+/**
+ * In a town the game keeps as a sample, each counted household stands for
+ * several real ones, and a met one hands all but its own to its neighbors.
+ */
+it.each([
+  ["every household is on record", undefined],
+  ["each household stands for five", 5],
+] as const)(
+  "people met at their doors still stand for the rest of the district where %s",
+  (_, countScale) => {
+    const seed =
+      process.env.GOLDEN_PATH_SEED ||
+      process.env.DISTRICT_SAMPLE_SEED ||
+      randomBytes(8).toString("hex");
+    const passedOver: string[] = [];
+    for (let draw = 0; draw < 6; draw += 1) {
+      const place = drawPlace(`${seed}:${draw}`, "district-sample");
+      const where = `${place.name} (${place.key}), seed ${seed}:${draw}`;
+      setBookkeeping(false);
+      const { core, playerId } = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+        playerBirthDate: "1980-06-01",
+        ...(countScale ? { countScale } : {}),
       });
-      if (result.status !== "refused") {
-        filingId = result.filing.id;
-        contestId = contest.id;
-        break;
-      }
-    }
-    if (!filingId) {
-      passedOver.push(`${where}: no race took the filing`);
-      continue;
-    }
-    // The sample is kept by the day and the cost of voting: asking at another
-    // cost first makes the next reading a fresh one.
-    const read = () => {
-      electorateSample(api, core.date, 1);
-      return electorateSample(api, core.date, 0);
-    };
-    const before = read();
-    const awayBefore = new Map(
-      countedVoters(api).map((v) => [v.id, v.awayMinutes ?? 0]),
-    );
-    const hoursBefore = new Map(
-      countedVoters(api).map((v) => [v.id, v.weeklyMinutes]),
-    );
-    const met = new Set(core.people.keys());
-    knockDoors(api, {
-      filingId,
-      canvasserId: playerId,
-      hours: 6,
-      fillCounted: 60,
-    });
-    const after = read();
-    const inSample = new Set(before.map((v) => v.id));
-    const filledIn = [...core.people.keys()].filter(
-      (id) => !met.has(id) && inSample.has(id),
-    );
-    if (!filledIn.length) {
-      passedOver.push(`${where}: no counted voter was met`);
-      continue;
-    }
-
-    expect(new Set(after.map((v) => v.id)), where).toEqual(inSample);
-    expect(after.length, `${where}: someone stands twice`).toBe(before.length);
-    // Meeting someone changes nothing about how they stand for others: not
-    // their readiness to vote, nor what passed at the door. What the meeting
-    // does settle is whose work away from town it is: the counted record
-    // shares a household's between the members free to do it, and the filled-in
-    // one gives it to a member by name. Only they may read differently.
-    const settled = new Set(
-      filledIn.filter((id) => (awayBefore.get(id) ?? 0) > 0),
-    );
-    for (const id of filledIn)
-      if (!settled.has(id))
-        expect(weeklyWorkOf(core, id), `${where}: ${id}'s hours`).toBe(
-          hoursBefore.get(id),
-        );
-    if (settled.size === filledIn.length) {
-      passedOver.push(`${where}: everyone met is in a home with work away`);
-      continue;
-    }
-    // Nor where they stand on the lean order, whoever they are.
-    const order = (sample: typeof before) => sample.map((v) => [v.id, v.rank]);
-    expect(order(after), where).toEqual(order(before));
-    const stand = (sample: typeof before) =>
-      Object.fromEntries(
-        sample
-          .filter((v) => !settled.has(v.id))
-          .map((v) => [v.id, [v.readiness, v.incumbentLean, v.weight]]),
-      );
-    expect(stand(after), where).toEqual(stand(before));
-
-    // A yes at the door and a friendship with a candidate are this town's: the
-    // people given them stand for everyone else exactly as they did.
-    for (const id of filledIn) {
-      api.meet(id, playerId, {
-        placeId: core.people.get(id)!.householdId,
-        sourceId: `test:${id}`,
-        cause: "neighbors",
-        hours: 40,
-      });
-      api
-        .moduleState(CAMPAIGNS_MODULE_ID)
-        .table("pledges")
-        .put({
-          id: `${id}|${contestId}|${playerId}`,
-          voterId: id,
-          candidateId: playerId,
-          contestId,
-          date: core.date,
-          canvasserId: playerId,
-          causeId: null,
-          firmness: 1,
-        });
-      expect(pledgesOf(api, id).length, `${where}: ${id}`).toBeGreaterThan(0);
-      expect(
-        closenessBetween(core, id, playerId),
-        `${where}: ${id}`,
-      ).toBeGreaterThan(0);
-    }
-    expect(read(), `${where}: a yes or a friendship carried`).toEqual(after);
-
-    // What a place counted from afar makes of it, with no candidate campaigning.
-    const cast = (sample: typeof before) =>
-      countPlaces(
-        sample,
-        [
-          {
-            id: "afar",
-            name: "afar",
-            eligible: 50_000,
-            rightShare: 0.5,
-            votes2024: 0,
-            source: "test",
-          },
-        ],
-        [1, -1].map((side) => ({
-          id: String(side),
-          side,
-          isIncumbent: false,
-          standing: 0,
-          localStanding: 0,
-          recognition: 0,
+      advanceToFilingOpen(core);
+      const api = coreAPI(core);
+      let filingId: string | null = null;
+      let contestId = "";
+      for (const contest of openContests(api)) {
+        const result = fileCandidacy(api, {
+          personId: playerId,
+          contestId: contest.id,
           platform: [],
-        })),
-      ).cast;
-    console.log(
-      `district sample: ${where}; ${filledIn.length} of ${before.length} voters met at the door, ${settled.size} of them in a household with work away from town; votes cast afar ${cast(before)}, then ${cast(after)}`,
+        });
+        if (result.status !== "refused") {
+          filingId = result.filing.id;
+          contestId = contest.id;
+          break;
+        }
+      }
+      if (!filingId) {
+        passedOver.push(`${where}: no race took the filing`);
+        continue;
+      }
+      // The sample is kept by the day and the cost of voting: asking at another
+      // cost first makes the next reading a fresh one.
+      const read = () => {
+        electorateSample(api, core.date, 1);
+        return electorateSample(api, core.date, 0);
+      };
+      const before = read();
+      const awayBefore = new Map(
+        countedVoters(api).map((v) => [v.id, v.awayMinutes ?? 0]),
+      );
+      const hoursBefore = new Map(
+        countedVoters(api).map((v) => [v.id, v.weeklyMinutes]),
+      );
+      const met = new Set(core.people.keys());
+      const opened = new Map(countedVoters(api).map((v) => [v.id, v.weight]));
+      knockDoors(api, {
+        filingId,
+        canvasserId: playerId,
+        hours: 6,
+        fillCounted: 60,
+      });
+      const after = read();
+      const inSample = new Set(before.map((v) => v.id));
+      const filledIn = [...core.people.keys()].filter(
+        (id) => !met.has(id) && inSample.has(id),
+      );
+      if (!filledIn.length) {
+        passedOver.push(`${where}: no counted voter was met`);
+        continue;
+      }
+
+      // The case is the one asked for: those met had stood for several.
+      if (countScale)
+        for (const id of filledIn)
+          expect(opened.get(id), `${where}: ${id} as counted`).toBeGreaterThan(
+            1,
+          );
+      expect(new Set(after.map((v) => v.id)), where).toEqual(inSample);
+      expect(after.length, `${where}: someone stands twice`).toBe(
+        before.length,
+      );
+      // Meeting someone changes nothing about how they stand for others: not
+      // their readiness to vote, nor what passed at the door. What the meeting
+      // does settle is whose work away from town it is: the counted records
+      // share it out between the members free to do it, and the filled-in one
+      // gives a week of it to a member by name
+      // (SG-GOV-met-away-worker-whole-week). Only those who held a share may
+      // read differently.
+      const settled = new Set(
+        before.map((v) => v.id).filter((id) => (awayBefore.get(id) ?? 0) > 0),
+      );
+      for (const id of filledIn)
+        if (!settled.has(id))
+          expect(weeklyWorkOf(core, id), `${where}: ${id}'s hours`).toBe(
+            hoursBefore.get(id),
+          );
+      if (filledIn.every((id) => settled.has(id))) {
+        passedOver.push(`${where}: everyone met is in a home with work away`);
+        continue;
+      }
+      // Nor where they stand on the lean order, whoever they are.
+      expect(
+        after.map((v) => v.id),
+        where,
+      ).toEqual(before.map((v) => v.id));
+      for (const [i, v] of after.entries()) {
+        expect(v.rank, `${where}: ${v.id}'s place`).toBeCloseTo(
+          before[i]!.rank,
+          9,
+        );
+        expect(v.weight, `${where}: ${v.id} stands for`).toBeCloseTo(
+          before[i]!.weight,
+          9,
+        );
+      }
+      const stand = (sample: typeof before) =>
+        Object.fromEntries(
+          sample
+            .filter((v) => !settled.has(v.id))
+            .map((v) => [v.id, [v.readiness, v.incumbentLean]]),
+        );
+      expect(stand(after), where).toEqual(stand(before));
+
+      // A yes at the door and a friendship with a candidate are this town's: the
+      // people given them stand for everyone else exactly as they did.
+      for (const id of filledIn) {
+        api.meet(id, playerId, {
+          placeId: core.people.get(id)!.householdId,
+          sourceId: `test:${id}`,
+          cause: "neighbors",
+          hours: 40,
+        });
+        api
+          .moduleState(CAMPAIGNS_MODULE_ID)
+          .table("pledges")
+          .put({
+            id: `${id}|${contestId}|${playerId}`,
+            voterId: id,
+            candidateId: playerId,
+            contestId,
+            date: core.date,
+            canvasserId: playerId,
+            causeId: null,
+            firmness: 1,
+          });
+        expect(pledgesOf(api, id).length, `${where}: ${id}`).toBeGreaterThan(0);
+        expect(
+          closenessBetween(core, id, playerId),
+          `${where}: ${id}`,
+        ).toBeGreaterThan(0);
+      }
+      expect(read(), `${where}: a yes or a friendship carried`).toEqual(after);
+
+      // What a place counted from afar makes of it, with no candidate campaigning.
+      const cast = (sample: typeof before) =>
+        countPlaces(
+          sample,
+          [
+            {
+              id: "afar",
+              name: "afar",
+              eligible: 50_000,
+              rightShare: 0.5,
+              votes2024: 0,
+              source: "test",
+            },
+          ],
+          [1, -1].map((side) => ({
+            id: String(side),
+            side,
+            isIncumbent: false,
+            standing: 0,
+            localStanding: 0,
+            recognition: 0,
+            platform: [],
+          })),
+        ).cast;
+      console.log(
+        `district sample: ${where}; ${filledIn.length} of ${before.length} voters met at the door, ${settled.size} in a household with work away from town; votes cast afar ${cast(before)}, then ${cast(after)}`,
+      );
+      return;
+    }
+    throw new Error(
+      `seed ${seed}: no drawn place had a counted voter met at a door: ${passedOver.join("; ")}`,
     );
-    return;
-  }
-  throw new Error(
-    `seed ${seed}: no drawn place had a counted voter met at a door: ${passedOver.join("; ")}`,
-  );
-}, 600_000);
+  },
+  600_000,
+);

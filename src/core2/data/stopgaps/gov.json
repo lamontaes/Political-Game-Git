@@ -2250,5 +2250,17 @@
     "addedAt": "2026-12-21",
     "replacement": "The cabinet draw (cabinetCandidate in src/core2/modules/executive.ts) hands over the birth date, home and household the person is filled in with, so the lean weighed is the one they will have.",
     "status": "open"
+  },
+  {
+    "id": "SG-GOV-met-away-worker-whole-week",
+    "kind": "missing-record",
+    "file": "src/core2/modules/voting.ts",
+    "line": 5039,
+    "whatItFakes": "Someone met whose household had a share of the town's work away from town stands for the rest of the district with a whole week of it, and the neighbors who gave up their shares stand with none. The town's hours away are the same in all, but a town where many work away can count a little differently from afar once such a household is met (Gales Ferry, Connecticut: 21,364 votes cast in a place of 50,000 before 42 people were met, 20,934 after).",
+    "why": "A counted record keeps how many of its members work away and not which, so the fill-in has to name someone. Everything else about a met person is read as their record opened.",
+    "addedBy": "campaign reach builder",
+    "addedAt": "2026-12-22",
+    "replacement": "Each counted household's work away from town is held by a member from the opening (counted-groups.ts), so meeting them names nobody new.",
+    "status": "open"
   }
 ]

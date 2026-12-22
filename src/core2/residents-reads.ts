@@ -123,6 +123,14 @@ export function countedStaffOf(
   return jobs;
 }
 
+/** How many real households a person's record stands for, apart from who has been met (`CountedStore.stoodFor`). */
+export function householdsStoodFor(
+  core: CoreState,
+  personId: PersonId,
+): number {
+  return runtimes.get(core)?.store.stoodFor(personId) ?? 1;
+}
+
 /** The record of someone still in the wider population, built from their group's columns. */
 export function residentPerson(
   core: CoreState,

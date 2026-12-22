@@ -146,6 +146,13 @@ export interface CountedHousehold {
    */
   weight?: number;
   /**
+   * How many of those it took on from records filled in as named people, less
+   * any it handed over itself when it was filled in: what `stoodFor` takes
+   * back out, so that who has been met changes nothing about who the town's
+   * records speak for.
+   */
+  tookOn?: number;
+  /**
    * How much of its group's account is this household's, per person, against
    * the group's average of one (`savingWeight` in counted-money.ts): drawn once
    * from the world's seed and its id, so households alike in income, age and
@@ -573,6 +580,20 @@ export class CountedStore {
     return h.weight ?? 1;
   }
 
+  /**
+   * How many real households a person's record stands for apart from who has
+   * been filled in: a named person for those it stood for as counted, and a
+   * counted one without those it has taken on from them since. One for a
+   * person who never had a counted record.
+   */
+  stoodFor(personId: PersonId): number {
+    const m = this.memberOf.get(personId);
+    if (m === undefined) return 1;
+    const h = this.households[this.household[m]!]!;
+    const now = this.state[m] === MemberState.Filled ? 1 : this.weightOf(h);
+    return Math.max(0, now - (h.tookOn ?? 0));
+  }
+
   /** How many real jobs one of a record's counted jobs stands for. */
   headsOfJob(h: CountedHousehold, jobId: string): number {
     return this.jobHeads.get(jobId) ?? this.weightOf(h);
@@ -627,13 +648,21 @@ export class CountedStore {
    * A household record leaves the counts as one real household (filled in):
    * the rest of the households it stood for go to the other households of
    * its group, or of its place when it was alone in the group, so the people
-   * counted stay the same. Returns the people that had nowhere to go.
+   * counted stay the same. `filled` says the household is met, which
+   * `stoodFor` reads through; otherwise (an eviction) only what it had taken
+   * on from filled-in records passes on as theirs. Returns the people that
+   * had nowhere to go.
    */
-  releaseWeight(h: CountedHousehold): number {
-    const rest = this.weightOf(h) - 1;
+  releaseWeight(h: CountedHousehold, filled = true): number {
+    const weight = this.weightOf(h);
+    const rest = weight - 1;
+    const taken = h.tookOn ?? 0;
+    if (filled) h.tookOn = taken - rest;
     if (rest <= 0) return 0;
     this.weightHook?.(h, -rest);
-    return this.spreadPeople(h, rest * this.countedCount(h));
+    const theirs = filled ? 1 : Math.min(1, Math.max(0, taken) / rest);
+    if (!filled) delete h.tookOn;
+    return this.spreadPeople(h, rest * this.countedCount(h), theirs);
   }
 
   /**
@@ -657,8 +686,16 @@ export class CountedStore {
     return survivors > 0 ? this.spreadPeople(h, survivors) : 0;
   }
 
-  /** People who leave a record go to the other households of its group, or of its place when it was alone in it; returns those with nowhere to go. */
-  private spreadPeople(h: CountedHousehold, people: number): number {
+  /**
+   * People who leave a record go to the other households of its group, or of
+   * its place when it was alone in it; returns those with nowhere to go.
+   * `theirs` is the share of them taken on from a filled-in record.
+   */
+  private spreadPeople(
+    h: CountedHousehold,
+    people: number,
+    theirs = 0,
+  ): number {
     if (people <= 0) return 0;
     const near = (pool: Iterable<CountedHousehold>) => {
       const targets: CountedHousehold[] = [];
@@ -700,6 +737,7 @@ export class CountedStore {
         if (!this.jobHeads.has(job.id))
           this.jobHeads.set(job.id, this.weightOf(other));
       other.weight = this.weightOf(other) + added;
+      if (theirs > 0) other.tookOn = (other.tookOn ?? 0) + added * theirs;
       this.weightHook?.(other, added);
       this.weightsVersion++;
       this.changedGroup(other.group);
@@ -867,6 +905,10 @@ export class CountedStore {
         ? { employment: record.household.employment }
         : {}),
     };
+    // One returning to the counts still speaks for those it did before it was met.
+    const before = prior === undefined ? undefined : this.households[prior]!;
+    if (before?.members.some((m) => this.state[m] === MemberState.Filled))
+      if (before.tookOn !== undefined) h.tookOn = before.tookOn;
     this.households.push(h);
     this.householdOf.set(h.id, index);
     return h;

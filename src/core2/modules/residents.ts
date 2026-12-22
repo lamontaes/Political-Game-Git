@@ -1950,7 +1950,7 @@ export function takeResidentHousehold(
     arrears,
   });
   // One real household is filled in; the rest it stood for stay counted.
-  releaseToOne(core, rt, h);
+  releaseToOne(core, rt, h, true);
   store.retire(h, MemberState.Filled);
   rt.filledIn.add(h.id);
   rt.filledAt.set(h.id, makeIsoDate(core.date));
@@ -1966,9 +1966,10 @@ function releaseToOne(
   core: CoreState,
   rt: ResidentsRuntime,
   h: CountedHousehold,
+  filled: boolean,
 ): void {
   const held = heldJobHeads(rt, h);
-  rt.store.releaseWeight(h);
+  rt.store.releaseWeight(h, filled);
   keepJobHeads(core, rt, h, held);
 }
 
@@ -1987,7 +1988,7 @@ export function keepOneCountedHousehold(
   if (!rt || h.gone || weight === 1) return;
   // Its bank savings are its group's (`countedDeposits`): the households it
   // no longer stands for keep their part of them through the group's claims.
-  releaseToOne(core, rt, h);
+  releaseToOne(core, rt, h, false);
   delete h.weight;
   const members = new Set(rt.store.memberIdsOf(h));
   for (const job of rt.jobs.values())

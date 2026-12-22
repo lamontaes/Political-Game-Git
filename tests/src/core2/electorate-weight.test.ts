@@ -10,6 +10,7 @@ import { lawChain } from "../../../src/core2/modules/laws";
 import { electorateSample } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
 import { residentsRuntime } from "../../../src/core2/modules/residents";
+import type { PersonId } from "../../../src/core2/types";
 
 const SCALE = 3;
 
@@ -106,13 +107,20 @@ it("counts each counted voter as many times as its household stands for, and a t
   const after = electorateSample(coreAPI(scaled), date, 0);
   expect(after.map((v) => v.id)).toEqual(before.map((v) => v.id));
   for (const voter of before) expect(voter.weight).toBe(1);
-  // The named adults stand in the line as one person each, whatever the scale.
-  const weightOf = new Map(heavy.map((v) => [v.id, v.weight]));
+  // Everyone the counts have held stands for as many as the town opened them
+  // at, whoever has been filled in since: what a filled-in household handed to
+  // its neighbors' records is read as its own. An adult named from the opening
+  // never had a counted record and stands for one.
+  const record = residentsRuntime(scaled)!.store.memberOf;
+  const weightOf = new Map(
+    after.map((v) => [v.id, record.has(v.id as PersonId) ? SCALE : 1]),
+  );
+  const stillCounted = new Set(townVoters.map((v) => v.id));
   for (const v of after)
-    if (!weightOf.has(v.id)) {
-      expect(scaled.people.has(v.id), `${where}: ${v.id}`).toBe(true);
-      weightOf.set(v.id, 1);
-    }
+    if (!stillCounted.has(v.id))
+      expect(scaled.people.has(v.id as PersonId), `${where}: ${v.id}`).toBe(
+        true,
+      );
   const total = after.reduce((n, v) => n + weightOf.get(v.id)!, 0);
   let passed = 0;
   const expected = after.map((voter) => {

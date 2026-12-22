@@ -122,6 +122,8 @@ import { workFromHome } from "../places";
 import { drawStateHome } from "../places";
 import { feelingBetween } from "../closeness";
 import { isDemoted } from "../counted-groups";
+import { OUTSIDE_MARKET_KIND } from "../opening-outside-market";
+import { householdsStoodFor } from "../residents-reads";
 import {
   decisionLean,
   decisionTraitWeight,
@@ -4997,7 +4999,6 @@ export function electorateSample(
     placeId: string;
     householdId: string;
     workWeek?: number;
-    weight?: number;
   }[] = [
     // The counted list is a day's: someone met since stands as themselves.
     ...countedVoters(api)
@@ -5014,7 +5015,6 @@ export function electorateSample(
         placeId: v.placeId,
         householdId: v.householdId,
         workWeek: workWeekOf(v),
-        weight: v.weight,
       })),
     // Traits move with the years once someone is met; for others they stand
     // as their record opened, as the counted do.
@@ -5028,6 +5028,18 @@ export function electorateSample(
       householdId: p.householdId,
     })),
   ];
+  // A met household's work away from town is one member's whole week.
+  for (const p of townAdults(api)) {
+    const job = p.jobId ? api.state.jobs.get(p.jobId) : undefined;
+    if (
+      job &&
+      api.state.organizations.get(job.organizationId)?.kind ===
+        OUTSIDE_MARKET_KIND
+    ) {
+      api.stopgap("SG-GOV-met-away-worker-whole-week");
+      break;
+    }
+  }
   const lean0 = townLean(api);
   const rows = voters
     .map((voter) => {
@@ -5054,8 +5066,15 @@ export function electorateSample(
       };
     })
     .sort((a, b) => b.lean - a.lean || a.id.localeCompare(b.id));
-  // A record's place in the lean order is by the real voters it stands for.
-  const weightOf = new Map(voters.map((v) => [v.id, v.weight ?? 1]));
+  // A record's place in the lean order is by the real voters it stands for. A
+  // met household hands all but its own to its neighbors' records, so each is
+  // read as it stood before anyone was met.
+  const weightOf = new Map(
+    voters.map((v) => [
+      v.id,
+      householdsStoodFor(api.state as CoreState, v.id as PersonId),
+    ]),
+  );
   const all = rows.reduce((n, r) => n + weightOf.get(r.id)!, 0);
   let before = 0;
   const sample = rows.map((row) => {
