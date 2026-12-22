@@ -155,7 +155,7 @@ import { bargainFacts } from "./bargain-facts";
 import bargainReasons from "./data/bargain-reasons.json" with { type: "json" };
 import { voteStandFacts } from "./vote-stand-facts";
 import { custodyFacts } from "./custody-facts";
-import { meetingFacts } from "./meeting-facts";
+import { meetingFacts, partySaid } from "./meeting-facts";
 import { quarrelFacts } from "./quarrel-facts";
 import { lastDayFacts } from "./last-day-facts";
 import { promiseSubject } from "./promise-talk";
@@ -2242,10 +2242,9 @@ function composeBinding(
   // engine writes yet. stopgapId: SG-WORDS-recall-promise-record
 
   // A chair asking a member to run: the party the record names, by its name.
-  // The lines say "the {party} Party", so a name that already ends in "Party" is given without it.
   if (type.purpose === "ask-to-run" && typeof said.party === "string")
     facts.party = {
-      text: said.party.replace(/\s+party$/i, ""),
+      text: partySaid(said.party),
       sourceRecordIds: [moment.causeId],
     };
 
@@ -2255,7 +2254,7 @@ function composeBinding(
   if (record?.kind === "party-meeting-invited") {
     if (typeof said.party === "string")
       facts.party = {
-        text: said.party.replace(/\s+party$/i, ""),
+        text: partySaid(said.party),
         sourceRecordIds: [moment.causeId],
       };
     if (typeof said.meetingDate === "string")
@@ -2270,7 +2269,7 @@ function composeBinding(
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
     facts.party = {
-      text: said.party.replace(/\s+party$/i, ""),
+      text: partySaid(said.party),
       sourceRecordIds: [moment.causeId],
     };
     // What the party holds and runs in this place, from the offices' terms and
