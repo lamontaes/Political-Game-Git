@@ -24,7 +24,7 @@
     "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
   },
   "fills": [
-    "Tuesday and the library are the party's real next meeting; the school board seat is a real open seat, or that line is left out",
+    "Tuesday and the library are the party's real next meeting; the council seat is a real open seat, or that line is left out",
     "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
@@ -191,11 +191,11 @@
     {
       "id": "d6",
       "who": "patrice",
-      "text": "We've got a meeting Tuesday, at the library. There's a school board seat coming open, and I haven't got one person to even talk about it. I'm not asking you to run. I'm asking would you come and sit in the room.",
+      "text": "We've got a meeting Tuesday, at the library. There's a town council seat coming open, and I haven't got one person to even talk about it. I'm not asking you to run. I'm asking would you come and sit in the room.",
       "swaps": [
         {
           "when": "chose:d3b",
-          "text": "You're going to say no. But we've got a meeting Tuesday, at the library. It isn't about the President, it's about the school board. There's a seat coming open. Anybody can come. I mean anybody, I'd take you."
+          "text": "You're going to say no. But we've got a meeting Tuesday, at the library. It isn't about the President, it's about the town council. There's a seat coming open. Anybody can come. I mean anybody, I'd take you."
         }
       ],
       "replies": [

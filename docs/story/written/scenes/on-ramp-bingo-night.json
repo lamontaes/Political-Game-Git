@@ -298,7 +298,7 @@
     {
       "id": "i3",
       "who": "lady",
-      "text": "I'd vote for that. I'd vote for whoever said that. Who are you, again?",
+      "text": "I'd vote for that. I'd vote for whoever said that.",
       "next": "e2"
     },
     {
@@ -314,8 +314,8 @@
     {
       "id": "e2",
       "who": "lady",
-      "text": "Casey what? How do you spell it?",
-      "end": "She writes it on the back of a bingo card. In the morning you go down and measure. It's two and a quarter inches.",
+      "text": "Are you running for something, or is it just him?",
+      "end": "In the morning you go down and measure. It's two and a quarter inches.",
       "records": [
         "People at the lodge heard your name, and not the candidate's",
         "You measured the broken sidewalk by the bank"

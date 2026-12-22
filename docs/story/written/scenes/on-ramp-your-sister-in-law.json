@@ -1,0 +1,262 @@
+{
+  "id": "on-ramp-your-sister-in-law",
+  "title": "Every Sunday",
+  "stage": "on-ramp",
+  "tone": "warm",
+  "pattern": "A09 Someone put your name in, second version, by somebody who can't stand you",
+  "place": "Your front steps, after Sunday dinner",
+  "people": [
+    {
+      "id": "gail",
+      "role": "your sister-in-law",
+      "example": "Gail Marsh",
+      "age": 50,
+      "knows_you": "Nineteen years of Sundays",
+      "wants": "To eat one dinner without hearing about the state senator",
+      "knows": "You're right about him, which makes it worse",
+      "has_wrong": "Thinks you'll never do it"
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "You have a brother or sister who is married",
+    "A state senator from your own party is up at the next election, and your record disagrees with them on something"
+  ],
+  "fills": [
+    "What you go on about comes from your record; the prescription bill is an example",
+    "The group that's looking for candidates is a real one in this world"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A09, and its question: why did they send in your name before they told you?",
+    "Santa Barbara Corpus of Spoken American English, SBC033, a family argument where two people who don't like each other are the only ones being honest."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your sister-in-law comes out on the steps and pulls the door shut behind her. In nineteen years, Gail has never once come outside to be with you.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gail",
+      "text": "I did something. I'm going to tell you, and I don't want a face.",
+      "replies": [
+        {
+          "text": "What face?",
+          "next": "a3"
+        },
+        {
+          "text": "What did you do?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "gail",
+      "text": "That one.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "gail",
+      "text": "There's a group. They're looking for somebody to run against Senator Price. They had a thing in the back of the magazine, \"Do you know someone?\" And I thought, oh, do I know someone. I know someone every Sunday from two to five.",
+      "replies": [
+        {
+          "text": "You sent in my name?",
+          "next": "b1"
+        },
+        {
+          "text": "You don't even like me.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "gail",
+      "text": "I sent in two pages.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "gail",
+      "text": "No. Not very much. You never let anybody finish a sentence.",
+      "replies": [
+        {
+          "text": "That's not",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "gail",
+      "text": "See?",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "gail",
+      "text": "You know what I had for dinner today? I had the prescription bill. Last week I had the prescription bill. I made a lamb. Nobody said one word about the lamb.",
+      "replies": [
+        {
+          "text": "It was a good lamb.",
+          "next": "c2"
+        },
+        {
+          "text": "He voted against it, Gail. He told people he was for it, and he voted against it.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "gail",
+      "text": "It's too late now.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "gail",
+      "text": "I know he did! I know the date! I could give the speech! My mother cuts hers in half, you think I don't know?",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "gail",
+      "text": "I'm only saying that you tell it to me. You tell it to me, and your brother, and the dog. I can't do anything about it. I can make a lamb.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "gail",
+      "text": "So a woman's going to call you tomorrow. Her name's Teresa. I told her you'd be rude at first.",
+      "replies": [
+        {
+          "text": "What did you write in the two pages?",
+          "next": "f1"
+        },
+        {
+          "text": "You should've asked me.",
+          "next": "f2"
+        },
+        {
+          "text": "I'm not running for the state senate because you're tired of me.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "gail",
+      "text": "The truth. I said you're loud and you interrupt. And I said that you drove my mother to the pharmacy every month for a year, and never told me, I had to hear it from her. I said I don't like you, and I'd vote for you.",
+      "replies": [
+        {
+          "text": "She wasn't supposed to tell you.",
+          "next": "f4"
+        },
+        {
+          "text": "You'd vote for me?",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "gail",
+      "text": "You'd have said no, and then you'd have told me why for an hour.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "gail",
+      "text": "Why not? People have done it for worse. My uncle ran because of a parking ticket.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "Somebody inside is asking where the pie plate went. Gail doesn't get up.",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "gail",
+      "text": "I'll say this once. You'd be good at it. You're awful at dinner. It's the same thing. It's just that you're doing it in the wrong room.",
+      "replies": [
+        {
+          "text": "I'd lose.",
+          "next": "g1"
+        },
+        {
+          "text": "I'd need somebody who'll tell me when to shut up.",
+          "next": "g2"
+        },
+        {
+          "text": "I'll quit bringing it up on Sundays. How's that?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "gail",
+      "text": "You might. You'd be out of the house Sundays, either way.",
+      "replies": [
+        {
+          "text": "I'll talk to her.",
+          "next": "e2"
+        },
+        {
+          "text": "Would you help me, if I did it?",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "gail",
+      "text": "Me? I'd do it for free. I'd do it with a bell.",
+      "replies": [
+        {
+          "text": "Then get a bell.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll talk to this Teresa first.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "gail",
+      "text": "Don't tell your brother yet. Let him find out. He never listens to either one of us.",
+      "end": "She gets the bell. It's the little one from the good china cabinet, and she rings it at you all through the first interview.",
+      "records": [
+        "You're running against Senator Price in your own party",
+        "Gail Marsh is running your campaign, and she still doesn't like you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "gail",
+      "text": "Let her finish her sentence.",
+      "end": "Teresa calls at nine in the morning. You let her finish. She asks you eleven questions, and she's got two pages in front of her the whole time.",
+      "records": [
+        "A group that wants to beat Senator Price is talking to you",
+        "You know what Gail wrote about you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "gail",
+      "text": "You won't.",
+      "end": "You make it two Sundays. On the third one she says, \"Oh, go ahead,\" and passes you the potatoes.",
+      "records": ["You told Gail you weren't interested in running"]
+    }
+  ]
+}

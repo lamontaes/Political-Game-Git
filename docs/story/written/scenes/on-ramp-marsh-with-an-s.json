@@ -45,7 +45,8 @@
   ],
   "fills": [
     "The count, the seats and who wrote you in come from the real ballots",
-    "How a write-in with a wrong spelling is counted follows the law where you live"
+    "How a write-in with a wrong spelling is counted follows the law where you live",
+    "Waits until the game counts write-in votes"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A02: Boonsboro, Maryland, 2022, where a man helping count ballots kept hearing his own name and ended up taking the seat."

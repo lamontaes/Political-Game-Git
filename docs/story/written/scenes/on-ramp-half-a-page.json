@@ -1,0 +1,279 @@
+{
+  "id": "on-ramp-half-a-page",
+  "title": "Half a page",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "A06 The regulars want a slate, second version",
+  "place": "The parking lot at work",
+  "people": [
+    {
+      "id": "yoli",
+      "role": "a nurse's aide on nights",
+      "example": "Yolanda Cruz",
+      "age": 41,
+      "knows_you": "You hand off to each other every morning",
+      "wants": "Three people for the county board, and she's one short",
+      "knows": "The board means to sell the place",
+      "has_wrong": "Thinks they can't be fired for it"
+    },
+    {
+      "id": "ben",
+      "role": "a janitor",
+      "example": "Ben Ostrow",
+      "age": 59,
+      "knows_you": "To say good morning",
+      "wants": "To make it to his pension",
+      "knows": "What was in the wastebasket on the fourth floor",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You work at a hospital, or another place, that the county owns",
+    "Three county board seats are on the next ballot",
+    "You're not in office"
+  ],
+  "fills": [
+    "The board and what it means to do are on record",
+    "Whether somebody who works for the county can sit on the board, and what they'd have to give up, follows the law where you live"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC018, a vet's office changing hands in the morning. Shape taken: the news comes mixed in with the work.",
+    "docs/story/scene-patterns.json, A06."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've just parked. Yolanda, who works nights, is standing between two cars with Ben from the fourth floor, and when you get close they stop talking, and then they start again.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "yoli",
+      "text": "Bed nine's asking for you. She won't take the pills from me, she says you break them better.",
+      "replies": [
+        {
+          "text": "I'll go up first thing. What's going on?",
+          "next": "a3"
+        },
+        {
+          "text": "What are you two doing out here?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "ben",
+      "text": "I didn't take it. I want to say that. It was in the trash.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "yoli",
+      "text": "Show Casey.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "It's half of a page that somebody tore across and didn't tear again. It's got the name of a company on it, and a price, and the word \"vacate.\"",
+      "replies": [
+        {
+          "text": "They're selling us?",
+          "next": "b1"
+        },
+        {
+          "text": "Where did you get this?",
+          "next": "b2"
+        },
+        {
+          "text": "What's \"vacate\"?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "yoli",
+      "text": "The county's voting on it in June. All seven of them. And nobody's going to say a word to anybody until it's done.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "ben",
+      "text": "Fourth floor. The room with the good chairs. I empty it Tuesdays and Fridays.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "yoli",
+      "text": "It means that they want the building. They don't want us in it. They want it empty.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "yoli",
+      "text": "The county board owns this place, did you know that? I never knew it, I've been here sixteen years. They're on the back of the ballot, under the judges. Three of them are up. Nobody ever runs, so they just stay.",
+      "replies": [
+        {
+          "text": "And you want to run.",
+          "next": "d1"
+        },
+        {
+          "text": "Who's going to run against them?",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "yoli",
+      "text": "Me, and Dr. Pell, from the ER. And you. That's three.",
+      "replies": [
+        {
+          "text": "Me? I draw blood.",
+          "next": "f1"
+        },
+        {
+          "text": "Ben, what about you?",
+          "next": "f2"
+        },
+        {
+          "text": "Can they fire us for that?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "yoli",
+      "text": "And everybody in this county's been stuck by you. I went to the store with you that time. It took an hour. Everybody showed you their arm.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "ben",
+      "text": "I'm fourteen months out. I'll put up signs at night. I'm good at nights.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "yoli",
+      "text": "No. They can't do that. Can they?",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "ben",
+      "text": "They let Rosalie go for a sandwich.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "A car pulls in, a nice one. All three of you look at your shoes until it goes by.",
+      "replies": [
+        {
+          "text": "If we win, we'd have to quit. Did you think about that?",
+          "next": "h1"
+        },
+        {
+          "text": "When do you need to know?",
+          "next": "h2"
+        },
+        {
+          "text": "I've got two kids on this insurance, Yolanda.",
+          "next": "h3",
+          "swaps": [
+            {
+              "when": "you have no children",
+              "text": "I'm on this insurance, too, Yolanda."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "yoli",
+      "text": "I looked it up. You can't work for the county and be on the board. So I'd be out of a job by fixing it so everybody else has one. I told my husband, and he laughed for about ten minutes.",
+      "next": "i1"
+    },
+    {
+      "id": "h2",
+      "who": "yoli",
+      "text": "The eighteenth. It's a hundred names to get on, and I've already got all of nights.",
+      "next": "i1"
+    },
+    {
+      "id": "h3",
+      "who": "yoli",
+      "text": "So do I. That's why. If they lock the doors, what have you got then? You've got a card for a place that isn't there.",
+      "next": "i1"
+    },
+    {
+      "id": "i1",
+      "who": "ben",
+      "text": "I'm going to put this back in my pocket now.",
+      "replies": [
+        {
+          "text": "I'm in.",
+          "next": "e1"
+        },
+        {
+          "text": "Let me make a copy of that. Somebody at the paper ought to see it.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll sign for you. I'll get day shift to sign. I can't run.",
+          "next": "e3"
+        },
+        {
+          "text": "I don't want to know about this.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "yoli",
+      "text": "Okay. Okay. Go see about bed nine. Don't say anything. Don't walk different.",
+      "end": "You walk a little different. By the end of the week there's a pot of coffee on every floor that somebody's left for you.",
+      "records": [
+        "You're running for the county board with Yolanda Cruz and Dr. Pell",
+        "If you win, you give up your job"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "ben",
+      "text": "If they ask me, I found it on the floor.",
+      "end": "It's on the front page on Sunday. On Monday the locks on the fourth floor have been changed, and Ben's been moved to the laundry.",
+      "records": [
+        "The paper printed the plan to sell the hospital, because of you",
+        "Ben Ostrow was moved off his floor, and he's never said who he gave it to"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "yoli",
+      "text": "All right. Day shift's sixty people. All right, that's good. I'm still one short.",
+      "end": "You get all sixty. Yolanda finds a man who runs the flower shop across the street, and he's scared to death of needles.",
+      "records": [
+        "You got the day shift to sign for the county board slate",
+        "Yolanda Cruz is running without you"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "yoli",
+      "text": "Go on up, then. She's waiting on you.",
+      "end": "In June there's a notice by the time clock. People stand around it with their coats on. Yolanda reads it and goes home without looking for you.",
+      "records": [
+        "You knew the hospital was being sold, and you kept it to yourself"
+      ]
+    }
+  ]
+}

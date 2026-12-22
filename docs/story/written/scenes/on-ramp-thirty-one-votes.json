@@ -35,7 +35,8 @@
   ],
   "fills": [
     "What you once took on and gave up comes from your record; the ball field is an example",
-    "Whether your partner was one of the thirty-one comes from the ballots; the ending has a swap"
+    "Whether your partner was one of the thirty-one comes from the ballots; the ending has a swap",
+    "Waits until the game counts write-in votes"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A02, and its branch where somebody at home reminds you that you swore off this kind of thing.",
@@ -55,7 +56,7 @@
       "text": "Thirty-one what?",
       "replies": [
         {
-          "text": "Votes. For the water board. For me.",
+          "text": "Votes. For the town council. For me.",
           "next": "a3"
         },
         {
@@ -67,7 +68,7 @@
     {
       "id": "a3",
       "who": "partner",
-      "text": "You didn't run for the water board.",
+      "text": "You didn't run for the town council.",
       "replies": [
         {
           "text": "People wrote me in. Nobody else wanted it.",
@@ -82,14 +83,14 @@
     {
       "id": "a4",
       "who": "partner",
-      "text": "What does the water board do?",
+      "text": "What do they even do down there?",
       "replies": [
         {
-          "text": "Water, I guess.",
+          "text": "Roads, I guess.",
           "next": "b1"
         },
         {
-          "text": "They set what you pay. They're the ones who raised it.",
+          "text": "That water bill in your hand. They set that. They're the ones who raised it.",
           "next": "b2"
         }
       ]
@@ -103,7 +104,7 @@
     {
       "id": "b2",
       "who": "partner",
-      "text": "I know they raised it. I've got it right here in my hand. So they'd call you up and yell at you instead of me yelling at the envelope.",
+      "text": "I know they raised it. So they'd call you up and yell at you instead of me yelling at the envelope.",
       "next": "b3"
     },
     {
@@ -293,9 +294,9 @@
       "id": "e1",
       "who": "partner",
       "text": "Call her back. She's probably still sitting there.",
-      "end": "You're on the water board. You've got a key to a pump house. Sam puts the meetings on the calendar in red.",
+      "end": "You're on the town council. You've got a key to the side door of town hall. Sam puts the meetings on the calendar in red.",
       "records": [
-        "You took a seat on the water board that you won on write-in votes",
+        "You took a seat on the town council that you won on write-in votes",
         "You promised Sam you'd be home every night there isn't a meeting"
       ]
     },
@@ -303,10 +304,10 @@
       "id": "e2",
       "who": "partner",
       "text": "I'll get a hobby.",
-      "end": "You're on the water board. By spring there's a loom in the dining room, and you can't get to the good plates.",
+      "end": "You're on the town council. By spring Sam's mostly asleep when you come in.",
       "records": [
-        "You took a seat on the water board that you won on write-in votes",
-        "Sam has taken up weaving, because of you"
+        "You took a seat on the town council that you won on write-in votes",
+        "You and Sam don't have supper together much"
       ]
     },
     {
@@ -315,7 +316,7 @@
       "text": "I didn't tell you to do that. I want that written down someplace. I didn't say it.",
       "end": "You tell her no. The next water bill is up four dollars, and neither of you mentions it.",
       "records": [
-        "You turned down a seat on the water board",
+        "You turned down a seat on the town council",
         "Sam knows you did it for the two of you"
       ]
     }

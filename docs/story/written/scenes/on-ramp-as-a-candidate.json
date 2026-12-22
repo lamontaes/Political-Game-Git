@@ -1,0 +1,297 @@
+{
+  "id": "on-ramp-as-a-candidate",
+  "title": "As a candidate",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A09 Someone put your name in",
+  "place": "The hardware store, in line with a toilet seat",
+  "people": [
+    {
+      "id": "reporter",
+      "role": "the reporter from the local paper",
+      "example": "Andy Sloane",
+      "age": 23,
+      "knows_you": "Has your name on a list from the clerk",
+      "wants": "One quote from everybody who's filed, by five o'clock",
+      "knows": "You filed on Monday",
+      "has_wrong": "You didn't"
+    },
+    {
+      "id": "brother",
+      "role": "your brother",
+      "example": "Rick Marsh",
+      "age": 46,
+      "knows_you": "All your life",
+      "wants": "To see your face",
+      "knows": "He signed your name. He's been signing your name since high school.",
+      "has_wrong": "Thought it would be funnier than this"
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "You have a brother or a sister who lives near you",
+    "The filing window for the town council is open"
+  ],
+  "fills": [
+    "Whether somebody else can turn in your papers, and what it takes to get your name off again, follows the law where you live. Where it can't happen this way, he put you on the party's list of people to call",
+    "A sister works the same way"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A09: Alexandria Ocasio-Cortez's brother sent in her name, and she got the call.",
+    "Santa Barbara Corpus of Spoken American English, SBC016, two people having two different talks at a store counter."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're in line at the hardware store, with a toilet seat under your arm, when your phone rings.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "reporter",
+      "text": "Hi, is this Casey Marsh? It's Andy, Andy Sloane, I'm with the paper? It's my second week. I just need a minute, if you've got a minute. Why are you running for town council?",
+      "replies": [
+        {
+          "text": "I'm not.",
+          "next": "a3"
+        },
+        {
+          "text": "Who is this?",
+          "next": "a3"
+        },
+        {
+          "text": "What did you say?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "reporter",
+      "text": "I've got you right here. Filed Monday, ten fifteen in the morning. \"Casey R. Marsh, homeowner, concerned citizen.\" Is that not you?",
+      "replies": [
+        {
+          "text": "That's my brother's handwriting. I can tell from here.",
+          "next": "b1"
+        },
+        {
+          "text": "I was at work Monday at ten fifteen.",
+          "next": "b1"
+        },
+        {
+          "text": "Who else is running?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "reporter",
+      "text": "So is that a no comment? Because I've got four other people to call.",
+      "replies": [
+        {
+          "text": "Give me ten seconds.",
+          "next": "c1"
+        },
+        {
+          "text": "Who else is running?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "reporter",
+      "text": "It's Strand. It was only Strand, until you. He told me it was \"a comfort to be unopposed.\" He said that at ten o'clock on Monday, and I guess you came in at ten fifteen.",
+      "replies": [
+        {
+          "text": "A comfort?",
+          "next": "c2"
+        },
+        {
+          "text": "Then put me down as a no. I didn't file.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "You call Rick on the other line. He picks up before it rings, and he's already laughing.",
+      "next": "c1b"
+    },
+    {
+      "id": "c1b",
+      "who": "brother",
+      "text": "What'd they ask you? Did they ask you about parking?",
+      "replies": [
+        {
+          "text": "You signed my name? On a government form?",
+          "next": "c4"
+        },
+        {
+          "text": "I'm going to kill you.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "brother",
+      "text": "You said somebody ought to run against that guy. You said it at Christmas, you said it at Easter, you said it at Dad's birthday with your mouth full. So I was down there for my truck tags.",
+      "swaps": [
+        {
+          "when": "your father has died",
+          "text": "You said somebody ought to run against that guy. You said it at Christmas, you said it at Easter, you said it at my birthday with your mouth full. So I was down there for my truck tags."
+        }
+      ],
+      "replies": [
+        {
+          "text": "And what if I win?",
+          "next": "c5"
+        },
+        {
+          "text": "Get it back.",
+          "next": "c6"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "brother",
+      "text": "I didn't think about that part. Nobody's going to vote for you. No offense.",
+      "next": "d1"
+    },
+    {
+      "id": "c6",
+      "who": "brother",
+      "text": "You've got to go do it yourself. It's a whole other form. It's got a notary.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "reporter",
+      "text": "That's what he said. He said it was a sign that people were satisfied.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "reporter",
+      "text": "I can write that. \"Found at the hardware store, Marsh denied being a candidate.\" Is that okay?",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "The man behind you in line has a snow shovel. He's been listening to all of it. So has the girl at the register.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "reporter",
+      "text": "You still there? I just need a sentence. Why do you want to be on the town council?",
+      "replies": [
+        {
+          "text": "I don't. But somebody ought to make Strand work for it.",
+          "next": "f1"
+        },
+        {
+          "text": "Because nobody should be that comfortable.",
+          "next": "f2"
+        },
+        {
+          "text": "There's been a mistake. My brother did it as a joke.",
+          "next": "f3"
+        },
+        {
+          "text": "I was only trying to buy a toilet seat.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "You hear him typing. The man with the shovel says, \"That's right.\"",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "\"Oh, that's good,\" Andy says, and you hear him typing. You hadn't meant it for him. You'd said it more to the man with the shovel.",
+      "next": "g1"
+    },
+    {
+      "id": "f4",
+      "who": "reporter",
+      "text": "Can I use that?",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "reporter",
+      "text": "Oh. Okay. So who should I say is running against him?",
+      "replies": [
+        {
+          "text": "Nobody, I guess.",
+          "next": "e3"
+        },
+        {
+          "text": "Hold on.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "reporter",
+      "text": "And that's on the record? You're in?",
+      "replies": [
+        {
+          "text": "I'm in.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm thinking about it.",
+          "next": "e2"
+        },
+        {
+          "text": "No. Take it out. I'm not in.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "You've said it out loud in the hardware store. The girl rings up the seat. \"Good luck,\" she says. \"With both.\"",
+      "end": "It's in the paper the next morning, all of it, the toilet seat, too. Rick has bought eleven copies, and he's stopped laughing, because his name's on the form as your treasurer.",
+      "records": [
+        "You're running for the town council, and the whole town knows how it started",
+        "Your brother is your campaign treasurer"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "reporter",
+      "text": "I'll put \"says Marsh is thinking about it.\" You've got till Friday to take your name off.",
+      "end": "It runs on page six. Strand calls you himself that night to ask what it would take.",
+      "records": [
+        "Your name is on the ballot for town council until you take it off",
+        "Strand has called you about it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "reporter",
+      "text": "All right. Sorry to bother you. Good luck with the, whatever it is you're doing.",
+      "end": "You drive down Thursday and sign the form to take your name off. The clerk stamps it. \"That's a comfort to somebody,\" she says.",
+      "records": [
+        "You took your name off the ballot for town council",
+        "Strand is running with nobody against him"
+      ]
+    }
+  ]
+}

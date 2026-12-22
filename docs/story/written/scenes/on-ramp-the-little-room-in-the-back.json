@@ -12,7 +12,7 @@
       "example": "Patrice Odom",
       "age": 47,
       "knows_you": "She has your name on a rental slip",
-      "wants": "One name for the school board seat before she goes home",
+      "wants": "One name for the council seat before she goes home",
       "knows": "The seat has four weeks left to file, and one person has filed",
       "has_wrong": "Thinks the loudest person in the room is a help"
     },
@@ -28,12 +28,12 @@
     },
     {
       "id": "dee",
-      "role": "a school bus driver who comes when her route lets her",
+      "role": "a school crossing guard who works for the town",
       "example": "Dee Salazar",
       "age": 51,
       "knows_you": "Never seen you before",
-      "wants": "Somebody on that board who's been on a bus",
-      "knows": "Which routes got cut, and who walks now",
+      "wants": "A light on the highway crossing",
+      "knows": "Who crosses that road in the dark, and what they carry",
       "has_wrong": "Thinks it can't be her, because she works for them"
     },
     {
@@ -50,11 +50,11 @@
   ],
   "needs": [
     "The party has a chapter that meets where you live",
-    "A school board seat is coming open, and one person has filed",
+    "A town council seat is coming open, and one person has filed",
     "You're not in office"
   ],
   "fills": [
-    "What Craig Hollis wants comes from his record; if he isn't against the buses, box d3 takes what he is against",
+    "What Craig Hollis wants comes from his record; if he hasn't said anything about the crossing, box d2 has a swap",
     "How long is left to file is the record's"
   ],
   "sources": [
@@ -133,7 +133,7 @@
     {
       "id": "a5",
       "who": "patrice",
-      "text": "Walt, honey, let me do the school board, because Dee's got to be up at four thirty. There's a seat coming open. You've got four weeks to file for it. And there's one person filed.",
+      "text": "Walt, honey, let me do the school board, because Dee's got to be up at five. The town council. There's a seat coming open. You've got four weeks to file for it. And there's one person filed.",
       "next": "a6"
     },
     {
@@ -176,7 +176,7 @@
     {
       "id": "c3",
       "who": "dee",
-      "text": "And I work for them. You can't sit on the board and drive the bus, they've got a rule. I asked.",
+      "text": "And I work for them. I'm the crossing guard. You can't sit up there and vote on your own pay, they've got a rule. I asked.",
       "next": "d1"
     },
     {
@@ -188,11 +188,11 @@
     {
       "id": "d2",
       "who": "dee",
-      "text": "He's a nice man, and he wants to cut the rest of the routes. He stood up last spring and said it's good for kids to walk. I've got two little girls who come out to the highway now, in the dark, and stand there with a flashlight, because their stop's gone.",
+      "text": "He's a nice man, and he doesn't want the light. Out on the highway, by the tire place. He stood up last spring and said people ought to just slow down. I've got two little girls who cross there every morning, in the dark, with a flashlight, and it's eleven steps, I counted. They've got me two streets over, where there's already a light.",
       "swaps": [
         {
           "when": "what this person wants is something else, on the record",
-          "text": "He's a nice man, and he hasn't been inside one of those schools since his own kids got out. He told me that himself. He said it like it was a plus."
+          "text": "He's a nice man, and he hasn't been to one council meeting. He told me that himself. He said it like it was a plus."
         }
       ],
       "replies": [
@@ -213,7 +213,7 @@
     {
       "id": "d3",
       "who": "dee",
-      "text": "I told him. He said that's a parent issue.",
+      "text": "I told him. He said, \"Where are the parents?\"",
       "next": "d6"
     },
     {
@@ -237,7 +237,7 @@
     {
       "id": "d5",
       "who": "walt",
-      "text": "Two nights a month, and people call you at home about snow days. It doesn't pay a thing. I've got the forms right here, I carry them around with me.",
+      "text": "Two nights a month, and people call you at home about their trash. It doesn't pay a thing. I've got the forms right here, I carry them around with me.",
       "next": "d6"
     },
     {
@@ -254,7 +254,7 @@
           "next": "g1"
         },
         {
-          "text": "Dee, what if you quit driving?",
+          "text": "Dee, what if you quit?",
           "next": "h1"
         },
         {
@@ -318,7 +318,7 @@
           "next": "e3"
         },
         {
-          "text": "I don't know the first thing about schools.",
+          "text": "I don't know the first thing about running a town.",
           "next": "g3"
         }
       ]
@@ -332,7 +332,7 @@
     {
       "id": "h1",
       "who": "dee",
-      "text": "With what? I've got nineteen years in. I get out with the insurance at twenty-five.",
+      "text": "With what? I've got nineteen years in. I get my pension at twenty-five.",
       "replies": [
         {
           "text": "I wasn't thinking. I'm sorry.",
@@ -347,7 +347,7 @@
     {
       "id": "h2",
       "who": "dee",
-      "text": "I know every kid on the east side by their hat. I'd help them. I'd drive them door to door. Not in the bus.",
+      "text": "I know every kid on the east side by their hat, and I know their mothers. I'd help them. I'd walk them up to the doors.",
       "replies": [
         {
           "text": "Let me take the form home.",
@@ -362,10 +362,10 @@
     {
       "id": "e1",
       "who": "dee",
-      "text": "Ten to six. It's the lot behind the high school. Wear something on your ears.",
-      "end": "You go. The two girls are out by the highway with the flashlight. The littler one waves it at the bus so Dee will see her.",
+      "text": "Quarter of seven. It's the corner by the tire place. Wear something on your ears.",
+      "end": "You go. The two girls are out by the highway with the flashlight. The littler one holds it up over her head, so the trucks will see her.",
       "records": [
-        "You rode along with Dee and saw the stop on the highway",
+        "You stood with Dee and saw the girls cross the highway",
         "Dee, Patrice and Walt know you"
       ]
     },
@@ -385,7 +385,7 @@
       "text": "You fold it and put it in your pocket. Nobody claps or anything. Dee puts three butterscotches in front of you, one at a time.",
       "end": "The form is on your kitchen table. There are four weeks left on it.",
       "records": [
-        "You took home the form to run for school board",
+        "You took home the form to run for the town council",
         "Dee, Patrice and Walt know you"
       ]
     }

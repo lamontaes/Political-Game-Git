@@ -1,0 +1,291 @@
+{
+  "id": "on-ramp-the-maple",
+  "title": "The maple",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A07 A neighbor starts a recall",
+  "place": "The sidewalk in front of your neighbor's stump",
+  "people": [
+    {
+      "id": "arlene",
+      "role": "your neighbor",
+      "example": "Arlene Voss",
+      "age": 62,
+      "knows_you": "Has watched you out of her window for years",
+      "wants": "The mayor out of office by the Fourth of July",
+      "knows": "What day they came with the saw, and what the man was eating",
+      "has_wrong": "The tree was dead. She'll never say so."
+    },
+    {
+      "id": "crew",
+      "offstage": true,
+      "role": "the city's tree man",
+      "example": "Dutch",
+      "age": 50,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "The city took down a tree on your street, or did some other small thing that somebody can't forgive",
+    "The law where you live allows a recall"
+  ],
+  "fills": [
+    "The mayor, and the decision, come from the record",
+    "How many names a recall takes, and what grounds, follows the law where you live"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A07.",
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting where one person's one thing keeps coming back into everybody else's."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a stump in front of Arlene's house, and a card table next to the stump, and Arlene is at the card table. She's put a black ribbon around the stump.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "arlene",
+      "text": "You're just who I want. Sign here.",
+      "replies": [
+        {
+          "text": "What is it?",
+          "next": "a3"
+        },
+        {
+          "text": "I'm sorry about your tree.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "arlene",
+      "text": "It's a recall. We're taking the mayor out.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "arlene",
+      "text": "Thank you. You're the first one who's said it. My sister said, \"It's a tree, Arlene.\" I said, well, we'll see who gets the good china.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "arlene",
+      "text": "A hundred and ten years old. He had it cut down on a Wednesday. He didn't call, he didn't write. A man came to the door with a doughnut in his mouth.",
+      "replies": [
+        {
+          "text": "Wasn't it dead?",
+          "next": "b1"
+        },
+        {
+          "text": "For a tree? You want to recall the mayor for a tree?",
+          "next": "b2"
+        },
+        {
+          "text": "How many names do you need?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "arlene",
+      "text": "It was resting.",
+      "next": "b4"
+    },
+    {
+      "id": "b2",
+      "who": "arlene",
+      "text": "It isn't about the tree. It's about the principle. And the tree.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "arlene",
+      "text": "Four thousand one hundred. I've got nineteen. Two of them are the same person, I think, but he was very upset.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "You look at the stump. You could put your arm down the middle of it, up to the elbow. There are ants.",
+      "replies": [
+        {
+          "text": "Arlene, it's hollow.",
+          "next": "c1"
+        },
+        {
+          "text": "What did the mayor say?",
+          "next": "c2"
+        },
+        {
+          "text": "It dropped a limb on the Millers' car last year.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "arlene",
+      "text": "So is the mayor.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "arlene",
+      "text": "He sent me a letter. \"In the interest of safety.\" I've had it framed. I've got it over the toilet.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "arlene",
+      "text": "The Millers park crooked.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "arlene",
+      "text": "I need somebody to go around with me. I can do the talking. I need somebody people like.",
+      "replies": [
+        {
+          "text": "Thank you.",
+          "next": "d1b"
+        },
+        {
+          "text": "I'm not going to do it, Arlene.",
+          "next": "e4"
+        },
+        {
+          "text": "What about the other stuff he's done?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "arlene",
+      "text": "Don't thank me. It's just how it is. They see me coming, and they turn off the lamp.",
+      "replies": [
+        {
+          "text": "What else has he done, though? Besides the tree.",
+          "next": "f1"
+        },
+        {
+          "text": "I'll go around with you Saturday.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "arlene",
+      "text": "What other stuff?",
+      "replies": [
+        {
+          "text": "He's got his cousin running the garbage, and it's three days late.",
+          "next": "f2"
+        },
+        {
+          "text": "The pool's been closed two summers.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "arlene",
+      "text": "Well, sure, if you want to get into all that.",
+      "replies": [
+        {
+          "text": "You'd get four thousand names on that. You won't get twenty on the tree.",
+          "next": "g1"
+        },
+        {
+          "text": "Forget the recall. Somebody should run against him.",
+          "next": "g2"
+        },
+        {
+          "text": "No. It's your table. I'll sign for the tree.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "arlene",
+      "text": "You want to put garbage on my petition?",
+      "next": "g1b"
+    },
+    {
+      "id": "g2",
+      "who": "arlene",
+      "text": "That's not till next year. I'm sixty-two.",
+      "next": "g3"
+    },
+    {
+      "id": "g1b",
+      "who": "narrator",
+      "text": "She turns the petition around and reads it like somebody else wrote it. She gets out a pen.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "arlene",
+      "text": "All right. But it goes under the tree. The tree's first, and then the garbage, and then your pool.",
+      "replies": [
+        {
+          "text": "Fine. The tree's first.",
+          "next": "e1"
+        },
+        {
+          "text": "Then I'd rather do it right and run for it. Would you help me?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "You do four blocks on Saturday. She gives the man at every door the whole Wednesday, with the doughnut. You wait, and then you ask him if his garbage has been picked up.",
+      "end": "You get two hundred and six names. The mayor's cousin comes by on Monday at five in the morning and picks up everybody's garbage but yours and Arlene's.",
+      "records": [
+        "You're going around with Arlene Voss to recall the mayor",
+        "The mayor knows about you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "arlene",
+      "text": "Press hard. It makes three copies.",
+      "end": "She gets to sixty-one by summer. She plants a new one herself, right behind the stump, where it's going to hit the wires.",
+      "records": ["You signed Arlene's petition to recall the mayor"]
+    },
+    {
+      "id": "e3",
+      "who": "arlene",
+      "text": "For mayor. You. Would you put it in writing that you'd ask before you cut something?",
+      "end": "You put it in writing. She's had it framed, and she wants to know when you're going to get a haircut.",
+      "records": [
+        "You told Arlene Voss you'd run for mayor, and she's told the whole street",
+        "You promised in writing that no tree comes down without asking whoever lives there"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "arlene",
+      "text": "I'll put you down as thinking about it.",
+      "end": "The next time you walk by after dark, her porch light goes off.",
+      "records": [
+        "You wouldn't sign Arlene's petition, and she's put you on a list"
+      ]
+    }
+  ]
+}

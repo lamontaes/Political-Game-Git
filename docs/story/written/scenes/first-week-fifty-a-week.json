@@ -152,7 +152,7 @@
           "next": "d1"
         },
         {
-          "text": "Fifty's a lot. I only get about thirty hours.",
+          "text": "Fifty's a lot. I don't have it, Mom.",
           "next": "g1"
         }
       ]
@@ -167,7 +167,7 @@
           "next": "e1"
         },
         {
-          "text": "I can do forty now, and fifty when they give me more hours.",
+          "text": "I can do forty now, and fifty when the car's paid off.",
           "next": "e2"
         },
         {
@@ -272,14 +272,14 @@
     {
       "id": "g1",
       "who": "mom",
-      "text": "Thirty? I thought it was more like forty. You're never here.",
+      "text": "What do you mean, you don't have it? You get paid every Friday. And you're never here.",
       "replies": [
         {
-          "text": "I'm not always at work.",
+          "text": "I'm not always out spending it.",
           "next": "g2"
         },
         {
-          "text": "I asked for more. They won't give it to me.",
+          "text": "It's the car. I owe on the car.",
           "next": "g3"
         }
       ]
@@ -314,7 +314,7 @@
     {
       "id": "g3",
       "who": "mom",
-      "text": "They did that to me, too. They'll keep you right under, so they don't have to give you the insurance. Did they tell you that? They won't tell you that.",
+      "text": "How much? No, don't tell me. I told you about that car. I told you when it was still on the lot.",
       "next": "g5"
     },
     {

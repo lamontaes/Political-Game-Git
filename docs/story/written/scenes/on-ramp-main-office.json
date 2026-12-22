@@ -1,37 +1,40 @@
 {
-  "id": "first-week-main-office",
+  "id": "on-ramp-main-office",
   "title": "Main office",
-  "stage": "first-week",
+  "stage": "on-ramp",
   "tone": "comic",
-  "pattern": "B6-02 The new face in the room, told from the new face",
-  "place": "The break room at your new job",
+  "pattern": "Getting on the ballot: the names",
+  "place": "Somebody else's break room",
   "people": [
     {
       "id": "pat",
-      "role": "a coworker who has been there forever",
+      "role": "a woman who has worked at the plant forever",
       "example": "Pat Dolan",
       "age": 57,
-      "knows_you": "Saw you carrying a clipboard on Monday",
+      "knows_you": "Not at all. She sees a clipboard.",
       "wants": "To find out how many people you're here to fire",
       "knows": "That somebody from the main office is coming this month",
       "has_wrong": "Thinks it's you"
     },
     {
       "id": "minh",
-      "role": "another coworker, new last year",
+      "role": "a young man who works there",
       "example": "Minh Vo",
       "age": 26,
-      "knows_you": "Hasn't said a word to you",
+      "knows_you": "Not at all",
       "wants": "His lunch, and to stay out of it",
       "knows": "You asked him where the bathroom was",
       "has_wrong": "Nothing. He never thought it was you."
     }
   ],
   "needs": [
-    "You started a job this week",
-    "The place has a main office somewhere else"
+    "You're running, or getting ready to run, for the town council, mayor or the county board",
+    "There's a plant or a warehouse in the place you'd represent"
   ],
-  "fills": ["What the place does comes from your job's records"],
+  "fills": [
+    "What the place does, and what's wrong with the roof, come from its records",
+    "How many names you need, and who can sign, follow the law where you live"
+  ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC014 and SBC018, people at work. Shape taken: everybody already knows what everybody means, and the outsider doesn't."
   ],
@@ -40,7 +43,7 @@
     {
       "id": "k1",
       "who": "narrator",
-      "text": "It's your fourth day. You come into the break room with your lunch, and everybody quits talking. A woman gets up and wipes off a table that isn't dirty.",
+      "text": "You came to the plant at lunchtime with a clipboard to ask people to sign your petition. When you walk into the break room, everybody quits talking. A woman gets up and wipes off a table that isn't dirty.",
       "next": "k2"
     },
     {
@@ -49,7 +52,7 @@
       "text": "You go ahead and sit anyplace. We were just finishing up. We don't take the whole half hour, as a rule.",
       "replies": [
         {
-          "text": "I thought we got forty-five minutes.",
+          "text": "Don't get up on my account.",
           "next": "k3a"
         },
         {
@@ -61,7 +64,7 @@
     {
       "id": "k3a",
       "who": "pat",
-      "text": "Is that what they told you? Well, sure. We could take that. If that's what it says.",
+      "text": "Nobody's getting up. We like to stand. It's good for the back.",
       "next": "k4"
     },
     {
@@ -73,20 +76,20 @@
     {
       "id": "k4",
       "who": "narrator",
-      "text": "The young man across from you is eating noodles and looking hard at the noodles.",
+      "text": "A young man at the next table is eating noodles and looking hard at the noodles.",
       "next": "k5"
     },
     {
       "id": "k5",
       "who": "pat",
-      "text": "I saw you Monday, with the clipboard. You were over by the loading door a long time.",
+      "text": "I saw you pull in, with the clipboard. You were over by the loading door a long time.",
       "replies": [
         {
           "text": "I was looking for the bathroom.",
           "next": "m1"
         },
         {
-          "text": "They told me to count the pallets.",
+          "text": "I was looking at your roof.",
           "next": "m2"
         },
         {
@@ -110,13 +113,13 @@
     {
       "id": "m1b",
       "who": "pat",
-      "text": "On a clipboard?",
+      "text": "With a clipboard?",
       "next": "k6"
     },
     {
       "id": "m2",
       "who": "pat",
-      "text": "Count them. Uh-huh. And what do they do with that number, once they've got it?",
+      "text": "The roof. Uh-huh. And what would you be looking at that for?",
       "next": "k6"
     },
     {
@@ -128,10 +131,10 @@
     {
       "id": "k6",
       "who": "pat",
-      "text": "I'll just say it. We've got people here who've been at it thirty years. Rita's got a husband with the kidneys. So whatever you write down up there, I'd want you to have that.",
+      "text": "I'll just say it. We've got people here who've been at it thirty years. Rita's got a husband with the kidneys. So whatever you write down on there, I'd want you to have that.",
       "replies": [
         {
-          "text": "Pat, I'm new. I started Monday. I run the label machine.",
+          "text": "I'm Casey Marsh. I'm running for town council.",
           "next": "n1"
         },
         {
@@ -139,7 +142,7 @@
           "next": "w1"
         },
         {
-          "text": "Up where?",
+          "text": "Who do you think is going to read it?",
           "next": "u1"
         }
       ]
@@ -147,10 +150,10 @@
     {
       "id": "u1",
       "who": "pat",
-      "text": "The main office! Up there! They said somebody was coming down to look us over, and then here you come.",
+      "text": "The main office! They said somebody was coming down to look us over, and then here you come.",
       "replies": [
         {
-          "text": "I'm from here. I applied online.",
+          "text": "I'm not from the main office. I'm running for town council.",
           "next": "n1"
         },
         {
@@ -171,14 +174,8 @@
       "text": "Okay. Okay. What was that? Was that Rita?",
       "replies": [
         {
-          "text": "It says mustard. I'm the new label guy.",
-          "next": "n1",
-          "swaps": [
-            {
-              "when": "you're a woman",
-              "text": "It says mustard. I'm the new label girl."
-            }
-          ]
+          "text": "It says mustard. I'm running for town council.",
+          "next": "n1"
         },
         {
           "text": "What do you want them to know about this place?",
@@ -198,11 +195,30 @@
       "text": "It has whales on it.",
       "replies": [
         {
-          "text": "I'm not the main office, Pat. I run the label machine.",
+          "text": "Does the town ever send anybody to look at that?",
+          "next": "w5"
+        },
+        {
+          "text": "I'm not the main office, Pat. I'm running for town council.",
           "next": "n2"
         },
         {
           "text": "I'll make sure they hear about it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "who": "pat",
+      "text": "The town? There's an inspector. He comes at Christmas. We give him a ham.",
+      "replies": [
+        {
+          "text": "I'm not the main office. I'm running for the council, and I'd send one who doesn't eat ham.",
+          "next": "n2"
+        },
+        {
+          "text": "I'll make sure somebody hears about it.",
           "next": "e3"
         }
       ]
@@ -216,14 +232,14 @@
     {
       "id": "n1b",
       "who": "pat",
-      "text": "You run labels. That's Donny's old job. You've been letting us wipe tables since Monday?",
+      "text": "Town council. You've been letting me stand here for this? I wiped that table twice.",
       "replies": [
         {
           "text": "I thought you were just clean.",
-          "next": "e1"
+          "next": "n3"
         },
         {
-          "text": "You all scared me to death. I've been eating in my car.",
+          "text": "You scared me to death. I nearly went back out to the car.",
           "next": "e2"
         }
       ]
@@ -234,59 +250,68 @@
       "text": "You let me go through that whole thing about the pool.",
       "replies": [
         {
-          "text": "I'd still tell somebody. It's a good point.",
-          "next": "e4"
+          "text": "I liked the whales.",
+          "next": "n3"
         },
         {
-          "text": "I liked the whales.",
+          "text": "I'd like you to put it on paper. I could do something about that one.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "who": "pat",
+      "text": "What do you want, then?",
+      "replies": [
+        {
+          "text": "Your name on here, so I can get on the ballot.",
           "next": "e1"
+        },
+        {
+          "text": "I want to see that pool.",
+          "next": "e4"
         }
       ]
     },
     {
       "id": "e1",
       "who": "pat",
-      "text": "Get your feet off that table. No, I'm kidding, put them up. Rita! It's the label guy!",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "Get your feet off that table. No, I'm kidding, put them up. Rita! It's the label girl!"
-        }
-      ],
-      "end": "You get the whole forty-five minutes.",
+      "text": "Give it here. Rita! Get over here, it's nobody! It's somebody running for something!",
+      "end": "Everybody signs. One of them signs Rita's name, and Rita crosses it out and does it herself.",
       "records": [
-        "The people at your new job thought you'd come to fire them",
-        "Pat and Minh know you now"
+        "The people in the break room at the plant signed for you",
+        "Pat Dolan and Minh Vo know you"
       ]
     },
     {
       "id": "e2",
       "who": "minh",
       "text": "I knew. I was going to say something. I just wanted to see how long she'd go.",
-      "end": "He moves his noodles over so there's room.",
+      "end": "He moves his noodles over so there's room, and he signs first.",
       "records": [
-        "The people at your new job thought you'd come to fire them",
-        "Pat and Minh know you now"
+        "The people in the break room at the plant signed for you",
+        "Pat Dolan and Minh Vo know you"
       ]
     },
     {
       "id": "e3",
       "who": "pat",
       "text": "You'd do that? I'll get you a picture. I'll get you a picture of it with the pool full.",
-      "end": "You have the picture by two o'clock. On Friday a man in a tie comes in through the loading door, and everybody looks at him, and then at you.",
+      "end": "You have the picture by the time you leave, and no names. On Friday a man in a tie comes in through the loading door with a clipboard, and Pat asks him if he's running for something.",
       "records": [
-        "You let Pat go on thinking you were from the main office",
-        "You have a picture of the roof leaking on the number two line"
+        "You let Pat Dolan think you were from the main office",
+        "You have a picture of the roof leaking at the plant"
       ]
     },
     {
       "id": "e4",
-      "who": "pat",
-      "text": "You think so? I've been saying it for six years, but I've only been saying it in here.",
-      "end": "You write it down on the clipboard for her, and she signs it. Then Rita does.",
+      "who": "narrator",
+      "text": "She takes you back there. It's about half full. Somebody has put a plastic duck in it. Pat writes it all down on the back of your petition, and she signs it, and then Rita does.",
+      "end": "The town has to send somebody when it's in writing. He goes up on a ladder and comes down wet, and nobody gives him a ham.",
       "records": [
-        "You wrote up the leaking roof, and people at work signed it",
-        "Pat and Minh know you now"
+        "You turned in a complaint about the plant's roof, and the town had to look at it",
+        "Pat Dolan and Minh Vo know you"
       ]
     }
   ]

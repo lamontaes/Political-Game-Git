@@ -8,12 +8,12 @@
   "people": [
     {
       "id": "sal",
-      "role": "the ward chairman",
+      "role": "the precinct chairman",
       "example": "Sal Ferrante",
       "age": 71,
       "knows_you": "Never seen you before",
       "wants": "To win back four dollars, and to know who sent you",
-      "knows": "Every vote in the ward and what it wants",
+      "knows": "Everybody who votes in the neighborhood, and what they want",
       "has_wrong": "Thinks nobody comes up those stairs unless they need a job"
     },
     {
@@ -23,7 +23,7 @@
       "age": 63,
       "knows_you": "Never seen you before",
       "wants": "One person who'll make calls and not vanish",
-      "knows": "The ward has lost two hundred voters since the last election and Sal won't hear it",
+      "knows": "The party is losing the neighborhood and Sal won't hear it",
       "has_wrong": "Thinks you'll be gone by Easter"
     },
     {
@@ -42,7 +42,8 @@
     "You're not in office"
   ],
   "fills": [
-    "The office is where the city's party keeps it; the tire shop is an example"
+    "The office is where the city's party keeps it; the tire shop is an example",
+    "What Bev says about losing voters has to be true of the world's own count for the precinct; if the party has gained there, use the other version of this scene"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A13 (Roosevelt's club over a saloon) and B24 (a volunteer turned away because nobody sent him).",
@@ -240,7 +241,7 @@
     {
       "id": "v1",
       "who": "bev",
-      "text": "Dead or in Florida. That's two hundred we've lost since the last one, and that's the ones I know about. Don't say it loud. He thinks we've still got them.",
+      "text": "Dead or in Florida. Or they moved over to the other side. There's more every time. Don't say it loud. He thinks we've still got them.",
       "next": "w1"
     },
     {
@@ -261,7 +262,7 @@
       "text": "What's she telling you?",
       "replies": [
         {
-          "text": "She says you're losing the ward.",
+          "text": "She says you're losing the neighborhood.",
           "next": "x1"
         },
         {
@@ -301,7 +302,7 @@
     {
       "id": "x1c",
       "who": "bev",
-      "text": "I say. I've got it in pencil. Two hundred and six. You carried the ward by ninety last time, Sal. You go ahead and do that on your fingers.",
+      "text": "I say. I've got it in pencil. It's more than you won by the last time, Sal. You go ahead and count them.",
       "next": "x1d"
     },
     {
@@ -391,7 +392,7 @@
       "text": "Here. Take the red pencil, it's got an eraser. If they've moved, write down where.",
       "end": "You do six blocks on Saturday. You see Mrs. Dombrowski's feet. Eleven of the crossed-out ones turn out to be alive.",
       "records": [
-        "You knocked on doors for the ward and found voters the party had crossed out",
+        "You knocked on doors for the precinct and found voters the party had crossed out",
         "Bev counts on you, and Sal knows your name"
       ]
     },
@@ -400,7 +401,7 @@
       "who": "bev",
       "text": "Come Tuesday. They're not here Tuesdays. You can hear yourself think.",
       "end": "You make sixty calls on Tuesday. Nineteen people pick up, and one of them wants to know about the streetlight.",
-      "records": ["You made calls for the ward", "Bev counts on you"]
+      "records": ["You made calls for the precinct", "Bev counts on you"]
     },
     {
       "id": "e3",

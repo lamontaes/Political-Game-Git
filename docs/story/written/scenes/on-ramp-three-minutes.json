@@ -9,7 +9,7 @@
     {
       "id": "chair",
       "role": "the council president",
-      "example": "Harlan Biggs",
+      "example": "Harlan Tolliver",
       "age": 66,
       "knows_you": "By your address, off the sign-in sheet",
       "wants": "To be home by nine",
@@ -56,7 +56,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "There's a timer on the table with a green light, a yellow light and a red one. A man ahead of you has just finished talking about geese. The council president looks at the sheet and reads your name wrong.",
+      "text": "There's a timer on the table with a green light, a yellow light and a red one. A man ahead of you has just finished talking about geese. The council president looks at the sheet and calls you up.",
       "next": "a2"
     },
     {
@@ -254,7 +254,7 @@
     {
       "id": "h1",
       "who": "narrator",
-      "text": "Somebody in back laughs. The president's neck gets red above his collar.",
+      "text": "Somebody in back laughs. The president doesn't.",
       "next": "h2"
     },
     {
@@ -275,11 +275,11 @@
     {
       "id": "e1",
       "who": "narrator",
-      "text": "\"Thank you,\" he says. \"Next.\" You sit down next to the man with the geese. \"They never do anything,\" he tells you. \"I've been coming since spring.\"",
-      "end": "The ditch is still full. Owen's other shoe turns up in the grate a month later.",
+      "text": "\"Thank you,\" he says. \"Next.\" You sit down next to the man with the geese. \"I've been coming since spring,\" he tells you.",
+      "end": "The ditch is still full.",
       "records": [
         "You spoke to the council about the ditch, and they passed over it",
-        "The council president knows your name, wrong"
+        "The council president knows who you are"
       ]
     },
     {

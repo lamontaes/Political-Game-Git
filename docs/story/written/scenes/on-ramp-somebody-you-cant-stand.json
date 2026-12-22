@@ -1,0 +1,321 @@
+{
+  "id": "on-ramp-somebody-you-cant-stand",
+  "title": "Somebody you can't stand",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "A10 The mentor who makes a call, second version, from an enemy",
+  "place": "The council member's sunroom",
+  "people": [
+    {
+      "id": "vera",
+      "role": "a council member who's fought you for years",
+      "example": "Vera Stahl",
+      "age": 79,
+      "knows_you": "You've yelled at each other in public",
+      "wants": "Her seat to go to somebody who can't be pushed around",
+      "knows": "She has until about spring",
+      "has_wrong": "Thinks you're only stubborn. You were right about the landfill."
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "You've been on the other side from a council member more than once, on the record",
+    "The council member is ill"
+  ],
+  "fills": [
+    "What you fought about comes from both your records; the landfill is an example",
+    "If the council names who fills an empty seat where you live, she offers to say your name; if the voters do, she offers to back you"
+  ],
+  "sources": [
+    "A Port Townsend, Washington, council member's account of being asked by a departing member to take her seat, found in a search of a League of Women Voters session; the transcript itself wouldn't open, so only that much is used.",
+    "docs/story/scene-patterns.json, A10, and its choice to turn the help down.",
+    "Santa Barbara Corpus of Spoken American English, SBC011, older women who say the hard thing in the middle of the small one."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've fought Vera Stahl at every council meeting for six years. She called your house and asked you to come over, and she didn't say why. She's in a chair by the window with a blanket on her knees and a cat on the blanket.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "vera",
+      "text": "You've gotten heavy.",
+      "replies": [
+        {
+          "text": "You've gotten thin.",
+          "next": "a3"
+        },
+        {
+          "text": "What do you want, Vera?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "vera",
+      "text": "That's the first honest thing anybody's said to me since Christmas. They all tell me I look wonderful.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "vera",
+      "text": "Sit down. You always loom. Don't sit there, that's hers.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "vera",
+      "text": "It's in the bones. I'll be on the council till about March, and then I expect I won't be on anything.",
+      "replies": [
+        {
+          "text": "I'm sorry.",
+          "next": "b1"
+        },
+        {
+          "text": "Does anybody know?",
+          "next": "b2"
+        },
+        {
+          "text": "(Say nothing.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "vera",
+      "text": "No, you're not. You're surprised. It's all right.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "vera",
+      "text": "You. And the cat. My daughter thinks it's my hip.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "vera",
+      "text": "Good. I had a minister in here for an hour.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "vera",
+      "text": "They've got a boy picked out. Lyman Crewe's nephew. He came to see me, he brought a fern. He agreed with everything I said. I told him that the moon was a public utility, and he said that was a good point.",
+      "replies": [
+        {
+          "text": "So fight it.",
+          "next": "c2"
+        },
+        {
+          "text": "Why are you telling me?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "vera",
+      "text": "I'm fighting it right now. What does this look like?",
+      "next": "c3b"
+    },
+    {
+      "id": "c3",
+      "who": "vera",
+      "text": "Why do you think?",
+      "next": "c3b"
+    },
+    {
+      "id": "c3b",
+      "who": "narrator",
+      "text": "The cat gets up, turns around, and lies down again facing you.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "vera",
+      "text": "I've sat up there for twenty-two years, and there's been one person who made me go home and look something up. I couldn't stand you. I'd see you coming down the aisle with that folder.",
+      "replies": [
+        {
+          "text": "You called me a public nuisance. It's in the minutes.",
+          "next": "d1"
+        },
+        {
+          "text": "I couldn't stand you, either.",
+          "next": "d2"
+        },
+        {
+          "text": "Did you ever look up the landfill?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "vera",
+      "text": "You were. I'd say it again.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "vera",
+      "text": "I know it. You've got a face like a window.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "vera",
+      "text": "I did.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "narrator",
+      "text": "She looks out at the yard for a while.",
+      "next": "d3c"
+    },
+    {
+      "id": "d3c",
+      "who": "vera",
+      "text": "The map was wrong. I knew it the week after we voted. I should have said so, and I didn't, because it was you.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "vera",
+      "text": "When I go, there's going to be an empty chair. I'd like to say who I want in it, and I'd like it to be somebody Lyman can't have lunch with.",
+      "replies": [
+        {
+          "text": "You and I don't agree on one thing.",
+          "next": "f1"
+        },
+        {
+          "text": "I'd take the landfill back up. First thing.",
+          "next": "f2"
+        },
+        {
+          "text": "Why not your daughter?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "vera",
+      "text": "We agree on plenty. You just never let me get to it. You think they'd have built that library if I hadn't been mean?",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "vera",
+      "text": "I'd be disappointed if you didn't. Say it was me that was wrong. Say it after, though. Not before.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "vera",
+      "text": "She's nice.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "vera",
+      "text": "I'm not asking you to like me. I've got a pen here. I can write the letter today, my hand's good till about noon.",
+      "replies": [
+        {
+          "text": "Write it.",
+          "next": "e1"
+        },
+        {
+          "text": "I don't want your seat handed to me. I'll run for it.",
+          "next": "e2"
+        },
+        {
+          "text": "I can't. Not from you.",
+          "next": "e3"
+        },
+        {
+          "text": "Tell them about the landfill first. Yourself.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "vera",
+      "text": "You want me to stand up in there and say that Casey Marsh was right.",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "h2"
+        },
+        {
+          "text": "You don't have to stand up.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "She laughs until it hurts her. She holds on to the arm of the chair, and you don't know if you should call somebody. She waves at you to sit back down.",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "vera",
+      "text": "God, you're awful. All right. Tuesday. You'd better come, I'm only doing it the once.",
+      "replies": [
+        {
+          "text": "I'll be there.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "vera",
+      "text": "Hand me that book to press on. Is it two s's in \"successor,\" or three?",
+      "end": "The letter's a page long. It doesn't say one kind word about you. It says you do the reading.",
+      "records": [
+        "Vera Stahl asked the council to give you her seat",
+        "She told you she's dying, and she hasn't told her family"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "vera",
+      "text": "Then you'd better start now. He's got a fern.",
+      "end": "She tells the paper she's for you, and she tells them why, and it's not flattering. Lyman Crewe quits calling on her. She says it's the best thing about the whole business.",
+      "records": [
+        "You're running for Vera Stahl's seat, with her behind you",
+        "She told you she's dying, and she hasn't told her family"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "vera",
+      "text": "No. I didn't think so. I wouldn't have, either.",
+      "end": "She has the cat put in the carrier so it won't follow you out. In April there's a young man in her chair, and he agrees with everybody.",
+      "records": [
+        "You turned down Vera Stahl's help",
+        "Lyman Crewe's nephew has her seat"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "She does it on Tuesday, sitting down. She says the map was wrong and that you said so at the time, and she has the clerk read back the page. You could hear the clock. Then she names you, and Lyman Crewe drops his pen.",
+      "end": "They have to dig up the test wells again. It costs a great deal of money, and it's in the paper for a month.",
+      "records": [
+        "Vera Stahl said in public that you were right about the landfill, and asked for you to have her seat",
+        "The landfill is being looked at again"
+      ]
+    }
+  ]
+}

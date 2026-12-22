@@ -1,0 +1,304 @@
+{
+  "id": "on-ramp-all-in-favor",
+  "title": "All in favor",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A08 Your neighbors pick a leader",
+  "place": "The laundry room of your building, a tenants' meeting",
+  "people": [
+    {
+      "id": "mrsk",
+      "role": "the tenants' president for nineteen years",
+      "example": "Estelle Kaplan",
+      "age": 83,
+      "knows_you": "As 4C",
+      "wants": "To quit, and to be begged not to",
+      "knows": "Where all the keys are",
+      "has_wrong": "Thinks somebody will beg"
+    },
+    {
+      "id": "ty",
+      "role": "a neighbor from the third floor",
+      "example": "Tyrone Webb",
+      "age": 36,
+      "knows_you": "You helped with his couch once",
+      "wants": "Heat, and for this to be over",
+      "knows": "The boiler has been off five days",
+      "has_wrong": ""
+    },
+    {
+      "id": "fitz",
+      "role": "a neighbor who also wants it",
+      "example": "Gerald Fitch",
+      "age": 54,
+      "knows_you": "Left a note on your door about your music",
+      "wants": "To be president. He has a speech.",
+      "knows": "The rules of order, all of them",
+      "has_wrong": "Thinks people like rules"
+    }
+  ],
+  "needs": [
+    "You rent in a building with a tenants' group, or belong to another neighborhood group",
+    "Its leader is quitting",
+    "You're not in office"
+  ],
+  "fills": [
+    "What's broken in the building is on record; the boiler is an example"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A08: Abraham Lincoln, elected captain by his neighbors, which surprised him.",
+    "Santa Barbara Corpus of Spoken American English, SBC010, a small board stuck on a point of order."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There are twenty-six people in the laundry room, all in their coats. The boiler's been out for five days. Mrs. Kaplan is standing on the bottom step, holding a shoebox.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "mrsk",
+      "text": "Nineteen years I've done this. I'm eighty-three. I'm tired. I'm resigning, and nobody's going to talk me out of it.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "Nobody tries to talk her out of it. A dryer buzzes.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "mrsk",
+      "text": "Nobody.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "fitz",
+      "text": "I'd like to place my own name in nomination. I've prepared some remarks.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "ty",
+      "text": "I nominate 4C.",
+      "replies": [
+        {
+          "text": "Me?",
+          "next": "b1"
+        },
+        {
+          "text": "Ty, no.",
+          "next": "b1"
+        },
+        {
+          "text": "What do I have to do?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "ty",
+      "text": "You got my couch around that landing. Everybody said it couldn't go. You just stood there and looked at it for a while.",
+      "next": "c0"
+    },
+    {
+      "id": "b2",
+      "who": "ty",
+      "text": "Call the landlord. Get us some heat. That's it, that's the whole job.",
+      "next": "c0"
+    },
+    {
+      "id": "c0",
+      "who": "fitz",
+      "text": "Point of order. A nomination needs a second.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Eleven people say \"Second.\"",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "fitz",
+      "text": "One at a time.",
+      "replies": [
+        {
+          "text": "Let him give his remarks.",
+          "next": "d1"
+        },
+        {
+          "text": "Let's just vote. It's forty-eight degrees in here.",
+          "next": "d2"
+        },
+        {
+          "text": "I don't want it. Give it to Gerald.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "He has cards. The first one is about noise. The second one is about noise in the stairwell. A little girl lies down on the folding table and puts her mittens over her eyes.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "ty",
+      "text": "How many of those have you got?",
+      "next": "d2b"
+    },
+    {
+      "id": "d2",
+      "who": "fitz",
+      "text": "There's a ten-day notice requirement for a vote.",
+      "next": "d2b"
+    },
+    {
+      "id": "d3",
+      "who": "ty",
+      "text": "Gerald wrote up my grandmother for frying fish.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "mrsk",
+      "text": "All in favor of 4C.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "It's all of them. It's all of them but Gerald, and Mrs. Kaplan, who has her arms crossed. You've got your hand halfway up, and you don't remember putting it there.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "mrsk",
+      "text": "So that's how it is. All right. Here's the box.",
+      "replies": [
+        {
+          "text": "Mrs. Kaplan, I can't do this without you.",
+          "next": "f1"
+        },
+        {
+          "text": "Thank you. What's in it?",
+          "next": "f2"
+        },
+        {
+          "text": "I'll do it if Gerald does the letters.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "mrsk",
+      "text": "No. You can't.",
+      "next": "e0"
+    },
+    {
+      "id": "f2",
+      "who": "mrsk",
+      "text": "Keys. The landlord's home number. Not the one he gives you. The one where his mother picks up.",
+      "replies": [
+        {
+          "text": "His mother?",
+          "next": "f4"
+        },
+        {
+          "text": "Give me that. I'll call her right now.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "mrsk",
+      "text": "She's ninety. She grew up on the second floor of a building with no heat. You tell her how cold it is and let her do the rest.",
+      "replies": [
+        {
+          "text": "I'll call her right now.",
+          "next": "e2"
+        },
+        {
+          "text": "You call her. You know how. I'll hold the phone.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "fitz",
+      "text": "What letters?",
+      "replies": [
+        {
+          "text": "Every letter. Certified. You'd be very good at it.",
+          "next": "e3"
+        },
+        {
+          "text": "The angry ones.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e0",
+      "who": "narrator",
+      "text": "She keeps hold of the box. She sits down on the step and opens it on her knees.",
+      "next": "e0b"
+    },
+    {
+      "id": "e0b",
+      "who": "mrsk",
+      "text": "Come here. Look. This is the good number. His mother picks up.",
+      "replies": [
+        {
+          "text": "You call. I'll stand here and learn.",
+          "next": "e1"
+        },
+        {
+          "text": "Let me do it. You tell me what to say.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "\"Sylvia?\" she says. \"It's Estelle. We've got babies in here in their snowsuits.\" Then she doesn't say anything else for a long time. She just nods, and holds the phone out so everybody can hear the yelling on the other end. It isn't at her.",
+      "end": "There's a man at the boiler in an hour and ten minutes. You're the president of the tenants' association. Mrs. Kaplan tells people that she's the one who's training you.",
+      "records": [
+        "You're president of your building's tenants, and Mrs. Kaplan is teaching you",
+        "The heat came back on the night you were elected"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "A very old woman picks up. You tell her who you are, and that it's forty-eight degrees. \"Forty-eight,\" she says. You hear her put down the phone and holler, \"Leonard!\"",
+      "end": "There's a man at the boiler in an hour and ten minutes. You're the president of the tenants' association, and you've got a shoebox.",
+      "records": [
+        "You're president of your building's tenants",
+        "The landlord's mother knows your name"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "fitz",
+      "text": "I'd need letterhead.",
+      "end": "He writes eleven letters that week. The landlord's lawyer calls you and asks if there's any way to make him stop. The heat's on by Thursday.",
+      "records": [
+        "You're president of your building's tenants, and Gerald Fitch is the secretary",
+        "The landlord's lawyer has your number"
+      ]
+    }
+  ]
+}

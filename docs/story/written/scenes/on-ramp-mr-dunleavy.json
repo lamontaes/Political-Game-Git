@@ -1,0 +1,310 @@
+{
+  "id": "on-ramp-mr-dunleavy",
+  "title": "He has your essay",
+  "stage": "on-ramp",
+  "tone": "warm",
+  "pattern": "A10 The mentor who makes a call",
+  "place": "A campaign office in an old shoe store",
+  "people": [
+    {
+      "id": "dunleavy",
+      "role": "your old civics teacher, running for Congress",
+      "example": "Francis Dunleavy",
+      "age": 67,
+      "knows_you": "Had you third period",
+      "wants": "One person near him who'll tell him no",
+      "knows": "What you wrote when you were sixteen",
+      "has_wrong": "Thinks voters are like a class"
+    },
+    {
+      "id": "kim",
+      "role": "his campaign manager",
+      "example": "Kim Sorrell",
+      "age": 35,
+      "knows_you": "Not at all",
+      "wants": "Him to stop at two minutes",
+      "knows": "He's eleven points down",
+      "has_wrong": "Thinks you're another favor"
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "A teacher or an old boss of yours is running for an office, or holds one"
+  ],
+  "fills": [
+    "Which subject and which year come from your record",
+    "How far behind he is comes from the race"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A10, a mentor who offers to pick up the phone.",
+    "Santa Barbara Corpus of Spoken American English, SBC012, a teacher in front of a class. Shape taken: he asks a question, waits, and answers it himself."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Mr. Dunleavy had you for civics, third period. He's running for Congress now, out of an old shoe store, and he's standing in front of the place where the boots used to be, reading something out loud to nobody.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "dunleavy",
+      "text": "Marsh! Third row, by the radiator. What are the three branches?",
+      "replies": [
+        {
+          "text": "Come on, Mr. Dunleavy.",
+          "next": "a3"
+        },
+        {
+          "text": "Legislative, executive, judicial.",
+          "next": "a3b"
+        },
+        {
+          "text": "You've still got that tie.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "dunleavy",
+      "text": "You never did the reading.",
+      "next": "a4"
+    },
+    {
+      "id": "a3b",
+      "who": "dunleavy",
+      "text": "In that order. Why in that order? Nobody ever knows that. It's the order they wrote them in!",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "kim",
+      "text": "Frank, you've got the realtors in forty minutes. Two minutes. You talk for two minutes, and then you eat a roll.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "dunleavy",
+      "text": "She has a watch. She holds it up. I taught for thirty-eight years by a bell, and I never once finished.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "dunleavy",
+      "text": "I heard you were at loose ends. Your mother told me, at the bank.",
+      "swaps": [
+        {
+          "when": "your mother has died",
+          "text": "I heard you were at loose ends. Somebody told me, at the bank."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I'm all right.",
+          "next": "b1"
+        },
+        {
+          "text": "She shouldn't have said anything.",
+          "next": "b1",
+          "swaps": [
+            {
+              "when": "your mother has died",
+              "text": "They shouldn't have said anything."
+            }
+          ]
+        },
+        {
+          "text": "I am. I hate what I'm doing.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "dunleavy",
+      "text": "You said that when you failed the midterm.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "dunleavy",
+      "text": "Good. That's the first thing you've said to me in fifteen years that I believed.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "dunleavy",
+      "text": "I've got a former student with the county, and one with the governor. I could pick up the phone. Or you could work here for not very much money, and I'll be out of a job in November, and so will you.",
+      "replies": [
+        {
+          "text": "What would I do here?",
+          "next": "d1"
+        },
+        {
+          "text": "Who's the one with the governor?",
+          "next": "d2"
+        },
+        {
+          "text": "I don't want a favor.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "kim",
+      "text": "We've got a person for the phones. We've got a person for signs. I don't know what this is, Frank.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "dunleavy",
+      "text": "I want somebody to tell me when I'm wrong. She tells me when I'm long. It isn't the same.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "dunleavy",
+      "text": "Pruitt. You remember him. He copied off you. He's an assistant to something now. He'd take my call, he owes me a term paper.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "dunleavy",
+      "text": "It isn't a favor. I kept your essay. Nobody keeps an essay as a favor.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "He goes behind the counter and comes up with a folder, and he takes a piece of notebook paper out of it. It's your handwriting, from when you still made circles over the letter i.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "dunleavy",
+      "text": "\"Why I Would Not Want to Be President.\" You were sixteen. \"Because everybody around you would be scared to tell you that you had something in your teeth.\"",
+      "replies": [
+        {
+          "text": "I got a C on that.",
+          "next": "f1"
+        },
+        {
+          "text": "You've had that all this time?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "dunleavy",
+      "text": "You spelled \"President\" wrong. Twice.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "kim",
+      "text": "Do you have anything in your teeth right now, Frank?",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "dunleavy",
+      "text": "I don't know. That's my point.",
+      "replies": [
+        {
+          "text": "What were you reading out loud when I came in?",
+          "next": "g1"
+        },
+        {
+          "text": "Then I'll tell you. You sound like you're about to give a quiz.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "dunleavy",
+      "text": "It's for the realtors. It starts with the Northwest Ordinance.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "Kim looks up from her watch. It's the first time she's looked at you.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "dunleavy",
+      "text": "People ought to know it.",
+      "replies": [
+        {
+          "text": "They ought to. Tell them about the house you grew up in, instead.",
+          "next": "h1"
+        },
+        {
+          "text": "Tell them after you win.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "He opens his mouth. He shuts it. He takes a pencil from behind his ear and draws a line through most of the page.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "kim",
+      "text": "What are you doing Monday?",
+      "replies": [
+        {
+          "text": "I'll be here Monday.",
+          "next": "e1"
+        },
+        {
+          "text": "I think I'd rather have that call to the governor's office, if it's still open.",
+          "next": "e2"
+        },
+        {
+          "text": "I've got to find something on my own, Mr. Dunleavy. But don't read them that.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dunleavy",
+      "text": "Bring a pencil. Nobody ever brought a pencil.",
+      "end": "He talks to the realtors for three minutes and ten seconds, about a porch. By October he's five down. He introduces you everywhere as \"the one who tells me.\"",
+      "records": [
+        "You work for Francis Dunleavy's campaign for Congress",
+        "Kim Sorrell trusts your ear"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "dunleavy",
+      "text": "It's still open. I'd have liked the other one. All right. Let me find Pruitt's number.",
+      "end": "You start in the governor's mail room in two weeks. Pruitt shows you around. He asks you if Dunleavy's still mad about the term paper.",
+      "records": [
+        "You have a job in the governor's office, because Francis Dunleavy made a call",
+        "You owe him one"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "dunleavy",
+      "text": "You never did take help. I wrote that on your report card.",
+      "end": "He gives you back the essay. There's a note on the bottom in red that you never saw, because you never turned it over. \"Would vote for.\"",
+      "records": [
+        "You turned down help from Francis Dunleavy",
+        "You have the essay you wrote when you were sixteen"
+      ]
+    }
+  ]
+}

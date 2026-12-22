@@ -1,0 +1,381 @@
+{
+  "id": "on-ramp-the-back-table",
+  "title": "The back table",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A06 The regulars want a slate",
+  "place": "Your diner, at the back table",
+  "people": [
+    {
+      "id": "norm",
+      "role": "a regular",
+      "example": "Norm Beasley",
+      "age": 70,
+      "knows_you": "Has had the same breakfast in here for eleven years",
+      "wants": "To be mayor",
+      "knows": "Every single thing the mayor has done wrong",
+      "has_wrong": "Thinks people would vote for him"
+    },
+    {
+      "id": "connie",
+      "role": "another regular",
+      "example": "Connie Reyes",
+      "age": 33,
+      "knows_you": "Drives a mail route; stops at ten",
+      "wants": "The council gone, and Norm not in it",
+      "knows": "Everybody's address",
+      "has_wrong": ""
+    },
+    {
+      "id": "hal",
+      "role": "another regular, who hardly talks",
+      "example": "Hal Brandt",
+      "age": 66,
+      "knows_you": "Nods",
+      "wants": "More toast",
+      "knows": "More than the rest of them",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You own or run a place where people sit and talk: a diner, a barbershop, a bar",
+    "Three or more council seats are on the next ballot",
+    "You're not in office"
+  ],
+  "fills": [
+    "What the council did comes from the record; painting the curbs yellow is an example"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A06, a business owner whose customers want to run a slate out of the place.",
+    "Santa Barbara Corpus of Spoken American English, SBC032, neighbors talking politics standing up, each one waiting for the other to finish."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The back table has been there since six thirty. They've had nine cups of coffee and one order of toast. Norm has drawn something on the back of a place mat.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "norm",
+      "text": "Casey. Come here and look at this. Leave the pot.",
+      "replies": [
+        {
+          "text": "I've got a grill going, Norm.",
+          "next": "a3"
+        },
+        {
+          "text": "What is it?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "norm",
+      "text": "It's a slate. Me for mayor. Connie, district one. Hal, district three. And this box right here in the middle is you.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "connie",
+      "text": "He drew it like a football team.",
+      "replies": [
+        {
+          "text": "Why am I in the middle?",
+          "next": "b1"
+        },
+        {
+          "text": "You want to run Hal?",
+          "next": "b2"
+        },
+        {
+          "text": "What did they do now?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "norm",
+      "text": "You've got the building.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "hal",
+      "text": "I didn't say I would.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "norm",
+      "text": "They painted the curb! Out here! It's yellow from the hydrant to the corner. Where am I supposed to put my truck? I've parked there for eleven years. I went down there and asked them who wanted it, and they said it was a study.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "connie",
+      "text": "It isn't only him. I've got forty houses that can't get a car in front of them now. I've got a woman on oxygen, and the fella has to walk the tanks up from the corner.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "norm",
+      "text": "So we talked it over. And the four of us are in here every morning anyhow.",
+      "replies": [
+        {
+          "text": "I'm in here because I own it.",
+          "next": "d1"
+        },
+        {
+          "text": "Who's going to vote for you, Norm?",
+          "next": "d2"
+        },
+        {
+          "text": "The four of you. I haven't said anything.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "norm",
+      "text": "That's what I'm saying! People know you. You feed them.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "norm",
+      "text": "Who wouldn't?",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "narrator",
+      "text": "Connie finds something to look at in the sugar.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "norm",
+      "text": "We'd have the meetings here. We'd put a sign in the window. \"The People's Table.\"",
+      "replies": [
+        {
+          "text": "Half the people who eat here like the mayor.",
+          "next": "f1"
+        },
+        {
+          "text": "Would you buy more than toast?",
+          "next": "f2"
+        },
+        {
+          "text": "Connie, can I talk to you up front?",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "norm",
+      "text": "Who does?",
+      "replies": [
+        {
+          "text": "He does. He's here every Friday. He has the fish.",
+          "next": "f3"
+        },
+        {
+          "text": "I'm not telling you that, you'd go sit with them.",
+          "next": "f3b"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "hal",
+      "text": "I'd have eggs.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "norm",
+      "text": "You feed him? You give him the fish?",
+      "next": "f4"
+    },
+    {
+      "id": "f3b",
+      "who": "norm",
+      "text": "I would, too.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "connie",
+      "text": "I'd run. I'll say it. I'd run by myself if I had to. I just don't want to do it off of a place mat.",
+      "replies": [
+        {
+          "text": "Then I'll run with you.",
+          "next": "h1"
+        },
+        {
+          "text": "You can meet here. I'm not going on any ballot.",
+          "next": "e2"
+        },
+        {
+          "text": "Not in here. I've got to feed everybody.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "She comes up to the register with her mailbag. She keeps her voice down.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "connie",
+      "text": "He can't be mayor. He called the priest a crook at his own mother's funeral. But I think he's right about the rest of it.",
+      "replies": [
+        {
+          "text": "Then you run for mayor.",
+          "next": "g3"
+        },
+        {
+          "text": "So how do you tell him?",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "connie",
+      "text": "Me? I'm on a route till three.",
+      "next": "g5"
+    },
+    {
+      "id": "g4",
+      "who": "connie",
+      "text": "I was hoping it'd be you. He likes you. You give him the end piece.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
+      "who": "hal",
+      "text": "She ought to be mayor.",
+      "next": "g6"
+    },
+    {
+      "id": "g6",
+      "who": "narrator",
+      "text": "Neither of you heard him come up. He puts down exact change for the toast.",
+      "next": "g7"
+    },
+    {
+      "id": "g7",
+      "who": "hal",
+      "text": "Everybody thinks so. Ask anyone on the route. Norm thinks so. He's only got himself up there because nobody else said it.",
+      "replies": [
+        {
+          "text": "Connie, I'll run if you'll be at the top.",
+          "next": "h1"
+        },
+        {
+          "text": "I'll let you all meet here. That's as far as I go.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "You go back and turn over the place mat, and draw it again. Norm watches you put Connie in the big box.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "norm",
+      "text": "Where am I?",
+      "replies": [
+        {
+          "text": "District three. You know where every one of them parks.",
+          "next": "h3"
+        },
+        {
+          "text": "You're the one who tells people why. You're good at that.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "hal",
+      "text": "Good. I don't have to do it.",
+      "next": "h4"
+    },
+    {
+      "id": "h4",
+      "who": "narrator",
+      "text": "Norm studies it for so long that his coffee gets cold. He moves the salt off the corner.",
+      "next": "h5"
+    },
+    {
+      "id": "h5",
+      "who": "norm",
+      "text": "Put it in the window.",
+      "replies": [
+        {
+          "text": "It's going in the window.",
+          "next": "e1"
+        },
+        {
+          "text": "After you order something.",
+          "next": "e1b"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "connie",
+      "text": "Give me that. If it's going in the window, somebody's got to write it so people can read it.",
+      "end": "It's in the window by noon. On Friday the mayor comes in for the fish, reads it, and sits down anyway. He leaves you a bigger tip than he ever has, and you don't know how to take it.",
+      "records": [
+        "You're running for council on a slate with Connie Reyes and Norm Beasley",
+        "The slate meets at your place, and people have noticed who quit coming in"
+      ]
+    },
+    {
+      "id": "e1b",
+      "who": "norm",
+      "text": "Eggs, then. Is it the good bacon?",
+      "end": "It's in the window by noon. The firemen who like the mayor don't come in anymore. That was twelve breakfasts a day.",
+      "records": [
+        "You're running for council on a slate with Connie Reyes and Norm Beasley",
+        "The slate meets at your place, and people have noticed who quit coming in"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "norm",
+      "text": "That's all right. That's fine. We'll put you down as the location.",
+      "end": "They meet Tuesdays. They still split the toast. The mayor sends his secretary in for the fish now.",
+      "records": [
+        "A slate for council meets at your place, and you're not on it",
+        "The mayor has quit coming in himself"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "connie",
+      "text": "That's fair. He's got a garage.",
+      "end": "They move to Norm's garage. The back table is empty for a week, and then some high school kids find it.",
+      "records": [
+        "You wouldn't let the slate meet at your place",
+        "Connie Reyes and Norm Beasley are running without you"
+      ]
+    }
+  ]
+}

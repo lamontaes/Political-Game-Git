@@ -35,7 +35,8 @@
   "fills": [
     "Why she isn't in the book comes from her record: a move, a dropped name, a rule about not voting",
     "What she can still do today, and until when, follows the law where she lives",
-    "If your grandmother has died, use your mother, father or another close relative past seventy"
+    "If your grandmother has died, use your mother, father or another close relative past seventy",
+    "Waits until the game can turn a voter away at the polls"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A03, on what a voter can still do: a provisional ballot, the rule in writing, the clerk's office before the polls close.",
@@ -52,13 +53,13 @@
     {
       "id": "a2",
       "who": "worker",
-      "text": "I've got a Lucas Marsh. I've got a Lyle.",
+      "text": "I've got two Marshes. I've got one on Elm and one out on the highway. That's all the Marshes.",
       "next": "a3"
     },
     {
       "id": "a3",
       "who": "grandma",
-      "text": "Lucille. L, U, C. I've stood right here since before they put this floor in.",
+      "text": "I'm on Dover Street. I've stood right here since before they put this floor in.",
       "next": "a4"
     },
     {
@@ -178,7 +179,7 @@
     {
       "id": "f2",
       "who": "narrator",
-      "text": "He gets out a blue folder and turns pages. He turns one page back. The skin over his collar goes red.",
+      "text": "He gets out a blue folder and turns pages. He turns one page back, and he reads that one again.",
       "next": "f3"
     },
     {

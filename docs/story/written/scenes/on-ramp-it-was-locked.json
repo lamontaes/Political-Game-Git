@@ -1,0 +1,261 @@
+{
+  "id": "on-ramp-it-was-locked",
+  "title": "It was locked",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "A07 A neighbor starts a recall, second version",
+  "place": "Your front porch",
+  "people": [
+    {
+      "id": "ines",
+      "role": "a neighbor whose son was hurt",
+      "example": "Marisol Vega",
+      "age": 49,
+      "knows_you": "Your kids were in school together",
+      "wants": "The commissioner gone. She'd rather it was tonight.",
+      "knows": "He moved the money, and what happened after",
+      "has_wrong": "Thinks he meant for somebody to get hurt"
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "A county commissioner voted to close the emergency shelter, and somebody was hurt afterward",
+    "The law where you live allows a recall"
+  ],
+  "fills": [
+    "The decision and the injury are both on record; a closed shelter is an example",
+    "Her son's name and age come from the record"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A07, with the choice to wait and run for the seat.",
+    "Santa Barbara Corpus of Spoken American English, SBC008, a frightened witness who goes back three times to the same minute."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Marisol is on your porch with a clipboard against her chest. She has a boy's coat over her arm. She sees you looking at it, and she moves it to the other arm.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "ines",
+      "text": "I didn't know who to ask. So I'm asking everybody. I'm starting with this street.",
+      "replies": [
+        {
+          "text": "Is that for Danny? How is he?",
+          "next": "a3"
+        },
+        {
+          "text": "What's the clipboard?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "ines",
+      "text": "He's walking. He's got the boot. They say he won't lose the foot, they think it's only going to be the toes.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "ines",
+      "text": "It's to get rid of Commissioner Rowe. I had to get a lawyer to tell me how to write it. He did it for free. He had a brother.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "ines",
+      "text": "You heard what happened. Everybody heard, but they heard it different. They say he was drunk. He wasn't drunk. He's sick. He goes off by himself when he gets sick, and he knows to go to the shelter, that was the one thing we got him to do. And it was locked.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "ines",
+      "text": "He sat down in the doorway. He figured somebody'd come. He's polite.",
+      "replies": [
+        {
+          "text": "How cold was it?",
+          "next": "b1"
+        },
+        {
+          "text": "I didn't know it was closed.",
+          "next": "b2"
+        },
+        {
+          "text": "I'm so sorry, Marisol.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "ines",
+      "text": "Four. It was four degrees.",
+      "next": "c1",
+      "swaps": [
+        {
+          "when": "it doesn't get that cold where you live",
+          "text": "It rained on him all night, and it was in the thirties. That's all it takes. I didn't know that."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "ines",
+      "text": "Nobody did. They voted on it on a Thursday. It was a line on a piece of paper, \"facility closure.\" I didn't know that was the place with the cots.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "ines",
+      "text": "Everybody's sorry. They're so sorry, they can't even look at the clipboard.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "ines",
+      "text": "Rowe said they needed it for the parking structure. He said it to my face. He said, \"I didn't close a door on your son, Mrs. Vega.\" I want him out. I want him out so bad I can taste it.",
+      "replies": [
+        {
+          "text": "What do you want me to do?",
+          "next": "d1"
+        },
+        {
+          "text": "He was one vote. There were three.",
+          "next": "d2"
+        },
+        {
+          "text": "Do you want it reopened, or do you want him gone?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "ines",
+      "text": "Take half of these. You know people I don't. They cross the street when they see me now.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "ines",
+      "text": "I know there were three. He's the one who said it to my face.",
+      "replies": [
+        {
+          "text": "All right.",
+          "next": "d4"
+        },
+        {
+          "text": "If you get him out, the other two pick who comes next.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "She doesn't answer right away. A car goes by slowly, and she watches it all the way to the corner.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "ines",
+      "text": "I want it to be November and I want the light on over that door.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "ines",
+      "text": "There's ninety days, and I need twenty-two hundred. I've got my family, and I've got the lady at the pharmacy.",
+      "replies": [
+        {
+          "text": "Give me half.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll sign it. I don't think it'll bring the shelter back.",
+          "next": "e2"
+        },
+        {
+          "text": "His seat's up in the spring. I'd rather run for it.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "ines",
+      "text": "You?",
+      "replies": [
+        {
+          "text": "Me. If I win, I can turn the light on. A recall can't.",
+          "next": "f2"
+        },
+        {
+          "text": "Somebody should. I'd do it.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "ines",
+      "text": "That's fifteen months. It'll get cold again before that.",
+      "replies": [
+        {
+          "text": "Then we do both. You take him to a vote. I'll go for the seat.",
+          "next": "e3"
+        },
+        {
+          "text": "I know it will.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "ines",
+      "text": "You know it will.",
+      "next": "e4"
+    },
+    {
+      "id": "e1",
+      "who": "ines",
+      "text": "Don't tell them he's a good boy. Everybody tells me I should say that. Just tell them it was locked.",
+      "end": "You carry it for ninety days. You tell them it was locked. Some people hand it back to you, and some of them ask you to come in.",
+      "records": [
+        "You're carrying the petition to recall Commissioner Rowe",
+        "Marisol Vega trusts you with it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "ines",
+      "text": "Then what would?",
+      "end": "You sign. She doesn't ask you to take any. She's already looking at the next house.",
+      "records": ["You signed the petition to recall Commissioner Rowe"]
+    },
+    {
+      "id": "e3",
+      "who": "ines",
+      "text": "You'd say that out loud? With his name and everything?",
+      "end": "You say it out loud on the courthouse steps the next week, and Rowe reads about it in the paper. He tells them he's got nothing but sympathy for the family.",
+      "records": [
+        "You're running for Commissioner Rowe's seat, and you've said it's about the shelter",
+        "You and Marisol Vega are carrying the recall together"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "She writes something next to your address. She says thank you, the way you'd say it to anybody, and goes down the steps.",
+      "end": "The first cold night of the next winter, you drive by there. The door's still locked. Marisol is parked across the street with her motor running and some blankets in the back.",
+      "records": [
+        "You told Marisol you'd run for Rowe's seat, and she's waiting to see it"
+      ]
+    }
+  ]
+}
