@@ -3760,6 +3760,21 @@ body:not(.dev) .dev-only {
 .roster-screen.patch-notes .roster-page {
   max-height: calc(var(--vh) - 172px);
 }
+/* A town with a long list: the panel takes the window's width, as a full reader does, and the
+   tiles are a little smaller, so forty places still show whole. The chosen place keeps its width. */
+#game.in-play #sheet.fits:has(.travel-screen.many) {
+  max-width: calc(var(--vw) - var(--gutter) - 130px);
+}
+.travel-screen.many {
+  width: var(--vw);
+  grid-template-columns: minmax(0, 1fr) 286px;
+}
+.many :is(.travel-tiles, .travel-grid) {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+#sheet-body .many .travel-tile {
+  height: 72px;
+}
 .travel-left {
   min-height: 0;
 }
@@ -3773,6 +3788,18 @@ body:not(.dev) .dev-only {
 /* Tiles flow into as many columns as the panel holds and are short, so Travel and the campaign
    trail (fifteen or so tiles) fit their panel and nothing scrolls (owner, Nov 23, C14: "the panel
    scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
+.travel-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 10px;
+}
+/* A group of one tile takes one column, so the campaign and the clerk share a row. */
+.travel-block {
+  grid-column: 1 / -1;
+}
+.travel-block.one {
+  grid-column: auto;
+}
 .travel-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

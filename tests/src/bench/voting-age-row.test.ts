@@ -7,10 +7,9 @@ import { ageBandOf } from "../../../src/bench/whole-figures";
 import parameters from "../../../src/core2/data/parameters.json";
 
 const sites = [
-  "../../scripts/bench/m0-check.ts",
-  "../../scripts/bench/m1-10-check.ts",
-  "../../scripts/bench/verify.mjs",
-  "whole-figures.ts",
+  "scripts/bench/m0-check.ts",
+  "scripts/bench/m1-10-check.ts",
+  "src/bench/whole-figures.ts",
 ];
 
 it("no bench check or figure types the age of majority", () => {

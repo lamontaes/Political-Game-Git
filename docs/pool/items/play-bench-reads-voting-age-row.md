@@ -34,6 +34,6 @@ claimed-at: 2026-11-11T03:46:37.131Z
 
 **Waits on.** Nothing.
 
-**Files.** scripts/bench/m0-check.ts, scripts/bench/m1-10-check.ts, scripts/bench/verify.mjs, src/bench/whole-figures.ts, src/core2/data/parameters.json
+**Files.** scripts/bench/m0-check.ts, scripts/bench/m1-10-check.ts, src/bench/whole-figures.ts, src/core2/data/parameters.json
 
 **Notes.** Filed by wire-elections-and-campaigns (law-reach age rows). lead: play-first.
