@@ -2,15 +2,19 @@
 
 Dec 22, 2026. A plan. No code comes with it.
 
-**Yes, mostly, and most of it is already built.** The same engines already write a whole past for any official, the first time their card opens. What's missing is a home town, a family, a working life and the years they held office. The next sections say what each needs.
+**Yes, for most of it.** School, marriage, health, service and crime are already written by the same engines, the first time an official's card opens. A home town, a family and a working life are not, and each needs its own work.
+
+What a player would see change: a President's speech or card could say where they grew up, how far they went in school, whether they served and whether they lost a spouse. Today the card can also hold a prison term from a year they were in office.
+
+**One question here is the owner's:** should officials have the jobs they held before office? It is the last section but one. Nothing before step 6 waits for it.
 
 Three things need fixing first:
 
-1. An official's job doesn't say when they took office, so the past can put them in prison while they serve. In one world the Vice President was in prison from March 2022 to March 2024, and in office from January 2021.
+1. The record of an official's term says when they took office. The record of their job doesn't, and the job is the one the prison rule reads. In one world the Vice President was in prison from March 2022 to March 2024, and in office from January 2021.
 2. Their record names a state and never a town.
-3. A reader that asks for certain kinds of record ("schools", "work") gets nothing, because only a read of the whole life writes the past.
+3. A reader that asks for only certain kinds of record, such as school or work, gets nothing. Only a read of the whole life writes the past.
 
-Everything below was read from running worlds on main at `9e0475ff21` or the commits just before it, opened on January 20, 2025 at places drawn from all 56. The places and seeds are at the end.
+I read running worlds, opened on January 20, 2025 at places drawn from all 56. The places, seeds and commit are at the end.
 
 ## 1. What an official has today
 
@@ -47,7 +51,7 @@ World 1 is Cruz Bay, U.S. Virgin Islands. World 2 is Port Washington, Ohio.
 
 **All of Congress, the President and the Vice President** (542 or 543 people in each world): every one got a school record. None got a working life, a relative, a town or a school's name.
 
-### Why two readers see different things
+### Why an official ends up with less
 
 `fillInPerson` and `promoteOutsideOfficial` do different jobs.
 
@@ -59,19 +63,19 @@ World 1 is Cruz Bay, U.S. Virgin Islands. World 2 is Port Washington, Ohio.
 
 The President, the Vice President, Congress and the player's own governor don't go through either one. They are full people from the first day, with no past until it's asked for.
 
-Reading by kind never opens anyone, by design. For the President of Linden, Arizona, a read of the school, work and service records gave **nothing**. A read of the whole life gave 12 records. The same read by kind then gave the end of high school.
+Asking for certain kinds of record never writes a past. That is deliberate. In the Linden, Arizona world, asking for the President's school, work and service records gave **nothing**. Asking for the whole life gave 12 records. Asking for the same kinds again then gave the end of high school.
 
 ## 2. Which engines can run for them as they are
 
-| Past                      | Runs today?                                      | What stops it                                                                                                                                  |
-| ------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| School (`past-school`)    | Yes                                              | It has no town, so it can't say where, and no school is named.                                                                                 |
-| Marriage, health          | Yes                                              | Nothing.                                                                                                                                       |
-| Service (`past-military`) | Yes, for 32 to 53 people in the worlds I counted | It doesn't know when they were in office. One or two in most worlds are in uniform after they took office.                                     |
-| Crime and prison          | Yes                                              | The same: it doesn't know when they took office (section 4).                                                                                   |
-| Moves (`past-moves`)      | Runs, says nothing useful                        | Their address is a state, so every move is from the state to the same state.                                                                   |
-| Work (`past-work`)        | No                                               | It turns away anyone with a seat, on purpose, and leaves their career to the offices' records. Those only hold earlier terms in the same seat. |
-| Family                    | No                                               | Not a past engine. Relatives are made for the town's households when the game opens (`opening-kin`), and officials aren't in them.             |
+| Past                      | Runs today?                                   | What stops it                                                                                                                                  |
+| ------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| School (`past-school`)    | Yes                                           | It has no town, so it can't say where, and no school is named.                                                                                 |
+| Marriage, health          | Yes                                           | Nothing.                                                                                                                                       |
+| Service (`past-military`) | Yes, for 32 to 53 of about 543 people a world | It doesn't know when they were in office. One or two were in uniform after they took office in seven of eight worlds.                          |
+| Crime and prison          | Yes                                           | The same: it doesn't know when they took office (section 4).                                                                                   |
+| Moves (`past-moves`)      | Runs, says nothing useful                     | Their address is a state, so every move is from the state to the same state.                                                                   |
+| Work (`past-work`)        | No                                            | It turns away anyone with a seat, on purpose, and leaves their career to the offices' records. Those only hold earlier terms in the same seat. |
+| Family                    | No                                            | Not a past engine. Relatives are made for the town's households when the game opens (`opening-kin`), and officials aren't in them.             |
 
 **Growing up somewhere the world doesn't keep in full** has an answer already. `townWithin` (`src/core2/places-elsewhere.ts`) picks a town in a state for a person, weighted by this world's own population, and always the same one. It is used today for the parents of people in town. It doesn't recognize a state written the way officials' records write it (`US-KY`).
 
@@ -91,18 +95,18 @@ Added to a new game, if the past were written on the first day:
 
 That is six worlds, with today's engines. The President was always first, so that figure includes the engines' own warm-up. A second read costs 1 ms or less.
 
-**With a home town**, two worlds: 167 and 260 ms for the President alone, 285 and 547 ms for all four. The second of those was a slow run, with an 88 s opening. The time goes into going through all the towns of a state. For all of Congress, it turned 1.3 to 4 seconds into 25 and 47. Keeping each state's list once would bring that down, and has to be part of that work.
+**With a home town**, two worlds: 167 and 260 ms for the President alone, 285 and 547 ms for all four. The second of those was a slow run, with an 88 s opening. For all of Congress, the two worlds took 25 and 47 seconds, against 1.3 to 4 without a home town. The likely cause is that `townWithin` goes through every town in the state for each person. I read that in the code and didn't time it apart. Keeping each state's list once should bring it down, and has to be part of that work.
 
 **My advice is to add nothing to a new game.** The past is written when somebody first needs it, once, as it is for everyone else.
 
 ## 4. What stops it contradicting the record
 
-| Fact                  | Does it hold today?                                                                                                                                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Age                   | Yes. Every past engine counts from the one birth date. I checked everyone in Congress and the top two against the lowest age for their office in eight worlds. Nobody took office too young.                       |
-| Home state            | Yes. Everything is written in the state on their record.                                                                                                                                                           |
-| When they took office | **No.** Prison fell inside a term in five of eight worlds, for one or two people each time.                                                                                                                        |
-| Earlier office        | **Can't be checked.** The President's says only "Governor" and a state. In two worlds that was West Virginia and Kansas, and neither state's record has the President among its governors. It has no dates either. |
+| Fact                  | Does it hold today?                                                                                                                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Age                   | Yes. Every past engine counts from the one birth date. I checked everyone in Congress and the top two against the lowest age for their office in eight worlds. Nobody took office too young.                         |
+| Home state            | Yes. Everything is written in the state on their record.                                                                                                                                                             |
+| When they took office | **No.** Prison fell inside a term in five of eight worlds, for one or two people of about 543 each time.                                                                                                             |
+| Earlier office        | **Can't be checked.** It is an office and a state, with no dates. In two worlds the President had been a governor, of West Virginia and of Kansas, and neither state's record has the President among its governors. |
 
 **Why prison gets in.** The rule that would stop it exists: a prison term isn't written if the job held on opening day began before the release (`prisonTermOf`, `src/core2/past-work.ts`). For an official, that job has no date of its own, so the rule reads the day the game opened. I gave it the day they took office, in two worlds, and tried again: officials in prison while serving went from 1 to 0 and from 2 to 0.
 
@@ -117,7 +121,7 @@ Opening that Vice President's card writes this record, so it is there for the ca
 
 **Yes: one past for everyone, by the same engines, written the first time somebody needs it.** Build it in this order, each its own small pull request.
 
-1. **The smallest first pull request: an official's job says the day they took office.** The prison rule then works, and the service rule reads the same day. Its test draws a world, opens every member of Congress, the President and the Vice President, and fails if anyone is in prison or in uniform during their term. On main today it fails in five of the eight worlds I drew.
+1. **The smallest first pull request: an official's job says the day they took office.** The prison rule then works, and the service rule reads the same day. Its test draws a world, opens every member of Congress, the President and the Vice President, and fails if anyone is in prison or in uniform during their term. On main it would have failed in seven of the eight worlds I drew: prison in five, a uniform in seven.
 2. **A home town.** It is picked once and kept as their birthplace record. School and moves read it. Each state's list of towns is worked out once.
 3. **Whoever needs a life asks for the whole life.** The opening speech, and any other reader, reads it in that one way. After steps 1 and 2 it can say where a President grew up, how far they went in school, whether they served and whether they lost a spouse.
 4. **Earlier offices with dates**, from the world's own past elections, in the offices' records. This takes the count of real Presidents out.
@@ -132,7 +136,7 @@ Steps 1, 2, 4, 5 and 6 are in the officials and past engines. Step 3 is in the s
 
 OWNER DECISIONS NEEDED: does work before office (step 6) come back?
 
-- On Nov 10 a stand-in for past working lives was closed as "too in depth". Its list of things dropped included officials' careers (`SG-HIST-past-work-day-one-town`, `src/core2/data/stopgaps/hist.json`).
+- On Nov 10, 2026 a stand-in for past working lives was closed as "too in depth". Its list of things dropped included officials' careers (`SG-HIST-past-work-day-one-town`, `src/core2/data/stopgaps/hist.json`).
 - His words that day were a general rule: work counts where the player sees or feels it. They don't mention officials.
 - A President's speech and card are places a player would see it.
 - Steps 1 to 5 don't wait for the answer.
@@ -161,4 +165,6 @@ A script built each world the way the game does, read each person's record, open
 | Blacksburg, South Carolina          | `efe656d42e48f56c0b5fa63cac700664013f3f133103cfdb3982c9d29b75b131` | the home town trial (slow run)                                         |
 | Greenville, Rhode Island            | `65d2f0b3387e61d853aa9edf5dd6cacb85b6383709fe3e705f1dea41f82592cc` | the home town trial                                                    |
 
-Some earlier runs stopped on mistakes in the script itself and gave nothing. One, at Candlewood Shores, Connecticut, had already drawn its place.
+The commit was `9e0475ff21`, or one just before it. The senators timed are the player's own, or the first two in the record where the place elects none.
+
+Two repeats in section 1 have no cause I looked for: five of the six officials finished two years of college, and both governors parted in 2019. Whoever builds step 1 should count schooling across Congress before trusting it.
