@@ -9,6 +9,8 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 const SHOTS = process.env.SHOTS_DIR;
+/** Longest the way to a meeting may take: under the job step's own limit, so a stuck day is named. */
+const LIMIT = 5 * 60000;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? undefined,
@@ -48,8 +50,25 @@ try {
     seed = new URL((await built).url()).searchParams.get("seed");
     await page.locator("#front-pick:not([hidden])").waitFor();
     names = await page.locator("#pick-list button").allInnerTexts();
-    at = names.findIndex((t) =>
-      /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
+    // A meeting is a town's or a county's: a state's chamber, D.C.'s council among them, votes on
+    // its floor. The list names each holder's term, and the server the level of the office.
+    const holders = await (
+      await page.request.get(
+        new URL("/api/advanced/officeholders", page.url()).href,
+      )
+    ).json();
+    const local = new Set(
+      holders
+        .filter((row) => !["state", "federal"].includes(row.level))
+        .map((row) => row.termId),
+    );
+    const terms = await page
+      .locator("#pick-list button")
+      .evaluateAll((all) => all.map((button) => button.dataset.record));
+    at = names.findIndex(
+      (t, i) =>
+        local.has(terms[i]) &&
+        /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
     );
     if (at < 0) console.log(`passed over draw ${attempt}: seed ${seed}`);
   }
@@ -105,8 +124,21 @@ try {
   // On to the meeting: the bound is on the days played, not on the talks answered along the way.
   let panel = false;
   let days = 0;
+  const from = Date.now();
   while (days < 120 && !panel) {
+    if (Date.now() - from > LIMIT) {
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/meeting-held.png` });
+      const held = await page.evaluate(() =>
+        document.body.innerText.replace(/\s+/g, " ").slice(0, 600),
+      );
+      assert.fail(
+        `seed ${seed}: no meeting after ${days} days and ${LIMIT / 60000} minutes; the screen says: ${held}`,
+      );
+    }
     if (await visible("meeting")) panel = true;
+    // A committee they chair, or a bill on their desk: the first answer it offers.
+    else if (await visible("desk"))
+      await page.locator("#desk-items button:enabled:visible").first().click();
     else if (await visible("talk-next"))
       await page.locator("#talk-next").click();
     else if (await visible("continue")) await page.locator("#continue").click();
