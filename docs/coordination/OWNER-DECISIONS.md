@@ -2,6 +2,12 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 22, 2026, morning: the opening speech is an inaugural (owner, verbatim, in the CTO's thread; recorded by the CTO)
+
+- **The opening speech is a presidential inaugural address, and this is settled** (between 9:44 and 9:50 a.m., while the CTO had a picture open of a written speech about the minimum wage playing in the game; the CTO takes him to mean that one): "That speech is terrible." And: "Oh my God, here we go again. This debate. So is it an inaugural? Is it a presidential talk, fireside chat? What is it? I keep deciding on this."
+  - It restates "A. Keep the inaugural on Jan 20, with the montage back." (Nov 23) and "There needs to be some gravitas and some actual imagery with the words." (Dec 2). Nobody asks him again.
+  - CTO's reading, not his words: all 20 written speeches were built on one law each, and most sound like talk across a kitchen table. The CTO's brief caused it by asking for one theme. An inaugural opens on the occasion, makes two or three large points about the country and the term, names a policy in a sentence without explaining it, and is sure of itself. One is written first, for him to judge, before the rest are redone.
+
 ## Dec 22, 2026, early morning: how talk should sound, and one session in charge of story (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
 
 - **The tryout scenes did not sound like people** (1:14 a.m., after reading the second round): "These are very unnatural. I didn't really notice any difference in either of them. I guess the first one was worse, but they were both pretty bad. I could understand the premise that they were trying to say, and they were good. It's just the words, and it was not good. Like it says, you tell me why, Dale. How do you know that guy's name is Dale?"
