@@ -177,8 +177,9 @@ describe("bench public player adapter", () => {
           ageInYears(row.birthDate, core.date) >= 25,
       );
       const player = new BenchPlayer(core, director);
-      player.select(you!.id);
+      // Set before the first scene is staged: one already waiting still opens after a change of setting.
       if (!scenes) director.setSceneFilter(you!.id, [], core.date);
+      player.select(you!.id);
       // People from other homes and other workplaces, whom nothing but this ties to the player.
       const workplace = (row: typeof you) =>
         core.jobs.get(row!.jobId ?? "")?.organizationId;
