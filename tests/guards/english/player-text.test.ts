@@ -10,7 +10,7 @@ import {
 import { KNOWN_DEVELOPER_TEXT } from "./allowlist";
 
 /**
- * No developer text in a player string (player-screen-text skill; the lane's
+ * No developer text in a player string (screens skill; the lane's
  * law: nothing ships in developer speak). A sentence a player reads never
  * carries an ISO date (2026-10-28) or a record's raw id or kind. Dates are
  * worded by the English engine and records are named by their labels.

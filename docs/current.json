@@ -208,10 +208,6 @@
     {
       "kind": "The owner's verdicts on lines he heard played",
       "path": "docs/english/owner-grades.md"
-    },
-    {
-      "kind": "The owner's words that only the old skills held, for the CTO to log",
-      "path": "docs/coordination/OWNER-WORDS-FROM-SKILLS.md"
     }
   ],
   "topLevel": [
@@ -5551,6 +5547,18 @@
       "now": "AGENTS.md",
       "when": "2026-12-21",
       "why": "Its steps are the guide's own; it sent readers to a rule file that is gone."
+    },
+    {
+      "old": "docs/coordination/OWNER-WORDS-FROM-SKILLS.md",
+      "now": "docs/coordination/OWNER-DECISIONS.md",
+      "when": "2026-12-21",
+      "why": "The CTO moved the owner's words into the log, at its end, each at its own date."
+    },
+    {
+      "old": "docs/coordination/wave-dec1/check-in.md",
+      "now": "AGENTS.md",
+      "when": "2026-12-21",
+      "why": "It told the paused Dec 1 crew to follow it over the guide. No session works that way now."
     }
   ]
 }
