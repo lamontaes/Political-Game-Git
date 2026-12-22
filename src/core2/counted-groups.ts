@@ -827,6 +827,19 @@ export class CountedStore {
     return { kin, kinAs };
   }
 
+  /** A member's kin in their household, and what each is to them. */
+  relativesOf(member: number): { member: number; relation?: HomeRelation }[] {
+    const { kin, kinAs } = this.households[this.household[member]!]!;
+    return kinAs.flatMap((second, pair) => {
+      const a = kin[pair * 2]!,
+        b = kin[pair * 2 + 1]!;
+      if (a === member) return [{ member: b, relation: second }];
+      if (b === member)
+        return [{ member: a, relation: second && inverseOf(second) }];
+      return [];
+    });
+  }
+
   /** What a household's counted people are to each other. */
   tiesOf(h: CountedHousehold): HomeTie[] {
     const here = new Set(this.countedMembers(h));

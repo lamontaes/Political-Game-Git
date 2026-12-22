@@ -1013,6 +1013,8 @@
 /tests/src/core2/health-mortality-table.ts @lamontaes
 /src/core2/counted-*.ts @lamontaes
 /tests/src/core2/counted-*.ts @lamontaes
+/src/core2/home-family.ts @lamontaes
+/tests/src/core2/home-family.ts @lamontaes
 /src/core2/opening-kin.ts @lamontaes
 /tests/src/core2/opening-kin.ts @lamontaes
 /src/core2/opening-people.ts @lamontaes
@@ -1170,6 +1172,7 @@
 /tests/src/core2/fill-in-returning-dead-member.test.ts @lamontaes
 /tests/src/core2/fill-in-returning-newborn.test.ts @lamontaes
 /tests/src/core2/fillin-family-closeness.test.ts @lamontaes
+/tests/src/core2/home-family.test.ts @lamontaes
 /tests/src/core2/foreclosure-outside-lender.test.ts @lamontaes
 /tests/src/core2/grief.test.ts @lamontaes
 /tests/src/core2/group-quarters-means-tests.test.ts @lamontaes

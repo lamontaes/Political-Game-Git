@@ -5,7 +5,6 @@
  * nothing that imports the web or the jobs engine back, so both can read it
  * without closing an import ring.
  */
-import { inverseOf } from "./home-family";
 import { ageOn, MemberState, type CountedStore } from "./counted-groups";
 import type { HouseholdKind } from "./counted-groups";
 import { residentsRuntime } from "./residents-reads";
@@ -147,15 +146,9 @@ export function countedFacts(
   const date = api.state.date;
   const h = store.households[store.household[member]!]!;
   const relatives: Relative[] = [];
-  const kin = h.kin;
-  for (let i = 0; i < kin.length; i += 2) {
-    const first = kin[i] === member;
-    if (!first && kin[i + 1] !== member) continue;
-    const other = first ? kin[i + 1]! : kin[i]!;
+  for (const { member: other, relation } of store.relativesOf(member)) {
     const state = store.state[other]!;
     if (state === MemberState.Dead || state === MemberState.Moved) continue;
-    const second = h.kinAs[i / 2];
-    const relation = first ? second : second && inverseOf(second);
     relatives.push({
       age: ageOn(store.born[other]!, date),
       child: relation === "child",

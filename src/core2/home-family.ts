@@ -6,9 +6,16 @@
  */
 import { CLOSENESS, familyFactsOf } from "./closeness";
 import { dateAtAge, makeIsoDate } from "./kernel/dates";
+import { pairKey } from "./kernel/ids";
 import { parameter } from "./parameters";
 import type { ResidentHouseholdRecord } from "./residents";
-import type { CoreInput, PersonId, PersonInput, PersonState } from "./types";
+import type {
+  CoreInput,
+  CoreState,
+  PersonId,
+  PersonInput,
+  PersonState,
+} from "./types";
 
 /** `otherId` is `personId`'s `relation`. */
 export interface HomeTie {
@@ -156,4 +163,34 @@ export function homeFamilyRecords(record: ResidentHouseholdRecord): {
       });
   }
   return { facts, links };
+}
+
+/** Tells someone already on file of a relative born at home while they were counted. */
+export function joinHomeFamily(
+  person: PersonState,
+  counted: PersonInput,
+  facts: readonly PastFact[],
+): void {
+  const held = familyFactsOf(person);
+  const born = facts.filter(
+    (fact) => !held.has(fact.facts!.otherPersonId as PersonId),
+  );
+  if (born.length) person.pastFacts = [...(person.pastFacts ?? []), ...born];
+  for (const id of counted.familyIds) person.familyIds.add(id);
+}
+
+/** Puts a home's links on file; a home that was on file before keeps the ones it had. */
+export function linkHomeFamily(
+  core: CoreState,
+  links: readonly FamilyLink[],
+  returning: boolean,
+): void {
+  const linked = new Set(
+    returning
+      ? [...core.familyLinks.values()].map((row) => pairKey(...row.personIds))
+      : [],
+  );
+  for (const link of links)
+    if (!linked.has(pairKey(...link.personIds)))
+      core.familyLinks.set(link.id, link);
 }
