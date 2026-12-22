@@ -208,6 +208,18 @@ describe("labor links whose cause nothing in the game produces", () => {
       naming(text).filter((path) => path.endsWith(".ts"));
     expect(engines(question)).toEqual(["src/core2/country-law.ts"]);
     expect(engines("immigration-admission")).toEqual([]);
+    // Its answer moves the count of arrivals from abroad, and nothing else.
+    expect(engines("abroadFactor")).toEqual([
+      "src/core2/country-law.ts",
+      "src/core2/country-model.ts",
+    ]);
+  });
+
+  it("the closed year before the start writes the figure and reads no factor of the web's", () => {
+    const past = SOURCES.find(
+      (file) => file.path === "src/core2/labor-past.ts",
+    )!;
+    expect(past.text).not.toMatch(/\bweb(?:Factor|Reach)/);
   });
 
   it("the transit and broadband causes are the web's own ledgers, each moved by one law's link and recorded by no engine", () => {

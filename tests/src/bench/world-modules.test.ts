@@ -96,6 +96,16 @@ describe("every finished module runs in the played world", () => {
     ).toEqual([]);
   });
 
+  // Exempt above, and the only entry in its file, so nothing else here would miss it.
+  it("openVoting registers the candidacy engine", () => {
+    const voting = withoutComments(
+      readFileSync(join(MODULES, "voting.ts"), "utf8"),
+    );
+    const body = voting.match(/^export function openVoting\([\s\S]*?^\}/m)?.[0];
+    expect(body, "openVoting in voting.ts").toBeDefined();
+    expect(body).toMatch(/\bregisterModule\(core, candidacyModule\)/);
+  });
+
   it("names no exemption that no longer exists", () => {
     const all = new Set(files.flatMap((file) => file.entries));
     expect(Object.keys(EXEMPT).filter((name) => !all.has(name))).toEqual([]);
