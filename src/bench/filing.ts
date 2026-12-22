@@ -296,6 +296,7 @@ export function openBenchFilingVisit(
     core,
     playerId,
     contests,
+    minuteOfDay,
     clerk ?? undefined,
     filedWith,
     back,
