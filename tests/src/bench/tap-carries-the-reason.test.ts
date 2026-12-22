@@ -76,7 +76,43 @@ function callsTown(draw: number): DrawnPlace {
   });
 }
 
+/**
+ * Everybody the player knows has spent a work week with them. A first-time
+ * candidate nobody knows well can call for days and get nothing; each person
+ * still gives by their own reasons and from their own money.
+ */
+function friends(): void {
+  const core = benchWorld().core!;
+  const me = core.playerId!;
+  const api = coreAPI(core);
+  for (const id of [...core.people.get(me)!.knownIds])
+    if (id !== me && core.people.get(id)?.alive)
+      api.meet(id, me, {
+        placeId: core.people.get(id)!.householdId,
+        sourceId: `test:${id}`,
+        cause: "neighbors",
+        hours: 40,
+      });
+}
+
 const HANDED_OVER = ":handed-over";
+
+/** Why a day of calls showed no donor to talk to: what each person called answered, and whether a gift named a bill to ask about. */
+function noDonor(calls: Json[]): string {
+  const core = benchWorld().core!;
+  const answers = calls.map((call) => String(call.why));
+  const about = [...core.durableLog.values()].filter(
+    (event) =>
+      event.kind === "campaign-gift" &&
+      event.date === core.date &&
+      !event.id.endsWith(HANDED_OVER) &&
+      event.facts?.billId,
+  ).length;
+  return `${[...new Set(answers)]
+    .sort()
+    .map((why) => `${answers.filter((row) => row === why).length} ${why}`)
+    .join(", ")}; ${about} of the gifts named a bill`;
+}
 
 /** People the player knows each hand over $15 today, away from the phone (as at a supporter's house party). */
 function giftsHandedOver(filingId: string): readonly string[] {
@@ -146,6 +182,7 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const filingId = await announced(place, where, passed);
       if (!filingId) continue;
+      friends();
       // Calls are made day after day until someone gives and wants something back.
       let gave: Json[] = [];
       let guests: readonly string[] = [];
@@ -166,12 +203,11 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
         donors = ((day?.scene?.people ?? []) as Json[]).filter(
           (row) => row.talkable,
         );
-        tried.add(
-          day?.error ?? (gave.length ? "no line for their ask" : "no one gave"),
-        );
+        if (!donors.length)
+          tried.add(day?.error ?? noDonor((day?.calls ?? []) as Json[]));
       }
       if (!donors.length) {
-        passed.push(`${where}: ${[...tried].join(", ")}`);
+        passed.push(`${where}: ${[...tried].join(" / ")}`);
         continue;
       }
       const said: string[] = [];
