@@ -182,8 +182,12 @@ export interface OfficeActRow {
   readonly personId: string;
   /** vote, sign, veto, case, town-hall, interview, name-department-head. */
   readonly kind: string;
-  /** absent: the player was not at the vote (detail "stop-off", or "district" for a member of Congress at home). */
-  readonly how: "did" | "own-choice" | "adjourned" | "absent";
+  /**
+   * own-choice: the character decided, with that stop off or "Decide for me" pressed. staff: the
+   * player's stop was on, and it was left to their staff or held nothing to ask them about. absent:
+   * the player was not at the vote (detail "stop-off", or "district" for a member of Congress at home).
+   */
+  readonly how: "did" | "own-choice" | "staff" | "adjourned" | "absent";
   readonly date: string;
   readonly recordId: string;
   /** For the character's own choice: the position it acted on (the engine's own reasons). */
@@ -217,6 +221,7 @@ export const TOWN_ACT_DETAILS = [
   "sign:yes",
   "veto:yes",
   "item-veto:yes",
+  "passed",
 ] as const;
 
 export type TownActDetail = (typeof TOWN_ACT_DETAILS)[number];
@@ -1440,6 +1445,21 @@ function leavingToCharacter<T>(
   }
 }
 
+/** The acts "Decide for me" leaves to the character, by the player's own press. */
+const PRESSED: ReadonlySet<string> = new Set(["vote", "sign", "veto"]);
+
+/** The switch an act is under, where it isn't the act's own name. */
+const ACT_STOP: Readonly<Record<string, StopKind>> = {
+  "floor-session": "state-floor-vote",
+  "interim-committee": "committee",
+  case: "office-hours",
+  nominate: "nomination",
+};
+
+/** Whether the player left this act to their character: that stop is off, or they pressed for it. Only then is it told as decided for them. */
+const leftByPlayer = (api: CoreAPI, personId: string, kind: string): boolean =>
+  PRESSED.has(kind) || stopsOf(api, personId)[ACT_STOP[kind] ?? kind] === false;
+
 function keepAct(
   api: CoreAPI,
   act: Omit<OfficeActRow, "id" | "date">,
@@ -1447,6 +1467,12 @@ function keepAct(
 ): void {
   const row: OfficeActRow = {
     ...act,
+    how:
+      act.how === "own-choice" &&
+      act.personId === playerOf(api) &&
+      !leftByPlayer(api, act.personId, act.kind)
+        ? "staff"
+        : act.how,
     id: `office-act:${act.kind}:${act.recordId}:${act.personId}`,
     date,
   };
@@ -2350,6 +2376,7 @@ export {
   deliverAddress,
   JOINT_ADDRESS,
   leavePostOpen,
+  letAddressPass,
   nominate,
   nominationsOpen,
   requestBudget,

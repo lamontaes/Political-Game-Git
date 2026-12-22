@@ -11,6 +11,7 @@ import {
 import {
   dropFallen,
   holdDuties,
+  OFFICE_DAY_MODULE_ID,
   OFFICE_DAY_STATE_MODULE_ID,
 } from "../core2/modules/office-day";
 import { parameter } from "../core2/parameters";
@@ -278,7 +279,8 @@ export class BenchPlayer {
         through: at,
       });
       this.clockBound = true;
-      holdDuties(coreAPI(this.core));
+      if (this.core.modules.has(OFFICE_DAY_MODULE_ID))
+        holdDuties(coreAPI(this.core));
     }
     // A calendar jump lives like a skip: only what needs the player stops it.
     this.director.setMode(mode === "calendar" ? "skipping" : "live");

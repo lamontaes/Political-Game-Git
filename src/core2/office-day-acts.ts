@@ -340,7 +340,7 @@ export interface OfficeActHost {
     row: {
       personId: string;
       kind: string;
-      how: "did" | "own-choice" | "absent";
+      how: "did" | "own-choice" | "staff" | "absent";
       recordId: string;
       position: number | null;
       detail: string;
@@ -379,6 +379,8 @@ export interface OfficeActHost {
 export interface Prepared {
   /** The player took the act on themselves when it stopped them, so it is theirs whether or not they chose its content. */
   readonly chosen?: true;
+  /** The player left the act to their staff, who do it by the holder's own views. */
+  readonly staff?: true;
   /** Positions by question for a town hall or an interview; null declines. */
   readonly answers?: Readonly<Record<string, number | null>>;
   /** Decisions by case id for office hours. */
@@ -788,7 +790,8 @@ function stateOfTheCityAct(host: OfficeActHost) {
  * The executive sends the budget in its season: the lines as the player set
  * them on the Budgets screen (`budgetPriorities`), unchanged where they set
  * none and sent it themselves, else the executive's own priorities by the
- * budgets engine's rule (their lean on each line), which the council or
+ * budgets engine's rule (their lean on each line; also what their staff
+ * send when it is left to them), which the council or
  * board reads when it votes the budget at the year's start.
  */
 function proposeBudgetAct(host: OfficeActHost) {
@@ -799,7 +802,7 @@ function proposeBudgetAct(host: OfficeActHost) {
     const theirs = prioritiesSetBy(api, due.governmentId, actorId);
     const sent = prepared || theirs;
     let changes: Readonly<Record<string, number>> | undefined =
-      theirs ?? (prepared ? {} : undefined);
+      theirs ?? (prepared && !prepared.staff ? {} : undefined);
     let advice = "";
     if (!changes) {
       // The character proposes their own priorities by the budgets rule;
@@ -850,7 +853,7 @@ function proposeBudgetAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "propose-budget",
-      how: sent ? "did" : "own-choice",
+      how: prepared?.staff ? "staff" : sent ? "did" : "own-choice",
       recordId: changes
         ? `priorities:${due.governmentId}`
         : `priorities:${due.governmentId}:executive-rule`,

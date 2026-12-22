@@ -593,6 +593,7 @@
       "office-hours:no": "did not hold office hours",
       "clemency:yes": "granted clemency",
       "clemency:no": "turned down clemency",
+      "passed": "skipped",
       "order:yes": "signed the order",
       "order:revoke": "revoked the order",
       "order:no": "set the order aside",
@@ -606,6 +607,9 @@
       "item-veto": "veto items in a bill"
     },
     "townActDetail": {
+      "joint-address": {
+        "passed": "skipped"
+      },
       "attend": {
         "0": "nothing was on the agenda",
         "attend:items": "items were on the agenda"
@@ -842,6 +846,8 @@
       "propose-budget:missed": "budget let go by, one drawn from your views goes to a vote",
       "clemency:yes": "clemency granted to {name}",
       "clemency:no": "clemency turned down for {name}",
+      "clemency:passed": "clemency for {name} let go by",
+      "budget:staff": "budget sent by my staff",
       "attend:yes:committee": "went to the {committee} committee",
       "attend:no:committee": "stayed away from the {committee} committee",
       "attend:yes:interim-committee": "went to the {committee} committee",

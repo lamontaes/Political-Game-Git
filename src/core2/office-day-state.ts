@@ -795,6 +795,8 @@ export type StateChoice =
       readonly leave?: boolean;
     }
   | { readonly kind: "clemency"; readonly grant: boolean }
+  /** The player lets it go by: no ruling, no address. */
+  | { readonly kind: "passed" }
   | {
       readonly kind: "office-hours";
       readonly hold: boolean;
@@ -821,6 +823,8 @@ function stateActDetail(chosen: StateChoice): string {
       return chosen.attend ? "attend:yes" : "attend:no";
     case "office-hours":
       return chosen.hold ? "office-hours:yes" : "office-hours:no";
+    case "passed":
+      return "passed";
     case "clemency":
       return chosen.grant ? "clemency:yes" : "clemency:no";
     case "order":
@@ -1252,7 +1256,10 @@ export function actOn(
     recordIds,
     reasons,
   };
-  switch (entry.kind) {
+  switch (choice?.kind === "passed" ? "passed" : entry.kind) {
+    case "passed":
+      chosen = choice!;
+      break;
     case "floor-session":
     case "committee":
     case "interim-committee":
@@ -1288,7 +1295,7 @@ export function actOn(
       ? chosen.attend
       : chosen.kind === "office-hours"
         ? chosen.hold
-        : true
+        : chosen.kind !== "passed"
   )
     chargeOfficeHours(
       api,
@@ -1312,7 +1319,12 @@ export function actOn(
   officeHost.keep(api, {
     personId: entry.holderId,
     kind: entry.kind,
-    how: choice ? "did" : "own-choice",
+    how:
+      choice?.kind === "budget" && choice.byRule
+        ? "staff"
+        : choice
+          ? "did"
+          : "own-choice",
     recordId: entry.id,
     position: null,
     detail: stateActDetail(chosen),

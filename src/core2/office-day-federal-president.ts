@@ -505,6 +505,7 @@ export function requestBudget(
   api: CoreAPI,
   presidentId: string,
   changes?: Readonly<Record<string, number>>,
+  how: "did" | "own-choice" | "staff" = changes ? "did" : "own-choice",
 ): string {
   mustBePresident(api, presidentId);
   if (!api.state.modules.has(BUDGETS_MODULE_ID))
@@ -559,7 +560,7 @@ export function requestBudget(
   officeHost.keep(api, {
     personId: presidentId,
     kind: "budget-request",
-    how: changes ? "did" : "own-choice",
+    how,
     recordId: id,
     position: null,
     // The year after the one in force (the request is for the next fiscal year).
@@ -570,6 +571,20 @@ export function requestBudget(
 }
 
 export const BUDGET_REQUEST = "federal-budget-request";
+
+/** The president lets the joint address go by: nothing is said to Congress, and the record says so. */
+export function letAddressPass(api: CoreAPI, presidentId: string): void {
+  mustBePresident(api, presidentId);
+  officeHost.keep(api, {
+    personId: presidentId,
+    kind: "joint-address",
+    how: "did",
+    recordId: `joint-address:${api.state.date}`,
+    position: null,
+    detail: "passed",
+  });
+  releaseFederal(api, JOINT_ADDRESS);
+}
 
 /**
  * The address to a joint session (the State of the Union, or a new term's

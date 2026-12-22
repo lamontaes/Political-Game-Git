@@ -1,6 +1,9 @@
 // @vitest-environment node
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { makeIsoDate } from "../../../src/core2/kernel/dates";
+import { appointmentsIn } from "../../../src/core2/modules/executive";
+import { lawChain } from "../../../src/core2/modules/laws";
 import { playerClockFrontierV1 } from "../../../src/core2/player-stops-v1";
 import {
   officeActsOf,
@@ -118,49 +121,60 @@ describe("a duty that needs the player", () => {
       }
       const lines = told(play, from);
       expect(lines.length, where).toBeGreaterThanOrEqual(offered.length);
-      // Office hours no one brings a case to ask nothing of the player; nothing else is decided for them.
+      // Every stop is on, so nothing is decided for them: office hours no one brings a case to are held and told plainly.
       const own = officeActsOf(coreAPI(core), play.personId).filter(
         (act) =>
           act.date >= from &&
-          act.how === "own-choice" &&
+          act.how !== "did" &&
           EVERY.some((kind) => kind === act.kind),
       );
       for (const act of own) {
         expect(act.kind, `${where}: ${act.date}`).toBe("office-hours");
+        expect(act.how, `${where}: ${act.date}`).toBe("staff");
         expect(
           offered.some((row) => row.date === act.date),
           `${where}: ${act.date}`,
         ).toBe(false);
       }
       expect(
-        lines.filter((line) => /Decided for me/.test(line)).length,
+        lines.filter((line) => /Decided for me/.test(line)),
         where,
-      ).toBe(own.length);
+      ).toEqual([]);
     },
     LIMIT,
   );
 
   it(
-    `let pass, is the character's own to weigh, and the player hears which (draw ${seed})`,
+    `let pass, doesn't happen, and the player is told it was let go by (draw ${seed})`,
     () => {
       const { play, from, offered } = askedFour(`${seed}:passes`, "pass");
       const { core, personId, where } = play;
       const letGo = officeHost.putOffs(coreAPI(core), personId);
       const lines = officeTold(core, personId, from);
       for (const { kind, date, title } of offered) {
-        const act = actsOf(play, kind, from).find((row) => row.date === date);
-        if (act) expect(act.how, `${where}: ${title}`).toBe("own-choice");
-        const passed = letGo.some(
-          (row) => row.kind === kind && row.date >= date,
+        const acts = actsOf(play, kind, from).filter(
+          (row) => row.date === date,
         );
-        expect(!!act || passed, `${where}: ${title} on ${date} vanished`).toBe(
-          true,
-        );
+        // "Leave it to my staff" is what a budget's other button says, and they send one.
+        if (kind === "propose-budget") {
+          expect(
+            acts.map((act) => act.how),
+            `${where}: ${title}`,
+          ).toEqual(["staff"]);
+          continue;
+        }
+        expect(acts, `${where}: ${title} on ${date} was let pass`).toEqual([]);
+        expect(
+          letGo.some((row) => row.kind === kind && row.date === date),
+          `${where}: ${title} on ${date} vanished`,
+        ).toBe(true);
+        expect(
+          lines.some((row) => row.date === date && row.came !== "done"),
+          `${where}: ${title} on ${date} is not told`,
+        ).toBe(true);
       }
       for (const row of lines)
-        expect(row.line, where).toMatch(
-          /· Decided for me$|let go by|, now on /,
-        );
+        expect(row.line, where).not.toMatch(/Decided for me/);
     },
     LIMIT,
   );
@@ -211,8 +225,45 @@ describe("a duty that needs the player", () => {
     LIMIT,
   );
 
+  it(
+    `to fill a job, let pass, leaves the job open (draw ${seed})`,
+    () => {
+      const passed: string[] = [];
+      for (let draw = 0; draw < 6; draw += 1) {
+        const play = playAs("mayor", `${seed}:job:${draw}`);
+        const { core, personId, where } = play;
+        const api = coreAPI(core);
+        const from = core.date;
+        const town = lawChain(api).townPlaceId;
+        const post = appointmentsIn(api, town).find(
+          (row) =>
+            row.appointedBy === personId &&
+            core.people.get(row.holderId as never)?.alive,
+        );
+        if (!post) {
+          passed.push(`${where}: names no head`);
+          continue;
+        }
+        const head = core.people.get(post.holderId as never)!;
+        Object.assign(head, { alive: false, diedOn: makeIsoDate(core.date) });
+        if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
+        const offered = answering(play, 14, "pass").filter(
+          (row) => row.kind === "name-department-head",
+        );
+        expect(offered.length, `${where}: never asked`).toBeGreaterThan(0);
+        expect(actsOf(play, "name-department-head", from), where).toEqual([]);
+        expect(told(play, from).join("; "), where).toMatch(
+          /A job to fill let go by/,
+        );
+        return;
+      }
+      throw new Error(`No mayor who names a head: ${passed.join("; ")}`);
+    },
+    LIMIT,
+  );
+
   it.each(["governor", "legislator"] as const)(
-    `of a state office is never taken up by the character first (%s, draw ${seed})`,
+    `of a state office is never taken up by the character, first or when let pass (%s, draw ${seed})`,
     (role) => {
       // A legislature out of session, or a state whose governor hears no petitions, brings nothing to these offices: another is drawn.
       const quiet: string[] = [];
@@ -235,9 +286,9 @@ describe("a duty that needs the player", () => {
             ordersDecide(
               core,
               entryId,
-              answers.some((row) => row.how === "decline")
-                ? "decline"
-                : answers[0]!.how,
+              (["pass", "decline"] as const).find((how) =>
+                answers.some((row) => row.how === how),
+              ) ?? answers[0]!.how,
             );
           leaveAll(play);
         });
@@ -246,6 +297,16 @@ describe("a duty that needs the player", () => {
         );
         for (const row of stopped)
           expect(row.by, `${where}: ${row.kind} on ${row.date}`).toBe("player");
+        // Let pass, nothing was ruled, attended or held.
+        for (const row of stopped) {
+          const { choice } = row;
+          expect(
+            choice.kind === "passed" ||
+              (choice.kind === "attend" && !choice.attend) ||
+              (choice.kind === "office-hours" && !choice.hold),
+            `${where}: ${row.kind} on ${row.date} was let pass`,
+          ).toBe(true);
+        }
         if (stopped.length) return;
         quiet.push(where);
       }

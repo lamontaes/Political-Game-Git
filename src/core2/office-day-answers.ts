@@ -1,12 +1,11 @@
 /**
  * The player's answer to a local duty that stopped them: do it now, or let it
- * pass, which leaves it to the character's own judgment on the spot. Either
- * way the act is the one the day's choices take, by the same engine.
+ * pass, which means it doesn't happen. A budget is left to the staff instead,
+ * who send one from the holder's own views.
  */
 import type { ActOffer, CoreState, DecisionResult } from "./types";
-import { chooseAct } from "./choice";
 import { actHours } from "./act-hours";
-import { availableActs, perform, refreshNeeds } from "./life";
+import { perform } from "./life";
 import { coreAPI } from "./state";
 import {
   answerDuty,
@@ -15,17 +14,7 @@ import {
   prepareAct,
 } from "./modules/office-day";
 import { putOff, type Duty } from "./office-day-duties";
-
-/** The person's own offer of the duty among what they could do now. */
-function offersNow(core: CoreState, duty: Duty): readonly ActOffer[] {
-  const api = coreAPI(core);
-  const actor = core.people.get(duty.personId)!;
-  refreshNeeds(core, api, actor);
-  return availableActs(core, duty.personId);
-}
-
-const isDuty = (duty: Duty) => (offer: ActOffer) =>
-  offer.definition.id === duty.kind && offer.targetId === duty.targetId;
+import type { Prepared } from "./office-day-acts";
 
 function carryOut(
   core: CoreState,
@@ -49,11 +38,12 @@ function waiting(core: CoreState, personId: string, dutyId: string): Duty {
   return duty;
 }
 
-/** The player does the duty now: it is theirs, with whatever they prepared for it. */
-export function doDuty(
+/** The duty is done now, by whoever `by` says took it on. */
+function doNow(
   core: CoreState,
   personId: string,
   dutyId: string,
+  by: Pick<Prepared, "chosen" | "staff">,
 ): void {
   const api = coreAPI(core);
   const duty = waiting(core, personId, dutyId);
@@ -72,7 +62,7 @@ export function doDuty(
   };
   prepareAct(api, personId, duty.kind, {
     ...officeHost.prepared(api, personId, duty.kind),
-    chosen: true,
+    ...by,
   });
   carryOut(core, duty, offer, {
     actorId: personId,
@@ -82,7 +72,25 @@ export function doDuty(
   });
 }
 
-/** The player lets the duty pass: the character weighs it now against everything else they could do. */
+/** The player does the duty now: it is theirs, with whatever they prepared for it. */
+export function doDuty(
+  core: CoreState,
+  personId: string,
+  dutyId: string,
+): void {
+  doNow(core, personId, dutyId, { chosen: true });
+}
+
+/** The player leaves the budget to their staff, who send one from the holder's own views. */
+export function leaveToStaff(
+  core: CoreState,
+  personId: string,
+  dutyId: string,
+): void {
+  doNow(core, personId, dutyId, { staff: true });
+}
+
+/** The player lets the duty pass: it doesn't happen, and the record says it was let go by. */
 export function letDutyPass(
   core: CoreState,
   personId: string,
@@ -90,10 +98,5 @@ export function letDutyPass(
 ): void {
   const duty = waiting(core, personId, dutyId);
   answerDuty(coreAPI(core), duty);
-  const offers = offersNow(core, duty);
-  const own = offers.find(isDuty(duty));
-  const decision = own && chooseAct(core, personId, offers);
-  if (own && decision?.selected && isDuty(duty)(decision.selected))
-    carryOut(core, duty, decision.selected, decision);
-  else putOff(coreAPI(core), officeHost, duty);
+  putOff(coreAPI(core), officeHost, duty);
 }

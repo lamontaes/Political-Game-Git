@@ -53,6 +53,9 @@ function say(key: string, facts: Record<string, string | undefined> = {}) {
 const subjectOf = (act: OfficeActRow): string =>
   act.recordId.slice(`${act.personId}:${act.date}:${act.kind}:`.length);
 
+/** Whether the player let it go by: a ruling not made, an address not given. */
+const letPass = (act: OfficeActRow): boolean => act.detail === "passed";
+
 /** What one act of the office came to, or null for one the player saw for themselves: a vote, a floor day, the morning brief. */
 function actLine(core: CoreState, act: OfficeActRow): string | null {
   const api = coreAPI(core);
@@ -90,7 +93,7 @@ function actLine(core: CoreState, act: OfficeActRow): string | null {
           : namedLine(core, lawChain(api).stateKey, act.recordId);
     case "clemency": {
       const petitioner = custodyPersonOf(api, subjectOf(act));
-      return say(act.detail, {
+      return say(letPass(act) ? "clemency:passed" : act.detail, {
         name: petitioner && personName(core, petitioner),
       });
     }
@@ -105,16 +108,20 @@ function actLine(core: CoreState, act: OfficeActRow): string | null {
     case "executive-order":
       return say(act.detail, { order: orderSaid(subjectOf(act)) });
     case "district-office":
-    case "state-of-the-state":
-    case "budget-proposal":
       return say(act.detail);
+    case "state-of-the-state":
+      return say(letPass(act) ? "state-of-the-city:passed" : act.detail);
+    case "budget-proposal":
+      return say(act.how === "staff" ? "budget:staff" : act.detail);
     case "office-hours":
     case "cut-ribbon":
     case "state-of-the-city":
+      return say(act.kind);
     case "propose-budget":
     case "budget-request":
+      return say(act.how === "staff" ? "budget:staff" : act.kind);
     case "joint-address":
-      return say(act.kind);
+      return say(letPass(act) ? "state-of-the-city:passed" : act.kind);
     default:
       if (SEEN.has(act.kind)) return null;
       throw new Error(`What came of ${act.kind} has no words`);
@@ -274,7 +281,7 @@ export function officeTold(
       key: `${act.id}:${act.date}`,
       date: act.date,
       line: said,
-      came: own ? "decided" : "done",
+      came: letPass(act) ? "passed" : own ? "decided" : "done",
       about: dutyOf(act.kind, act.recordId),
     });
   }

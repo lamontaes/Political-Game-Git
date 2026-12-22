@@ -25,6 +25,7 @@ import {
 import {
   BUDGET_REQUEST,
   deliverAddress,
+  letAddressPass,
   JOINT_ADDRESS,
   requestBudget,
 } from "../core2/modules/office-day";
@@ -104,9 +105,8 @@ import {
   holdDuties,
   ownPriorities,
   prioritiesSetBy,
-  releaseFederal,
 } from "../core2/modules/office-day";
-import { doDuty, letDutyPass } from "../core2/office-day-answers";
+import { doDuty, leaveToStaff, letDutyPass } from "../core2/office-day-answers";
 import {
   clearBudgetPriorities,
   governmentOfJurisdiction,
@@ -373,10 +373,11 @@ export function deskDecide(
 /**
  * Whatever holds the player's clock now, left to the character: a meeting's
  * agenda voted by the character's own choice and adjourned, the bills on the
- * desk signed or vetoed by the character's own lean, and a state legislator's
- * waiting hearing or session day done on their own choice. A held stop stays
+ * desk signed or vetoed by the character's own lean, a local office's duties
+ * done (its budget left to the staff), and a state legislator's waiting
+ * hearing or session day done on their own choice. A held stop stays
  * until its owner releases it, so a check that presses on through a week
- * answers it here, the way a player who leaves it to the character would.
+ * answers it here, the way a player who keeps up with the office would.
  */
 export function leaveHoldsToCharacter(core: CoreState, holderId?: string) {
   const api = coreAPI(core);
@@ -390,7 +391,11 @@ export function leaveHoldsToCharacter(core: CoreState, holderId?: string) {
   for (const bill of deskWaiting(api, true)) leaveDeskToCharacter(api, bill.id);
   if (holderId) {
     for (const duty of dutiesWaiting(api, holderId))
-      letDutyPass(core, holderId, duty.id);
+      (duty.kind === "propose-budget" ? leaveToStaff : doDuty)(
+        core,
+        holderId,
+        duty.id,
+      );
     for (const entry of waitingEntries(api, holderId)) actOn(api, entry);
   }
 }
@@ -905,6 +910,12 @@ const STATE_PANEL_KINDS: Readonly<Record<string, string>> = {
   "executive-order": "order",
 };
 
+/** The state duties with no smaller answer: let pass, the governor neither rules nor speaks. */
+const ANSWERED_WHOLE: ReadonlySet<string> = new Set([
+  "clemency",
+  "state-of-the-state",
+]);
+
 /** The player's answer to one duty waiting on them. */
 export function ordersDecide(
   core: CoreState,
@@ -927,26 +938,34 @@ export function ordersDecide(
     clearBudgetPriorities(api, item.governmentId);
   if (item.kind === "duty") {
     if (how === "issue") doDuty(core, person, entryId);
+    else if (item.order === "propose-budget")
+      leaveToStaff(core, person, entryId);
     else letDutyPass(core, person, entryId);
     return;
   }
   if (item.kind === "request" || item.kind === "joint") {
-    // Let pass, the president's own rule makes it at the day's close.
-    if (how === "pass") releaseFederal(api, entryId);
-    else if (item.kind === "request")
-      requestBudget(api, person, setLines ?? {});
+    if (item.kind === "request")
+      if (how === "pass") requestBudget(api, person, undefined, "staff");
+      else requestBudget(api, person, setLines ?? {});
+    else if (how === "pass") letAddressPass(api, person);
     else deliverAddress(api, person, undefined, "did");
     return;
   }
   const entry = waitingEntries(api, person).find((row) => row.id === entryId)!;
   const take = how === "issue";
-  if (how === "pass") {
-    actOn(api, entry);
+  if (how === "pass" && ANSWERED_WHOLE.has(entry.kind)) {
+    doEntry(api, entryId, { kind: "passed" });
     return;
   }
   switch (entry.kind) {
     case "budget-proposal":
-      doEntry(api, entryId, { kind: "budget", changes: setLines ?? {} });
+      doEntry(
+        api,
+        entryId,
+        take
+          ? { kind: "budget", changes: setLines ?? {} }
+          : { kind: "budget", changes: {}, byRule: true },
+      );
       return;
     case "appointment":
       // Naming someone is asking them (brief J): the post stays open on the
