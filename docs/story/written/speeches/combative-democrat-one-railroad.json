@@ -9,7 +9,8 @@
   "needs": [
     "This is the President's first inauguration",
     "The President used to be a lawyer",
-    "The President wants tougher limits on very large companies"
+    "The President wants tougher limits on very large companies",
+    "The old federal laws against monopolies, from before 1925, are still on the books"
   ],
   "writes": [
     "The President took insurance companies to court, and once had a client with a taped-up letter about his wife",
@@ -17,7 +18,7 @@
   ],
   "fills": [
     "Box 10's hospitals and box 4's buyouts are said in general; if this world has a real one by name, it can go in",
-    "The laws against monopolies in box 8 are the ones from before 1925, still in force in this world"
+    "\"He\" in the heard lines follows the President's record"
   ],
   "boxes": [
     {
@@ -73,6 +74,20 @@
       "text": "I'm not going to win every one of these. They've got more lawyers than I do, and they can afford to wait. But when I make a decision that touches your life, you'll know who made it. If I'm wrong, in four years you can throw me out for it. Nobody ever let you vote on them. You can vote on me. So let's get started. Thank you, God bless you, and God bless the United States of America."
     }
   ],
+  "heard": {
+    "gist": "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
+    "picture": "That letter from the insurance company, with the tape on it. I keep thinking about that.",
+    "liked": "I liked it. Somebody finally said out loud who's been doing this to people.",
+    "doubted": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+    "helped": {
+      "when": "an insurer or a big company has turned them down",
+      "text": "My insurance turned me down twice for my knee. I've got the letters in a drawer. So when he got to that part, I turned it up."
+    },
+    "hurt": {
+      "when": "they work for a big company",
+      "text": "I work for one of those big companies, and they've been decent to me. If they get broken up, it won't be the men in the good suits who lose their jobs. It'll be me."
+    }
+  },
   "sources": [
     "Franklin Roosevelt 1933 (presidency.ucsb.edu/documents/inaugural-address-8): names who failed the country, then turns to what will be done, and says what can be done without waiting on Congress.",
     "Trump 2017 (inaugural-address-14): opens by turning from the platform to the crowd and says who did well while others paid.",

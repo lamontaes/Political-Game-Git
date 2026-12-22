@@ -19,7 +19,8 @@
   ],
   "fills": [
     "\"Mr.\" becomes \"Madam\" when the Chief Justice or the outgoing President is a woman",
-    "The storm in box 5's swap is one this world has had, by its own name"
+    "The storm in box 5's swap is one this world has had, by its own name",
+    "\"He\" in the heard lines follows the President's record"
   ],
   "boxes": [
     {
@@ -83,6 +84,20 @@
       "text": "I went back to that firehouse this past year. Along one wall there's a row of hooks where the coats hang, with a name over every hook, and I counted the ones that had no name. There were more than I remembered. No President can fill those, and no Congress can. I'm asking you to. God bless you, and God bless the United States of America."
     }
   ],
+  "heard": {
+    "gist": "It was about neighbors taking care of each other, and Washington staying out of the way.",
+    "picture": "The part where his father got up from supper to go put out a fire. I keep thinking about that.",
+    "liked": "I liked it. He talked like somebody you could know.",
+    "doubted": "It was a nice story, but a volunteer fire department isn't going to pay anybody's doctor bills.",
+    "helped": {
+      "when": "they've been held up by a federal permit or rule",
+      "text": "I waited most of a year for one permit from Washington, and all I wanted to do was fix a ditch. So he had me with that footbridge."
+    },
+    "hurt": {
+      "when": "they or their family depend on a federal program",
+      "text": "There's a nurse who comes to see my mother, and it's one of those government offices that pays her. I'd like to know what happens to my mother if he starts closing them."
+    }
+  },
   "sources": [
     "Reagan 1981 (presidency.ucsb.edu/documents/inaugural-address-11): the whole address narrows to one ordinary man at the end. Here the ordinary man comes first, and the speech widens out from him.",
     "George H. W. Bush 1989 (inaugural-address): speaks across to people on the platform as if they were in the room, and thinks of the ones watching at home.",

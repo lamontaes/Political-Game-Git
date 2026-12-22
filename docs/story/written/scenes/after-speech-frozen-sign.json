@@ -1,0 +1,215 @@
+{
+  "id": "after-speech-frozen-sign",
+  "title": "Frozen in",
+  "stage": "first-talk",
+  "pattern": "A47 The first word on the address",
+  "place": "The front yard next door, the Saturday after the speech",
+  "people": [
+    {
+      "id": "gene",
+      "role": "your next-door neighbor",
+      "example": "Gene Pruitt",
+      "age": 71,
+      "knows_you": "To wave to, and to borrow a shovel from",
+      "wants": "The sign out of his yard before his wife gets home",
+      "knows": "His candidate lost in November. He watched the speech.",
+      "has_wrong": "Thinks you voted for the President, because you never had a sign up"
+    }
+  ],
+  "needs": [
+    "Your next-door neighbor backed the candidate who lost, and is married",
+    "It's cold enough where you live to freeze the ground"
+  ],
+  "fills": [
+    "Halloran stands in for this world's losing candidate",
+    "Where the ground doesn't freeze, use another scene"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC032, three neighbors past sixty at a block party. Shape taken: men who don't know each other well talk over a job at hand, grudgingly say something decent about a politician they never liked, and change the subject.",
+    "NPR from Westport, New York, January 20, 2021 (npr.org/transcripts/958905601): an older man expecting to hear about it from his friends for wishing the other side well."
+  ],
+  "start": "s1",
+  "nodes": [
+    {
+      "id": "s1",
+      "who": "narrator",
+      "text": "Gene, from next door, is in his front yard with his boot against a campaign sign. It says HALLORAN FOR PRESIDENT. He kicks it. It doesn't move.",
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "who": "gene",
+      "text": "Don't say anything.",
+      "replies": [
+        {
+          "text": "I wasn't going to. You want a hand?",
+          "next": "s3"
+        },
+        {
+          "text": "Didn't that end in November?",
+          "next": "s2b"
+        }
+      ]
+    },
+    {
+      "id": "s2b",
+      "who": "gene",
+      "text": "I know when it ended. I was going to get to it, and then we had the kids here, and then it froze.",
+      "next": "s3"
+    },
+    {
+      "id": "s3",
+      "who": "gene",
+      "text": "It's in there like a fence post. I've been out here since breakfast. Marge gets back at noon, and she told me she doesn't want to see it one more day. She voted for him, too! She just thinks it looks bad.",
+      "replies": [
+        {
+          "text": "Pour some hot water on it.",
+          "next": "s4a"
+        },
+        {
+          "text": "Here, you take that leg and I'll take this one.",
+          "next": "s4b"
+        },
+        {
+          "text": "Leave it till it warms up. Who's it hurting?",
+          "next": "s4c"
+        }
+      ]
+    },
+    {
+      "id": "s4a",
+      "who": "gene",
+      "text": "I did that. Look at it. I made ice.",
+      "next": "s5"
+    },
+    {
+      "id": "s4b",
+      "who": "narrator",
+      "text": "You each get hold of a wire and pull. Gene's glove comes off. The sign stays where it is.",
+      "next": "s5"
+    },
+    {
+      "id": "s4c",
+      "who": "gene",
+      "text": "Well, that's what I said. She said it's January, Gene, people are going to think you're one of those people.",
+      "next": "s5"
+    },
+    {
+      "id": "s5",
+      "who": "narrator",
+      "text": "He stops to get his breath, with one hand on top of the sign.",
+      "next": "s6"
+    },
+    {
+      "id": "s6",
+      "who": "gene",
+      "text": "I watched him, you know. I didn't want to. I said I'd give him five minutes.",
+      "replies": [
+        {
+          "text": "How long did you last?",
+          "next": "s7a"
+        },
+        {
+          "text": "And?",
+          "next": "s7b"
+        }
+      ]
+    },
+    {
+      "id": "s7a",
+      "who": "gene",
+      "text": "I watched the whole thing. I'm not going to tell my brother-in-law that.",
+      "next": "s8"
+    },
+    {
+      "id": "s7b",
+      "who": "gene",
+      "text": "And nothing. It was a speech. It wasn't as bad as I wanted it to be.",
+      "next": "s8"
+    },
+    {
+      "id": "s8",
+      "who": "gene",
+      "text": "I'll tell you what got me. He never said one thing about the other fella. I kept waiting for it. If it'd been my guy up there, I believe he'd have said something.",
+      "swaps": [
+        {
+          "when": "the speech was combative-democrat-one-railroad",
+          "text": "I'll tell you what got me. That stuff about the big companies. I worked for one of them for thirty years, and he's not wrong. I sat there and I got mad at the same people he was mad at, and then I got mad at him for it."
+        },
+        {
+          "when": "the speech was hopeful-republican-the-firehouse",
+          "text": "I'll tell you what got me, the firehouse. I did eleven years on the volunteers. He had the coats right. They do hang like that."
+        }
+      ],
+      "replies": [
+        {
+          "text": "You could tell him so. Write to him.",
+          "next": "s9a"
+        },
+        {
+          "text": "So you're coming around.",
+          "next": "s9b"
+        },
+        {
+          "text": "I still would've voted for Halloran.",
+          "next": "s9c"
+        }
+      ]
+    },
+    {
+      "id": "s9a",
+      "who": "gene",
+      "text": "I'm not writing to him. He's got enough people telling him he's wonderful.",
+      "next": "s10"
+    },
+    {
+      "id": "s9b",
+      "who": "gene",
+      "text": "I am not. I'm out here freezing, is what I'm doing. I'll give him till summer.",
+      "next": "s10"
+    },
+    {
+      "id": "s9c",
+      "who": "gene",
+      "text": "You're kidding. Did you? I had you all wrong. You never put a sign out.",
+      "next": "s10"
+    },
+    {
+      "id": "s10",
+      "who": "narrator",
+      "text": "Gene gives it one more pull, a hard one. There's a crack, and he sits down in the snow with half a sign in his hands. It says HALLO.",
+      "replies": [
+        {
+          "text": "That's friendly. Leave the other half up.",
+          "next": "e1"
+        },
+        {
+          "text": "Are you all right?",
+          "next": "e2"
+        },
+        {
+          "text": "I've got a saw. I'll cut the legs off low, and she'll never see them.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "He looks at what he's holding, and he starts to laugh, and he can't get up. You have to pull him.",
+      "end": "The wires stay in the ground until March. Gene tells the whole street about the sign, and it's a little better each time."
+    },
+    {
+      "id": "e2",
+      "who": "gene",
+      "text": "I'm fine. I'm fine! Don't tell Marge I fell. Tell her it came right out.",
+      "end": "Marge asks you that afternoon. She already knows."
+    },
+    {
+      "id": "e3",
+      "who": "gene",
+      "text": "That's what I should have done to start with. Bring the saw. And come in after, she made that coffee cake.",
+      "end": "You spend the rest of the morning in Gene and Marge's kitchen. It's the first time you've been past their front door."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "after-speech-order-for-one",
+  "title": "Order for one",
+  "stage": "first-talk",
+  "pattern": "A47 The first word on the address",
+  "place": "Your apartment, late on the night of January 20",
+  "people": [
+    {
+      "id": "theo",
+      "role": "your roommate, who delivers food at night",
+      "example": "Theo Banks",
+      "age": 22,
+      "knows_you": "You've split the rent for about a year",
+      "wants": "To tell somebody what happened, and for you to say it wasn't weird",
+      "knows": "An old man on his route watched the speech alone tonight",
+      "has_wrong": "Thinks he did something against the rules"
+    }
+  ],
+  "needs": [
+    "You're young and share a place with a roommate your age",
+    "The town has food delivery",
+    "The news shows the speech again that evening"
+  ],
+  "writes": ["An older man, Mr. Osgood, lives alone on Theo's route"],
+  "fills": ["The unswapped lines work after any speech"],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034: a bookstore clerk comes home and tells about a stranger who had nowhere to stay, and whether she should have done more. Shape taken: a story told out of order, with the doubt in the middle of it.",
+    "Same corpus, SBC002, friends in their twenties after dinner."
+  ],
+  "start": "o1",
+  "nodes": [
+    {
+      "id": "o1",
+      "who": "narrator",
+      "text": "Your roommate Theo comes in with his delivery bag over his shoulder and a plate with foil on it.",
+      "next": "o2"
+    },
+    {
+      "id": "o2",
+      "who": "theo",
+      "text": "Have you ever gone inside? Like, in somebody's house. On a delivery.",
+      "replies": [
+        {
+          "text": "I've never done deliveries.",
+          "next": "o3"
+        },
+        {
+          "text": "Where'd you get the plate?",
+          "next": "o3b"
+        },
+        {
+          "text": "Is this going to be a story about a dog?",
+          "next": "o3"
+        }
+      ]
+    },
+    {
+      "id": "o3b",
+      "who": "theo",
+      "text": "I'm getting to the plate.",
+      "next": "o3"
+    },
+    {
+      "id": "o3",
+      "who": "theo",
+      "text": "So there's this old guy over on Birch, Mr. Osgood. I bring him soup, like, twice a week. He tips two dollars, he always says \"Drive careful.\" And tonight he opens the door, and he's in a suit. He's got a tie on. And the TV's on behind him, and he goes, \"It's about to start. Are you coming in or not?\"",
+      "replies": [
+        {
+          "text": "And you went in?",
+          "next": "o4a"
+        },
+        {
+          "text": "What was about to start?",
+          "next": "o4b"
+        }
+      ]
+    },
+    {
+      "id": "o4a",
+      "who": "theo",
+      "text": "I had two orders in the car! I know. But he'd put a chair out. There was his chair, and there was this other chair, and it had a pillow on it.",
+      "next": "o5"
+    },
+    {
+      "id": "o4b",
+      "who": "theo",
+      "text": "The President's speech. They were showing it again, and I guess he missed it at noon. He'd put a chair out for me. It had a pillow on it.",
+      "next": "o5"
+    },
+    {
+      "id": "o5",
+      "who": "theo",
+      "text": "So I sat down. And I'm thinking, okay, five minutes. And he doesn't talk, he just eats his soup and watches. And every so often he goes, \"Well, that's so.\"",
+      "replies": [
+        {
+          "text": "What did you think of it?",
+          "next": "o6a"
+        },
+        {
+          "text": "What about the other orders?",
+          "next": "o6b"
+        }
+      ]
+    },
+    {
+      "id": "o6a",
+      "who": "theo",
+      "text": "The speech? It was fine. I was mostly watching him. I've never listened to a whole one before, though. You kind of get into it.",
+      "next": "o7",
+      "swaps": [
+        {
+          "when": "the speech was hopeful-republican-the-firehouse",
+          "text": "I liked it. There's this part at the end about coat hooks, and which ones don't have a name on them. And Mr. Osgood put his spoon down. He didn't say anything. He just put it down."
+        },
+        {
+          "when": "the speech was combative-democrat-one-railroad",
+          "text": "It was good. It was kind of like getting yelled at by somebody who's on your side. Mr. Osgood goes, \"He's going to get himself in trouble,\" and he looked really happy about it."
+        }
+      ]
+    },
+    {
+      "id": "o6b",
+      "who": "theo",
+      "text": "Cold. One lady was nice about it. The other guy wants his money back, so that's coming out of tonight.",
+      "next": "o7"
+    },
+    {
+      "id": "o7",
+      "who": "narrator",
+      "text": "He puts the plate on the counter and takes off the foil. It's four oatmeal cookies. One of them has a bite out of it.",
+      "next": "o8"
+    },
+    {
+      "id": "o8",
+      "who": "theo",
+      "text": "And then when it was over he shook my hand. And he said his wife used to sit there. And I didn't know what to say, so I said, \"It's a good chair.\"",
+      "replies": [
+        {
+          "text": "That's a fine thing to say.",
+          "next": "o9"
+        },
+        {
+          "text": "Oh, Theo.",
+          "next": "o9"
+        },
+        {
+          "text": "You should go back.",
+          "next": "o9b"
+        }
+      ]
+    },
+    {
+      "id": "o9",
+      "who": "theo",
+      "text": "It's not, though, is it? It's a good chair. Who says that? I thought about it the whole way home.",
+      "next": "o10"
+    },
+    {
+      "id": "o9b",
+      "who": "theo",
+      "text": "I'm going to be there Thursday anyway. He gets the soup on Thursdays.",
+      "next": "o10"
+    },
+    {
+      "id": "o10",
+      "who": "theo",
+      "text": "Do you think that's weird, if I don't bring an order? If I just go over there?",
+      "replies": [
+        {
+          "text": "No. He put a pillow out for you.",
+          "next": "e1"
+        },
+        {
+          "text": "Bring the soup. Then you've got a reason.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll go with you, if you want.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "theo",
+      "text": "He did put a pillow out. Okay. You can have two of these. I already ate some of that one.",
+      "end": "Theo starts going over to Birch on Thursdays. He's home later than he used to be."
+    },
+    {
+      "id": "e2",
+      "who": "theo",
+      "text": "Yeah. Yeah, and I'll get a soup for me. That's better. Don't tell anybody at work, I'm pretty sure you're not supposed to sit down.",
+      "end": "Theo starts buying two soups on Thursdays."
+    },
+    {
+      "id": "e3",
+      "who": "theo",
+      "text": "He's only got the two chairs. No, you could sit on the couch. He'd like that. You'd have to let him talk about trains, though.",
+      "end": "On Thursday you and Theo go over to Birch. Mr. Osgood wears the suit again."
+    }
+  ]
+}

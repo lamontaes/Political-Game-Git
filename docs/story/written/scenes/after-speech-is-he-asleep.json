@@ -1,0 +1,241 @@
+{
+  "id": "after-speech-is-he-asleep",
+  "title": "Is he asleep?",
+  "stage": "first-talk",
+  "pattern": "A47 The first word on the address",
+  "place": "Your grandparents' kitchen, the evening after the speech",
+  "people": [
+    {
+      "id": "grandma",
+      "role": "your grandmother",
+      "example": "Ellie Marsh",
+      "age": 81,
+      "knows_you": "Since you were born",
+      "wants": "To finally tell somebody",
+      "knows": "How she has really voted for forty years",
+      "has_wrong": "Thinks nobody would ever have guessed"
+    },
+    {
+      "id": "grandpa",
+      "role": "your grandfather, in his chair in the other room",
+      "example": "Al Marsh",
+      "age": 84,
+      "knows_you": "Since you were born",
+      "wants": "To know what they're laughing about",
+      "knows": "Maybe more than she thinks",
+      "has_wrong": "Thinks they've voted alike all their lives"
+    }
+  ],
+  "needs": [
+    "Your grandmother and grandfather are both living, live together, and you visit them",
+    "They're known as a family that votes for the other party"
+  ],
+  "writes": [
+    "Your grandmother has voted for this President's party most of her life and told only you"
+  ],
+  "fills": ["The number of years is how long they've been married"],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC011, three retired women of 72, 83 and 90 before lunch. Shape taken: a story about a public man told as a story about manners, with the teller pleased with what she said back, and then straight on to the garden.",
+    "Same corpus, SBC019: a family that knows not to bring up politics with either grandfather."
+  ],
+  "start": "g1",
+  "nodes": [
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Your grandmother is drying the supper dishes. She stops and looks through the door at your grandfather, who's in his chair with the TV on and his mouth open.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "grandma",
+      "text": "Is he asleep?",
+      "replies": [
+        {
+          "text": "He's out. Why?",
+          "next": "g4"
+        },
+        {
+          "text": "I think so. Grandpa?",
+          "next": "g3"
+        },
+        {
+          "text": "He's been asleep since the speech started.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "grandma",
+      "text": "Don't do that! Come in here. Shut that, not all the way, he'll wonder why it's shut.",
+      "next": "g4"
+    },
+    {
+      "id": "g4",
+      "who": "grandma",
+      "text": "I voted for that man.",
+      "replies": [
+        {
+          "text": "Which man?",
+          "next": "g5a"
+        },
+        {
+          "text": "You did not.",
+          "next": "g5b"
+        },
+        {
+          "text": "Does Grandpa know?",
+          "next": "g5c"
+        }
+      ]
+    },
+    {
+      "id": "g5a",
+      "who": "grandma",
+      "text": "Him. The President. On the television. Honestly.",
+      "next": "g6"
+    },
+    {
+      "id": "g5b",
+      "who": "grandma",
+      "text": "I most certainly did. I went in there and I did it, and I got my sticker.",
+      "next": "g6"
+    },
+    {
+      "id": "g5c",
+      "who": "grandma",
+      "text": "He does not. And he isn't going to.",
+      "next": "g6"
+    },
+    {
+      "id": "g6",
+      "who": "grandma",
+      "text": "You know he fills out that sample ballot. He does it the night before, at this table, and he makes one for me so I don't have to stand there and think. Fifty-six years. And I fold it up and put it in my pocketbook, and I say thank you, Al.",
+      "replies": [
+        {
+          "text": "And then what?",
+          "next": "g7a"
+        },
+        {
+          "text": "So how many times have you gone the other way?",
+          "next": "g7b"
+        }
+      ]
+    },
+    {
+      "id": "g7a",
+      "who": "grandma",
+      "text": "And then I go in there and vote for who I want. Well, it's nobody's business! They give you that little curtain.",
+      "next": "g7b"
+    },
+    {
+      "id": "g7b",
+      "who": "grandma",
+      "text": "Oh, all of them. No, that's not true. There was one time I did what he said, and I was sorry for the whole four years.",
+      "next": "g8"
+    },
+    {
+      "id": "g8",
+      "who": "narrator",
+      "text": "She's laughing so hard that she has to hold on to the counter, and she's trying not to make any noise.",
+      "replies": [
+        {
+          "text": "What did you think of the speech?",
+          "next": "g9a"
+        },
+        {
+          "text": "I'm telling him.",
+          "next": "g9b"
+        },
+        {
+          "text": "I didn't vote the way he told me to either.",
+          "next": "g9c",
+          "lie": true
+        }
+      ]
+    },
+    {
+      "id": "g9a",
+      "who": "grandma",
+      "text": "I thought he did very nicely. He needs somebody to help him with his ties. But I sat there next to your grandfather, and he's saying this one's a crook, this one's no good, and I'm saying mm-hm. Mm-hm.",
+      "next": "g10"
+    },
+    {
+      "id": "g9b",
+      "who": "grandma",
+      "text": "You are not. I know who broke the window in that garage, and I've never said a word.",
+      "next": "g10"
+    },
+    {
+      "id": "g9c",
+      "who": "grandma",
+      "text": "Well, I knew that. I saw your face at Thanksgiving.",
+      "next": "g10"
+    },
+    {
+      "id": "g10",
+      "who": "narrator",
+      "text": "The chair creaks in the other room.",
+      "next": "g11"
+    },
+    {
+      "id": "g11",
+      "who": "grandpa",
+      "text": "What's so funny in there?",
+      "replies": [
+        {
+          "text": "Nothing, Grandpa. Go back to sleep.",
+          "next": "e1"
+        },
+        {
+          "text": "Grandma was just telling me who she voted for.",
+          "next": "g12"
+        },
+        {
+          "text": "Grandma likes the President's tie.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "who": "grandpa",
+      "text": "She votes same as me. I make her out a list.",
+      "replies": [
+        {
+          "text": "That's what she said.",
+          "next": "e2"
+        },
+        {
+          "text": "You might want to check on that.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "grandma",
+      "text": "Nothing, Al! Here, you dry the big one, my hands are tired. You want some of that ham to take home?",
+      "end": "You know something about your grandmother that nobody else does."
+    },
+    {
+      "id": "e2",
+      "who": "grandma",
+      "text": "And I always say thank you, don't I, Al?",
+      "end": "She squeezes your arm when she goes by with the plates. You go home with half a ham."
+    },
+    {
+      "id": "e3",
+      "who": "grandpa",
+      "text": "What's he need a tie for? He ought to be hung with it.",
+      "end": "Your grandmother says, \"Mm-hm,\" and hands you a plate to dry."
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "It's quiet in there for a while. Then your grandfather says, \"I've been married to her fifty-six years. What do you think I'm going to check?\"",
+      "end": "Your grandmother stands there with the dish towel. She hadn't thought of that."
+    }
+  ]
+}
