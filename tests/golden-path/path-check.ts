@@ -13,6 +13,7 @@ import { coreAPI, personOrFillIn } from "../../src/core2/state";
 import { LAWS_MODULE_ID } from "../../src/core2/modules/laws";
 import {
   petitionAskedOf,
+  placesOf,
   resultOf,
   VOTING_MODULE_ID,
   type BallotRow,
@@ -314,7 +315,7 @@ const partsOf = (result: ResultRow) => [
   {
     part: "counted residents",
     votes: sum(result.countedVotes),
-    ballots: result.countedTurnout,
+    ballots: Math.round(result.countedTurnout),
   },
   {
     part: "other places",
@@ -324,20 +325,58 @@ const partsOf = (result: ResultRow) => [
 ];
 
 /**
+ * Why a part of a count may hold ballots and no vote, by the game's own rule,
+ * or nothing where it may not. A voter leaves a lone name blank unless they are
+ * for it (`countedChoice` in electorate.ts), and so does a person the world
+ * names where there are no more names than seats (`countedChoices`). With two or
+ * more names every counted ballot goes to one of them (`countedShareRule`), so
+ * only rounding can hide it: where a count has fewer ballots than names, each
+ * name's part of them can be under half a vote.
+ */
+function blankBecause(
+  part: string,
+  ballots: number,
+  names: number,
+  seats: number,
+): string | undefined {
+  if (names <= 1)
+    return "left blank: a voter who is not for the only name leaves it blank";
+  if (part === "people the world names" && names <= seats)
+    return "left blank: there are no more names than seats, and a voter marks only those they are for";
+  if (ballots < names)
+    return `too few to round to a whole vote among ${names} names`;
+  return undefined;
+}
+
+/**
  * An election's record against the rule its writer keeps (`keepCount` and
  * `countTotals` in voting.ts): every candidate's total is their votes from the
  * three parts of the count added together, and each part keeps the ballots its
- * votes came from. Ballots are never compared with votes one for one: a voter
- * may leave the race blank, and marks several names where a body elects several
- * at large. But a part with ballots and not one vote from them has lost them.
+ * votes came from. Ballots are never compared with votes one for one: an
+ * at-large ballot holds several. A part with ballots and no vote has lost them,
+ * unless the game's own rule lets them be blank, and then the output says why.
  */
-function countFaults(result: ResultRow): string[] {
-  const faults = partsOf(result)
-    .filter((row) => Math.round(row.ballots) > 0 && row.votes === 0)
-    .map(
-      (row) =>
-        `${row.part} cast ${Math.round(row.ballots)} ballots and no candidate got a vote from them`,
-    );
+function countFaults(result: ResultRow, seats: number): string[] {
+  const faults: string[] = [];
+  const names = Object.keys(result.totals).length;
+  for (const { part, votes, ballots } of partsOf(result)) {
+    if (!ballots || votes) continue;
+    // Each outlying place is counted, and rounded, by itself.
+    const together =
+      part === "other places"
+        ? Math.max(
+            ...placesOf(coreAPI(w.core), result.contestId).map(
+              (place) => place.cast,
+            ),
+          )
+        : ballots;
+    const blank = blankBecause(part, together, names, seats);
+    if (blank) tell(`${part}: ${ballots} ballots, no vote (${blank})`);
+    else
+      faults.push(
+        `${part} cast ${ballots} ballots and no candidate got a vote from them`,
+      );
+  }
   for (const [id, total] of Object.entries(result.totals)) {
     const parts =
       (result.namedVotes[id] ?? 0) +
@@ -652,7 +691,14 @@ function stand(enterable: Enterable): {
   const primaryId = `primary-result:${group[0]!.id}`;
   const primary = (
     w.core.durableLog.get(primaryId as never) as unknown as
-      | { facts: { votes: string; namedVotes: string; method: string } }
+      | {
+          facts: {
+            votes: string;
+            namedVotes: string;
+            method: string;
+            outIds: string;
+          };
+        }
       | undefined
   )?.facts;
   const party = filingNow().party ?? null;
@@ -666,16 +712,33 @@ function stand(enterable: Enterable): {
     const field = Object.fromEntries(
       filings
         .filter((row) => everybody || row.party === party)
+        // On the ballot that day: still on it, put out by this primary, or voted for.
+        .filter(
+          (row) =>
+            row.status === "on-ballot" ||
+            row.personId in votes ||
+            (JSON.parse(primary.outIds) as string[]).includes(row.personId),
+        )
         .map((row) => [row.personId, votes[row.personId] ?? 0]),
     );
     tell(
       `the primary (${primary.method}${everybody ? "" : `, ${party}`}; ${group.length} seat${group.length > 1 ? `s, kept under ${group[0]!.id === enterable.contest.id ? "the player's" : "another seat"}` : ""}): ${votesSaid(field)}; ${sum(votes)} votes in every party's, ${primary.namedVotes} of them from people the world names`,
     );
-    if (sum(field) > 0) proof.set("votes counted", primaryId);
-    else
+    const names = Object.keys(field).length;
+    const among = everybody ? "it" : `the ${party} primary`;
+    // Every counted voter who takes part in a party's own primary gives each of
+    // its names a share (`countedShareRule`), so there a name with no entry has
+    // lost its votes. People the world names pick one name each, so they alone
+    // can leave a name out; so can a top-two primary's party labels.
+    const counted = sum(field) > Number(primary.namedVotes);
+    if (sum(field) === 0 && names > 1)
+      miscounted.push(`${primaryId}: nobody got a vote in ${among}`);
+    else if (!(me in votes) && names > 1 && counted && !everybody)
       miscounted.push(
-        `${primaryId}: nobody got a vote in ${everybody ? "it" : `the ${party} primary`}`,
+        `${primaryId}: the player has no votes on record in ${among}, and its other names have ${sum(field)}`,
       );
+    else if ((votes[me] ?? 0) > 0) proof.set("votes counted", primaryId);
+    else tell(`the player got no vote in ${among}`);
   }
   if (filingNow().status !== "on-ballot")
     return { held: false, takesOffice: null };
@@ -694,18 +757,22 @@ function stand(enterable: Enterable): {
     `election night ${day}: ${races.length} races, ${won ? "the player won" : "the player did not win"}; ${result ? votesSaid(result.totals) : "no result on record"}`,
   );
   if (result && me in result.totals) {
-    const faults = countFaults(result);
+    const faults = countFaults(result, group.length);
     tell(
       `the count by part: ${partsOf(result)
         .map(
-          (row) =>
-            `${row.part} ${row.votes} votes of ${Math.round(row.ballots)} ballots`,
+          (row) => `${row.part} ${row.votes} votes of ${row.ballots} ballots`,
         )
         .join(", ")}`,
     );
     if (faults.length)
       miscounted.push(...faults.map((fault) => `${result.id}: ${fault}`));
-    else proof.set("votes counted", result.id);
+    else if (result.totals[me]! > 0) proof.set("votes counted", result.id);
+    else {
+      // A primary the player came through does not speak for this count.
+      proof.delete("votes counted");
+      tell("the player got no vote");
+    }
   }
   // Whether the door yeses voted more than their neighbors, read from the race's own ballots.
   if (yesVoters.size) {
