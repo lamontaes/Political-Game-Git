@@ -54,6 +54,7 @@ import {
 import {
   CountedStore,
   isDemoted,
+  realPlaceOf,
   type GroupKey,
 } from "../../../src/core2/counted-groups";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -367,14 +368,15 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
         continue;
       }
       // An institution let them go on its own calendar: nobody lives in that
-      // room any more, counted or met.
+      // room any more, counted or met. Someone met and since returned to the
+      // counts leaves town with the room, and their record keeps its id.
       if (row.direction === "discharged") {
         expect(store.liveHousehold(row.householdId), row.id).toBeUndefined();
         const still = core.households
           .get(row.householdId as never)
           ?.memberIds.filter((id) => {
             const person = core.people.get(id);
-            return person?.alive && !isDemoted(person);
+            return person?.alive && realPlaceOf(person.placeId) === placeId;
           });
         expect(still ?? [], row.id).toEqual([]);
         continue;
