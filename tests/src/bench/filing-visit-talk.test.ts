@@ -175,6 +175,25 @@ it(`a first visit asks for the papers, the player says only what they chose, and
     const offered = new Set(state.visit.choices.map(shown));
     const pick = `pick:${pair.contest!.id}`;
     const picked = state.visit.choices.find((row) => row.key === pick)!;
+    // Whichever office the player picks, the clerk's answer names it as its own
+    // seat record is said for a candidate: "alderman" where the board is named
+    // for its members, the council's own name where it is not.
+    for (const choice of state.visit.choices) {
+      if (!choice.key.startsWith("pick:")) continue;
+      const race = state.visit.contests.find(
+        (row) => `pick:${row.id}` === choice.key,
+      )!;
+      const said = chooseAtCounter(core, structuredClone(state), choice.key)
+        .visit.lines;
+      const at = said.findIndex((line) => line.text === choice.text);
+      const office = seatSaid(race.seat!, { asMember: true });
+      process.stdout.write(
+        `${where} office: ${office} (${race.body?.name ?? "no body"}): ${said[at + 1]!.text}\n`,
+      );
+      expect(said[at + 1]!.text.toLowerCase(), where).toContain(
+        office.toLowerCase(),
+      );
+    }
     state = chooseAtCounter(core, state, pick);
     for (const row of state.visit.choices) offered.add(shown(row));
     const contest = state.visit.contests.find(
@@ -186,25 +205,25 @@ it(`a first visit asks for the papers, the player says only what they chose, and
     process.stdout.write(`${where} clerk: ${answer.text}\n`);
     expect(answer.speaker, where).toBe("clerk");
     expect(answer.text.split(/(?<=[.?!]) /).length, where).toBeGreaterThan(1);
-    if (contest.body && /^municipalOffice/.test(contest.kind ?? ""))
-      expect(answer.text, where).toContain(contest.body.name);
     // Up to four replies, each a different move about the race: the clerk's
     // scene offers file (agree), ask, a rival (confront) and leave.
     expectUpToFourDifferent(
       state.visit.choices.map((row) => ({ move: row.move!, text: row.text })),
       where,
     );
-    // Filing names the office; no other reply names it again (one screen
-    // names a thing once).
+    // The clerk has just named the office, so a reply says it in full or
+    // short ("File it. April 6 is the general"), as said-as.json `slotAgain`
+    // rules; filing never names another office at this counter, and no other
+    // reply names this one again (one screen names a thing once).
+    const seat = seatSaid(contest.seat!, { first: false, asMember: true });
+    const otherSeats = state.visit.contests
+      .map((row) => seatSaid(row.seat!, { first: false, asMember: true }))
+      .filter((said) => !seat.includes(said));
     for (const row of state.visit.choices)
       if (row.control === "file")
-        expect(row.text, where).toContain(
-          seatSaid(contest.seat!, { first: false }),
-        );
-      else
-        expect(row.text, where).not.toContain(
-          seatSaid(contest.seat!, { first: false }),
-        );
+        for (const other of otherSeats)
+          expect(row.text, where).not.toContain(other);
+      else expect(row.text, where).not.toContain(seat);
     // An office is said the way people say it, never a form's title with
     // its parenthesis or a member word after "run for", "file for", "sign
     // for" or "give" (Fable B, Nov 11).
@@ -222,9 +241,15 @@ it(`a first visit asks for the papers, the player says only what they chose, and
       `${where} filed so far ${contest.filed?.count ?? 0}: ${whoFiled.text}\n`,
     );
     expect(whoFiled.speaker, where).toBe("clerk");
+    // The clerk may say it with the office, before any question; the question
+    // offered then is about something else (the county party, the papers).
+    const toldOfRace = [answer.text, whoFiled.text].join(" ");
     if (contest.filed?.first)
-      expect(whoFiled.text, where).toContain(contest.filed.first.name);
-    else expect(whoFiled.text, where).toMatch(/nobody|first|not a soul/i);
+      expect(toldOfRace, where).toContain(contest.filed.first.name);
+    else
+      expect(toldOfRace, where).toMatch(
+        /nobody|first|not a soul|empty|don't have anyone/i,
+      );
     // A question asked is not offered again.
     expect(
       state.visit.choices.some((row) => row.move === "ask"),
