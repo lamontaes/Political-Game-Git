@@ -1162,7 +1162,7 @@
     "call": "The call"
   },
   "money": {
-    "cash": "Cash available",
+    "cash": "Your cash",
     "home": "Home",
     "householdHome": "Your household’s home",
     "tenure": "Tenure",
@@ -1176,7 +1176,6 @@
     "loanPaid": "paid",
     "unpaid": "left unpaid",
     "pastDue": "past due",
-    "cashByMonth": "Cash at each month’s review",
     "assets": "What you own",
     "assetKinds": {
       "savings": "Savings",
@@ -1195,8 +1194,9 @@
       "household.everyday-living": "Everyday living",
       "household-purchase": "Purchases"
     },
-    "householdCashByMonth": "Your household’s cash at each month’s review",
-    "householdLastMonth": "Your household’s last month",
+    "householdCash": "Your household’s cash",
+    "now": "Now",
+    "youPaid": "You paid last month",
     "worth": "Worth"
   },
   "localRaces": {

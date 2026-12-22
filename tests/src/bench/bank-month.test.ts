@@ -36,6 +36,7 @@ describe("the Money screen's last month and loan payments", () => {
       const loans = credit.table("loans").rows() as unknown as {
         id: string;
         householdId: string;
+        borrowerId: string;
       }[];
       const borrower = loans
         .filter(
@@ -45,7 +46,10 @@ describe("the Money screen's last month and loan payments", () => {
         .map((loan) => ({
           loan,
           person: [...core.people.values()].find(
-            (p) => p.alive && p.householdId === loan.householdId,
+            (p) =>
+              p.alive &&
+              p.id === loan.borrowerId &&
+              p.householdId === loan.householdId,
           ),
         }))
         .find((row) => row.person);
@@ -82,9 +86,9 @@ describe("the Money screen's last month and loan payments", () => {
           paidMinor: number;
         };
         expect(
-          loans.find((loan) => loan.id === row.loanId)?.householdId,
+          loans.find((loan) => loan.id === row.loanId)?.borrowerId,
           `${payment.id} in ${where}`,
-        ).toBe(borrower.loan.householdId);
+        ).toBe(borrower.person!.id);
         expect(payment.dueMinor, payment.id).toBe(row.dueMinor);
         expect(payment.paidMinor, payment.id).toBe(row.paidMinor);
       }

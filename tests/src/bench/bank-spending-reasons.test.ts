@@ -82,9 +82,16 @@ describe(`spending reasons on the Money sheet in ${place.name}, seed ${seed}`, (
     }
     expect(compared, `no member paid anything in ${month}`).toBeGreaterThan(0);
     const view = bankView(core, playerId)!;
+    // The strip is this person's own payments, never a housemate's.
+    const own = new Map(
+      personOutflowsForMonth(core, playerId, month).map((line) => [
+        line.reasonKey,
+        line.paidMinor,
+      ]),
+    );
     expect(view.spending.length).toBeGreaterThan(0);
     for (const line of view.spending)
-      expect(line.paidMinor).toBeLessThanOrEqual(line.requestedMinor);
+      expect(line.paidMinor, line.reasonKey).toBe(own.get(line.reasonKey));
   }, 110_000);
 
   it("leaves out a month the person was only partly watched", () => {

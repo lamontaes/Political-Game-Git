@@ -3139,8 +3139,9 @@ const sheets = {
     const labels = controls.money;
     const dwelling = me.card.dwelling;
     const deductions = Object.entries(budget.withholding?.byLine ?? {});
-    // Cash, spending, assets and debts: the ledger's, the credit engine's and
-    // the housing engine's records for the household, served by /api/bank.
+    // Your cash, what you paid and what you owe, and beside them what your
+    // home holds together: the ledger's, the credit engine's and the housing
+    // engine's records, told apart by /api/bank.
     const named = (table, key) =>
       table?.[key] ?? words(String(key).split(".").pop());
     const owedWords = (paid, asked) =>
@@ -3159,7 +3160,7 @@ const sheets = {
       ...(bank?.spending ?? []).map((line) => ({
         label: named(labels.reasons, line.reasonKey),
         value: line.paidMinor,
-        unpaid: line.requestedMinor - line.paidMinor,
+        unpaid: 0,
       })),
       ...(bank?.loanPayments ?? []).map((payment) => ({
         label: labels.loanPayments,
@@ -3170,7 +3171,6 @@ const sheets = {
       .filter((part) => part.value > 0 || part.unpaid > 0)
       .sort((a, b) => b.value - a.value);
     const spentTotal = spent.reduce((n, part) => n + part.value, 0);
-    // The bank's figures are the household's; said so when you share it.
     const shared = (me.card.home?.members ?? []).length > 0;
     const homeValue = bank?.assets?.find((a) => a.kind === "home")?.valueMinor;
     const owned = (bank?.assets ?? []).filter((a) => a.kind !== "home");
@@ -3188,40 +3188,72 @@ const sheets = {
             ? `${held} · ${roundedMoney(dwelling.rentMinor)} ${labels.monthly}`
             : held,
     };
-    const ownRows = owned.map((asset) => ({
+    const savingsRows = owned.map((asset) => ({
       label:
         asset.kind === "savings" && bank.name
           ? `${labels.assetKinds.savings} · ${bank.name}`
           : labels.assetKinds[asset.kind],
       value: roundedMoney(asset.valueMinor),
     }));
-    const debtRows = (bank?.debts ?? []).map((debt) => ({
+    const owedRow = (debt) => ({
       label: named(labels.debtKinds, debt.kind),
       value:
         debt.pastDueMinor > 0
           ? `${roundedMoney(debt.owedMinor)} · ${roundedMoney(debt.pastDueMinor)} ${labels.pastDue}`
           : roundedMoney(debt.owedMinor),
+    });
+    // Alone at home, everything there is yours; shared, only what is in your
+    // own name is, and the rest stands under the household.
+    const debts = bank?.debts ?? [];
+    const debtRows = debts.filter((d) => d.own || !shared).map(owedRow);
+    const homeRows = [
+      ...(homeRow ? [homeRow] : []),
+      ...(shared ? debts.filter((d) => !d.own).map(owedRow) : []),
+      ...(bank?.month?.unpaidMinor > 0
+        ? [
+            {
+              label: labels.lastMonth,
+              value: `${roundedMoney(bank.month.unpaidMinor)} ${labels.unpaid}`,
+            },
+          ]
+        : []),
+    ];
+    const monthRows = months.map((m) => ({
+      label: shortMonth(m.date),
+      value: roundedMoney(m.cashMinor),
     }));
     return [
       moneyBoard({
         columns: [
           [
             {
-              title: bank?.name ? `${labels.cash} · ${bank.name}` : labels.cash,
-              // The household's cash now, the same count as each month's row
-              // under it (the bank's figures are the household's).
-              figure: roundedMoney(bank?.cash?.nowMinor ?? me.card.liquidMinor),
-              rows: months.map((m) => ({
-                label: shortMonth(m.date),
-                value: roundedMoney(m.cashMinor),
-              })),
+              title: labels.cash,
+              // Your own account; each month's review counted everyone at
+              // home, so its rows stand here only when you live alone.
+              figure: roundedMoney(me.card.liquidMinor),
+              rows: shared ? [] : monthRows,
             },
+            ...(shared && bank
+              ? [
+                  {
+                    title: labels.householdCash,
+                    rows: [
+                      {
+                        label: labels.now,
+                        value: roundedMoney(bank.cash.householdMinor),
+                      },
+                      ...monthRows,
+                      ...savingsRows,
+                    ],
+                  },
+                ]
+              : []),
           ],
           [
             ...(spent.length
               ? [
                   {
-                    title: `${shared ? labels.householdLastMonth : labels.lastMonth} · ${roundedMoney(spentTotal)}`,
+                    title: `${labels.youPaid} · ${roundedMoney(spentTotal)}`,
                     rows: spent.map((part) => ({
                       label: part.label,
                       value:
@@ -3245,16 +3277,16 @@ const sheets = {
               : []),
           ],
           [
-            ...(homeRow
+            ...(homeRows.length
               ? [
                   {
                     title: shared ? labels.householdHome : labels.home,
-                    rows: [homeRow],
+                    rows: homeRows,
                   },
                 ]
               : []),
-            ...(ownRows.length
-              ? [{ title: labels.assets, rows: ownRows }]
+            ...(savingsRows.length && !shared
+              ? [{ title: labels.assets, rows: savingsRows }]
               : []),
             ...(debtRows.length
               ? [{ title: labels.debts, rows: debtRows }]

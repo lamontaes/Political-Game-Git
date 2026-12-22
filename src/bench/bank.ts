@@ -1,4 +1,12 @@
-/** The Money screen reads the bank's published books and the household's claim. */
+/**
+ * The Money screen: what is the person's own and what their home holds
+ * together. The accounts engine keeps cash and what went out of it by person,
+ * and the credit engine keeps each loan by its borrower: those are theirs. The
+ * bank keeps savings, the housing engine the home and its opening mortgage,
+ * and the credit engine each month's review by household: those are shared
+ * with whoever lives there, family or not. What someone else at home borrowed
+ * is theirs, and is not here.
+ */
 import { bankDeposit, personOutflowsForMonth } from "../core2/budgets-treasury";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
@@ -25,9 +33,8 @@ const NOT_SPENDING = new Set([
 
 interface SpendingLine {
   reasonKey: string;
-  requestedMinor: number;
   paidMinor: number;
-  ids: string[];
+  id: string;
 }
 
 export function bankView(core: CoreState, personId: string) {
@@ -56,19 +63,24 @@ export function bankView(core: CoreState, personId: string) {
         equityMinor: Number(latest.equity),
       }
     : null;
-  // The household's last month as the credit engine kept it, and the latest
-  // payments on the loans it owes: why the cash fell short.
+  // The household's last month as the credit engine kept it.
   const months = householdCreditMonths(api, person.householdId);
   const month = [...months].sort((a, b) =>
     String(b.date).localeCompare(String(a.date)),
   )[0];
-  const payments = (
-    store
-      .table("loans")
-      .query("byHousehold", [person.householdId]) as unknown as {
-      id: string;
-    }[]
-  )
+  const homeLoans = store
+    .table("loans")
+    .query("byHousehold", [person.householdId]) as unknown as {
+    id: string;
+    open: boolean;
+    kind: string;
+    borrowerId: string;
+    balanceMinor: number;
+    pastDueMinor: number;
+  }[];
+  // The latest payments on the loans in this person's own name.
+  const payments = homeLoans
+    .filter((loan) => loan.borrowerId === personId)
     .flatMap(
       (loan) =>
         store.table("payments").query("byLoan", [loan.id]) as unknown as Record<
@@ -82,10 +94,12 @@ export function bankView(core: CoreState, personId: string) {
   const members = (household?.memberIds ?? [])
     .map((id) => core.people.get(id))
     .filter((member) => member?.alive);
-  // Cash: what the household's members hold now, and what the credit engine
-  // kept of it at each of its monthly reviews.
   const cash = {
-    nowMinor: members.reduce((n, member) => n + member!.liquidMinor, 0),
+    // In this person's own account now.
+    nowMinor: person.liquidMinor,
+    // What everyone at home holds between them, now and at each of the credit
+    // engine's monthly reviews.
+    householdMinor: members.reduce((n, member) => n + member!.liquidMinor, 0),
     memberIds: members.map((member) => member!.id),
     months: [...months]
       .sort((a, b) => String(b.date).localeCompare(String(a.date)))
@@ -96,31 +110,26 @@ export function bankView(core: CoreState, personId: string) {
         cashMinor: Number(row.cashMinor),
       })),
   };
-  // Where last month's money went, by the ledger's reason: every transfer the
-  // household's members paid in the month just closed, as the accounts engine
-  // kept them. A member's month that began mid-watch is left out, never shown
-  // as the whole month.
-  const spending = new Map<string, SpendingLine>();
+  // Where this person's money went last month, by the ledger's reason: every
+  // transfer out of their own account in the month just closed. A bill the
+  // home shares is asked of each member in turn for what is still open, so
+  // what one of them couldn't cover is no debt of theirs: only what they paid
+  // is said here, and what the home left unpaid is the household's month. A
+  // month that began mid-watch is left out, never shown as the whole month.
+  const spending: SpendingLine[] = [];
   const closedMonth = addDays(
     makeIsoDate(
       `${String(month?.date ?? core.date).slice(0, MONTH_LENGTH)}-01`,
     ),
     -1,
   ).slice(0, MONTH_LENGTH);
-  for (const member of members)
-    for (const out of personOutflowsForMonth(core, member!.id, closedMonth)) {
-      if (NOT_SPENDING.has(out.reasonKey)) continue;
-      const line = spending.get(out.reasonKey) ?? {
+  for (const out of personOutflowsForMonth(core, personId, closedMonth))
+    if (!NOT_SPENDING.has(out.reasonKey) && out.paidMinor > 0)
+      spending.push({
         reasonKey: out.reasonKey,
-        requestedMinor: 0,
-        paidMinor: 0,
-        ids: [],
-      };
-      line.requestedMinor += out.requestedMinor;
-      line.paidMinor += out.paidMinor;
-      line.ids.push(out.lastTransferId);
-      spending.set(out.reasonKey, line);
-    }
+        paidMinor: out.paidMinor,
+        id: out.lastTransferId,
+      });
   // Assets: the deposit at the bank, and a home the household owns.
   const housing = core.modules.has(HOUSING_MODULE_ID)
     ? coreAPI(core).moduleState(HOUSING_MODULE_ID)
@@ -143,17 +152,8 @@ export function bankView(core: CoreState, personId: string) {
       ? [{ kind: "home", id: dwelling.id, valueMinor: dwelling.valueMinor }]
       : []),
   ];
-  // Debts: the household's open loans in the credit engine, and the opening
-  // mortgages the housing engine keeps, each with what is still owed.
-  const loans = store
-    .table("loans")
-    .query("byHousehold", [person.householdId]) as unknown as {
-    id: string;
-    open: boolean;
-    kind: string;
-    balanceMinor: number;
-    pastDueMinor: number;
-  }[];
+  // Debts: the loans in this person's name, and the mortgage on the home,
+  // whoever's name it is in, each with what is still owed.
   const mortgages = (housing?.table("mortgages").rows() ?? []) as unknown as {
     id: string;
     householdId: string;
@@ -162,11 +162,17 @@ export function bankView(core: CoreState, personId: string) {
     foreclosedAt?: string;
   }[];
   const debts = [
-    ...loans
-      .filter((loan) => loan.open && loan.balanceMinor > 0)
+    ...homeLoans
+      .filter(
+        (loan) =>
+          loan.open &&
+          loan.balanceMinor > 0 &&
+          (loan.borrowerId === personId || loan.kind === "mortgage"),
+      )
       .map((loan) => ({
         kind: loan.kind,
         id: loan.id,
+        own: loan.borrowerId === personId,
         owedMinor: loan.balanceMinor,
         pastDueMinor: loan.pastDueMinor,
       })),
@@ -180,6 +186,7 @@ export function bankView(core: CoreState, personId: string) {
       .map((row) => ({
         kind: "mortgage",
         id: row.id,
+        own: false,
         owedMinor: row.balanceMinor,
         pastDueMinor: 0,
       })),
@@ -188,7 +195,7 @@ export function bankView(core: CoreState, personId: string) {
     id: bankId,
     name: organization.name,
     cash,
-    spending: [...spending.values()],
+    spending,
     assets,
     debts,
     month: month && {

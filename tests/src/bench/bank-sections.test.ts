@@ -62,12 +62,9 @@ describe("the Money sheet reads the ledger", () => {
       }
       for (const line of view.spending) {
         expect(line.reasonKey, where).toBeTruthy();
-        expect(line.ids.length, line.reasonKey).toBeGreaterThan(0);
-        // Each id is the last transfer of that reason, a source the journal posted.
-        for (const id of line.ids) expect(id, line.reasonKey).toBeTruthy();
-        expect(line.paidMinor, line.reasonKey).toBeLessThanOrEqual(
-          line.requestedMinor,
-        );
+        // The last transfer of that reason, a source the journal posted.
+        expect(line.id, line.reasonKey).toBeTruthy();
+        expect(line.paidMinor, line.reasonKey).toBeGreaterThan(0);
       }
       const bankId = String(
         credit.table("banks").get("credit:bank")?.organizationId,
