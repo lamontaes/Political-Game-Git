@@ -1,6 +1,7 @@
 /** Prices a law sets for a place: households' spending moves through the ledger to the law's payee or back from outside. */
 import { describe, expect, it } from "vitest";
 import goods from "../../../src/core2/data/prices/goods.json" with { type: "json" };
+import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore, createLifeCore } from "../../../src/core2/life";
 import {
   PLACE_PRICES_MODULE,
@@ -301,29 +302,28 @@ describe("what households use comes from the world's own pay and prices", () => 
           g["vehicle-repair"].milesPerVehicle,
       );
     }
-    // A world whose pay buys more drives more miles.
-    const real = (seed: string) =>
-      worldOpeningScale(seed, start).hourlyEarnings /
-      dollarsOfPriceUnits(1, seed, start);
-    const [rich, poor] = ["goods-use-a", "goods-use-b"].sort(
-      (x, y) => real(y) - real(x),
-    );
-    if (real(rich!) > real(poor!))
-      expect(
-        worldGoods(rich!, start).goods["vehicle-miles"].milesPerHouseholdYear,
-      ).toBeGreaterThan(
-        worldGoods(poor!, start).goods["vehicle-miles"].milesPerHouseholdYear,
-      );
+    // A world whose pay buys more drives more miles: pay outran prices between
+    // these two openings (worlds that open on one day differ in both alike).
+    const real = (opens: string) =>
+      worldOpeningScale("goods-use-a", opens).hourlyEarnings /
+      dollarsOfPriceUnits(1, "goods-use-a", opens);
+    const miles = (opens: string) =>
+      worldGoods("goods-use-a", opens).goods["vehicle-miles"]
+        .milesPerHouseholdYear;
+    expect(real(gameStartDate())).toBeGreaterThan(real(start));
+    expect(miles(gameStartDate())).toBeGreaterThan(miles(start));
   });
 });
 
 describe("an hour of pay buys on a world's first day what it bought when prices were measured", () => {
+  // The day every game opens on, which the scale between the two indexes was set for.
+  const opens = gameStartDate();
   it("a fare and a month of broadband cost the hours of work they did in the survey month", () => {
     // July 2024: a price index of 313.569 over average hourly earnings of $35.07.
     const surveyHoursPerPoint = 313.569 / 35.07;
     for (const seed of ["goods-use-a", "goods-use-b"]) {
-      const pay = worldOpeningScale(seed, start).hourlyEarnings;
-      const w = worldGoods(seed, start).goods;
+      const pay = worldOpeningScale(seed, opens).hourlyEarnings;
+      const w = worldGoods(seed, opens).goods;
       const g = goods.goods;
       const hours = (minor: number) => minor / 100 / pay;
       expect(hours(w["transit-fare"].farePerTripMinor), seed).toBeCloseTo(
@@ -339,9 +339,9 @@ describe("an hour of pay buys on a world's first day what it bought when prices 
 
   it("a family of four's everyday month is less than one worker's average pay", () => {
     for (const seed of ["goods-use-a", "goods-use-b"]) {
-      const scale = worldOpeningScale(seed, start);
+      const scale = worldOpeningScale(seed, opens);
       expect(
-        worldMonthlyHouseholdLivingCosts(seed, start, 4).monthlyMinor / 100,
+        worldMonthlyHouseholdLivingCosts(seed, opens, 4).monthlyMinor / 100,
         seed,
       ).toBeLessThan((scale.hourlyEarnings * scale.hoursPerYear) / 12);
     }
