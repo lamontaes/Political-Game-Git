@@ -17,7 +17,11 @@ import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { actionNames } from "../../../src/bench/words";
-import { actHeading, actValue } from "../../../src/bench/ui/office-screen.mjs";
+import {
+  actHeading,
+  actRow,
+  actValue,
+} from "../../../src/bench/ui/office-screen.mjs";
 
 // A town official's acts on "What you have done" keep a short engine key in `detail` (Offices' O7:
 // `TOWN_ACT_DETAILS`): `sign:yes`, `for`, `attend:items`, `before-start`. The screen printed the key
@@ -45,6 +49,9 @@ describe("a town act's detail key reads as words", () => {
 
   it("each key reads as words, never the key, by its kind", () => {
     const pairs: Array<[string, string]> = [
+      ["case", "help"],
+      ["case", "decline"],
+      ["talk-to-colleague", "asked"],
       ["attend", "0"],
       ["attend", "attend:items"],
       ["speak", "for"],
@@ -69,19 +76,40 @@ describe("a town act's detail key reads as words", () => {
         );
   });
 
-  it("a department-head meeting's hour count and a state act keep their own words", () => {
-    expect(actValue({ kind: "meet-department-head", detail: "0" }, words)).toBe(
-      "0",
-    );
-    expect(actValue({ kind: "meet-department-head", detail: "2" }, words)).toBe(
-      "2",
-    );
-    expect(actValue({ kind: "vote", detail: "abstain" }, words)).toBe(
-      "Abstained",
-    );
-    expect(actValue({ kind: "interview", detail: "free text" }, words)).toBe(
-      "free text",
-    );
+  // Story's first play, point 55: a mayor's yearly address read "enact
+  // us-federal-positions:health.medicare-drug-price-negotiation; 154 heard it".
+  it("no act's own record reaches the screen, whatever its kind", () => {
+    const kinds = new Set([
+      ...Object.keys(actions),
+      ...Object.keys(words.stateActs),
+      ...Object.keys(words.townActs),
+      ...Object.keys(townDetail),
+      "vote",
+    ]);
+    const kept = [
+      "enact us-federal-positions:health.medicare-drug-price-negotiation; 154 heard it",
+      "us-census-place-1234567 budget for the year starting 2025-07-01",
+      "12 came; 3 questions",
+      "press-outlet:daily: published",
+      "person_1f63683778211e2f; 4 to 1",
+      "declined: no-room",
+      "held office hours",
+      "address:passed",
+    ];
+    for (const kind of kinds)
+      for (const detail of kept)
+        expect(actValue({ kind, detail }, words), `${kind}: ${detail}`).toBe(
+          "",
+        );
+  });
+
+  it("a row with nothing to say under its heading says only how it came about", () => {
+    const row = { kind: "state-of-the-city", detail: "enact a:b; 9 heard it" };
+    expect(actRow({ ...row, how: "own-choice" }, words)).toBe("Decided for me");
+    expect(actRow({ ...row, how: "did" }, words)).toBe("");
+    expect(
+      actRow({ kind: "case", detail: "help", how: "own-choice" }, words),
+    ).toBe("Helped · Decided for me");
   });
 
   it("the two kinds the English bank does not name have a heading", () => {
@@ -169,10 +197,11 @@ describe("a council member's acts at places drawn from all 56", () => {
           act.how === "absent"
             ? ((words.absent as Record<string, string>)[act.detail] ?? "")
             : actValue(act, words);
-        expect(said, note).not.toBe("");
-        // A department-head meeting's count and an interview or address keep their own text.
-        if (!["meet-department-head", "interview"].includes(act.kind))
-          expect(said, note).not.toMatch(/[:{}]|undefined/);
+        // Said in the file's words, or not at all: never the engine's own text.
+        expect(said === "" || said !== act.detail, note).toBe(true);
+        expect(said, note).not.toMatch(/[:;{}\d]|undefined/);
+        if ((TOWN_ACT_DETAILS as readonly string[]).includes(act.detail))
+          expect(said, note).not.toBe("");
         seen.add(`${act.kind}:${act.detail}`);
       }
       tested.push(`${place.name} (${place.seed})`);

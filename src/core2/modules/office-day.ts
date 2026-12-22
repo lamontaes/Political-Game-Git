@@ -207,6 +207,9 @@ export const TOWN_ACT_DETAILS = [
   "sign:yes",
   "veto:yes",
   "item-veto:yes",
+  "help",
+  "decline",
+  "asked",
 ] as const;
 
 export type TownActDetail = (typeof TOWN_ACT_DETAILS)[number];
