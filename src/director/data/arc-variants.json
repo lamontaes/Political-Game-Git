@@ -168,7 +168,9 @@
     "declined-party": {
       "kind": "history",
       "events": ["scene.reply"],
-      "where": { "typeKey": "party-recruit" },
+      "where": {
+        "typeKey": "party-recruit"
+      },
       "refused": true,
       "named": "asked",
       "within": {
@@ -744,19 +746,19 @@
                 }
               },
               {
-                "id": "held-the-line",
-                "label": "You held the line",
-                "keeps": "relationship-strained",
-                "when": {
-                  "anyReply": ["refuse"]
-                }
-              },
-              {
                 "id": "said-you-would-report",
                 "label": "You said you would report it",
                 "keeps": "relationship-strained",
                 "when": {
                   "anyReply": ["confront"]
+                }
+              },
+              {
+                "id": "held-the-line",
+                "label": "You held the line",
+                "keeps": "relationship-strained",
+                "when": {
+                  "anyReply": ["refuse"]
                 }
               },
               {
@@ -802,19 +804,19 @@
             },
             "endings": [
               {
-                "id": "held-the-line",
-                "label": "You stood your ground",
-                "keeps": "relationship-strained",
-                "when": {
-                  "anyReply": ["refuse"]
-                }
-              },
-              {
                 "id": "said-you-would-report",
                 "label": "You said you would take it to the clerk",
                 "keeps": "relationship-strained",
                 "when": {
                   "anyReply": ["confront"]
+                }
+              },
+              {
+                "id": "held-the-line",
+                "label": "You stood your ground",
+                "keeps": "relationship-strained",
+                "when": {
+                  "anyReply": ["refuse"]
                 }
               },
               {
@@ -864,19 +866,19 @@
                 }
               },
               {
-                "id": "held-the-line",
-                "label": "You held the line",
-                "keeps": "none",
-                "when": {
-                  "anyReply": ["refuse"]
-                }
-              },
-              {
                 "id": "said-you-would-report",
                 "label": "You said you would report it",
                 "keeps": "relationship-strained",
                 "when": {
                   "anyReply": ["confront"]
+                }
+              },
+              {
+                "id": "held-the-line",
+                "label": "You held the line",
+                "keeps": "none",
+                "when": {
+                  "anyReply": ["refuse"]
                 }
               },
               {
@@ -921,19 +923,19 @@
             },
             "endings": [
               {
-                "id": "held-the-line",
-                "label": "You held the line again",
-                "keeps": "relationship-strained",
-                "when": {
-                  "anyReply": ["refuse"]
-                }
-              },
-              {
                 "id": "said-you-would-report",
                 "label": "You said you would report it",
                 "keeps": "relationship-strained",
                 "when": {
                   "anyReply": ["confront"]
+                }
+              },
+              {
+                "id": "held-the-line",
+                "label": "You held the line again",
+                "keeps": "relationship-strained",
+                "when": {
+                  "anyReply": ["refuse"]
                 }
               },
               {

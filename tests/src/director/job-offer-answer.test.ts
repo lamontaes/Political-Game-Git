@@ -76,6 +76,20 @@ it("every job-offer answer follows the ask for a fact it says", () => {
       loose.push(`${part.key}: after ${use.after ?? "nothing"}`);
   }
   expect(loose).toEqual([]);
+  // Every question the player may ask has an answer of its own: no answer is
+  // shared by whatever was asked, and no question is offered that the job's
+  // records cannot answer ("Is there any room above $15 an hour?").
+  const unanswered = bank.parts
+    .filter((part) => useOf(part)?.step === "reply")
+    .filter((part) => useOf(part)?.move === "ask")
+    .filter(
+      (part) =>
+        !answers.some((answer) =>
+          answer.uses?.some((use) => use.after === part.key),
+        ),
+    )
+    .map((part) => `${part.key}: ${part.text}`);
+  expect(unanswered).toEqual([]);
   // The general asks stand aside whenever the record holds one of the facts.
   for (const part of bank.parts.filter(
     (row) => useOf(row)?.step === "reply" && useOf(row)?.move === "ask",
