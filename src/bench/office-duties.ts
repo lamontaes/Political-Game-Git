@@ -17,6 +17,7 @@ import {
 } from "../core2/modules/executive";
 import {
   bodyOf,
+  committeeAgendaOn,
   memberKey,
   members,
   type BillRow,
@@ -72,6 +73,7 @@ export interface DutyItem {
 type LineKey =
   | DutyKind
   | "office-hours-with"
+  | "committee-on"
   | "desk"
   | StateDayEntry["kind"]
   | FederalDuty["kind"]
@@ -241,12 +243,29 @@ export function stateDutyLine(
     case "floor-session":
       return say(entry.kind, { body: bodyOf(api, office.officeId)?.bodyName });
     case "committee":
-    case "interim-committee":
-      return say(entry.kind, {
-        committee: (controls.officeDuties.committees as Record<string, string>)[
-          entry.subject.slice(entry.subject.lastIndexOf(":") + 1)
-        ],
-      });
+    case "interim-committee": {
+      const at = entry.subject.lastIndexOf(":");
+      const [chamber, key] = [
+        entry.subject.slice(0, at),
+        entry.subject.slice(at + 1),
+      ];
+      const committee = (
+        controls.officeDuties.committees as Record<string, string>
+      )[key];
+      const heard = committeeAgendaOn(api, entry.date).filter(
+        (row) => row.chamber === chamber && row.committee === key,
+      );
+      return heard.length
+        ? say("committee-on", {
+            committee,
+            bills: namesSaid(
+              heard.map(({ bill }) =>
+                spokenDesignation(bill.number, bill.form.kind),
+              ),
+            ),
+          })
+        : say(entry.kind, { committee });
+    }
     case "caucus":
       return say(entry.kind, { party: partyName(office.party) ?? undefined });
     case "appointment":
@@ -321,11 +340,11 @@ export function officeDutyItems(
         series: bill.id,
       });
   }
-  // The same entry's words are the same on every day it comes round.
+  // The same entry's words are the same on every day it comes round, but a committee's name the bills of its day.
   const said = new Map<string, string>();
   for (const entry of stateDaysAhead(api, personId, from, through)) {
     const series = `${entry.kind}:${entry.subject}`;
-    if (!said.has(series))
+    if (!said.has(series) || entry.kind.endsWith("committee"))
       said.set(series, stateDutyLine(core, personId, entry));
     out.push({
       date: entry.date,

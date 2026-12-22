@@ -904,6 +904,7 @@
       "desk": "last day to sign or veto {bill}",
       "floor-session": "{body} floor session",
       "committee": "{committee} committee",
+      "committee-on": "{committee} committee on {bills}",
       "interim-committee": "{committee} committee",
       "caucus": "{party} caucus",
       "district-office": "day at the district office",
