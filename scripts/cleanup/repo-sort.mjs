@@ -21,10 +21,7 @@ if (!Array.isArray(apiFiles) || !apiFiles.includes("src/bench/handler.ts"))
     "Expected a shipping manifest from the actual desktop Play API build",
   );
 const ship = new Set([...bundled, ...apiFiles]);
-const indexed = readFileSync(
-  ".claude/skills/story-writer/references/his-words.md",
-  "utf8",
-);
+const indexed = readFileSync("docs/english/his-words.md", "utf8");
 const ownerPaths = [
   ...indexed.matchAll(/`((?:docs|data|\.claude)\/[^\s`]+)`/g),
 ].map((m) => m[1]);

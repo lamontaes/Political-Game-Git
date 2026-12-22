@@ -68,4 +68,4 @@ Give a helper one bounded job and read its work before you rely on it. A helper 
 
 - `ARCHITECTURE.md`: the code. `docs/CURRENT.md`: the current file for each subject. `docs/ROADMAP.md`: what comes next.
 - `npm run bench`: the game at port 3000, with dev mode under Advanced.
-- `.agents/skills/`: how to do particular jobs, one folder each. Open the one whose description fits; if your tool doesn't load skills, read its `SKILL.md`. `.claude/skills/` holds the same files for Claude, and a test keeps the two equal.
+- `.agents/skills/`: how to do particular jobs, one folder each. Open the one whose description fits; if your tool doesn't load skills, read its `SKILL.md`. Edit only there, then run `node scripts/skill-ops/copy-skills.mjs`, which writes Claude's copy in `.claude/skills/`.

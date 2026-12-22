@@ -18,7 +18,7 @@ So for early access a room is its painting alone, a person is a bust, and the fu
 
 **Commit `843df6be9bd4d12aac85b350ee2844969e272daf` on main (Nov 11, 2026, 02:44 UTC)** holds every file named below, working. Any commit on main up to the merge of the first removal pull request also holds it. Each removal pull request adds its own number and the commit just before it to the table at the end of this page.
 
-To look at the system as it was: `git worktree add ../full-body 843df6be9b` (use the `helper-checkout` skill for a sparse copy, then add the three art folders).
+To look at the system as it was: `git worktree add ../full-body 843df6be9b` (`scripts/storage/helper-checkout.sh` makes a sparse copy, then add the three art folders).
 
 ## What the system is
 
@@ -31,7 +31,7 @@ To look at the system as it was: `git worktree add ../full-body 843df6be9b` (use
 | Fitting a figure to a spot             | `figureForSpot`, `fitOn`, `dressedForPlace`, `colorsFor` in `src/bench/whole-figures.ts`      | Picks the pose and angle, sizes the figure to the mannequin, dresses it for the place                                                             |
 | Drawing                                | `#people` in `play.html`, `roomPeople` in `src/bench/ui/room.mjs`, `drawPeople` in `play.mjs` | Draws the figures, shadows and fronts over the painting; a click on a figure opens a talk                                                         |
 | The creator's two full-length pictures | `#cr-portrait`, `#cr-portrait-work`, `src/bench/appearance.ts`, `/api/portrait`               | The player's everyday and work figure, built from the choices                                                                                     |
-| Skills                                 | `people-pack`, `room-spots`, parts of `asset-scene-admission`                                 | How to add people, plates and spots                                                                                                               |
+| Skills                                 | `people-pack`, `room-spots`, parts of `asset-scene-admission`                                 | How to add people, plates and spots (deleted Dec 21; "When full bodies come back" says where to read them)                                        |
 | Stopgaps                               | `src/core2/data/stopgaps/play.json`                                                           | `SG-PLAY-people-pack-six`, `-people-pack-v4-pose-gaps`, `-people-everyday-falls-back-to-work`, `-plate-overflow-spots`, `-home-plated-room-first` |
 
 ## What happens to each part
@@ -83,7 +83,7 @@ Busts lean on the pack today, so the pack cannot move until two things are cut:
 | 2    | The who's-here view and the talk row of busts are built, and `drawPeople` and `#people` are deleted in the same pull request                        | Rooms are the painting; people are busts; a click on a bust opens a talk | The owner's answers to calls 8 and 9 |
 | 3    | The server side goes: `stagePeople`, plates, fronts, routes, the tests and scripts above; the five stopgaps close; the open plate items are dropped | Nothing                                                                  | Step 2                               |
 | 4    | The creator shows a bust and offers what a bust can show                                                                                            | The creator's two full-length pictures become one bust                   | See below                            |
-| 5    | The three art folders move to `art/archive/full-body/` (new); the `people-pack` and `room-spots` skills say they are set aside                      | Nothing; the download is about 154 MB smaller                            | Steps 3 and 4                        |
+| 5    | The three art folders move to `art/archive/full-body/` (new)                                                                                        | Nothing; the download is about 154 MB smaller                            | Steps 3 and 4                        |
 
 ## Two things the removal changes that the owner has not seen yet
 
@@ -94,7 +94,7 @@ Busts lean on the pack today, so the pack cannot move until two things are cut:
 
 - Start from the commit above, not from memory. The plates, spots and the fitting code were measured against the paintings and took most of October.
 - The art is in `art/archive/full-body/` (new); the paintings they were measured against are still in `art/backdrops`.
-- The `people-pack` and `room-spots` skills keep their methods and their traps.
+- How to paint a room, measure its spots and add people was in two skills deleted on Dec 21. Both are readable at commit `e54aee9c6c`: `git show e54aee9c6c:.agents/skills/room-spots/SKILL.md` for rooms and spots, and `git show e54aee9c6c:.agents/skills/room-spots/references/people-pack.md` for the people pack.
 - The owner's standing rulings on full bodies still apply: one figure per named person, people drawn only on a plate's spots, and the Nov 10 note that staging defects are not filed while busts are the system.
 
 ## What step 2 left for step 3

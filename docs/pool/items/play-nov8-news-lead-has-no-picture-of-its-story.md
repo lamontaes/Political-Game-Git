@@ -24,7 +24,7 @@ claimed-at: 2026-11-11T03:29:10.910Z
 
 **Cause.** Found in code: `storyPhoto` in src/bench/play.mjs (line 263) picks from `STORY_PHOTOS` (line 240) for state and local government stories only, and `newsBoard` in src/bench/ui/news-board.mjs (line 19) draws a picture on the lead only; with every story a brief, `front` is empty (line 41) and the first column draws nothing. Read on Nov 10, not measured in the running game.
 
-**Fix.** Choose each lead story's picture from the record the story tells (the room of the body that acted, the place of the business), never a stock list keyed by level and never a face that does not match a card. Let a paper with only briefs fill its panel with them. Any new picture goes through `.agents/skills/asset-scene-admission/SKILL.md`.
+**Fix.** Choose each lead story's picture from the record the story tells (the room of the body that acted, the place of the business), never a stock list keyed by level and never a face that does not match a card. Let a paper with only briefs fill its panel with them. Any new picture goes through `.agents/skills/asset-scene-admission/SKILL.md` (removed).
 
 **Time box.** 3 hours for one Sonnet session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 

@@ -33,6 +33,6 @@ checked: fable 2026-11-15
 
 **Waits on.** Nothing.
 
-**Files.** src/director/promises.ts, src/director/promise-talk.ts, src/director/ledger.ts, src/director/types.ts, src/director/data/promise-endings.json (new), src/core2/data/promises/promise-kinds.json (new), src/core2/modules/legislature.ts, src/core2/modules/campaigns.ts, src/core2/modules/ (new module), .agents/skills/promises/SKILL.md
+**Files.** src/director/promises.ts, src/director/promise-talk.ts, src/director/ledger.ts, src/director/types.ts, src/director/data/promise-endings.json (new), src/core2/data/promises/promise-kinds.json (new), src/core2/modules/legislature.ts, src/core2/modules/campaigns.ts, src/core2/modules/ (new module), .agents/skills/simulation/SKILL.md
 
 **Notes.** Nov 15, acting CTO: the same shape, smaller, was found beside it and belongs with this item's builder or a follow-up: the yes or no of an ask to serve is worked out in src/director/purpose-scene.ts and src/director/scene-talk.ts from the serve-asks engine's terms, and the engine takes the scene's ending as its verdict; the engine should return the verdict for each branch.

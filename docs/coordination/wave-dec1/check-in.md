@@ -30,7 +30,7 @@ The owner, Dec 1: "So currently on that account, the 5-hour limit resets at 10:2
 ## Start (once)
 
 1. Read `AGENTS.md`, the Dec 1 section at the top of `docs/coordination/OWNER-DECISIONS.md`, this page, your section of `assignments.md` (this folder) and the notes it cites in `notes/`.
-2. Cloud sessions don't load skills. Open these as files and read them, Gotchas included: `.claude/skills/done-proof/SKILL.md`, `.claude/skills/helper-checkout/SKILL.md` and the job skill your section names.
+2. Cloud sessions don't load skills. Open these as files and read them, Gotchas included: `.claude/skills/done-proof/SKILL.md` (removed), `.claude/skills/helper-checkout/SKILL.md` (removed) and the job skill your section names.
 3. Branch from main. One branch per item, named `<your name, lower case>/<item>`; PRs go against main.
 4. Replay the save your section names (recipe below) before changing anything, and post what you saw: the date it reached and any command it skipped.
 
@@ -57,7 +57,7 @@ Run it:
 
 1. **Push** the item's branch and open the PR against main, following `.github/PULL_REQUEST_TEMPLATE.md`.
    - In the body: what changed for the player, the Done when table with each line's evidence (a screenshot from the replay), and the checks you ran.
-   - A PR that touches anything outside `docs/` needs `docs/release/changes/<id>.md` (see `.claude/skills/done-proof/SKILL.md`).
+   - A PR that touches anything outside `docs/` needs `docs/release/changes/<id>.md` (see `.claude/skills/done-proof/SKILL.md` (removed)).
 2. **Skill check.** Open your job skill's Gotchas. If this item taught something the next session would trip on (a wrong assumption, a trap in a file, a misleading command), add one dated line. If a line in the skill turned out wrong, fix it.
    - Keep one skills branch for the whole wave, `skills/<your name>-dec1`, with one PR you keep adding to. The CTO merges it to main.
    - Edit `.claude/skills/<skill>/SKILL.md` and make `.agents/skills/<skill>/SKILL.md` byte for byte the same, or `npm run test:skill-ops` fails.
