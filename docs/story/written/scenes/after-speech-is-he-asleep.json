@@ -156,7 +156,13 @@
         {
           "text": "I voted for him, too.",
           "next": "g8a",
-          "lie": "their record says they didn't vote for the President"
+          "lie": "their record says they didn't vote for the President",
+          "records": [
+            {
+              "when": "the player's record says they didn't vote for the President",
+              "text": "You told your mother you voted for the President, and you didn't"
+            }
+          ]
         },
         {
           "text": "I wish you hadn't, Mom.",

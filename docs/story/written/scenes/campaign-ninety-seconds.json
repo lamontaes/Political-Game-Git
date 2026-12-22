@@ -325,7 +325,17 @@
       "replies": [
         {
           "text": "Yes.",
-          "next": "g1"
+          "next": "g1",
+          "records": [
+            {
+              "when": "chose:b2",
+              "text": "You denied it at the debate, and then said yes when Dana Whitlock asked"
+            },
+            {
+              "when": "chose:b4",
+              "text": "You denied it at the debate, and then said yes when Dana Whitlock asked"
+            }
+          ]
         },
         {
           "text": "No.",

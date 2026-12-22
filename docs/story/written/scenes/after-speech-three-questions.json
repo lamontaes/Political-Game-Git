@@ -196,7 +196,13 @@
         {
           "text": "I voted for him, and that's what he said he'd do.",
           "next": "y3",
-          "lie": "their record says they didn't vote for the President"
+          "lie": "their record says they didn't vote for the President",
+          "records": [
+            {
+              "when": "the player's record says they didn't vote for the President",
+              "text": "You told the woman from the polling company you voted for the President, and you didn't"
+            }
+          ]
         }
       ]
     },

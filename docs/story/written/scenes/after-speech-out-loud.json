@@ -58,12 +58,24 @@
         {
           "text": "Yes. I did.",
           "next": "y1",
-          "lie": "their record says they didn't vote for the President"
+          "lie": "their record says they didn't vote for the President",
+          "records": [
+            {
+              "when": "the player's record says they didn't vote for the President",
+              "text": "You told Jo you voted for the President, and you didn't"
+            }
+          ]
         },
         {
           "text": "No. I didn't.",
           "next": "n1",
-          "lie": "their record says they voted for the President"
+          "lie": "their record says they voted for the President",
+          "records": [
+            {
+              "when": "the player's record says they voted for the President",
+              "text": "You told Jo you didn't vote for the President, and you did"
+            }
+          ]
         },
         {
           "text": "That's between me and the ballot box.",
@@ -79,12 +91,24 @@
         {
           "text": "Yes. I did.",
           "next": "y1",
-          "lie": "their record says they didn't vote for the President"
+          "lie": "their record says they didn't vote for the President",
+          "records": [
+            {
+              "when": "the player's record says they didn't vote for the President",
+              "text": "You told Jo you voted for the President, and you didn't"
+            }
+          ]
         },
         {
           "text": "No. I didn't.",
           "next": "n1",
-          "lie": "their record says they voted for the President"
+          "lie": "their record says they voted for the President",
+          "records": [
+            {
+              "when": "the player's record says they voted for the President",
+              "text": "You told Jo you didn't vote for the President, and you did"
+            }
+          ]
         },
         {
           "text": "I don't think you should ask me that.",
@@ -360,12 +384,24 @@
         {
           "text": "It's a no. I just don't like being asked.",
           "next": "n1",
-          "lie": "their record says they voted for the President"
+          "lie": "their record says they voted for the President",
+          "records": [
+            {
+              "when": "the player's record says they voted for the President",
+              "text": "You told Jo you didn't vote for the President, and you did"
+            }
+          ]
         },
         {
           "text": "Yes. Now you know.",
           "next": "y1",
-          "lie": "their record says they didn't vote for the President"
+          "lie": "their record says they didn't vote for the President",
+          "records": [
+            {
+              "when": "the player's record says they didn't vote for the President",
+              "text": "You told Jo you voted for the President, and you didn't"
+            }
+          ]
         }
       ]
     },

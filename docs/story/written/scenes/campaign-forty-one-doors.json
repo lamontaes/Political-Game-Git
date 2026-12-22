@@ -263,7 +263,7 @@
       "end": "You do nineteen of the forty-one before it's too dark. Six of them shut the door. Gabe wears the jacket.",
       "records": [
         "You went back to the houses where Gabe Linden had vouched for you, and told them the truth",
-        "Gabe Linden is staying"
+        "Gabe Linden is still working for you"
       ]
     },
     {
@@ -271,7 +271,10 @@
       "who": "gabe",
       "text": "I can fold stuff.",
       "end": "He folds nine hundred letters. He doesn't read one of them out loud the way he used to.",
-      "records": ["Gabe Linden is still with you, but he won't knock on doors"]
+      "records": [
+        "Gabe Linden is still working for you",
+        "Gabe Linden won't knock on doors anymore"
+      ]
     },
     {
       "id": "e3",

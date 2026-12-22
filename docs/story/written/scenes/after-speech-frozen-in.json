@@ -151,7 +151,13 @@
         {
           "text": "He's not mine, Gene. I voted for Halloran, same as you.",
           "next": "x1",
-          "lie": "their record says they didn't vote for the losing candidate"
+          "lie": "their record says they didn't vote for the losing candidate",
+          "records": [
+            {
+              "when": "the player's record says they didn't vote for the losing candidate",
+              "text": "You told Gene Pruitt you voted for the loser, and you didn't"
+            }
+          ]
         }
       ]
     },
@@ -170,7 +176,13 @@
         {
           "text": "I am. I didn't want to rub it in.",
           "next": "s10",
-          "lie": "their record says they didn't vote for the President"
+          "lie": "their record says they didn't vote for the President",
+          "records": [
+            {
+              "when": "the player's record says they didn't vote for the President",
+              "text": "You told Gene Pruitt you voted for the President, and you didn't"
+            }
+          ]
         },
         {
           "text": "Not as happy as you'd think.",

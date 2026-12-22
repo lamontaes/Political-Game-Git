@@ -41,8 +41,7 @@
   ],
   "needs": [
     "You're running for something",
-    "Your flyer says you were on a softball team that won state, and you weren't",
-    "You didn't take the brag back before it was printed"
+    "Your flyer says you were on a softball team that won state, and you weren't"
   ],
   "fills": [
     "The team and who was on it come from the record",
@@ -126,12 +125,14 @@
         {
           "text": "Outfield.",
           "next": "c1",
-          "lie": "You didn't play."
+          "lie": "You didn't play.",
+          "records": ["You told Dawn Petty that you played outfield"]
         },
         {
           "text": "I was more of a bench person.",
           "next": "c2",
-          "lie": "You weren't on the bench, either."
+          "lie": "You weren't on the bench, either.",
+          "records": ["You told Dawn Petty that you sat on the bench"]
         },
         {
           "text": "I kept the book. For a couple of the games.",
@@ -151,7 +152,8 @@
         {
           "text": "Right.",
           "next": "c1b",
-          "lie": "You didn't play."
+          "lie": "You didn't play.",
+          "records": ["You told Dawn Petty that you played right field"]
         },
         {
           "text": "I wasn't on the team.",
@@ -341,6 +343,7 @@
       "text": "Would I get to say it took a hop?",
       "end": "She gets to say it took a hop. It's the only commercial of yours that anybody remembers.",
       "records": [
+        "You took back a brag about the softball team, and paid to reprint it",
         "Dawn Petty did a commercial for you, and told the truth about the team"
       ]
     }

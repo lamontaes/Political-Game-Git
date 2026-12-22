@@ -53,7 +53,7 @@
           "next": "b3",
           "lie": "You kept the scorebook for a few games. You weren't on the team.",
           "records": [
-            "Your flyer says you were on a softball team that won state, and you weren't"
+            "You told Omar Said you were on the softball team that won state, and you weren't"
           ]
         },
         {
@@ -85,10 +85,7 @@
         },
         {
           "text": "Wait. Take that out. I only kept the book.",
-          "next": "b4",
-          "records": [
-            "You took the brag about the team back before it was printed"
-          ]
+          "next": "b4"
         }
       ]
     },
@@ -118,7 +115,10 @@
       "who": "omar",
       "text": "I'm putting \"Fighter,\" and I'm putting the team right under it.",
       "end": "He runs in with it. You can see him through the window, telling the printer.",
-      "records": ["Your first flyer is at the printer"]
+      "records": [
+        "Your first flyer is at the printer",
+        "Your flyer says you were on a softball team that won state, and you weren't"
+      ]
     },
     {
       "id": "e2",

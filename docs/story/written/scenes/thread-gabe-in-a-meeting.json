@@ -1,0 +1,333 @@
+{
+  "id": "thread-gabe-in-a-meeting",
+  "title": "You're at the dentist",
+  "stage": "first-days",
+  "tone": "comic",
+  "pattern": "Thread: Gabe, who told forty-one people",
+  "place": "The front of your office, where the phone is",
+  "people": [
+    {
+      "id": "gabe",
+      "role": "the volunteer you gave a job",
+      "example": "Gabe Linden",
+      "age": 25,
+      "knows_you": "Answers your phone",
+      "wants": "For you to see how good he's gotten",
+      "knows": "What he's told everybody, because he writes it down",
+      "has_wrong": "Thinks this is what you'd want"
+    },
+    {
+      "id": "woman",
+      "role": "a woman who drives a gravel truck",
+      "example": "Dee Ochoa",
+      "age": 38,
+      "knows_you": "Has called you four times",
+      "wants": "The low branch on Cass Street cut before it takes her mirror again",
+      "knows": "You're standing right there",
+      "has_wrong": "",
+      "label": "The woman in the vest"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "You promised Gabe Linden a job in your office"
+  ],
+  "fills": [
+    "The branch and the street come from the town's record of what's broken",
+    "The lie he told for you in the campaign comes from your record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028. Shape taken: one end of a phone call, where you work out the other end."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've come out of the back for a stapler. Gabe's on the phone, with his feet on the bottom drawer. He puts up one finger to say you should listen to this. There's a woman in an orange vest in the chair by the door.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gabe",
+      "text": "No, ma'am, I'm so sorry, you just missed them. They're at the dentist. I know. It's the same one. It's the one in the back. I'll tell them you asked. That's so nice of you.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "He hangs up, and writes something on a yellow pad.",
+      "replies": [
+        {
+          "text": "I'm not at the dentist.",
+          "next": "b1"
+        },
+        {
+          "text": "Who was that?",
+          "next": "b2"
+        },
+        {
+          "text": "What's on the pad?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "gabe",
+      "text": "I know! She felt terrible for you. She said to put a clove on it.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "gabe",
+      "text": "Mrs. Tolan, with the gutters. She's a talker, you'd have been on there till lunch. She said to put a clove on it.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "gabe",
+      "text": "So this is so I don't use the same one twice on anybody. See? \"Tolan, dentist. Fitch, out of town. Fitch, back, but has a cold.\" You've been to three funerals.",
+      "replies": [
+        {
+          "text": "Whose?",
+          "next": "b4"
+        },
+        {
+          "text": "How many people are on there?",
+          "next": "b5"
+        },
+        {
+          "text": "That's pretty good, Gabe.",
+          "next": "b6"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "gabe",
+      "text": "I just say \"a family thing.\" I don't kill anybody in particular.",
+      "next": "c1"
+    },
+    {
+      "id": "b5",
+      "who": "gabe",
+      "text": "Sixty-one. That's since the first of the month.",
+      "next": "c1"
+    },
+    {
+      "id": "b6",
+      "who": "gabe",
+      "text": "Right? I never would have thought I could do this. I used to not be able to do it at all. I'd start sweating.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "woman",
+      "text": "I had the dentist. That was Tuesday.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "Neither of you had been thinking about her. She has her hard hat in her lap, and there's a pine branch sticking out of it, about as long as your arm.",
+      "replies": [
+        {
+          "text": "Hi. I'm Casey Marsh.",
+          "next": "c3"
+        },
+        {
+          "text": "You called Tuesday?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "woman",
+      "text": "I know who you are. You're on the wall there.",
+      "next": "c5"
+    },
+    {
+      "id": "c4",
+      "who": "woman",
+      "text": "Tuesday was the dentist. Monday was a family thing. I sent a card.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "woman",
+      "text": "I drive for the gravel pit. There's a tree on Cass that takes my mirror off. I'm on my third mirror. They take it out of my check. I thought I'd bring you some of the tree.",
+      "replies": [
+        {
+          "text": "Gabe, call Public Works for this lady. The real number.",
+          "next": "d1"
+        },
+        {
+          "text": "I'm sorry. I didn't know you'd called.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "gabe",
+      "text": "Yeah. Yep. Doing it.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "woman",
+      "text": "That's all right. He said you were taking it hard.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "She leaves the branch on the counter. When she's gone, Gabe starts to pick it up, and he sees your face, and he puts it back down.",
+      "replies": [
+        {
+          "text": "When did you start doing this?",
+          "next": "f1"
+        },
+        {
+          "text": "You couldn't lie to save your life last year.",
+          "next": "f1"
+        },
+        {
+          "text": "That's got to stop.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "gabe",
+      "text": "I don't know. The first week. I felt so sick that time, with the forty-one houses, and then I thought about it, and I only felt sick because I didn't know. When you know it isn't true, it's fine. It's just like a voice you do.",
+      "replies": [
+        {
+          "text": "That's the worst thing I've ever heard.",
+          "next": "f3"
+        },
+        {
+          "text": "You got that from me.",
+          "next": "f4"
+        },
+        {
+          "text": "Fine. But no more funerals.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "gabe",
+      "text": "But it works. Everybody likes you. I've got people sending soup.",
+      "replies": [
+        {
+          "text": "Whose soup? What did they send soup for?",
+          "next": "f3"
+        },
+        {
+          "text": "I don't want them to like me for that.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "gabe",
+      "text": "So what am I supposed to say, when you don't want to talk to them?",
+      "replies": [
+        {
+          "text": "Say I don't want to talk to them.",
+          "next": "f5"
+        },
+        {
+          "text": "Say I'll call them back, and then hand me the pad.",
+          "next": "f6"
+        },
+        {
+          "text": "I don't know. Say what you've been saying.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "gabe",
+      "text": "No. You were bad at it. You got caught in, like, a week.",
+      "replies": [
+        {
+          "text": "And you'd be better at it.",
+          "next": "f3"
+        },
+        {
+          "text": "Give me the pad.",
+          "next": "f6"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "gabe",
+      "text": "To Mrs. Tolan?",
+      "replies": [
+        {
+          "text": "Not to Mrs. Tolan.",
+          "next": "f6"
+        },
+        {
+          "text": "To everybody.",
+          "next": "f6"
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "who": "narrator",
+      "text": "He holds on to the pad for a second. It's three pages, on both sides, in very neat handwriting.",
+      "replies": [
+        {
+          "text": "We're going to call them back. All sixty-one.",
+          "next": "g1"
+        },
+        {
+          "text": "Never mind. Forget it. Just keep it down when there's somebody in the chair.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "gabe",
+      "text": "What do I tell them?",
+      "replies": [
+        {
+          "text": "That I was here.",
+          "next": "e2"
+        },
+        {
+          "text": "That you made it up, and I'm sorry, and what did they want?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "gabe",
+      "text": "Got it.",
+      "end": "The phone's ringing before you've shut your door. You're at the dentist again.",
+      "records": ["Gabe Linden lies to people for you, and you know it"]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He dials the first one, and shuts his eyes. \"Mr. Fitch?\" he says. \"It's Gabe, at the office. Nobody has a cold.\"",
+      "end": "You do half the calls yourself. Some of them hang up. Mrs. Tolan says she knew it wasn't a tooth.",
+      "records": [
+        "You and Gabe Linden called back everybody he'd lied to for you"
+      ]
+    }
+  ]
+}

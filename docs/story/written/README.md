@@ -27,6 +27,9 @@ Whole pieces written by hand. Nothing here is code, and nothing in the game play
   which one is true.
 - A reply can have `records` too. A lie is written down where it's told, so taking it back later is
   its own record and doesn't erase it.
+- A scene that answers another scene repeats its record in `needs`, word for word. `Not: ` and then
+  the record means it opens only when that record isn't there. A swap's `when` can be a record, too.
+  `scenes/THREADS.md` lists the chains.
 - An ending stops where the game takes over: votes, counts, prices, who gets hurt, what a shop does.
   What came of it is an `endSwaps` line or another scene with that record in its `needs`.
 - Names, 'he' and 'she' for the President, an opponent or anybody the game fills in are stand-ins.

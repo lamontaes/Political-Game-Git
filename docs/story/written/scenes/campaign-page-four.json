@@ -20,7 +20,7 @@
   "needs": [
     "You're running for something",
     "You lied at the debate about the bus tax",
-    "You didn't correct yourself before the debate was over"
+    "Not: You corrected yourself about the bus tax before the debate was over"
   ],
   "fills": [
     "Another lie told in public, with a record against it, can stand where the bus tax does",
@@ -77,11 +77,15 @@
       "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, Whitlock asked you if you did, and you said no.",
       "swaps": [
         {
+          "when": "you denied it at the debate, and then said yes when Dana Whitlock asked",
+          "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, first you said you weren't for it, and then when Whitlock asked you, you said yes. So I've got you saying both, about four minutes apart."
+        },
+        {
           "when": "you said at the debate that you'd never been for the bus tax",
           "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, you said you'd never been for a tax like that."
         },
         {
-          "when": "you said at the debate that you'd only had questions about it",
+          "when": "you said at the debate that you'd only had questions about the bus tax",
           "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, you said you'd had some questions."
         }
       ],

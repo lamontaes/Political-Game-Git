@@ -1,0 +1,126 @@
+{
+  "id": "thread-gabe-left-front",
+  "title": "Left front",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Gabe, who told forty-one people",
+  "place": "A tire shop",
+  "people": [
+    {
+      "id": "gabe",
+      "role": "a volunteer who quit on you",
+      "example": "Gabe Linden",
+      "age": 25,
+      "knows_you": "Quit your campaign",
+      "wants": "To do your tire and have you go",
+      "knows": "There's a nail in it",
+      "has_wrong": "",
+      "label": "The tire man"
+    }
+  ],
+  "needs": [
+    "The campaign's over",
+    "Gabe Linden quit your campaign because you lied"
+  ],
+  "fills": ["What a patch costs comes from the shop"],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016, two people across a shop counter. Shape taken: a man who sticks to the job."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You didn't know he worked here. He's come out wiping his hands, with a clipboard, and he has your keys before either one of you has said anything.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gabe",
+      "text": "It's the left front. You've got a nail.",
+      "replies": [
+        {
+          "text": "Gabe. How've you been?",
+          "next": "b1"
+        },
+        {
+          "text": "I didn't know you were here.",
+          "next": "b1"
+        },
+        {
+          "text": "Can you patch it?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "gabe",
+      "text": "Good. It's about twenty minutes.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "gabe",
+      "text": "Yeah. It's about twenty minutes.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "He's already got the jack under it. There's a chair, and a machine with peanuts in it. Another customer says to you, \"He's the best one they've got. He'll tell you if you don't need it.\"",
+      "replies": [
+        {
+          "text": "I never told you I was sorry.",
+          "next": "c1"
+        },
+        {
+          "text": "I think about it, you know. Those forty-one houses.",
+          "next": "c1"
+        },
+        {
+          "text": "(Sit down and wait.)",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "gabe",
+      "text": "You want me to check the other three?",
+      "replies": [
+        {
+          "text": "Sure.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm trying to say something to you.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "gabe",
+      "text": "They're fine. You didn't need it.",
+      "end": "He charges you for the one.",
+      "records": ["Gabe Linden fixed your tire"]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He does it in fifteen. He writes it up, and turns the clipboard around so you can sign.",
+      "end": "He's calling the next name while you're still looking for your keys. They're in your hand.",
+      "records": ["Gabe Linden fixed your tire"]
+    },
+    {
+      "id": "e3",
+      "who": "gabe",
+      "text": "I know. I heard you. Is it cash, or a card?",
+      "end": "He holds the door, because you've got your hands full. He does it for the next man, too.",
+      "records": [
+        "Gabe Linden fixed your tire, and he doesn't want to talk about it"
+      ]
+    }
+  ]
+}

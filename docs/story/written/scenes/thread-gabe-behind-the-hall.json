@@ -1,0 +1,291 @@
+{
+  "id": "thread-gabe-behind-the-hall",
+  "title": "They're still counting",
+  "stage": "election-night",
+  "tone": "warm",
+  "pattern": "Thread: Gabe, who told forty-one people",
+  "place": "Behind the hall, by the dumpster",
+  "people": [
+    {
+      "id": "gabe",
+      "role": "the volunteer who told people you hadn't lied",
+      "example": "Gabe Linden",
+      "age": 24,
+      "knows_you": "Every weekend since spring",
+      "wants": "Not to go back to the tire shop",
+      "knows": "The phones went well",
+      "has_wrong": "Thinks a job with you would make up for it"
+    },
+    {
+      "id": "burt",
+      "role": "a man who gave him a sandwich",
+      "example": "Burt Hanley",
+      "age": 58,
+      "knows_you": "Voted for you before the paper came out",
+      "wants": "To see the kid",
+      "knows": "You can't get a ballot back",
+      "has_wrong": "Nothing much",
+      "label": "The man with the foil"
+    }
+  ],
+  "needs": [
+    "It's election night, and they're still counting",
+    "Gabe Linden is still working for you"
+  ],
+  "fills": [
+    "The lie is the one on your record",
+    "A ballot can come by mail where that state has it; where it doesn't, he voted early"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034 and SBC016. Shape taken: people working with their hands who get to the point by way of somebody else."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "They're still counting. Gabe is out behind the hall, breaking down pizza boxes and stamping on them. Every time the door opens, you can hear the TV.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gabe",
+      "text": "I couldn't stand there anymore. Omar keeps going like this with his hand. Up, down. I did the phones till they closed. One lady goes, \"Honey, I voted at seven in the morning, this is the sixth time you people have called me.\"",
+      "replies": [
+        {
+          "text": "Six? We only had her down for one.",
+          "next": "a3"
+        },
+        {
+          "text": "You did good, Gabe.",
+          "next": "a4"
+        },
+        {
+          "text": "(Stamp on a box.)",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "gabe",
+      "text": "That was me. I kept losing my place. I didn't want to skip anybody.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "gabe",
+      "text": "I called her six times. I kept losing my place, and I didn't want to skip anybody.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "gabe",
+      "text": "So, okay. If you win. I'm not saying you will. What do I do on Monday? Because I told the tire shop I'd be back on Monday, and I was sort of hoping they'd say no.",
+      "replies": [
+        {
+          "text": "What did they say?",
+          "next": "b2"
+        },
+        {
+          "text": "What do you want to do?",
+          "next": "b3"
+        },
+        {
+          "text": "Let's see if I've got a Monday first.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "gabe",
+      "text": "They said, \"Good, bring your own gloves.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "gabe",
+      "text": "I want to do this. Not this, not the boxes. The part where somebody calls and you figure out who fixes it. I'm good at that. I found a guy's dog.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "gabe",
+      "text": "Right. No, yeah. Sorry.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "A man comes around the corner of the building, looking at the ground so he won't trip. He's carrying something flat, wrapped in foil.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "burt",
+      "text": "Is this the way in? There's a fella out front who wants me to sign something.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "gabe",
+      "text": "That's him. That's the guy on Alder.",
+      "replies": [
+        {
+          "text": "You came all the way down here?",
+          "next": "d1",
+          "swaps": [
+            {
+              "when": "you went back to the houses where Gabe Linden had vouched for you, and told them the truth",
+              "text": "Hello, Mr. Hanley. You came all the way down here?"
+            }
+          ]
+        },
+        {
+          "text": "The sandwich?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "burt",
+      "text": "It's four blocks. I can't sleep on these things anyhow.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "burt",
+      "text": "It was only ham.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "burt",
+      "text": "I voted for you. I guess you know that. I mailed it on the Monday, and then the paper came on the Thursday. So I went down there to see if I could get it back.",
+      "replies": [
+        {
+          "text": "Can you do that?",
+          "next": "d4"
+        },
+        {
+          "text": "I don't blame you.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "burt",
+      "text": "No. The girl was very nice about it. She said it's in the box. She said it's in there with everybody's.",
+      "replies": [
+        {
+          "text": "What would you have done, if you'd got it back?",
+          "next": "d5"
+        },
+        {
+          "text": "I'm sorry. You should've had it from me.",
+          "next": "d6"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "burt",
+      "text": "I don't know. I think I'd have stood there with it. My wife says I'd have voted for you just so I wouldn't have to stand there.",
+      "next": "f1"
+    },
+    {
+      "id": "d6",
+      "who": "burt",
+      "text": "Well. I had it from him. I had the other thing from him.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "burt",
+      "text": "I didn't come about you. I'm sure it's a big night. I came for him. I saw him go by twice, on the other side of the street, and he wouldn't look over. I don't want him walking on the other side of the street.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "He holds out the foil. Gabe wipes his hands down the front of his shirt before he takes it.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "gabe",
+      "text": "I told you something that wasn't so.",
+      "swaps": [
+        {
+          "when": "you went back to the houses where Gabe Linden had vouched for you, and told them the truth",
+          "text": "I still feel bad."
+        }
+      ],
+      "replies": [
+        {
+          "text": "(Let Burt answer.)",
+          "next": "f4"
+        },
+        {
+          "text": "He didn't know, Mr. Hanley. I did.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "burt",
+      "text": "You believed it. I'd have bought a car from you.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Somebody inside yells a number, and then a lot of people are talking at once. Nobody comes out to get you. Burt says he'll go around and sign the thing.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "gabe",
+      "text": "You can say no. About Monday. I'd just rather know before I know, you know?",
+      "replies": [
+        {
+          "text": "If I'm in there on Monday, so are you. You'll answer the phone.",
+          "next": "e1"
+        },
+        {
+          "text": "No. Go back to the shop. I'm not good for you, Gabe.",
+          "next": "e2"
+        },
+        {
+          "text": "I can't promise anybody a job tonight. Ask me again.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "gabe",
+      "text": "For real? Like, a desk?",
+      "end": "He eats half the sandwich and gives you the other half. Then Omar opens the door, and he isn't doing the thing with his hand.",
+      "records": ["You promised Gabe Linden a job in your office"]
+    },
+    {
+      "id": "e2",
+      "who": "gabe",
+      "text": "That's a weird thing to say to somebody.",
+      "end": "He finishes the boxes. He ties them up with string and puts them where they go.",
+      "records": ["You told Gabe Linden he was better off at the tire shop"]
+    },
+    {
+      "id": "e3",
+      "who": "gabe",
+      "text": "Okay. When?",
+      "end": "The door opens, and it's Omar, and he's looking for you.",
+      "records": ["You told Gabe Linden to ask you again about a job"]
+    }
+  ]
+}

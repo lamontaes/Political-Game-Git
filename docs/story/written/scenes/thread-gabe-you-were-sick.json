@@ -1,0 +1,284 @@
+{
+  "id": "thread-gabe-you-were-sick",
+  "title": "You were sick",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Gabe, who told forty-one people",
+  "place": "The basement of a church, after a meeting",
+  "people": [
+    {
+      "id": "gabe",
+      "role": "the man who answers your phone",
+      "example": "Gabe Linden",
+      "age": 25,
+      "knows_you": "Better than most people now",
+      "wants": "For you not to have had to sit through it",
+      "knows": "What they were going to say to you",
+      "has_wrong": "Thinks it was a kindness"
+    },
+    {
+      "id": "man",
+      "role": "the man who set up the meeting",
+      "example": "Walter Nash",
+      "age": 44,
+      "knows_you": "Voted for you",
+      "wants": "To get the chairs put up and go home",
+      "knows": "Sixty people came",
+      "has_wrong": "Thinks you've been in bed",
+      "label": "The man with the chairs"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "Gabe Linden lies to people for you, and you know it"
+  ],
+  "fills": [
+    "What the meeting was about comes from a thing in town people are angry about; in the lines it's the smell from the treatment plant",
+    "How many came is the real count"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008, for how somebody gets walked back through what was said and when."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Gabe told you this meeting was called off. You were driving home, and the lights were on, and there were cars. Now it's over, and there's only a man stacking chairs, and Gabe, who's helping him. Gabe sees you first.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "man",
+      "text": "Well, look who's up! You didn't have to come out. How's the fever?",
+      "replies": [
+        {
+          "text": "What fever?",
+          "next": "a3"
+        },
+        {
+          "text": "Better, thanks.",
+          "next": "a4"
+        },
+        {
+          "text": "(Look at Gabe.)",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "gabe",
+      "text": "Walter, can you give us a second?",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "man",
+      "text": "You want to be careful. My wife had that, and she got up too soon.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "I'll get the coffeepot. It went fine, I want you to know that. They were mad, but it was mostly at the plant. That young man took eight pages of notes.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "He goes off with the coffeepot. There's a sign-up sheet by the door, and it goes over onto the back.",
+      "replies": [
+        {
+          "text": "You told me it was called off.",
+          "next": "c1"
+        },
+        {
+          "text": "You told them I was sick.",
+          "next": "c1"
+        },
+        {
+          "text": "How many people were here?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "gabe",
+      "text": "Yeah.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "gabe",
+      "text": "Sixty. Sixty-two. I ran out of sheet.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "gabe",
+      "text": "Last time you came out of one of these, you sat in the car for an hour. I was in the car. You didn't say one thing the whole way home. So I thought, I'll go. I'll take the notes, and you'll know what they said, and you won't have to have it said to you.",
+      "replies": [
+        {
+          "text": "That's not yours to decide.",
+          "next": "f1"
+        },
+        {
+          "text": "Were you ever going to tell me?",
+          "next": "f2"
+        },
+        {
+          "text": "That was nice of you, Gabe. That's what's so bad about it.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "gabe",
+      "text": "You decide it all the time! You tell me, \"Tell them I'm in a meeting.\" I've been doing it for you all year. I just did it one more.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "gabe",
+      "text": "I was going to give you the notes. I was going to say they mailed them.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "gabe",
+      "text": "Why is it bad?",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "You can hear water running in the kitchen. Gabe sits down on the edge of the stage with the eight pages.",
+      "replies": [
+        {
+          "text": "What else have you told me that wasn't so?",
+          "next": "g2"
+        },
+        {
+          "text": "How would I know if this was the only one?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "gabe",
+      "text": "Nothing. I mean, small stuff. I said people liked the parade thing. I said your sister called.",
+      "next": "g4",
+      "swaps": [
+        {
+          "when": "you don't have a sister",
+          "text": "Nothing. I mean, small stuff. I said people liked the parade thing. I said the printer was out of paper."
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "gabe",
+      "text": "I said that to you. On my car. That's what I said to you.",
+      "next": "g4",
+      "swaps": [
+        {
+          "when": "Gabe Linden didn't say it to you",
+          "text": "I guess you wouldn't."
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "narrator",
+      "text": "He's right in front of you, and you're trying to go back over the whole year. You can't tell which parts to take out.",
+      "replies": [
+        {
+          "text": "You can't work for me anymore.",
+          "next": "h1"
+        },
+        {
+          "text": "I taught you this. I'm the one who's got to quit.",
+          "next": "h2"
+        },
+        {
+          "text": "No more. Not to them, and not to me. Can you do that?",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "gabe",
+      "text": "Okay.",
+      "replies": [
+        {
+          "text": "I'd have to check everything you said.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm sorry. I mean that.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "gabe",
+      "text": "You're not going to quit.",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "e2"
+        },
+        {
+          "text": "I'm going to pick up my own phone.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "gabe",
+      "text": "I could say yes. But then you'd be standing there.",
+      "replies": [
+        {
+          "text": "Yeah. I would.",
+          "next": "e1"
+        },
+        {
+          "text": "Say it anyway.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "gabe",
+      "text": "Do you still want the notes?",
+      "end": "He leaves them with you. Every word's in there, and the names, and what street. On the last page somebody asked if you were really sick, and he's written down what he answered.",
+      "records": ["You let Gabe Linden go"]
+    },
+    {
+      "id": "e2",
+      "who": "gabe",
+      "text": "You hate the phone.",
+      "end": "You pick it up yourself for a week. Then you have a bad day, and you hold up one finger, and Gabe takes it.",
+      "records": [
+        "Gabe Linden still works for you, and you don't always know what he's told people"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "gabe",
+      "text": "Yes.",
+      "end": "You both help with the chairs. You don't ask him anything on the way home, and he doesn't tell you anything.",
+      "records": [
+        "Gabe Linden still works for you, and you don't always know what he's told people"
+      ]
+    }
+  ]
+}

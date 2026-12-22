@@ -1,0 +1,99 @@
+{
+  "id": "thread-gabe-gravel",
+  "title": "Nobody has a cold",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Thread: Gabe, who told forty-one people",
+  "place": "The cab of a gravel truck, parked out front",
+  "people": [
+    {
+      "id": "gabe",
+      "role": "the man who answers your phone",
+      "example": "Gabe Linden",
+      "age": 25,
+      "knows_you": "Answers your phone",
+      "wants": "For you to say it's all right to go",
+      "knows": "He's already said yes to her",
+      "has_wrong": "Thinks you'll be hurt"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "You and Gabe Linden called back everybody he'd lied to for you"
+  ],
+  "fills": [
+    "The gravel pit's a business in town that's hiring; another one can stand in"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC019. Shape taken: big news told out of order."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a gravel truck double-parked in front of your office with its lights blinking. Gabe's in the driver's seat. He leans over and opens the other door.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gabe",
+      "text": "Get in for a second. Don't touch that. That's the air. So you know when we did the calls? Dee, with the tree, she goes, \"You're the first person who ever called me back to say he lied.\" And then she goes, \"Can you drive?\"",
+      "replies": [
+        {
+          "text": "You're leaving.",
+          "next": "b1"
+        },
+        {
+          "text": "Can you?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "gabe",
+      "text": "I haven't said yes. I said yes. I start Monday.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "gabe",
+      "text": "I can now. I backed it up, and I only got the one mailbox. I start Monday.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "gabe",
+      "text": "I can't do that phone anymore. I pick it up, and I can feel it, like right here, I could just say you're at lunch. It'd be so easy. In this I just have to put the rocks where they go.",
+      "replies": [
+        {
+          "text": "You were good at finding out who fixes things.",
+          "next": "e1"
+        },
+        {
+          "text": "Who's going to answer it?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "gabe",
+      "text": "I'll still do that. Tell people to call me. They can call the truck.",
+      "end": "He lets you pull the horn. Two people on the sidewalk drop what they're carrying.",
+      "records": [
+        "Gabe Linden drives a gravel truck, and the two of you are friends"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "gabe",
+      "text": "You could. For a while. They really just want to tell somebody.",
+      "end": "He drops you at the door, about ten feet from where he picked you up.",
+      "records": [
+        "Gabe Linden drives a gravel truck, and the two of you are friends"
+      ]
+    }
+  ]
+}

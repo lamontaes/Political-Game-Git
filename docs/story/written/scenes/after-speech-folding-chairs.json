@@ -109,7 +109,13 @@
         {
           "text": "I should tell you, I didn't vote for him.",
           "next": "d3b",
-          "lie": "their record says they voted for the President"
+          "lie": "their record says they voted for the President",
+          "records": [
+            {
+              "when": "the player's record says they voted for the President",
+              "text": "You told Patrice Odom you didn't vote for the President, and you did"
+            }
+          ]
         },
         {
           "text": "What did he say, anyway? I missed it.",
