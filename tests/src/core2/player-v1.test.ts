@@ -259,6 +259,39 @@ describe("controlled player clock contracts", () => {
       }),
     ).toThrow();
   });
+  it("names only what still holds the clock once one of two held stops is done", () => {
+    const core = fresh(),
+      hold = (recordId: string) =>
+        registerModuleStopV1(core, {
+          moduleId: "fixture-director",
+          recordId,
+          controlledPersonId: "worker",
+          at: minute("2021-01-02", 30),
+          kind: "interrupt",
+          reasonKey: recordId,
+          source,
+          hold: true,
+        }),
+      hearing = hold("a-hearing"),
+      vote = hold("a-vote"),
+      held = (packet: PlayerPacketV1) =>
+        packet.kind === "stop"
+          ? packet.stop.modules.map((row) => row.recordId)
+          : packet.kind;
+    let packet = advancePlayerV1(core, {
+      controlledPersonId: "worker",
+      through: minute("2021-01-02", 120),
+    });
+    while (packet.kind === "choice") packet = answer(core, packet);
+    expect(held(packet)).toEqual(["a-hearing", "a-vote"]);
+    releaseModuleStopV1(core, hearing);
+    packet = answer(core, packet);
+    expect(held(packet)).toEqual(["a-vote"]);
+    expect(answer(core, packet)).toBe(packet);
+    releaseModuleStopV1(core, vote);
+    packet = answer(core, packet);
+    expect(packet.kind).not.toBe("stop");
+  });
   it("rejects stale answers and runs seven full days with no attendance or payday replay", () => {
     const core = fresh(),
       target = minute("2021-01-09", 0);
