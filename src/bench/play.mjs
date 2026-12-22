@@ -3029,8 +3029,8 @@ const sheets = {
     );
     for (const person of [
       ...(me.card.home?.members ?? []),
-      ...(me.scene?.people ?? []),
-      // Everyone you know, not only the card's closest page.
+      // Everyone you know, not only the card's closest page. Someone who only
+      // stands in the same room is not one of them.
       ...(me.card.known ?? me.card.ties),
     ]) {
       if (person.personId === me.id) continue;

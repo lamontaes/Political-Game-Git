@@ -208,7 +208,9 @@
       "worked": "Worked with you",
       "schoolmate": "At school with you",
       "schooled": "Went to school together",
-      "campaign": "On a campaign with you"
+      "campaign": "On a campaign with you",
+      "aide": "Your aide",
+      "lives": "Lives in {place}"
     },
     "since": "Since",
     "record": "Record",
@@ -928,8 +930,7 @@
     "family": "Family",
     "friends": "Friends",
     "work": "Work",
-    "politics": "Town",
-    "other": "Others"
+    "politics": "Town"
   },
   "news": {
     "title": "News",

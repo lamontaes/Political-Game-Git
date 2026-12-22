@@ -5,17 +5,18 @@
 // everywhere (the screen passes its builder in).
 import { rosterScreen } from "./roster-screen.mjs";
 
-const ORDER = ["household", "family", "friends", "work", "politics", "other"];
+const ORDER = ["household", "family", "friends", "work", "politics"];
 
 /** The group a person sits under: home first, then the first group their records name. */
 function groupOf(person, household) {
   if (household.has(person.personId)) return "household";
-  const named = person.groups?.find((g) => ORDER.includes(g));
-  return named ?? "other";
+  const named = person.groups.find((g) => ORDER.includes(g));
+  if (!named) throw new Error(`${person.name} is listed with no reason.`);
+  return named;
 }
 
 /**
- * `people`: the person records ({ personId, name, relation, groups }); `household`: the
+ * `people`: the person records ({ personId, name, why, groups }); `household`: the
  * set of ids who live with you; `labels`: the bare control names; `card(person,
  * stillWanted, openOther)`: builds a person's card ({ node } or null).
  */
@@ -26,6 +27,9 @@ export function peopleScreen({ people, household, labels, card }) {
     className: "people",
     groups: ORDER.flatMap((key) => {
       const members = people.filter((p) => groupOf(p, household) === key);
+      // Town lists who holds an office here before anyone else.
+      if (key === "politics")
+        members.sort((a, b) => Number(b.office) - Number(a.office));
       return members.length
         ? [
             {
@@ -33,7 +37,7 @@ export function peopleScreen({ people, household, labels, card }) {
               entries: members.map((person) => ({
                 key: person.personId,
                 label: person.name,
-                aside: person.relation ?? "",
+                aside: person.why,
                 person,
               })),
             },

@@ -57,7 +57,7 @@ import {
 } from "../english/pronoun-words";
 import { joinList } from "../english/bill-names";
 import { capitalized, monthWords } from "../english/plain-words.mjs";
-import { fullName } from "../english/said-as";
+import { fullName, whatSaid } from "../english/said-as";
 import { spanSaid } from "../english/span-words";
 import {
   corePlaceByJurisdictionId,
@@ -69,6 +69,9 @@ import {
   organizationName,
   stateInSentence,
 } from "../director/words";
+import { tieSide } from "../director/relation-facts";
+import { kindOf } from "../director/who-they-are";
+import { servingStaffOf } from "../core2/modules/staff";
 import { relationWord, schoolsOf } from "./words";
 import { faceOf, scenePlace } from "./scene";
 import {
@@ -139,7 +142,8 @@ export function personCard(core: CoreState, personId: string) {
   // Faces for the People map: each the figure a room here would draw.
   const place = scenePlace(core, personId).place;
   // The People screen's groups a tie falls in: family by kind, by a relation
-  // word or by sharing the home; coworkers at work; friends; politics.
+  // word or by sharing the home; coworkers at work; a friend by the one reader
+  // of a tie's side (`tieSide`); everyone else you know, in Town.
   const homeIds = new Set(household?.memberIds ?? []);
   // Someone who works at this person's employer now is a coworker whatever
   // kind their tie was first written as (a hire's first-day meeting writes a
@@ -155,14 +159,22 @@ export function personCard(core: CoreState, personId: string) {
       theirJob.organizationId === employerId
     );
   };
-  const groupsOf = (otherId: string, kind: string, relation: unknown) => [
+  const groupsOf = (
+    otherId: PersonId,
+    kind: string,
+    relation: unknown,
+    aide: boolean,
+  ) => [
     ...(kind === "family" || relation || homeIds.has(otherId)
       ? ["family"]
       : []),
-    ...(kind === "coworker" || worksHere(otherId) ? ["work"] : []),
-    ...(kind === "friend" ? ["friends"] : []),
-    ...(kind === "politics" ? ["politics"] : []),
+    ...(aide || kind === "coworker" || worksHere(otherId) ? ["work"] : []),
+    ...(tieSide(core, person.id, otherId)?.side === "friend"
+      ? ["friends"]
+      : []),
+    "politics",
   ];
+  const aides = aidesOf(core, personId);
   // Everyone this person knows, closest first: one entry per relationship
   // record (a meeting writes one). The People screen lists them all; the
   // card's own page shows the closest few, with faces and why each changed.
@@ -178,7 +190,10 @@ export function personCard(core: CoreState, personId: string) {
         name: name(otherId),
         kind: row.kind,
         relation,
-        groups: groupsOf(otherId, row.kind, relation),
+        why: relation ?? whyKnown(core, person.id, otherId, aides),
+        groups: groupsOf(otherId, row.kind, relation, aides.has(otherId)),
+        // Town lists who holds an office here before anyone else.
+        office: servingOffices(core, otherId).length > 0,
         level: currentCloseness(core, row),
       };
     })
@@ -211,6 +226,9 @@ export function personCard(core: CoreState, personId: string) {
           personId: id,
           name: name(id),
           relation: relationWord(core, id, relationOf(id)),
+          why:
+            relationWord(core, id, relationOf(id)) ??
+            whyKnown(core, person.id, id, aides),
           groups: ["family"],
           alive: core.people.get(id)?.alive ?? true,
           face: faceOf(core, id, place),
@@ -296,7 +314,9 @@ export function personCard(core: CoreState, personId: string) {
       name: tie.name,
       kind: tie.kind,
       relation: tie.relation,
+      why: tie.why,
       groups: tie.groups,
+      office: tie.office,
       level: tie.level,
     })),
     schools: schoolsOf(core, personId),
@@ -320,6 +340,58 @@ export function personCard(core: CoreState, personId: string) {
       endedOn: row.endedOn,
     })),
   };
+}
+
+/** The aides who serve this person now, by the staff rows. */
+const aidesOf = (core: CoreState, personId: string): ReadonlySet<string> =>
+  new Set(servingStaffOf(coreAPI(core), personId).map((row) => row.personId));
+
+/**
+ * Why the viewer knows someone who is no relation, as the words under their
+ * name: your aide; the home you share; the office they hold; what the two of
+ * you share (work, a school, a campaign); whose aide they are; else where
+ * they live. Every reason is a record's own; nobody is without one.
+ */
+function whyKnown(
+  core: CoreState,
+  viewerId: PersonId,
+  otherId: PersonId,
+  aides: ReadonlySet<string>,
+): string {
+  const words = controls.person.sharedWords;
+  if (aides.has(otherId)) return words.aide;
+  const shared = sharedHistory(core, viewerId, otherId);
+  if (shared.some((row) => row.kind === "household")) return words.household;
+  const what = kindOf(core, viewerId, otherId);
+  const said = what && what.kind !== "constituent" ? whatSaid(what) : null;
+  if (said && what!.kind === "office") return capitalized(said);
+  const together = shared.find((row) => row.kind !== "family");
+  if (together) {
+    const past = together.endedOn || together.ended;
+    return together.kind === "coworker"
+      ? past
+        ? words.worked
+        : words.coworker
+      : together.kind === "schoolmate"
+        ? past
+          ? words.schooled
+          : words.schoolmate
+        : words.campaign;
+  }
+  if (said) return capitalized(said.replace(/^who /, ""));
+  const { placeId } = core.people.get(otherId)!;
+  const place = corePlaceByJurisdictionId(placeId as never)?.displayName;
+  const state = coreStateKeyOfJurisdictionId(placeId);
+  const name =
+    place ??
+    (state
+      ? stateInSentence(coreStateName(state.replace(/^US-/, "")) ?? "")
+      : "");
+  if (!name)
+    throw new Error(
+      `${otherId} lives at ${placeId}, which has no name to say.`,
+    );
+  return words.lives.replace("{place}", name);
 }
 
 /**

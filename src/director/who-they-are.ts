@@ -252,8 +252,8 @@ export function whatTheyAre(
   return kindOf(core, playerId, otherId);
 }
 
-/** The first kind that holds for `otherId` today, met or not. */
-function kindOf(
+/** The first kind that holds for `otherId` today, met or not: what a person's own card and the People screen say. */
+export function kindOf(
   core: Readonly<CoreState>,
   playerId: PersonId,
   otherId: PersonId,
