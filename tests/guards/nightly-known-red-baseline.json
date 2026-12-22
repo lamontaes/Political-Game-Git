@@ -36,7 +36,6 @@
   "tests/src/core2/office-day-budget-season.test.ts",
   "tests/src/core2/opening-key-people.test.ts",
   "tests/src/core2/opening-terms-in-office.test.ts",
-  "tests/src/core2/outcome-web-health-waiting.test.ts",
   "tests/src/core2/outcome-web-public-finance.test.ts",
   "tests/src/core2/partner-from-counts.test.ts",
   "tests/src/core2/past-justice.test.ts",
