@@ -478,3 +478,105 @@ export function scanTitles(panelSelector) {
   }
   return rows;
 }
+
+/**
+ * No words: a button, tab or heading on the screen that says nothing: no text, no name for a screen
+ * reader and no picture. Returns one row per control: its selector and the words nearest it.
+ */
+export function scanNoWords(rootSelector) {
+  const root = document.querySelector(rootSelector);
+  if (!root) return [];
+  const rows = [];
+  for (const node of root.querySelectorAll(
+    "button,[role=button],[role=tab],a[href],h1,h2,h3,h4,h5,h6,[role=heading]",
+  )) {
+    if (!node.checkVisibility({ visibilityProperty: true })) continue;
+    const rect = node.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) continue;
+    if (node.innerText.trim()) continue;
+    if (
+      node.getAttribute("aria-label")?.trim() ||
+      node.getAttribute("aria-labelledby") ||
+      node.title?.trim() ||
+      node.querySelector("svg,canvas") ||
+      [node, ...node.querySelectorAll("*")].some((part) =>
+        getComputedStyle(part).backgroundImage.includes("url("),
+      ) ||
+      [...node.querySelectorAll("img[alt]")].some((img) => img.alt.trim())
+    )
+      continue;
+    const near = node.parentElement?.closest(
+      "section,article,div",
+    )?.parentElement;
+    rows.push({
+      about: node.id
+        ? `#${node.id}`
+        : `${node.tagName.toLowerCase()}${[...node.classList].map((c) => `.${c}`).join("")}`,
+      said: (near?.innerText ?? "").replace(/\s+/g, " ").trim().slice(0, 120),
+    });
+  }
+  return rows;
+}
+
+/**
+ * Engine text: words on the screen that the game's records use and no person says: a record's id or
+ * key ("legislature-lower", "macro-month:2025-02"), a date as a computer writes it, a number with
+ * three decimals or more, or a value that was never there ("undefined"). Reads text and the labels
+ * of fields. Returns one row per piece of text: the words that broke the rule and the whole line.
+ */
+export function scanEngineText(rootSelector) {
+  const root = document.querySelector(rootSelector);
+  if (!root) return [];
+  const RULES = [
+    // A key with a colon in it: letters, a colon and more with no space ("person:press:outlet").
+    /\b[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*:[a-z0-9][\w.:-]*/,
+    // A record's own number ("person_be4583741d1e1664").
+    /\b[a-z]+_[a-z0-9]{6,}\b/,
+    // A key with a dot in it ("health.medicare-drug-price-negotiation").
+    /\b[a-z]+(?:-[a-z]+)*\.[a-z]+(?:-[a-z]+)+\b/,
+    // The offices' and bodies' own keys, wherever they stand in a line.
+    /\b(?:legislature-(?:lower|upper)|us-(?:house|senate)|county-(?:board|executive)|lieutenant-governor|attorney-general|secretary-of-state|scene-(?:now|waiting)|on-ballot|left-blank|own-choice|before-start)\b/,
+    // A day as the records write it, and a month alone on its line (a law's own number, "Ordinance
+    // 2025-10", is said so, and never stands alone).
+    /\b\d{4}-(?:0[1-9]|1[0-2])-\d{2}\b/,
+    /^\d{4}-(?:0[1-9]|1[0-2])$/,
+    /\d\.\d{3,}/,
+    /\bundefined\b|\bNaN\b|\[object |\{[a-zA-Z]+\}/,
+  ];
+  const rows = [];
+  const read = (text, node) => {
+    const line = text.replace(/\s+/g, " ").trim();
+    if (!line) return;
+    // A label that is nothing but a key ("on-the-floor"): labels here start with a capital.
+    const bare = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/.test(line) ? line : null;
+    const hit =
+      RULES.map((rule) => line.match(rule)?.[0]).find(Boolean) ?? bare;
+    if (hit)
+      rows.push({
+        about: hit,
+        said: line.slice(0, 160),
+        in: node.closest("[id]")?.id ?? "",
+      });
+  };
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    const el = t.parentElement;
+    if (
+      !el ||
+      el.closest("script,style") ||
+      !el.checkVisibility({ visibilityProperty: true })
+    )
+      continue;
+    read(t.nodeValue, el);
+  }
+  for (const field of root.querySelectorAll("input,select,textarea")) {
+    if (!field.checkVisibility({ visibilityProperty: true })) continue;
+    read(
+      field.tagName === "SELECT"
+        ? (field.selectedOptions[0]?.text ?? "")
+        : (field.placeholder ?? ""),
+      field,
+    );
+  }
+  return rows;
+}

@@ -4,8 +4,10 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { BenchPlayer } from "../../../src/bench/player";
-import { storyScene } from "../../../src/bench/story";
+import { storyReply, storyScene } from "../../../src/bench/story";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { agreedMeetings } from "../../support/kept-meetings";
+import { judge } from "../../support/play-rules.mjs";
 
 /**
  * Every time the day stops for the player, the screen has something to show
@@ -14,12 +16,31 @@ import { buildBenchWorld } from "../../../src/bench/world";
  * a time for a year: each story stop stages a scene with someone to talk to
  * or an exchange to play, and every moment that stopped the day staged one.
  * Job offers are answered as they come (the first taken).
+ *
+ * Played twice: once with the player saying nothing, so a year is always seen
+ * whole, and once with them answering each scene, agreeing wherever they can.
+ * What each rule means is in tests/support/play-rules.mjs.
  */
+interface Line {
+  readonly line: { readonly move?: string };
+  readonly next?: Turn;
+}
+interface Turn {
+  readonly replies?: readonly Line[];
+}
+interface Finding {
+  readonly rule: string;
+  readonly about: string;
+  readonly said: string;
+}
+/** The moves a yes is made with. */
+const YES = ["agree", "accept", "promise", "relent", "commit"];
+
 const runSeed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`stops-answerable:${Date.now()}`).digest("hex");
 
-it("every stop in a played year has something to show and answer", () => {
+function playYear(answers: boolean) {
   const place = drawPlace(runSeed, "stops-answerable");
   const where = `${place.name}, ${place.state} (${place.key}), run seed ${runSeed}, place seed ${place.seed}`;
   console.log(where);
@@ -33,6 +54,7 @@ it("every stop in a played year has something to show and answer", () => {
   player.select(personId);
   const until = addDays(makeIsoDate(gameStartDate()), 365);
   let stories = 0;
+  const findings: Finding[] = [];
   for (let step = 0; step < 4000; step++) {
     const packet = player.packet;
     if (packet?.kind === "stop") {
@@ -46,13 +68,44 @@ it("every stop in a played year has something to show and answer", () => {
             row.recordId,
             packet.at.minuteOfDay,
           );
-          expect(
-            Boolean(scene.talk) || Boolean(scene.talkToId),
-            `the stop on ${packet.at.date} (${row.recordId}) offers no one to answer: "${scene.narration.map((line) => line.text).join(" ")}" in ${where}`,
-          ).toBe(true);
+          if (!scene.talk && !scene.talkToId)
+            findings.push({
+              rule: "stop-without-answer",
+              about: row.recordId.split(":")[2]!,
+              said: `${packet.at.date}: "${scene.narration.map((line) => line.text).join(" ")}" (${row.recordId})`,
+            });
+          const talk = scene.talk as
+            { typeKey: string; tree?: Turn } | null | undefined;
+          const path: number[] = [];
+          for (
+            let turn = answers ? talk?.tree : undefined;
+            turn?.replies?.length;
+            turn = turn.replies[path.at(-1)!]!.next
+          ) {
+            const yes = turn.replies.findIndex((reply) =>
+              YES.includes(reply.line.move ?? ""),
+            );
+            path.push(Math.max(0, yes));
+            storyReply(core, director, personId, row.recordId, path, {
+              typeKey: talk!.typeKey,
+            });
+          }
         }
       }
-      player.resume({ kind: "stop", pauseId: packet.pauseId });
+      try {
+        player.resume({ kind: "stop", pauseId: packet.pauseId });
+      } catch (error) {
+        // The player answered and the day will not go on: nothing more of the year can be seen.
+        if (!answers) throw error;
+        findings.push({
+          rule: "day-wont-go-on",
+          about: packet.at.minuteOfDay
+            ? "after an answer in the day"
+            : "after an answer",
+          said: `${packet.at.date}, minute ${packet.at.minuteOfDay}: ${(error as Error).message}`,
+        });
+        break;
+      }
       continue;
     }
     if ((packet?.at.date ?? "") >= until) break;
@@ -70,7 +123,36 @@ it("every stop in a played year has something to show and answer", () => {
       entry.bindings.length,
       `moment ${entry.momentId} stopped the day with no scene in ${where}`,
     ).toBeGreaterThan(0);
+  const meetings = agreedMeetings(core, personId);
+  // A life may be asked to meet nobody: that is not a fault, so the days lived are what was looked at.
+  const failures = judge(
+    answers ? [...findings, ...meetings.neverCame] : findings,
+    answers
+      ? {
+          "stop-without-answer": stories,
+          "day-wont-go-on": stories,
+          "meeting-never-happened": stories,
+        }
+      : { "stop-without-answer": stories },
+    where,
+  );
+  console.log(
+    `${meetings.agreed} meetings agreed to, ${meetings.due} due by now`,
+  );
   console.log(
     `${stories} story stops, ${stopped.length} moments stopped the day, through ${player.packet?.at.date}`,
   );
-}, 1_800_000);
+  expect(failures).toEqual([]);
+}
+
+it(
+  "every stop in a played year has something to show and answer",
+  () => playYear(false),
+  1_800_000,
+);
+
+it(
+  "a player who answers everyone gets through the year, and is met when they said yes",
+  () => playYear(true),
+  1_800_000,
+);

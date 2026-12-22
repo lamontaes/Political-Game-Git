@@ -26,6 +26,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { fileWhenFilingOpens, startLife } from "../../support/start-life.mjs";
+import { judge, readWords } from "../../support/play-rules.mjs";
 import {
   scanBlank,
   scanBoxes,
@@ -176,10 +177,13 @@ const open = async () => {
   return fresh;
 };
 let page = await open();
+let where = "no world yet";
 
 /** What the run saw: { kind: { menu: { key: count } } } for each rule's kind. */
 const seen = Object.fromEntries(Object.keys(KINDS).map((k) => [k, {}]));
 const skipped = [];
+/** Buttons with no words and engine text on any menu (tests/support/play-rules.mjs). */
+const words = [];
 /** The deeper screens that threw while they were opened: a failure, never a skip. */
 const threw = [];
 /** The boxes that cut a line, by menu: said beside a new hit, never part of its key. */
@@ -457,6 +461,7 @@ async function scan(menu) {
         tally("title", where, `${row.selector} over a picture`);
     }
   }
+  words.push(...(await readWords(page, "body", menu)));
   if (shots)
     await page.screenshot({
       path: `${shots}/${menu.replace(/\W+/g, "-").toLowerCase()}.png`,
@@ -548,6 +553,7 @@ try {
 
   const life = await startLife(page, { url: `${base}/play`, fresh: true });
   console.log("Seed:", life.seed, "Place:", life.placeName);
+  where = `${life.placeName}, seed ${life.seed}`;
   await throughTalk();
   const rings = await page
     .locator("#rings [data-tab]")
@@ -633,6 +639,16 @@ assert.deepEqual(
   threw,
   [],
   "a menu threw while it was being opened: the page closed or the scan failed, not 'nothing to open'",
+);
+
+assert.deepEqual(
+  judge(
+    words,
+    { "no-words": menus.length, "engine-text": menus.length },
+    where,
+  ),
+  [],
+  "a menu shows a control with no words, or words out of the records",
 );
 
 // The verdict: a menu and selector that is not in the baseline fails.

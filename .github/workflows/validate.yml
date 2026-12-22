@@ -388,22 +388,77 @@ jobs:
           mkdir -p "$SHOT_DIR"
           node tests/src/bench/journal-news-no-repeat.browser.mjs
 
-      # Pictures only: Your office from a seat, which a new game's player never holds. It asserts
-      # nothing, and a stop here never fails the job.
-      - name: Picture Your office from a seat
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 12
-        env:
-          UI_LOOK_SHOTS: ${{ runner.temp }}/ui-look-shots
-        run: node tests/src/bench/office-look.browser.mjs
-
       - name: Upload the pictures
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ui-look-shots
           path: ${{ runner.temp }}/ui-look-shots
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # The game played and its screens read (tests/support/play-rules.mjs says each rule by name).
+  # offices: every kind of office a drawn place has, played a few weeks each by pressing what the
+  # screen offers, with every word on it read. year: a resident's year, every stop answered, and a
+  # governor's cabinet post. tests/guards/not-on-yet.json lists what main still breaks; it only
+  # shrinks. Its own job, beside ui-look, so neither waits for the other.
+  played-screens:
+    name: played-screens (${{ matrix.part }})
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [offices, year]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # The list is compared with main's, so main's history is needed.
+          fetch-depth: 0
+          filter: blob:none
+          ref: ${{ github.sha }}
+
+      - name: Use Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install deterministic dependencies
+        run: npm ci
+
+      - name: Play a year and a cabinet post
+        if: matrix.part == 'year'
+        run: npx vitest run tests/src/bench/stops-answerable.test.ts tests/src/bench/bill-nomination.test.ts --no-file-parallelism
+
+      - name: Install the browser
+        if: matrix.part == 'offices'
+        run: npx playwright install --with-deps chromium
+
+      - name: Play every kind of office and read its screens
+        if: matrix.part == 'offices'
+        shell: bash
+        env:
+          UI_LOOK_SHOTS: ${{ runner.temp }}/office-shots
+        run: |
+          set -euo pipefail
+          mkdir -p "$UI_LOOK_SHOTS"
+          nohup node --max-old-space-size=6144 --import tsx src/bench/server.ts > bench.log 2>&1 &
+          for _ in $(seq 1 120); do
+            if curl -sf http://localhost:3000/play > /dev/null; then break; fi
+            sleep 2
+          done
+          node tests/src/bench/office-look.browser.mjs || { tail -n 50 bench.log; exit 1; }
+
+      - name: Upload the pictures
+        if: always() && matrix.part == 'offices'
+        uses: actions/upload-artifact@v4
+        with:
+          name: office-shots
+          path: ${{ runner.temp }}/office-shots
           retention-days: 7
           if-no-files-found: ignore
 
@@ -441,6 +496,7 @@ jobs:
       - unit
       - typecheck
       - ui-look
+      - played-screens
       - tests-load
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -462,6 +518,12 @@ jobs:
           echo "ui-look=$ui_look"
           if [[ "$ui_look" == "failure" || "$ui_look" == "cancelled" ]]; then
             echo "A menu draws a box in a box or scrolls with free space (npm run ui-look)."
+            exit 1
+          fi
+          played_screens='${{ needs.played-screens.result }}'
+          echo "played-screens=$played_screens"
+          if [[ "$played_screens" != "success" && ! ( '${{ needs.scope.outputs.docs_only }}' == "true" && "$played_screens" == "skipped" ) ]]; then
+            echo "A played screen broke a rule: read the played-screens jobs."
             exit 1
           fi
           tests_load='${{ needs.tests-load.result }}'
