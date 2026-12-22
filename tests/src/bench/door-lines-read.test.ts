@@ -189,7 +189,14 @@ it(`a door keeps what the player read, and nothing else (seed ${seed})`, async (
 it(`a line read on two days waits behind the one read between them (seed ${seed})`, async () => {
   const place = drawPlace(seed, "door-line-read-twice");
   const where = `${place.name}, ${place.state} (${place.key}), run seed ${seed}, place seed ${place.seed}`;
-  await ask("POST", "/api/newlife", { seed: place.seed, placeKey: place.key });
+  let { packet: open } = await ask("POST", "/api/newlife", {
+    seed: place.seed,
+    placeKey: place.key,
+  });
+  while (open?.kind === "stop")
+    ({ packet: open } = await ask("POST", "/api/resume", {
+      pauseId: open.pauseId,
+    }));
   const core = benchWorld().core!;
   const me = core.playerId!;
   const move: SceneMove = {
@@ -228,7 +235,15 @@ it(`a line read on two days waits behind the one read between them (seed ${seed}
   };
   for (const key of ["twice", "between", "twice"]) {
     hearAtDoor(core, me, [key], `door:${core.date}`);
-    await ask("POST", "/api/advance", { mode: "day" });
+    const day = core.date;
+    // A stop on the way (a scene, a meeting) is answered by going on.
+    while (core.date === day) {
+      let { packet } = await ask("POST", "/api/advance", { mode: "day" });
+      while (packet?.kind === "stop")
+        ({ packet } = await ask("POST", "/api/resume", {
+          pauseId: packet.pauseId,
+        }));
+    }
   }
   expect(next(), where).toBe("between");
   process.stdout.write(`DOOR-LINE-TWICE ${where}, ${core.date}: ${next()}\n`);
