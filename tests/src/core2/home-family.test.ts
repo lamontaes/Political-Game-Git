@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { personCard } from "../../../src/bench/card";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { familyRelation } from "../../../src/core2/closeness";
@@ -10,6 +11,7 @@ import { residentsRuntime } from "../../../src/core2/modules/residents";
 import { parameter } from "../../../src/core2/parameters";
 import { fillInPerson } from "../../../src/core2/state";
 import type { HouseholdShape, PersonId } from "../../../src/core2/types";
+import { playAs } from "../../support/office-play";
 
 // The person you live with is named as what they are: someone met later has the
 // family the town's opening gave them, though the counts held their home until then.
@@ -106,4 +108,23 @@ it(`a home filled in later keeps who is whose partner, parent, child and sibling
   } finally {
     setBookkeeping(true);
   }
+}, 900_000);
+
+// A mayor's own home is filled in from the counts too: their card said only
+// "Lives with you" of the person they are married to.
+it(`a mayor's family at home is named as what they are (seed ${seed})`, () => {
+  const homes: string[] = [];
+  for (let draw = 0; draw < 8 && homes.length < PLACES; draw += 1) {
+    const { core, personId, where } = playAs("mayor", `${seed}:home:${draw}`);
+    const { home } = personCard(core, personId);
+    if (!home?.shape || !COUPLES.includes(home.shape)) continue;
+    const said = home.members.map((row) => `${row.name}: ${row.relation}`);
+    expect(
+      home.members.filter((row) => !row.relation),
+      `${where}, ${home.shape}: ${said.join("; ")}`,
+    ).toEqual([]);
+    homes.push(`${where}, ${home.shape}: ${said.join("; ")}`);
+  }
+  console.log(`MAYOR-HOME\n  ${homes.join("\n  ")}`);
+  expect(homes.length, "a mayor who lives as a couple").toBeGreaterThan(0);
 }, 900_000);

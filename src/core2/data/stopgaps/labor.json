@@ -1,20 +1,5 @@
 [
   {
-    "id": "SG-LABOR-counted-partner-proxy",
-    "kind": "estimated-behavior",
-    "file": "src/core2/labor-facts.ts",
-    "line": 1,
-    "whatItFakes": "A counted member's marital status and which relative is their child: a woman is married when an adult relative within the minimum parent age of her age lives in her household, and a mother when a relative under 5 is at least that much younger.",
-    "why": "The counts keep family pairs without their kind and carry no marital status, so the web's mothers and married-women outcomes cannot read a counted woman's own record.",
-    "addedBy": "effect-web-labor",
-    "addedAt": "2026-10-20",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Counted members' partner and parent-child links kept in the counts, read in place of the age rule.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolution": "Dropped Nov 10, 2026 (stand-in triage; too in depth, owner): the player sees nothing of the difference; the estimate stays.",
-    "resolvedBy": "stand-in triage (owner, Nov 10)"
-  },
-  {
     "id": "SG-LABOR-no-legal-status",
     "kind": "assumed-data",
     "file": "src/core2/jobs-web.ts",
