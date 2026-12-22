@@ -1,0 +1,300 @@
+{
+  "id": "on-ramp-beas-card",
+  "title": "For it or against it",
+  "stage": "on-ramp",
+  "tone": "warm",
+  "pattern": "Where it starts: you get up in public, for somebody else",
+  "place": "The back rows of the council chamber",
+  "people": [
+    {
+      "id": "bea",
+      "role": "a woman who cleans at the hospital and rides your bus",
+      "example": "Bea Soto",
+      "age": 49,
+      "knows_you": "You ride the same bus, and she saves you a seat",
+      "wants": "Somebody to say it so she doesn't have to",
+      "knows": "What time the first bus comes, and the next one",
+      "has_wrong": "Thinks you're somebody who can talk to a room"
+    },
+    {
+      "id": "pres",
+      "role": "the council president",
+      "example": "Harlan Tolliver",
+      "age": 65,
+      "knows_you": "Not at all",
+      "wants": "To know which list to put you on",
+      "knows": "There are thirty names to go",
+      "has_wrong": "",
+      "label": "The man in the middle"
+    },
+    {
+      "id": "clerk",
+      "role": "the clerk who's writing it all down",
+      "example": "Joyce Amato",
+      "age": 54,
+      "knows_you": "Not at all",
+      "wants": "Your name, spelled",
+      "knows": "",
+      "has_wrong": "",
+      "label": "The woman with the tape machine"
+    }
+  ],
+  "needs": [
+    "You haven't run for anything",
+    "The council's hearing from people on a tax to pay for the buses"
+  ],
+  "fills": [
+    "The tax, and what it comes to on five dollars, come from the town's own proposal",
+    "When the buses come is the real schedule",
+    "How the council votes on it later comes from the roll call"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting with a line of people waiting to talk.",
+    "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript). Shape taken: people explaining a tax by way of who's standing at the bus stop."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You only came to keep Bea Soto company. The two of you ride the same bus, and she signed up to say something about it. They've just called her name for the second time. She hasn't gotten up. She's got hold of your knee.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "pres",
+      "text": "Beatriz Soto? Is Ms. Soto with us?",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "bea",
+      "text": "I can't. I thought I could do it. I've got it all written down here, I did it on my break. You go. You just have to read it.",
+      "replies": [
+        {
+          "text": "Me?",
+          "next": "a4"
+        },
+        {
+          "text": "You can do it, Bea. Go on.",
+          "next": "a5"
+        },
+        {
+          "text": "(Take the card.)",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "bea",
+      "text": "You talk all the way downtown!",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "bea",
+      "text": "I can't feel my legs. I'm not kidding, I can't feel them.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "pres",
+      "text": "Last call for Ms. Soto.",
+      "replies": [
+        {
+          "text": "She's here! I've got her card. (Go up.)",
+          "next": "b2"
+        },
+        {
+          "text": "(Stay in your seat.)",
+          "next": "z1"
+        },
+        {
+          "text": "Come up there with me. You hold on, and I'll read.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "z1",
+      "who": "narrator",
+      "text": "He waits a little longer than he has to. Then he turns over the page. The next one up is a man who sells tires.",
+      "next": "z2"
+    },
+    {
+      "id": "z2",
+      "who": "bea",
+      "text": "It's okay. It's okay, it was too long, anyhow.",
+      "next": "e4"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You go down the aisle by yourself. It's a lot longer than it looked from back there.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "She comes. She's got the back of your coat in her fist the whole way down the aisle, and she doesn't let go of it when you get there.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "clerk",
+      "text": "Name, please? It's for the minutes.",
+      "replies": [
+        {
+          "text": "Casey Marsh. M-a-r-s-h. I don't usually do this.",
+          "next": "c1"
+        },
+        {
+          "text": "Casey Marsh. This isn't mine, it's hers.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "You hold up the card. The writing's small, and when she ran out of card she kept going up the side.",
+      "replies": [
+        {
+          "text": "\"I'm Bea. I start work at seven. There's a bus that gets me there at five, and there's one that gets me there at seven twenty. So I take the first one.\"",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "You have to turn the card sideways for the next part. Your voice sounds strange in there. It comes back at you a second late.",
+      "replies": [
+        {
+          "text": "\"I sit in the lobby with my coat on, because they don't turn up the heat till six. I've done it for nine years. I'm not complaining. I just thought somebody should know.\"",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "That's the end of it. You turn it over, and there's a grocery list. \"I sit there, too,\" a woman says, somewhere behind you.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "pres",
+      "text": "Thank you. I need to put that down as one or the other. It's a tax of a penny on five dollars. Are you for it, or against it?",
+      "replies": [
+        {
+          "text": "For it. It's a penny. I'll pay the penny. Please pass this.",
+          "next": "d1"
+        },
+        {
+          "text": "For it. I ride that bus, too. Please pass this.",
+          "next": "d1"
+        },
+        {
+          "text": "I'm only reading. I don't know about the tax.",
+          "next": "d3"
+        },
+        {
+          "text": "Against it. There's got to be some other way to pay for it.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "You hadn't known you were going to say \"please.\" It's quiet for about a second. Then somebody up in the back starts to clap, and then it's that whole side of the room, and a man you don't know is pounding on the back of a chair.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "pres",
+      "text": "Folks. Folks. We don't do that in here.",
+      "replies": [
+        {
+          "text": "(Sit down.)",
+          "next": "e1"
+        },
+        {
+          "text": "One more thing.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "You haven't got one more thing. You just weren't ready to go sit down. You say, \"Thank you,\" and somebody claps for that, too.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "bea",
+      "text": "You said \"please\"! I didn't have \"please\"! I should have put \"please.\"",
+      "end": "Bea keeps the card. The woman behind you, the one who sits in the lobby, drives you both home.",
+      "records": [
+        "You spoke for a tax in public, on the record, before you ran",
+        "You asked the council to pass the bus tax, and they clapped for you",
+        "Bea Soto thinks you ought to do that more often"
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "pres",
+      "text": "Then I'll put down \"reading.\"",
+      "replies": [
+        {
+          "text": "That's fine.",
+          "next": "e2"
+        },
+        {
+          "text": "No. Put me down as for it. Please pass this.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "bea",
+      "text": "You did it nice. You read it just like I'd have read it.",
+      "end": "You ride home with her on the last bus. She reads the card again on the way, to herself.",
+      "records": [
+        "You read Bea Soto's card to the council, and you didn't take a side"
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "\"What?\" somebody says. You can hear Bea breathe in.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "pres",
+      "text": "Against. All right. Thank you. That's the shortest one we've had.",
+      "next": "e3"
+    },
+    {
+      "id": "e3",
+      "who": "bea",
+      "text": "You could've told me that on the bus.",
+      "end": "She sits up front on the way home, across from the driver. You're four rows back.",
+      "records": [
+        "You read Bea Soto's card to the council, and then you spoke against the bus tax"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "The man who sells tires is against it. He goes on for all three minutes, and part of somebody else's.",
+      "end": "On the way home, with nobody on the bus but the two of you, Bea stands up in the aisle and reads you the whole card.",
+      "records": ["You stayed in your seat when Bea Soto couldn't get up"]
+    }
+  ]
+}

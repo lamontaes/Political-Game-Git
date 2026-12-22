@@ -47,7 +47,8 @@
     "How far behind you are, and what's left, come from the count",
     "The people in the room are the ones who really worked for you",
     "How many letters went out is the campaign's own count",
-    "The opponent's name, and 'she' and 'her' for them, come from that person's record"
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "What your opponent said about you comes from the race"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B34 and B35.",

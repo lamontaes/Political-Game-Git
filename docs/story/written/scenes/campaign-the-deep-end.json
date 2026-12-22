@@ -1,0 +1,310 @@
+{
+  "id": "campaign-the-deep-end",
+  "title": "Adults on the grass",
+  "stage": "campaign",
+  "tone": "comic",
+  "pattern": "Where it starts: you promise a thing that costs money",
+  "place": "A town swimming pool with no water in it",
+  "people": [
+    {
+      "id": "junie",
+      "role": "a girl who's running swimming lessons in an empty pool",
+      "example": "Junie Paz",
+      "age": 10,
+      "knows_you": "Not at all",
+      "wants": "Water",
+      "knows": "Every one of these kids, and none of them can swim",
+      "has_wrong": "Thinks a mayor just says so",
+      "label": "The girl with the whistle"
+    },
+    {
+      "id": "dutch",
+      "role": "a man who works for the town's parks",
+      "example": "Vern Stokes",
+      "age": 61,
+      "knows_you": "Not at all",
+      "wants": "Not to have to run them off",
+      "knows": "There's money for it, on paper",
+      "has_wrong": "Thinks the money's still there",
+      "label": "The man in the green shirt"
+    },
+    {
+      "id": "boy",
+      "offstage": true,
+      "role": "her brother",
+      "example": "Bo Paz",
+      "age": 6,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're running for mayor",
+    "The town's pool is closed, and there's a line in the budget to fix it"
+  ],
+  "fills": [
+    "The thing you promise is something real in town that's shut or broken and has money set aside; in the lines it's the pool",
+    "Whether the money's still there comes from the town's books, and nobody in this scene knows",
+    "How long it's been closed comes from the record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC012, a classroom. Shape taken: somebody in charge of a group, who keeps stopping what she's saying to deal with them."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There hasn't been any water in the pool for two summers. There are nine kids in it anyhow, down in the deep end, on their stomachs on the cement. They're kicking. A girl with a whistle sits up in the lifeguard's chair, and she blows it at you.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "junie",
+      "text": "Adults on the grass!",
+      "replies": [
+        {
+          "text": "(Get on the grass.)",
+          "next": "a3"
+        },
+        {
+          "text": "What are they doing?",
+          "next": "a4"
+        },
+        {
+          "text": "How'd you all get in there?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "junie",
+      "text": "Thank you. It's for safety.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "junie",
+      "text": "Laps.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "junie",
+      "text": "There's a hole. Vern knows about it. Vern made it bigger so nobody'd get scratched.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "There's a man in a green parks shirt over there in the shade, with a weed cutter lying across his knees. He lifts one hand to you.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "dutch",
+      "text": "I'm supposed to run them off. I'm going to, too, as soon as I get up.",
+      "replies": [
+        {
+          "text": "What's wrong with it? The pool.",
+          "next": "b3"
+        },
+        {
+          "text": "Why's it closed?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "dutch",
+      "text": "It's a pump, and there's a crack. That's all it is. It isn't anything. They put it in the budget last year, it's got its own line, I've seen it. Nobody's ever told anybody to go do it.",
+      "replies": [
+        {
+          "text": "There's money for it?",
+          "next": "b4"
+        },
+        {
+          "text": "So why doesn't somebody do it?",
+          "next": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "dutch",
+      "text": "There's a number there. I can't tell you the number. But it's a number.",
+      "next": "c1"
+    },
+    {
+      "id": "b5",
+      "who": "dutch",
+      "text": "I've got a boss, and he's got a boss.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "junie",
+      "text": "Bo! You're drowning! You have to breathe on the side!",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "A small boy near the drain turns his face to the side, and breathes, and puts it back down.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "junie",
+      "text": "That's my brother. He can't swim. None of the little ones can, there's no place to do it. I can, because I got the last summer. So I'm showing them how, but it's not the same on cement. What do you want?",
+      "replies": [
+        {
+          "text": "I'm running for mayor.",
+          "next": "c4"
+        },
+        {
+          "text": "I just came to see the pool.",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "dutch",
+      "text": "That's one of them that's running for mayor. I've seen the signs.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "junie",
+      "text": "Of here? Do you get to say if there's water?",
+      "replies": [
+        {
+          "text": "Yes. If I win, I'll open it.",
+          "next": "y1"
+        },
+        {
+          "text": "I'd have to find out about the money first.",
+          "next": "m1"
+        },
+        {
+          "text": "It wouldn't be the first thing I did.",
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "junie",
+      "text": "With water?",
+      "replies": [
+        {
+          "text": "With water.",
+          "next": "y2"
+        },
+        {
+          "text": "Next summer. With water.",
+          "next": "y2"
+        },
+        {
+          "text": "I'd better find out about the money first.",
+          "next": "m1"
+        }
+      ]
+    },
+    {
+      "id": "y2",
+      "who": "narrator",
+      "text": "She blows the whistle so hard that all nine of them stand up. One of them had been asleep.",
+      "next": "y3"
+    },
+    {
+      "id": "y3",
+      "who": "junie",
+      "text": "Everybody! We're getting water!",
+      "replies": [
+        {
+          "text": "(Wave.)",
+          "next": "e1"
+        },
+        {
+          "text": "If I win. Tell your mothers to vote.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dutch",
+      "text": "Well. Now you've done it. I guess I could look at that pump.",
+      "end": "There are two mothers out on their steps by the time you get to the corner. They want to know if it's so, and you tell them it is.",
+      "records": [
+        "You promised something that costs money",
+        "You promised Junie Paz you'd open the pool"
+      ]
+    },
+    {
+      "id": "m1",
+      "who": "junie",
+      "text": "My mom says that about a dog.",
+      "replies": [
+        {
+          "text": "I mean it. I'll go and look it up.",
+          "next": "e2"
+        },
+        {
+          "text": "What did she say after she found out?",
+          "next": "m2"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "who": "junie",
+      "text": "She's still finding out.",
+      "next": "e2"
+    },
+    {
+      "id": "e2",
+      "who": "dutch",
+      "text": "If you find out who's supposed to tell me, have them tell me.",
+      "end": "She blows the whistle twice, and they all lie down again.",
+      "records": [
+        "You told Junie Paz you'd find out about the money for the pool"
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "junie",
+      "text": "What's the first thing?",
+      "replies": [
+        {
+          "text": "The roads.",
+          "next": "e3"
+        },
+        {
+          "text": "The buses.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "junie",
+      "text": "We don't drive.",
+      "end": "The man in the green shirt gets up, finally, and starts the weed cutter. \"All right, guys,\" he says. \"That's swimming.\"",
+      "records": ["You told Junie Paz the pool wasn't first"]
+    },
+    {
+      "id": "e4",
+      "who": "junie",
+      "text": "Where would we go on it?",
+      "end": "The man in the green shirt gets up, finally, and starts the weed cutter. \"All right, guys,\" he says. \"That's swimming.\"",
+      "records": ["You told Junie Paz the pool wasn't first"]
+    }
+  ]
+}

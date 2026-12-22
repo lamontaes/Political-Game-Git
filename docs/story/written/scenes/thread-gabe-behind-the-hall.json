@@ -124,13 +124,13 @@
     {
       "id": "c2",
       "who": "burt",
-      "text": "Is this the way in? Burt Hanley. There's a fella out front who wants me to sign something.",
+      "text": "Is this the way in? There's a fella out front who wants me to sign something.",
       "next": "c3"
     },
     {
       "id": "c3",
       "who": "gabe",
-      "text": "That's him. That's the guy on Alder.",
+      "text": "That's him. That's Mr. Hanley, on Alder.",
       "replies": [
         {
           "text": "You came all the way down here?",

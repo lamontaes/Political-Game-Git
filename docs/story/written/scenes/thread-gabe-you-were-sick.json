@@ -232,11 +232,12 @@
       "replies": [
         {
           "text": "No.",
-          "next": "e2"
+          "next": "e4"
         },
         {
           "text": "I'm going to pick up my own phone.",
-          "next": "e2"
+          "next": "e2",
+          "records": ["You told Gabe Linden you'd pick up your own phone"]
         }
       ]
     },
@@ -267,7 +268,18 @@
       "who": "gabe",
       "text": "You hate the phone.",
       "end": "It's ringing when the two of you get in the next morning. He's looking at it, and he's looking at you.",
-      "records": ["You told Gabe Linden you'd pick up your own phone"]
+      "records": [
+        "Gabe Linden still works for you, and you don't always know what he's told people"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "gabe",
+      "text": "Then I don't know what we're talking about.",
+      "end": "You don't, either. You each take one end of a table, and carry it over to the wall.",
+      "records": [
+        "Gabe Linden still works for you, and you don't always know what he's told people"
+      ]
     },
     {
       "id": "e3",

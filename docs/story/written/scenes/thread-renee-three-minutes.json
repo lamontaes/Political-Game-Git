@@ -50,8 +50,14 @@
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting. Shape taken: a person at a microphone who starts formal and forgets to be."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "You're up behind the long table with the rest of the council. It's the part where anybody in town can come up and talk for three minutes. The clerk has the list, and the clock.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "clerk",

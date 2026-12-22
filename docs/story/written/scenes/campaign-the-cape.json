@@ -1,0 +1,433 @@
+{
+  "id": "campaign-the-cape",
+  "title": "Who did this to you?",
+  "stage": "campaign",
+  "tone": "warm",
+  "pattern": "Where it starts: an easy yes to a nice man",
+  "place": "A barbershop, on a slow afternoon",
+  "people": [
+    {
+      "id": "man",
+      "role": "a barber with a shop on the street they're going to dig up",
+      "example": "Andre Whitaker",
+      "age": 34,
+      "knows_you": "You came in with a flyer five minutes ago",
+      "wants": "Somebody on that council to say the street stays open",
+      "knows": "His own books, to the dollar",
+      "has_wrong": "Nothing. He doesn't know why they'd close it, and he says so",
+      "label": "The barber"
+    },
+    {
+      "id": "reggie",
+      "role": "an old man waiting for a haircut",
+      "example": "Reggie Tate",
+      "age": 81,
+      "knows_you": "Not at all",
+      "wants": "His turn",
+      "knows": "Everything that gets said in there",
+      "has_wrong": "",
+      "label": "The man by the window"
+    }
+  ],
+  "needs": [
+    "You're running for the council",
+    "A street in town is going to be dug up, and there's talk of closing it while they do"
+  ],
+  "fills": [
+    "The street, the shops on it and what's planned come from the town's record; in the lines it's Grand Avenue and the pipes",
+    "What he owes, and how long he can go with nobody coming in, come from his books",
+    "What a haircut costs is his price",
+    "If your hair doesn't get cut, he's fixing somebody else's and you're in the next chair"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC031 and SBC016. Shape taken: a person who talks easily about anything until he gets to the thing he wants, and then takes a long way around to it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You only came in to leave a flyer. The barber took it, and stuck it in the corner of his mirror, next to a school picture of a boy. Then he took a look at the back of your head and told you to sit down. Now you've got a cape on up to the chin.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "man",
+      "text": "Who did this to you?",
+      "replies": [
+        {
+          "text": "I did it. In the bathroom.",
+          "next": "a3"
+        },
+        {
+          "text": "A place out by the highway.",
+          "next": "a4"
+        },
+        {
+          "text": "Is it bad?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "man",
+      "text": "I'm not going to say anything. I'm going to fix it, and we won't talk about it. I'm Andre. Whitaker, like on the window. That's Reggie. He's next, but he's asleep.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "man",
+      "text": "I know who that was. He does everybody the same, he does it by the clock. I'm Andre. Whitaker, like on the window. That's Reggie. He's next, but he's asleep.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "reggie",
+      "text": "I'm not asleep.",
+      "replies": [
+        {
+          "text": "I'm sorry, did I take your turn?",
+          "next": "a6"
+        },
+        {
+          "text": "Hi, Reggie.",
+          "next": "a7"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "who": "reggie",
+      "text": "Where am I going?",
+      "next": "b1"
+    },
+    {
+      "id": "a7",
+      "who": "reggie",
+      "text": "Hello. Don't let him take too much off the top. He gets to talking.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "So you're running for the council. I'll be honest with you, I couldn't name you one person who's on it. I cut hair, I go home. But I got this in the mail. Hang on. I want you to see this.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "He holds a map down in front of you, at the end of his arm. It's this street, with a thick gray line down the middle of it. There isn't anything written on it to say what the gray is.",
+      "replies": [
+        {
+          "text": "What's the gray?",
+          "next": "c1"
+        },
+        {
+          "text": "Is this you, right here?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "man",
+      "text": "That's what I said! I called down there. It's pipes. They're going to dig up all of Grand Avenue and put in new pipes, and some of them want to close the whole thing while they do it.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "man",
+      "text": "That's me. I'm under the gray. It's pipes. They're digging up all of Grand Avenue to put in new ones, and some of them want to close the whole thing while they do it.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "man",
+      "text": "I don't know if they've decided. I asked the lady how long, and she said, \"Oh, most of the summer.\" I said, \"Which part would I get?\"",
+      "replies": [
+        {
+          "text": "They must have a reason for closing it.",
+          "next": "d1"
+        },
+        {
+          "text": "What would that do to you?",
+          "next": "d2"
+        },
+        {
+          "text": "What about everybody else on the block?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "man",
+      "text": "Sure they do. It's quicker. If I was the one digging, I'd want it closed, too. I'm not mad at anybody. I'm just sitting here with a map.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "reggie",
+      "text": "I'd have to come around by the bank. I've got a hip.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "man",
+      "text": "There's eight of us. The shoe man, and the lady with the cakes, and them. They all got the map. They come in here and ask me about it, like I'd know, because I've got the chair that goes up.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "man",
+      "text": "Put your chin down for me. I'm going to show you something. My wife hasn't seen this.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "He reaches around you and lays a green account book open on your lap, on top of the cape. It's all in pencil, very neat. He goes back to work on your neck while you look at it.",
+      "replies": [
+        {
+          "text": "(Read it.)",
+          "next": "f3"
+        },
+        {
+          "text": "You don't have to show me this.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "He's doing all right. He isn't getting rich. There's rent every month, and a payment on two chairs. There's a little left at the bottom, most weeks, and where it's a good week he's put a star.",
+      "next": "f5"
+    },
+    {
+      "id": "f4",
+      "who": "man",
+      "text": "I know I don't. But I could tell you, \"Oh, it'd be bad,\" and everybody tells you that. That's how bad. It's the number on the bottom.",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "man",
+      "text": "If nobody can get to that door, I've got about four weeks. Then it's the chairs. I shouldn't have gotten the second one, but my cousin was giving it up, and I thought, I'll put a man in it by the fall.",
+      "replies": [
+        {
+          "text": "It's a nice chair.",
+          "next": "f6"
+        },
+        {
+          "text": "Four weeks isn't very long.",
+          "next": "f6"
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "who": "reggie",
+      "text": "Ask. You said if one of them ever came in here, you'd ask.",
+      "next": "f7"
+    },
+    {
+      "id": "f7",
+      "who": "man",
+      "text": "I'm getting to it. So, say you win. And it comes up, and you're sitting there. Would you keep it open?",
+      "replies": [
+        {
+          "text": "Yes. I'll vote to keep Grand Avenue open.",
+          "next": "y1"
+        },
+        {
+          "text": "No. If they can get it done faster, I'd close it.",
+          "next": "n1"
+        },
+        {
+          "text": "I'd have to read up on it first.",
+          "next": "m1"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "narrator",
+      "text": "The clippers go off. He comes around to the front of the chair, so he can see you.",
+      "next": "y2"
+    },
+    {
+      "id": "y2",
+      "who": "man",
+      "text": "Yeah? Just like that?",
+      "replies": [
+        {
+          "text": "Just like that. You've got a shop to run.",
+          "next": "y3"
+        },
+        {
+          "text": "You showed me the book, Andre. You've got my vote.",
+          "next": "y3"
+        },
+        {
+          "text": "I've got to win first. But yes.",
+          "next": "y3"
+        },
+        {
+          "text": "No, wait. I ought to read up on it.",
+          "next": "m1"
+        }
+      ]
+    },
+    {
+      "id": "y3",
+      "who": "man",
+      "text": "Reggie, did you hear that?",
+      "next": "y4"
+    },
+    {
+      "id": "y4",
+      "who": "reggie",
+      "text": "I'm sitting right here.",
+      "next": "y5"
+    },
+    {
+      "id": "y5",
+      "who": "man",
+      "text": "I'm going to tell everybody. You mind if I tell everybody? The whole block comes through this chair, sooner or later. I'll tell them, \"I had the cape on them, and I asked, and they said yes.\"",
+      "replies": [
+        {
+          "text": "Tell them.",
+          "next": "e1"
+        },
+        {
+          "text": "Tell them to come out and vote, too.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "man",
+      "text": "Look at that. Look at you! You look like you've got a job.",
+      "end": "He won't let you pay. You try twice. Reggie's in the chair before you've got your coat on.",
+      "records": [
+        "You promised somebody, by name, how you'd vote",
+        "You told Andre Whitaker you'd vote to keep Grand Avenue open"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "reggie",
+      "text": "I haven't been since my wife passed. She did the driving.",
+      "end": "\"I'll drive you,\" Andre tells him. He won't let you pay for the haircut.",
+      "records": [
+        "You promised somebody, by name, how you'd vote",
+        "You told Andre Whitaker you'd vote to keep Grand Avenue open"
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "narrator",
+      "text": "The clippers don't stop. He does behind one ear, and he comes around and does behind the other.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "who": "man",
+      "text": "Huh. Okay. You didn't have to think about that very long.",
+      "replies": [
+        {
+          "text": "It'd be over with. You'd have your street back.",
+          "next": "n3"
+        },
+        {
+          "text": "You asked me straight out.",
+          "next": "n4"
+        },
+        {
+          "text": "If they close it, they ought to pay your rent. I'd ask for that.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "who": "man",
+      "text": "The street would be back. I don't know about me.",
+      "next": "n5"
+    },
+    {
+      "id": "n4",
+      "who": "man",
+      "text": "I did. I did ask you.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "who": "reggie",
+      "text": "That's more than we got from the other fella. He said it was a very interesting map.",
+      "replies": [
+        {
+          "text": "What do I owe you?",
+          "next": "e4"
+        },
+        {
+          "text": "I'd want them to do something for the shops. I'd ask for the rent.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "man",
+      "text": "Would they do that? Nobody said anything about that.",
+      "end": "He turns the map over and writes \"rent\" on the back of it, with a question mark. You pay for the haircut.",
+      "records": [
+        "You told Andre Whitaker you'd close Grand Avenue",
+        "You told Andre Whitaker you'd ask for rent money for the shops"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "man",
+      "text": "It's fourteen.",
+      "end": "You give him a twenty, and he counts you back the six. When you go by the window he's still got your flyer in the mirror.",
+      "records": ["You told Andre Whitaker you'd close Grand Avenue"]
+    },
+    {
+      "id": "m1",
+      "who": "man",
+      "text": "Read up on it. Yeah. No, that's fair. You want to take the map?",
+      "replies": [
+        {
+          "text": "I'll come back and tell you what I find out.",
+          "next": "e5"
+        },
+        {
+          "text": "(Take the map.)",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "reggie",
+      "text": "When?",
+      "end": "You tell him two weeks. Andre writes it on the calendar, over the sink.",
+      "records": [
+        "You told Andre Whitaker you'd come back with an answer about Grand Avenue"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "man",
+      "text": "There's nothing on it. I'll save you the trouble.",
+      "end": "It's a good haircut. You pay for it.",
+      "records": [
+        "You didn't tell Andre Whitaker which way you'd vote on Grand Avenue"
+      ]
+    }
+  ]
+}

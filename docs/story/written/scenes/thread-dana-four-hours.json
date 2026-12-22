@@ -283,10 +283,6 @@
       "swaps": [
         {
           "when": "chose:c2",
-          "text": "There's nothing to it. You'd get a lot of mail."
-        },
-        {
-          "when": "chose:c2",
           "text": "There's nothing to it. It's just geese."
         }
       ]

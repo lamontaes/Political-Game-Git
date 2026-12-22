@@ -23,12 +23,13 @@ He wants his street kept open. By the end he'd park his own truck across it, or 
 
 | Order | Scene                                                              | Opened by                                                                                      | Which comes from      |
 | ----- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | --------------------- |
-| 1     | You said yes in April (`first-days-you-said-yes`)                  |                                                                                                |                       |
-| 2     | Hold still (`thread-andre-hold-still`)                             | You didn't give Andre Whitaker the yes you'd promised him                                      | You said yes in April |
-| 3     | Get the other end (`thread-andre-the-chair`)                       | You didn't give Andre Whitaker the yes you'd promised him                                      | You said yes in April |
-| 4     | A question from the class (`thread-andre-question-from-the-floor`) | You told Andre Whitaker you were with him, and ten minutes later you voted to close his street | You said yes in April |
-| 5     | He's doing me a favor (`thread-andre-room-four-twelve`)            | You kept your word to Andre Whitaker on Grand Avenue                                           | You said yes in April |
-| 6     | Forty-four in a twenty-five (`thread-andre-the-clicker`)           | You went to see Terrence Boone in the hospital                                                 | He's doing me a favor |
+| 1     | Who did this to you? (`campaign-the-cape`)                         |                                                                                                |                       |
+| 2     | You said yes in April (`first-days-you-said-yes`)                  | You promised somebody, by name, how you'd vote                                                 | Who did this to you?  |
+| 3     | Hold still (`thread-andre-hold-still`)                             | You didn't give Andre Whitaker the yes you'd promised him                                      | You said yes in April |
+| 4     | Get the other end (`thread-andre-the-chair`)                       | You didn't give Andre Whitaker the yes you'd promised him                                      | You said yes in April |
+| 5     | A question from the class (`thread-andre-question-from-the-floor`) | You told Andre Whitaker you were with him, and ten minutes later you voted to close his street | You said yes in April |
+| 6     | He's doing me a favor (`thread-andre-room-four-twelve`)            | You kept your word to Andre Whitaker on Grand Avenue                                           | You said yes in April |
+| 7     | Forty-four in a twenty-five (`thread-andre-the-clicker`)           | You went to see Terrence Boone in the hospital                                                 | He's doing me a favor |
 
 ## Danny Ruiz and Rosa Delgado
 
@@ -49,11 +50,13 @@ She wants to get it right and not be yelled at. Then she wants to be let off for
 
 | Order | Scene                                                          | Opened by                                                     | Which comes from             |
 | ----- | -------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------- |
-| 1     | Page four (`campaign-page-four`)                               | You lied at the debate about the bus tax                      | Ninety seconds               |
-| 2     | I left something out (`thread-simone-press-box`)               | Simone Achebe knows why, and she didn't print it              | Page four                    |
-| 3     | Is that a yes or a no? (`thread-simone-hello-and-goodbye`)     | You lied to the paper about it, too, and they had the tape    | Page four                    |
-| 4     | I've got some questions, too (`thread-simone-the-other-chair`) | Simone Achebe caught you in a lie, and printed it             | Page four                    |
-| 5     | We found out Monday (`thread-simone-monday`)                   | Simone Achebe works for you, and she's told you she won't lie | I've got some questions, too |
+| 1     | For it or against it (`on-ramp-beas-card`)                     |                                                               |                              |
+| 2     | Ninety seconds (`campaign-ninety-seconds`)                     | You spoke for a tax in public, on the record, before you ran  | For it or against it         |
+| 3     | Page four (`campaign-page-four`)                               | You lied at the debate about the bus tax                      | Ninety seconds               |
+| 4     | I left something out (`thread-simone-press-box`)               | Simone Achebe knows why, and she didn't print it              | Page four                    |
+| 5     | Is that a yes or a no? (`thread-simone-hello-and-goodbye`)     | You lied to the paper about it, too, and they had the tape    | Page four                    |
+| 6     | I've got some questions, too (`thread-simone-the-other-chair`) | Simone Achebe caught you in a lie, and printed it             | Page four                    |
+| 7     | We found out Monday (`thread-simone-monday`)                   | Simone Achebe works for you, and she's told you she won't lie | I've got some questions, too |
 
 ## Your best friend and the key
 
@@ -84,13 +87,14 @@ Rick wants to be where the thing is broken, and not to be somebody's brother. Hi
 
 You were right about the water, and he lost his job. At first he wants you to say it was wrong. By the end he wants your seat, and he asks you how it's done.
 
-| Order | Scene                                                              | Opened by                                                               | Which comes from           |
-| ----- | ------------------------------------------------------------------ | ----------------------------------------------------------------------- | -------------------------- |
-| 1     | The door with the stroller (`campaign-the-door-with-the-stroller`) |                                                                         |                            |
-| 2     | The big house (`thread-kyle-since-may`)                            | Kyle Brannigan knows where the owners of the plant live, because of you | The door with the stroller |
-| 3     | You've had yours (`thread-kyle-the-gate`)                          | Kyle Brannigan hasn't decided about you                                 | The door with the stroller |
-| 4     | Don't write my name on it (`thread-kyle-jenna`)                    | You've been to Kyle Brannigan's door                                    | The door with the stroller |
-| 5     | Box nine (`thread-kyle-box-nine`)                                  | You've been to Kyle Brannigan's door                                    | The door with the stroller |
+| Order | Scene                                                              | Opened by                                                                                   | Which comes from           |
+| ----- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | -------------------------- |
+| 1     | Let it sit (`on-ramp-the-jar`)                                     |                                                                                             |                            |
+| 2     | The door with the stroller (`campaign-the-door-with-the-stroller`) | You spoke in public for closing or limiting a plant, or for a rule it blamed when it closed | Let it sit                 |
+| 3     | The big house (`thread-kyle-since-may`)                            | Kyle Brannigan knows where the owners of the plant live, because of you                     | The door with the stroller |
+| 4     | You've had yours (`thread-kyle-the-gate`)                          | Kyle Brannigan hasn't decided about you                                                     | The door with the stroller |
+| 5     | Don't write my name on it (`thread-kyle-jenna`)                    | You've been to Kyle Brannigan's door                                                        | The door with the stroller |
+| 6     | Box nine (`thread-kyle-box-nine`)                                  | You've been to Kyle Brannigan's door                                                        | The door with the stroller |
 
 ## Dana Whitlock, who beat you
 
@@ -114,4 +118,13 @@ A short one. He never wanted it as much as you did, and he's better at some of i
 | 2     | Whose quarter is it? (`thread-lyle-heads`) | You and Lyle Fenster watched the recount together        | You go first         |
 | 3     | Third base (`thread-lyle-the-shirts`)      | You and Lyle Fenster settled it with his wedding quarter | Whose quarter is it? |
 
-Records written by all scenes: 500. Records a later scene uses: 63.
+## The pool
+
+A girl teaches swimming on dry cement, and you tell her there'll be water. The money for it is already gone, and nobody knows it yet.
+
+| Order | Scene                                                            | Opened by                               | Which comes from    |
+| ----- | ---------------------------------------------------------------- | --------------------------------------- | ------------------- |
+| 1     | Adults on the grass (`campaign-the-deep-end`)                    |                                         |                     |
+| 2     | The people who were here (`first-days-the-people-who-were-here`) | You promised something that costs money | Adults on the grass |
+
+Records written by all scenes: 522. Records a later scene uses: 70.

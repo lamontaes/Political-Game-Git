@@ -1,0 +1,295 @@
+{
+  "id": "on-ramp-the-jar",
+  "title": "Let it sit",
+  "stage": "on-ramp",
+  "tone": "serious",
+  "pattern": "Where it starts: you say something true in a room, and somebody in it pays for it",
+  "place": "A school cafeteria, at a hearing about the plant",
+  "people": [
+    {
+      "id": "winnie",
+      "role": "your neighbor, who did this last year",
+      "example": "Winnie Tate",
+      "age": 54,
+      "knows_you": "Lives next door",
+      "wants": "Somebody they'll listen to this time",
+      "knows": "What the state said to her last year, which was nothing",
+      "has_wrong": "Thinks it's all one side against the other"
+    },
+    {
+      "id": "state",
+      "role": "the man the state sent",
+      "example": "Mr. Dale Purvis",
+      "age": 46,
+      "knows_you": "Not at all",
+      "wants": "To know what you're asking him for",
+      "knows": "What he can write down and what he can't",
+      "has_wrong": "",
+      "label": "The man from the state"
+    },
+    {
+      "id": "kyle",
+      "role": "a young man who works at the plant",
+      "example": "Kyle Brannigan",
+      "age": 28,
+      "knows_you": "Not at all",
+      "wants": "To hear what you'll say",
+      "knows": "He's got the same water",
+      "has_wrong": "",
+      "label": "The young man in the second row"
+    },
+    {
+      "id": "loud",
+      "role": "a man who works at the plant",
+      "example": "Dutch Moeller",
+      "age": 55,
+      "knows_you": "Not at all",
+      "wants": "To go home",
+      "knows": "",
+      "has_wrong": "",
+      "label": "A man in a plant jacket"
+    }
+  ],
+  "needs": [
+    "You haven't run for anything",
+    "A plant near you is fouling the water, and the state's asking people about it"
+  ],
+  "fills": [
+    "The plant, what it makes and what comes out of it are on record",
+    "What the state can order comes from the law",
+    "Whether the plant closes, and when, comes from its owners and the state, not from this scene"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting where one person at a time talks to an official.",
+    "Former workers at the Ford plant in Hazelwood, Missouri (St. Louis Beacon, July 2008), for who the men in the jackets are."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're next in line. The state's sent a man to the school cafeteria to hear what people have to say about the plant, and you've got a jar in a paper bag. Winnie Tate, from next door, has come up in the line with you.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "winnie",
+      "text": "Quit moving it around. You want to let it sit. It's better when it's been sitting, because then all of it goes down to the bottom, and they can see it.",
+      "replies": [
+        {
+          "text": "Do you want to do this? You filled it.",
+          "next": "a3"
+        },
+        {
+          "text": "What if they don't care?",
+          "next": "a4"
+        },
+        {
+          "text": "(Hold it still.)",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "winnie",
+      "text": "I did it last year. I cried, and I said a word. They need somebody they haven't seen before.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "winnie",
+      "text": "Last year they had two fellas, and one of them was drawing a boat.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "state",
+      "text": "Next, please. It's three minutes. There's a clock, but I'm not going to be a stickler about it.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You go up. It's the first time you've seen who's here. One side's all families. The other side came straight from work, and they've got the jackets on, with the name of the plant across the back. There's a young one in the second row, with a lunch box between his boots.",
+      "replies": [
+        {
+          "text": "(Take the jar out of the bag.)",
+          "next": "c1"
+        },
+        {
+          "text": "I don't want to make anybody mad.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "loud",
+      "text": "Then sit down!",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "You hold it up, and you turn it to the light. The top's the color of tea. There's about an inch of something else on the bottom. It came out of your kitchen faucet this morning.",
+      "replies": [
+        {
+          "text": "You all know the smell.",
+          "next": "c2"
+        },
+        {
+          "text": "That's from my kitchen.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "loud",
+      "text": "It's always smelled like that!",
+      "replies": [
+        {
+          "text": "The smell isn't the worst of it.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "Nobody has anything to say to that. The young one's leaning forward with his elbows on his knees. He isn't looking at you. He's looking at the inch on the bottom.",
+      "replies": [
+        {
+          "text": "I drink this. I don't know what else I'd drink.",
+          "next": "c4"
+        },
+        {
+          "text": "There's a baby two doors down from me, and this is what's in the bottle.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "state",
+      "text": "I hear you. I've got a box here for what you'd like us to do. What do I put in the box?",
+      "replies": [
+        {
+          "text": "Close it. Close it down until it's cleaned up.",
+          "next": "d1"
+        },
+        {
+          "text": "Make them stop dumping it. They can stay open, but make them stop.",
+          "next": "d2"
+        },
+        {
+          "text": "Test it. Somebody tell me what I'm drinking.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "You don't get to the end of the sentence. Everybody's clapping. Winnie's up on the bench, and there are kids banging on the tables with both hands.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "It's the word \"stop\" that does it. You don't get much past that. Everybody's clapping. Winnie's up on the bench, and there are kids banging on the tables with both hands.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "It keeps going. From up there it looks like the whole room. Then you see that the jackets aren't. The young one has picked up his lunch box, and he's holding it on his lap.",
+      "replies": [
+        {
+          "text": "(Wait for them to finish.)",
+          "next": "d4"
+        },
+        {
+          "text": "I know some of you work there. I don't want anybody to lose a job.",
+          "next": "d5",
+          "records": [
+            "You said at the hearing that you didn't want anybody to lose a job"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "You're still talking into the noise. A couple of people in the front might have gotten it.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "state",
+      "text": "Thank you. That's very clear. Can I keep the jar?",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "winnie",
+      "text": "You see? You've got to let it sit.",
+      "end": "He has you write your name on the lid, and the date.",
+      "records": [
+        "You spoke in public for closing or limiting a plant, or for a rule it blamed when it closed",
+        {
+          "when": "chose:d1",
+          "text": "You asked the state to close the plant until it was cleaned up"
+        },
+        {
+          "when": "chose:d2",
+          "text": "You asked the state to make the plant stop dumping"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "state",
+      "text": "That I can do. I can do that tomorrow. I'll need the jar, and somebody's name.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "kyle",
+      "text": "Would you do mine, too? I'm over on Pine. I work there, I'm on the number four press. Kyle Brannigan. But I've got the same water.",
+      "replies": [
+        {
+          "text": "It's all the same water.",
+          "next": "f3"
+        },
+        {
+          "text": "Have you got some with you?",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "kyle",
+      "text": "I figured. I never thought about it, and then you held it up.",
+      "next": "e2"
+    },
+    {
+      "id": "f4",
+      "who": "kyle",
+      "text": "No. I've got coffee. I mean, it's made out of it.",
+      "next": "e2"
+    },
+    {
+      "id": "e2",
+      "who": "winnie",
+      "text": "That's all? You had them!",
+      "end": "The man from the state writes down the two names, and gives each of you half of the same form.",
+      "records": [
+        "You asked the state to test the water by the plant",
+        "Kyle Brannigan asked to have his water tested along with yours"
+      ]
+    }
+  ]
+}
