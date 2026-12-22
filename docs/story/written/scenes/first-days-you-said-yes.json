@@ -358,7 +358,8 @@
       "text": "He looks for Miles. He straightens the boy's collar, and it was straight already. \"Let's go see it anyhow,\" he says. \"You got dressed.\"",
       "end": "They sit in the front row while you vote to close the street. Andre looks at you the whole time.",
       "records": [
-        "You broke your promise to Andre Whitaker, and told him to his face first"
+        "You broke your promise to Andre Whitaker, and told him to his face first",
+        "You didn't give Andre Whitaker the yes you'd promised him"
       ]
     },
     {
@@ -367,7 +368,8 @@
       "text": "Your hand's up before the clerk has finished reading. Nobody new ever does that. The president looks at the attorney, and the attorney shrugs.",
       "end": "You move to pay the shops their rent for as long as the street's closed. The president asks if anybody will second that, and it's a while before somebody does.",
       "records": [
-        "You asked the council to pay the shops' rent on Grand Avenue"
+        "You asked the council to pay the shops' rent on Grand Avenue",
+        "You didn't give Andre Whitaker the yes you'd promised him"
       ]
     },
     {
@@ -375,7 +377,10 @@
       "who": "narrator",
       "text": "You ask for two weeks. A councilman you've never talked to says, into the microphone, that some people need more time to read.",
       "end": "You're on the phone until midnight, asking people about rent.",
-      "records": ["You asked the council to wait on closing Grand Avenue"]
+      "records": [
+        "You asked the council to wait on closing Grand Avenue",
+        "You didn't give Andre Whitaker the yes you'd promised him"
+      ]
     },
     {
       "id": "e4",

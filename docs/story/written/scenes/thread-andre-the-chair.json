@@ -1,0 +1,294 @@
+{
+  "id": "thread-andre-the-chair",
+  "title": "Get the other end",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Andre Whitaker's street",
+  "place": "The barbershop, with nothing left in it but the chair",
+  "people": [
+    {
+      "id": "man",
+      "role": "the barber you'd made a promise to",
+      "example": "Andre Whitaker",
+      "age": 35,
+      "knows_you": "Told people to vote for you",
+      "wants": "The chair in the truck, and an answer",
+      "knows": "What time he's got to give the key back",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "Grand Avenue is open again",
+    "You didn't give Andre Whitaker the yes you'd promised him",
+    "Andre Whitaker's shop has closed"
+  ],
+  "fills": [
+    "Whether the shop closes comes from its books; if it's open, this isn't the scene",
+    "How the street came out, and how many shops are left, are the real count"
+  ],
+  "sources": [
+    "Former workers at the Ford plant in Hazelwood, Missouri (St. Louis Beacon, July 2008). Shape taken: men who list what they had, plainly, one thing after another.",
+    "Santa Barbara Corpus of Spoken American English, SBC034."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The street's smooth and black, and there's nobody parked on it. Andre's shop has paper in the window. He's in the doorway with a barber chair that he's gotten about halfway out by himself.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "man",
+      "text": "Don't stand there. Get the other end.",
+      "replies": [
+        {
+          "text": "(Get the other end.)",
+          "next": "a3"
+        },
+        {
+          "text": "Andre, I only just heard.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "It's a lot heavier than it looks. The two of you get it over the sill, and you have to stop. The footrest has you across the shins.",
+      "replies": [
+        {
+          "text": "Where's it going?",
+          "next": "b1"
+        },
+        {
+          "text": "When did you decide?",
+          "next": "b2"
+        },
+        {
+          "text": "(Get your breath.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "My cousin's basement. I've got a chair at the place out by the highway, starting Tuesday. It's theirs. You pay them for the chair, and they give you a shirt.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "man",
+      "text": "I didn't. The man who owns the building did. I was one month behind, and then the street opened, and he had somebody who'd pay more. For the nice new street.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "man",
+      "text": "Lift with your legs. Reggie told me that, he's eighty-one.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "man",
+      "text": "On three.",
+      "replies": [
+        {
+          "text": "(Lift.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "You get it to the edge of the curb. There's a ramp, two boards, and one of them's wet.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "man",
+      "text": "They did a good job. I'll say that. I walked down it last night. They did the curbs.",
+      "replies": [
+        {
+          "text": "Nobody got hurt.",
+          "next": "d1"
+        },
+        {
+          "text": "It isn't worth it, if there's nobody here.",
+          "next": "d2"
+        },
+        {
+          "text": "I should have fought harder for the rent.",
+          "next": "d3",
+          "swaps": [
+            {
+              "when": "you asked the council to pay the shops' rent on Grand Avenue",
+              "text": "The rent wasn't enough. -> d3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "man",
+      "text": "No. I think about that. I say that to my wife. \"Nobody got hurt.\" She says, \"Look around.\"",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "man",
+      "text": "Don't tell me that. You don't get to tell me it wasn't worth it. Tell me it was.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "man",
+      "text": "Yeah, you should've. But you came. Nobody else from down there's carried anything.",
+      "next": "f1",
+      "swaps": [
+        {
+          "when": "you asked the council to pay the shops' rent on Grand Avenue",
+          "text": "It was late, is what it was. It would've been fine if it came in the spring."
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "The chair starts to go. You both lean on it, with your shoulders nearly touching, and it stops.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "man",
+      "text": "I want to ask you something, and I've got you where you can't leave. If it was tomorrow, and I'm sitting on that bench in that tie. What do you do?",
+      "replies": [
+        {
+          "text": "The same thing. I'd close it.",
+          "next": "g1"
+        },
+        {
+          "text": "I'd tell you no in April.",
+          "next": "g2"
+        },
+        {
+          "text": "I'd keep it open.",
+          "next": "g3"
+        },
+        {
+          "text": "I don't know, Andre.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "man",
+      "text": "Okay.",
+      "replies": [
+        {
+          "text": "You wanted me to tell you it was worth it.",
+          "next": "h1"
+        },
+        {
+          "text": "You asked me.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "man",
+      "text": "I might not have voted for you.",
+      "replies": [
+        {
+          "text": "I know.",
+          "next": "h1"
+        },
+        {
+          "text": "But you'd have known. You could've got out of the lease.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "man",
+      "text": "Don't do that. You did that already.",
+      "replies": [
+        {
+          "text": "All right. I'd close it.",
+          "next": "h1"
+        },
+        {
+          "text": "(Push.)",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "man",
+      "text": "I'd have liked it better if you did.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "man",
+      "text": "Watch your hand. Up. Up, up, up.",
+      "replies": [
+        {
+          "text": "(Push.)",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "It goes in, and the whole truck sinks. He ties it down. He checks the knot, and he goes back and pulls the door of the shop shut, and tries the handle.",
+      "replies": [
+        {
+          "text": "Do you want me to drop off the key?",
+          "next": "e1"
+        },
+        {
+          "text": "I'd like to come out there for a haircut.",
+          "next": "e2"
+        },
+        {
+          "text": "(Shake his hand.)",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "man",
+      "text": "No. I've got to do that.",
+      "end": "He walks it over there. It takes him a while, because people keep stopping him.",
+      "records": ["You helped Andre Whitaker carry the chair out of his shop"]
+    },
+    {
+      "id": "e2",
+      "who": "man",
+      "text": "It's twenty-two dollars. It's a corporation. I can't do anything about it.",
+      "end": "You go. There's a wait, and a TV. He does a good job, and asks if you want anything on it.",
+      "records": [
+        "You helped Andre Whitaker carry the chair out of his shop",
+        "Andre Whitaker still cuts your hair"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "His hands are filthy, and so are yours. He looks at you a second longer than the handshake takes.",
+      "end": "He drives off slowly, with one arm out the window, holding on to the back of the chair.",
+      "records": ["You helped Andre Whitaker carry the chair out of his shop"]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "thread-andre-room-four-twelve",
+  "title": "He's doing me a favor",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Andre Whitaker's street",
+  "place": "A hospital room",
+  "people": [
+    {
+      "id": "terrence",
+      "role": "the man on the road crew who got hit",
+      "example": "Terrence Boone",
+      "age": 29,
+      "knows_you": "Doesn't, until Andre says it",
+      "wants": "To talk about anything else",
+      "knows": "He's lost the hand",
+      "has_wrong": "Thinks it was his own fault for having the radio on",
+      "label": "The man in the bed"
+    },
+    {
+      "id": "man",
+      "role": "the barber you'd made a promise to",
+      "example": "Andre Whitaker",
+      "age": 34,
+      "knows_you": "You kept your word to him",
+      "wants": "Somebody to say it wasn't him",
+      "knows": "He asked for the street to stay open",
+      "has_wrong": "Thinks if he keeps coming it'll come out even"
+    }
+  ],
+  "needs": [
+    "You kept your word to Andre Whitaker on Grand Avenue",
+    "A man on the road crew was hurt on Grand Avenue while it was open"
+  ],
+  "fills": [
+    "Waits until the game can hurt somebody on a road job and say which street",
+    "How he was hurt and how badly come from that record; in the lines it's his left hand"
+  ],
+  "sources": [
+    "Anita Campbell of the Virginia Department of Transportation, on being hit in a work zone (WTKR, April 2023). Shape taken: she tells it as where her body went, one place after another, and then she talks about loving the job.",
+    "Santa Barbara Corpus of Spoken American English, SBC019, for talking about something else in a room with something in it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You find the room, and when you get there, somebody's in it already. Andre's behind the bed with his clippers going. There's a sheet pinned around the man's neck, and a bandage on the end of his left arm that's shorter than it ought to be.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "terrence",
+      "text": "Come on in. He's just doing the back. I had a guy in here before with a clown nose, so you can't be any worse.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "Andre sees you. He doesn't turn off the clippers.",
+      "replies": [
+        {
+          "text": "I'm Casey Marsh. I'm on the town council.",
+          "next": "b1"
+        },
+        {
+          "text": "I can wait outside till he's done.",
+          "next": "b2"
+        },
+        {
+          "text": "Hi, Andre.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "terrence",
+      "text": "Oh, okay. Is this about the form? They said somebody was coming about a form.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "terrence",
+      "text": "No, sit. There's a chair, move the balloons.",
+      "next": "b1b"
+    },
+    {
+      "id": "b3",
+      "who": "terrence",
+      "text": "You know each other? He's been in here three times. He's doing me a favor. I didn't even know him, I just used to park my truck in front of his shop.",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "man",
+      "text": "This is the council, Terrence.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "It's a nice haircut. Andre's taking a lot of care around the ears.",
+      "replies": [
+        {
+          "text": "How are you feeling?",
+          "next": "c2"
+        },
+        {
+          "text": "What happened?",
+          "next": "c3"
+        },
+        {
+          "text": "I should tell you why I'm here.",
+          "next": "d0"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "terrence",
+      "text": "Good. I feel good. I've got this thing where I can feel my thumb. It itches. It's the best thumb I ever had.",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "terrence",
+      "text": "I don't know, it's dumb. I had my back to it. I had the radio on, there was a ball game. I went up, and I saw the sky, and then I was looking at a tire. Then I don't know what. Then I was mad about the game.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "terrence",
+      "text": "I bowl. That's what I keep thinking about, I'm left-handed, I've got a ball with my name on it. My sister says, \"So learn it with the other one.\" She's going to be a peach about this.",
+      "replies": [
+        {
+          "text": "I voted to keep that street open.",
+          "next": "d1"
+        },
+        {
+          "text": "Andre, did you tell him?",
+          "next": "d2"
+        },
+        {
+          "text": "What do they say about work?",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "terrence",
+      "text": "They say, \"Let's not think about that yet.\" So that's bad, right? When they say that? I've been on that crew for eight years. I like it. I like when you get the line down straight, and nobody's driven on it yet.",
+      "replies": [
+        {
+          "text": "I voted to keep that street open while you were on it.",
+          "next": "d1"
+        },
+        {
+          "text": "Andre, does he know who I am?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d0",
+      "who": "terrence",
+      "text": "Okay. That's what the doctor said, and then she sat down.",
+      "replies": [
+        {
+          "text": "The crew wrote us and asked us to close the street. I voted to keep it open.",
+          "next": "d1"
+        },
+        {
+          "text": "(Sit down.)",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "The clippers stop.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "terrence",
+      "text": "What do you mean, voted?",
+      "replies": [
+        {
+          "text": "There was a letter. It said somebody was going to get hurt. I had it in my pocket.",
+          "next": "f1"
+        },
+        {
+          "text": "They wanted it closed for ten weeks. I'd promised I wouldn't.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "man",
+      "text": "I didn't tell him.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "terrence",
+      "text": "Tell me what?",
+      "replies": [
+        {
+          "text": "We had a vote. The crew asked us to close the street. I kept it open.",
+          "next": "f1"
+        },
+        {
+          "text": "(Wait for Andre.)",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "man",
+      "text": "I'm the one who asked for it. The street. They were going to close it, and I went down there with my kid in a tie and I asked them not to. I had a chair I was paying on.",
+      "replies": [
+        {
+          "text": "And I'm the one who said yes.",
+          "next": "f1"
+        },
+        {
+          "text": "There was a letter that said somebody would get hurt. He didn't see it. I did.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Terrence looks at you, and then he tries to look at Andre, but Andre's in back of him. He puts his good hand up and feels his head, to see how much is done.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "terrence",
+      "text": "I signed that letter. We all did, it went around the truck. I didn't think anybody'd read it.",
+      "replies": [
+        {
+          "text": "I read it.",
+          "next": "g1"
+        },
+        {
+          "text": "I read it twice.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "terrence",
+      "text": "Huh.",
+      "replies": [
+        {
+          "text": "I'm sorry.",
+          "next": "g2"
+        },
+        {
+          "text": "If you want to yell at me, go ahead.",
+          "next": "g3"
+        },
+        {
+          "text": "I'll make sure you're paid. Whatever it takes.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "terrence",
+      "text": "Yeah. No, I know. Everybody is. The guy who hit me's sorry. He's nineteen. His mother brought the balloons.",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "terrence",
+      "text": "I'm not, I don't really yell. My sister yells. You want to be gone when she gets here.",
+      "next": "h1"
+    },
+    {
+      "id": "g4",
+      "who": "terrence",
+      "text": "I'm paid. That's the form. There's a chart, it's got a hand on it, and there's a number next to the hand.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "man",
+      "text": "You want me to stop?",
+      "replies": [
+        {
+          "text": "(Say nothing.)",
+          "next": "h2"
+        },
+        {
+          "text": "Let him finish, Terrence. It isn't on him.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "terrence",
+      "text": "You can't stop. You've only done the one side.",
+      "next": "i1"
+    },
+    {
+      "id": "h3",
+      "who": "terrence",
+      "text": "Is it on somebody? I thought it was the radio. I've been lying here for two weeks thinking it was the radio.",
+      "next": "i1"
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "Andre can't do it. He's got the clippers up, and he can't put them down on anything. He's looking at you like you might know how.",
+      "replies": [
+        {
+          "text": "(Take the clippers.)",
+          "next": "e1"
+        },
+        {
+          "text": "Give him a minute, Andre. Come outside with me.",
+          "next": "e2"
+        },
+        {
+          "text": "It wasn't the radio, Terrence.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "terrence",
+      "text": "You ever do this before?",
+      "end": "You haven't. It's bad, and you can see it from the door. He says it feels great.",
+      "records": [
+        "You went to see Terrence Boone in the hospital",
+        "You told Terrence Boone about the letter"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "Andre goes out ahead of you. \"I'd do it back,\" he says, in the hall. \"I'd close it myself. I'd park my truck across it.\" There's a nurse waiting to get by.",
+      "end": "When you go back in, Terrence has turned on the TV. The one side's still long.",
+      "records": [
+        "You went to see Terrence Boone in the hospital",
+        "Andre Whitaker says he'd close the street himself now"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "terrence",
+      "text": "I kind of liked it better when it was.",
+      "end": "His sister comes in with a milkshake. She asks who you are, and nobody will say.",
+      "records": [
+        "You went to see Terrence Boone in the hospital",
+        "You told Terrence Boone about the letter"
+      ]
+    }
+  ]
+}

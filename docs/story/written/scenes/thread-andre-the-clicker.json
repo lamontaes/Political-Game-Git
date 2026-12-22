@@ -1,0 +1,326 @@
+{
+  "id": "thread-andre-the-clicker",
+  "title": "Forty-four in a twenty-five",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Andre Whitaker's street",
+  "place": "A lawn chair, next to a street that's being dug up",
+  "people": [
+    {
+      "id": "terrence",
+      "role": "the man on the road crew who got hit",
+      "example": "Terrence Boone",
+      "age": 30,
+      "knows_you": "You came to the hospital",
+      "wants": "To be the one who says when a street gets closed",
+      "knows": "How many cars come through too fast, because he counts them",
+      "has_wrong": "Thinks nobody would hire him, so he hasn't asked"
+    },
+    {
+      "id": "flag",
+      "role": "a woman holding the stop sign",
+      "example": "Yolanda Pitts",
+      "age": 41,
+      "knows_you": "By sight",
+      "wants": "Him to go home and rest",
+      "knows": "He's here every day",
+      "has_wrong": "",
+      "label": "The woman with the sign"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "You went to see Terrence Boone in the hospital",
+    "A street in town is dug up, with cars still going by"
+  ],
+  "fills": [
+    "Waits until the game can hurt somebody on a road job and say which street",
+    "Who decides to close a street, and whether the town has such a job, comes from the town's own rules"
+  ],
+  "sources": [
+    "Anita Campbell of the Virginia Department of Transportation, on going back to the job (WTKR, April 2023). Shape taken: a person who was hurt and would rather be there than not.",
+    "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: talk that stops each time there's something to do."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a man in a lawn chair behind the orange barrels, with a cooler, and a clicker in his right hand. It's Terrence Boone. His left sleeve is folded up and pinned.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "terrence",
+      "text": "Hang on. Forty-four. That was forty-four, easy. What do they think the sign's for?",
+      "replies": [
+        {
+          "text": "How do you know how fast it was?",
+          "next": "a3"
+        },
+        {
+          "text": "Are you back at work?",
+          "next": "a4"
+        },
+        {
+          "text": "What are you doing out here?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "terrence",
+      "text": "You count it from the hydrant to the pole. I've got it down pretty good. Yolanda had a cop come and check me.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "flag",
+      "text": "He's not supposed to be here. Tell him he's not supposed to be here.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "terrence",
+      "text": "I'm sitting. It's a public street. Anybody can sit.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "He's got a school notebook open on his knee. He clicks, and writes something, and holds the page down with his elbow while he does it.",
+      "replies": [
+        {
+          "text": "Can I see?",
+          "next": "c1"
+        },
+        {
+          "text": "How long have you been doing this?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "terrence",
+      "text": "That's cars. That's cars over thirty-five. That column, that's how many times one of the guys had to jump. See, it's not all day. It's from about four till about ten of six, and it's when it rains. You could just close it then. You don't have to close the whole thing for ten weeks.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "terrence",
+      "text": "Since they let me out of the house. My sister drops me. She thinks I'm at the library.",
+      "next": "c1"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "Yolanda turns her sign around. Six cars go past, slowly, and the last one waves.",
+      "replies": [
+        {
+          "text": "Has anybody at the town seen this?",
+          "next": "d1"
+        },
+        {
+          "text": "That would've worked on Grand Avenue.",
+          "next": "d2"
+        },
+        {
+          "text": "This is better than what we've got.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "terrence",
+      "text": "No. Who would I show? You mean like, hand it to somebody?",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "terrence",
+      "text": "Yeah. I did it for Grand Avenue first. That's the front of the book. It would've been two hours a day.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "flag",
+      "text": "Ask. You told me you were going to ask.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "terrence",
+      "text": "There's nobody whose job it is. You know that? I called up. There's a guy who does the permit, and there's a guy who does the barrels, and then it goes to you people, and you all vote. Nobody goes and looks. So I thought that maybe somebody could be the one who looks.",
+      "replies": [
+        {
+          "text": "You.",
+          "next": "f1"
+        },
+        {
+          "text": "That's a new job. I'd have to get it through the council.",
+          "next": "f2"
+        },
+        {
+          "text": "The town can't pay for another person right now.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "terrence",
+      "text": "I'm not saying me. I'm saying somebody. I can't lift. I've got a paper that says what I can't do, it's two pages.",
+      "next": "f5"
+    },
+    {
+      "id": "f2",
+      "who": "terrence",
+      "text": "I know. I figured. Andre said, \"They're good people, but don't let them tell you yes on the spot.\"",
+      "next": "f5",
+      "swaps": [
+        {
+          "when": "Andre Whitaker says he'd close the street himself now",
+          "text": "I know. I figured. Andre says he'll come down and ask for it, too. He wants to bring the kid again."
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "terrence",
+      "text": "How much did I cost?",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "He isn't being smart. He really doesn't know.",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "narrator",
+      "text": "A pickup comes through with a mattress on top, and he puts his thumb on the clicker, and lets that one go.",
+      "replies": [
+        {
+          "text": "I'm not going to tell you yes. I'm going to tell you I'll bring it up, and when.",
+          "next": "g1"
+        },
+        {
+          "text": "Could you say this to eight people in a room?",
+          "next": "g2"
+        },
+        {
+          "text": "Give me the notebook. I'll show it to them.",
+          "next": "g3"
+        },
+        {
+          "text": "I owe you this. It's yours.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "terrence",
+      "text": "Okay. When?",
+      "replies": [
+        {
+          "text": "The next meeting. Before the money gets talked about.",
+          "next": "e1"
+        },
+        {
+          "text": "I've got to find out who I need first.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "terrence",
+      "text": "Would I have to stand up?",
+      "replies": [
+        {
+          "text": "You can bring the chair.",
+          "next": "e2"
+        },
+        {
+          "text": "They'll all look at your arm. I'm telling you now.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "terrence",
+      "text": "It's my only one.",
+      "next": "g3b"
+    },
+    {
+      "id": "g3b",
+      "who": "narrator",
+      "text": "He tears out the page he's working on and gives you the rest.",
+      "replies": [
+        {
+          "text": "I'll bring it back.",
+          "next": "e3"
+        },
+        {
+          "text": "Come and carry it in yourself.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "terrence",
+      "text": "No, see, I don't want it like that. I don't want to be the guy who got it because of the hand.",
+      "replies": [
+        {
+          "text": "Then come and show them the book.",
+          "next": "e2"
+        },
+        {
+          "text": "People are going to say so anyway.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "terrence",
+      "text": "I'll be here.",
+      "end": "You write it on the calendar in the front office, in ink, with his name.",
+      "records": [
+        "You told Terrence Boone when you'd bring up his job, and you didn't promise him he'd get it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "flag",
+      "text": "He's got a tie. I've seen it.",
+      "end": "You go over it with him twice, there by the barrels. He's good until he gets to his own name.",
+      "records": [
+        "Terrence Boone is coming to the council to ask for somebody to check the streets"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "terrence",
+      "text": "Don't let them write in it.",
+      "end": "You read it that night. There's a page for every day, and on some of them he's drawn the cars.",
+      "records": ["You have Terrence Boone's notebook"]
+    },
+    {
+      "id": "e4",
+      "who": "terrence",
+      "text": "Yeah. I guess I'd better be good at it.",
+      "end": "He clicks the next one. \"Thirty-nine,\" he says.",
+      "records": [
+        "You told Terrence Boone the job was his, and there isn't one yet"
+      ]
+    }
+  ]
+}

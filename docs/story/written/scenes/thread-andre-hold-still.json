@@ -1,0 +1,333 @@
+{
+  "id": "thread-andre-hold-still",
+  "title": "Hold still",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: Andre Whitaker's street",
+  "place": "The back of a laundromat, where Andre's got one chair",
+  "people": [
+    {
+      "id": "man",
+      "role": "the barber you'd made a promise to",
+      "example": "Andre Whitaker",
+      "age": 34,
+      "knows_you": "Told people to vote for you",
+      "wants": "People to see you in his chair",
+      "knows": "He's sent one chair back already",
+      "has_wrong": "",
+      "label": "The man with the razor"
+    },
+    {
+      "id": "reggie",
+      "role": "an old man who gets his hair cut at Andre's",
+      "example": "Reggie Tate",
+      "age": 81,
+      "knows_you": "Voted for you, his first time in years",
+      "wants": "To say his piece while you can't answer",
+      "knows": "Everything that gets said in there",
+      "has_wrong": "Thinks you're the mayor",
+      "label": "The man on the dryer"
+    },
+    {
+      "id": "kid",
+      "role": "a young man waiting his turn",
+      "example": "Tuck Morrow",
+      "age": 22,
+      "knows_you": "Not at all",
+      "wants": "To get out of there by noon",
+      "knows": "He's on the crew that's digging up the street",
+      "has_wrong": "",
+      "label": "The one in the boots"
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "Grand Avenue is closed while it's dug up",
+    "You didn't give Andre Whitaker the yes you'd promised him"
+  ],
+  "fills": [
+    "If the player isn't shaved, it's a hot towel and the back of the neck",
+    "Where the shops went while the street's closed comes from the town's record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC031 and SBC013. Shape taken: several people talking across somebody who isn't getting a turn."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Andre's barber chair is at the back of a laundromat now, between the soap machine and the door. You came in to see how he was doing. That was a minute ago. You're lying flat, with a hot towel over everything but your nose.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "man",
+      "text": "Don't talk. I'll nick you.",
+      "replies": [
+        {
+          "text": "(Don't talk.)",
+          "next": "a3"
+        },
+        {
+          "text": "Mmf.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "reggie",
+      "text": "Is that who I think it is? That's the mayor under there.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "man",
+      "text": "That's not the mayor, Reggie. That's the council.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "reggie",
+      "text": "Same thing. They closed the street.",
+      "replies": [
+        {
+          "text": "(Put up one finger.)",
+          "next": "b1"
+        },
+        {
+          "text": "(Lie there.)",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "Put that down. I've got the cape on you. We know what happens when I've got the cape on you.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "reggie",
+      "text": "I walk around by the bank now. It's all the way around. I've got a hip. I said to my daughter, \"I haven't voted since your mother, and I go one time, and look.\"",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "kid",
+      "text": "It's almost done, sir. We're ahead.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "It's a young man's voice. A dryer stops. Nobody puts any more money in it.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "man",
+      "text": "You're on the crew?",
+      "next": "b6"
+    },
+    {
+      "id": "b6",
+      "who": "kid",
+      "text": "I run the saw. I didn't know where else to get a haircut. I can go.",
+      "replies": [
+        {
+          "text": "(Sit up.)",
+          "next": "c1"
+        },
+        {
+          "text": "(Stay where you are.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Andre puts his hand flat on your forehead and you go back down.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "man",
+      "text": "Nobody's going anywhere. How close did that truck come?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "kid",
+      "text": "Which one? There's been three.",
+      "replies": [
+        {
+          "text": "Three?",
+          "next": "c4"
+        },
+        {
+          "text": "(Hold still.)",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "kid",
+      "text": "Before they closed it. The one had a guy's vest on the mirror. He'd only just taken it off, it was hot. He'd hung it on a cone.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "You can hear Andre working the soap up in the cup. He does it for longer than it takes.",
+      "replies": [
+        {
+          "text": "(Say nothing.)",
+          "next": "d1"
+        },
+        {
+          "text": "I'd have told you, if I'd known it was three.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "man",
+      "text": "I said don't talk.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "man",
+      "text": "I sent the other chair back. That was my cousin's chair. I had a guy lined up to rent it from me in the fall.",
+      "replies": [
+        {
+          "text": "What do you owe on this one?",
+          "next": "f1"
+        },
+        {
+          "text": "I'm sorry, Andre.",
+          "next": "f2"
+        },
+        {
+          "text": "(Hold still.)",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "man",
+      "text": "Less than I did. They let me pay it with the other one.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "man",
+      "text": "I know. You told me to my face. I tell people that. I say, \"Told me right to my face,\" and they say, \"So what?\" I haven't got an answer for them yet.",
+      "next": "g1",
+      "swaps": [
+        {
+          "when": "you asked the council to wait on closing Grand Avenue",
+          "text": "I know. I got your message. Everybody's sorry. I had the bank tell me that they were sorry."
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "reggie",
+      "text": "Look at that. That's the longest one of them's ever been quiet.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "He takes the towel off. The light's right in your eyes. There are nine or ten people in there, more than you'd thought, and all of them have been looking at the bottom of your shoes.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "man",
+      "text": "I put you up front for a reason. That window's on Cass Street. Everybody going by, they see who I've got in the chair. Half of them think I'm going to do it.",
+      "replies": [
+        {
+          "text": "What do you want me to do, Andre?",
+          "next": "h1"
+        },
+        {
+          "text": "How long do I have to sit here?",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "man",
+      "text": "The bank's got twenty spaces out back, and a chain across it. You call them. They won't pick up for me.",
+      "replies": [
+        {
+          "text": "I'll walk over there from here.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll call them.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "man",
+      "text": "Till Reggie's wash is done.",
+      "replies": [
+        {
+          "text": "All right.",
+          "next": "e3"
+        },
+        {
+          "text": "I've got a meeting.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "man",
+      "text": "You've still got soap in your ear.",
+      "end": "You go in with soap in your ear. The man at the bank says he never knew there was a chain.",
+      "records": ["You got Andre Whitaker the parking behind the bank"]
+    },
+    {
+      "id": "e2",
+      "who": "man",
+      "text": "Now. There's the phone.",
+      "end": "You stand there on the phone with the cape on, and they put you on hold. Reggie folds his towels.",
+      "records": [
+        "You asked the bank for the parking, with half of Grand Avenue listening"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "reggie",
+      "text": "I'm going to run it through twice.",
+      "end": "He does. You hear about the hip.",
+      "records": [
+        "You sat in Andre Whitaker's chair in the front window until he let you up"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "man",
+      "text": "Course you do.",
+      "end": "He takes the cape off you like he's pulling a plug. You pay him, and he counts it.",
+      "records": [
+        "Andre Whitaker cut your hair, and he won't be telling people about you anymore"
+      ]
+    }
+  ]
+}

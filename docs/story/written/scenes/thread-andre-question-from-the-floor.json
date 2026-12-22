@@ -1,0 +1,147 @@
+{
+  "id": "thread-andre-question-from-the-floor",
+  "title": "A question from the class",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Andre Whitaker's street",
+  "place": "The council chamber, with a school class in the seats",
+  "people": [
+    {
+      "id": "teacher",
+      "role": "a teacher who's brought her class",
+      "example": "Ms. Hallie Dunn",
+      "age": 27,
+      "knows_you": "Asked you to come down for this",
+      "wants": "It to go fast and nobody to throw up",
+      "knows": "They've all got one question written down",
+      "has_wrong": "Thinks he's shy",
+      "label": "The teacher"
+    },
+    {
+      "id": "boy",
+      "role": "Andre Whitaker's son",
+      "example": "Miles Whitaker",
+      "age": 9,
+      "knows_you": "You told his dad yes in front of him",
+      "wants": "To know if he heard it wrong",
+      "knows": "What you said, and what his dad said in the car",
+      "has_wrong": ""
+    },
+    {
+      "id": "andre",
+      "offstage": true,
+      "role": "the barber you'd made a promise to",
+      "example": "Andre Whitaker",
+      "age": 34,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "You told Andre Whitaker you were with him, and ten minutes later you voted to close his street"
+  ],
+  "fills": [],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC012, a classroom, for how a question gets passed around before somebody asks a real one."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "teacher",
+      "text": "Okay, one more, and then it's the bus. Miles. You've got a good one. Read what's on your card.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "There are twenty-six of them in the front rows. You've done the hammer, and who cleans the building. The boy who stands up is Andre Whitaker's. He looks at the card, and then he doesn't read it.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "boy",
+      "text": "If you say you're going to do something, and it's in the hall, does it count?",
+      "replies": [
+        {
+          "text": "Yes. It counts.",
+          "next": "b1"
+        },
+        {
+          "text": "It isn't a law, if that's what you mean.",
+          "next": "b2"
+        },
+        {
+          "text": "Your dad and I need to talk about that.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "boy",
+      "text": "Then how come you didn't?",
+      "replies": [
+        {
+          "text": "Because I was scared to tell your dad no.",
+          "next": "e1"
+        },
+        {
+          "text": "I found out something that changed my mind.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "boy",
+      "text": "I know it's not a law.",
+      "replies": [
+        {
+          "text": "It counts. I should have done it, or told him I wouldn't.",
+          "next": "e1"
+        },
+        {
+          "text": "It's complicated, Miles.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "boy",
+      "text": "He doesn't want to.",
+      "replies": [
+        {
+          "text": "Then I'll tell you. I said yes, and I didn't do it, and that was wrong.",
+          "next": "e1"
+        },
+        {
+          "text": "Okay. Well, thank you for the question.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "boy",
+      "text": "Okay.",
+      "end": "He sits down and writes it on the back of the card. The teacher starts them clapping.",
+      "records": [
+        "You told Miles Whitaker, in front of his class, that you'd done wrong by his dad"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "teacher",
+      "text": "And that's why it's such a hard job! Let's all say thank you.",
+      "end": "Twenty-five of them say thank you.",
+      "records": [
+        "Miles Whitaker asked you if your word counts, and you didn't answer him"
+      ]
+    }
+  ]
+}

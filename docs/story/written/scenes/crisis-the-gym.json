@@ -271,7 +271,9 @@
         {
           "text": "No. I shouldn't have said that. I don't know that. I want it to be so.",
           "next": "g0",
-          "records": ["You took it back in front of everybody"]
+          "records": [
+            "You took back in front of the gym that everybody was going to be all right"
+          ]
         }
       ]
     },
