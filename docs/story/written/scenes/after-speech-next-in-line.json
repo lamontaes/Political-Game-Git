@@ -14,7 +14,8 @@
       "knows_you": "Never seen you before",
       "wants": "For somebody to tell him it won't happen, and then for somebody to tell him the truth",
       "knows": "Exactly what he'd lose",
-      "has_wrong": "Thinks a President can do it by himself, by Monday"
+      "has_wrong": "Thinks a President can do it by himself, by Monday",
+      "label": "The man next to you"
     }
   ],
   "needs": [

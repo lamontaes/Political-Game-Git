@@ -14,7 +14,8 @@
       "knows_you": "Not at all. She sees a clipboard.",
       "wants": "To find out how many people you're here to fire",
       "knows": "That somebody from the main office is coming this month",
-      "has_wrong": "Thinks it's you"
+      "has_wrong": "Thinks it's you",
+      "label": "The woman at the table"
     },
     {
       "id": "minh",
@@ -24,7 +25,8 @@
       "knows_you": "Not at all",
       "wants": "His lunch, and to stay out of it",
       "knows": "You asked him where the bathroom was",
-      "has_wrong": "Nothing. He never thought it was you."
+      "has_wrong": "Nothing. He never thought it was you.",
+      "label": "The man with the noodles"
     }
   ],
   "needs": [
@@ -102,13 +104,13 @@
       "id": "m1",
       "who": "minh",
       "text": "That's true. I told him where it was.",
+      "next": "m1b",
       "swaps": [
         {
           "when": "you're a woman",
           "text": "That's true. I told her where it was."
         }
-      ],
-      "next": "m1b"
+      ]
     },
     {
       "id": "m1b",
@@ -278,7 +280,7 @@
       "id": "e1",
       "who": "pat",
       "text": "Give it here. Rita! Get over here, it's nobody! It's somebody running for something!",
-      "end": "Everybody signs. One of them signs Rita's name, and Rita crosses it out and does it herself.",
+      "end": "Everybody signs.",
       "records": [
         "The people in the break room at the plant signed for you",
         "Pat Dolan and Minh Vo know you"
@@ -308,7 +310,7 @@
       "id": "e4",
       "who": "narrator",
       "text": "She takes you back there. It's about half full. Somebody has put a plastic duck in it. Pat writes it all down on the back of your petition, and she signs it, and then Rita does.",
-      "end": "The town has to send somebody when it's in writing. He goes up on a ladder and comes down wet, and nobody gives him a ham.",
+      "end": "The town has to send somebody when it's in writing. He comes on Monday.",
       "records": [
         "You turned in a complaint about the plant's roof, and the town had to look at it",
         "Pat Dolan and Minh Vo know you"

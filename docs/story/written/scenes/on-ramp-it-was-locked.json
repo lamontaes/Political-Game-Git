@@ -169,7 +169,7 @@
     {
       "id": "d4",
       "who": "ines",
-      "text": "There's ninety days, and I need twenty-two hundred. I've got my family, and I've got the lady at the pharmacy.",
+      "text": "They only give you so long to do it, and I looked at how many names it takes, and I had to go sit down. I've got my family, and I've got the lady at the pharmacy.",
       "replies": [
         {
           "text": "Give me half.",
@@ -180,7 +180,7 @@
           "next": "e2"
         },
         {
-          "text": "His seat's up in the spring. I'd rather run for it.",
+          "text": "His seat comes up. I'd rather run for it.",
           "next": "f1"
         }
       ]
@@ -203,7 +203,7 @@
     {
       "id": "f2",
       "who": "ines",
-      "text": "That's fifteen months. It'll get cold again before that.",
+      "text": "That's a long time from now. It'll get cold again before that.",
       "replies": [
         {
           "text": "Then we do both. You take him to a vote. I'll go for the seat.",
@@ -225,7 +225,7 @@
       "id": "e1",
       "who": "ines",
       "text": "Don't tell them he's a good boy. Everybody tells me I should say that. Just tell them it was locked.",
-      "end": "You carry it for ninety days. You tell them it was locked. Some people hand it back to you, and some of them ask you to come in.",
+      "end": "You carry it until the time's up. Some people hand it back to you, and some of them ask you to come in.",
       "records": [
         "You're carrying the petition to recall Commissioner Rowe",
         "Marisol Vega trusts you with it"

@@ -270,7 +270,7 @@
     {
       "id": "f3",
       "who": "opp",
-      "text": "My brother-in-law said I couldn't. That's it. That's the whole reason. I've spent four thousand dollars.",
+      "text": "My brother-in-law said I couldn't. That's it. That's the whole reason. I spent our vacation on it.",
       "next": "g1"
     },
     {
@@ -364,7 +364,7 @@
       "id": "e3",
       "who": "opp",
       "text": "You hang up first.",
-      "end": "Neither of you does. After a minute you can hear him eating cereal, too.",
+      "end": "You find out in the morning.",
       "records": ["Your race for office was a tie on the first count"]
     }
   ]

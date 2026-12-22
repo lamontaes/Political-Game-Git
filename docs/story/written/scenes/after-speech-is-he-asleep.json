@@ -13,7 +13,8 @@
       "knows_you": "Since you were born",
       "wants": "To finally tell somebody",
       "knows": "How she has really voted all these years",
-      "has_wrong": "Thinks your father has never noticed"
+      "has_wrong": "Thinks your father has never noticed",
+      "label": "Your mother"
     },
     {
       "id": "dad",
@@ -23,7 +24,8 @@
       "knows_you": "Since you were born",
       "wants": "To know what they're laughing about",
       "knows": "More than she thinks",
-      "has_wrong": "Nothing much"
+      "has_wrong": "Nothing much",
+      "label": "Your father"
     }
   ],
   "needs": [

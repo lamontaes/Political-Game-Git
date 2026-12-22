@@ -22,6 +22,13 @@ Whole pieces written by hand. Nothing here is code, and nothing in the game play
 - `swaps`: `when` in plain words. `chose:<id>` means the player has already been through that box in this scene. `met` means the player has already met this person on screen.
 - `lie` on a reply says when it isn't true. It's marked then and only then.
 - An ending has `end`, what happens, and `records`, plain facts the game should remember.
+  A record can also be `{when, text}`: write it down only on that path. `endSwaps` works like
+  `swaps`, for the `end` line. Where a swap says how a vote or a count came out, the game decides
+  which one is true.
+- A person's `label` is what goes above their line until the text has given their name. If nobody
+  ever says the name, the label stays.
+- A number about the world (votes, names on a petition, prices, days left) comes from the world, and
+  `fills` says so. A number somebody could count in the room is only a number.
 - `people` lists everybody who is named, on stage or off (`offstage`). Example names are replaced by people in the player's world.
 - `needs` and `fills` work as they do for speeches. `suits.speech` lists the kinds of speech a first talk can follow.
 - "He", "him" and "his" for the President are stand-ins and follow the President's own record, here and in every speech's `heard` lines.

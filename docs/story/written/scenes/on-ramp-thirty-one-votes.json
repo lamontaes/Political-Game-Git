@@ -36,7 +36,8 @@
   "fills": [
     "What you once took on and gave up comes from your record; the ball field is an example",
     "Whether your partner was one of the thirty-one comes from the ballots; the ending has a swap",
-    "Waits until the game counts write-in votes"
+    "Waits until the game counts write-in votes",
+    "The thirty-one is the real count"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A02, and its branch where somebody at home reminds you that you swore off this kind of thing.",
@@ -248,13 +249,13 @@
       "id": "h2",
       "who": "narrator",
       "text": "Sam gets up and starts running water in the sink. There are two cups in it.",
+      "next": "h3",
       "swaps": [
         {
           "when": "your partner didn't write you in",
           "text": "\"No,\" Sam says. \"I voted for nobody. I didn't know you could just put a person.\""
         }
-      ],
-      "next": "h3"
+      ]
     },
     {
       "id": "h3",
@@ -314,7 +315,7 @@
       "id": "e3",
       "who": "partner",
       "text": "I didn't tell you to do that. I want that written down someplace. I didn't say it.",
-      "end": "You tell her no. The next water bill is up four dollars, and neither of you mentions it.",
+      "end": "You tell her no. The next water bill is higher, and neither of you mentions it.",
       "records": [
         "You turned down a seat on the town council",
         "Sam knows you did it for the two of you"

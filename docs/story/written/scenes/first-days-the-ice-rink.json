@@ -14,7 +14,8 @@
       "knows_you": "Met you at the orientation, by the bagels",
       "wants": "Your vote on his ice rink",
       "knows": "He's one short",
-      "has_wrong": "Thinks this is how it works in the movies"
+      "has_wrong": "Thinks this is how it works in the movies",
+      "label": "The man in the jacket"
     }
   ],
   "needs": [
@@ -25,7 +26,9 @@
   "fills": [
     "Your bill comes from your record; in the lines it's the night bus for hospital workers",
     "The other member's bill is a real one in that session; the ice rink is an example",
-    "What members may trade for a vote, and what counts as a bribe, follows that state's law. A vote for a vote is ordinary politics; money for one is a crime"
+    "What members may trade for a vote, and what counts as a bribe, follows that state's law. A vote for a vote is ordinary politics; money for one is a crime",
+    "What the rink costs comes from the world's prices",
+    "How the votes come out comes from the roll call"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B7-04, One section for one vote.",
@@ -110,7 +113,7 @@
           "next": "c1"
         },
         {
-          "text": "Doesn't Harmon have about four thousand people?",
+          "text": "Is Harmon even on the map?",
           "next": "c2"
         },
         {
@@ -135,13 +138,13 @@
       "id": "c2",
       "who": "rep",
       "text": "That's why it's got to be inside! See, everybody says that. I've got a whole answer.",
+      "next": "c3",
       "swaps": [
         {
           "when": "it's a cold state",
           "text": "It did. A kid went through it. That's the answer. I don't like saying it, because then people feel like they can't say no to me."
         }
-      ],
-      "next": "c3"
+      ]
     },
     {
       "id": "c3",
@@ -385,7 +388,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "You shake on it. He goes out sideways.",
-      "end": "He votes for your bus. His roommates don't. He's very sorry, and he brings you a lasagna.",
+      "end": "He votes for your bus. His roommates don't.",
       "records": [
         "You traded your vote for an ice rink in Harmon",
         "Cody Raines gave you one vote out of three, and he owes you"
@@ -395,7 +398,7 @@
       "id": "e2",
       "who": "rep",
       "text": "Three. You've got them. I'm making ribs tonight.",
-      "end": "All three come through, and the bus bill passes by one. In the spring a class of second graders goes around the rink in Harmon holding on to the wall. Cody tells them it was his idea.",
+      "end": "All three of them come through, and the bus bill passes.",
       "records": [
         "The night bus passed, and so did the rink in Harmon",
         "Cody Raines keeps his word to you"

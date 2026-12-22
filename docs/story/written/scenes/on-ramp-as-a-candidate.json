@@ -14,7 +14,8 @@
       "knows_you": "Has your name on a list from the clerk",
       "wants": "One quote from everybody who's filed, by five o'clock",
       "knows": "You filed on Monday",
-      "has_wrong": "You didn't"
+      "has_wrong": "You didn't",
+      "label": "The voice on the phone"
     },
     {
       "id": "brother",
@@ -267,7 +268,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "You've said it out loud in the hardware store. The girl rings up the seat. \"Good luck,\" she says. \"With both.\"",
-      "end": "It's in the paper the next morning, all of it, the toilet seat, too. Rick has bought eleven copies, and he's stopped laughing, because his name's on the form as your treasurer.",
+      "end": "It's in the paper the next morning, all of it.",
       "records": [
         "You're running for the town council, and the whole town knows how it started",
         "Your brother is your campaign treasurer"
@@ -287,7 +288,7 @@
       "id": "e3",
       "who": "reporter",
       "text": "All right. Sorry to bother you. Good luck with the, whatever it is you're doing.",
-      "end": "You drive down Thursday and sign the form to take your name off. The clerk stamps it. \"That's a comfort to somebody,\" she says.",
+      "end": "You drive down on Thursday and sign the form to take your name off.",
       "records": [
         "You took your name off the ballot for town council",
         "Strand is running with nobody against him"

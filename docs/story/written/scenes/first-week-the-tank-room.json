@@ -100,13 +100,13 @@
       "id": "l5",
       "who": "leon",
       "text": "So there's a claim you can put in. There's money for it, it'd take care of Judy. But they want somebody that was there. I need a man to sign that the company never gave us any masks.",
+      "next": "l6",
       "swaps": [
         {
           "when": "you're a woman",
           "text": "So there's a claim you can put in. There's money for it, it'd take care of Judy. But they want somebody that was there. I need somebody to sign that the company never gave us any masks."
         }
-      ],
-      "next": "l6"
+      ]
     },
     {
       "id": "l6",

@@ -291,7 +291,7 @@
       "id": "e2",
       "who": "vera",
       "text": "Then you'd better start now. He's got a fern.",
-      "end": "She tells the paper she's for you, and she tells them why, and it's not flattering. Lyman Crewe quits calling on her. She says it's the best thing about the whole business.",
+      "end": "She tells the paper she's for you, and she tells them why.",
       "records": [
         "You're running for Vera Stahl's seat, with her behind you",
         "She told you she's dying, and she hasn't told her family"
@@ -301,7 +301,7 @@
       "id": "e3",
       "who": "vera",
       "text": "No. I didn't think so. I wouldn't have, either.",
-      "end": "She has the cat put in the carrier so it won't follow you out. In April there's a young man in her chair, and he agrees with everybody.",
+      "end": "In April there's a young man in her chair.",
       "records": [
         "You turned down Vera Stahl's help",
         "Lyman Crewe's nephew has her seat"
@@ -311,7 +311,7 @@
       "id": "e4",
       "who": "narrator",
       "text": "She does it on Tuesday, sitting down. She says the map was wrong and that you said so at the time, and she has the clerk read back the page. You could hear the clock. Then she names you, and Lyman Crewe drops his pen.",
-      "end": "They have to dig up the test wells again. It costs a great deal of money, and it's in the paper for a month.",
+      "end": "They dig up the test wells again.",
       "records": [
         "Vera Stahl said in public that you were right about the landfill, and asked for you to have her seat",
         "The landfill is being looked at again"

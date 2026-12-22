@@ -19,11 +19,10 @@
   ],
   "needs": [
     "You're running for something",
-    "You said in public that you never did a thing, and it was a lie",
-    "The record shows that you did it"
+    "You said at the debate that you never asked for the bus tax, and it isn't true"
   ],
   "fills": [
-    "The lie, where you told it and the page that shows it come from your record; in the lines it's the bus tax"
+    "Another lie told in public, with a record against it, can stand where the bus tax does"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B14, where a letter in the person's own hand shows more than they said.",
@@ -135,6 +134,10 @@
         {
           "text": "There isn't one. I lied.",
           "next": "c1"
+        },
+        {
+          "text": "I spoke up for it. I wouldn't call that asking.",
+          "next": "h1"
         },
         {
           "text": "I was thinking about a different meeting.",
@@ -280,6 +283,36 @@
       "next": "e1"
     },
     {
+      "id": "h1",
+      "who": "rep",
+      "text": "So you did speak for it.",
+      "replies": [
+        {
+          "text": "I said some nice things about it.",
+          "next": "h2"
+        },
+        {
+          "text": "All right. I asked for it. I lied.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "rep",
+      "text": "I've got \"asked the council to pass it.\" I could put both. I could put what you just said, and then put what it says. Is that what you want?",
+      "replies": [
+        {
+          "text": "Put both.",
+          "next": "e5"
+        },
+        {
+          "text": "No. That sounds terrible. Just put that I lied.",
+          "next": "f1b"
+        }
+      ]
+    },
+    {
       "id": "c3",
       "who": "rep",
       "text": "Just me. And my editor. And the clerk, she got it out of the box for me. She said, \"Oh, I remember that one.\"",
@@ -330,7 +363,8 @@
       "text": "I'll call you and read you your part before it runs. I'll read it just how it's written.",
       "end": "It runs on Thursday under a small headline. It says you lied and then said so. Two people who had your signs take them down, and one of them writes you a letter.",
       "records": [
-        "You told the paper that you lied at the debate",
+        "The paper printed that you lied at the debate",
+        "You owned up to it yourself",
         "Simone Achebe trusts what you tell her"
       ]
     },
@@ -340,7 +374,8 @@
       "text": "Okay. Then I won't.",
       "end": "It runs on Thursday. It says you lied and then said so. She leaves out the other part.",
       "records": [
-        "You told the paper that you lied at the debate",
+        "The paper printed that you lied at the debate",
+        "You owned up to it yourself",
         "Simone Achebe knows why, and she didn't print it"
       ]
     },
@@ -350,7 +385,8 @@
       "text": "Do you want the coffee?",
       "end": "It runs on Thursday, with page four next to it, big enough to read. It says you wouldn't discuss it. People ask you about it at every door for two weeks, and you say you'd rather talk about the clinic.",
       "records": [
-        "The paper caught you in a lie, and you wouldn't talk about it",
+        "The paper printed that you lied at the debate",
+        "You wouldn't talk about it",
         "People bring it up at the door"
       ]
     },
@@ -360,7 +396,8 @@
       "text": "I think about that all the time. I threw up in the car. I'm not kidding. But you said it, I didn't.",
       "end": "It runs on Thursday. It says you asked her to hold it until after the election. That's the part everybody remembers.",
       "records": [
-        "The paper caught you in a lie and printed that you'd asked them to sit on it",
+        "The paper printed that you lied at the debate",
+        "The paper printed that you'd asked them to sit on it",
         "Simone Achebe won't meet with you alone anymore"
       ]
     },
@@ -368,10 +405,26 @@
       "id": "e4",
       "who": "narrator",
       "text": "She writes that down, too. She takes the coffee off the papers, and she leaves the papers.",
-      "end": "It runs on Thursday with the tape next to it, and anybody can play it. By noon somebody's put your voice to music.",
+      "end": "It runs on Thursday with the tape next to it, and anybody can play it.",
       "records": [
-        "You lied to the paper about your lie, and they had the tape",
-        "People play it at you"
+        "The paper printed that you lied at the debate",
+        "You lied to the paper about it, too, and they had the tape"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "text": "She writes down one, and then she writes down the other one under it. She reads them both back to you. They don't sound any better in her voice.",
+      "end": "It runs on Thursday, both lines, one on top of the other. Whitlock doesn't say anything about it. She doesn't have to.",
+      "endSwaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "It runs on Thursday, both lines, one on top of the other. Whitlock doesn't say anything about it. He doesn't have to."
+        }
+      ],
+      "records": [
+        "The paper printed that you lied at the debate",
+        "You told the paper it was only half a lie"
       ]
     }
   ]

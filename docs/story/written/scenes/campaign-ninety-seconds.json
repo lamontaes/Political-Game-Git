@@ -35,7 +35,8 @@
   "fills": [
     "The tax, what it was for and what you said come from the record; in the lines it's a sales tax for the buses",
     "Whether it passed comes from the record",
-    "Who the opponent is, and how good, comes from their own record"
+    "Who the opponent is, and how good, comes from their own record",
+    "What the tax comes to on five dollars is the tax's own rate"
   ],
   "sources": [
     "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript). Shape taken: an opponent who says your position depends on who's in the room, and a moderator who cuts in with a follow-up.",
@@ -46,14 +47,14 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "There are two stands and a little clock on the floor that only you two can see. Your opponent, Dana Whitlock, has no notes. She's already found somebody in the front row and waved.",
+      "text": "There are two stands and a little clock on the floor that only you two can see. Lena Ortiz, from the radio station, is asking the questions. Your opponent, Dana Whitlock, has no notes. She's already found somebody in the front row and waved.",
+      "next": "a2",
       "swaps": [
         {
           "when": "your opponent is a man",
-          "text": "There are two stands and a little clock on the floor that only you two can see. Your opponent, Dan Whitlock, has no notes. He's already found somebody in the front row and waved."
+          "text": "There are two stands and a little clock on the floor that only you two can see. Lena Ortiz, from the radio station, is asking the questions. Your opponent, Dan Whitlock, has no notes. He's already found somebody in the front row and waved."
         }
-      ],
-      "next": "a2"
+      ]
     },
     {
       "id": "a2",
@@ -77,13 +78,13 @@
       "id": "a5",
       "who": "narrator",
       "text": "Some people clap. The clock goes back to ninety. She turns and looks at you, and she looks interested.",
+      "next": "a6",
       "swaps": [
         {
           "when": "your opponent is a man",
           "text": "Some people clap. The clock goes back to ninety. He turns and looks at you, and he looks interested."
         }
-      ],
-      "next": "a6"
+      ]
     },
     {
       "id": "a6",
@@ -139,13 +140,13 @@
       "id": "k1",
       "who": "narrator",
       "text": "Dana has a card in her hand that she hasn't looked at all night. She looks at it now, and puts it back.",
+      "next": "k2",
       "swaps": [
         {
           "when": "your opponent is a man",
           "text": "Dan has a card in his hand that he hasn't looked at all night. He looks at it now, and puts it back."
         }
-      ],
-      "next": "k2"
+      ]
     },
     {
       "id": "k2",
@@ -208,13 +209,13 @@
       "id": "b2",
       "who": "narrator",
       "text": "They like that. It's the first real clapping you've gotten all night. She writes one word on her hand.",
+      "next": "b2b",
       "swaps": [
         {
           "when": "your opponent is a man",
           "text": "They like that. It's the first real clapping you've gotten all night. He writes one word on his hand."
         }
-      ],
-      "next": "b2b"
+      ]
     },
     {
       "id": "b2b",
@@ -330,13 +331,13 @@
       "id": "f0",
       "who": "mod",
       "text": "Dana, you get thirty seconds.",
+      "next": "f1",
       "swaps": [
         {
           "when": "chose:d4b",
           "text": "Dana, that was out of turn, but you still get your thirty seconds."
         }
-      ],
-      "next": "f1"
+      ]
     },
     {
       "id": "f1",
@@ -366,6 +367,7 @@
       "id": "g1",
       "who": "opp",
       "text": "Well. All right, then.",
+      "next": "g1b",
       "swaps": [
         {
           "when": "chose:b2",
@@ -375,8 +377,7 @@
           "when": "chose:b4",
           "text": "So those weren't questions."
         }
-      ],
-      "next": "g1b"
+      ]
     },
     {
       "id": "g1b",
@@ -426,13 +427,13 @@
       "id": "g4",
       "who": "narrator",
       "text": "People laugh, and then they look at her hand. She holds it up. It says \"minutes.\"",
+      "next": "g4b",
       "swaps": [
         {
           "when": "your opponent is a man",
           "text": "People laugh, and then they look at his hand. He holds it up. It says \"minutes.\""
         }
-      ],
-      "next": "g4b"
+      ]
     },
     {
       "id": "g4b",
@@ -540,7 +541,11 @@
       ],
       "end": "The paper gives it to Whitlock by a little. The radio station gives it to you by a little. Everybody you know says you won.",
       "records": [
-        "You debated Dana Whitlock, and what you said about the bus tax is on tape"
+        "You debated Dana Whitlock",
+        {
+          "when": "chose:g2",
+          "text": "You said at the debate that you never asked for the bus tax, and it isn't true"
+        }
       ]
     },
     {
@@ -559,7 +564,11 @@
       "text": "You weren't that hard on me.",
       "end": "People laugh, and that's how it ends. The woman with the notebook stays in her seat after the lights come up, going back over a page.",
       "records": [
-        "You debated Dana Whitlock, and what you said about the bus tax is on tape"
+        "You debated Dana Whitlock",
+        {
+          "when": "chose:g2",
+          "text": "You said at the debate that you never asked for the bus tax, and it isn't true"
+        }
       ]
     }
   ]

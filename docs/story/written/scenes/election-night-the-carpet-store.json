@@ -45,7 +45,8 @@
   "fills": [
     "What you and the opponent fought about comes from the race; in the lines it's the bus tax",
     "How far behind you are, and what's left, come from the count",
-    "The people in the room are the ones who really worked for you"
+    "The people in the room are the ones who really worked for you",
+    "How many letters went out is the campaign's own count"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B34 and B35.",
@@ -135,13 +136,13 @@
       "id": "a7",
       "who": "mgr",
       "text": "I know she did.",
+      "next": "a7b",
       "swaps": [
         {
           "when": "your opponent is a man",
           "text": "I know he did."
         }
-      ],
-      "next": "a7b"
+      ]
     },
     {
       "id": "a7b",
@@ -153,13 +154,13 @@
       "id": "b1",
       "who": "narrator",
       "text": "There's a roll of blue carpet, and you sit on that. She picks up on the first ring. There's a lot of noise behind her, and then a door, and then there isn't.",
+      "next": "b2",
       "swaps": [
         {
           "when": "your opponent is a man",
           "text": "There's a roll of blue carpet, and you sit on that. He picks up on the first ring. There's a lot of noise behind him, and then a door, and then there isn't."
         }
-      ],
-      "next": "b2"
+      ]
     },
     {
       "id": "b2",

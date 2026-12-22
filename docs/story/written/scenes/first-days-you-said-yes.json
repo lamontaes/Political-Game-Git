@@ -11,7 +11,7 @@
       "role": "a man you promised a vote to",
       "example": "Andre Whitaker",
       "age": 34,
-      "knows_you": "You came to his shop in April. He got you sixty votes.",
+      "knows_you": "You came to his shop in April. He got people out for you.",
       "wants": "To see your face while you say it",
       "knows": "What you told him, and who else was standing there",
       "has_wrong": "Thinks you've already made up your mind"
@@ -34,7 +34,9 @@
   ],
   "fills": [
     "The promise and the vote come from the record; in the lines it's letting shops stay open on Grand Avenue while the road is torn up",
-    "What you heard since is in the record too: here, that the crew says somebody could be killed"
+    "What you heard since is in the record too: here, that the crew says somebody could be killed",
+    "How long the work takes, open or closed, comes from the job on record",
+    "How the vote comes out comes from the roll call"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B44, and its branch where the people who helped elect you say you've set them back.",
@@ -45,7 +47,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Andre Whitaker is on the bench outside the council chamber in a new tie. He got you sixty votes out of his barbershop. There's a boy next to him, swinging his feet.",
+      "text": "Andre Whitaker is on the bench outside the council chamber in a new tie. He got people out to vote for you, right from his barbershop, one haircut at a time. There's a boy next to him, swinging his feet.",
       "next": "a2"
     },
     {
@@ -330,7 +332,7 @@
       "id": "e1",
       "who": "boy",
       "text": "Did we win?",
-      "end": "You vote to keep it open. It's four to three. In October a car goes through the cones, and a man named Terrence loses the use of his hand. Andre sends the family money, and he asks you if you've been to see them.",
+      "end": "You vote to keep it open. It stays open. In October a car goes through the cones, and a man named Terrence loses the use of his hand. Andre sends the family money, and he asks you if you've been to see them.",
       "records": [
         "You kept your word to Andre Whitaker, and Grand Avenue stayed open",
         "A man on the road crew was hurt after you voted to keep the street open"

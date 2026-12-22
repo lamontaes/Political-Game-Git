@@ -24,7 +24,8 @@
       "knows_you": "Not at all",
       "wants": "To not be in the way",
       "knows": "How old his son was the last time he saw him",
-      "has_wrong": "Thinks Marcus still plays the trombone"
+      "has_wrong": "Thinks Marcus still plays the trombone",
+      "label": "Marcus's father"
     }
   ],
   "needs": [
@@ -197,13 +198,13 @@
       "id": "r9",
       "who": "marcus",
       "text": "I quit that in ninth grade.",
+      "next": "r10",
       "swaps": [
         {
           "when": "chose:u2",
           "text": "No, sit up front. Sit up front, it's fine."
         }
-      ],
-      "next": "r10"
+      ]
     },
     {
       "id": "r10",

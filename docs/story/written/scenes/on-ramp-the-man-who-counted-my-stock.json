@@ -130,7 +130,7 @@
     {
       "id": "b6",
       "who": "recruiter",
-      "text": "Thirty-one thousand. And the insurance.",
+      "text": "More than you're paying yourself. And the insurance.",
       "next": "b7"
     },
     {
@@ -159,7 +159,7 @@
           "next": "c2"
         },
         {
-          "text": "It's forty thousand. Everybody else knows, so go ahead.",
+          "text": "I'm behind. Everybody else knows it, so go ahead.",
           "next": "c2"
         }
       ]
@@ -322,8 +322,8 @@
     {
       "id": "e2",
       "who": "recruiter",
-      "text": "You'll lose by forty points.",
-      "end": "He puts the brush back. When he's gone, Luis asks if you need anybody to put up signs. He's got a cousin on that road, too. He's got a lot of cousins on that road.",
+      "text": "You'll lose, and it won't be close.",
+      "end": "He puts the brush back. When he's gone, Luis asks if you need anybody to put up signs.",
       "records": [
         "You're running for the county commission without the party's money, and you said why",
         "Luis and his whole road are with you",
@@ -334,7 +334,7 @@
       "id": "e3",
       "who": "recruiter",
       "text": "You take your time. I've got till the fifteenth.",
-      "end": "He buys one brush. The bank calls on the tenth, just to see how you're doing.",
+      "end": "He buys one brush, and he goes.",
       "records": [
         "Dale Rusk has asked you to run for the county commission, and he's waiting to hear",
         "You know what he'd want for it"

@@ -34,7 +34,8 @@
       "knows_you": "Swore you in as a poll worker this morning",
       "wants": "Three people for three seats",
       "knows": "What happens to a seat nobody takes",
-      "has_wrong": ""
+      "has_wrong": "",
+      "label": "The town clerk"
     }
   ],
   "needs": [
@@ -46,7 +47,8 @@
   "fills": [
     "The count, the seats and who wrote you in come from the real ballots",
     "How a write-in with a wrong spelling is counted follows the law where you live",
-    "Waits until the game counts write-in votes"
+    "Waits until the game counts write-in votes",
+    "Every count of votes in here is the real count off those ballots"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A02: Boonsboro, Maryland, 2022, where a man helping count ballots kept hearing his own name and ended up taking the seat."
@@ -276,7 +278,7 @@
       "id": "e2",
       "who": "clerk",
       "text": "Noon. I mean it. I've got a dentist at one.",
-      "end": "By morning everybody in town has heard, and four of them tell you what they'd like done about parking.",
+      "end": "By morning everybody in town has heard.",
       "records": [
         "You have until Friday to take a seat you won on write-in votes",
         "The town knows you were asked"
@@ -286,7 +288,7 @@
       "id": "e3",
       "who": "gus",
       "text": "So it's Biggs's brother-in-law.",
-      "end": "Opal doesn't say good night to you. In a week there's a man named Dwight on the council, and he wants to know what he's supposed to do.",
+      "end": "In a week Biggs's brother-in-law is on the council.",
       "records": [
         "You turned down a council seat you won on write-in votes",
         "A hundred and twelve people know you did"

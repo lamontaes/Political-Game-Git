@@ -44,7 +44,8 @@
   ],
   "fills": [
     "The names on the list are people you really know, the closest first",
-    "What Marcy can give comes from what she has"
+    "What Marcy can give comes from what she has",
+    "What people give comes from what they have"
   ],
   "sources": [
     "Cassie McClure, 'The Price of Public Service' (creators.com, January 2025). Shape taken: a handler with a sheet, a booked room at the library, calls on the speaker, the wrong person picking up, party getting in the way.",
@@ -447,7 +448,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "He slides you the phone. He's chewed one of the pencils flat.",
-      "end": "You call all thirty-eight. The man from the bank gives you five hundred dollars in under a minute and never asks what you're running for.",
+      "end": "You call all thirty-eight. The man from the bank gives you five hundred dollars.",
       "records": [
         "You have your first money, and most of it's from one banker",
         "Theo Banks is your treasurer now, because he had the sheet"
@@ -464,7 +465,7 @@
       "id": "e3",
       "who": "theo",
       "text": "Take as long as you want. We've got the room till six.",
-      "end": "You make eleven more calls and quit. There's enough for the signs, and there isn't enough for the mail.",
+      "end": "You make eleven more calls and quit.",
       "records": [
         "You raised a little, and you still owe people calls",
         "You don't have the money to mail anything"

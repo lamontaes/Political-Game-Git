@@ -23,7 +23,7 @@
       "age": 35,
       "knows_you": "Not at all",
       "wants": "Him to stop at two minutes",
-      "knows": "He's eleven points down",
+      "knows": "He's behind",
       "has_wrong": "Thinks you're another favor"
     }
   ],
@@ -44,7 +44,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Mr. Dunleavy had you for civics, third period. He's running for Congress now, out of an old shoe store, and he's standing in front of the place where the boots used to be, reading something out loud to nobody.",
+      "text": "Mr. Dunleavy had you for civics, third period. He's running for Congress now, out of an old shoe store, and he's standing in front of the place where the boots used to be, reading something out loud. Kim Sorrell, who runs his campaign, is timing him with a watch.",
       "next": "a2"
     },
     {
@@ -280,7 +280,7 @@
       "id": "e1",
       "who": "dunleavy",
       "text": "Bring a pencil. Nobody ever brought a pencil.",
-      "end": "He talks to the realtors for three minutes and ten seconds, about a porch. By October he's five down. He introduces you everywhere as \"the one who tells me.\"",
+      "end": "He talks to the realtors for three minutes, about a porch. You start on Monday.",
       "records": [
         "You work for Francis Dunleavy's campaign for Congress",
         "Kim Sorrell trusts your ear"
@@ -290,7 +290,7 @@
       "id": "e2",
       "who": "dunleavy",
       "text": "It's still open. I'd have liked the other one. All right. Let me find Pruitt's number.",
-      "end": "You start in the governor's mail room in two weeks. Pruitt shows you around. He asks you if Dunleavy's still mad about the term paper.",
+      "end": "You start in the governor's office in two weeks.",
       "records": [
         "You have a job in the governor's office, because Francis Dunleavy made a call",
         "You owe him one"

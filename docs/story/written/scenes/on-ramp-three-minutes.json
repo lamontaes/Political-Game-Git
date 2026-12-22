@@ -14,7 +14,8 @@
       "knows_you": "By your address, off the sign-in sheet",
       "wants": "To be home by nine",
       "knows": "The ditch is the city's. The attorney told him not to say so.",
-      "has_wrong": "Thinks people come up there because they like to talk"
+      "has_wrong": "Thinks people come up there because they like to talk",
+      "label": "The council president"
     },
     {
       "id": "ruiz",
@@ -24,7 +25,8 @@
       "knows_you": "Not at all",
       "wants": "For somebody else to bring it up",
       "knows": "There's money left in the drainage budget",
-      "has_wrong": ""
+      "has_wrong": "",
+      "label": "The councilwoman"
     },
     {
       "id": "boy",

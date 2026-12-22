@@ -341,7 +341,7 @@
       "id": "e1",
       "who": "connie",
       "text": "Give me that. If it's going in the window, somebody's got to write it so people can read it.",
-      "end": "It's in the window by noon. On Friday the mayor comes in for the fish, reads it, and sits down anyway. He leaves you a bigger tip than he ever has, and you don't know how to take it.",
+      "end": "It's in the window by noon. On Friday the mayor comes in for the fish, and he reads it.",
       "records": [
         "You're running for council on a slate with Connie Reyes and Norm Beasley",
         "The slate meets at your place, and people have noticed who quit coming in"
@@ -361,7 +361,7 @@
       "id": "e2",
       "who": "norm",
       "text": "That's all right. That's fine. We'll put you down as the location.",
-      "end": "They meet Tuesdays. They still split the toast. The mayor sends his secretary in for the fish now.",
+      "end": "They meet on Tuesdays.",
       "records": [
         "A slate for council meets at your place, and you're not on it",
         "The mayor has quit coming in himself"

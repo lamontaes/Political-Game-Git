@@ -14,7 +14,8 @@
       "knows_you": "You're in the back row",
       "wants": "To vote before supper",
       "knows": "It's going to pass, unless something happens",
-      "has_wrong": ""
+      "has_wrong": "",
+      "label": "The Speaker"
     },
     {
       "id": "other",
@@ -36,7 +37,8 @@
   "fills": [
     "The bill and who wrote it are the real ones in that session",
     "The girl, where she worked and how she was hurt come from your record",
-    "If you're for the bill, this isn't the scene"
+    "If you're for the bill, this isn't the scene",
+    "How the vote comes out comes from the roll call; the endings have swaps for it"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B7-06, Before the roll is called.",
@@ -280,7 +282,7 @@
       "id": "e1",
       "who": "pres",
       "text": "Ten. And I mean ten.",
-      "end": "They take forty. It comes back without page three, and you and Danny both vote for it. Some of your own people say you gave him what he wanted.",
+      "end": "They take forty. It comes back without page three, and you and Danny both vote for it.",
       "records": [
         "You got the machines and the night hours out of the bill, and then voted for it",
         "Danny Ruiz trusts you"
@@ -290,25 +292,37 @@
       "id": "e2",
       "who": "pres",
       "text": "The clerk will call the roll.",
-      "end": "The bill loses by three. By Monday the laundry has let Rosa go, and there's a man with a camera outside her school.",
+      "end": "The bill goes down. By Monday the laundry has let Rosa go.",
+      "endSwaps": [
+        {
+          "when": "the bill passes",
+          "text": "The bill passes. By Monday the laundry has let Rosa go."
+        }
+      ],
       "records": [
-        "Your speech stopped the bill",
+        "You spoke against the bill on the floor",
         "You said Rosa Delgado's name on the floor, and she lost her job over it"
       ]
     },
     {
       "id": "e3",
       "who": "narrator",
-      "text": "It passes by two. You hear every name. The woman in the second row votes no, and that's against her own side, and she doesn't look at anybody.",
-      "end": "Danny sits down across from you at lunch the next day. He asks if you want his pickle.",
+      "text": "It passes. You hear every name. The woman in the second row votes no, and that's against her own side, and she doesn't look at anybody.",
       "swaps": [
+        {
+          "when": "the bill goes down",
+          "text": "It goes down. You hear every name. The woman in the second row votes no, and that's against her own side, and she doesn't look at anybody."
+        }
+      ],
+      "endSwaps": [
         {
           "when": "chose:d3",
           "text": "Danny eats at another table the next day."
         }
       ],
+      "end": "Danny sits down across from you at lunch the next day.",
       "records": [
-        "You spoke against the bill, and it passed anyway",
+        "You spoke against the bill on the floor",
         "A member from the other side voted with you"
       ]
     }

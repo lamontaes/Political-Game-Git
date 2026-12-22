@@ -328,7 +328,7 @@
       "id": "e1",
       "who": "friend",
       "text": "Okay. Bring the big bowl.",
-      "end": "You come on Sunday. You both talk about dogs.",
+      "end": "You come on Sunday.",
       "records": [
         "Renee Castillo isn't voting for you, and she told you to your face",
         "You and Renee are still friends"
@@ -358,7 +358,7 @@
       "id": "e4",
       "who": "friend",
       "text": "In the garage?",
-      "end": "It stays in the garage. Her daughter finds it and puts it up in her own window, facing in.",
+      "end": "It stays in the garage.",
       "records": [
         "Renee Castillo isn't voting for you, and she has your sign in her garage"
       ]

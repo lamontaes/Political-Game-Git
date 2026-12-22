@@ -14,7 +14,8 @@
       "knows_you": "She doesn't. That's the trouble.",
       "wants": "To know what position you played",
       "knows": "There were eleven people on that team, and she can name them",
-      "has_wrong": "Thinks she might have forgotten you"
+      "has_wrong": "Thinks she might have forgotten you",
+      "label": "The woman in the visor"
     },
     {
       "id": "aide",
@@ -44,7 +45,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You're shaking hands next to the pies. A woman in a visor has one of your flyers. She's been reading it, and then looking at you, and then reading it.",
+      "text": "You're shaking hands next to the pies. Omar, who runs your campaign, is behind you with a box of flyers. A woman in a visor has one of your flyers. She's been reading it, and then looking at you, and then reading it.",
       "next": "a2"
     },
     {
@@ -305,7 +306,7 @@
       "id": "e1",
       "who": "aide",
       "text": "What do I put?",
-      "end": "The new one says \"Kept Score.\" It costs you eleven hundred dollars. Dawn puts it on her refrigerator with the word \"errors\" circled.",
+      "end": "The new one says \"Kept Score.\" It costs you more than the first ones did.",
       "records": [
         "You took back a brag about the softball team, and paid to reprint it",
         "Dawn Petty is telling it all over the county, and she likes you"

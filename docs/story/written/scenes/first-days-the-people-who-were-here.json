@@ -14,7 +14,8 @@
       "knows_you": "Voted for the other one, and thinks you know",
       "wants": "To keep her job, and not to have to act like she likes you",
       "knows": "How everything gets done, and where the last mayor hid",
-      "has_wrong": "Thinks you're bringing your own people Monday"
+      "has_wrong": "Thinks you're bringing your own people Monday",
+      "label": "The young woman"
     },
     {
       "id": "cfo",
@@ -34,7 +35,8 @@
   ],
   "fills": [
     "The promise and what's left in the budget come from the record; in the lines it's the pool",
-    "Which staff a mayor can let go follows the place's own rules"
+    "Which staff a mayor can let go follows the place's own rules",
+    "What it takes to fix the pool comes from the world's prices"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC018, a front office in the morning. Shape taken: three things getting done at once, and the important one mentioned third."
@@ -399,7 +401,7 @@
       "id": "e1",
       "who": "desk",
       "text": "Is that a yes? I just want to make sure. Because I'm going to go call the daycare.",
-      "end": "She calls the daycare. The plant's back by lunch. The stapler, it turns out, was the last mayor's, and it's the only good one.",
+      "end": "She calls the daycare. The plant's back by lunch.",
       "records": [
         "Bri Coleman is staying on, and she'll tell you when you're wrong",
         "You know that the pool money is gone"
@@ -431,7 +433,7 @@
           "text": "That's what she said, too."
         }
       ],
-      "end": "It comes out in nine days. The story has the memo in it, and Bri's initials at the bottom.",
+      "end": "It comes out the next week. The story has the memo in it, and Bri's initials at the bottom.",
       "records": [
         "You found out the pool money was gone, and you kept it quiet, and it came out anyway",
         "Bri Coleman's name is on the memo in the paper"

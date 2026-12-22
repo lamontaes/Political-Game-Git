@@ -319,7 +319,7 @@
       "id": "e2",
       "who": "bea",
       "text": "Meeting's over. Somebody help me with these chairs.",
-      "end": "You run the picnic. Doug doesn't come. There's a line at the grill until four o'clock, and three different people tell you it wasn't like this when Doug did it.",
+      "end": "You run the picnic. Doug doesn't come.",
       "records": [
         "You run the Labor Day picnic",
         "Doug Pellar isn't speaking to you, and he drives by your house slowly"
@@ -329,7 +329,7 @@
       "id": "e3",
       "who": "bea",
       "text": "Fine. Casey's on the form. Doug can stand there. I'm turning off the lights.",
-      "end": "It's the biggest one they've ever had. In the picture in the paper Doug has his arm around you, and he's holding the tongs.",
+      "end": "It's the biggest one they've ever had.",
       "records": [
         "You and Doug Pellar ran the picnic together",
         "Twice as many people know your name as did in the spring"

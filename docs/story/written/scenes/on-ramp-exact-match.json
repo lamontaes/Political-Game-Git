@@ -24,7 +24,8 @@
       "knows_you": "Not at all",
       "wants": "To vote and be at work by seven",
       "knows": "She got married in June, and her license hasn't caught up",
-      "has_wrong": ""
+      "has_wrong": "",
+      "label": "The woman behind you"
     }
   ],
   "needs": [
@@ -46,7 +47,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Mrs. Hahn taught you in third grade. She has your license in one hand and the book open under the other, and she's looking from one to the other over her glasses.",
+      "text": "Mrs. Hahn taught you in third grade. She has your license in one hand and the book open under the other, and she's looking from one to the other over her glasses. There's a woman right behind you in scrubs, jiggling her keys.",
       "next": "a2"
     },
     {
@@ -252,9 +253,9 @@
       "id": "e1",
       "who": "worker",
       "text": "You'd be late for whatever it is you do.",
-      "end": "You bring back four hundred. By suppertime she's used three hundred and eleven of them.",
+      "end": "You bring back a box of them. By suppertime it's empty.",
       "records": [
-        "You went and got the forms, and three hundred and eleven people voted who might not have",
+        "You went and got the forms, and people voted who might not have",
         "Mrs. Hahn has told everybody about it"
       ]
     },
@@ -262,7 +263,7 @@
       "id": "e2",
       "who": "worker",
       "text": "Use your inside voice.",
-      "end": "You do the whole line twice before you have to go. Nobody gives up and leaves after that. A woman from the paper asks how you spell your name, and you tell her both ways.",
+      "end": "You do the whole line twice before you have to go. Nobody gives up and leaves after that.",
       "records": [
         "You kept people in line to vote, and the paper has your name",
         "Tanya Fields voted and got to work on time"

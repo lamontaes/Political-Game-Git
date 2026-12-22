@@ -14,7 +14,8 @@
       "knows_you": "By sight. He saw you at the meeting.",
       "wants": "For you to say it was wrong",
       "knows": "What you said that night, close to word for word",
-      "has_wrong": "Thinks your one speech did it"
+      "has_wrong": "Thinks your one speech did it",
+      "label": "The man at the door"
     },
     {
       "id": "wife",
@@ -24,7 +25,8 @@
       "knows_you": "Not at all",
       "wants": "Him to come in",
       "knows": "The bank called again",
-      "has_wrong": ""
+      "has_wrong": "",
+      "label": "A woman inside"
     },
     {
       "id": "vol",
@@ -55,7 +57,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "There's a stroller on the porch with a bag of returnable bottles in it. Priscilla has marked this house as a maybe. The man who opens the door has a baby on his shoulder and a dish towel under the baby.",
+      "text": "There's a stroller on the porch with a bag of returnable bottles in it. Priscilla, who's knocking on doors with you for the first time, has marked this house as a maybe. The man who opens the door has a baby on his shoulder and a dish towel under the baby.",
       "next": "a2"
     },
     {

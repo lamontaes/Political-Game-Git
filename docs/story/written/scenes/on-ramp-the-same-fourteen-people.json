@@ -14,7 +14,8 @@
       "knows_you": "You've signed her sheet four times",
       "wants": "To get her coffee before they start again",
       "knows": "Where everything is and who's asleep in there",
-      "has_wrong": "Nothing, and she'll tell you so"
+      "has_wrong": "Nothing, and she'll tell you so",
+      "label": "The city clerk"
     },
     {
       "id": "geese",
@@ -24,7 +25,8 @@
       "knows_you": "Sits next to you",
       "wants": "The geese gone",
       "knows": "The city's goose ordinance by heart",
-      "has_wrong": "Thinks the geese are being fed by the mayor"
+      "has_wrong": "Thinks the geese are being fed by the mayor",
+      "label": "The man with the geese"
     }
   ],
   "needs": [
@@ -45,7 +47,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "The council has taken ten minutes. The clerk is at the coffee machine in the hall, hitting it on the side with the flat of her hand.",
+      "text": "The council has taken ten minutes. The clerk is at the coffee machine in the hall, hitting it on the side with the flat of her hand. The man who comes about the geese is waiting behind her with a dollar.",
       "next": "a2"
     },
     {
@@ -148,7 +150,7 @@
     {
       "id": "d1",
       "who": "clerk",
-      "text": "Chapter eleven. I'll run you a copy. It says they've got ninety days. Nobody ever told them that you can read.",
+      "text": "Chapter eleven. I'll run you a copy. It says how long they've got to fix a thing like that, and they're way past it. Nobody ever told them that you can read.",
       "next": "d3b"
     },
     {
@@ -208,7 +210,7 @@
     {
       "id": "f4",
       "who": "geese",
-      "text": "Sixty-one votes. I only knew about forty people.",
+      "text": "I lost. I got more votes than I know people, though.",
       "replies": [
         {
           "text": "What do you have to do to run?",
@@ -301,7 +303,7 @@
       "id": "e3",
       "who": "narrator",
       "text": "You hit it once, up high, where the dent is. It makes a noise it hasn't made before, and a cup comes down.",
-      "end": "She gives you the cup. On Thursday a copy of chapter eleven comes in the mail, with one line underlined in red.",
+      "end": "On Thursday a copy of chapter eleven comes in the mail.",
       "records": [
         "You fixed the coffee machine at city hall",
         "The clerk sent you the rule the council has been breaking"

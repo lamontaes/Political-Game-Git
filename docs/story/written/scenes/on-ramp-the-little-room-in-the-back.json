@@ -55,7 +55,8 @@
   ],
   "fills": [
     "What Craig Hollis wants comes from his record; if he hasn't said anything about the crossing, box d2 has a swap",
-    "How long is left to file is the record's"
+    "How long is left to file is the record's",
+    "How long there is left to file comes from the real calendar"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A13 (Theodore Roosevelt's first nights in a district club) and A14 (party seats nobody fills).",
@@ -66,14 +67,14 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "There are fourteen chairs out, and you're the fifth person. Patrice is writing names on the backs of old flyers. When she sees you she writes yours without asking.",
+      "text": "There are fourteen chairs out, and you're the fifth person. Patrice is writing names on the backs of old flyers, and Walt, who keeps the party's money, is counting what's in a cookie tin. When she sees you she writes yours without asking.",
+      "next": "a2",
       "swaps": [
         {
           "when": "you didn't tell Patrice your name",
-          "text": "There are fourteen chairs out, and you're the fifth person. A woman with a marker behind her ear, Patrice Odom, gets up to shake your hand and asks your name."
+          "text": "There are fourteen chairs out, and you're the fifth person. A woman with a marker behind her ear, Patrice Odom, gets up to shake your hand and asks your name. An old man, Walt, is counting what's in a cookie tin."
         }
-      ],
-      "next": "a2"
+      ]
     },
     {
       "id": "a2",
@@ -84,7 +85,7 @@
     {
       "id": "a3",
       "who": "walt",
-      "text": "Forty-one dollars and sixty cents. That's what we have. That's after the chairs.",
+      "text": "Forty-one dollars and sixty cents. That's after the chairs.",
       "replies": [
         {
           "text": "Is this the whole thing? Five people?",
@@ -122,13 +123,13 @@
       "id": "a4",
       "who": "walt",
       "text": "Next is stamps.",
+      "next": "a5",
       "swaps": [
         {
           "when": "chose:b1",
           "text": "I was not asleep. Next is stamps."
         }
-      ],
-      "next": "a5"
+      ]
     },
     {
       "id": "a5",

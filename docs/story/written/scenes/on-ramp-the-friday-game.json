@@ -14,7 +14,8 @@
       "knows_you": "Never seen you before",
       "wants": "To win back four dollars, and to know who sent you",
       "knows": "Everybody who votes in the neighborhood, and what they want",
-      "has_wrong": "Thinks nobody comes up those stairs unless they need a job"
+      "has_wrong": "Thinks nobody comes up those stairs unless they need a job",
+      "label": "A man with cards"
     },
     {
       "id": "bev",
@@ -24,7 +25,8 @@
       "knows_you": "Never seen you before",
       "wants": "One person who'll make calls and not vanish",
       "knows": "The party is losing the neighborhood and Sal won't hear it",
-      "has_wrong": "Thinks you'll be gone by Easter"
+      "has_wrong": "Thinks you'll be gone by Easter",
+      "label": "The woman at the desk"
     },
     {
       "id": "lou",
@@ -34,7 +36,8 @@
       "knows_you": "Never seen you before",
       "wants": "To deal",
       "knows": "Your grandfather, he says",
-      "has_wrong": "It was somebody else's grandfather"
+      "has_wrong": "It was somebody else's grandfather",
+      "label": "Another card player"
     }
   ],
   "needs": [
@@ -42,8 +45,7 @@
     "You're not in office"
   ],
   "fills": [
-    "The office is where the city's party keeps it; the tire shop is an example",
-    "What Bev says about losing voters has to be true of the world's own count for the precinct; if the party has gained there, use the other version of this scene"
+    "The office is where the city's party keeps it; the tire shop is an example"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A13 (Roosevelt's club over a saloon) and B24 (a volunteer turned away because nobody sent him).",
@@ -241,8 +243,14 @@
     {
       "id": "v1",
       "who": "bev",
-      "text": "Dead or in Florida. Or they moved over to the other side. There's more every time. Don't say it loud. He thinks we've still got them.",
-      "next": "w1"
+      "text": "Dead or in Florida. Or they moved over to the other side. There's more every time.",
+      "next": "w1",
+      "swaps": [
+        {
+          "when": "the party has gained in the neighborhood",
+          "text": "Dead or in Florida. And there's new ones who came over to us, and nobody's written them in. There's more every time. Don't say it loud. He thinks we've still got them."
+        }
+      ]
     },
     {
       "id": "v2",
@@ -263,7 +271,13 @@
       "replies": [
         {
           "text": "She says you're losing the neighborhood.",
-          "next": "x1"
+          "next": "x1",
+          "swaps": [
+            {
+              "when": "the party has gained in the neighborhood",
+              "text": "She says there are people for you that you don't even know about."
+            }
+          ]
         },
         {
           "text": "She says you're a good talker.",

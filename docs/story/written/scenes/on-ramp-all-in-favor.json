@@ -54,7 +54,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "There are twenty-six people in the laundry room, all in their coats. The boiler's been out for five days. Mrs. Kaplan is standing on the bottom step, holding a shoebox.",
+      "text": "There are twenty-six people in the laundry room, all in their coats. The boiler's been out for five days. Mrs. Kaplan, who's run the tenants' group since before you moved in, is standing on the bottom step, holding a shoebox. Gerald Fitch from down the hall is up front with some note cards. Tyrone, whose couch you helped carry, is next to you.",
       "next": "a2"
     },
     {
@@ -284,7 +284,7 @@
       "id": "e2",
       "who": "narrator",
       "text": "A very old woman picks up. You tell her who you are, and that it's forty-eight degrees. \"Forty-eight,\" she says. You hear her put down the phone and holler, \"Leonard!\"",
-      "end": "There's a man at the boiler in an hour and ten minutes. You're the president of the tenants' association, and you've got a shoebox.",
+      "end": "There's a man at the boiler in an hour and ten minutes. You're the president of the tenants' association.",
       "records": [
         "You're president of your building's tenants",
         "The landlord's mother knows your name"

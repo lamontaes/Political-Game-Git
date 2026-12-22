@@ -24,7 +24,8 @@
       "knows_you": "Works for the city; you've never met",
       "wants": "Nobody to look at him",
       "knows": "He wrote it up in the spring. The part cost sixty dollars.",
-      "has_wrong": "Thinks it's his fault"
+      "has_wrong": "Thinks it's his fault",
+      "label": "The young man"
     },
     {
       "id": "loud",
@@ -44,7 +45,8 @@
   ],
   "fills": [
     "What failed, who wrote it up, and where it stopped come from the record",
-    "If you were told yourself, box d3's first reply is the true one"
+    "If you were told yourself, box d3's first reply is the true one",
+    "What the part costs comes from the world's prices"
   ],
   "sources": [
     "docs/story/scene-patterns.json, the crisis patterns.",
@@ -56,7 +58,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "They've put the chairs back in the gym, and somebody's hung up the banner again. You're at a table with a microphone, by yourself. The first one up is Carla Lindahl. You were at her father's funeral on Wednesday.",
+      "text": "They've put the chairs back in the gym, and somebody's hung up the banner again. You're at a table with a microphone, by yourself. The first one up is Carla Lindahl. You were at her father's funeral on Wednesday. Bud Fairley, who's been against you since the day you filed, is on his feet already, in the back.",
       "next": "a2"
     },
     {
@@ -206,13 +208,13 @@
       "id": "f1",
       "who": "woman",
       "text": "Whose?",
+      "next": "f1b",
       "swaps": [
         {
           "when": "you were never told",
           "text": "Whose desk?"
         }
-      ],
-      "next": "f1b"
+      ]
     },
     {
       "id": "f1b",
@@ -385,7 +387,7 @@
       "id": "e1b",
       "who": "woman",
       "text": "Good.",
-      "end": "He calls it in. It goes for one minute, and dogs bark for an hour. Three people call to complain, and you pick up the phone yourself.",
+      "end": "He calls it in. It goes for one minute.",
       "records": [
         "You told the town why the siren didn't go off",
         "Every siren in town works, and everybody's heard it"

@@ -68,7 +68,7 @@
     {
       "id": "a5",
       "who": "partner",
-      "text": "I've got two hundred families on Thursdays. I couldn't possibly. But I'm very flattered. I'll be flattered all week.",
+      "text": "I've got all those families on Thursdays. I couldn't possibly. But I'm very flattered. I'll be flattered all week.",
       "next": "a6"
     },
     {
@@ -246,14 +246,14 @@
     {
       "id": "g1",
       "who": "recruiter",
-      "text": "I'll be honest with both of you, we lose that seat by twenty points. We always do. It's more that there ought to be a name on the line.",
+      "text": "I'll be honest with both of you, we lose that seat. We always do, and it's never close. It's more that there ought to be a name on the line.",
       "replies": [
         {
           "text": "Then why would I do it?",
           "next": "h1"
         },
         {
-          "text": "Twenty points? Who's counting it?",
+          "text": "Never? Not even once?",
           "next": "h2"
         }
       ]
@@ -299,7 +299,7 @@
       "id": "e1",
       "who": "recruiter",
       "text": "Oh, thank God. Could I use your bathroom?",
-      "end": "Robin tells everybody at the pantry on Thursday. The way Robin tells it, it was Robin's idea.",
+      "end": "Phyllis takes the papers in herself, that afternoon.",
       "records": [
         "You're the party's candidate for the state house, and you were the sixth one asked",
         "Robin is helping you, and picking out your clothes"

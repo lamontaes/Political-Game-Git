@@ -14,7 +14,8 @@
       "knows_you": "All your life",
       "wants": "Fifty dollars a week, and for you not to think she's putting you out",
       "knows": "What the water heater cost, to the dollar",
-      "has_wrong": "Thinks you've been waiting for a chance to leave"
+      "has_wrong": "Thinks you've been waiting for a chance to leave",
+      "label": "Your mother"
     },
     {
       "id": "sister",
@@ -33,7 +34,8 @@
     "You have a younger brother or sister at home"
   ],
   "fills": [
-    "Fifty dollars is this world's going price for a room at home; the heater's price is the record's"
+    "Fifty dollars is this world's going price for a room at home; the heater's price is the record's",
+    "What the water heater cost, and what fifty dollars is worth in that house, come from the world's prices"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC035, a daughter and her mother arguing in a kitchen with the rest of the family in and out. Shape taken: a younger child keeps getting into it, and the mother answers the thing she's afraid of and not the thing that was said."

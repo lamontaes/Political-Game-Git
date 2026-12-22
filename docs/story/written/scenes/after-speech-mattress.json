@@ -14,7 +14,8 @@
       "knows_you": "All your life",
       "wants": "To get the mattress up the stairs without letting on that his back hurts",
       "knows": "His candidate won, and it hasn't happened to him before",
-      "has_wrong": "Thinks the turn at the landing is wide enough"
+      "has_wrong": "Thinks the turn at the landing is wide enough",
+      "label": "Your father"
     }
   ],
   "needs": [

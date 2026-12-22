@@ -19,7 +19,7 @@
   ],
   "needs": [
     "You're running for something",
-    "The paper has shown that you told a lie in public",
+    "The paper printed that you lied at the debate",
     "A volunteer of yours has been defending you"
   ],
   "fills": ["The lie is the one on your record; in the lines it's the bus tax"],

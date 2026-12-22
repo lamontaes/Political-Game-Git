@@ -44,7 +44,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Two hundred people are eating off paper plates. Joan Pickett comes around the side of the stage fast, with her notes rolled up in her hand, and looks at everybody standing there, and stops at you.",
+      "text": "Two hundred people are eating off paper plates. Joan Pickett comes around the side of the stage fast, with her notes rolled up in her hand, and looks at everybody standing there, and stops at you. Virgil Tate, who's running the picnic, is right behind her, looking up at the sky.",
       "next": "a2"
     },
     {
@@ -268,7 +268,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "She comes up and holds your arm a second before she lets go of it. She puts her notes in her pocket. She's a lot better without them.",
-      "end": "Virgil finds you by the trucks after and asks if you'd do it again Thursday, in Milford. A woman you don't know hands you a pie.",
+      "end": "Virgil finds you by the trucks after and asks if you'd do it again Thursday, in Milford.",
       "records": [
         "You spoke at Joan Pickett's picnic, and they listened",
         "Joan Pickett wants you with her on the road"

@@ -92,12 +92,18 @@
       "id": "b1",
       "who": "friend",
       "text": "He's been up since Monday. He tried to shake hands with a coat rack.",
-      "next": "c0"
+      "next": "c00"
     },
     {
       "id": "b2",
       "who": "friend",
       "text": "I can't, I'm staff. And I told Earl your name.",
+      "next": "c00"
+    },
+    {
+      "id": "c00",
+      "who": "narrator",
+      "text": "Earl, who calls the numbers, taps the microphone with his finger.",
       "next": "c0"
     },
     {
@@ -109,7 +115,7 @@
     {
       "id": "c1",
       "who": "narrator",
-      "text": "A hundred and forty people turn around in their chairs. None of them are smiling. Every one of them has a marker in their hand with the cap off.",
+      "text": "A hundred and forty people turn around in their chairs. None of them are smiling. Every one of them has a marker in their hand with the cap off. Right in front of you is Mrs. Petrakis, who has nine cards and needs one more number.",
       "replies": [
         {
           "text": "(Get up there.)",
@@ -305,7 +311,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "They do give you a hand. It's short, because they need their hands. Mrs. Petrakis gets N-41 on the next ball and screams.",
-      "end": "Bill wakes up at ten and asks how he did. Nadia tells him he's for the cone.",
+      "end": "Bill wakes up at ten and asks how he did.",
       "records": [
         "You spoke for Bill Yancey at bingo, and now he's promised to fix a sidewalk",
         "Mrs. Petrakis knows your name"
@@ -325,7 +331,7 @@
       "id": "e3",
       "who": "caller",
       "text": "That's the best one we've ever had. Ladies and gentlemen, the coverall.",
-      "end": "It took twenty-two seconds. Three people come up to you later and say they liked that you were short.",
+      "end": "Nadia gives you a ride home.",
       "records": ["You said a few words for Bill Yancey at bingo"]
     }
   ]

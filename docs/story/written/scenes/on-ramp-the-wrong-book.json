@@ -14,7 +14,8 @@
       "knows_you": "Not at all",
       "wants": "To follow the sheet they gave him at the training",
       "knows": "How to look up a name. Not much past that.",
-      "has_wrong": "Thinks there's nothing he can do"
+      "has_wrong": "Thinks there's nothing he can do",
+      "label": "The poll worker"
     },
     {
       "id": "grandma",
@@ -24,7 +25,8 @@
       "knows_you": "All your life",
       "wants": "To vote where she's voted since she got married",
       "knows": "She's never missed one",
-      "has_wrong": "Thinks somebody took her name out on purpose"
+      "has_wrong": "Thinks somebody took her name out on purpose",
+      "label": "Your grandmother"
     }
   ],
   "needs": [
@@ -252,7 +254,7 @@
       "id": "e1",
       "who": "grandma",
       "text": "Well, they can check. I'm not going anywhere.",
-      "end": "The letter comes in nine days. It says her vote was counted. She puts it in the Bible.",
+      "end": "The letter comes in the mail. It says her vote was counted.",
       "records": [
         "Your grandmother voted, because you wouldn't leave",
         "You know how a vote gets lost, and how to get it back"

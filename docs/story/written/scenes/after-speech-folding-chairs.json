@@ -13,7 +13,8 @@
       "knows_you": "Never seen you before",
       "wants": "The chairs in the van, and then anybody at all for the next meeting",
       "knows": "How many people knocked on doors in October, and how many came tonight",
-      "has_wrong": "Thinks people quit because she asked too much of them"
+      "has_wrong": "Thinks people quit because she asked too much of them",
+      "label": "The woman with the chairs"
     }
   ],
   "needs": [
@@ -36,7 +37,7 @@
     {
       "id": "c1",
       "who": "narrator",
-      "text": "A woman is trying to hold a door open with her foot and carry four folding chairs. One of them gets away from her and slides down the steps to you.",
+      "text": "A woman with the President's party button on her coat is trying to hold a door open with her foot and carry four folding chairs. One of them gets away from her and slides down the steps to you.",
       "next": "c2"
     },
     {

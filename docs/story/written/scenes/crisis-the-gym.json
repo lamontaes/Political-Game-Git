@@ -24,7 +24,8 @@
       "knows_you": "Voted for you, or doesn't remember",
       "wants": "To go look for her himself",
       "knows": "She was on shift",
-      "has_wrong": ""
+      "has_wrong": "",
+      "label": "The man with the keys"
     },
     {
       "id": "girl",
@@ -34,7 +35,8 @@
       "knows_you": "Not at all",
       "wants": "Her cat",
       "knows": "The cat went under the porch",
-      "has_wrong": ""
+      "has_wrong": "",
+      "label": "His little girl"
     }
   ],
   "needs": [
@@ -44,7 +46,8 @@
   ],
   "fills": [
     "The storm, what it hit and who's missing come from the record",
-    "Whether Neil's wife is alive comes from the record; this scene ends before anybody knows"
+    "Whether Neil's wife is alive comes from the record; this scene ends before anybody knows",
+    "Every count of who got out, and who was in there, is the real one that night"
   ],
   "sources": [
     "Mayor Austin Hammond of Menasha, Wisconsin, to residents the morning after a tornado, July 2026 (Wisconsin public television transcript). Shape taken: a tired person who gives practical things, forgets where he was, and says the same true thing over again.",
@@ -317,13 +320,13 @@
       "id": "e1",
       "who": "girl",
       "text": "Can the truck get my cat?",
-      "end": "They get four more out before it's light. One of them is wearing the blue thing. The cat's under the porch, and the porch is on Dover Street now.",
-      "swaps": [
+      "endSwaps": [
         {
           "when": "Kira Aoki died",
           "text": "They get four more out before it's light. None of them is Kira. Neil's truck was the first one there."
         }
       ],
+      "end": "They get four more out before it's light. One of them is Kira Aoki.",
       "records": [
         "You were with the town on the night of the storm, and you put people to work"
       ]

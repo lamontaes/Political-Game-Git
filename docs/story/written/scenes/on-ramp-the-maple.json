@@ -35,7 +35,8 @@
   ],
   "fills": [
     "The mayor, and the decision, come from the record",
-    "How many names a recall takes, and what grounds, follows the law where you live"
+    "How many names a recall takes, and what grounds, follows the law where you live",
+    "How many names a recall takes follows the law; nobody says the number"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A07.",
@@ -110,7 +111,7 @@
     {
       "id": "b3",
       "who": "arlene",
-      "text": "Four thousand one hundred. I've got nineteen. Two of them are the same person, I think, but he was very upset.",
+      "text": "More than I've got. I've got nineteen. Two of them are the same person, I think, but he was very upset.",
       "next": "b4"
     },
     {
@@ -205,7 +206,7 @@
       "text": "Well, sure, if you want to get into all that.",
       "replies": [
         {
-          "text": "You'd get four thousand names on that. You won't get twenty on the tree.",
+          "text": "People would line up to sign that. They won't line up for the tree.",
           "next": "g1"
         },
         {
@@ -255,7 +256,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "You do four blocks on Saturday. She gives the man at every door the whole Wednesday, with the doughnut. You wait, and then you ask him if his garbage has been picked up.",
-      "end": "You get two hundred and six names. The mayor's cousin comes by on Monday at five in the morning and picks up everybody's garbage but yours and Arlene's.",
+      "end": "You get more names in one day than she got all month.",
       "records": [
         "You're going around with Arlene Voss to recall the mayor",
         "The mayor knows about you"
@@ -265,14 +266,14 @@
       "id": "e2",
       "who": "arlene",
       "text": "Press hard. It makes three copies.",
-      "end": "She gets to sixty-one by summer. She plants a new one herself, right behind the stump, where it's going to hit the wires.",
+      "end": "She keeps at it until summer.",
       "records": ["You signed Arlene's petition to recall the mayor"]
     },
     {
       "id": "e3",
       "who": "arlene",
       "text": "For mayor. You. Would you put it in writing that you'd ask before you cut something?",
-      "end": "You put it in writing. She's had it framed, and she wants to know when you're going to get a haircut.",
+      "end": "You put it in writing.",
       "records": [
         "You told Arlene Voss you'd run for mayor, and she's told the whole street",
         "You promised in writing that no tree comes down without asking whoever lives there"

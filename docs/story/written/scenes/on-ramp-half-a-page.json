@@ -204,7 +204,7 @@
     {
       "id": "h2",
       "who": "yoli",
-      "text": "The eighteenth. It's a hundred names to get on, and I've already got all of nights.",
+      "text": "Soon. I've got the date at home. You've got to turn in names to get on, and I've already got all of nights.",
       "next": "i1"
     },
     {
@@ -240,7 +240,7 @@
       "id": "e1",
       "who": "yoli",
       "text": "Okay. Okay. Go see about bed nine. Don't say anything. Don't walk different.",
-      "end": "You walk a little different. By the end of the week there's a pot of coffee on every floor that somebody's left for you.",
+      "end": "You go on up to bed nine.",
       "records": [
         "You're running for the county board with Yolanda Cruz and Dr. Pell",
         "If you win, you give up your job"
@@ -259,8 +259,8 @@
     {
       "id": "e3",
       "who": "yoli",
-      "text": "All right. Day shift's sixty people. All right, that's good. I'm still one short.",
-      "end": "You get all sixty. Yolanda finds a man who runs the flower shop across the street, and he's scared to death of needles.",
+      "text": "All right. That's a lot of people, day shift. All right, that's good. I'm still one short.",
+      "end": "You get nearly all of them. Yolanda finds somebody else to be the third.",
       "records": [
         "You got the day shift to sign for the county board slate",
         "Yolanda Cruz is running without you"
