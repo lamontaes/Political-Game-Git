@@ -5298,6 +5298,20 @@ body:not(.dev) .dev-only {
 .office-board .board-cols {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
 }
+/* Each kind that can stop you is one row, its name and its switch, so every kind shows at once. */
+.strip-board.office-board .setting {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.strip-board.office-board .setting .tab-rail {
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
 .desk-bill {
   display: flex;
   flex-direction: column;

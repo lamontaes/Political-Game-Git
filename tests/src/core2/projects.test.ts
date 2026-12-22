@@ -21,6 +21,7 @@ import {
   ribbonOf,
   ribbonsToCut,
 } from "../../../src/core2/modules/projects";
+import { officeHost } from "../../../src/core2/modules/office-day";
 import { coreAPI } from "../../../src/core2/state";
 
 // A public work is the year's award of a capital line to a town firm; it is
@@ -115,13 +116,9 @@ it(`a finished public work is offered as a ribbon, cut once, and recorded, seed 
     ).toBe(true);
     // The office day offers it, citing the record.
     const fields = localOfficeFields({
+      ...officeHost,
       officesOf: () => ["office:test"],
       localOfficesOf: () => ["office:test"],
-      keep: () => undefined,
-      prepared: () => null,
-      clearPrepared: () => undefined,
-      given: () => false,
-      lastGiven: () => undefined,
     });
     const player = core.playerId!;
     const action = OFFICE_ACTS.find((a) => a.id === "cut-ribbon")!;
