@@ -1,4 +1,4 @@
-/* global process, console, document, URL */
+/* global process, console, document, getComputedStyle, innerHeight, innerWidth, URL */
 // The opening (wire-opening-and-home, engine map line 1): a new life opens on
 // the President's address in the talk box, staged by the director as the
 // `address` scene at home, in the President's own recorded words, before the
@@ -78,12 +78,35 @@ try {
     const name = await page.locator("#talk-name").innerText();
     assert.ok(said.trim(), `${where}, box ${part + 1}: nothing is said`);
     assert.ok(name, `${where}, box ${part + 1}: the speaker is not named`);
-    await page
-      .locator(`#talk-strip .busts-person[data-person="${speaker}"]`)
-      .waitFor({ state: "visible" });
     await page.waitForLoadState("networkidle");
     for (const [width, height] of SIZES) {
       await page.setViewportSize({ width, height });
+      // Fully on screen: faded all the way in, the face drawn, inside the window.
+      await page
+        .waitForFunction((who) => {
+          const speaker = document.querySelector(
+            `#talk-strip .busts-person[data-person="${who}"]`,
+          );
+          if (!speaker?.checkVisibility()) return false;
+          for (let at = speaker; at; at = at.parentElement)
+            if (getComputedStyle(at).opacity !== "1") return false;
+          const faces = [...speaker.querySelectorAll("img")];
+          const box = speaker.getBoundingClientRect();
+          return (
+            faces.length > 0 &&
+            faces.every((img) => img.complete && img.naturalWidth > 0) &&
+            box.width > 0 &&
+            box.left >= 0 &&
+            box.top >= 0 &&
+            box.right <= innerWidth &&
+            box.bottom <= innerHeight
+          );
+        }, speaker)
+        .catch(() => {
+          throw new Error(
+            `${where}, box ${part + 1} at ${width}x${height}: ${name} is never fully on screen on the talk box`,
+          );
+        });
       const shown = await page.evaluate(
         (who) =>
           [...document.querySelectorAll(".busts-person")]
