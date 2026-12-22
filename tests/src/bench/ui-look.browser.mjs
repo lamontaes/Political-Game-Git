@@ -205,7 +205,9 @@ async function titleShare(row, on = page) {
       part.style.setProperty("transition", "none", "important");
       part.style.setProperty("color", "transparent", "important");
       part.style.setProperty("text-shadow", "none", "important");
-      part.style.setProperty("border-color", "transparent", "important");
+      // The title's own border is part of the page behind the letters; a linked word's is its underline.
+      if (part !== node)
+        part.style.setProperty("border-color", "transparent", "important");
       part.style.setProperty(
         "text-decoration-color",
         "transparent",
