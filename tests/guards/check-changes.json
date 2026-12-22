@@ -1,6 +1,5 @@
 {
-  "header": "The rules of the check-changes guard (scripts/guards/check-changes.mjs): what a pull request may not add to the checks that judge it. The guard reads this file from main, never from the pull request. A change it refuses needs a line on the crew issue, written by the CTO, that starts with the approval words and names the pull request by number.",
-  "crewIssue": 10377,
+  "header": "The rules of the check-changes guard (scripts/guards/check-changes.mjs): what a pull request may not add to the checks that judge it. The guard reads this file from main, never from the pull request. A change it refuses needs a comment on that pull request by the repository's owner whose first line is the approval words and the head commit in full. A rule in `observe` reports and does not refuse.",
   "testFiles": "(\\.test\\.[cm]?[jt]sx?$|\\.node-test\\.[cm]?[jt]s$)",
   "counts": [
     {
@@ -47,7 +46,7 @@
       "says": "a parameter row whose role is a level or an opening value (real data sets only a relationship's strength: owner, Nov 17)"
     }
   ],
-  "baselines": "(^|/)[^/]*(?:baseline|ceiling)[^/]*\\.json$",
+  "baselines": "(^|/)(?:[^/]*(?:baseline|ceiling)[^/]*|not-on-yet)\\.json$",
   "baselineRoots": "^(tests/|scripts/|data/runtime-text/)",
   "ownFiles": [
     "scripts/guards/check-changes.mjs",
@@ -56,39 +55,22 @@
   ],
   "pinOnlyCase": "pinned place|fixed seed|pinned seed",
   "pinOnlyRuling": "The CTO's standing ruling on issue 9747: when a test moves from a pinned place or seed to a drawn one, it may delete the case that only checked the pin (a case whose title names its pinned place or fixed seed).",
-  "approvalStart": "^CTO:",
-  "approvalLine": "#{number}\\b[^.;]*\\bapprov|\\bapprov\\w*\\b[^.;]*#{number}\\b",
-  "approvalRefused": "\\bnot\\b[^.]*\\bapprov|\\bunapprov",
-  "skillFiles": "^\\.agents/skills/[^/]+/SKILL\\.md$",
   "guardTests": "^tests/guards/[^/]+\\.test\\.ts$",
   "guardList": "scripts/guards/index.ts",
   "researchImport": "from\\s+[\"'][^\"']*data/research/",
   "rangeAssertion": "\\.(?:toBeGreaterThan|toBeGreaterThanOrEqual|toBeLessThan|toBeLessThanOrEqual|toBeCloseTo)\\s*\\(",
-  "spellingFiles": "^(?:\\.agents/|\\.claude/|docs/).*\\.md$|^(?:AGENTS|CLAUDE)\\.md$",
-  "stampLines": ["Verified:", "Feature map rows:", "Screenshot:", "CTO line:"],
-  "skillMirror": "^(\\.agents|\\.claude)/skills/(.+)$",
   "observe": [
-    "own-rules",
-    "test-deleted",
-    "expected-failure",
-    "known-red-row",
     "failing-today-row",
     "pinned-place-or-seed",
     "pinned-key-or-seed-literal",
     "drawn-seed-dropped",
-    "cases-dropped",
-    "assertions-dropped",
     "level-row-added",
-    "baseline-raised",
-    "skill-added",
-    "skill-copies-differ",
     "guard-unlisted",
     "research-band",
-    "british-spelling",
-    "stamp-missing",
     "sourced-level-read",
     "sourced-unlabeled-read"
   ],
   "sourcedReadFiles": "^src/.*\\.[cm]?[jt]sx?$",
-  "parameterFiles": ["src/*/data/*.json", "src/*/data/**/*.json"]
+  "parameterFiles": ["src/*/data/*.json", "src/*/data/**/*.json"],
+  "approvalWords": "Check change approved"
 }

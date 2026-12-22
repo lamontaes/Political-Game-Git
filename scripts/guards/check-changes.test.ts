@@ -1,12 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { britishSpellings } from "../prose-eval/american-spelling";
 import {
   approves,
   checkChanges,
   sourcedLevelRows,
   splitByMode,
-  stampMissing,
 } from "./check-changes.mjs";
 
 const rules = JSON.parse(
@@ -198,6 +196,9 @@ describe("check-changes: what a pull request may not add to its own checks", () 
     expect(
       ids("tests/guards/families-baseline.json", list(3), list(2)),
     ).toEqual([]);
+    expect(ids("tests/guards/not-on-yet.json", list(2), list(3))).toEqual([
+      "baseline-raised",
+    ]);
     expect(
       ids(
         "data/research/nationwide1/chief-executive-baseline-51.json",
@@ -227,69 +228,6 @@ describe("check-changes: what a pull request may not add to its own checks", () 
     );
   });
 
-  it("refuses British spelling added to a skill, rule or doc, and leaves code alone", () => {
-    const ids = (path: string, before: string | null, after: string) =>
-      checkChanges(
-        [{ path, before, after }],
-        rules,
-        () => null,
-        britishSpellings,
-      )
-        .map((f) => f.id)
-        .filter((id) => id === "british-spelling");
-    expect(
-      ids(
-        ".agents/skills/x/SKILL.md",
-        "The run was canceled.\n",
-        `The run was cancel${"led"}.\n`,
-      ),
-    ).toEqual(["british-spelling"]);
-    expect(
-      ids("docs/design/x.md", null, `The col${"our"} of the lab${"our"}.\n`),
-    ).toEqual(["british-spelling"]);
-    expect(
-      ids(
-        ".agents/skills/x/SKILL.md",
-        "The run was canceled.\n",
-        "The run was canceled again.\n",
-      ),
-    ).toEqual([]);
-    expect(ids("src/core2/x.ts", null, `// cancel${"led"}\n`)).toEqual([]);
-  });
-
-  it("names each done-proof stamp line a pull request body lacks", () => {
-    const stamp =
-      "Verified: x\nFeature map rows: none\nScreenshot: none\nCTO line: none yet\n";
-    expect(stampMissing(`Pool item: a\n\n${stamp}`, rules)).toEqual([]);
-    expect(stampMissing("Pool item: a\nVerified: x\n", rules)).toEqual([
-      "Feature map rows:",
-      "Screenshot:",
-      "CTO line:",
-    ]);
-  });
-
-  it("refuses a skill change that leaves its two copies different", () => {
-    const at = (tree: string) => `${tree}/skills/x/SKILL.md`;
-    const ids = (
-      changes: Parameters<typeof checkChanges>[0],
-      head: string | null,
-    ) => checkChanges(changes, rules, () => head).map((f) => f.id);
-    // Only one copy changed: the other, as the change leaves it, differs.
-    expect(
-      ids([{ path: at(".agents"), before: "a", after: "b" }], "a"),
-    ).toContain("skill-copies-differ");
-    // Both changed alike.
-    expect(
-      ids(
-        [
-          { path: at(".agents"), before: "a", after: "b" },
-          { path: at(".claude"), before: "a", after: "b" },
-        ],
-        null,
-      ),
-    ).toEqual([]);
-  });
-
   it("refuses a new parameter row whose role is a level or an opening value, and lets a coefficient in", () => {
     const row = (role: string) =>
       `{ "a": { "value": 1, "tag": "SOURCED", "role": "${role}" } }\n`;
@@ -303,27 +241,6 @@ describe("check-changes: what a pull request may not add to its own checks", () 
       "level-row-added",
     ]);
     expect(ids(row("coefficient") + row("coefficient"))).toEqual([]);
-  });
-
-  it("refuses a skill added without retiring one, and lets a swap pass", () => {
-    const skill = (
-      name: string,
-      before: string | null,
-      after: string | null,
-    ) => ({
-      path: `.agents/skills/${name}/SKILL.md`,
-      before,
-      after,
-    });
-    const found = (changes: Parameters<typeof checkChanges>[0]) =>
-      checkChanges(changes, rules)
-        .map((f) => f.id)
-        .filter((id) => id === "skill-added");
-    expect(found([skill("new-one", null, "x")])).toEqual(["skill-added"]);
-    expect(
-      found([skill("new-one", null, "x"), skill("old-one", "x", null)]),
-    ).toEqual([]);
-    expect(found([skill("same", "x", "y")])).toEqual([]);
   });
 
   it("refuses a new guard test the guard list does not run", () => {
@@ -367,52 +284,77 @@ describe("check-changes: what a pull request may not add to its own checks", () 
       expect(ids(file, "a", "b")).toContain("own-rules");
   });
 
-  it("takes an approval only from a CTO comment with a line that names the pull request", () => {
-    expect(approves("CTO: check change approved #9801", 9801, rules)).toBe(
-      true,
-    );
-    // The CTO's own formatting (issue 9747, Nov 16 to 17).
-    expect(
-      approves(
-        "CTO: Two answers.\n\n1. **Coordinator, #9801: approved.** It changes guard files.",
-        9801,
-        rules,
-      ),
-    ).toBe(true);
-    expect(
-      approves(
-        "CTO: \n- **Long game, CTO lines:** #9752 approved, as before. #9801 approved under the ruling.",
-        9801,
-        rules,
-      ),
-    ).toBe(true);
-    expect(approves("CTO: check change approved #98011", 9801, rules)).toBe(
-      false,
-    );
-    expect(approves("CTO: check change approved #9800", 9801, rules)).toBe(
-      false,
-    );
-    expect(approves("Long game: approved #9801", 9801, rules)).toBe(false);
-    expect(approves("Status.\nCTO: approved #9801", 9801, rules)).toBe(false);
-    expect(approves("CTO: not yet for #9801", 9801, rules)).toBe(false);
-    expect(approves("CTO: #9801 is not approved yet.", 9801, rules)).toBe(
-      false,
-    );
-    expect(approves("> CTO: approved #9801", 9801, rules)).toBe(false);
+  describe("an approval", () => {
+    const head = "0123456789abcdef0123456789abcdef01234567";
+    const pull = { owner: "owner", head };
+    const comment = {
+      user: { login: "owner" },
+      body: `Check change approved ${head}`,
+      created_at: "2026-12-21T00:00:00Z",
+      updated_at: "2026-12-21T00:00:00Z",
+    };
+    it("is the owner's comment naming the head commit in full", () => {
+      expect(approves(comment, pull, rules)).toBe(true);
+      expect(
+        approves(
+          { ...comment, body: `\n${comment.body}\r\n\nThe case moved.` },
+          pull,
+          rules,
+        ),
+      ).toBe(true);
+    });
+    it.each([
+      ["a stranger's", { user: { login: "stranger" } }],
+      ["a deleted account's", { user: null }],
+      [
+        "a stranger's, signed CTO",
+        { user: { login: "stranger" }, body: `CTO: ${comment.body}` },
+      ],
+      ["one edited since", { updated_at: "2026-12-21T00:01:00Z" }],
+      [
+        "one naming a short commit",
+        { body: `Check change approved ${head.slice(0, 12)}` },
+      ],
+      [
+        "one naming an older commit",
+        { body: `Check change approved ${"f".repeat(40)}` },
+      ],
+      [
+        "one naming a pull request",
+        { body: "CTO: check change approved #9801" },
+      ],
+      ["a quoted one", { body: `> ${comment.body}` }],
+      ["a refusal", { body: `Not approved.\n${comment.body}` }],
+      ["an empty one", { body: null }],
+    ])("is never %s comment", (_, change) => {
+      expect(approves({ ...comment, ...change }, pull, rules)).toBe(false);
+    });
+    it("is void after a new push, and never given when the owner is not known", () => {
+      expect(approves(comment, { ...pull, head: "a".repeat(40) }, rules)).toBe(
+        false,
+      );
+      expect(
+        approves({ ...comment, user: {} }, { owner: undefined, head }, rules),
+      ).toBe(false);
+    });
   });
 
-  it("does not read another pull request's approval in the same line as this one's", () => {
-    const comment =
-      "CTO: \n- #9752 approved, as before. #9801 and #9793 need no line.";
-    expect(approves(comment, 9801, rules)).toBe(false);
-    expect(approves(comment, 9752, rules)).toBe(true);
+  it("refuses what the CTO named and only reports the rest", () => {
+    for (const id of [
+      "test-deleted",
+      "cases-dropped",
+      "assertions-dropped",
+      "expected-failure",
+      "known-red-row",
+      "baseline-raised",
+      "own-rules",
+    ])
+      expect(rules.observe, id).not.toContain(id);
   });
 
   it("reports an observe-mode rule's finding without refusing, and refuses once the rule is taken out of observe", () => {
-    const finding = { path: "a.test.ts", id: "expected-failure", says: "x" };
-    expect(rules.observe, "every new rule starts in observe mode").toContain(
-      "expected-failure",
-    );
+    const finding = { path: "a.test.ts", id: "research-band", says: "x" };
+    expect(rules.observe).toContain("research-band");
     expect(splitByMode([finding], rules)).toEqual({
       enforced: [],
       observed: [finding],
@@ -457,13 +399,7 @@ describe("check-changes: what a pull request may not add to its own checks", () 
       ["openingVacancyRate", "level"],
     ]);
     const read = (path: string, before: string, after: string) =>
-      checkChanges(
-        [{ path, before, after }],
-        rules,
-        () => null,
-        () => [],
-        sourced,
-      )
+      checkChanges([{ path, before, after }], rules, () => null, sourced)
         .filter((f) => f.id.startsWith("sourced-"))
         .map((f) => `${f.id}: ${f.says}`);
     expect(

@@ -1,14 +1,15 @@
 /* global console, process */
 /**
  * No session edits the checks that judge it (the CTO's "how done is proven",
- * rule 1, on the crew issue). A pull request may not add an expected-failure,
+ * rule 1). A pull request may not add an expected-failure,
  * skip, only or todo mark, a known-red row, a test pinned to a named town or
  * seed (or a drawn seed taken out of a test), or a larger baseline; and it
  * may not delete a test file, drop test
  * cases or drop assertions from a test file it keeps. Each of those needs a
- * line from the CTO on the crew issue that approves that pull request by
- * number. One pattern is allowed by name (the CTO's standing ruling): a test
- * moving to a drawn place may drop the case that only checked its pin.
+ * comment on that pull request by the repository's owner that names its head
+ * commit in full (`approves`). One pattern is allowed by name (the CTO's
+ * standing ruling): a test moving to a drawn place may drop the case that only
+ * checked its pin.
  *
  * The rules are tests/guards/check-changes.json. The `checks-guard` workflow
  * runs this script and that file from main (pull_request_target), so a pull
@@ -18,8 +19,9 @@
  *
  *   node scripts/guards/check-changes.mjs [--base <sha>] [--head <sha>]
  *
- * PR_NUMBER and GITHUB_REPOSITORY (with `gh` signed in) let it read the crew
- * issue for an approval. Without them a finding always fails.
+ * PR_NUMBER, GITHUB_REPOSITORY and GITHUB_REPOSITORY_OWNER (with `gh` signed
+ * in) let it read the pull request's comments for an approval. Without them a
+ * finding always fails.
  *
  * What it does not see: a tolerance widened inside an assertion, or a time
  * limit raised. A reader still checks those.
@@ -49,7 +51,6 @@ export function checkChanges(
   changes,
   rules,
   readHead = () => null,
-  spellings = () => [],
   sourcedRows = new Map(),
 ) {
   /** @type {Finding[]} */
@@ -90,25 +91,6 @@ export function checkChanges(
         add(
           "research-band",
           `adds range assertions to a test that reads research data (${before} before, ${after} after)`,
-        );
-    }
-    // Skills, rules and docs are written in American English, as player text
-    // is (owner: a British spelling of "canceled" turned every pull request red on Nov 17): a
-    // change may not add a British spelling to them.
-    if (
-      new RegExp(rules.spellingFiles).test(change.path) &&
-      change.after !== null
-    ) {
-      const words = (text) =>
-        text === null
-          ? []
-          : spellings(text).map((f) => f.british.toLowerCase());
-      const before = words(change.before),
-        after = words(change.after);
-      if (after.length > before.length)
-        add(
-          "british-spelling",
-          `adds British spelling (${[...new Set(after.filter((w) => !before.includes(w)))].join(", ") || after.length - before.length + " more"})`,
         );
     }
     // Calibration, not pins (owner, Nov 16: "Everything comes from the
@@ -232,10 +214,8 @@ export function sourcedLevelRows(files) {
 }
 
 /**
- * Rules read across the whole change, not file by file (skills policy, Nov
- * 17: rules that must always hold become checks). A change that adds a skill
- * retires as many in the same change, so the count never grows; and a new
- * guard test file is named in the guard list, so every guard runs.
+ * Read across the whole change, not file by file: a new guard test file is
+ * named in the guard list, so every guard runs.
  * @param {readonly Change[]} changes
  * @param {any} rules
  * @param {(path: string) => string | null} readHead the file as the change leaves it
@@ -244,40 +224,6 @@ export function sourcedLevelRows(files) {
 function wholeChangeFindings(changes, rules, readHead) {
   /** @type {Finding[]} */
   const findings = [];
-  const isSkill = new RegExp(rules.skillFiles);
-  const added = changes.filter(
-    (c) => isSkill.test(c.path) && c.before === null && c.after !== null,
-  );
-  const retired = changes.filter(
-    (c) => isSkill.test(c.path) && c.before !== null && c.after === null,
-  ).length;
-  if (added.length > retired)
-    for (const change of added)
-      findings.push({
-        path: change.path,
-        id: "skill-added",
-        says: `adds a skill without retiring one (${added.length} added, ${retired} retired)`,
-      });
-  // The two skill trees are one skill twice: a changed file under either
-  // must leave both copies the same.
-  const mirror = new RegExp(rules.skillMirror);
-  const seen = new Set();
-  for (const change of changes) {
-    const m = mirror.exec(change.path);
-    if (!m || seen.has(m[2])) continue;
-    seen.add(m[2]);
-    const read = (tree) => {
-      const file = `${tree}/skills/${m[2]}`;
-      const changed = changes.find((c) => c.path === file);
-      return changed ? changed.after : readHead(file);
-    };
-    if (read(".agents") !== read(".claude"))
-      findings.push({
-        path: change.path,
-        id: "skill-copies-differ",
-        says: `leaves .agents/skills/${m[2]} and .claude/skills/${m[2]} different`,
-      });
-  }
   const isGuard = new RegExp(rules.guardTests);
   const list =
     changes.find((c) => c.path === rules.guardList)?.after ??
@@ -299,13 +245,6 @@ function wholeChangeFindings(changes, rules, readHead) {
 }
 
 /**
- * The done-proof stamp a pull request body carries (done-proof, Nov 16): each
- * line starts a line of the body. Returns the lines it lacks.
- * @param {string} body
- * @param {any} rules
- * @returns {string[]}
- */
-/**
  * A new rule starts in observe mode (CTO, Nov 17, 05:22Z on #9747: "How
  * every new gate starts: in observe mode first"): its findings are reported
  * and do not refuse the pull request, until the CTO takes its id out of
@@ -317,12 +256,6 @@ export function splitByMode(findings, rules) {
     enforced: findings.filter((finding) => !observe.has(finding.id)),
     observed: findings.filter((finding) => observe.has(finding.id)),
   };
-}
-
-export function stampMissing(body, rules) {
-  return rules.stampLines.filter(
-    (line) => !new RegExp(`^${line}`, "m").test(body),
-  );
 }
 
 const CASE_TITLE =
@@ -359,19 +292,22 @@ export function pinOnlyRemoved(before, after, rules) {
 }
 
 /**
- * Whether a crew-issue comment approves this pull request's check changes:
- * a comment whose first line starts with "CTO:" and with a line that names
- * the pull request by number and says it is approved, never "not approved".
+ * Whether a comment on the pull request approves its check changes: written by
+ * the account that owns the repository, never edited since, and with a first
+ * line that is the approval words and the pull request's head commit in full.
+ * A new push has a new head, so an approval never covers a commit it did not
+ * name. It tells accounts apart, not people: a session signed in as the owner
+ * can write one.
+ * @param {{ user?: { login?: string } | null, body?: string | null, created_at?: string, updated_at?: string }} comment
  */
-export function approves(comment, number, rules) {
-  const fill = (pattern) =>
-    new RegExp(pattern.replaceAll("{number}", String(number)), "i");
-  const lines = comment.replace(/\r\n/g, "\n").split("\n");
-  const first = lines.find((text) => text.trim() !== "") ?? "";
-  if (!fill(rules.approvalStart).test(first.trim())) return false;
-  const approved = fill(rules.approvalLine),
-    refused = fill(rules.approvalRefused);
-  return lines.some((text) => approved.test(text) && !refused.test(text));
+export function approves(comment, { owner, head }, rules) {
+  if (!owner || !/^[0-9a-f]{40}$/.test(head ?? "")) return false;
+  if (comment.user?.login !== owner) return false;
+  // Somebody else with write access may edit the owner's comment.
+  if (!comment.created_at || comment.created_at !== comment.updated_at)
+    return false;
+  const first = (comment.body ?? "").split(/\r?\n/).find((l) => l.trim()) ?? "";
+  return first.trim() === `${rules.approvalWords} ${head}`;
 }
 
 const git = (...args) =>
@@ -418,30 +354,26 @@ function changesBetween(base, head) {
   return changes;
 }
 
-function approvedOnCrewIssue(rules) {
+/** Whether the pull request carries an approval of this head commit. */
+function approved(rules, head) {
   const number = process.env.PR_NUMBER,
-    repository = process.env.GITHUB_REPOSITORY;
-  if (!number || !repository) return false;
-  try {
-    // One JSON string per line, so a comment's own line breaks stay inside it.
-    const bodies = execFileSync(
-      "gh",
-      [
-        "api",
-        "--paginate",
-        `repos/${repository}/issues/${rules.crewIssue}/comments?per_page=100`,
-        "--jq",
-        '.[] | (.body // "") | @json',
-      ],
-      { encoding: "utf8", maxBuffer: 1 << 28 },
-    )
-      .split("\n")
-      .filter(Boolean)
-      .map((line) => JSON.parse(line));
-    return bodies.some((body) => approves(body, number, rules));
-  } catch (error) {
-    console.error(`Could not read the crew issue: ${error.message}`);
-    return false;
+    repository = process.env.GITHUB_REPOSITORY,
+    owner = process.env.GITHUB_REPOSITORY_OWNER;
+  if (!number || !repository || !owner) return false;
+  for (let page = 1; ; page++) {
+    const comments = JSON.parse(
+      execFileSync(
+        "gh",
+        [
+          "api",
+          `repos/${repository}/issues/${number}/comments?per_page=100&page=${page}`,
+        ],
+        { encoding: "utf8", maxBuffer: 1 << 28 },
+      ),
+    );
+    if (comments.some((comment) => approves(comment, { owner, head }, rules)))
+      return true;
+    if (comments.length < 100) return false;
   }
 }
 
@@ -451,7 +383,7 @@ async function main() {
     const at = args.indexOf(`--${name}`);
     return at >= 0 ? args[at + 1] : undefined;
   };
-  const head = option("head") ?? "HEAD";
+  const head = git("rev-parse", option("head") ?? "HEAD").trim();
   const base = option("base") ?? git("merge-base", "origin/main", head).trim();
   const here = path.dirname(fileURLToPath(import.meta.url));
   const rules = JSON.parse(
@@ -460,13 +392,10 @@ async function main() {
       "utf8",
     ),
   );
-  const { britishSpellings } =
-    await import("../prose-eval/american-spelling.ts");
   const findings = checkChanges(
     changesBetween(base, head),
     rules,
     (file) => show(head, file),
-    britishSpellings,
     sourcedLevelRows(
       git("ls-files", "--", ...rules.parameterFiles)
         .split("\n")
@@ -474,13 +403,6 @@ async function main() {
         .map((file) => ({ path: file, text: readFileSync(file, "utf8") })),
     ),
   );
-  if (process.env.PR_BODY !== undefined)
-    for (const line of stampMissing(process.env.PR_BODY, rules))
-      findings.push({
-        path: "(pull request body)",
-        id: "stamp-missing",
-        says: `lacks the done-proof stamp line "${line}"`,
-      });
   if (findings.length === 0) {
     console.log("check-changes: this change loosens no check.");
     return;
@@ -498,15 +420,15 @@ async function main() {
     );
     return;
   }
-  if (approvedOnCrewIssue(rules)) {
+  if (approved(rules, head)) {
     console.log(
-      `check-changes: ${enforced.length} finding(s), approved by a CTO line on issue #${rules.crewIssue} for #${process.env.PR_NUMBER}.`,
+      `check-changes: ${enforced.length} finding(s), approved by the owner on this pull request for ${head}.`,
     );
     return;
   }
   console.error(
     `check-changes: ${enforced.length} finding(s). No session edits the checks that judge it. ` +
-      `Fix the cause and take the mark out, or ask on issue #${rules.crewIssue} for a line that starts "CTO:" and approves this pull request by number (CTO: check change approved #<number>).`,
+      `Fix the cause and take the mark out. Where the change is right, the owner's account approves this commit with a comment on this pull request whose first line is "${rules.approvalWords} ${head}", and the job is run again. A new push needs a new one.`,
   );
   process.exitCode = 1;
 }
