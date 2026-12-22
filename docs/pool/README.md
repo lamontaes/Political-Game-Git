@@ -2,7 +2,7 @@
 
 Owner, Oct 15, 2026: "the pool needs to have ALL work so nothing is lost or falls through the cracks, from bug fixes to features, everything, all in one place so I can view everything and every session can just pick something up."
 
-This folder is that place. It replaces the pool lists inside work orders, the "Needs from other sessions" lists in status files, the GitHub Project (sessions cannot write it) and the CTO's memory. If work is not here, it does not exist.
+This folder is that place. It replaces the pool lists inside work orders, the "Needs from other sessions" lists in status files, the GitHub Project (sessions cannot write it) and the CTO's memory. If work is not here, it does not exist, except a job the CTO briefs directly: that needs no item and no claim (CTO, Dec 21).
 
 ## How it works
 
@@ -12,7 +12,7 @@ This folder is that place. It replaces the pool lists inside work orders, the "N
 - **Claim on main, before you build** (owner, Oct 15): run `npm run pool -- claim <id> --branch <your-branch>`; it pushes a one-file commit to main so every session sees the claim within seconds. If it says already claimed, take the next item. Status changes (`in-pr`, `blocked`) go the same way (`npm run pool -- status <id> in-pr --pr N`). Never edit an item's status in your feature PR. Line 1 of your PR body is exactly `Pool item: <id>` (no backticks): when the PR merges into main, the pool-done workflow flips that item to `merged` by itself (it also finds an `in-pr` item whose `pr:` field names the PR), and a merger can set the same with `npm run pool -- status <id> merged --pr N`. `merged` means the work is on main and no second session has seen it in the running game yet; it is not `done`. A merge into another PR's branch flips nothing. `status` also takes `open` and `blocked --blocked-on <id>`.
 - **Seen in the game makes it done** (owner's ruling, Nov 3, as `OWNER-DECISIONS.md` records it: "Checkers never hold a merge; nothing is done until a second session replays its finish line on main; only confirmed work moves the number"). A second session, never the builder, opens the game on main in a drawn place, replays the item's Done when and runs `npm run pool -- seen <id> --by <who> --place "<place>" --seed <seed> --main <commit> --saw "<what was on screen, 8 words or more>"`. That sets `done`, records `seen-by` and `seen-at`, and adds the line to the item's Notes. When the game does not show it, `npm run pool -- seen <id> --not --by <who> --place "<place>" --seed <seed> --main <commit> --saw "<what was seen instead>"` sets the item back to open with that line in Notes, so the next builder reads why. The index lists what is waiting under "Merged, waiting to be seen in the game", oldest merge first. Work with no running-game check (docs, skills, pool hygiene) is closed by the CTO with `npm run pool -- status <id> done --by=cto`, and `dropped` is set the same way (the `--` is required, since npm swallows a flag written before it; `POOL_BY=cto` in the environment works too).
 - **Build gates:** an item with `after:` waits until those items are merged (a gate opens at merge and does not wait for the seen check); the index lists it under Gated and keeps it out of Next up, so take the top of Next up without reading further. **Merge gates** (the changed-file checks, the morning check) are the merger's problem; a builder only writes its one gate line.
-- **A merger's send-back reopens the item** (owner, Oct 15): the merger sets it open with the reason and the branch in Notes; the next builder claims it with that branch, which transfers the branch to them, and finishes it there (`merger` (pr-fixer part)). Bugs the merger finds elsewhere become new items.
+- **A merger's send-back reopens the item** (owner, Oct 15): the merger sets it open with the reason and the branch in Notes; the next builder claims it with that branch, which transfers the branch to them, and finishes it there. Bugs the merger finds elsewhere become new items.
 - **Stale claims** (owner, Nov 10): a claim older than twice its item's time box (the first number of hours in its Time box, 4 when none), whose branch has had no push for that long either (or, with no branch, whose claim time is that old), is released by the next `npm run pool -- next`: the item goes back to open, keeps `branch:` and `pr:`, and gets a Notes line saying when, why and where to continue. `next` then offers it as **continue**. A builder who stops on purpose runs `npm run pool -- release <id> --reason "<one sentence>"`, which does the same with the reason.
 - **Adding:** `npm run pool -- add <id> --title ... --area ... --kind ... --priority N --size S|M|L [--after a,b] --what ... --cause ... --fix ... --timebox <hours> --rules ... --done ... --waits ... --files ... --model ... --effort ... --root ... --lead ...` creates the item at the standard and pushes it to main. Every flag but `--after`, `--size` and `--notes` is required, whatever the priority; `add` lists what is missing and refuses an item that would fail the standard or the quality check below.
 - **Size** (owner, Oct 15): an L item is split by the session that claims it into bounded sub-items in the pool (each S or M with its own done-when) before any building; the L item becomes `blocked-on` its parts.
@@ -21,21 +21,13 @@ This folder is that place. It replaces the pool lists inside work orders, the "N
 
 ## Pool notes go in one bundle an hour
 
-A change that touches only `docs/pool/items` (a cause written in, a new item, a note, a relabel) is one commit on the hour's own branch, `pool/notes-<date>-<hour>`, which has one pull request open. Desk B gates it and the CTO merges it once an hour, then a fresh branch is cut from main (owner, Nov 11). A game pull request still changes its own item inside itself, and rules, checks, skills and docs keep their own pull requests. While more than 150 game pull requests are open, `next` hands out no new item. The skill `pool-notes` is the how.
+A change that touches only `docs/pool/items` (a cause written in, a new item, a note, a relabel) is one commit on the hour's own branch, `pool/notes-<date>-<hour>`, which has one pull request open. Desk B gates it and the CTO merges it once an hour, then a fresh branch is cut from main (owner, Nov 11). A game pull request still changes its own item inside itself, and rules, checks, skills and docs keep their own pull requests. While more than 150 game pull requests are open, `next` hands out no new item.
 
 ## Prompts
 
 ### Any agent
 
-Any agent with repository access (Claude, Codex, Cursor, Antigravity, Muse or another) may take pool items. The paste command, with the level filled in, is in [START-A-BUILDER.md](START-A-BUILDER.md) under "The command to paste"; that page is the whole loop. The claim on main is the only coordination; merger sessions merge, and nobody merges their own PR.
-
-### Merger
-
-> Read AGENTS.md and .agents/skills/merger/SKILL.md in lamontaes/Political-Game-Git. Act as the merger for your share: <PR numbers with an even number | odd number | number mod 4 equal to N>, <oldest | newest> first; start every comment with "<Name> merger:". For each open PR in your share, merge main into it, run only the changed-file checks in your own cloud environment (never the full suite, never wait on GitHub's runs), apply the morning check, merge on green or comment once with the exact reason, mark merged items merged with `npm run pool -- status <id> merged --pr N` (never done; a second session's `pool seen` does that), and cancel stale GitHub runs. Never merge a PR you authored, never force-push, never run the full suite. End with a table of what you did. If the latest release run on main is red, claim the pool item release-main-red, fix it at the root on its own branch and PR, then go on with your work. When you send a PR back, set its pool item open with the reason and branch in Notes, and file any other defect you find as a new pool item. You are in a cloud environment: set OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" on every npm command and never ask the owner to confirm it.
-
-### Checker
-
-> Read AGENTS.md and the "Done" section of .agents/skills/play-first/SKILL.md in lamontaes/Political-Game-Git. Start the bench (`npm run bench`) and play as the owner would, one hour, from a new game in a drawn place: note every defect with what you did, what you saw and what you expected, and file each as a pool item in docs/pool/items (kind bug, priority 1 for anything that stops play), with screenshots, on one branch and one PR. Never edit code. You are in a cloud environment: set OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" on every npm command and never ask the owner to confirm it.
+Any agent with repository access (Claude, Codex, Cursor, Antigravity, Muse or another) may take pool items. The paste command, with the level filled in, is in [START-A-BUILDER.md](START-A-BUILDER.md) under "The command to paste"; that page is the whole loop. The claim on main is the only coordination, and the CTO merges every pull request.
 
 ## The item file
 
@@ -70,11 +62,11 @@ source: overnight order Session A; stopgap SG-GOV-REACH-A-cannabis
 
 **Fix.** What to change, in plain words. For `Needs cause.` it reads `None until the cause is found.`
 
-**Time box.** Hours for one session of the model named in `model:` (owner, Oct 26: every assignment is SMART, `.agents/rules/smart-and-look-first.md`). When it runs out, push what passes, set the state honestly with a one-line note, and stop.
+**Time box.** Hours for one session of the model named in `model:` (owner, Oct 26: every assignment is SMART, `AGENTS.md`). When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
 **Rules.** The owner rulings and AGENTS.md rules that bind this item, by name (no dice; an effect is a read; one rule, all 56 places; the chain is the acceptance).
 
-**Done when.** What a second session sees in the running game, in a drawn place, by record where it can: which screen, which record id, which test or guard proves it. An item that asks the owner anything carries the reading line (`Read: OWNER-DECISIONS (...), DECISION-REGISTER, LAW; searched: ...`).
+**Done when.** What a second session sees in the running game, in a drawn place, by record where it can: which screen, which record id, which test or guard proves it. An item that asks the owner anything carries the reading line (`Read: OWNER-DECISIONS (...), DECISION-REGISTER; searched: ...`).
 
 **Waits on.** `Nothing.`, or the items or rulings it waits for (the same as `after:` and `blocked-on:`, in words).
 

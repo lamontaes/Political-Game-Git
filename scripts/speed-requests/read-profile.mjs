@@ -8,7 +8,7 @@
  *   node scripts/speed-requests/read-profile.mjs <file.cpuprofile> [--under <functionName>] [--from <s> --to <s>] [--top 40]
  *
  * Times are seconds of the profile; a profiled run is about 1.35 times slower
- * than an unprofiled one (speed-work skill), so convert before quoting.
+ * than an unprofiled one (verify skill), so convert before quoting.
  */
 import { readFileSync } from "node:fs";
 

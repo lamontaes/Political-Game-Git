@@ -42,19 +42,20 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "no-dice",
     rule: "No seeded roll or fixed percentage decides what a person, business, official or body does.",
-    readMore: ".agents/rules/standing-skills/no-dice/SKILL.md",
+    readMore: "AGENTS.md, Rules for the code; skill simulation",
     command: ["node", "scripts/zero-dice-guard.mjs"],
   },
   {
     id: "old-imports",
     rule: "The new core is the engine: nothing new imports the old core.",
-    readMore: "AGENTS.md, first bullet; docs/design/core2-porting-plan.md",
+    readMore:
+      "AGENTS.md, Rules for the code; docs/design/core2-porting-plan.md",
     command: ["node", "scripts/core2-guard/old-imports.mjs"],
   },
   {
     id: "no-second-source",
     rule: "One engine per mechanic and one source per fact: no second writer of an event kind, no new importer of the old core.",
-    readMore: "AGENTS.md, first bullet",
+    readMore: "AGENTS.md, Rules for the code",
     command: vitest("tests/guards/no-second-source.test.ts"),
   },
   {
@@ -102,7 +103,7 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "research-data-has-reader",
     rule: "An effect is a read, not a record: every research file has code that reads it, and the unread list only shrinks.",
-    readMore: "AGENTS.md, Standing owner rules, An effect is a read",
+    readMore: "AGENTS.md, Rules for the code",
     command: vitest("tests/guards/research-data-has-reader.test.ts"),
   },
   {
@@ -128,8 +129,7 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "scene-pictures",
     rule: "Every scene type is mapped to a picture in the one list, and a missing picture never holds work back: a scene with no fitting picture ships on its fallback with a line in the pictures-wanted list.",
-    readMore:
-      ".agents/rules/scene-pictures.md; skill scene-pictures; docs/art/SCENE-PICTURES.md",
+    readMore: "skill screens; docs/art/SCENE-PICTURES.md",
     command: vitest("tests/guards/scene-pictures.test.ts"),
   },
   {
@@ -149,7 +149,7 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "day-zero",
     rule: "Day one in motion: the day-zero file is well formed, its known-red list only shrinks, and every module has answered what its records hold on day zero.",
-    readMore: "skill day-one-in-motion; src/core2/data/opening/day-zero.json",
+    readMore: "skill simulation; src/core2/data/opening/day-zero.json",
     command: vitest("tests/guards/day-zero.test.ts"),
   },
   {
@@ -170,7 +170,7 @@ export const GUARDS: readonly Guard[] = [
     id: "one-face-one-card",
     rule: "One face part and one person card: a face is drawn only by the face part from the one face record, and a person shown by face and name only by the person card.",
     readMore:
-      "tests/guards/one-face-one-card.test.ts, its header; AGENTS.md, one screen renderer per menu type",
+      "tests/guards/one-face-one-card.test.ts, its header; AGENTS.md, Rules for the code",
     command: vitest("tests/guards/one-face-one-card.test.ts"),
   },
   {
@@ -184,7 +184,7 @@ export const GUARDS: readonly Guard[] = [
     id: "person-card-headings",
     rule: "A person card's headings never show a slot: every heading label is worded with its slots filled.",
     readMore:
-      "tests/guards/person-card-headings.test.ts, its header; skill player-screen-text",
+      "tests/guards/person-card-headings.test.ts, its header; skill screens",
     command: vitest("tests/guards/person-card-headings.test.ts"),
   },
   {
@@ -203,21 +203,20 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "daily-register",
     rule: "Not everything is tracked every day: every daily engine step and every kept table is written in the daily register, and a daily step or a table that grows unfolded is approved by name; the unapproved list only shrinks.",
-    readMore:
-      ".agents/rules/cadence-and-summaries.md; docs/design/daily-register.md; skill cadence-and-summaries",
+    readMore: "docs/design/daily-register.md; skill simulation",
     command: vitest("tests/guards/daily-register.test.ts"),
   },
   {
     id: "english",
     rule: "Player text is American English, never restates where the player is or who is there, and carries no developer text; the known lists only shrink.",
     readMore:
-      "tests/guards/english/ (allowlist.ts holds the one allowlist); AGENTS.md, American English everywhere",
+      "tests/guards/english/ (allowlist.ts holds the one allowlist); AGENTS.md, Rules for the code",
     command: vitest("tests/guards/english/"),
   },
   {
     id: "kit-only-ui",
     rule: "Every piece of UI comes from the UI kit in src/bench/ui/, nothing invented; the known markup outside it only shrinks.",
-    readMore: ".claude/skills/screen-to-mock/SKILL.md",
+    readMore: ".claude/skills/screens/SKILL.md",
     command: vitest("tests/guards/kit-only-ui.test.ts"),
   },
   {
@@ -230,13 +229,13 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "canned-content",
     rule: "No hand-written player text in code; removed canned content stays removed.",
-    readMore: ".claude/skills/player-screen-text/SKILL.md",
+    readMore: ".claude/skills/screens/SKILL.md",
     command: vitest("tests/canned-content-guard.test.ts"),
   },
   {
     id: "director-numbers-in-data",
     rule: "Every number lives in a parameter table, and every stopgap the director marks is registered.",
-    readMore: "AGENTS.md, Placeholders",
+    readMore: "AGENTS.md, Rules for the code",
     command: vitest(
       "tests/src/director/director.test.ts",
       "-t",
@@ -246,7 +245,7 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "pool",
     rule: "The pool is the backlog: the index is current, and every item is well formed and SMART, with every path it names still in the repository.",
-    readMore: "docs/pool/README.md; .agents/rules/smart-and-look-first.md",
+    readMore: "docs/pool/README.md; .agents/rules/pool-item-standard.md",
     // The whole pool, not only the items a change touches (Dec 7): a change
     // that deletes or moves a file answers for every item that names it.
     // Narrowed to the changed items, the Dec 6 docs deletion merged green
@@ -256,8 +255,7 @@ export const GUARDS: readonly Guard[] = [
   {
     id: "reading-line",
     rule: "A question for the owner shows the look-first search: an OWNER DECISIONS NEEDED section that is not none carries the reading line.",
-    readMore:
-      ".agents/rules/smart-and-look-first.md; .claude/skills/look-first/SKILL.md",
+    readMore: "AGENTS.md, How to work",
     command: ["node", "scripts/guards/reading-line.mjs"],
   },
   {
@@ -289,7 +287,7 @@ export const GUARDS: readonly Guard[] = [
     id: "wording",
     rule: "Player wording carries no bookkeeping language; the counts only go down.",
     readMore:
-      ".claude/skills/player-screen-text/SKILL.md; scripts/english-check/wording.ts",
+      ".claude/skills/screens/SKILL.md; scripts/english-check/wording.ts",
     command: ["node", "--import", "tsx", "scripts/english-check/wording.ts"],
   },
 ];

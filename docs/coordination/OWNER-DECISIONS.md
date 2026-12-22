@@ -2,6 +2,41 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 21, 2026, late evening: whole scenes may be written ahead if they vary; a blind writing tryout; the Fable advisor for every session; the calendar (owner, verbatim; each line says where he said it; recorded by the CTO)
+
+- **Scenes may be written whole ahead of time, as long as they vary** (11:16 p.m., in the CTO's thread). The CTO asked: "Can scenes be written whole ahead of time, starting with one for you to play and grade?" He answered: "Yes. With 2 exceptions." He went straight on to ask for two writing sessions and for the advisor, both below.
+  - CTO's reading, not his words: the two exceptions are things to do as well, not limits on whole scenes. His yes replaces the Nov 17 ruling against stock lines for whole scenes only.
+  - Two minutes later: "I'm just nervous about scenes being repetitive and stuff. Can you at least... What I was trying to do with the story engine is vary the structure, time, place, manner, etc. of interactions. Is there a way you can do that still while still pre-writing scenes? So that way things still change depending on who's saying it, your relationship history, etc. That it's dynamic."
+  - CTO's reading, not his words: a stored scene carries several versions, and its lines change with who is speaking and their history with the player. The world supplies the people, places and facts. How often a line repeats over a played year is measured before scenes are added in bulk. Single stock lines are not covered: Nov 17 still holds for them, except the lines he liked and brought back on Nov 27.
+- **He grades the writing blind** (11:16 and 11:29 p.m., in the CTO's thread): "Give them both the same few tasks or whatever, and I want to see how they write things in terms of lies, like the full system lies, or anything, debates, speeches, etc." And: "Have them have a limited assignment so I can grade where I think is better. I want to do it blindly."
+  - Changed at 11:56 p.m., in Claude Duet's thread: "I actually wanted them to take different scenarios and write, so I'm not reading the same thing." And: "what I'm trying to do is like hit across the game to make sure that this is something I can trust in the long term. So like multiple exchanges and dialogue, etc. The narrator, the narrator interjecting where possible, where needed, all that."
+  - CTO's reading, not his words: nobody writes down who wrote which scene, or what they think of the writing, anywhere he can read it until his grades are saved.
+- **Every session asks the Fable advisor when it is stuck** (11:16 p.m., in the CTO's thread): "be sure you tell those sessions and every other session, anytime it gets stuck or has a question at any turn, tell it to use the Fable Advisor, because it can get things right the first time and it costs me absolutely no usage."
+- **The calendar** (11:22 p.m., in Claude Duet's thread, on pictures of the office calendar): "Visually, these are much, much better. It's much more readable. Though I don't want text wrapping. The calendar, I mean, look at the size of the screen compared to the words and the calendar. Like, the balance doesn't match. And you should be able to click the calendar and figure out, because the mayor will do more than one thing every day."
+  - On how full a day should be: "Now, obviously, not all of it has to be playable, but, you know, it's got to give that vibe."
+  - CTO's reading, not his words: no wrapped or cut-off labels, bigger words, a day opens to show what is in it, and an official's day holds several things from the world's own records. Some play as scenes and the rest just happen.
+- **He wants to see new looks for the screens** (11:47 p.m., in Claude Duet's thread): "I wouldn't mind Opus redesigning the UI, honestly. I'd like to see a few concepts."
+  - On the three looks he was sent (Dec 22, 12:40 a.m., same thread): "Honestly, I'm not really huge on any of them." At 12:45 a.m., when Duet asked what bugged him most: "Too flashy". Duet had offered that as one of three answers.
+  - None of the three is built. A calmer second round is being drawn. OPEN: which look the screens get.
+- **Sessions keep their Haiku agents on** (10:15 p.m., in Claude Duet's thread, on Duet and the CTO messaging each other): "Can you message the Opus session, and can it message you directly? If so, you guys can do that instead of the Haiku agents, but the Claude sessions need to keep those on." At 10:57 p.m., same thread: "I was just going to say, make sure every session on this account knows to have their Haiku helper updating, and I'm going to tell the other account."
+
+## Dec 21, 2026: the CTO owns the code, the screens, GitHub and the checks; no fallbacks; four cloud sessions, each with one Haiku agent for its notes (owner, verbatim, in the CTO's thread; recorded by the CTO)
+
+- **The CTO decides and does not need to ask** (Dec 21): "im giving you full ownership". And: "You can update whenever you want. You don't need to ask me for permission to do anything. I'm giving you a blanket yes. An explicit yes."
+  - On saves: "My saves do not matter one bit. The game does not exist now. So you can delete saves, test saves, play old saves, start new saves."
+  - On screens: "You also have full authority to make visuals look better across the whole game. You can rip it all out."
+  - On GitHub, AGENTS.md, workflows and checks: "And I'm also extending your blanket, whatever, to GitHub and AgentsMD even. You can edit the entire workflow. You can save, delete, change, checks, etc. I'm giving you complete ownership over all of it. Like, because I just want this to last, and I want to be able to actually make progress on this." Later the same day: "you can change anything. skills, guards, etc"
+  - CTO's reading, not his words: this is the CTO's to use. A building session changes a check, a rule or a workflow only when the CTO assigns it, and the CTO still reviews and merges.
+- **No fallbacks** (Dec 21): "Note, I hate these fallbacks anywhere in my code. There should be no fallbacks in my game. It should work. I want every single fallback removed."
+  - CTO's reading, not his words: when something the code needs is missing, it fails out loud in tests and at build, and never swaps in a guess, a blank or another place's number. OPEN, asked Dec 21 and not answered: whether a small town's unresearched rule may still be worked out from similar towns (his Sept 28 and Oct 2 rulings) or that town waits until its rules are read.
+- **Four Opus cloud sessions on this account** (Dec 21): "yes. you can start 4 opus sessions cloud". This changes the Nov 17 rule that this account is only for the CTO and Duet. Each may run one helper: "I'll allow them all one Sonnet subagent for parallel work."
+- **Normal cloud sessions, not routines** (Dec 21): "I don't see why you don't just open normal Claude Code sessions, because when I use another Claude account, it can do that, but you never do that." And: "Cloud. Like it's a local session that opens Cloud sessions. I don't know why you don't do that."
+- **Private notes go to Google Drive; this repository is public on purpose** (Dec 21): "there is a private limit. thats why im giving you carte blanche. google drive is private"
+- **One Haiku agent keeps each session's notes** (Dec 21, 9:54 p.m., first said of another project of his in another thread; Claude Duet relayed these quotes to the CTO's thread at 9:57 p.m., and the CTO did not hear them from him directly): "I think I want to allot every session that works for me one Haiku agent to do those updates and docs. So that way a coordinator chat doesn't even have to worry about stuff being current or not. The session will keep it current." And: "that Haiku agent can both serve to write and read an alert."
+  - For this game (9:55 p.m.): "I want the same setup over there. Everything's allotted one Haiku agent to read and write and alert, so that way things get written in its appropriate doc."
+  - CTO's reading, not his words: this is a second helper beside the Sonnet one, so a session runs two at most. The session calls it when a piece of work starts, finishes, gets blocked or is handed over, and before it stops; there are no timers. It writes only its own session's doc, in Google Drive, from facts the session hands it. It reads the CTO's notes and the newest rulings and says what is new. It decides nothing, and an alert is never a go-ahead.
+- **OPEN, asked Dec 21 and not answered** (whole scenes, first on this list, was answered at 11:16 p.m.; see the section above): whether the real tables are deleted before or after the game is playable (Nov 7 against Dec 7); and whether one town and county life comes first or every level at once (Oct 27).
+
 ## Dec 7 to 10, 2026: no real figures in the game, delete the real tables, the CTO is back (owner; Dec 7 to 9 are his direct asks as the transitional CTO quoted them in pull request bodies, and whether he typed each one or picked it from offered answers isn't recorded; Dec 10 is verbatim, recorded by the CTO)
 
 - **No real figures in the game** (Dec 7; quoted in #11592, #11596 and #11597): "No real figures in my game. Every number comes from the world's own simulation, run from 1925."
@@ -4949,3 +4984,106 @@ Binds (at the time): the finding penalty is unverified. Superseded by item 6 (de
 ---
 
 Method: 23 Drive searches, 10 files read (items 1, 4, 5, 8, 9, 11, 12, 14, 17, 18), the rest from search snippets and marked as such. Dates are the dates written inside each document where given, otherwise the Drive date. Nothing was edited outside this file.
+
+## Older words, found Dec 21, 2026 in the skills deleted that day (Oct 13 to Dec 2, 2026, and a few undated; owner, as those files quoted him; recorded by the CTO)
+
+The 74 quotes in the lists by subject are old and were never logged. Each counts at its own date, not at Dec 21, so any newer ruling above wins. **Only the words inside quotation marks are his.** The few words before each quote are a builder's label for finding it. A label is not a ruling: some quotes are a complaint about one line or one screen, and the label can make them sound wider than they are. "..." may be the old file's cut or his own. The file named after each is where it stood, and git keeps it at commit `e54aee9c6c`. Nine more quotes stood near his name without plainly being his, so they are not here.
+
+**Game**
+
+- Nov 16, everything must link to everything else: "you have to link it to everything else. This stuff can't exist independently. That goes for everything in this game." (`skills/done-proof`)
+- Nov 15, a scene must have an outcome: "If a scene doesn't have an outcome and it's just happening to happen, then it shouldn't be a scene" (`skills/look-first`)
+- Nov 8, many scenes within one kind: "you could get 30 different scenes within there" (`skills/scene-producers`)
+- Oct 26, calibrate scenes from real lives: "use real life people's as examples. It can be a known American, unknown American, president, congressman, mayor, city councilman, school member, anyone... It can be copyrighted material because, again, you're just using it as calibration, and take scenes from their life. See if the engine can produce it. If not, work the framework of the dialogue in, and that will affect other scenes." (`skills/scenes-from-life`)
+- Nov 15, add many scenes from real lives: "keep adding a bunch of scenes... use people's real lives" (`skills/scenes-from-life`)
+- Nov 24, pre-written first scene versions: "This first scene can be a little pre-written ... maybe 10 ways it could happen. So that way it can smoothly introduce you into the game." (`skills/story-writer`)
+- Nov 17, scene click count not specified: "this should not be specified." (`skills/words-engine`)
+- Oct 26, words and scenes biggest problem: "the biggest problem [is] words and scenes." (`skills/scene-standard`)
+
+**People and talk**
+
+- Oct 27, Journal written as story from birth: "this journal needs to be written like a story, not individual fucking sections, but written like a story from birth." (`skills/journal-writer`)
+- Nov 8, news with no story: "this isn't news. I mean, this is it. There's no story." (`skills/news-writer`)
+- Nov 12, replies that do not reply: "the same bullshit I talked about yesterday with the just non-replies." (`skills/pre-grade`)
+- Oct 26, conversation with no reason: "there was no reason to have that conversation." (`skills/scene-standard`)
+- Nov 12, speech has no theme: "There's no theme for the speech. That's a problem." (`skills/speech-writer`)
+- Nov 12, speech states no believed ideas: "We're not talking about any ideas that this person believes in." (`skills/speech-writer`)
+- Nov 12, speech takes no side on debt: "Is he for it? Is he against it?" (`skills/speech-writer`)
+- Nov 24, no replies where no reason, parents: "maybe you shouldn't even be able to reply to those, especially if you're with your parents." (`skills/story-writer`)
+- Oct 24, get English engine in, grades later: "Quit worrying about my grades ... Get the English engine in the game. That should make every single piece of dialogue available. If I find pieces I don't like or I keep grading, you can keep updating it, and that will keep tuning the engine." (`skills/words-engine`)
+- Nov 11, all lines through the English engine: "all the lines in the game need to be run through the English engine... a ton of different speech versions, a ton of different inserts" (`skills/words-engine`)
+- Nov 16, replace graded samples, all different: "remove those 14 and update or replace those 80, have them all be different" (`skills/words-engine`)
+- Nov 17, scene note built as a line: "You took that literally." (`skills/words-engine`)
+- Nov 17, delete thousands of old lines: "I don't care if it's thousands of lines or words. Delete it." (`skills/words-engine`)
+- Oct 24, copyrighted sources fine, no citing: "There's plenty of stuff, even copyrighted, out there. You don't have to cite stuff." (`skills/words-engine/references/banks-and-grading.md`)
+- Nov 15, grades should hit multiple engine parts: "my grades should hit multiple parts of the engine at once" (`skills/words-engine/references/banks-and-grading.md`)
+- Nov 12, fix the engine, not one speech: "You're focusing too much on the president's speech when the problem is the engine" (`skills/words-engine/references/composer.md`)
+- Nov 8, address is never bad news: "the address... it's always good news. It's never bad news" (`skills/words-engine/references/term-read.md`)
+- Nov 8, address driven by effects and temperament: "needs to work off of effects or in-laws and people around them and their temperament and their personality" (`skills/words-engine/references/term-read.md`)
+- Oct 23, batch updates should change whole game: "every time I update a batch or something, it should update through the entire game" (`skills/words-engine/references/words-machine.md`)
+- Nov 14, people do not quote statistics: "they shouldn't just say the unemployment rate is 4.6, it should say like, times are tough... Like in normal life, people don't say, oh, the unemployment rate is 4.6%" (`skills/words-engine/references/words-reads.md`)
+- Nov 14, American English only: "Be sure that it's talking in American English... There better not be any British English in this word session." (`skills/words-engine/references/words-reads.md`)
+
+**Screens**
+
+- Nov 16, dev mode should do all tracing: "all this stuff that you're tracing, if it's not already being traced by the dev mode, it should be being traced by that. So be sure you add that capability. Again, this dev mode is essentially doing all of that tracing, but in the game. So you don't have to look at the code every time." (`skills/dev-tester`)
+- Nov 12, news toast faulted like the news line: "Neither does the news toast." (`skills/news-writer`)
+- Nov 11, dates shown as words, not numbers: "Don't let dates go 2025-8 like how they are in the council member thing. Like, have August 2025 or something" (`skills/player-screen-text`)
+- Nov 11, repeated word after names in lists: "it looks like against is a name every time" (`skills/player-screen-text`)
+- Nov 11, menu covering the people: "it's being covered up by the menu" (`skills/player-screen-text`)
+- Oct 26, UI still a jumbled mess: "I've given a billion UI samples. Why the hell is this still a jumbled mess?" (`skills/screen-to-mock`)
+- Oct 26, unify duplicate independent UI pieces: "There's a bunch of independent UI things... This all needs to be unified... there's too much duplication." (`skills/screen-to-mock`)
+- Nov 17, stuck menu during playtest: "I think I'm stuck... I pressed escape" (`skills/verify/references/play-walks.md`)
+
+**Elections**
+
+- Oct 26, election day length of play: "at least 5 minutes to play out" (`skills/scene-standard`)
+
+**Art**
+
+- Nov 14, missing pictures never hold work back: "make that a perm thing and a skill... do not let pics hold it back. it can be generated later." (`rules/scene-pictures.md`)
+- Nov 14, every scene mapped to a picture: "be sure everything is already mapped to pictures. If there is no picture, make sure that it's easy to find and that it's easy to add or adjust to. So that way... this is a pipeline in the future." (`rules/scene-pictures.md`)
+- Oct 28, mannequins before people in rooms: "do not put people in until there are mannequins in there for every position" (`skills/room-spots`)
+- Nov 3, remove the mannequin: "Delete that mannequin." (`skills/room-spots`)
+- Oct 29, seated figures behind couch arms: "They have to sit on the seat, but it has to appear behind the arm thing." (`skills/room-spots`)
+- Oct 29, hands misaligned, desk wood shows through: "the hands and the arms aren't lined up. And the wood is still going through" (`skills/room-spots`)
+- Oct 29, use Adobe image removal tool: "why don't you just use the image removal tool? On Adobe" (`skills/room-spots`)
+- Oct 29, people pack easy to update: "make it to where these can be updated very easily. so either a v4 version or more clothes or anything like that." (`skills/room-spots/references/people-pack.md`)
+- Oct 29, separate formal and regular clothes: "The creator mixes formal clothes ... with regular clothes. There needs to be two separate ones ... the president doesn't render in normal clothes" (`skills/room-spots/references/people-pack.md`)
+- Oct 29, writing on her pants without desk: "she has a pen in her hand and she's writing on her green pants" (`skills/room-spots/references/people-pack.md`)
+
+**Work**
+
+- Nov 16, merging in trains, Mac builds: "Just merge stuff in trains again. I'll just let you know when I want a Mac build." (`AGENTS.md`)
+- Nov 10, no work without a found fix: "I don't want any work to be done unless Fable found the fix." (`rules/pool-item-standard.md`)
+- Undated, feature walkthrough as thinking standard: "gold standard of how you should think." (`rules/standing-skills/feature-walkthrough`)
+- Nov 17, keep building, start a new train: "everyone's supposed to keep building, just start a new train." (`skills/crew-coordinator`)
+- Nov 14, pass his words to threads verbatim: "When I say stuff and it goes to threads, you don't summarize it. You send it verbatim." (`skills/crew-coordinator/references/owners-words-to-threads.md`)
+- Nov 14, his examples are generalities: "When I give examples, don't just limit it to those examples. I'm giving generalities. Your job is to see the bigger picture and build that as a system... no dice, all to the specifications of the game." (`skills/crew-coordinator/references/owners-words-to-threads.md`)
+- Oct 27, update and make skills: "update skills, make new skills; that's how this is supposed to work" (`skills/cto`)
+- Undated, fix the cause, not the check: "fix the cause, don't loosen the check" (`AGENTS.md`)
+- Nov 8, run worlds with the latest speed update: "anything that requires them to run a world should update with like the speed update, so that way there isn't a speed update that's sitting there all merged, but it's running it on an old one." (`skills/done-proof/references/played-world-proof.md`)
+- Oct 27, skills update when problems recur: "when problems keep popping up, a skill is updated so it stops popping up... if something gets fixed at 3 a.m. and then something gets updated at 4 a.m. and then three errors keep happening at 5, 5:30 and 5:32, a skill would be automatically updated." (`skills/done-proof/references/skill-lessons.md`)
+- Oct 27, good work processes become skills: "not just errors, but work processes as well... if something works well and I like it, I would like it automatically made into a skill... the biography thing, for example. And if you end up trying it while I'm asleep and something ends up not working right after a sweep, then you update it." (`skills/done-proof/references/skill-lessons.md`)
+- Nov 12, how to trace a problem seen: "A, look at the code, see what, where, and why it's occurring. B, look at GitHub, see if there's anything open or in the pool that will fix it. C, look at my rulings. See if you can automatically answer it, and maybe you can have like a Sonnet sub-agent or something fix it. And if you go through all those and you can't fix it yourself, then it comes to me... if you see something and you can trace it, it's fixable, or I've ruled on it, etc. You don't even need to ask the CTO about it. You can just start fixing it and just let them know what you found and how you're fixing it." (`skills/gap-trace`)
+- Oct 27, search past decisions before asking: "Look at previous decisions. Search the drive. Search logs. I'm going to pull my hair out. I've talked about businesses and towns before. Find it... Not just the CTO, but every session. Every skill needs to have it... because I'm sick of seeing stuff fixed or asked that I've already done." (`skills/look-first`)
+- Oct 14, look before asking: "Look before you ask." (`skills/look-first`)
+- Nov 15, check repo before design questions: "Anytime there are design questions or inferences, you first need to check the entire repo, because I've ruled on that before. I've ruled on that multiple times" (`skills/look-first`)
+- Oct 27, small fixes by mergers, big by fixers: "If it's a one-line thing, a really fast fix, the mergers can use a Haiku or Sonnet agent. But if it's two or three plus steps, then it goes back to the fixers" (`skills/merger`)
+- Nov 11, bundle merges into trains by area: "maybe for the next few hours, you can stop merging and start like bundling them up, like related stuff, and then doing big bug fixes or stuff, or maybe sorting them by pool area ... and then maybe at 7 a.m. or something, you merge them all, or maybe you merge them at different points in the night ... just be a problem solver. Remember, the visible stuff first." (`skills/merger/references/merge-trains.md`)
+- Nov 13, fix checks and add to train: "run the checks and fix and just add it all to the train." (`skills/merger/references/train-gate.md`)
+- Nov 12, grade as he would from complaints: "look at all my batch grading and complaints and see what you think I would say." (`skills/pre-grade`)
+- Nov 8, blocked sites: find data elsewhere: "Those government sites are not the only place that data is carried. You have access to literally the entire internet." (`skills/researcher`)
+- Nov 8, subagents research while builders build: "have them use subagents to do the research so they continue building" (`skills/researcher`)
+- Nov 9, grading is done by voice notes: "It's all done in the voice notes again look how I did the previous ones" (`skills/words-engine`)
+- Nov 24, research how speech writers work: "you can find speech writers talking about how they write speeches ... There has to be something on GitHub that helps you with this." (`skills/speech-writer`)
+- Nov 11, what gets built first: "prioritize all of the visible changes" (`docs/pool/START-A-BUILDER.md`)
+- Nov 10, a command any tool can pick up: "can you make a general pool command again? ... it needs to be model agnostic ... being able to be picked up by codex, muse, etc. ... and i want it to be session proof." (`docs/pool/START-A-BUILDER.md`)
+- Nov 10, who builds from the pool: "I might not be using Claude for these... they're not all going to be Opus, Sonnet, or Haiku. And I'm not choosing the name." (`docs/pool/START-A-BUILDER.md`)
+
+**Kept from other places**
+
+- Oct 13, the game's title: it isn't shown to anyone outside the project; say "the game". This is the CTO's summary, not his words.
+- Dec 1, the advisor tool, about the Dec 1 crew: "they will all have fable advisor so tell them to abuse the button." (`docs/coordination/wave-dec1/check-in.md`)
+- Dec 1, about that crew's usage: "So currently on that account, the 5-hour limit resets at 10:20 p.m. Eastern. So the first trigger will be for 10:22, and then every 5 hours after that." and "DO NOT LOSE TRACK OF THE ULTRA ACCOUNT. IT NEEDS TO WORK TO COMPLETION. ALL OF THEM". Dec 2, why the Story sessions woke twice an hour: "so that way they'll all keep working and grading". That crew has been paused since Dec 12, so these ask for nothing now. (Same file.)
+- Undated, five phrases the old prose skill listed as flagged by the owner and rejected. They are game lines, not his words, and stay out of the game: "changes the shape of the conversation"; "say the plain thing"; "you stand there, holding the sentence"; "that is not the version Aaron just put in the room"; "the one you've met exactly once". (`skills/civic-prose/references/prose-contract.md`)

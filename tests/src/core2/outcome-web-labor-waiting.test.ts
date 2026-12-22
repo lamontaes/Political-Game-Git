@@ -13,6 +13,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import unwired from "../../../src/core2/data/outcome-web/unwired.json" with { type: "json" };
+import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import { engineMeasure, WEB_LINKS } from "../../../src/core2/outcome-web-model";
 
 const WAITING = {
@@ -46,11 +48,14 @@ const OTHER_USES: Readonly<Record<string, readonly string[]>> = {
     "src/core2/data/news/outcome-news.json",
     "src/core2/data/term-read/areas.json",
     "src/core2/data/output-numbers.json",
+    // Writes the figure into the closed year before the start; reads no factor.
     "src/core2/labor-past.ts",
   ],
 };
 
 const link = (key: string) => WEB_LINKS.find((row) => row.key === key)!;
+const rows = (unwired as { links: { link: string; stopgapId: string }[] })
+  .links;
 
 /** Engine code and data: every source file under src/core2 but tests and the web's own generated files. */
 function sources(dir = "src/core2"): string[] {
@@ -89,6 +94,18 @@ describe("labor links that wait, and why", () => {
   for (const [reason, keys] of Object.entries(WAITING))
     for (const key of keys)
       it(`${key} waits (${reason})`, () => {
+        // The unwired list files it under its outcome's own open row, which the
+        // list's writer makes (scripts/outcome-web/write-unwired.ts) and which
+        // names the link.
+        const filed = rows.find((row) => row.link === key)?.stopgapId;
+        expect(filed, `${key} in unwired.json`).toBe(
+          `SG-WEB-unread-${link(key).to.replaceAll(".", "-")}`,
+        );
+        const row = (
+          stopgaps as { id: string; status?: string; whatItFakes?: string }[]
+        ).find((one) => one.id === filed);
+        expect(row?.status, filed).toBe("open");
+        expect(row?.whatItFakes, filed).toContain(key);
         const web = link(key);
         if (reason === "unsized")
           // No size, or one the research finds about zero.
@@ -172,7 +189,7 @@ describe("labor links whose cause nothing in the game produces", () => {
     expect(category.policies).toEqual([]);
   });
 
-  it("only the country law (where people from abroad arrive) reads the law that admits more immigrants, and no engine reads the web's dial for it", () => {
+  it("only the country's own law reader reads the law that admits more immigrants, and no engine reads the web's dial for it", () => {
     const question = link("more-immigration-to-workforce").from.replace(
       /^law:/,
       "",
@@ -186,6 +203,18 @@ describe("labor links whose cause nothing in the game produces", () => {
       naming(text).filter((path) => path.endsWith(".ts"));
     expect(engines(question)).toEqual(["src/core2/country-law.ts"]);
     expect(engines("immigration-admission")).toEqual([]);
+    // Its answer moves the count of arrivals from abroad, and nothing else.
+    expect(engines("abroadFactor")).toEqual([
+      "src/core2/country-law.ts",
+      "src/core2/country-model.ts",
+    ]);
+  });
+
+  it("the closed year before the start writes the figure and reads no factor of the web's", () => {
+    const past = SOURCES.find(
+      (file) => file.path === "src/core2/labor-past.ts",
+    )!;
+    expect(past.text).not.toMatch(/\bweb(?:Factor|Reach)/);
   });
 
   it("the transit and broadband causes are the web's own ledgers, each moved by one law's link and recorded by no engine", () => {

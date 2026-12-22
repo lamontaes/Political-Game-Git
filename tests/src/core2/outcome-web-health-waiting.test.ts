@@ -10,6 +10,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import unwired from "../../../src/core2/data/outcome-web/unwired.json" with { type: "json" };
+import { STOPGAPS as stopgaps } from "../../../src/core2/stopgaps";
 import { WEB_LINKS } from "../../../src/core2/outcome-web-model";
 
 const WAITING = {
@@ -71,11 +72,18 @@ describe("health links that wait, and why", () => {
   for (const [reason, keys] of Object.entries(WAITING))
     for (const key of keys)
       it(`${key} waits (${reason})`, () => {
-        // The unwired list keeps it.
-        expect(
-          rows.find((row) => row.link === key),
-          `${key} in unwired.json`,
-        ).toBeDefined();
+        // The unwired list files it under its outcome's own open row, which the
+        // list's writer makes (scripts/outcome-web/write-unwired.ts) and which
+        // names the link.
+        const filed = rows.find((row) => row.link === key)?.stopgapId;
+        expect(filed, `${key} in unwired.json`).toBe(
+          `SG-WEB-unread-${link(key).to.replaceAll(".", "-")}`,
+        );
+        const row = (
+          stopgaps as { id: string; status?: string; whatItFakes?: string }[]
+        ).find((one) => one.id === filed);
+        expect(row?.status, filed).toBe("open");
+        expect(row?.whatItFakes, filed).toContain(key);
         const web = link(key);
         if (reason === "unsized")
           // No size, or one the research finds about zero.
