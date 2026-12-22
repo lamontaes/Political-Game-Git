@@ -23,13 +23,17 @@ import { coreAPI } from "../core2/state";
 import type { CoreAPI, CoreState } from "../core2/types";
 import controls from "./data/controls.json" with { type: "json" };
 import { personName } from "./legislature";
-import { outletSaid } from "./office-duties";
+import { committeeSaid, orderSaid, outletSaid } from "./office-duties";
 
 export interface ToldLine {
   /** The record the line is from. */
   readonly key: string;
   readonly date: string;
   readonly line: string;
+  /** What became of it: a yearly duty gone for the year, one let go by, one decided for the player, or done. */
+  readonly came: "missed" | "passed" | "decided" | "done";
+  /** The duty it was: a later line about the same one says what became of a let-go. */
+  readonly about: string;
 }
 
 const { lines: LINES, row: ROW, again: AGAIN } = controls.officeTold;
@@ -44,6 +48,10 @@ function say(key: string, facts: Record<string, string | undefined> = {}) {
     return value;
   });
 }
+
+/** What a state entry was about, from the id it was kept under. */
+const subjectOf = (act: OfficeActRow): string =>
+  act.recordId.slice(`${act.personId}:${act.date}:${act.kind}:`.length);
 
 /** What one act of the office came to, or null for one the player saw for themselves: a vote, a floor day, the morning brief. */
 function actLine(core: CoreState, act: OfficeActRow): string | null {
@@ -83,22 +91,22 @@ function actLine(core: CoreState, act: OfficeActRow): string | null {
           ? say("appointment:no")
           : namedLine(core, lawChain(api).stateKey, act.recordId);
     case "clemency": {
-      const petitioner = custodyPersonOf(
-        api,
-        act.recordId.slice(`${act.personId}:${act.date}:${act.kind}:`.length),
-      );
+      const petitioner = custodyPersonOf(api, subjectOf(act));
       return say(act.detail, {
         name: petitioner && personName(core, petitioner),
       });
     }
     case "committee":
     case "interim-committee":
+      return say(`${act.detail}:${act.kind}`, {
+        committee: committeeSaid(subjectOf(act)),
+      });
     case "caucus":
     case "legislative-leaders":
       return say(`${act.detail}:${act.kind}`);
-    case "district-office":
     case "executive-order":
-      return say(act.detail);
+      return say(act.detail, { order: orderSaid(subjectOf(act)) });
+    case "district-office":
     case "state-of-the-state":
     case "budget-proposal":
       return say(act.detail);
@@ -153,32 +161,101 @@ function seasonEnd(api: CoreAPI, row: PutOffRow): string | undefined {
   return undefined;
 }
 
+/** The duties whose act names the one person or work it was for; any other act of the kind is the duty itself. */
+const FOR_ONE: ReadonlySet<string> = new Set([
+  "meet-department-head",
+  "talk-to-colleague",
+  "cut-ribbon",
+  "name-department-head",
+]);
+
+/** The duty an act or a let-go is of, by its kind and, where it is for one, who or what for. */
+const dutyOf = (kind: string, target: string): string =>
+  FOR_ONE.has(kind)
+    ? `${kind}:${target
+        .split("|")
+        .at(-1)!
+        .replace(/^appointment:[^:]+:/, "")}`
+    : kind;
+
+/** Every duty the player's office let go by from a day on, and what became of each. */
+export function letGoBy(
+  core: CoreState,
+  personId: string,
+  since: string,
+): ToldLine[] {
+  const api = coreAPI(core);
+  const every = officeHost.putOffs(api, personId);
+  const rows = every.filter((row) => row.date >= since);
+  if (!rows.length) return [];
+  const acts = officeActsOf(api, personId);
+  const ahead = dutiesAhead(api, officeHost, personId);
+  return rows.map((row) => {
+    const { kind, targetId, date } = row;
+    // The day it came round again: let go by once more, done, or still ahead.
+    const [next] = [
+      ...every.filter((r) => r.kind === kind && r.targetId === targetId),
+      ...acts.filter(
+        (act) => dutyOf(act.kind, act.recordId) === dutyOf(kind, targetId),
+      ),
+      ...ahead.filter((r) => r.kind === kind && r.targetId === targetId),
+    ]
+      .map((r) => r.date)
+      .filter((on) => on > date)
+      .sort();
+    const last = seasonEnd(api, row);
+    const missed = last !== undefined && (next === undefined || next > last);
+    return {
+      key: row.id,
+      date,
+      line: capitalized(passedLine(core, row, missed, next)),
+      came: missed ? "missed" : "passed",
+      about: dutyOf(kind, targetId),
+    };
+  });
+}
+
 /**
  * A duty let go by on its day, and what becomes of it: the day it comes up
  * again, or, with its season over, that it is gone for the year. A budget
  * nobody sent is still voted on: the engine takes the executive's own rule.
  */
-function passedLine(core: CoreState, row: PutOffRow): string {
-  const api = coreAPI(core);
-  const { personId, kind, targetId } = row;
+function passedLine(
+  core: CoreState,
+  { kind, targetId }: PutOffRow,
+  missed: boolean,
+  next: string | undefined,
+): string {
+  if (missed) return say(`${kind}:missed`);
   const line = say(`${kind}:passed`, {
     name:
       kind === "meet-department-head" || kind === "talk-to-colleague"
         ? personName(core, targetId)
         : undefined,
   });
-  const next = dutiesAhead(api, officeHost, personId).find(
-    (duty) => duty.kind === kind && duty.targetId === targetId,
-  )?.date;
-  const last = seasonEnd(api, row);
-  if (last !== undefined && (next === undefined || next > last))
-    return say(`${kind}:missed`);
   return next === undefined
     ? line
     : AGAIN.replace("{line}", line).replace(
         "{date}",
         dateWords(next, { year: false }),
       );
+}
+
+/**
+ * One talk with a colleague is one act, though the office keeps its answer on
+ * each bill they talked about: only the first is told, unless the answers differ
+ * and `answers` asks for each.
+ */
+export function oneForEachTalk(
+  acts: readonly OfficeActRow[],
+  answers = false,
+): OfficeActRow[] {
+  const talks = new Set<string>();
+  return acts.filter((act) => {
+    if (act.kind !== "talk-to-colleague") return true;
+    const talk = `${act.date}|${act.recordId.split("|").at(-1)}|${answers ? act.detail : ""}`;
+    return !talks.has(talk) && talks.add(talk);
+  });
 }
 
 /** Everything the office came to from a day on, oldest first. */
@@ -188,30 +265,24 @@ export function officeTold(
   since: string,
 ): ToldLine[] {
   const api = coreAPI(core);
-  const out: ToldLine[] = [];
-  for (const act of officeActsOf(api, personId)) {
+  const out = letGoBy(core, personId, since);
+  for (const act of oneForEachTalk(officeActsOf(api, personId))) {
     if (act.date < since) continue;
     const line = actLine(core, act);
-    if (line)
-      out.push({
-        key: `${act.id}:${act.date}`,
-        date: act.date,
-        line: capitalized(
-          act.how === "own-choice"
-            ? ROW.replace("{line}", line).replace(
-                "{how}",
-                controls.orders.ownPick,
-              )
-            : line,
-        ),
-      });
+    if (!line) continue;
+    const own = act.how === "own-choice";
+    const said = capitalized(
+      own
+        ? ROW.replace("{line}", line).replace("{how}", controls.orders.ownPick)
+        : line,
+    );
+    out.push({
+      key: `${act.id}:${act.date}`,
+      date: act.date,
+      line: said,
+      came: own ? "decided" : "done",
+      about: dutyOf(act.kind, act.recordId),
+    });
   }
-  for (const row of officeHost.putOffs(api, personId))
-    if (row.date >= since)
-      out.push({
-        key: `${row.id}:${row.date}`,
-        date: row.date,
-        line: capitalized(passedLine(core, row)),
-      });
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }

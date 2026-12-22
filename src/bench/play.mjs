@@ -14,6 +14,7 @@ import {
   mountSpeakers,
 } from "./ui/talk-box.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
+import { noteLines } from "./ui/office-note.mjs";
 import { loadingLines } from "./ui/loading-lines.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
@@ -1000,9 +1001,10 @@ async function renderOfficeNote() {
   toldOffice.since = today();
   if (first || !fresh.length) return;
   $("office-note-label").textContent = controls.officeTold.label;
-  $("office-note-lines").replaceChildren(
-    ...fresh.map((row) => prose(row.line)),
-  );
+  const { lines, more } = noteLines(fresh);
+  if (more)
+    lines.push(controls.officeDuties.namesMore.replace("{n}", String(more)));
+  $("office-note-lines").replaceChildren(...lines.map((line) => prose(line)));
   $("office-note-open").onclick = () => {
     hideToast($("office-note"));
     void openSheet("office");
@@ -3523,8 +3525,11 @@ const sheets = {
     if (!gov?.latest) return [stripBoard({ tabs, columns: [[]] })];
     const latest = gov.latest;
     // The executive steps a spending line's priority up or down.
-    const steps = (record) =>
-      gov.youAreExecutive
+    const steps = (record) => {
+      // A step is a tenth of the line, so it is felt in a village's books and a state's; a line too
+      // small to have a tenth has no step.
+      const step = Math.round(record.minor / 10);
+      return gov.youAreExecutive && step
         ? [
             [labels.decrease, -1],
             [labels.increase, 1],
@@ -3533,14 +3538,14 @@ const sheets = {
             title: name,
             label: `${name} ${record.name ?? record.line}`,
             onClick: async () => {
-              // A step is a tenth of the line, so it is felt in a village's books and a state's.
               await post(
-                `/api/budget/priority?${new URLSearchParams({ governmentId: gov.id, line: record.line, change: String((gov.priorities?.changes?.[record.line] ?? 0) + sign * Math.round(record.minor / 10)) })}`,
+                `/api/budget/priority?${new URLSearchParams({ governmentId: gov.id, line: record.line, change: String((gov.priorities?.changes?.[record.line] ?? 0) + sign * step) })}`,
               );
               await openSheet("budgets");
             },
           }))
         : [];
+    };
     // The approved Budgets screen (owner, Nov 7, item 56; the mock's bud-strips): the
     // governments as tabs, the fiscal year typed at the right, the departments, the open
     // department as a typed page, the town's money, and who wrote it. The game keeps

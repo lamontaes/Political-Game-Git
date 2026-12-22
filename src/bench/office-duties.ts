@@ -229,6 +229,20 @@ function billWith(core: CoreState, { personId, targetId }: Duty): string {
   return spokenDesignation(bill.number, bill.form.kind);
 }
 
+/** The committee a state entry is about, as a sentence says it ("labor and commerce"). */
+export const committeeSaid = (subject: string): string | undefined =>
+  (controls.officeDuties.committees as Record<string, string>)[
+    subject.slice(subject.lastIndexOf(":") + 1)
+  ];
+
+/** A committee's name standing alone ("Labor and commerce committee"). */
+export const committeeHeading = (subject: string): string =>
+  say("committee", { committee: committeeSaid(subject) });
+
+/** The order a governor's entry is about, by the bill catalog's name for it. */
+export const orderSaid = (subject: string): string | undefined =>
+  policyNames()[orderQuestionOf(subject) ?? ""];
+
 /** A state officeholder's entry, in the words of the record it comes from. */
 export function stateDutyLine(
   core: CoreState,
@@ -242,11 +256,7 @@ export function stateDutyLine(
       return say(entry.kind, { body: bodyOf(api, office.officeId)?.bodyName });
     case "committee":
     case "interim-committee":
-      return say(entry.kind, {
-        committee: (controls.officeDuties.committees as Record<string, string>)[
-          entry.subject.slice(entry.subject.lastIndexOf(":") + 1)
-        ],
-      });
+      return say(entry.kind, { committee: committeeSaid(entry.subject) });
     case "caucus":
       return say(entry.kind, { party: partyName(office.party) ?? undefined });
     case "appointment":
@@ -255,7 +265,7 @@ export function stateDutyLine(
       });
     case "executive-order":
       return say(entry.kind, {
-        order: policyNames()[orderQuestionOf(entry.subject) ?? ""],
+        order: orderSaid(entry.subject),
       });
     case "legislative-leaders": {
       const leaders = legislativeLeaders(api, office.stateKey);

@@ -109,7 +109,14 @@ import {
   clearBudgetPriorities,
   governmentOfJurisdiction,
 } from "../core2/modules/budgets";
-import { dutyLine, federalDutyLine, stateDutyLine } from "./office-duties";
+import {
+  committeeHeading,
+  dutyLine,
+  federalDutyLine,
+  stateDutyLine,
+} from "./office-duties";
+import { letGoBy, oneForEachTalk } from "./office-told";
+import { addMonths } from "../core2/kernel/dates";
 import { headsExecutive } from "../core2/offices-executives";
 import { allBills } from "../core2/modules/bodies-reads";
 
@@ -621,16 +628,29 @@ export function officeView(core: CoreState, personId: string) {
         };
       }),
     })),
-    acts: officeActsOf(api, personId)
-      .slice()
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 20)
+    acts: doneLately(core, personId),
+  };
+}
+
+/**
+ * What the office did and what it let go by over the last year, newest first:
+ * the acts, one row for a talk whatever number of bills it was about, and each
+ * duty let go by in the words the note told it in.
+ */
+function doneLately(core: CoreState, personId: string) {
+  const since = addMonths(core.date, -12);
+  return [
+    ...letGoBy(core, personId, since),
+    ...oneForEachTalk(officeActsOf(coreAPI(core), personId), true)
+      .filter((act) => act.date >= since)
       .map((act) =>
         act.kind === "meet-department-head"
           ? { ...act, withName: headName(core, act.recordId) }
-          : act,
+          : act.kind === "committee" || act.kind === "interim-committee"
+            ? { ...act, heading: committeeHeading(act.recordId) }
+            : act,
       ),
-  };
+  ].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /** A department head's name for a meeting row, or "" when the record holds no name for them (the row then says "a department head"). */
