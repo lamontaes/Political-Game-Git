@@ -25551,6 +25551,16 @@
           "key": "vote-wanted",
           "after": "bargain",
           "requiresFacts": ["bill"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-vote",
+          "key": "vote-wanted",
+          "after": "scene-talk.reply-bargain.this-is-a-two-way-street-i-ll-need-your-vote-on-mine",
+          "requiresFacts": ["bill"]
         }
       ],
       "bearing": "relieved",
@@ -117331,8 +117341,9 @@
           "role": "asked",
           "purpose": "bribe-offer",
           "key": "favor-asked",
-          "requiresFacts": ["favor-vote", "bill", "bribe-weight"],
-          "setsFacts": ["turned-down"]
+          "requiresFacts": ["favor-vote", "bribe-weight"],
+          "setsFacts": ["turned-down"],
+          "after": "request"
         },
         {
           "subject": "scene",
@@ -117341,8 +117352,9 @@
           "role": "asked",
           "purpose": "bribe-offer",
           "key": "favor-asked",
-          "requiresFacts": ["favor-contract", "contract"],
-          "setsFacts": ["turned-down"]
+          "requiresFacts": ["favor-contract"],
+          "setsFacts": ["turned-down"],
+          "after": "request"
         }
       ],
       "bearing": "braced",
@@ -117405,7 +117417,7 @@
           "role": "asked",
           "purpose": "ask-vote",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "after": "request"
         }
       ],
       "bearing": "calm",
@@ -117430,7 +117442,7 @@
           "role": "asked",
           "purpose": "confirm-vote",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "after": "ask"
         }
       ],
       "bearing": "anxious",
@@ -117455,7 +117467,7 @@
           "role": "asked",
           "purpose": "confirm-vote",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "after": "ask"
         }
       ],
       "bearing": "calm",
