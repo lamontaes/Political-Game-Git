@@ -299,7 +299,7 @@ export const townRoutes: readonly Route[] = [
       const id = url.searchParams.get("id") ?? "";
       send(
         200,
-        state.opening && state.player?.personId === id
+        state.opening?.home.personId === id
           ? state.opening
           : state.director?.ledger.opening
             ? openingFrames(requireCore(), id, state.director.ledger.opening)

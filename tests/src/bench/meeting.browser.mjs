@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -60,12 +61,7 @@ try {
     "Player:",
     names[at],
   );
-  for (let i = 0; i < 20; i += 1) {
-    if (await visible("talk-next")) await page.locator("#talk-next").click();
-    else if (await visible("continue")) await page.locator("#continue").click();
-    else if (!(await page.locator("#week").isDisabled())) break;
-    await page.waitForTimeout(800);
-  }
+  await playThroughOpening(page);
   // Draft the first bill the body has the power to pass.
   await page
     .locator('#rings [data-tab="politics"]')
