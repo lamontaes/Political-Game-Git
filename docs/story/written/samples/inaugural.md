@@ -7,7 +7,7 @@ She's 50, a Republican, and was governor of Alabama. This is her second term. Fo
 ## The address
 
 **1. The oath.**
-My fellow Americans: the oath I have just taken is thirty-five words long, and it is older than this city. Presidents we honor have sworn it, and Presidents we have forgotten, and it has never given any of them one hour more than the people allowed. By your vote I have sworn it again today, and I will keep it.
+My fellow Americans: the oath I have just taken is older than this city. Presidents we honor have sworn it, and Presidents we have forgotten. It asks the same thing of every one of them: to put the Constitution ahead of party, ahead of pride, and ahead of self. By your vote I have sworn it again today, and I will keep it.
 
 **2. The election.**
 Four years ago I spoke from this Capitol as a President most of you had not voted for. The Constitution had given me the office. It could not give me your trust, and I knew the difference. In November you gave me that yourselves. I am proud of it, and I mean to be worthy of it every day I have left here.
@@ -31,39 +31,63 @@ A nation that means to stand has to stand on its own ground. Presidents of both 
 But we will not go looking for that courage in the pockets of the old. There are Americans who have laid brick, and lifted the sick, and driven through the night for forty years, because this country gave its word that a day would come when they could rest. That day will not be moved. A nation that breaks faith with its old has nothing left to promise its young.
 
 **9. The Vice President.**
-That word goes out this morning to the Pacific coast, where the rivers have come over the land from one end of California to the other, and across the whole of Washington State. Vice President Waller, California is your home. You and I were sworn together four years ago, and we have been sworn together today, and we will not lay this office down while a family there is still waiting to go home.
+There are Americans in trouble at this very hour. Since the new year the rivers have come over the land from one end of California to the other, and across the whole of Washington State, and families there have lost in a night what it took them half a lifetime to build. Vice President Waller, California is your home. This is a proud day for you and for me, and neither of us can keep it without thinking of them. While the country is looking this way today, I ask it to look west as well.
 
 **10. Congress.**
-To the Congress: on one day, and often with one hand, the American people chose a President from one party and gave both your houses to the other. I do not believe they were confused. They asked us to govern together, and they are right to expect it. I have no quarrel to bring you. My door will be open to every Member of either party who comes in good faith, and I will come to yours. And let us be worthy of the work before we ask anything of those who sent us to do it. No one who writes the nation's laws should grow rich by knowing them first.
+To the Congress: on one day, the American people chose a President from one party and gave both your houses to the other. I do not believe they were confused. They asked us to govern together, and they are right to expect it. I have no quarrel to bring you. My door will be open to every Member of either party who comes in good faith, and I will come to yours.
 
 **11. The governors.**
-To the governors: I came to this office from yours. When the water rises, it is your name the people call, and it is your name they remember. I have held your office, and I know how long that night can be. You will not have to beg this government for what your own people have paid into it.
+To the governors: I came to this office from yours. When the water rises, it is your name the people call, and it is your name they remember. I have held your office, and I know how long that night can be.
 
 **12. The people.**
 And to you, the people of the United States: I will never again ask you for your vote. I ask you now for something harder. If you have a business, and you can take on one more pair of hands, take them on now, while it is hard. If you have a trade, teach it to somebody. And if your work has been taken from you, do not believe for one hour that your country is finished with you. We have not begun to use what you can do.
 
 **13. The next oath.**
-Four years from today another President will speak those same thirty-five words, and I will hand over everything I have been trusted with. I want to hand over a country at work, that pays its way and keeps its word. That is worth four years of my life, and I ask you to make it worth four years of yours. God bless you, and God bless the United States of America.
+Four years from today another President will take this same oath, and I will hand over everything I have been trusted with. I want to hand over a country at work, that pays its way and keeps its word. That is worth four years of my life, and I ask you to make it worth four years of yours. God bless you, and God bless the United States of America.
 
 ## What it took from this world
 
-| In the address                              | The fact                                                                                                                                            | Where it's kept                                                |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 1, 2, 12, 13: a second term, and the last   | One person, Republican, won in 2020 and again in 2024. Nobody the world's elections have put in twice runs again, under the Twenty-Second Amendment | The world's list of presidential elections; the offices engine |
-| 2: most hadn't voted for her the first time | In 2020 she beat a sitting Democrat with a little under half of the two-party vote. In 2024 she won with a little over half                         | The same list                                                  |
-| 3: work gone, and in her time               | Unemployment was under 3 in 100 in the middle of 2023 and is over 8 in 100 now, with ten million fewer jobs                                         | The country's monthly record                                   |
-| 5: tariffs                                  | She wants them raised, and they aren't raised now                                                                                                   | Her stands; the law in force                                   |
-| 7: borrowing                                | She'd raise the debt limit only with cuts to match                                                                                                  | Her stands                                                     |
-| 8: the retirement age                       | She's against raising it. It's one of the three questions she cares most about                                                                      | Her official record                                            |
-| 9: the floods                               | January 5 and January 8, every county in both states, homes damaged in the hundreds of thousands                                                    | The national events                                            |
-| 9: Vice President Kimberly Waller           | From California, and in office since the same day four years ago                                                                                    | Her official record                                            |
-| 10: Congress                                | Democrats hold the House and the Senate                                                                                                             | Everybody seated in both                                       |
-| 10: growing rich on the laws                | She wants Members of Congress barred from trading stocks                                                                                            | Her stands                                                     |
-| 11: the governors                           | She was a governor                                                                                                                                  | Her past                                                       |
+| In the address                              | The fact                                                                                                                                                               | Where it's kept                                                |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 1, 2, 12, 13: a second term, and the last   | One person, Republican, won in 2020 and again in 2024. Nobody the world's elections have put in twice runs again, under the Twenty-Second Amendment                    | The world's list of presidential elections; the offices engine |
+| 2: most hadn't voted for her the first time | In 2020 she beat a sitting Democrat with a little under half of the two-party vote. In 2024 she won with a little over half                                            | The same list                                                  |
+| 3: work gone, and in her time               | Unemployment was under 3 in 100 in the middle of 2023 and is over 8 in 100 now, with ten million fewer jobs                                                            | The country's monthly record                                   |
+| 5: tariffs                                  | She wants them raised, and they aren't raised now                                                                                                                      | Her stands; the law in force                                   |
+| 7: borrowing                                | She'd raise the debt limit only with cuts to match                                                                                                                     | Her stands                                                     |
+| 8: the retirement age                       | She's against raising it. It's one of the three questions she cares most about                                                                                         | Her official record                                            |
+| 9: the floods                               | January 5 and January 8, every county in both states, homes damaged in the hundreds of thousands                                                                       | The national events                                            |
+| 9: Vice President Kimberly Waller           | From California, and in office since the same day four years ago                                                                                                       | Her official record                                            |
+| 10: Congress                                | Democrats hold the House and the Senate                                                                                                                                | Everybody seated in both                                       |
+| 9, 11: no promise of federal help           | Her record holds no stand on who should pay for a disaster, so the address makes no promise. The game does have a question on whether the states should pay more of it | Her stands                                                     |
+| 11: the governors                           | She was a governor                                                                                                                                                     | Her past                                                       |
 
 Her traits set the voice: calm, practical, thinks things through, tender-hearted, shy of a fight and not one to show off. So she states things and moves on, the softest box is the one about old people, and she offers Congress an open door where a harder President would give it a warning. A combative Republican in the same chair would need boxes 3, 7 and 10 written again.
 
-**Not from a record.** The dark mills, the gates, the steel and the ships are pictures of lost work; the game keeps no list of what closed around the country. That some voters split their ballots is worked out from the two results.
+**Not from a record.** The dark mills, the gates, the steel and the ships are pictures of lost work; the game keeps no list of what closed around the country. What a family lost in a night is a picture too. The record has the homes damaged and what homes there are worth, and no household by name.
+
+### The raw lines
+
+**The 2020 and 2024 results** (the state-by-state counts left off). `presidentId` is the same person both times, and `winnerShare` is of the two parties' votes.
+
+```json
+{"id":"century:presidential:2020","year":2020,"termStart":"2021-01-20","termEnd":"2025-01-20","winnerSide":1,"winnerParty":"Republican","presidentId":"century:president:2020:R","incumbentRan":true,"personTerms":1,"partyTerms":1,"republicanShare":0.4847000087840376,"winnerShare":0.4847000087840376,"electoral":{"republican":290,"democratic":248},"timeForChange":{"side":0,"share":0},"noMajority":false,"votes":144489364}
+{"id":"century:presidential:2024","year":2024,"termStart":"2025-01-20","termEnd":"2029-01-20","winnerSide":1,"winnerParty":"Republican","presidentId":"century:president:2020:R","incumbentRan":true,"personTerms":2,"partyTerms":2,"republicanShare":0.5224878201498446,"winnerShare":0.5224878201498446,"electoral":{"republican":337,"democratic":201},"timeForChange":{"side":0,"share":0},"noMajority":false,"votes":144487615}
+```
+
+**The floods.** It's every county. California has 58 and Washington has 39, and each row lists all of them by code. The game works out a flood county by county, from what has built up in each, and these two reached every one. `struckPopulation` is everybody who lives in those counties, so it doesn't mean that many people were flooded out.
+
+```json
+{"id":"national-event:disaster:2025-01:US-CA:flood:1","kind":"disaster","date":"2025-01-05","stateKey":"US-CA","counties":58,"incidentType":"Flood","disasterNumber":4,"hazard":"flood","countyCodes":["06001","06003","06005","06007","06009","06011","06013","06015","06017","06019","06021","06023","06025","06027","06029","06031","06033","06035","06037","06039","06041","06043","06045","06047","06049","06051","06053","06055","06057","06059","06061","06063","06065","06067","06069","06071","06073","06075","06077","06079","06081","06083","06085","06087","06089","06091","06093","06095","06097","06099","06101","06103","06105","06107","06109","06111","06113","06115"],"struckPopulation":39431263,"statePopulation":39431263,"damagedHomes":323259,"homeValueMinor":47095631}
+{"id":"national-event:disaster:2025-01:US-WA:flood:1","kind":"disaster","date":"2025-01-08","stateKey":"US-WA","counties":39,"incidentType":"Flood","disasterNumber":5,"hazard":"flood","countyCodes":["53001","53003","53005","53007","53009","53011","53013","53015","53017","53019","53021","53023","53025","53027","53029","53031","53033","53035","53037","53039","53041","53043","53045","53047","53049","53051","53053","53055","53057","53059","53061","53063","53065","53067","53069","53071","53073","53075","53077"],"struckPopulation":7958180,"statePopulation":7958180,"damagedHomes":212141,"homeValueMinor":47226458}
+```
+
+**The Vice President.** The seat's row, the person, and where they've lived. California is on the first two, and the third says born in this country, with no state. Nothing says "home state" for her in so many words, as it does for the President.
+
+```json
+{"id":"official:term:seat:US:vice-president:2024-12-20","seatId":"seat:US:vice-president","termId":"term:seat:US:vice-president:2024-12-20","body":"US:vice-president","bodyKind":"executive","officeKind":"vice-president","stateKey":"US-CA","district":null,"party":"Republican","partySource":"roster","ideal":0.4817660831627521,"wing":"mainstream","signature":[{"question":"us-policy-positions:transportation-infrastructure.shift-highway-funds-to-transit","tilt":-0.40585357003262784},{"question":"us-policy-positions:government-operations.broaden-local-authority","tilt":-0.38546597197301363},{"question":"us-federal-positions:justice-rights.reduce-mandatory-minimums","tilt":0.1299149973140264}],"loyalty":1.545132371736352,"ambition":0,"independent":null,"leadership":null,"districtLean":0.15458491137731922,"leanSource":"the century's last count in the state","stateLean":0.15458491137731922,"serviceStart":"2021-01-20","nextElectionYear":2028,"termYears":4,"ended":null}
+{"id":"official:term:seat:US:vice-president:2024-12-20","givenName":"Kimberly","familyName":"Waller","placeId":"US-CA"}
+{"id":"official:term:seat:US:vice-president:2024-12-20:nativity","kind":"identity:nativity","facts":{"nativity":"native","residentSince":"1967-06-04"}}
+```
 
 **Something to look at in the game.** For this same day the game's own address chose rising prices as the country's trouble. Prices were rising slowly, and unemployment had about tripled. The record is right and the pick looks wrong.
 
