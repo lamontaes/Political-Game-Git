@@ -46,7 +46,6 @@ import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
 import {
   appointStatePost,
   statePostsToFill,
-  appointmentsIn,
   clemencyAuthority,
   GOVERNOR_DECIDES_CLEMENCY,
   issueOrder,
@@ -648,7 +647,12 @@ export function stateDay(
         citation: `${estimated("budgetProposalDaysAfterConvening").citation}; session ${first.url}`,
       });
   }
-  if (sitting && day === stateDayParameter("leadersWeekday"))
+  // A legislature that has yet to choose its leaders has no leaders to meet.
+  if (
+    sitting &&
+    day === stateDayParameter("leadersWeekday") &&
+    legislativeLeaders(api, office.stateKey).length
+  )
     add(
       "legislative-leaders",
       `session:${office.stateKey}:${sitting.window.conveneAt}`,
@@ -1988,7 +1992,7 @@ const STATE_LEVEL: {
   readonly onAfterDay: (api: CoreAPI) => void;
   readonly onMonth: (api: CoreAPI) => void;
 } = {
-  acts: ["state-office-entry", "governor-appointment"].map(
+  acts: ["state-office-entry"].map(
     (id) =>
       ({
         id,
@@ -2022,21 +2026,6 @@ const STATE_LEVEL: {
   providers: {
     "state-office-entry": (api, actor, action) => {
       if (actor.id !== controlled(api)) return [];
-      if (action.id === "governor-appointment") {
-        const office = stateOfficeOf(api, actor.id);
-        if (office?.role !== "governor") return [];
-        return appointmentsIn(api, office.stateKey)
-          .filter(
-            (row) =>
-              row.appointedBy !== actor.id ||
-              !api.state.people.get(row.holderId)?.alive,
-          )
-          .map((row) => ({
-            definition: action,
-            targetId: row.post,
-            availableHours: api.parameter(action.effortParameter),
-          }));
-      }
       return waitingEntries(api, actor.id)
         .filter((entry) => entry.date === api.state.date)
         .map((entry) => ({
@@ -2047,9 +2036,6 @@ const STATE_LEVEL: {
     },
   },
   handlers: {
-    "governor-appointment": (api, _actorId, offer) => {
-      appointGovernor(api, offer.targetId);
-    },
     "state-office-entry": (api, actorId, offer) => {
       const entry = waitingEntries(api, actorId).find(
         (row) => row.id === offer.targetId,

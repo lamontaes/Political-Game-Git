@@ -5,12 +5,6 @@
     },
     "politics > Government [sheet]": {
       "figure.chamber (fill+picture-fill)": 1
-    },
-    "politics > Bills [sheet]": {
-      "header.bill-band > h2 (picture-fill)": 1
-    },
-    "politics > Budgets [sheet]": {
-      "header.bill-band > h2 (picture-fill)": 1
     }
   },
   "scroll": {
@@ -215,9 +209,6 @@
     }
   },
   "title": {
-    "politics > Bills [sheet]": {
-      "h2 over a picture": 1
-    },
     "news [sheet]": {
       "b.news-headline over a picture": 1
     }

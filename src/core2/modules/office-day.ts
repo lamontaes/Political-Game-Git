@@ -2286,13 +2286,14 @@ export {
 export { budgetProposalDue } from "../office-day-acts";
 export {
   budgetSeason,
-  dutiesAhead,
+  dutyPlan,
   firstOpenDay,
   interviewOutlet,
   pendingBillsOf,
   prioritiesSetBy,
   type Duty,
   type DutyKind,
+  type NoDay,
 } from "../office-day-duties";
 export { jointAddress } from "../office-day-federal-calendar";
 export type { FederalDuty } from "../office-day-federal-parts";
