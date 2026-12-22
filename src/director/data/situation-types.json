@@ -3625,7 +3625,7 @@
         "counterpart": "apart",
         "seat": "any"
       },
-      "note": "A person joins a party (the party-joined record names them, the party and its leader): the leader welcomes them at the party's office and asks whether they can count on them to pitch in. What the player agrees to or promises is kept on the reply record (a promise); a put-off that is pressed strains the tie.",
+      "note": "A person joins a party (the party-joined record names them, the party and its leader): the leader welcomes them at the party's office and asks whether they can count on them to pitch in. A player who said yes to a party meeting (party-meeting-due) is met at its door by the chair, at the meeting's hour. What the player agrees to or promises is kept on the reply record (a promise); a put-off that is pressed strains the tie.",
       "roles": [
         {
           "key": "leader",
@@ -3664,6 +3664,21 @@
           },
           "causeEngine": "parties",
           "causeRecord": "party-joined",
+          "bind": {
+            "leader": "counterpart",
+            "member": "subject"
+          },
+          "opener": "leader",
+          "opening": "request"
+        },
+        {
+          "match": {
+            "label": "cause:event:party-meeting-due",
+            "selfNamed": true,
+            "counterpart": "some"
+          },
+          "causeEngine": "parties",
+          "causeRecord": "party-meeting-due",
           "bind": {
             "leader": "counterpart",
             "member": "subject"

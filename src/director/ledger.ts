@@ -1914,6 +1914,31 @@ export function createDirector(
   }
 
   /**
+   * When a scene may stop the clock: the next minute its setting is open, and
+   * for something that happens at an hour of its own (a party meeting at
+   * seven), no sooner than that hour, which its record names (`happensOn`,
+   * `happensAtMinute`).
+   */
+  function playsAt(
+    core: CoreState,
+    at: { date: IsoDate; minuteOfDay: number },
+    kind: string | undefined,
+    causeId: string | undefined,
+  ): { date: IsoDate; minuteOfDay: number } {
+    const facts = core.durableLog.get(causeId ?? "")?.facts;
+    const opened = openedAt(core, at, kind);
+    if (!facts?.happensOn) return opened;
+    const hour = {
+      date: makeIsoDate(facts.happensOn),
+      minuteOfDay: Number(facts.happensAtMinute),
+    };
+    return opened.date < hour.date ||
+      (opened.date === hour.date && opened.minuteOfDay < hour.minuteOfDay)
+      ? hour
+      : opened;
+  }
+
+  /**
    * Tells the core's player clock that the controlled person's interrupting
    * moment stops it at the moment's own time: the clock's frontier when the
    * moment is measured, or the next minute its setting is open. A moment rated
@@ -2012,13 +2037,14 @@ export function createDirector(
         continue;
       }
       const frontier = playerClockFrontierV1(core, moment.personId);
-      const opened = openedAt(
+      const opened = playsAt(
         core,
         frontier ?? {
           date: addDays(makeIsoDate(core.date), one),
           minuteOfDay: zero,
         },
         entry.bindings[zero]?.setting.kind,
+        moment.causeId,
       );
       // A moment made while the clock is paused (a reply said in a scene: an
       // offer taken on the call) would stop it at the very minute of that

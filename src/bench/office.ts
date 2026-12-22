@@ -66,6 +66,7 @@ import {
   type BillRow,
 } from "../core2/modules/legislature";
 import { remarksOn } from "../core2/modules/meetings";
+import { attendPartyMeeting, partiesHere } from "../core2/modules/parties";
 import {
   adjourn,
   attendMeeting,
@@ -317,14 +318,17 @@ export function meetingAdjourn(core: CoreState, meetingId: string) {
   else adjourn(api, meetingId);
 }
 
-/** The player marks a body's posted meeting to attend as a resident, or takes the mark back. */
+/** The player marks a meeting to attend, a body's as a resident or their own party's, or takes the mark back. */
 export function meetingAttend(
   core: CoreState,
   officeId: string,
   date: string,
   attend: boolean,
 ) {
-  attendMeeting(coreAPI(core), officeId, date, attend);
+  const api = coreAPI(core);
+  if (partiesHere(api).some((party) => party.id === officeId))
+    attendPartyMeeting(api, officeId, date, attend);
+  else attendMeeting(api, officeId, date, attend);
 }
 
 /** Bills waiting on the player's desk this morning. */

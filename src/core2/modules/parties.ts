@@ -632,6 +632,101 @@ function answerMeetingInvite(
   });
 }
 
+/** The record of a party meeting the player said they would come to, made as its day begins: the scene at its door stages from it. */
+export const PARTY_MEETING_DUE = "party-meeting-due";
+
+/** The calendar work that puts the player at the door of a meeting they said yes to. */
+const DOOR_WORK = "party-meeting-door";
+
+/**
+ * The player said yes and the meeting's day is here: the record that holds
+ * their clock at its hour, where the chair meets them (the director's
+ * `party-welcome` scene). A player who chairs the party has nobody to meet
+ * them, and keeps the evening as its chair.
+ */
+function expectPlayer(api: CoreAPI, row: Readonly<PlayerAttendsRow>): void {
+  const core = api.state as CoreState;
+  const player = core.playerId ? core.people.get(core.playerId) : undefined;
+  const party = partiesHere(api).find((held) => held.id === row.partyId);
+  const chairId = party?.leaderId as PersonId | null | undefined;
+  if (row.answer !== "yes" || !player?.alive || !party) return;
+  if (!chairId || chairId === player.id || !core.people.get(chairId)?.alive)
+    return;
+  const id = `${PARTY_MEETING_DUE}:${row.id}:${player.id}`;
+  if (core.durableLog.has(id as never)) return;
+  api.emit({
+    id,
+    date: core.date,
+    kind: PARTY_MEETING_DUE,
+    personIds: [chairId, player.id as PersonId],
+    placeId: player.placeId,
+    source: {
+      tag: "ESTIMATED",
+      citation: "Local party committees meet in the evening",
+      asOf: core.date,
+      estimatedFrom: "partyMeetingStartMinute",
+    },
+    facts: {
+      partyId: party.id,
+      party: party.name,
+      chairId,
+      member: partyMemberIds(api, party.id).includes(player.id) ? "yes" : "no",
+      happensOn: row.date,
+      happensAtMinute: String(value("partyMeetingStartMinute")),
+    },
+  });
+}
+
+/** The player's own party meeting ahead, with their answer: what the Calendar shows and lets them change until its day. */
+export function playerPartyMeeting(api: CoreAPI): {
+  partyId: string;
+  party: string;
+  date: string;
+  startMinute: number;
+  going: boolean;
+  id: string;
+} | null {
+  const row = (
+    api
+      .moduleState(PARTIES_MODULE_ID)
+      .table("playerAttends")
+      .rows() as unknown as PlayerAttendsRow[]
+  )
+    .filter((held) => held.date > api.state.date)
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+  const party = row && partiesHere(api).find((held) => held.id === row.partyId);
+  if (!row || !party) return null;
+  return {
+    id: row.id,
+    partyId: party.id,
+    party: party.name,
+    date: row.date,
+    startMinute: value("partyMeetingStartMinute"),
+    going: row.answer === "yes",
+  };
+}
+
+/** The player changes their mind about their party's next meeting, any time before its day. */
+export function attendPartyMeeting(
+  api: CoreAPI,
+  partyId: string,
+  date: string,
+  going: boolean,
+): void {
+  const ahead = playerPartyMeeting(api);
+  if (ahead?.partyId !== partyId || ahead.date !== date)
+    throw new Error("That meeting is not ahead.");
+  api
+    .moduleState(PARTIES_MODULE_ID)
+    .table("playerAttends")
+    .put({
+      id: ahead.id,
+      partyId,
+      date,
+      answer: going ? "yes" : "no",
+    } satisfies PlayerAttendsRow as unknown as ModuleRow);
+}
+
 /** Keeps the player's answer to an invitation; a meeting already held keeps none. */
 function settleInvite(
   api: CoreAPI,
@@ -643,7 +738,11 @@ function settleInvite(
   const held = attends.get(
     String(invitation?.facts?.inviteId ?? ""),
   ) as unknown as PlayerAttendsRow | undefined;
-  if (held) attends.put({ ...held, answer } as unknown as ModuleRow);
+  if (!held) return;
+  const kept = { ...held, answer };
+  attends.put(kept as unknown as ModuleRow);
+  // A yes given on the meeting's own day, before its hour.
+  if (held.date === api.state.date) expectPlayer(api, kept);
 }
 
 /** Whether the player said yes to this party's meeting on this day. */
@@ -766,18 +865,25 @@ function scheduleMeeting(api: CoreAPI, from: string): void {
     .table("schedule")
     .put({ id: "next", date } as unknown as ModuleRow);
   invitePlayer(api, date);
-  api.moduleCalendar(PARTIES_MODULE_ID).schedule({
-    key: `party-meeting:${date}`,
-    date,
-    kind: "party-meeting",
-    source: {
-      tag: "ESTIMATED",
-      citation: "Local party committees meet on a regular schedule",
-      asOf: api.state.date,
-      estimatedFrom: "partyMeetingDays",
-    },
-    sourceRecordIds: [`party-meeting:${api.state.placeMetadata.placeKey}`],
-  });
+  const calendar = api.moduleCalendar(PARTIES_MODULE_ID);
+  // The door is set as the day before closes, so the clock can be held at the
+  // meeting's own hour; the meeting itself is held as its day closes.
+  for (const [kind, on] of [
+    [DOOR_WORK, addDays(date, -1)],
+    ["party-meeting", date],
+  ] as const)
+    calendar.schedule({
+      key: `${kind}:${date}`,
+      date: on,
+      kind,
+      source: {
+        tag: "ESTIMATED",
+        citation: "Local party committees meet on a regular schedule",
+        asOf: api.state.date,
+        estimatedFrom: "partyMeetingDays",
+      },
+      sourceRecordIds: [`party-meeting:${api.state.placeMetadata.placeKey}`],
+    });
 }
 
 /** A party's choice of a new chair, kept as its record. */
@@ -1113,6 +1219,15 @@ export function tieBeforeFiling(api: CoreAPI, personId: string): void {
 function partyMeeting(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   if (work.kind === NO_STANDS_WORK)
     return settleInvite(api, work.sourceRecordIds[0] ?? "", "no");
+  if (work.kind === DOOR_WORK) {
+    const tomorrow = addDays(makeIsoDate(api.state.date), 1);
+    for (const row of api
+      .moduleState(PARTIES_MODULE_ID)
+      .table("playerAttends")
+      .rows() as unknown as PlayerAttendsRow[])
+      if (row.date === tomorrow) expectPlayer(api, row);
+    return;
+  }
   if (work.kind !== "party-meeting") return;
   // The player's answers to meetings already held are spent: only the coming meetings' stay.
   const attends = api.moduleState(PARTIES_MODULE_ID).table("playerAttends");

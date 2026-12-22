@@ -2266,6 +2266,12 @@ function composeBinding(
 
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
+    // At the door of a meeting, or at the office on the day they joined.
+    if (record?.kind === "party-meeting-due") {
+      facts["at-meeting"] = { text: "yes", sourceRecordIds: [moment.causeId] };
+      if (said.member === "no")
+        facts.guest = { text: "yes", sourceRecordIds: [moment.causeId] };
+    }
     facts.party = {
       text: said.party.replace(/\s+party$/i, ""),
       sourceRecordIds: [moment.causeId],

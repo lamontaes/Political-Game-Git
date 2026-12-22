@@ -68779,7 +68779,7 @@
           "step": "narrate",
           "move": "narrate",
           "role": "narrator",
-          "requiresFacts": ["name"]
+          "requiresFacts": ["name", "at-meeting"]
         }
       ],
       "bearing": "calm",
@@ -68805,7 +68805,8 @@
           "step": "state",
           "move": "request",
           "role": "asker",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["guest"]
         }
       ],
       "bearing": "warm",
@@ -68830,7 +68831,8 @@
           "step": "state",
           "move": "request",
           "role": "asker",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "warm",
@@ -68880,7 +68882,8 @@
           "step": "reply",
           "move": "ask",
           "role": "asked",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "curious",
@@ -68959,7 +68962,8 @@
           "move": "agree",
           "role": "asked",
           "requiresFacts": ["party"],
-          "after": "answer"
+          "after": "answer",
+          "excludesFacts": ["at-meeting"]
         },
         {
           "subject": "scene",
@@ -68969,7 +68973,8 @@
           "move": "agree",
           "role": "asked",
           "requiresFacts": ["party"],
-          "after": "press"
+          "after": "press",
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "warm",
@@ -82632,7 +82637,8 @@
           "role": "asked",
           "purpose": "party-welcome",
           "key": "welcomed",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "plain",
@@ -82710,7 +82716,8 @@
           "purpose": "party-welcome",
           "key": "welcomed",
           "after": "decline",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "warm",
@@ -82737,7 +82744,8 @@
           "purpose": "party-welcome",
           "key": "welcomed",
           "after": "decline",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "plain",
@@ -88072,7 +88080,8 @@
           "step": "narrate",
           "move": "narrate",
           "role": "narrator",
-          "requiresFacts": ["name", "party"]
+          "requiresFacts": ["name", "party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "calm",
@@ -88098,7 +88107,8 @@
           "step": "narrate",
           "move": "narrate",
           "role": "narrator",
-          "requiresFacts": ["name", "party"]
+          "requiresFacts": ["name", "party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "calm",
@@ -88124,7 +88134,8 @@
           "step": "narrate",
           "move": "narrate",
           "role": "narrator",
-          "requiresFacts": ["name", "party"]
+          "requiresFacts": ["name", "party"],
+          "excludesFacts": ["at-meeting"]
         }
       ],
       "bearing": "calm",
@@ -88202,7 +88213,8 @@
           "step": "state",
           "move": "request",
           "role": "asker",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["guest"]
         }
       ],
       "bearing": "calm",
@@ -88464,7 +88476,8 @@
           "move": "thank",
           "role": "asker",
           "after": "agree",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["guest"]
         }
       ],
       "bearing": "warm",
@@ -88869,7 +88882,8 @@
           "move": "thank",
           "role": "asker",
           "outcome": "resolved",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["guest"]
         }
       ],
       "bearing": "warm",
@@ -88896,7 +88910,8 @@
           "move": "thank",
           "role": "asker",
           "outcome": "resolved",
-          "requiresFacts": ["party"]
+          "requiresFacts": ["party"],
+          "excludesFacts": ["guest"]
         }
       ],
       "bearing": "warm",

@@ -845,6 +845,12 @@
       "source": "Days between a local party committee's meetings: county and town committees commonly meet monthly under their party rules (e.g. state party bylaws for county committees), some every other month or quarterly.",
       "spread": [30, 90]
     },
+    "partyMeetingStartMinute": {
+      "value": 1140,
+      "tag": "TUNABLE",
+      "source": "The hour a local party committee's meeting starts, in minutes after midnight: 7:00 PM on a weekday evening, after most members' work. County and town committees commonly post monthly meetings between 6:00 and 7:30 PM.",
+      "spread": [1080, 1170]
+    },
     "partyMeetingAttendEase": {
       "value": 1.9,
       "tag": "TUNABLE",
