@@ -1468,11 +1468,9 @@ export function traceNode(
   if (
     sourceRef &&
     CAMPAIGN_MONEY_KINDS.includes(sourceRef.kind) &&
-    !findRecord(core, sourceRef.id)
+    !lookup.stored(sourceRef.id)
   ) {
-    const at = children.findIndex(
-      (child) => child.kind === "missing" && child.id === sourceRef.id,
-    );
+    const at = children.findIndex((child) => child.id === sourceRef.id);
     const folded: TraceChild = {
       id: sourceRef.id,
       kind: "missing",
