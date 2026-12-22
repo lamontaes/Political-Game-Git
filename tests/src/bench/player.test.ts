@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { describe, it, expect } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { closenessBetween } from "../../../src/core2/closeness";
 import { ageInYears } from "../../../src/core2/kernel/dates";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { lawChain } from "../../../src/core2/modules/laws";
@@ -158,52 +159,73 @@ describe("bench public player adapter", () => {
   });
   it("a scene stops the week on its own day; a player who allows no scenes is never stopped by one", () => {
     const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-    const place = drawPlace(`${seed}:week`, "player-week");
-    const where = `${place.name}, ${place.state} (${place.key}), seed ${place.seed}`;
-    /** The first week a scene stopped for one resident, by the story's own stop. */
-    const firstStop = (scenes: boolean, weeks: number) => {
+    /** A first week for a resident of a drawn town who has just got to know several neighbors; the scene that stopped it, if one did. */
+    const firstWeek = (
+      place: ReturnType<typeof drawPlace>,
+      scenes: boolean,
+    ) => {
       const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,
         placeKey: place.key,
       });
-      const you = [...core.people.values()].find(
+      const api = coreAPI(core);
+      const town = lawChain(api).townPlaceId;
+      const [you, ...others] = [...core.people.values()].filter(
         (row) =>
           row.alive &&
-          row.placeId === lawChain(coreAPI(core)).townPlaceId &&
+          row.placeId === town &&
           ageInYears(row.birthDate, core.date) >= 25,
-      )!;
+      );
       const player = new BenchPlayer(core, director);
-      player.select(you.id);
-      if (!scenes) director.setSceneFilter(you.id, [], core.date);
-      for (let week = 1; week <= weeks; week += 1) {
-        const { packet } = player.advance("week");
-        const story =
-          packet.kind === "stop"
-            ? packet.stop.modules.find(
-                (row) =>
-                  row.moduleId === "p13-story-director" &&
-                  row.kind === "interrupt",
-              )
-            : undefined;
-        if (story)
-          return {
-            week,
-            date: packet.at.date,
-            row: director.ledger.people
-              .get(you.id)
-              ?.schedule.find((entry) => entry.momentId === story.recordId),
-          };
-        if (player.pollingPlace) player.leavePolls();
-        else if (packet.kind === "stop")
-          player.resume({ kind: "stop", pauseId: packet.pauseId });
-      }
-      return undefined;
+      player.select(you!.id);
+      if (!scenes) director.setSceneFilter(you!.id, [], core.date);
+      // People from other homes and other workplaces, whom nothing but this ties to the player.
+      const workplace = (row: typeof you) =>
+        core.jobs.get(row!.jobId ?? "")?.organizationId;
+      for (const row of others
+        .filter(
+          (each) =>
+            each.householdId !== you!.householdId &&
+            !you!.familyIds.has(each.id) &&
+            closenessBetween(core, you!.id, each.id) === 0 &&
+            (!workplace(each) || workplace(each) !== workplace(you)),
+        )
+        .slice(0, 5))
+        api.relationship(you!.id, row.id, "contact", 100);
+      const { packet } = player.advance("week");
+      const story =
+        packet.kind === "stop"
+          ? packet.stop.modules.find(
+              (row) =>
+                row.moduleId === "p13-story-director" &&
+                row.kind === "interrupt",
+            )
+          : undefined;
+      return story
+        ? {
+            at: packet.at,
+            entry: director.ledger.people
+              .get(you!.id)
+              ?.schedule.find((row) => row.momentId === story.recordId),
+          }
+        : undefined;
     };
-    const stopped = firstStop(true, 12);
-    expect(stopped, `${where}: no scene in twelve weeks`).toBeDefined();
-    expect(stopped!.row?.date, where).toBe(stopped!.date);
-    expect(stopped!.row?.stopsBecause?.length, where).toBeGreaterThan(0);
-    expect(firstStop(false, stopped!.week), where).toBeUndefined();
+    const quiet: string[] = [];
+    for (let draw = 0; draw < 6; draw += 1) {
+      const place = drawPlace(`${seed}:${draw}`, "player-week");
+      const where = `${place.name}, ${place.state} (${place.key}), seed ${place.seed}`;
+      const stopped = firstWeek(place, true);
+      // A new friendship is a scene only where a town meeting is posted for the two to talk about.
+      if (!stopped) {
+        quiet.push(where);
+        continue;
+      }
+      expect(stopped.entry?.outcome, where).toBe("scene-now");
+      expect(stopped.entry?.stop?.at, where).toEqual(stopped.at);
+      expect(firstWeek(place, false), where).toBeUndefined();
+      return;
+    }
+    throw new Error(`No scene stopped a first week in ${quiet.join("; ")}`);
   }, 300_000);
   it("Week advances seven days and a director stop ends it on its own day", () => {
     const { player, core } = fixture("1980-01-01", false);
