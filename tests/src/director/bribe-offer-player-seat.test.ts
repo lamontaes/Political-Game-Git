@@ -177,7 +177,7 @@ describe("a bribe offered to the player's seat", () => {
         offererId: offerer.id,
         officialId: playerId!,
         stakeMinor: offerer.liquidMinor * 1000,
-        subjectId: `contract:${where}`,
+        subjectId: `contract:${playerId}:highways:2025-01-01`,
       });
       if (!record?.offered) continue;
       const before = {
@@ -204,7 +204,9 @@ describe("a bribe offered to the player's seat", () => {
       // What the money was for and why the player took it stay on the record:
       // the subject, the offerer's own reasons and the player's take (their
       // choice beside what the engine weighs).
-      expect(taken.subjectId, where).toBe(`contract:${where}`);
+      expect(taken.subjectId, where).toBe(
+        `contract:${playerId}:highways:2025-01-01`,
+      );
       expect(Object.keys(taken.reasons.offer ?? {}), where).toContain("stake");
       expect(taken.reasons.take?.picked, where).toBe(1);
       expect(Object.keys(taken.reasons.take ?? {}), where).toEqual(

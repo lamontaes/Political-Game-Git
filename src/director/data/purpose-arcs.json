@@ -2389,15 +2389,14 @@
     },
     "job-offer": {
       "state": "request",
-      "replies": ["ask", "agree", "decline", "offer"],
+      "replies": ["ask", "agree", "decline"],
       "follow": {
         "ask": ["answer"],
         "agree": ["thank"],
-        "decline": ["press", "accept"],
-        "offer": ["accept"]
+        "decline": ["press", "accept"]
       },
       "again": {
-        "answer": ["agree", "decline", "offer"],
+        "answer": ["agree", "decline"],
         "press": ["agree", "decline"]
       },
       "endings": [
@@ -3016,19 +3015,19 @@
       },
       "endings": [
         {
-          "id": "held-the-line",
-          "label": "You held the line",
-          "keeps": "relationship-strained",
-          "when": {
-            "anyReply": ["refuse"]
-          }
-        },
-        {
           "id": "said-you-would-report",
           "label": "You said you would report it",
           "keeps": "relationship-strained",
           "when": {
             "anyReply": ["confront"]
+          }
+        },
+        {
+          "id": "held-the-line",
+          "label": "You held the line",
+          "keeps": "relationship-strained",
+          "when": {
+            "anyReply": ["refuse"]
           }
         },
         {

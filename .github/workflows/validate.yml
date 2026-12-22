@@ -481,6 +481,11 @@ jobs:
         timeout-minutes: 8
         run: node --import tsx tests/src/bench/office-plates.browser.mjs
 
+      - name: A new game opens on the President's address, with the President on screen once
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/opening-address.browser.mjs
+
   # The played path (M0-14): file, campaign, have the votes counted and get a bill
   # voted on, in a place drawn from all 56 by this commit. It ran only on main's
   # hourly run, as a goal that never turned anything red; now every pull request that

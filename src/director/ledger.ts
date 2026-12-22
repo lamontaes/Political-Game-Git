@@ -236,20 +236,16 @@ export interface Director {
   /** Takes back a save from `save()`: the director continues as it was. */
   restore(data: DirectorSave): void;
   /**
+   * What opens a game: the player's scene of the President's address, staged
+   * when they are first watched. The one answer to which scene a new life
+   * starts on; it throws when there is none.
+   */
+  openingScene(personId: PersonId): ScheduleEntry;
+  /**
    * A watched person's scenes that wait for them, highest rank first, as
    * dev mode lists them: type, rank against the life's pace, the day it was
    * staged, the last day it may open and whether it is due on this date.
    */
-  /**
-   * A waiting scene the player was shown by another route (the opening
-   * evening's scene, sent with a new life) is marked opened, so the clock
-   * does not stop for it again. False when it is not waiting.
-   */
-  openWaiting(
-    personId: PersonId,
-    momentId: string,
-    at: { date: IsoDate; minuteOfDay: number },
-  ): boolean;
   waitingScenes(
     personId: PersonId,
     date: IsoDate,
@@ -1684,6 +1680,10 @@ export function createDirector(
       ...(filter ? { allowedKinds: new Set(filter.allowedKinds) } : {}),
       ...(settings.size ? { preferredSettings: settings } : {}),
       ...(pressed ? { pressed: true as const } : {}),
+      // The opening's own record, met by the player it was made for.
+      opensTheGame:
+        moment.causeId === ledger.opening?.id &&
+        moment.personId === core.playerId,
     });
   }
 
@@ -2936,12 +2936,15 @@ export function createDirector(
         if (ids.length) waiting.set(personId, ids);
       }
     },
-    openWaiting(personId, momentId, at) {
-      const row = waitingFor(personId, at.date).find(
-        (item) => item.momentId === momentId,
-      );
-      if (row) markOpened(personId, row, at);
-      return !!row;
+    openingScene(personId) {
+      const entry = ledger.people
+        .get(personId)
+        ?.schedule.find((row) => row.opensTheGame);
+      if (!entry)
+        throw new Error(
+          `A new game has no President's address to open on: ${ledger.opening ? "its scene was not staged" : "none was recorded"} for ${personId}.`,
+        );
+      return entry;
     },
     waitingScenes(personId, date) {
       return waitingFor(personId, date).map((row) => ({

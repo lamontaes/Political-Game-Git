@@ -1,6 +1,10 @@
 import { ageOnDate } from "../core2/kernel/dates";
 import { composeScene } from "../director/scene";
-import { purposeScene, replyInScene } from "../director/purpose-scene";
+import {
+  purposeScene,
+  readAtDoor,
+  replyInScene,
+} from "../director/purpose-scene";
 import {
   playedNode,
   type SceneTalkLine,
@@ -147,6 +151,8 @@ export function storyScene(
     ...(options.held ? { includeHeld: true } : {}),
     next: true,
   });
+  if (purpose?.kind === "composed" && !options.held)
+    readAtDoor(core, purpose.scene, []);
   const lead =
     purpose?.kind === "composed"
       ? entry.bindings.find((row) => row.typeKey === purpose.scene.typeKey)
