@@ -39,7 +39,7 @@ import {
   type FederalDuty,
   type StateDayEntry,
 } from "../core2/modules/office-day";
-import { casesOpenFor, officeById } from "../core2/modules/offices";
+import { officeById } from "../core2/modules/offices";
 import { lawChain } from "../core2/modules/laws";
 import { ribbonsToCut } from "../core2/budgets-treasury";
 import { outletTelling } from "../core2/modules/press";
@@ -50,7 +50,7 @@ import type { EntityId } from "../core2/kernel/brands";
 import controls from "./data/controls.json" with { type: "json" };
 import { lineName } from "./budget";
 import { personName } from "./legislature";
-import { residentName } from "./office-cases";
+import { officeCases } from "./office-cases";
 import { nameList } from "./race-words";
 import { policyNames } from "./words";
 
@@ -108,8 +108,10 @@ export function dutyLine(core: CoreState, duty: Duty): string {
   switch (kind) {
     case "office-hours": {
       const names = [
-        ...new Set(casesOpenFor(api, personId).map((row) => row.personId)),
-      ].map((id) => residentName(core, id));
+        ...new Map(
+          officeCases(core, personId).map((row) => [row.personId, row.name]),
+        ).values(),
+      ];
       return names.length
         ? say("office-hours-with", { names: namesSaid(names) })
         : say(kind);
@@ -221,7 +223,7 @@ function stateLine(
     case "clemency": {
       const petitioner = petitionerOf(api, office.stateKey, entry.subject);
       return say(entry.kind, {
-        name: petitioner && residentName(core, petitioner),
+        name: petitioner && personName(core, petitioner),
       });
     }
     default:

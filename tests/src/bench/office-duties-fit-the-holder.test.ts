@@ -9,6 +9,7 @@ import { officeActsOf } from "../../../src/core2/modules/office-day";
 import { residentPerson, runtimes } from "../../../src/core2/residents-reads";
 import { workSpansOnDateV1 } from "../../../src/core2/work-spans-v1";
 import { coreAPI } from "../../../src/core2/state";
+import { removeCountedPerson } from "../../../src/core2/modules/residents";
 import type { ModuleRow } from "../../../src/core2/module-data";
 import { playAs, playDays, type OfficePlay } from "../../support/office-play";
 
@@ -37,7 +38,13 @@ function memberWithAJob(): OfficePlay {
     const weekday = (date: string) => ![0, 6].includes(weekdayOf(date));
     if (
       week.some((date) => weekday(date) && works(play, date)) &&
-      !week.every((date) => works(play, date))
+      !week.every((date) => works(play, date)) &&
+      // A shift that runs past midnight is no evening shift to move.
+      [...play.core.work.commitmentsByPerson.get(play.personId)!].every((id) =>
+        play.core.work.commitments
+          .get(id)!
+          .slots.every((s) => s.startMinute + s.minutes <= DAY_MINUTES),
+      )
     )
       return play;
     passed.push(play.where);
@@ -111,5 +118,9 @@ describe("the duties of an officeholder", () => {
     for (const item of hours) expect(item.line, where).toContain(name);
     // Looking at the calendar makes nobody a full person.
     expect(core.people.has(visitorId)).toBe(false);
+    // One who dies with a case open isn't coming, and the page still opens.
+    removeCountedPerson(core, visitorId, "test:death");
+    expect(officeCases(core, personId)).toEqual([]);
+    for (const item of dutiesOf(play)) expect(item.line).not.toContain(name);
   }, 240_000);
 });
