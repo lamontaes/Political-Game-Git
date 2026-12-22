@@ -147,6 +147,7 @@ import {
   type AskStanding,
   type PurposeType,
   type SceneTalk,
+  type SceneTalkLine,
   type TreeNode,
   type TreeReply,
 } from "./scene-talk";
@@ -347,6 +348,8 @@ export function purposeScene(
     next?: boolean;
     /** Dev mode and the words walks: the variant of the purpose to play, by name (arc-variant.ts `play`). */
     variant?: string;
+    /** Only looking: what a door would say does not count as said to the doors after it. */
+    look?: boolean;
   } = {},
 ): PurposeSceneResult | null {
   const book = director.ledger.people.get(personId);
@@ -676,6 +679,9 @@ export function swornLevelFacts(
   };
 }
 
+/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
+const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+
 /** One purpose scene of a moment, worded from its records. */
 function composeBinding(
   core: Readonly<CoreState>,
@@ -683,7 +689,12 @@ function composeBinding(
   personId: PersonId,
   moment: Moment,
   binding: ScheduleEntry["bindings"][number],
-  options: { includeHeld?: boolean; stopMinute?: number; variant?: string },
+  options: {
+    includeHeld?: boolean;
+    stopMinute?: number;
+    variant?: string;
+    look?: boolean;
+  },
 ): PurposeSceneResult {
   const type = typeForCause(
     TYPES.get(binding.typeKey) as PurposeType,
@@ -2394,6 +2405,9 @@ function composeBinding(
       moment.causeId,
     ),
   );
+  // A line about coming in or sitting down is not for a letter or a call.
+  if (APART_SETTINGS.has(binding.setting.kind))
+    facts.apart = { text: "yes", sourceRecordIds: [moment.causeId] };
 
   const wording = options.includeHeld ? { includeHeld: true } : {};
   // A door on the player's own canvass: where the knock left the resident,
@@ -2809,9 +2823,14 @@ function composeBinding(
       ? { ...type, purpose: variant.purpose, family: type.purpose }
       : type;
   // At a door, a piece the player has not read on an earlier day is said
-  // first, and once all are read, the one read longest ago.
+  // first, and once all are read, the one read longest ago. The door before
+  // this one on the same outing counts as the latest read, so the two differ.
+  const doorDay = record?.date ?? moment.date;
   const readAtDoors = door
-    ? heardAtDoorsBefore(core, askedId, record?.date ?? moment.date)
+    ? new Map([
+        ...heardAtDoorsBefore(core, askedId, doorDay),
+        ...doorPiecesEarlierToday(core, askedId, doorDay, moment.causeId),
+      ])
     : undefined;
   const result = composeSceneTalk(
     core,
@@ -2823,6 +2842,11 @@ function composeBinding(
     readAtDoors?.size ? { ...wording, lastRead: readAtDoors } : wording,
   );
   if (result.kind !== "composed") return result;
+  if (door && !options.look)
+    keepDoorPieces(core, askedId, doorDay, moment.causeId, result.talk.tree, [
+      ...result.talk.narration,
+      result.talk.state,
+    ]);
   return {
     kind: "composed",
     scene: {
@@ -3649,6 +3673,88 @@ const DESK_ACTS = (
 ).purposes[DESK_VISIT_TYPE]!.acts!;
 
 /**
+ * The pieces each door scene of the player's latest outing may say, by its
+ * cause, kept the first time the scene is composed (per world, never saved):
+ * the door before it on the same outing is shown to the next one, so the two
+ * differ. What earlier days said is kept as the player reads it
+ * (`readAtDoor`).
+ */
+const OUTING_PIECES = new WeakMap<
+  object,
+  Map<PersonId, { date: string; doors: Map<string, ReadonlySet<string>> }>
+>();
+
+function doorPiecesEarlierToday(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  date: string,
+  causeId: string,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  const outing = OUTING_PIECES.get(core)?.get(playerId);
+  if (outing?.date !== date) return out;
+  // The doors stand in the order their scenes were first composed.
+  for (const [id, parts] of outing.doors) {
+    if (id === causeId) break;
+    for (const part of parts) out.set(part, date);
+  }
+  return out;
+}
+
+/** Every sentence the one the scene is with may say in it, whatever the player answers. */
+export function sentencesOf(scene: PurposeScene): string[] {
+  const otherId = scene.askerId;
+  const said = new Set<string>();
+  const hear = (line: SceneTalkLine) => {
+    if (line.speakerId !== otherId) return;
+    for (const text of line.text.split(/(?<=[.!?])\s+/)) said.add(text);
+  };
+  const walk = (node: TreeNode) => {
+    node.lines.forEach(hear);
+    for (const reply of node.replies) {
+      hear(reply.line);
+      if (reply.next) walk(reply.next);
+    }
+  };
+  if (scene.talk.open) hear(scene.talk.open);
+  scene.talk.intro.forEach(hear);
+  hear(scene.talk.state);
+  walk(scene.talk.tree);
+  if (scene.talk.close) hear(scene.talk.close);
+  return [...said];
+}
+
+function keepDoorPieces(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  date: string,
+  causeId: string,
+  tree: TreeNode,
+  opening: readonly { parts: readonly string[] }[],
+): void {
+  let byPlayer = OUTING_PIECES.get(core);
+  if (!byPlayer) OUTING_PIECES.set(core, (byPlayer = new Map()));
+  let outing = byPlayer.get(playerId);
+  // A past day's door worded again is no part of the latest outing.
+  if (outing && outing.date > date) return;
+  if (outing?.date !== date)
+    byPlayer.set(playerId, (outing = { date, doors: new Map() }));
+  if (outing.doors.has(causeId)) return;
+  const parts = new Set<string>();
+  for (const line of opening) line.parts.forEach((part) => parts.add(part));
+  const walk = (node: TreeNode) => {
+    for (const line of node.lines)
+      line.parts.forEach((part) => parts.add(part));
+    for (const reply of node.replies) {
+      reply.line.parts.forEach((part) => parts.add(part));
+      if (reply.next) walk(reply.next);
+    }
+  };
+  walk(tree);
+  outing.doors.set(causeId, parts);
+}
+
+/**
  * Keeps what the player has just read at a door: the opening and the replies
  * it offers (an empty path), or what a reply led to and the replies offered
  * there. A branch the player never opened is not read, so its lines are still
@@ -3712,9 +3818,6 @@ export function endingStrainHours(
         tieHoursBetween(core, a, b)
     : row.value;
 }
-
-/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
-const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
 
 /**
  * The player's reply in a scene with a purpose, by its path through the tree
