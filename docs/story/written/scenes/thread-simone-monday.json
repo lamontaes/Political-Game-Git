@@ -1,0 +1,345 @@
+{
+  "id": "thread-simone-monday",
+  "title": "We found out Monday",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Simone Achebe from the paper",
+  "place": "The copy room, down the hall from the reporters",
+  "people": [
+    {
+      "id": "simone",
+      "role": "the one who talks to the papers for you",
+      "example": "Simone Achebe",
+      "age": 30,
+      "knows_you": "Caught you once, and works for you now",
+      "wants": "You to say the day",
+      "knows": "When the test came back, because she opened the envelope",
+      "has_wrong": ""
+    },
+    {
+      "id": "omar",
+      "role": "the man who runs your office",
+      "example": "Omar Said",
+      "age": 35,
+      "knows_you": "Ran your campaign",
+      "wants": "It to be over by supper",
+      "knows": "What they'll ask",
+      "has_wrong": "Thinks a word can get around it"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "Simone Achebe works for you, and she's told you she won't lie",
+    "Something went wrong in town, and you knew about it days before you told anybody"
+  ],
+  "fills": [
+    "What went wrong and when you knew come from the record; in the lines it's a swimming beach and a test for germs",
+    "Whether anybody got sick is on record"
+  ],
+  "sources": [
+    "Mayor Austin Hammond of Menasha, Wisconsin, to residents, July 2026 (Wisconsin public television transcript), for what a plain statement sounds like.",
+    "Santa Barbara Corpus of Spoken American English, SBC001. Shape taken: a hard talk carried on through a small job."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There are reporters in the front room. You, Omar and Simone are in the copy room with the door shut and one piece of paper on top of the machine. All three of you have been writing on it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "omar",
+      "text": "\"The beach was closed as soon as we had the results.\" There. It's short. Done.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "simone",
+      "text": "We had the results on Monday. We closed it on Thursday.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "omar",
+      "text": "\"As soon as we had the final results.\"",
+      "replies": [
+        {
+          "text": "What were Monday's?",
+          "next": "b1"
+        },
+        {
+          "text": "That sounds all right.",
+          "next": "b2"
+        },
+        {
+          "text": "Give me the pencil.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "simone",
+      "text": "The results.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "simone",
+      "text": "It sounds fine. It's just not what happened. I opened it. I put it on your chair.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "You've got the pencil. You cross out \"final,\" and you don't know what to put. The sentence just sits there.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "omar",
+      "text": "It was a holiday weekend coming. You wanted to be sure. There's nothing wrong with wanting to be sure.",
+      "replies": [
+        {
+          "text": "I wanted to be sure.",
+          "next": "d1"
+        },
+        {
+          "text": "I wanted it to go away.",
+          "next": "d2"
+        },
+        {
+          "text": "How many kids went swimming?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "simone",
+      "text": "Then say that. \"I wanted to be sure, and I waited three days, and I shouldn't have.\" I'd put that out in a second.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "Nobody writes that down. Simone's looking at you like she did that time on the step.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "simone",
+      "text": "We don't know. There's a family on Pine Street with two of them throwing up. It might be that. It might be a hot dog.",
+      "next": "f1",
+      "swaps": [
+        {
+          "when": "somebody got sick from the beach",
+          "text": "We don't know. A few hundred. Nine of them are sick, that we've heard of."
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "omar",
+      "text": "They'll put \"waited\" in the headline. They'll put it next to a picture of a kid with a pail. And we'll be saying \"waited\" till the election.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "simone",
+      "text": "They're going to find out. I would. It'd take me about a day. The lab puts the date on the envelope.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "omar",
+      "text": "Where's the envelope?",
+      "replies": [
+        {
+          "text": "It's on my desk.",
+          "next": "g1"
+        },
+        {
+          "text": "Omar.",
+          "next": "g2"
+        },
+        {
+          "text": "Who else has seen it?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Omar doesn't move, but he's thinking about it. You can tell, and so can she.",
+      "replies": [
+        {
+          "text": "No. We're not doing that.",
+          "next": "h1"
+        },
+        {
+          "text": "Go and get it.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "omar",
+      "text": "I'm only asking where it is.",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "simone",
+      "text": "I have.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "omar",
+      "text": "Then what do you want to tell them? They've been out there for half an hour. They've eaten all the crackers.",
+      "replies": [
+        {
+          "text": "\"We found out Monday. I should have closed it Monday.\" Print that.",
+          "next": "i1"
+        },
+        {
+          "text": "Go with \"final.\" I'll say it, Simone. You don't have to.",
+          "next": "i2"
+        },
+        {
+          "text": "Simone, you go out and read it. \"As soon as we had the final results.\"",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "simone",
+      "text": "Then I'm going home.",
+      "replies": [
+        {
+          "text": "Wait. Leave it where it is, Omar.",
+          "next": "h1"
+        },
+        {
+          "text": "Go home, then.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "The machine starts up. It's slow, and it's loud, and the three of you stand there and watch them come out. Omar picks one up and reads it again.",
+      "replies": [
+        {
+          "text": "Hand them out.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm going to be sick.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "simone",
+      "text": "And I stand where?",
+      "replies": [
+        {
+          "text": "Next to me. Like always.",
+          "next": "i4"
+        },
+        {
+          "text": "In here, if you want to.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "who": "simone",
+      "text": "No. I told you that when you hired me.",
+      "replies": [
+        {
+          "text": "I'm asking you.",
+          "next": "i5"
+        },
+        {
+          "text": "All right. I'll do it.",
+          "next": "e2"
+        },
+        {
+          "text": "You're right. \"Monday.\" Write down \"Monday.\"",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "who": "simone",
+      "text": "I can't stand next to it.",
+      "replies": [
+        {
+          "text": "Then stay in here.",
+          "next": "e2"
+        },
+        {
+          "text": "Then we'll say Monday.",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "i5",
+      "who": "simone",
+      "text": "I know. I'd like it if you quit.",
+      "replies": [
+        {
+          "text": "You're right. Say Monday.",
+          "next": "i1"
+        },
+        {
+          "text": "Then you're fired.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "simone",
+      "text": "I threw up in a car once. It helps.",
+      "end": "You read it out yourself. The first question is why you waited, and you say it again. It's the only thing they ask about.",
+      "records": [
+        "You told the town that you'd known since Monday",
+        "Simone Achebe stuck by you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You go out and say \"final.\" It goes all right. A man in front asks what was in the first ones, and you say you'll get back to him.",
+      "end": "She's still in the copy room afterward. She's turned the machine off, and she's sitting on it.",
+      "records": [
+        "You hid from the town how long you'd known about the beach",
+        "Simone Achebe knows, and she hasn't decided what to do"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "simone",
+      "text": "Okay. I'm going to go out the front.",
+      "end": "She does, right through all of them. They used to work with her. They want to know where she's going.",
+      "records": [
+        "You hid from the town how long you'd known about the beach",
+        "Simone Achebe doesn't work for you anymore, and she knows about the beach"
+      ]
+    }
+  ]
+}

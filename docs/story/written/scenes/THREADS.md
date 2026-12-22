@@ -30,4 +30,41 @@ He wants his street kept open. By the end he'd park his own truck across it, or 
 | 5     | He's doing me a favor (`thread-andre-room-four-twelve`)            | You kept your word to Andre Whitaker on Grand Avenue                                           | You said yes in April |
 | 6     | Forty-four in a twenty-five (`thread-andre-the-clicker`)           | You went to see Terrence Boone in the hospital                                                 | He's doing me a favor |
 
-Records written by all scenes: 410. Records a later scene uses: 20.
+## Danny Ruiz and Rosa Delgado
+
+Danny writes the bill, and Rosa is who it's about. She goes from wanting her job back to wanting to say it herself, and she's kinder to you at the end than you've earned.
+
+| Order | Scene                                             | Opened by                                                                         | Which comes from  |
+| ----- | ------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------- |
+| 1     | Page three (`the-work-page-three`)                |                                                                                   |                   |
+| 2     | It took two buses (`thread-rosa-two-buses`)       | You said Rosa Delgado's name on the floor                                         | Page three        |
+| 3     | Was that me? (`thread-rosa-was-that-me`)          | You spoke against Danny Ruiz's bill, and didn't name Rosa Delgado                 | Page three        |
+| 4     | D-e-l (`thread-rosa-d-e-l`)                       | Rosa Delgado came to find you about what you said                                 | It took two buses |
+| 5     | Call me something (`thread-danny-car-wash`)       | You and Danny Ruiz took the machines and the night hours out of the bill together | Page three        |
+| 6     | It's two blocks up (`thread-danny-two-blocks-up`) | You and Danny Ruiz are still friends, and hardly anybody knows it                 | Call me something |
+
+## Simone Achebe from the paper
+
+She wants to get it right and not be yelled at. Then she wants to be let off for having been kind, and then she wants a paycheck, and by the end she's the one in your office who won't say it.
+
+| Order | Scene                                                          | Opened by                                                     | Which comes from             |
+| ----- | -------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------- |
+| 1     | Page four (`campaign-page-four`)                               | You lied at the debate about the bus tax                      | Ninety seconds               |
+| 2     | I left something out (`thread-simone-press-box`)               | Simone Achebe knows why, and she didn't print it              | Page four                    |
+| 3     | Is that a yes or a no? (`thread-simone-hello-and-goodbye`)     | You lied to the paper about it, too, and they had the tape    | Page four                    |
+| 4     | I've got some questions, too (`thread-simone-the-other-chair`) | Simone Achebe caught you in a lie, and printed it             | Page four                    |
+| 5     | We found out Monday (`thread-simone-monday`)                   | Simone Achebe works for you, and she's told you she won't lie | I've got some questions, too |
+
+## Your best friend and the key
+
+She'd do anything for you except put you in charge. She ends up asking you to use it. This one ends badly, whatever you say.
+
+| Order | Scene                                                 | Opened by                                                   | Which comes from                                   |
+| ----- | ----------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| 1     | I love you, and no (`campaign-you-have-my-key`)       |                                                             |                                                    |
+| 2     | In your socks (`thread-renee-in-your-socks`)          | You and Renee Castillo haven't talked since she told you no | I love you, and no                                 |
+| 3     | State your name (`thread-renee-three-minutes`)        | You and Renee Castillo are still friends                    | I love you, and no; In your socks                  |
+| 4     | I'd lie to the cops for you (`thread-renee-the-desk`) | You and Renee Castillo are still friends                    | I love you, and no; In your socks; State your name |
+| 5     | Aisle six (`thread-renee-the-other-mother`)           | You didn't say anything for DeShawn Pratt                   | I'd lie to the cops for you                        |
+
+Records written by all scenes: 454. Records a later scene uses: 34.

@@ -1,0 +1,316 @@
+{
+  "id": "thread-danny-car-wash",
+  "title": "Call me something",
+  "stage": "the-work",
+  "tone": "comic",
+  "pattern": "Thread: Danny Ruiz and Rosa Delgado",
+  "place": "Danny's car, going through a car wash",
+  "people": [
+    {
+      "id": "danny",
+      "role": "the member from the other side you work with",
+      "example": "Rep. Danny Ruiz",
+      "age": 39,
+      "knows_you": "Eats lunch with you",
+      "wants": "You to say something awful about him, in public, soon",
+      "knows": "What people at home are calling him",
+      "has_wrong": "Thinks he won't mind"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You and Danny Ruiz took the machines and the night hours out of the bill together"
+  ],
+  "fills": [
+    "What his side is mad about comes from his votes",
+    "Whether he has somebody running against him comes from the race"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028 and SBC034. Shape taken: two people doing business in a hurry, who like each other."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Danny Ruiz has asked you to come and get the car washed with him. He rolls all the windows up, looks behind him, and puts it in neutral. The brushes start.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "danny",
+      "text": "Okay. Nobody can hear us in here. We've got about four minutes. I need you to say something terrible about me.",
+      "replies": [
+        {
+          "text": "What?",
+          "next": "a3"
+        },
+        {
+          "text": "Like what?",
+          "next": "b1"
+        },
+        {
+          "text": "Danny, is this why we're at the car wash?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "danny",
+      "text": "It's really loud, isn't it? I need you to say something TERRIBLE about me!",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "danny",
+      "text": "It also needed it.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "danny",
+      "text": "They're killing me at home. I took out page three with you, and now I'm \"Casey's boy.\" There was a guy at my daughter's swim meet with a sign. A swim meet! I've got somebody on my own side running against me. He's twenty-six. He has a picture of us eating lunch.",
+      "replies": [
+        {
+          "text": "It's just lunch.",
+          "next": "b2"
+        },
+        {
+          "text": "So you want me to hit you, and that proves you're not mine.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "danny",
+      "text": "You're giving me your pickle. In the picture. It looks bad. It looks like we've been married for years.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "danny",
+      "text": "If your side hates me, my side will take me back. It doesn't have to be true. It just has to be, like, a whole sentence. On the news.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "Something soft and enormous comes down over the windshield. It's pink.",
+      "replies": [
+        {
+          "text": "\"Danny Ruiz is a disgrace.\"",
+          "next": "c1"
+        },
+        {
+          "text": "\"Danny Ruiz never read his own bill.\"",
+          "next": "c2"
+        },
+        {
+          "text": "\"Danny Ruiz would let a kid work until two in the morning.\"",
+          "next": "c3"
+        },
+        {
+          "text": "I'm not doing it.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "danny",
+      "text": "Yes! Okay, but it's a little, everybody's a disgrace. I got that in a Christmas card.",
+      "replies": [
+        {
+          "text": "\"A disgrace to that suit.\"",
+          "next": "c5"
+        },
+        {
+          "text": "\"He'd sell his own mother.\"",
+          "next": "c6"
+        },
+        {
+          "text": "\"He'd let a kid work until two in the morning.\"",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "danny",
+      "text": "What's wrong with the suit?",
+      "next": "d1"
+    },
+    {
+      "id": "c6",
+      "who": "danny",
+      "text": "Not my mother. She'll call you. She'll get your number, and she'll call you.",
+      "replies": [
+        {
+          "text": "\"He'd let a kid work until two in the morning.\"",
+          "next": "c3"
+        },
+        {
+          "text": "Okay, a disgrace. We'll go with disgrace.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "danny",
+      "text": "I did read it.",
+      "replies": [
+        {
+          "text": "I know you did. You wrote it.",
+          "next": "d1"
+        },
+        {
+          "text": "You didn't read page three.",
+          "next": "c7"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "who": "danny",
+      "text": "I read it. I thought nobody else would.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "He doesn't write that one down. He's got a pen, and the back of a receipt against the steering wheel. The brushes go by on his side.",
+      "next": "c3b"
+    },
+    {
+      "id": "c3b",
+      "who": "danny",
+      "text": "Well. That one's true, isn't it?",
+      "replies": [
+        {
+          "text": "You asked for something they'd believe.",
+          "next": "c3c"
+        },
+        {
+          "text": "I take it back. Use the suit.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c3c",
+      "who": "danny",
+      "text": "Yeah. No, it's good. It's the best one. It's just, I thought we'd do a fake one.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "danny",
+      "text": "Come on. You'd be saving my life.",
+      "replies": [
+        {
+          "text": "I got up on that floor and said I like you. I'm not taking it back.",
+          "next": "d2"
+        },
+        {
+          "text": "What do I get?",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "danny",
+      "text": "I know you did! That's on his flyer!",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "danny",
+      "text": "So then I'd have to say one about you. That's only fair. I've been working on it. \"Casey Marsh has never met a payroll, a deadline or a comb.\"",
+      "replies": [
+        {
+          "text": "What's wrong with my hair?",
+          "next": "d3"
+        },
+        {
+          "text": "That's good. Did you write that?",
+          "next": "d4"
+        },
+        {
+          "text": "How long have you been working on it?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "danny",
+      "text": "Nothing! It's a line!",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "danny",
+      "text": "My wife did. She's had it for a while.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "The rinse comes on. You can see daylight at the end, and two teenagers standing there with towels.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "danny",
+      "text": "That's the dryer. Quick. Are you in, or not?",
+      "replies": [
+        {
+          "text": "I'll say it tomorrow, at the microphones. The bad one.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll say the thing about the suit.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll keep my mouth shut, and I'll eat at my desk. That's all I'll do.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "danny",
+      "text": "Okay. Okay. Say it like you mean it.",
+      "end": "You do, and it's easy, because you did once. He's watching from across the hall. He puts two fingers up to his forehead, and then he remembers that he shouldn't.",
+      "records": [
+        "You went after Danny Ruiz in public because he asked you to",
+        "You and Danny Ruiz are still friends, and hardly anybody knows it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "danny",
+      "text": "It's a good suit!",
+      "end": "Three people ask you afterward where he bought it.",
+      "records": [
+        "You made fun of Danny Ruiz's suit in public because he asked you to",
+        "You and Danny Ruiz are still friends, and hardly anybody knows it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "danny",
+      "text": "I'll slide the pickle under your door.",
+      "end": "One of the teenagers looks in the window at the two of you and says something to the other one.",
+      "records": [
+        "You wouldn't say anything bad about Danny Ruiz, even as a favor",
+        "You and Danny Ruiz are still friends, and hardly anybody knows it"
+      ]
+    }
+  ]
+}

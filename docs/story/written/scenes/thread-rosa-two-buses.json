@@ -1,0 +1,352 @@
+{
+  "id": "thread-rosa-two-buses",
+  "title": "It took two buses",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Thread: Danny Ruiz and Rosa Delgado",
+  "place": "The front steps of the statehouse",
+  "people": [
+    {
+      "id": "rosa",
+      "role": "the girl whose name you said on the floor",
+      "example": "Rosa Delgado",
+      "age": 15,
+      "knows_you": "You're the one who said her name",
+      "wants": "Her job back",
+      "knows": "Her boss let her go the same night",
+      "has_wrong": "Thinks you can fix it with a phone call",
+      "label": "The girl on the steps"
+    },
+    {
+      "id": "boss",
+      "offstage": true,
+      "role": "the man who owns the laundry",
+      "example": "Mr. Farrow",
+      "age": 50,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You said Rosa Delgado's name on the floor"
+  ],
+  "fills": [
+    "The girl, where she worked and how she was hurt come from your record",
+    "What hours she's allowed to work is that state's law",
+    "A job for a student at the statehouse, if there is one, is on its payroll"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC033, where the one with the least power in the room is the one who won't drop it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a girl on the front steps with a school bag between her feet. Everybody's walking around her. When she sees you, she gets up so fast that the bag falls over. One of her sleeves is pulled down over her hand.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "rosa",
+      "text": "You're Casey Marsh. I looked you up so I'd know. You're shorter.",
+      "replies": [
+        {
+          "text": "Rosa.",
+          "next": "a3"
+        },
+        {
+          "text": "Do I know you?",
+          "next": "a4"
+        },
+        {
+          "text": "How'd you get here?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "rosa",
+      "text": "Yeah. Everybody knows that now.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "rosa",
+      "text": "You should. I'm Rosa Delgado. \"She goes to the school you drive past.\" You don't even drive past it, that's the middle school.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "rosa",
+      "text": "Two buses. And I missed the one, so three.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "rosa",
+      "text": "A guy with a camera was at my school. He was asking people which one I was. And Tyler Voss pointed. So now I'm on the news with my mouth open, eating a corn dog.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "She isn't crying. She looks like she did that earlier, and it made her mad.",
+      "replies": [
+        {
+          "text": "I'm sorry. I got carried away, and I used you.",
+          "next": "c1"
+        },
+        {
+          "text": "I was trying to stop it from happening to somebody else.",
+          "next": "c2"
+        },
+        {
+          "text": "Does your mother know you're here?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "rosa",
+      "text": "You did it in front of the whole state. You didn't even ask me. You could've asked me!",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "rosa",
+      "text": "Did it? Did you win?",
+      "replies": [
+        {
+          "text": "No. It passed.",
+          "next": "c4",
+          "swaps": [
+            {
+              "when": "the bill went down",
+              "text": "Yes. It went down. -> c4"
+            }
+          ]
+        },
+        {
+          "text": "That isn't really how it works.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "rosa",
+      "text": "She thinks I'm at practice. I don't do anything that has practice.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "rosa",
+      "text": "So it was for nothing. Okay. That's great.",
+      "next": "d1",
+      "swaps": [
+        {
+          "when": "the bill went down",
+          "text": "Well, good for them, I guess. The other kids."
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "rosa",
+      "text": "Mr. Farrow let me go. That same night. He said he's got people calling him a criminal, and he's got two inspectors in there with flashlights. He wasn't even mean. He gave me my check and a thing of detergent.",
+      "replies": [
+        {
+          "text": "He should have let you go a year ago.",
+          "next": "d2"
+        },
+        {
+          "text": "How much were you making there?",
+          "next": "d3"
+        },
+        {
+          "text": "What do you want me to do, Rosa?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "rosa",
+      "text": "Then who pays the electric? You? Do you want the bill? I've got it in here, I brought it.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "rosa",
+      "text": "It's not about how much. It was the electric. That was my thing that I paid, my mom does the rent and I do the electric.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "rosa",
+      "text": "You need to call him. You've got to tell him I can come back. You're the one who made the big deal, so you can say it's not a big deal.",
+      "replies": [
+        {
+          "text": "I stood up there and said you shouldn't be working nights around that machine.",
+          "next": "f1"
+        },
+        {
+          "text": "If I call him, he'll put you back on the presser.",
+          "next": "f1"
+        },
+        {
+          "text": "Let me see your arm.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "rosa",
+      "text": "I know what you said! I've seen it nine times! I know it's a bad job. It was mine.",
+      "replies": [
+        {
+          "text": "Let me find you a different one. Days.",
+          "next": "g1"
+        },
+        {
+          "text": "No. I won't call him.",
+          "next": "g2"
+        },
+        {
+          "text": "All right. I'll call him.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "She thinks about it, and then she pushes the sleeve up. It's healed. It's shiny, and it goes most of the way to the elbow. She pulls it down before anybody else can look.",
+      "replies": [
+        {
+          "text": "I can't send you back to that.",
+          "next": "g2"
+        },
+        {
+          "text": "Let me find you something else. Something in the daytime.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "rosa",
+      "text": "Doing what? I'm fifteen. It's babysitting, or it's him.",
+      "replies": [
+        {
+          "text": "They take students in the mail room here, after school. I'll walk you down there now.",
+          "next": "e1"
+        },
+        {
+          "text": "I don't know yet. Give me a week.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "rosa",
+      "text": "It's due on Friday.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "She has the bill out. It's been folded up small, and she's written on the envelope, in pencil, what's left if they pay part.",
+      "replies": [
+        {
+          "text": "Then I'll pay that one, and I'll have something by the next.",
+          "next": "e4"
+        },
+        {
+          "text": "I can't just hand you money, Rosa.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "rosa",
+      "text": "Then what was it for?",
+      "replies": [
+        {
+          "text": "I don't know. I thought it would help.",
+          "next": "e2"
+        },
+        {
+          "text": "So they'd have to look at you when they voted.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "You do it right there, on the steps. He picks up. He's polite, and he sounds tired, and he says, \"I'll put her on folding. I can't put her on nights. You people fixed that.\"",
+      "swaps": [
+        {
+          "when": "the bill passed",
+          "text": "You do it right there, on the steps. He picks up. He's polite, and he sounds tired. \"It's legal now,\" he says. \"So I guess I can. Tell her Monday. Tell her nights.\""
+        }
+      ],
+      "replies": [
+        {
+          "text": "He says Monday.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "rosa",
+      "text": "Is it far? I've got a bus at five ten.",
+      "end": "The man in the mail room asks if she can start tomorrow. She asks him what it pays before she says anything else.",
+      "records": [
+        "Rosa Delgado came to find you about what you said",
+        "Rosa Delgado works in the mail room at the statehouse"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "rosa",
+      "text": "Don't say my name again.",
+      "end": "She gets her own bag. She goes down the steps on the far side, so she won't have to pass the man with the camera.",
+      "records": [
+        "Rosa Delgado came to find you about what you said",
+        "Rosa Delgado told you never to say her name again"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "rosa",
+      "text": "Okay. Good.",
+      "end": "She's halfway down the steps before you've put the phone away. She has to catch the first bus to catch the second one.",
+      "records": [
+        "Rosa Delgado came to find you about what you said",
+        "You got Rosa Delgado her job back at the laundry, after what you said about it"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "rosa",
+      "text": "I'm writing down that I owe it to you.",
+      "end": "She does, on the envelope, with the date. She wants you to sign it, too.",
+      "records": [
+        "Rosa Delgado came to find you about what you said",
+        "You paid Rosa Delgado's electric bill, and she's keeping track of it"
+      ]
+    }
+  ]
+}

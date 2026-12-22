@@ -1,0 +1,252 @@
+{
+  "id": "thread-rosa-d-e-l",
+  "title": "D-e-l",
+  "stage": "the-work",
+  "tone": "warm",
+  "pattern": "Thread: Danny Ruiz and Rosa Delgado",
+  "place": "A hearing room at the statehouse",
+  "people": [
+    {
+      "id": "rosa",
+      "role": "the girl whose name you said on the floor",
+      "example": "Rosa Delgado",
+      "age": 17,
+      "knows_you": "You said her name once without asking",
+      "wants": "To say it herself",
+      "knows": "What it's like, start to finish",
+      "has_wrong": "Thinks you'll be mad that she came",
+      "label": "The girl at the table"
+    },
+    {
+      "id": "chair",
+      "role": "the head of the committee",
+      "example": "Rep. Harold Zeller",
+      "age": 60,
+      "knows_you": "You're on his committee",
+      "wants": "Three minutes to mean three minutes",
+      "knows": "There are forty people signed up",
+      "has_wrong": "Thinks she's here with a school group",
+      "label": "The chairman"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "Rosa Delgado came to find you about what you said",
+    "A bill about how young people can work is having its hearing"
+  ],
+  "fills": [
+    "The bill is a real one in that session",
+    "How long she gets to speak is the committee's rule"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting with a line of people waiting to talk.",
+    "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript). Shape taken: a first job told as what the money was for."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're on the committee, third seat from the end. It's been going on for hours. The chairman reads the next name off the sheet, and he gets it wrong, and nobody comes up. Then somebody does.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "chair",
+      "text": "Is there a, Rosie? Rosie Del Gato?",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "She's taller. She's cut her hair. She sits down at the little table, and pulls the microphone toward her, and it squeals. She doesn't look at you.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "rosa",
+      "text": "It's Rosa Delgado. R-o-s-a. D-e-l, g-a-d-o. It's one word. Somebody in here said it before, and it got spelled three different ways in the paper.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "chair",
+      "text": "All right, Miss Delgado. Are you with the school group?",
+      "replies": [
+        {
+          "text": "Mr. Chairman, she's with herself.",
+          "next": "b1"
+        },
+        {
+          "text": "(Let her answer.)",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "rosa",
+      "text": "I can do it.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "rosa",
+      "text": "No. I came on the bus.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "rosa",
+      "text": "So, okay. I was thirteen when I started, I told them fifteen. It was a laundry. I folded, and then a lady quit, and they put me on the presser. I liked it. I want to say that, because everybody who gets up here says it was so terrible. There was a radio. The ladies called me \"Boss.\"",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "rosa",
+      "text": "And I got tired. You don't feel tired, you feel like you're doing great. You're going really fast. Then it came down.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "She pushes her sleeve up, all the way to the elbow, and puts her arm on the table where the light is. She leaves it there. A man on your side of the room takes off his glasses and doesn't clean them.",
+      "replies": [
+        {
+          "text": "(Look at it.)",
+          "next": "c1"
+        },
+        {
+          "text": "(Look at her.)",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "rosa",
+      "text": "When somebody told you about me before, it was like I was a sad thing that happened. And they were trying to help. But I was at home eating cereal, and it was on TV, and I thought, that's not what I would've said.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "chair",
+      "text": "You have about a minute, Miss Delgado.",
+      "replies": [
+        {
+          "text": "What would you have said?",
+          "next": "d1"
+        },
+        {
+          "text": "Mr. Chairman, she can have mine.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "rosa",
+      "text": "I don't need it. I timed it.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "rosa",
+      "text": "I would have said, make him turn it off when it's a kid. That's it. There's a switch. I'd have still had a job. I'd have folded. Nobody asked me, they all just said yes or no.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "Nobody says anything. The chairman's hunting for a page. The woman who writes the bills for the committee has started writing.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "rosa",
+      "text": "That's all. Are there questions? It says on the sheet that there might be questions.",
+      "replies": [
+        {
+          "text": "I've got one. Did I do wrong by you?",
+          "next": "f1"
+        },
+        {
+          "text": "Would you help us write that down, the part about the switch?",
+          "next": "f2"
+        },
+        {
+          "text": "No questions. I just want to say thank you, Miss Delgado.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "rosa",
+      "text": "Yeah.",
+      "replies": [
+        {
+          "text": "Thank you. That's all I had.",
+          "next": "f4"
+        },
+        {
+          "text": "I'm sorry. I should have asked you first.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "rosa",
+      "text": "You can ask me now. I mean, about the machine. I know a lot about the machine.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "rosa",
+      "text": "Like, now? Or do I come back? Because I've got a test.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "rosa",
+      "text": "You're welcome. But you can ask me about the machine. I know a lot about the machine.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Somebody laughs, and then she does, and she puts a hand over the microphone. The chairman takes the clock off her. He doesn't say so, but you can see him do it.",
+      "replies": [
+        {
+          "text": "Tell us about the machine.",
+          "next": "e1"
+        },
+        {
+          "text": "Which switch is it? Can you draw it?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "rosa",
+      "text": "Okay. So there's a pedal.",
+      "end": "She goes for twenty minutes. When she's done, she comes around behind the long table, and she asks if anybody's sitting next to you.",
+      "records": [
+        "Rosa Delgado told the committee about it herself",
+        "Rosa Delgado has forgiven you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "rosa",
+      "text": "Has anybody got a pencil?",
+      "end": "It goes in the bill as \"Exhibit C.\" She signs the drawing, and prints her name under it, so they'll get it right.",
+      "records": [
+        "Rosa Delgado told the committee about it herself",
+        "Rosa Delgado's drawing is part of a bill"
+      ]
+    }
+  ]
+}

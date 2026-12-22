@@ -238,15 +238,18 @@
       "replies": [
         {
           "text": "They clapped. I'd never had them clap like that.",
-          "next": "f1"
+          "next": "f1",
+          "records": ["You told Simone Achebe it was the clapping"]
         },
         {
           "text": "I don't know. It was out before I thought.",
-          "next": "f1"
+          "next": "f1",
+          "records": ["You told Simone Achebe it was out before you'd thought"]
         },
         {
           "text": "Because I wanted to win.",
-          "next": "f1"
+          "next": "f1",
+          "records": ["You told Simone Achebe you did it to win"]
         }
       ]
     },
@@ -383,6 +386,7 @@
       "end": "It runs on Thursday under a small headline. It says you lied and then said so. Two people who had your signs take them down, and one of them writes you a letter.",
       "records": [
         "The paper printed that you lied at the debate",
+        "Simone Achebe caught you in a lie, and printed it",
         "You owned up to it yourself",
         "Simone Achebe trusts what you tell her"
       ]
@@ -394,6 +398,7 @@
       "end": "It runs on Thursday. It says you lied and then said so. She leaves out the other part.",
       "records": [
         "The paper printed that you lied at the debate",
+        "Simone Achebe caught you in a lie, and printed it",
         "You owned up to it yourself",
         "Simone Achebe knows why, and she didn't print it"
       ]
@@ -405,6 +410,7 @@
       "end": "It runs on Thursday, with page four next to it, big enough to read. It says you wouldn't discuss it. People ask you about it at every door for two weeks, and you say you'd rather talk about the clinic.",
       "records": [
         "The paper printed that you lied at the debate",
+        "Simone Achebe caught you in a lie, and printed it",
         "You wouldn't talk about it",
         "People bring it up at the door"
       ]
@@ -416,6 +422,7 @@
       "end": "It runs on Thursday. It says you asked her to hold it until after the election. That's the part everybody remembers.",
       "records": [
         "The paper printed that you lied at the debate",
+        "Simone Achebe caught you in a lie, and printed it",
         "The paper printed that you'd asked them to sit on it",
         "Simone Achebe won't meet with you alone anymore"
       ]
@@ -427,6 +434,7 @@
       "end": "It runs on Thursday with the tape next to it, and anybody can play it.",
       "records": [
         "The paper printed that you lied at the debate",
+        "Simone Achebe caught you in a lie, and printed it",
         "You lied to the paper about it, too, and they had the tape"
       ]
     },
@@ -437,6 +445,7 @@
       "end": "It runs on Thursday, both lines, one on top of the other. Whitlock doesn't say anything about it. She doesn't have to.",
       "records": [
         "The paper printed that you lied at the debate",
+        "Simone Achebe caught you in a lie, and printed it",
         "You told the paper it was only half a lie"
       ]
     }

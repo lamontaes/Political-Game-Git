@@ -1,0 +1,311 @@
+{
+  "id": "thread-simone-press-box",
+  "title": "I left something out",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Simone Achebe from the paper",
+  "place": "The top row at a high school football game",
+  "people": [
+    {
+      "id": "simone",
+      "role": "the reporter who caught you in the lie",
+      "example": "Simone Achebe",
+      "age": 29,
+      "knows_you": "Kept something out of the paper for you",
+      "wants": "To be let off from having done it",
+      "knows": "Her editor's read her notebook",
+      "has_wrong": "Thinks it was your doing"
+    },
+    {
+      "id": "man",
+      "role": "a father in the row below",
+      "example": "Greg Sowers",
+      "age": 46,
+      "knows_you": "By sight",
+      "wants": "You both to sit down",
+      "knows": "His son's number seven",
+      "has_wrong": "",
+      "label": "A man in the next row"
+    },
+    {
+      "id": "hal",
+      "offstage": true,
+      "role": "her editor",
+      "example": "Hal Brewer",
+      "age": 59,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "The campaign's over",
+    "Simone Achebe knows why, and she didn't print it"
+  ],
+  "fills": [
+    "What you told her that day is on your record: why you lied",
+    "Any game with a crowd will do"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008, for how somebody goes back over what was said and when."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Simone Achebe is up in the top row with a notebook on her knee and a pencil in her teeth. She's here to write about the game. She's facing the wrong way to see it. She's been watching you come up the steps.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "simone",
+      "text": "You should sit down. They get mad if you stand. Okay, so, I left something out. Of the story. You remember?",
+      "replies": [
+        {
+          "text": "I asked you to.",
+          "next": "a3"
+        },
+        {
+          "text": "I remember. Thank you.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "simone",
+      "text": "You said you'd rather I didn't. And I just didn't. Nobody does that. I've asked around. You can't just say you'd rather they didn't.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "simone",
+      "text": "Don't thank me. That's the whole problem, is that you'd thank me.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "Go, go, go, go! Oh, come on!",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "simone",
+      "text": "What happened?",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "man",
+      "text": "He dropped it!",
+      "replies": [
+        {
+          "text": "Did somebody find out?",
+          "next": "c1"
+        },
+        {
+          "text": "It was one line, Simone.",
+          "next": "c2"
+        },
+        {
+          "text": "Why are you telling me now?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "simone",
+      "text": "My editor. Hal. I was out sick, and he needed a phone number, so he went in my notebook. And there it is, \"why did you lie,\" and what you said, and then I wrote \"OFF\" and circled it. He said, \"Off what?\" I'd already asked you the question. You'd already said it.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "simone",
+      "text": "It was the only one people wanted to know! I got forty letters. Every one of them says, \"But why?\" And I'm writing back, \"I don't know, sir.\"",
+      "next": "c1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "Everybody stands up, and you can't see anything but coats. Then they sit down again. Simone's written \"7 drops it\" on the page, and put a line under it twice.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "simone",
+      "text": "So he wants me to write it. He says I can write it, or he'll write it, and if he writes it, it's about me.",
+      "replies": [
+        {
+          "text": "Then write it. You should have it the way I said it.",
+          "next": "f1"
+        },
+        {
+          "text": "I told you that as a person. Not for the paper.",
+          "next": "f2"
+        },
+        {
+          "text": "What'll happen to you, if I say no?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "simone",
+      "text": "You don't even want to know what I put down?",
+      "replies": [
+        {
+          "text": "I know what I said.",
+          "next": "g1"
+        },
+        {
+          "text": "Read it to me.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "simone",
+      "text": "I know. I was being a person. I was good at it, and I'm in a lot of trouble.",
+      "replies": [
+        {
+          "text": "I still don't want it in there.",
+          "next": "g3"
+        },
+        {
+          "text": "All right. Write it.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "simone",
+      "text": "I'd do obituaries. Or I'd do nothing. My mom's got a couch.",
+      "replies": [
+        {
+          "text": "Then write it.",
+          "next": "g1"
+        },
+        {
+          "text": "You're putting that on me?",
+          "next": "g4"
+        },
+        {
+          "text": "I can call Hal. I'll tell him I pushed you.",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "simone",
+      "text": "Okay. Oh, thank God. Okay.",
+      "next": "e1"
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "She turns back through a lot of pages. She has to lean in close, because of the band.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "simone",
+      "text": "\"They clapped. I'd never had them clap like that.\" And I put a star.",
+      "swaps": [
+        {
+          "when": "you told Simone Achebe it was out before you'd thought",
+          "text": "\"I don't know. It was out before I thought.\" And I put a star."
+        },
+        {
+          "when": "you told Simone Achebe you did it to win",
+          "text": "\"Because I wanted to win.\" And I put a star."
+        }
+      ],
+      "replies": [
+        {
+          "text": "That's what I said.",
+          "next": "g1"
+        },
+        {
+          "text": "I sound like a kid.",
+          "next": "g6"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "who": "simone",
+      "text": "Yeah. That's why I put the star. I believed that one.",
+      "next": "e1"
+    },
+    {
+      "id": "g3",
+      "who": "simone",
+      "text": "So, no?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "e2"
+        },
+        {
+          "text": "No. And if Hal writes it, I'll say you did your job.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "simone",
+      "text": "No. I'm sorry. Yes. I think I am, kind of.",
+      "next": "g3"
+    },
+    {
+      "id": "g5",
+      "who": "simone",
+      "text": "But you didn't. You just said \"I'd rather you didn't,\" and you looked really tired.",
+      "replies": [
+        {
+          "text": "He doesn't have to know that.",
+          "next": "e3"
+        },
+        {
+          "text": "Then tell him that.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "man",
+      "text": "Would you two please sit down?",
+      "end": "It runs on Sunday, on the inside, with her name on it. She calls first and reads you the whole thing, and you can hear her mother's TV.",
+      "records": [
+        "Simone Achebe printed why you lied, and why she'd waited",
+        "Simone Achebe does right by people, and it cost her"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "simone",
+      "text": "Okay. I had to ask.",
+      "end": "She stays to the end of the game. She gets the score right. She doesn't write down who won until she's checked it with the man in the next row.",
+      "records": [
+        "You wouldn't let Simone Achebe print why you lied, when it would have helped her"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "simone",
+      "text": "That's a lie. You'd be lying for me about a lie.",
+      "end": "You call Hal anyway. He listens to all of it. \"She told me you'd say that,\" he says.",
+      "records": ["You lied to Simone Achebe's editor to help her"]
+    }
+  ]
+}

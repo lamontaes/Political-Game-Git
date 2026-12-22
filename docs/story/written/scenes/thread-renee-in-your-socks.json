@@ -1,0 +1,265 @@
+{
+  "id": "thread-renee-in-your-socks",
+  "title": "In your socks",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: your best friend and the key",
+  "place": "Your own front step",
+  "people": [
+    {
+      "id": "renee",
+      "role": "your best friend, who told you she wouldn't vote for you",
+      "example": "Renee Castillo",
+      "age": 37,
+      "knows_you": "Since high school. She has a key to your place.",
+      "wants": "You to go first",
+      "knows": "You were the one who didn't call",
+      "has_wrong": "Thinks you've filled her place with new people",
+      "label": "The woman in the car"
+    }
+  ],
+  "needs": [
+    "The campaign's over",
+    "You and Renee Castillo haven't talked since she told you no"
+  ],
+  "fills": [
+    "If somebody else lives with you, they're away",
+    "Cold or rain, whatever it's doing out"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC001 and SBC029. Shape taken: two people who know each other very well, being polite."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You only went out to get the trash can. The door's locked behind you, your phone's in the kitchen, and you're in your socks. You had to borrow the neighbor's phone. There's one person who has a key. She pulls up, and she doesn't turn the engine off.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "renee",
+      "text": "I thought you'd died. You called from some number, and you said, \"It's me,\" and I thought somebody'd died.",
+      "replies": [
+        {
+          "text": "I'm locked out.",
+          "next": "a3"
+        },
+        {
+          "text": "Nobody died.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "renee",
+      "text": "I can see that. Where are your shoes?",
+      "replies": [
+        {
+          "text": "In there.",
+          "next": "b1"
+        },
+        {
+          "text": "It was only going to take a second.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "She has the key on the same ring as her own. She's got it out, and she's standing on the bottom step with it, and she doesn't come up.",
+      "replies": [
+        {
+          "text": "Thanks for coming.",
+          "next": "c1"
+        },
+        {
+          "text": "You kept it.",
+          "next": "c2"
+        },
+        {
+          "text": "My feet are really cold, Renee.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "renee",
+      "text": "Sure. No problem.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "renee",
+      "text": "What was I supposed to do, mail it?",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "renee",
+      "text": "I'll bet.",
+      "replies": [
+        {
+          "text": "Are you going to let me in?",
+          "next": "d1"
+        },
+        {
+          "text": "Okay. I had it coming.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "renee",
+      "text": "You said you'd call. I said, \"Are you coming Sunday,\" and you said, \"I'll call you.\" I made the rice. I made it that Sunday, and I made it the next one.",
+      "replies": [
+        {
+          "text": "I was mad.",
+          "next": "f1"
+        },
+        {
+          "text": "I didn't know what to say.",
+          "next": "f2"
+        },
+        {
+          "text": "You could've called me.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "renee",
+      "text": "So was I! I'd have had you over mad. We've done that. We did a whole Christmas like that.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "renee",
+      "text": "\"Hi.\" You say, \"Hi, what are you doing.\" You've called me from a bathtub to ask what's in a taco.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "renee",
+      "text": "I did. I hung up. I heard all those people in the back, and somebody was laughing, and I thought, well, they're fine over there.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "The neighbor's curtain moves. It's started to rain a little. You've got one foot on top of the other one.",
+      "replies": [
+        {
+          "text": "It was a volunteer. He laughs at everything. I didn't know it was you.",
+          "next": "h1"
+        },
+        {
+          "text": "I missed you. I had all this happen, and I didn't have anybody to tell it to right.",
+          "next": "h2"
+        },
+        {
+          "text": "You didn't vote for me.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "renee",
+      "text": "I know you didn't. I'm not a crazy person. I knew it was dumb while I was doing it.",
+      "next": "h2b"
+    },
+    {
+      "id": "h2",
+      "who": "renee",
+      "text": "Me neither. My ex got engaged. To the dental lady! And I'm sitting there in the car with it.",
+      "next": "h2b"
+    },
+    {
+      "id": "h2b",
+      "who": "renee",
+      "text": "Did you cry? On the night of it?",
+      "replies": [
+        {
+          "text": "In the shower.",
+          "next": "i1"
+        },
+        {
+          "text": "No. I ate a whole cake.",
+          "next": "i1"
+        },
+        {
+          "text": "I almost called you.",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "renee",
+      "text": "No. I didn't. I stood in there for so long that the lady came over to see if I was all right.",
+      "replies": [
+        {
+          "text": "What did you do?",
+          "next": "h4"
+        },
+        {
+          "text": "I don't need to know.",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "renee",
+      "text": "I drew a little box, and I didn't put anything in it. It's not even a thing. It doesn't mean anything.",
+      "next": "i1"
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "She comes up the steps. She has to reach around you for the lock, and it sticks, and she knows to lift it.",
+      "replies": [
+        {
+          "text": "Come in. I'll make eggs.",
+          "next": "e1"
+        },
+        {
+          "text": "You ought to keep that. The key.",
+          "next": "e2"
+        },
+        {
+          "text": "Do you want it back on your ring, or do you want me to take it?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "renee",
+      "text": "Put some socks on first. Those are disgusting.",
+      "end": "She turns off the engine. She's there till the rain quits.",
+      "records": ["You and Renee Castillo are still friends"]
+    },
+    {
+      "id": "e2",
+      "who": "renee",
+      "text": "I was going to.",
+      "end": "She goes home. She calls that night, and you say, \"Hi, what are you doing.\"",
+      "records": ["You and Renee Castillo are still friends"]
+    },
+    {
+      "id": "e3",
+      "who": "renee",
+      "text": "What kind of a question is that?",
+      "end": "She works it off the ring with her thumbnail. It takes a long time. She puts it in your hand, and closes your hand on it.",
+      "records": ["Renee Castillo gave you back your key"]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "thread-renee-three-minutes",
+  "title": "State your name",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Thread: your best friend and the key",
+  "place": "A council meeting, with you up behind the long table",
+  "people": [
+    {
+      "id": "renee",
+      "role": "your best friend",
+      "example": "Renee Castillo",
+      "age": 37,
+      "knows_you": "Since high school. She has a key to your place.",
+      "wants": "A crossing guard at the school",
+      "knows": "You've heard this before",
+      "has_wrong": "Thinks you forgot. You did."
+    },
+    {
+      "id": "pres",
+      "role": "the council president",
+      "example": "Harlan Tolliver",
+      "age": 66,
+      "knows_you": "Sits next to you",
+      "wants": "Nobody to answer back",
+      "knows": "The rule",
+      "has_wrong": "",
+      "label": "The council president"
+    },
+    {
+      "id": "clerk",
+      "role": "the clerk with the clock",
+      "example": "Joyce Amato",
+      "age": 55,
+      "knows_you": "Swore you in",
+      "wants": "To stop at three minutes",
+      "knows": "",
+      "has_wrong": "",
+      "label": "The clerk"
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "You and Renee Castillo are still friends"
+  ],
+  "fills": [
+    "The thing she wants comes from the town's record of what's broken; in the lines it's the crossing by the school",
+    "The rule that the council can't answer during public comment is that town's own"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting. Shape taken: a person at a microphone who starts formal and forgets to be."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "clerk",
+      "text": "Next is number nine. Come up to the microphone, please, and state your name and your street.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "It's Renee. She didn't tell you she was coming. She's wearing her funeral jacket, and she has a card in her hand, and she doesn't look at you.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "pres",
+      "text": "I'll remind the public that the council can't answer you. We can only listen.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "renee",
+      "text": "Renee Castillo, Hollis Street. Good evening, council members. All of you.",
+      "replies": [
+        {
+          "text": "(Keep your face still.)",
+          "next": "b1"
+        },
+        {
+          "text": "(Wave a little, down low.)",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "renee",
+      "text": "I'm here about the crosswalk by the school. I'm reading this, so I don't get off of it.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "pres",
+      "text": "Member Marsh.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "renee",
+      "text": "I'm here about the crosswalk by the school. I'm reading this, so I don't get off of it.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "renee",
+      "text": "\"There is no guard at Hollis and Fourth. There used to be a guard. His name was Mr. Ames, and he retired, and nobody was hired. My daughter crosses there. She's eight. A bread truck went through it last week with its lights on, and she had to jump up on the curb.\"",
+      "replies": [
+        {
+          "text": "(Write it down.)",
+          "next": "c2"
+        },
+        {
+          "text": "(Look at her.)",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "You write \"Hollis and Fourth.\" You've got a funny feeling you've written it down before.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "She looks up from the card at the wrong moment, and there you are. She loses her place.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "renee",
+      "text": "And I did tell somebody. I've told a member of this council about it. I told them on a Sunday, and then I told them again on another Sunday, and they said, \"That's a good point.\"",
+      "replies": [
+        {
+          "text": "(Put your head down.)",
+          "next": "f1"
+        },
+        {
+          "text": "(Open your mouth.)",
+          "next": "f2"
+        },
+        {
+          "text": "(Take it.)",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Tolliver looks down the table, one member at a time, trying to work out which one it was. It doesn't take him long.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "pres",
+      "text": "We can't answer the public, Member Marsh.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "Somebody in the seats says \"Ooh,\" very quietly.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "renee",
+      "text": "And I'm not trying to embarrass anybody. I love this person. I'd give them a kidney. They're probably the reason I even know you can come down here and do this. But she's eight.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "clerk",
+      "text": "Thirty seconds.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "renee",
+      "text": "I don't have thirty seconds more. That's it. I just want Mr. Ames back. Or somebody like him, with the vest.",
+      "replies": [
+        {
+          "text": "(Raise your hand, and wait to be called on.)",
+          "next": "h1"
+        },
+        {
+          "text": "(Let it go by. Find her afterward.)",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "pres",
+      "text": "This had better not be an answer.",
+      "replies": [
+        {
+          "text": "It's a motion. I move that we put a guard at Hollis and Fourth.",
+          "next": "h3"
+        },
+        {
+          "text": "It's an apology. She told me twice.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "pres",
+      "text": "Is there a second?",
+      "next": "h3b"
+    },
+    {
+      "id": "h3b",
+      "who": "narrator",
+      "text": "There's a second. There's a lot of leafing through paper. Renee's still standing at the microphone, because nobody's told her to sit down.",
+      "next": "e1"
+    },
+    {
+      "id": "h4",
+      "who": "pres",
+      "text": "Then it's out of order.",
+      "next": "e2"
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "She's in the parking lot when you get out there, sitting on the hood of your car, because she knows which one it is.",
+      "replies": [
+        {
+          "text": "You could've told me you were coming.",
+          "next": "h5"
+        },
+        {
+          "text": "I forgot, Renee. You told me, and I forgot.",
+          "next": "h6"
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "who": "renee",
+      "text": "I did. On Sunday.",
+      "next": "e3"
+    },
+    {
+      "id": "h6",
+      "who": "renee",
+      "text": "I know you did. I could see you forgetting it. You had your fork in your hand.",
+      "next": "e3"
+    },
+    {
+      "id": "e1",
+      "who": "renee",
+      "text": "Do I stay up here, or what?",
+      "end": "They put it on the list for the next meeting. She comes to that one, too. She brings Mr. Ames.",
+      "records": [
+        "You moved for a crossing guard at Hollis and Fourth",
+        "You and Renee Castillo are still friends"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "renee",
+      "text": "Thank you, Mr. President. I heard it, anyway.",
+      "end": "She goes back to her seat. A woman she doesn't know leans over and shakes her hand.",
+      "records": [
+        "You said in public that Renee Castillo had told you about the crosswalk and you'd forgotten",
+        "You and Renee Castillo are still friends"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "renee",
+      "text": "I was so scared I read my own name off the card.",
+      "end": "You drive over to Hollis and Fourth and sit there with the lights off. Four cars go through it.",
+      "records": ["You and Renee Castillo are still friends"]
+    }
+  ]
+}

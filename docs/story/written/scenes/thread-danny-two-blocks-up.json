@@ -1,0 +1,310 @@
+{
+  "id": "thread-danny-two-blocks-up",
+  "title": "It's two blocks up",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "Thread: Danny Ruiz and Rosa Delgado",
+  "place": "The counter of a gas station in Danny's town",
+  "people": [
+    {
+      "id": "danny",
+      "role": "the member from the other side you work with",
+      "example": "Rep. Danny Ruiz",
+      "age": 40,
+      "knows_you": "Your friend, and it's a secret",
+      "wants": "Somebody to finish his bill if he isn't there",
+      "knows": "He may lose",
+      "has_wrong": "Nothing"
+    },
+    {
+      "id": "chair",
+      "role": "the one who runs campaigns for your party in the statehouse",
+      "example": "Bettina Crane",
+      "age": 52,
+      "knows_you": "Raised money for you",
+      "wants": "You up on that stage in ten minutes",
+      "knows": "This seat could go either way",
+      "has_wrong": "Thinks you can't stand him"
+    },
+    {
+      "id": "cand",
+      "role": "the one your party's running against him",
+      "example": "Kit Lowry",
+      "age": 28,
+      "knows_you": "Has your picture on the bus",
+      "wants": "Not to be sick",
+      "knows": "The whole speech by heart, except the middle",
+      "has_wrong": "Thinks you're not nervous",
+      "label": "The one with the ginger ale"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You and Danny Ruiz are still friends, and hardly anybody knows it",
+    "Danny Ruiz is up for election, and your party has somebody running against him"
+  ],
+  "fills": [
+    "Who's running against him, and how the race looks, come from the race"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC013. Shape taken: people talking about what they're buying."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your party's sent you out to speak for Danny Ruiz's opponent, in Danny's town. The van needed gas. You're at the counter with a coffee, and the man in front of you, counting out change for three kinds of gum, is Danny.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "danny",
+      "text": "They each get their own, or it's a war.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "danny",
+      "text": "It's two blocks up. You go left at the light. It's my old school, you can't miss it, there's a big sign with your face on it.",
+      "replies": [
+        {
+          "text": "I didn't pick this.",
+          "next": "b1"
+        },
+        {
+          "text": "They told me on Monday. I should have called you.",
+          "next": "b2"
+        },
+        {
+          "text": "I didn't know it was your school.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "danny",
+      "text": "No, I know. I had to go speak in yours, last time. I said you were soft on something. I don't remember what.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "danny",
+      "text": "You couldn't call me. We don't talk, remember?",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "The door jingles. It's Bettina Crane, who runs your party's campaigns, and Kit Lowry, who's running, and who's looking for the ginger ale.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "chair",
+      "text": "Casey, we're ten minutes out. Oh. Mr. Ruiz. I didn't see you there.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "danny",
+      "text": "I live here.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "cand",
+      "text": "Mr. Ruiz? You coached my brother.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "danny",
+      "text": "Which one's your brother?",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "cand",
+      "text": "Pete. Pete Lowry. He couldn't hit.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "danny",
+      "text": "No. He could not. Tell him I said hi. Are you all right? You're kind of gray.",
+      "next": "c8"
+    },
+    {
+      "id": "c8",
+      "who": "cand",
+      "text": "I've got to do nine minutes.",
+      "next": "c9"
+    },
+    {
+      "id": "c9",
+      "who": "danny",
+      "text": "Hold on to the sides of the thing. The stand. And don't lock your knees, I went right over once, at the Elks.",
+      "next": "c10"
+    },
+    {
+      "id": "c10",
+      "who": "chair",
+      "text": "We'll be in the van. Casey? Two minutes.",
+      "next": "c11"
+    },
+    {
+      "id": "c11",
+      "who": "narrator",
+      "text": "They go out. The boy at the register has his chin in his hand.",
+      "replies": [
+        {
+          "text": "I'm going to go up there and talk about Kit. I won't say one word about you.",
+          "next": "d1"
+        },
+        {
+          "text": "I've got to use the line. They'll be waiting for it.",
+          "next": "d2"
+        },
+        {
+          "text": "I could get sick. Right now. In here.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "danny",
+      "text": "You ought to. Kit's all right.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "danny",
+      "text": "Which one? The suit, or the other one?",
+      "replies": [
+        {
+          "text": "The other one.",
+          "next": "d4"
+        },
+        {
+          "text": "The suit.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "danny",
+      "text": "Okay. My mother's going to be there. She goes to everything. Just, if you see a little woman with a purse.",
+      "next": "f1"
+    },
+    {
+      "id": "d5",
+      "who": "danny",
+      "text": "I burned that suit.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "danny",
+      "text": "Don't do that. I'd have to drive you home.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "danny",
+      "text": "Listen. I might not be there in January. I'm not being sad about it, I've seen the numbers. The part we left in, about the summers, and the kids being able to save up. It runs out in two years. Somebody's got to put it in again.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "He's still holding the gum. Behind you a woman wants to know if either one of you is in line.",
+      "replies": [
+        {
+          "text": "I'll put it in. With your name on it.",
+          "next": "g1"
+        },
+        {
+          "text": "Kit would be the one to ask, if Kit wins.",
+          "next": "g2"
+        },
+        {
+          "text": "You're going to be there, Danny. Put it in yourself.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "danny",
+      "text": "Leave my name off. It'd get two more votes.",
+      "replies": [
+        {
+          "text": "All right.",
+          "next": "e1"
+        },
+        {
+          "text": "No. It goes on.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "danny",
+      "text": "Yeah. You know what? That's smart. I hate that.",
+      "replies": [
+        {
+          "text": "I'll be there to help.",
+          "next": "e2"
+        },
+        {
+          "text": "Come out to the van and ask.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "danny",
+      "text": "You're about to go up there and tell four hundred people I shouldn't be.",
+      "replies": [
+        {
+          "text": "I know.",
+          "next": "e2"
+        },
+        {
+          "text": "I'm going to tell them to vote for Kit. It isn't the same thing.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "danny",
+      "text": "Go on. She'll honk.",
+      "end": "She honks. You see Danny again from the stage, way in the back, holding a purse for somebody.",
+      "records": ["You told Danny Ruiz you'd carry his bill if he lost"]
+    },
+    {
+      "id": "e2",
+      "who": "danny",
+      "text": "Left at the light.",
+      "end": "It goes fine. Kit holds on to the sides. When you come out, there's a pack of gum under the wiper of the van.",
+      "records": ["You spoke against Danny Ruiz in his own town"]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "He goes right up to the window and asks. Bettina's looking straight ahead. Kit writes it down, and spells it back to him.",
+      "end": "You're six minutes late. Kit does all nine, and most of a tenth.",
+      "records": [
+        "You spoke against Danny Ruiz in his own town",
+        "Kit Lowry has promised to keep Danny Ruiz's bill going"
+      ]
+    }
+  ]
+}

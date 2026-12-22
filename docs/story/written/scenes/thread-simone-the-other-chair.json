@@ -1,0 +1,339 @@
+{
+  "id": "thread-simone-the-other-chair",
+  "title": "I've got some questions, too",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Simone Achebe from the paper",
+  "place": "Your office, across the desk",
+  "people": [
+    {
+      "id": "simone",
+      "role": "the reporter who caught you in the lie",
+      "example": "Simone Achebe",
+      "age": 29,
+      "knows_you": "Wrote the story",
+      "wants": "A job with a dentist",
+      "knows": "You need somebody, and nobody's applied",
+      "has_wrong": "Thinks you'll want her because it'd look good"
+    },
+    {
+      "id": "omar",
+      "role": "the man who runs your office",
+      "example": "Omar Said",
+      "age": 34,
+      "knows_you": "Ran your campaign",
+      "wants": "Anybody else",
+      "knows": "What that story did to the last three weeks",
+      "has_wrong": "Thinks she enjoyed it",
+      "label": "The man by the door"
+    }
+  ],
+  "needs": [
+    "You're in office, and you need somebody to talk to the papers for you",
+    "Simone Achebe caught you in a lie, and printed it",
+    "Simone Achebe doesn't work at the paper anymore"
+  ],
+  "fills": [
+    "Why she left comes from her record and the paper's books; in the lines they let her go",
+    "What the job pays is on your payroll"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016. Shape taken: two people across a counter, each finding out what the other one wants."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "omar",
+      "text": "Three people wanted it. One of them can't start till June, and one of them's your cousin. And there's her.",
+      "next": "a2",
+      "swaps": [
+        {
+          "when": "you don't have a cousin",
+          "text": "Three people wanted it. One of them can't start till June, and one of them thought it was for the zoo. And there's her."
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "Simone Achebe is sitting in the chair across from your desk in a jacket with the tag still on the sleeve. Omar, who's run your office since the campaign, is standing by the door as if he might need to hold it shut.",
+      "replies": [
+        {
+          "text": "Hello, Simone.",
+          "next": "a3"
+        },
+        {
+          "text": "What happened to the paper?",
+          "next": "a4"
+        },
+        {
+          "text": "Is this a story?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "simone",
+      "text": "Hi. Is this weird? It's weird.",
+      "next": "a4"
+    },
+    {
+      "id": "a5",
+      "who": "simone",
+      "text": "No. I don't have anywhere to put one.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "simone",
+      "text": "They let six of us go. Hal cried. They gave me a mug. I did the school page and the county page and the obituaries, so I guess now nobody died.",
+      "replies": [
+        {
+          "text": "I'm sorry. You were good.",
+          "next": "b1"
+        },
+        {
+          "text": "And you came here?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "omar",
+      "text": "She was very good. We were up by five.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "simone",
+      "text": "I put in at the hospital, too, and the gas company. You're the only one who called.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "simone",
+      "text": "I've got some questions, too. I wrote them down. Can I go first? I'm not used to being the other one.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "omar",
+      "text": "No.",
+      "replies": [
+        {
+          "text": "Go ahead.",
+          "next": "c1"
+        },
+        {
+          "text": "I'll go first. Did you vote for me?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "simone",
+      "text": "We're not supposed to say. I'm still doing that. No, I left it blank, I left the whole line blank, I thought that was fair.",
+      "replies": [
+        {
+          "text": "All right. Your turn.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "simone",
+      "text": "If you ask me to say something and it isn't so, what happens when I say no?",
+      "replies": [
+        {
+          "text": "I won't ask you that.",
+          "next": "d1"
+        },
+        {
+          "text": "We'd have a fight, and I'd probably still be mad the next day.",
+          "next": "d2"
+        },
+        {
+          "text": "You'd still have to say it. That's the job.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "She looks at her list, and then at you, for as long as she did that morning on the step with the coffee.",
+      "replies": [
+        {
+          "text": "All right. I might ask you.",
+          "next": "d2"
+        },
+        {
+          "text": "I've learned my lesson, Simone.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "simone",
+      "text": "Okay. That's, I can work with that. What about the day after?",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "simone",
+      "text": "Then I should go to the gas company.",
+      "replies": [
+        {
+          "text": "Sit down. I'm only telling you how it usually goes.",
+          "next": "f1"
+        },
+        {
+          "text": "Then maybe you should.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "simone",
+      "text": "I don't think that's how it works. I think it's just harder now, because people check.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "omar",
+      "text": "Can I ask one? You cost us half the volunteers. You knew you would. You came in here with coffee. Did you feel bad?",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "simone",
+      "text": "I threw up in the car. I've told people that, I don't know why nobody believes it.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "Omar opens his mouth, and closes it. Down the hall the phone's ringing, and none of you is getting it.",
+      "replies": [
+        {
+          "text": "What do you want this for? You could write anywhere.",
+          "next": "g1"
+        },
+        {
+          "text": "What's the first thing you'd fix around here?",
+          "next": "g2"
+        },
+        {
+          "text": "Omar, would you get that?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "simone",
+      "text": "There isn't an anywhere. There were four papers when I started. I've got a loan, and I've got a tooth. I'm not going to say it's my dream. My dream was the other thing.",
+      "next": "h1"
+    },
+    {
+      "id": "g2",
+      "who": "simone",
+      "text": "You. You say \"to be honest\" before every single thing. People hear that and they go, \"Oh, so what was the rest of it?\"",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "omar",
+      "text": "In a minute.",
+      "replies": [
+        {
+          "text": "What do you want this for, Simone?",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "omar",
+      "text": "They'll say you bought her.",
+      "replies": [
+        {
+          "text": "Did I?",
+          "next": "h2"
+        },
+        {
+          "text": "Let them.",
+          "next": "h3"
+        },
+        {
+          "text": "They'd be right to wonder.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "simone",
+      "text": "Not yet. What's it pay?",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "Omar's looking at you, and she is, too. She finds the tag on her sleeve, and holds it down with her thumb.",
+      "replies": [
+        {
+          "text": "You're hired. The first time I ask you to lie, tell Omar.",
+          "next": "e1"
+        },
+        {
+          "text": "I can't, Simone. Every time you opened your mouth, they'd write about that instead.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll hire you if you leave my name out of your mouth for a month and learn the job.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "omar",
+      "text": "Why me?",
+      "end": "She starts by getting the phone. It's somebody about a dog. She asks how he spells it.",
+      "records": [
+        "Simone Achebe works for you, and she's told you she won't lie"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "simone",
+      "text": "Yeah. I'd write that. I'd have written that.",
+      "end": "You call the gas company for her. They've filled it.",
+      "records": ["You didn't hire Simone Achebe"]
+    },
+    {
+      "id": "e3",
+      "who": "simone",
+      "text": "I think so, too.",
+      "end": "She leaves the list on the chair. There were nine more on it.",
+      "records": ["You didn't hire Simone Achebe"]
+    },
+    {
+      "id": "e4",
+      "who": "simone",
+      "text": "A month? Okay. Does the dentist start now, or after the month?",
+      "end": "After the month. She chews on the other side.",
+      "records": [
+        "Simone Achebe works for you, and she's told you she won't lie"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "thread-renee-the-other-mother",
+  "title": "Aisle six",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: your best friend and the key",
+  "place": "A supermarket",
+  "people": [
+    {
+      "id": "mom",
+      "role": "the mother of the other boy in the car",
+      "example": "Lorraine Pratt",
+      "age": 43,
+      "knows_you": "You ate ribs with her son once",
+      "wants": "To hear you say his name",
+      "knows": "One boy went home and one didn't",
+      "has_wrong": "",
+      "label": "The woman with the cart"
+    },
+    {
+      "id": "son",
+      "offstage": true,
+      "role": "her son",
+      "example": "DeShawn Pratt",
+      "age": 17,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": ["You're the mayor", "You didn't say anything for DeShawn Pratt"],
+  "fills": [
+    "What the judge gave him comes from the court; in the lines he's working it off"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC010. Shape taken: somebody very polite who doesn't move out of the way."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "mom",
+      "text": "You go ahead. I'm not in a hurry. You take the good one.",
+      "replies": [
+        {
+          "text": "Thank you.",
+          "next": "b1"
+        },
+        {
+          "text": "No, you were here first.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "mom",
+      "text": "You're the mayor. My son knows you. He says he had supper at a house where you were, and you told a story about a goat.",
+      "replies": [
+        {
+          "text": "What's his name?",
+          "next": "c1"
+        },
+        {
+          "text": "I remember that night.",
+          "next": "c1"
+        },
+        {
+          "text": "Are you Mrs. Pratt?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "mom",
+      "text": "DeShawn. He was in a car with your friend's boy.",
+      "replies": [
+        {
+          "text": "I should have said something that night.",
+          "next": "d1"
+        },
+        {
+          "text": "How's he doing?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "mom",
+      "text": "You do know. I told my sister you didn't know. I told her you probably never knew there were two of them.",
+      "replies": [
+        {
+          "text": "I knew.",
+          "next": "d1"
+        },
+        {
+          "text": "How is he?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "mom",
+      "text": "You had the phone in your hand, somebody told me. Or you were standing right there, I've heard it both ways.",
+      "replies": [
+        {
+          "text": "I'd do it differently now.",
+          "next": "e1"
+        },
+        {
+          "text": "What can I do for him?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "mom",
+      "text": "He's picking up trash on the highway till August. He was going to be a counselor at the camp. It isn't the end of the world. He says it's hot.",
+      "replies": [
+        {
+          "text": "I'm sorry, Mrs. Pratt. I should've said his name.",
+          "next": "e1"
+        },
+        {
+          "text": "What can I do for him?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "mom",
+      "text": "Well. You have a good night.",
+      "end": "She takes the other cart. You see her again in the next aisle, and the one after that, because you're both going the same way.",
+      "records": ["DeShawn Pratt's mother knows that you left him there"]
+    },
+    {
+      "id": "e2",
+      "who": "mom",
+      "text": "Now?",
+      "end": "She waits, in case there's more to it. Then she goes around you for the milk.",
+      "records": ["DeShawn Pratt's mother knows that you left him there"]
+    }
+  ]
+}

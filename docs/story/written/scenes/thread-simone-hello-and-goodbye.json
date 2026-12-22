@@ -1,0 +1,130 @@
+{
+  "id": "thread-simone-hello-and-goodbye",
+  "title": "Is that a yes or a no?",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Thread: Simone Achebe from the paper",
+  "place": "On the phone",
+  "people": [
+    {
+      "id": "simone",
+      "role": "the reporter you lied to",
+      "example": "Simone Achebe",
+      "age": 29,
+      "knows_you": "Had you on tape",
+      "wants": "One sentence about the parade",
+      "knows": "Better, now",
+      "has_wrong": "",
+      "label": "A woman on the phone"
+    }
+  ],
+  "needs": [
+    "The campaign's over",
+    "You lied to the paper about it, too, and they had the tape"
+  ],
+  "fills": [
+    "What she's calling about is something small and real in town; the parade is an example"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028, a phone call where the goodbyes take longer than the call."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "simone",
+      "text": "Hi, it's Simone Achebe, at the paper. I'm recording this, and I have another one going in case that one stops. Are you going to be in the parade?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "b1"
+        },
+        {
+          "text": "I'd like to be.",
+          "next": "b2"
+        },
+        {
+          "text": "Hello, Simone. How are you?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "simone",
+      "text": "\"Yes.\" I'm just going to read that back to you. \"Yes.\" Is that right?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "c1"
+        },
+        {
+          "text": "You think I'd lie to you about a parade?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "simone",
+      "text": "So is that a yes, or is that a feeling?",
+      "replies": [
+        {
+          "text": "It's a yes.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "simone",
+      "text": "I'm fine. Is that on the record, that you asked?",
+      "replies": [
+        {
+          "text": "I'll be in the parade, Simone.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "simone",
+      "text": "In the car, or on foot?",
+      "replies": [
+        {
+          "text": "On foot.",
+          "next": "d1"
+        },
+        {
+          "text": "In the car. If it runs.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "simone",
+      "text": "I had this whole thing in college about how you should trust people. I got an A in it.",
+      "replies": [
+        {
+          "text": "On foot. I'll be on foot.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "simone",
+      "text": "Okay. I'm going to come and look.",
+      "end": "She does. She's on the corner by the bank with a camera, and she takes a picture of your feet.",
+      "records": ["Simone Achebe checks everything you tell her"]
+    },
+    {
+      "id": "d2",
+      "who": "simone",
+      "text": "\"If it runs.\" Thank you. That's the first time you've ever put in the part that's bad for you.",
+      "end": "It doesn't run. You're pushed the last two blocks, and she writes that down, too.",
+      "records": ["Simone Achebe checks everything you tell her"]
+    }
+  ]
+}

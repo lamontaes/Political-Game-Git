@@ -1,0 +1,380 @@
+{
+  "id": "thread-renee-the-desk",
+  "title": "I'd lie to the cops for you",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: your best friend and the key",
+  "place": "Your best friend's car, outside the police station",
+  "people": [
+    {
+      "id": "renee",
+      "role": "your best friend",
+      "example": "Renee Castillo",
+      "age": 38,
+      "knows_you": "Since high school. She has a key to your place.",
+      "wants": "One phone call",
+      "knows": "You've got the chief's number",
+      "has_wrong": "Thinks nobody would find out"
+    },
+    {
+      "id": "theo",
+      "offstage": true,
+      "role": "her son",
+      "example": "Theo Castillo",
+      "age": 17,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "chief",
+      "offstage": true,
+      "role": "the police chief",
+      "example": "Chief Ray Dunbar",
+      "age": 51,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "other",
+      "offstage": true,
+      "role": "the boy who was in the car with him",
+      "example": "DeShawn Pratt",
+      "age": 17,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "You and Renee Castillo are still friends",
+    "Renee Castillo's son has been arrested"
+  ],
+  "fills": [
+    "Waits until the game can arrest somebody and say what for",
+    "What a mayor may say to the police about a case comes from the law there",
+    "What the chief does when you call comes from the kind of man he is"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC029 and SBC033. Shape taken: somebody asking for a thing they know they shouldn't, who's got the answer to every no ready."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Renee's parked across from the police station with the inside light on. She has her pajama top on under her coat. You get in, and there's a sandwich on the seat, and you have to hold it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "renee",
+      "text": "That's for Theo. They won't let me give it to him. They got him in a car, it wasn't his car. It wasn't the other kid's, either. They were just driving it around. They drove it to the reservoir and looked at it.",
+      "replies": [
+        {
+          "text": "Is he hurt?",
+          "next": "a3"
+        },
+        {
+          "text": "Whose car was it?",
+          "next": "a4"
+        },
+        {
+          "text": "What other kid?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "renee",
+      "text": "No. He's crying. The man at the desk told me he's crying, and I'm not allowed to go in there.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "renee",
+      "text": "Some guy's. The keys were in it. He wants to press it, he's in there right now, he brought his wife.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "renee",
+      "text": "DeShawn. DeShawn Pratt. You've met him, he ate all the ribs. His mom's at work, she doesn't even know yet.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "renee",
+      "text": "He's got that school, in the fall. They sent the letter. It says on it, \"Notify us of any change.\" So this is a change.",
+      "replies": [
+        {
+          "text": "Have you got a lawyer?",
+          "next": "b2"
+        },
+        {
+          "text": "What do you need?",
+          "next": "b3"
+        },
+        {
+          "text": "(Wait.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "renee",
+      "text": "With what?",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "She hasn't looked at you yet. She's looking at the front door of the place.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "renee",
+      "text": "You've got Ray Dunbar's number. In your phone. You could just call him up and say, \"Is that all you've got, two kids and a car?\" You don't have to say do anything.",
+      "replies": [
+        {
+          "text": "He'd know what I meant.",
+          "next": "c1"
+        },
+        {
+          "text": "I'm his boss, Renee.",
+          "next": "c1"
+        },
+        {
+          "text": "I can't do that.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "renee",
+      "text": "Yes! That's why I'm asking you!",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "renee",
+      "text": "You can. You mean you won't. You taught me that one. No, I taught you that one.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "renee",
+      "text": "I told you once I'd lie to the cops for you. In the driveway. Do you remember that? And I would. I'd do it right now, I wouldn't even put my shoes on. And I'm asking you for a lot less than that.",
+      "replies": [
+        {
+          "text": "What about DeShawn?",
+          "next": "f1"
+        },
+        {
+          "text": "If I call, and it gets out, it's worse for him.",
+          "next": "f2"
+        },
+        {
+          "text": "You'd be asking me to do the thing you were scared I'd do.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "renee",
+      "text": "What about him?",
+      "replies": [
+        {
+          "text": "If I call for Theo, and nobody calls for him.",
+          "next": "f4"
+        },
+        {
+          "text": "I'd have to call for both of them.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "She puts her hands on the wheel, in the right places, like she's taking a test. \"I don't know,\" she says. \"I can't think about him. I'm sorry. I can only do mine.\"",
+      "next": "g1"
+    },
+    {
+      "id": "f5",
+      "who": "renee",
+      "text": "Then call for both of them! Call for everybody in there!",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "renee",
+      "text": "How's it going to get out? It's you, and me, and Ray.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "renee",
+      "text": "I know. I know that. I know what I said. I didn't have a kid in there.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Somebody comes out of the station and she grabs your arm, but it's only a man with a bucket.",
+      "replies": [
+        {
+          "text": "(Take out your phone.)",
+          "next": "h1"
+        },
+        {
+          "text": "I'm not going to call him.",
+          "next": "h2"
+        },
+        {
+          "text": "I'll go in there with you. Not as anything. Just to sit.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "It's ringing. Renee's put both hands over her mouth. \"Mayor,\" he says. \"I wondered if I'd hear from you.\"",
+      "replies": [
+        {
+          "text": "Ray, it's about the two boys.",
+          "next": "e1"
+        },
+        {
+          "text": "Ray, it's about Theo Castillo.",
+          "next": "e2"
+        },
+        {
+          "text": "Sorry. Wrong number.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "narrator",
+      "text": "You put it away. He's going to remember that you called. She heard all of it.",
+      "replies": [
+        {
+          "text": "I can't, Renee.",
+          "next": "h2"
+        },
+        {
+          "text": "Come on. I'll go in with you.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "renee",
+      "text": "Say it to me again.",
+      "replies": [
+        {
+          "text": "No. I won't call.",
+          "next": "e3"
+        },
+        {
+          "text": "I love you, and no.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "You go in with her. The man at the desk is on his feet before the door's shut. \"Mayor,\" he says. He puts his coffee behind the computer. \"I'll go and get him.\"",
+      "next": "h5"
+    },
+    {
+      "id": "h5",
+      "who": "renee",
+      "text": "Did you do that?",
+      "replies": [
+        {
+          "text": "I only walked in.",
+          "next": "e5"
+        },
+        {
+          "text": "Sergeant, sit down. We'll wait, like anybody.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "\"I've got two boys who drove a car to a lake,\" he says. \"What would you like me to do with them, Mayor?\" He waits for you to say it. You say that you'd like them both to go home.",
+      "end": "They both go home. The man whose car it was has a cousin at the radio station.",
+      "records": [
+        "You called the chief about Renee Castillo's son",
+        "You called about DeShawn Pratt, too"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "\"Castillo,\" he says. You can hear him writing it. \"All right. That one I can do.\" He doesn't say anything about the other one, and neither do you.",
+      "end": "Theo eats the sandwich in the back seat. DeShawn's mother gets there about twenty minutes after you've gone.",
+      "records": [
+        "You called the chief about Renee Castillo's son",
+        "You didn't say anything for DeShawn Pratt"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "renee",
+      "text": "Okay. Get out of my car.",
+      "end": "She sits there by herself until they let her in. The key comes in the mail, in an envelope with nothing else in it.",
+      "records": [
+        "You wouldn't call the chief for Renee Castillo's son",
+        "Renee Castillo gave you back your key"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "renee",
+      "text": "Don't you say that to me. That's mine.",
+      "end": "She does let you hold the sandwich until somebody comes out. Nobody's come out yet when she asks you to go.",
+      "records": [
+        "You wouldn't call the chief for Renee Castillo's son",
+        "You and Renee Castillo aren't speaking"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "text": "Theo comes out with his shoelaces in his hand. DeShawn's still on the bench back there. You can see his feet.",
+      "end": "The man at the desk says, \"Have a good night, Mayor,\" and he won't look at you.",
+      "records": [
+        "You walked into the police station with Renee Castillo, and they let her son go",
+        "You didn't say anything for DeShawn Pratt"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "narrator",
+      "text": "He sits. He doesn't know what to do with his hands. You wait on the bench with her for a very long time, and every one of them who walks by says \"Mayor.\"",
+      "end": "When it's over, Renee thanks you for coming. She says it like you'd come to a funeral.",
+      "records": [
+        "You sat with Renee Castillo at the police station, and you didn't ask for anything"
+      ]
+    }
+  ]
+}

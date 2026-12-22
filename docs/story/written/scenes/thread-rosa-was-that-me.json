@@ -1,0 +1,108 @@
+{
+  "id": "thread-rosa-was-that-me",
+  "title": "Was that me?",
+  "stage": "the-work",
+  "tone": "light",
+  "pattern": "Thread: Danny Ruiz and Rosa Delgado",
+  "place": "A bus stop",
+  "people": [
+    {
+      "id": "rosa",
+      "role": "the girl you talked about without saying who",
+      "example": "Rosa Delgado",
+      "age": 15,
+      "knows_you": "From the neighborhood",
+      "wants": "To know if it was her",
+      "knows": "There aren't that many girls at that laundry",
+      "has_wrong": "Thinks you were embarrassed by her",
+      "label": "The girl at the stop"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You spoke against Danny Ruiz's bill, and didn't name Rosa Delgado"
+  ],
+  "fills": [
+    "The girl, where she works and how she was hurt come from your record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC029. Shape taken: somebody who asks the same thing twice because the first answer was too quick."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "rosa",
+      "text": "Was that me?",
+      "replies": [
+        {
+          "text": "Was what you, Rosa?",
+          "next": "a2"
+        },
+        {
+          "text": "Yes.",
+          "next": "b1"
+        },
+        {
+          "text": "I didn't say your name.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "rosa",
+      "text": "On the TV. They had you on at the laundry, up by the ceiling. You said you knew a girl. Everybody turned around and looked at me.",
+      "replies": [
+        {
+          "text": "It was you. I didn't want them bothering you.",
+          "next": "b1"
+        },
+        {
+          "text": "I know a few girls.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "rosa",
+      "text": "You could have told me. I would have worn my good shirt.",
+      "replies": [
+        {
+          "text": "I should've asked you first.",
+          "next": "e1"
+        },
+        {
+          "text": "Did you get in trouble?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "rosa",
+      "text": "With one arm?",
+      "replies": [
+        {
+          "text": "All right. It was you.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "rosa",
+      "text": "I'd have said you could.",
+      "end": "Her bus comes. She goes all the way to the back, and she's telling somebody about it before it pulls out.",
+      "records": ["Rosa Delgado says you could have used her name"]
+    },
+    {
+      "id": "e2",
+      "who": "rosa",
+      "text": "No. He turned it up.",
+      "end": "She shows you how he stood there. He had a towel in his hand, and he folded it about four times.",
+      "records": ["Rosa Delgado's boss heard what you said about the laundry"]
+    }
+  ]
+}
