@@ -66,24 +66,31 @@ export function possessive(name: string): string {
 }
 
 /**
- * A date as people say it: no year for a date this year or less than a year
- * ahead ("April 7", said in a January), since nobody says the year aloud when
- * the day is the next one coming (owner, Oct 15 and 19: "Nobody says a date
- * in speech"); the year only for a date in an earlier year or more than a year
- * off, where the bare day would be read as another one.
+ * A date as people say it, never with the year's number (owner, Oct 15 and 19:
+ * "Nobody says a date in speech"): the bare day for one this year or less than
+ * a year ahead ("April 7", said in a January), and for any other, where the
+ * bare day would be read as another one, how far off its year is ("November 3
+ * next year"), from `./data/spoken-when.json`.
  */
 export function spokenDate(iso: string, today: string): string {
-  const sameYear =
-    iso.slice(P.zero, iso.indexOf("-")) ===
-    today.slice(P.zero, today.indexOf("-"));
-  const bare =
-    sameYear || (iso >= today && iso < addMonths(today, P.monthsPerYear));
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+  const yearOf = (date: string) =>
+    Number(date.slice(P.zero, date.indexOf("-")));
+  const years = yearOf(iso) - yearOf(today);
+  const day = new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
-    ...(bare ? {} : { year: "numeric" as const }),
     timeZone: "UTC",
   });
+  if (!years || (iso >= today && iso < addMonths(today, P.monthsPerYear)))
+    return day;
+  const { next, last, ahead, ago } = SPOKEN_WHEN.otherYear;
+  const said = {
+    [P.one]: next,
+    [-P.one]: last,
+  }[years];
+  return (said ?? (years > P.zero ? ahead : ago))
+    .replace("{day}", day)
+    .replace("{years}", numberWord(Math.abs(years)));
 }
 
 /**

@@ -4,15 +4,30 @@
   "author": "Words line, Claude Sonnet 5.5",
   "date": "2026-10-15",
   "rows": [
-    { "upToDays": 0, "said": "today", "gap": "recent", "since": false },
-    { "upToDays": 1, "said": "yesterday", "gap": "recent", "since": true },
+    {
+      "upToDays": 0,
+      "said": "today",
+      "gap": "recent",
+      "since": false
+    },
+    {
+      "upToDays": 1,
+      "said": "yesterday",
+      "gap": "recent",
+      "since": true
+    },
     {
       "upToDays": 6,
       "said": "a few days ago",
       "gap": "month",
       "since": false
     },
-    { "upToDays": 13, "said": "last week", "gap": "month", "since": true },
+    {
+      "upToDays": 13,
+      "said": "last week",
+      "gap": "month",
+      "since": true
+    },
     {
       "upToDays": 45,
       "said": "a few weeks ago",
@@ -25,7 +40,24 @@
       "gap": "long",
       "since": false
     },
-    { "upToDays": 400, "said": "last year", "gap": "long", "since": true },
-    { "upToDays": 100000, "said": "years ago", "gap": "long", "since": false }
-  ]
+    {
+      "upToDays": 400,
+      "said": "last year",
+      "gap": "long",
+      "since": true
+    },
+    {
+      "upToDays": 100000,
+      "said": "years ago",
+      "gap": "long",
+      "since": false
+    }
+  ],
+  "otherYear": {
+    "about": "How people say a day that falls in another year, a year or more off: never the year's number (owner, Oct 15 and 19: \"Nobody says a date in speech\"). {day} is the month and day, {years} the count in words.",
+    "next": "{day} next year",
+    "last": "{day} last year",
+    "ahead": "{day}, {years} years from now",
+    "ago": "{day}, {years} years ago"
+  }
 }

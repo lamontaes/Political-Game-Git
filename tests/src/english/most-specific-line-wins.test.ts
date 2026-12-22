@@ -66,6 +66,30 @@ describe("the most specific line that fits is said", () => {
   ): Set<string | undefined> =>
     new Set(MOMENTS.map((moment) => said(at, facts, parts, moment)));
 
+  it("a line the player has not read comes first, then the one read longest ago", () => {
+    const parts = ["a", "b", "c"].map((key) => part(key, [use()]));
+    const next = (lastRead: Record<string, string>) =>
+      new Set(
+        MOMENTS.map((momentKey) => {
+          const worded = wordSceneMove({
+            move,
+            facts: {},
+            seed: "read-longest-ago",
+            speakerId: "person:speaker",
+            traits: {},
+            momentKey,
+            said: new Set(),
+            options: { parts, lastRead: new Map(Object.entries(lastRead)) },
+          });
+          return worded && "pieceKey" in worded ? worded.pieceKey : undefined;
+        }),
+      );
+    expect(next({ a: "2025-03-01", b: "2025-03-08" })).toEqual(new Set(["c"]));
+    expect(next({ a: "2025-03-15", b: "2025-03-08", c: "2025-03-22" })).toEqual(
+      new Set(["b"]),
+    );
+  });
+
   it("a line tied to a fact on the record beats a generic one, and the generic one serves without it", () => {
     const parts = [
       part("generic.a", [use()]),
