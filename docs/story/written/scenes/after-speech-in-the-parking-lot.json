@@ -1,0 +1,306 @@
+{
+  "id": "after-speech-in-the-parking-lot",
+  "title": "In the parking lot",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "A church parking lot, the night of a service for the people who died",
+  "people": [
+    {
+      "id": "joyce",
+      "role": "somebody you work with, whose husband died last fall",
+      "example": "Joyce Aldridge",
+      "age": 59,
+      "knows_you": "From work. You say good morning.",
+      "wants": "For anybody to say her husband's name",
+      "knows": "She's jealous of people who lost everything, and she's ashamed of it",
+      "has_wrong": "Thinks nobody at work remembers"
+    },
+    {
+      "id": "don",
+      "offstage": true,
+      "role": "Joyce's husband, who died",
+      "example": "Don Aldridge",
+      "age": 63,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "A deadly disaster somewhere else in the country in the last two months",
+    "The speech was about it",
+    "Somebody you work with lost their husband or wife in the last year, and not in the disaster"
+  ],
+  "suits": {
+    "speech": ["mourning"]
+  },
+  "fills": [
+    "[the storm] takes the disaster's own name",
+    "How and when Don died follow the record; the swaps cover a long illness",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
+  ],
+  "sources": [
+    "An essay on the AARP's Ethel site by a woman whose husband had died a few months before (ethel.aarp.org, \"I Never Thought I'd Lose My Spouse Before My Mom\"). Shape taken: what she brings up is small and useful, sugar packets and phone calls to the bank.",
+    "Santa Barbara Corpus of Spoken American English, SBC011, three retired women before lunch: how somebody drops a hard thing into the talk and goes right on to the next one."
+  ],
+  "start": "p1",
+  "nodes": [
+    {
+      "id": "p1",
+      "who": "narrator",
+      "text": "There was a service at the church tonight for the people who died in [the storm]. It's over, and the parking lot is emptying out. Joyce, from work, is sitting in her car with the door open. She's still got the little candle they gave everybody.",
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "who": "joyce",
+      "text": "I'm all right. I'm just letting these people get out ahead of me.",
+      "replies": [
+        {
+          "text": "Okay. Good night, Joyce.",
+          "next": "e5"
+        },
+        {
+          "text": "Are you sure?",
+          "next": "p3"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "who": "joyce",
+      "text": "They read every one of the names. Did you notice that? And I'm sitting there, and I'm not thinking about those people at all. I'm thinking, nobody read Don's.",
+      "replies": [
+        {
+          "text": "I'm sorry, Joyce. I should've said something a long time ago.",
+          "next": "a1"
+        },
+        {
+          "text": "What happened to him? I never knew.",
+          "next": "b1"
+        },
+        {
+          "text": "Those people lost everything, though.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "who": "joyce",
+      "text": "You signed the card. I know you did, I read it enough times. Everybody signed it. And then I came back to work, and the first thing anybody said to me was did I know where the key to the supply room was.",
+      "next": "p4"
+    },
+    {
+      "id": "b1",
+      "who": "joyce",
+      "text": "He went out to bring the trash cans in, and he sat down on the step. That's all it was. I was calling him to come and eat.",
+      "next": "p4",
+      "swaps": [
+        {
+          "when": "Don was sick a long time",
+          "text": "He was sick two years. So everybody figured I was ready. People said that to me. \"Well, at least you had time.\" Time for what?"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "joyce",
+      "text": "I know they did. Don't you think I know that? I put twenty dollars in the basket.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "She pulls the door shut. Then she opens it again.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "joyce",
+      "text": "I'm not mad at you. I'm mad at everybody. I had to hear \"isn't it awful\" from six different people today, and I said yes, it is. And not one of them ever said it to me.",
+      "next": "p4"
+    },
+    {
+      "id": "p4",
+      "who": "joyce",
+      "text": "What kind of a person is jealous of that? They got a President. They got their names read out. I had to call the bank four times to get them to take his off the checks.",
+      "replies": [
+        {
+          "text": "I don't think that's a bad person.",
+          "next": "d1"
+        },
+        {
+          "text": "What was he like?",
+          "next": "f1"
+        },
+        {
+          "text": "What should we have said to you?",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "joyce",
+      "text": "Well, don't tell anybody I said it.",
+      "replies": [
+        {
+          "text": "I won't. Did you eat anything tonight?",
+          "next": "h1"
+        },
+        {
+          "text": "What was he like, Don?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "joyce",
+      "text": "Anything. \"How are you getting along without Don?\" That would have done it. I'd have said not very well, and you'd have said that's too bad, and I'd have gone back to work.",
+      "replies": [
+        {
+          "text": "How are you getting along without Don?",
+          "next": "g2"
+        },
+        {
+          "text": "I didn't know I could say his name.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "She laughs. Then she isn't laughing. It takes her a minute.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "joyce",
+      "text": "Not very well. I can't get the storm windows in. He had some trick to it, and I never watched.",
+      "swaps": [
+        {
+          "when": "it's warm where you live",
+          "text": "Not very well. I can't get the mower to start. He had some trick to it, and I never watched."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I could come over Saturday and look at it.",
+          "next": "e1"
+        },
+        {
+          "text": "Did you eat anything tonight?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "joyce",
+      "text": "You can say it. I say it all day long. I say it to the dog.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "joyce",
+      "text": "Loud. He was a loud man. He sang in the truck, and he couldn't sing. He'd get about half the words, and then he'd do the part where the horns come in. I used to say, \"Don, people are looking.\"",
+      "replies": [
+        {
+          "text": "What did he say?",
+          "next": "f2"
+        },
+        {
+          "text": "I'd have liked to hear that.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "joyce",
+      "text": "He'd put the window down.",
+      "replies": [
+        {
+          "text": "(Stay a while.)",
+          "next": "e2"
+        },
+        {
+          "text": "Do you want me to follow you home?",
+          "next": "e3"
+        },
+        {
+          "text": "I should get going. Good night, Joyce.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "joyce",
+      "text": "No. I had a cracker. Everybody keeps asking me that, and then they don't have any food.",
+      "replies": [
+        {
+          "text": "There's a place open by the highway. I'll buy.",
+          "next": "e6"
+        },
+        {
+          "text": "Then let me follow you home, and you eat something.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "joyce",
+      "text": "You don't have to do that. What time?",
+      "end": "You go on Saturday. It takes both of you most of the morning.",
+      "records": [
+        "You told Joyce you'd come and help with what Don used to do, and you went",
+        "Joyce told you how her husband died, or how it's been without him"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She tells you about the truck, and a dog they had, and a trip where he locked the keys in twice. When the man comes out to lock up the church, there are only the two cars left.",
+      "end": "She says good morning to you first on Monday.",
+      "records": ["You stayed and let Joyce talk about Don"]
+    },
+    {
+      "id": "e3",
+      "who": "joyce",
+      "text": "It's only six blocks. All right. I drive slow.",
+      "end": "You wait at the curb until her kitchen light goes on.",
+      "records": ["You saw Joyce home after the service"]
+    },
+    {
+      "id": "e4",
+      "who": "joyce",
+      "text": "Go on. I'm going, too. Thank you for asking about him.",
+      "end": "She's still sitting there when you pull out.",
+      "records": ["Joyce told you about Don"]
+    },
+    {
+      "id": "e5",
+      "who": "joyce",
+      "text": "Good night.",
+      "end": "She's still sitting there when you pull out.",
+      "records": ["You saw Joyce after the service and didn't stop"]
+    },
+    {
+      "id": "e6",
+      "who": "joyce",
+      "text": "I look like I've been crying. Do I? Well, I have. All right.",
+      "end": "She has eggs. She pays for yours before you can get your wallet out.",
+      "records": [
+        "You took Joyce to eat after the service",
+        "Joyce told you about losing Don"
+      ]
+    }
+  ]
+}

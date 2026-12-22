@@ -80,7 +80,7 @@
       "The coat in the closet. He must have lost somebody, to know that."
     ],
     "liked": [
-      "It was the first one of those I ever watched where nobody was selling anything.",
+      "He wasn't selling anything. I liked that.",
       "It was like being in church. A good one."
     ],
     "doubted": [
@@ -103,8 +103,9 @@
         "text": "Then who's ever going to stop building on the river? Not if somebody else is always paying."
       },
       {
-        "when": "they live in a state that has had few disasters",
-        "text": "We never ask for anything out here, and we pay for all of it. I'm not proud of saying that this week."
+        "when": "they work for a federal program",
+        "text": "Every time there's a storm, the money comes out of something. Last time it came out of the place I work. I know I'm not supposed to say that this week.",
+        "afraid": "job"
       }
     ]
   },

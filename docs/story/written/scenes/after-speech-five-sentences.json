@@ -26,14 +26,21 @@
       "has_wrong": ""
     }
   ],
-  "needs": ["It's the day after the speech and school is in session"],
+  "needs": [
+    "It's the day after the speech and school is in session",
+    "The speech wasn't about people who had just died"
+  ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
     "Casey Marsh stands in for the player's own name, and the game spells it out",
-    "The teacher isn't named"
+    "The teacher isn't named",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC019, a Michigan family with two children doing homework while the adults talk politics. Shape taken: the child counts how much is left, bargains, and turns whatever is said into something to write down.",
-    "Same corpus, SBC009, a teenager helping another with math. Shape taken: the helper says it once, then again simpler."
+    "Same corpus, SBC009, one young person helping another with math. Shape taken: the helper corrects as they go, and both of them get sidetracked by somebody else in the room."
   ],
   "start": "k1",
   "nodes": [

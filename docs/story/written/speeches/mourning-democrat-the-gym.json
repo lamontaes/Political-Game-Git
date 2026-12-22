@@ -95,7 +95,7 @@
       "Those two little girls who'd been living in the car. And they thought the gym was nice."
     ],
     "liked": [
-      "I cried. I'm not going to pretend I didn't.",
+      "It got to me. I'm not going to pretend it didn't.",
       "He didn't try to make it better. I thought that was right."
     ],
     "doubted": [
@@ -118,8 +118,9 @@
         "text": "I rent out the other side of my house, and I've been through it with those vouchers. They pay late, and they send a man to measure the windows."
       },
       {
-        "when": "they pay high taxes or worry about spending on record",
-        "text": "I work two jobs and I pay my own rent, and I'd like to know which list I get on."
+        "when": "they rent, and earn a little too much for a voucher",
+        "text": "I make just a little too much to get one of those. So if everybody else on my floor gets one, the landlord puts the rent up, and I'm the one who can't pay it.",
+        "afraid": "home"
       }
     ]
   },

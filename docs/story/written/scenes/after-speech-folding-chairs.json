@@ -16,10 +16,16 @@
       "has_wrong": "Thinks people quit because she asked too much of them"
     }
   ],
-  "needs": ["The President's party has a chapter that meets where you live"],
+  "needs": [
+    "The President's party has a chapter that meets where you live",
+    "The speech wasn't about people who had just died"
+  ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
     "Tuesday and the library are the party's real next meeting; the school board seat is a real open seat, or that line is left out",
-    "Said in the scene and not on any record: the party rented chairs for a watch party and few people came. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "NPR's round of watch parties, January 2017 (npr.org/transcripts/510828590), and Birmingham's packed hall in 2009 (npr.org/transcripts/99634396). Shape taken: watch parties are about who came.",
@@ -159,7 +165,7 @@
       "replies": [
         {
           "heard": "liked",
-          "text": "He was angry, and I was glad to see it. I've been angry about that for years.",
+          "text": "He was angry, and I was glad to see it. Somebody ought to be.",
           "version": 2,
           "next": "d4c"
         },

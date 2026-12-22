@@ -32,13 +32,23 @@
     "You share a place with a roommate about your age",
     "The roommate delivers food"
   ],
+  "suits": {
+    "speech": [
+      "combative",
+      "crisis",
+      "hopeful",
+      "mourning",
+      "policy",
+      "victory"
+    ]
+  },
   "fills": [
     "The news shows the speech again that evening",
-    "Said in the scene and not on any record: an older man who lives alone orders soup twice a week. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC034: a bookstore clerk comes home and tells about a stranger who had nowhere to stay, and whether she should have done more. Shape taken: a story told out of order, with the doubt in the middle of it.",
-    "Same corpus, SBC002, friends in their twenties after dinner."
+    "Same corpus, SBC002, friends talking after dinner. Shape taken: \"like\" and half sentences, and nobody saying plainly what they think of a thing until somebody asks."
   ],
   "start": "o1",
   "nodes": [

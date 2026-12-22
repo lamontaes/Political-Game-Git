@@ -1,0 +1,134 @@
+{
+  "id": "victory-democrat-the-long-way-home",
+  "kind": "victory",
+  "party": "Democratic",
+  "who": "Big, happy, competitive. Loves a crowd and isn't embarrassed by it. Talks in long rolling sentences and then stops.",
+  "about": "The country used to build things so big that people cried when they saw them, and this President wants to do it again, starting with the railroads.",
+  "world": "A good year or a big win. Swaps for a close win and for a Congress that isn't theirs.",
+  "stands": [
+    {
+      "law": "expand passenger rail",
+      "stance": "for"
+    }
+  ],
+  "needs": ["The President wants more passenger trains"],
+  "suits": {
+    "year": "good",
+    "party": "Democratic",
+    "temper": ["proud", "competitive", "light-hearted", "imaginative"],
+    "congress": "theirs",
+    "margin": "big"
+  },
+  "quote": "We're a big country, and we've started to act like a small one.",
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "Well, look at you! Look at all of you, all the way back to the trees. I've been told to stand up straight and be dignified, and I'm going to try, but I'd like a minute first, because I may never see anything like this again."
+    },
+    {
+      "to": "occasion",
+      "text": "I see the Vice President, and the Congress, and the governors, and you're all going to be in this with me, so I'll greet you all at once and save us some time. Good morning. I hope you've got your walking shoes. We've got a lot to do, and I'm in a wonderful mood."
+    },
+    {
+      "to": "people",
+      "text": "We won. You did that. You went out in the rain, and the heat, and you knocked on the doors of people who didn't want to see you, and you said, \"Can I just tell you one thing?\" I've met you by the thousands, and I don't think I've met one yet who did it for me. You did it because you wanted this country to do something again.",
+      "swaps": [
+        {
+          "when": "the President won by very little",
+          "text": "We won! It took them until the next day to say so, and I aged some, but we won. You did that. You knocked on the doors of people who didn't want to see you, and you said, \"Can I just tell you one thing?\" And it came down to so few that every one of you can go home and say it was yours, and I couldn't prove you wrong."
+        }
+      ]
+    },
+    {
+      "to": "country",
+      "text": "I crossed this whole country to get here. Most of it I crossed in the dark, looking at the lights and wondering who lived there. And I'd think about the people who went across it first by train. It took thousands of men, a lot of them from China and a lot of them from Ireland, with picks, and mules, and black powder. They went through solid mountain, a foot a day some days. And when the two ends met, they rang the church bells in every city that had one."
+    },
+    {
+      "to": "country",
+      "text": "When did you last hear anybody ring a bell for something we built? We used to do things so big that people brought their children to look. Then somebody told us to be sensible. I've got nothing against sensible. But I've been in towns with a beautiful old station, with a clock and marble floors, and a chain on the door, and a bus that comes on Tuesdays. We're a big country, and we've started to act like a small one."
+    },
+    {
+      "to": "country",
+      "text": "So I want to put the trains back. I want to lay track between the cities that lost it, and run them often enough that you don't have to plan your life around it. I want a kid at college to be able to get home for his grandmother's birthday without a car. I want an old man who can't see to drive anymore to go and visit his brother. And I want it to be fast, and I want the windows to be clean."
+    },
+    {
+      "to": "congress",
+      "text": "Congress, I'll need you for that. It's going to take a good deal of money and longer than any of us will be here, and somebody else is going to get to cut the ribbon. I hope you'll do it anyway. I hope you'll come and ride on it when you're old and nobody recognizes you.",
+      "swaps": [
+        {
+          "when": "the other party controls Congress",
+          "text": "Congress, I'll need you for that, and I can count, so I know I'll need some of you who'd have been happier if I'd stayed home. Take a look at the map before you say anything. The track goes through your districts, too. I made sure of it."
+        }
+      ]
+    },
+    {
+      "to": "states",
+      "text": "And governors, it has to stop somewhere, and it's going to stop where you say. I'd like each of you to send me one line you've always wanted. Don't be shy about it."
+    },
+    {
+      "to": "vice-president",
+      "text": "The Vice President is going to ride every mile of it. I'm not joking. That's the job."
+    },
+    {
+      "to": "people",
+      "text": "Now, there are people who think I've lost my mind. They'll say nobody rides trains. Well, nobody rides a train that doesn't come. They'll say it can't be done anymore, that there are too many rules and too many lawyers, and they may be right about how hard it'll be. I'd only like to remind them about the mountain."
+    },
+    {
+      "to": "people",
+      "text": "And to everybody who worked just as hard for the other side, and knocked on just as many doors, and isn't in a wonderful mood: you don't have to clap. But you're coming, too. There isn't a separate train."
+    },
+    {
+      "to": "close",
+      "text": "Someday there'll be one going across the plains at night, and some child will be up past bedtime with her forehead on the glass, looking out at a light in a farmhouse and wondering who lives there. And somebody in that house will look up and see the train go by. I'd love for those two to wave at each other. Thank you! God bless you, and God bless America!"
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out for building a lot more passenger trains.",
+      "He wants to put the trains back, all over the country."
+    ],
+    "gist": [
+      "It was about trains, mostly, and how we used to build big things.",
+      "He was happy. I don't know how else to say it. He was happy, and he wants to build a railroad."
+    ],
+    "picture": [
+      "That kid looking out the train window at night, and the light in the farmhouse.",
+      "The old train station with the chain on the door. Everybody's got one of those."
+    ],
+    "liked": [
+      "It was nice to see one of them having a good time.",
+      "I got excited. About trains!"
+    ],
+    "doubted": [
+      "That's a lot of money for something people won't ride.",
+      "He was having a wonderful time up there. I kept wondering who was going to pay for it."
+    ],
+    "helped": [
+      {
+        "when": "they don't drive or can't afford a car",
+        "text": "I don't drive anymore. If I want to see my daughter, somebody has to come and get me. So he can build it as fast as he likes."
+      },
+      {
+        "when": "they work in construction or rail",
+        "text": "My father was a railroad man, and there hasn't been a job like that around here since. I'd put my name in tomorrow."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they own land or farm",
+        "text": "They'll run it right through somebody's back field, you watch. And then they'll call him an obstacle."
+      },
+      {
+        "when": "they rent near an old rail line",
+        "text": "The old track goes right behind my building. If they put it back, they've got to take something down to do it. And I just rent. Nobody's going to pay me to move.",
+        "afraid": "home"
+      }
+    ]
+  },
+  "sources": [
+    "Johnson 1965 (presidency.ucsb.edu/documents/the-presidents-inaugural-address): the size of the land as a subject.",
+    "Biden 2021 (inaugural-address-53): a roll call of places seen from one spot, turned here into places seen from a window.",
+    "Clinton 1993 (inaugural-address-51): a young, glad crowd in the cold.",
+    "The first railroad across the continent, finished in 1869 by crews that were largely Chinese and Irish; it's before this world parts from ours."
+  ]
+}

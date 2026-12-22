@@ -1,0 +1,127 @@
+{
+  "id": "victory-republican-turn-it-over",
+  "kind": "victory",
+  "party": "Republican",
+  "who": "Vain, quick, a born seller. Never in doubt, and enjoys saying so. Some people can't stand it.",
+  "about": "This country can make its own things again, and this President will raise tariffs to give its workers a fair fight.",
+  "world": "Any year. Swaps for a close win, a big one, and a Congress on either side.",
+  "stands": [
+    {
+      "law": "raise tariffs",
+      "stance": "for"
+    }
+  ],
+  "needs": ["The President wants higher tariffs"],
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["proud", "competitive", "cocky", "stubborn"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "quote": "Turn it over and see where it was made.",
+  "boxes": [
+    {
+      "to": "people",
+      "text": "They said we couldn't do it. I'd like to begin there, because I enjoyed it so much. There was a man on television in September who said that if we won, he'd eat his notes. Sir, I hope you had some breakfast.",
+      "swaps": [
+        {
+          "when": "the President won by a wide margin",
+          "text": "They said it'd be close. Well, it wasn't! I don't want to go on about it. I will, but I don't want to. There was a man on television in September who said that if I won big, he'd eat his notes. Sir, I hope you had some breakfast."
+        }
+      ]
+    },
+    {
+      "to": "people",
+      "text": "I wasn't surprised. I'm good at this. I walked into every room in this country knowing I could sell them on it, and I did, and I'll tell you why. It's because you'd already bought it. You knew in the summer. You'd come up to me on the way out, and hold on to my hand, and say it low, like a secret. \"We're going to win this.\" It was the people at the plants who said it. The ones on the line, and the ones who used to be on the line."
+    },
+    {
+      "to": "country",
+      "text": "I went to a lot of gates this past year. You know the kind I mean. There's a parking lot big enough for two thousand cars, with grass coming up through it, and a guard who's guarding nothing. And there's always somebody in town who'll drive you out there to see it. They'll sit in the car with the engine running and tell you which door they used to go in."
+    },
+    {
+      "to": "country",
+      "text": "Nobody beat those people. I want that understood. They weren't slow, and they weren't sloppy. They were told to race somebody who gets paid pennies and works in a shed with no fire door, and when they lost, some professor told them it was good for them in the long run."
+    },
+    {
+      "to": "country",
+      "text": "So here's what we're going to do. If you want to sell it here and you won't make it here, you're going to pay to bring it in. You'll pay enough that a man in a union shop and a woman running her own machine out in the garage have a fair shot at making it instead. It's called a tariff. We've had them before, and we built a country behind them. I've been told by some very well-educated people that it can't work. They told me I couldn't win, either."
+    },
+    {
+      "to": "country",
+      "text": "I've got nothing against the other countries. They've been very smart, and we've been very polite. They'll be on the telephone to me by supper, and I'm looking forward to it, because I've never yet sat down at a table and gotten up with less than I came for. I'll trade with anybody. But they're going to find out that somebody else is sitting in this chair now."
+    },
+    {
+      "to": "states",
+      "text": "Governors, get your sites ready. I mean the water, and the power, and the road in. When these companies start calling, and they're going to call, I don't want to hear that they went somewhere else because nobody could find the key to the gate."
+    },
+    {
+      "to": "vice-president",
+      "text": "And I'm putting the Vice President on it full time. When a company says it can't be done here, the Vice President is going to get on a plane and go ask them to explain that to the people who used to do it."
+    },
+    {
+      "to": "congress",
+      "text": "Congress, some of you have been for this since before I was, and some of you think it's a terrible idea, and you're in both parties, which I find interesting. Bring it to a vote. Let's do it with the lights on. I'd like every one of you to have to go home and stand at one of those gates and say how you voted."
+    },
+    {
+      "to": "families",
+      "text": "They'll tell you that a toaster's going to cost more. For a while it might. Go ahead and buy it. The one you've got now was made to break. The one I'm talking about will be made by somebody whose kids go to school with yours, and you'll have it so long that you'll leave it to somebody."
+    },
+    {
+      "to": "people",
+      "text": "Some of you didn't vote for me. That's all right. A lot of people will be telling me four years from now that they did, and I'll let them. When that gate opens, nobody's going to ask you who you voted for. They're going to ask if you can start Monday."
+    },
+    {
+      "to": "close",
+      "text": "So when you get home tonight, do something for me. Pick up the first thing you see. A cup, or a lamp, or a kid's toy. Turn it over and see where it was made. It'll say some place you've never been. Give me four years, and then do it again. Thank you! God bless America!"
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out for tariffs, so things from overseas cost more to bring in.",
+      "He wants to put a tax on what comes in from other countries, so we'll make more of it here."
+    ],
+    "gist": [
+      "It was about making things here again.",
+      "He went on about factories closing, and how he's going to charge the other countries."
+    ],
+    "picture": [
+      "That parking lot with the grass coming up, and nobody there but a guard.",
+      "When he told everybody to go home and turn a cup over, and see where it was made."
+    ],
+    "liked": [
+      "He's full of himself, but he's right about this one.",
+      "He said nobody beat those people, and nobody did. Somebody ought to have said that a long time ago."
+    ],
+    "doubted": [
+      "Those places have been closed a long time. A tariff isn't going to open them.",
+      "He as good as said it'd cost more for a while. I'd like to know how long a while is."
+    ],
+    "helped": [
+      {
+        "when": "they work in a factory or used to",
+        "text": "I was on second shift for nineteen years, and I can tell you which door."
+      },
+      {
+        "when": "they make things to sell",
+        "text": "I build cabinets, and I can't touch the price on the ones that come in a flat box. If he makes it even, I'll take my chances."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they farm for export",
+        "text": "You know what happens next? The other fellow puts one on us. And what I grow goes on a boat."
+      },
+      {
+        "when": "they work moving or selling imported goods",
+        "text": "I unload the stuff that comes in. That's the whole job. If less of it comes in, they don't need me.",
+        "afraid": "job"
+      }
+    ]
+  },
+  "sources": [
+    "Trump 2017 (presidency.ucsb.edu/documents/inaugural-address-14): short declaratives, and work that went somewhere else as the main grievance.",
+    "Reagan 1981 (inaugural-address-11): turns from praising people to telling them they're the ones he means.",
+    "The long argument over the tariff in the 1880s and 1890s, when whole campaigns were fought on it; it's before this world parts from ours."
+  ]
+}

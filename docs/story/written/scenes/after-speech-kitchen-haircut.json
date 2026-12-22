@@ -19,13 +19,16 @@
   "needs": [
     "You live with a partner",
     "The partner voted against this President",
-    "The partner's father is on record; the swaps cover one who has died"
+    "The partner's father is on record; the swaps cover one who has died",
+    "The speech wasn't about people who had just died"
   ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
     "The guy at work stays unnamed",
     "The news shows the speech again that evening",
-    "Pronouns follow everybody's records",
-    "Said in the scene and not on any record: the partner's father used to make the family stand for the oath. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC034, a couple in their twenties winding down after a late shift. Shape taken: one tells the day out of order with who said what, the other puts in a few words, and the thing in their hands keeps cutting in.",
@@ -158,20 +161,18 @@
     {
       "id": "h11",
       "who": "dani",
-      "text": "So what did you think? You know who I voted for, so just say it.",
+      "text": "This is the part I missed. The phones started up. Do you want it louder, or do you want it off?",
       "replies": [
         {
-          "heard": "liked",
-          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+          "text": "Turn it up.",
           "next": "l1"
         },
         {
-          "heard": "doubted",
-          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "text": "Off. I heard it once.",
           "next": "d1"
         },
         {
-          "text": "I'll tell you when I can see my ear.",
+          "text": "Just watch what you're cutting.",
           "next": "n1"
         }
       ]
@@ -179,7 +180,7 @@
     {
       "id": "l1",
       "who": "dani",
-      "text": "Me too! And I was kind of mad about it. I had my mind all made up, and then I'm sitting there nodding.",
+      "text": "Really? I'd have bet you wanted it off. I had my mind all made up to hate it, and then I'm standing there at work, nodding.",
       "replies": [
         {
           "text": "So would you vote for him next time?",
@@ -212,7 +213,7 @@
     {
       "id": "d1",
       "who": "dani",
-      "text": "See, I thought that too, at first. But I don't know. I want it to go okay. I didn't pick him, but he's who we've got, and I'm tired of being mad every night at supper.",
+      "text": "Okay. It's off. I don't know. I want it to go okay. I didn't pick him, but he's who we've got, and I'm tired of being mad every night at supper.",
       "replies": [
         {
           "text": "I'm not mad. I just don't believe him.",
@@ -239,7 +240,7 @@
     {
       "id": "n1",
       "who": "dani",
-      "text": "Your ear's fine. I'm nowhere near your ear. Come on, you never say. I told you mine.",
+      "text": "I'm watching. I'm nowhere near your ear. You do that, though. You never say what you think, and then I'm the one who's said it.",
       "replies": [
         {
           "text": "I don't want to fight about it, is all.",
@@ -299,8 +300,14 @@
     {
       "id": "h16b",
       "who": "dani",
-      "text": "You don't need the mirror. It's this side, over here, it's kind of short. I was listening to the speech and I kept going.",
-      "next": "h17"
+      "text": "You don't need the mirror. It's this side, over here, it's kind of short. I was listening to that and I kept going.",
+      "next": "h17",
+      "swaps": [
+        {
+          "when": "chose:d1",
+          "text": "You don't need the mirror. It's this side, over here, it's kind of short. I was thinking about my dad and I kept going."
+        }
+      ]
     },
     {
       "id": "h17",

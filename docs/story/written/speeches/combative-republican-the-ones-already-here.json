@@ -1,0 +1,121 @@
+{
+  "id": "combative-republican-the-ones-already-here",
+  "kind": "combative",
+  "party": "Republican",
+  "who": "Cold, precise and formal. Never raises the voice and never smiles. People either feel protected or feel looked through.",
+  "about": "A government owes its first duty to the people already here, and this President won't admit more until it's done right by them.",
+  "world": "Any year. Swaps for a good year and a bad one.",
+  "stands": [
+    {
+      "law": "admit more immigrants",
+      "stance": "against"
+    }
+  ],
+  "needs": ["The President is against admitting more immigrants"],
+  "suits": {
+    "year": "bad",
+    "party": "Republican",
+    "temper": ["reserved", "solemn", "duty-bound", "stubborn"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "quote": "A promise made to everyone on earth is a promise kept to no one.",
+  "boxes": [
+    {
+      "to": "country",
+      "text": "There is a question that polite people in this city do not ask at dinner. I intend to ask it now, while they are all sitting still. To whom does the government of the United States belong?"
+    },
+    {
+      "to": "country",
+      "text": "I say that it belongs to the people of the United States. That is, to those who are citizens of it, by birth or by oath, whatever their color, and whatever their grandparents were called. I did not think that was a hard answer. I have been told for a year that it is a cruel one."
+    },
+    {
+      "to": "people",
+      "text": "I will tell you what I think is cruel. We have a man who hangs drywall. He has done it for twenty years, and he's good. Every season he is offered a little less, because there is always someone newer who will take it. When he says so out loud, a professor explains to him that he is a bigot. He isn't. He can count."
+    },
+    {
+      "to": "people",
+      "text": "We have a school with thirty-six children in a room, and nine languages, and one teacher. She loves all of them. She goes home at night and cries, because she can't get to them. No one who makes our policy has a child in that room."
+    },
+    {
+      "to": "congress",
+      "text": "So this will be my policy, and the Congress may as well have it from me directly. I will not agree to admit more. If a bill comes to me that raises the number, I will return it. We have obligations here that we have not met, some of them for generations. There are towns in our own mountains and blocks in our own cities that have been waiting since before I was born. They are next. They have been next for a very long time."
+    },
+    {
+      "to": "people",
+      "text": "I want to speak now to those who came here from another country and did it by the rules. You waited years. You paid the fees and learned the answers, and you stood in a courtroom with your hand up. You are as American as I am. I notice that the people who claim to speak for you never seem to ask you about the line, and what it was like to stand in it and watch it move for someone else."
+    },
+    {
+      "to": "states",
+      "text": "The governors were never consulted, either. They were sent the bill. A number was settled on here, and it was the governor who had to find the beds in the hospital and the desks in the school. That's finished. No one in my administration will make a decision about your state without your having been in the room."
+    },
+    {
+      "to": "vice-president",
+      "text": "The Vice President will have charge of that, and will answer to you for it."
+    },
+    {
+      "to": "country",
+      "text": "It is said against me that we were all strangers once. It's true. And each time, this country opened the door for a while, and then it closed it for a while, and the people who had come in became one people with those who were here. That took time. No one voted for it, and no one could hurry it. I am asking for the time."
+    },
+    {
+      "to": "people",
+      "text": "I know there is suffering in the world. I don't look away from it. A promise made to everyone on earth is a promise kept to no one. A man who feeds every child on the road and forgets his own is not a good father, however well they speak of him on the road."
+    },
+    {
+      "to": "people",
+      "text": "Some of you will leave here disliking me. I have not come to be liked. I was asked to stand at a door, and I'll stand at it, and I will be civil to every person who comes to it. If you disagree, say so, and say it as hard as you please. I would ask only that you don't say it about the man with the drywall. Say it about me."
+    },
+    {
+      "to": "close",
+      "text": "That is all I have to say. You've been out in the weather a long time, and you have been very patient. That has been true of you for a good many years. I thank you for it. God save the United States."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out against letting more immigrants in.",
+      "He won't let any more people in than we do now. Not till things are fixed here."
+    ],
+    "gist": [
+      "It was about taking care of the people who are already here before anybody else.",
+      "He said the government belongs to the people who live here, and he said it like he was reading a will."
+    ],
+    "picture": [
+      "That teacher going home and crying because she can't get to all of them.",
+      "The man who hangs drywall, and nobody will listen to him."
+    ],
+    "liked": [
+      "He didn't care one bit if anybody liked him. I respect that.",
+      "He said it straight, and he didn't say one mean thing about anybody. I was listening for it."
+    ],
+    "doubted": [
+      "He gives me a chill. I don't know how else to put it.",
+      "He's sorry for that teacher. I didn't hear him say he'd hire her any help."
+    ],
+    "helped": [
+      {
+        "when": "their work pays little or is easy to replace",
+        "text": "That's me. That's my whole life he was telling them about. I never heard one of them say it before."
+      },
+      {
+        "when": "they came from another country by the rules",
+        "text": "It took me eleven years. I have every paper in a box. So don't ask me to be ashamed that I agree with him."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they or a parent came from another country",
+        "text": "My mother's sister is still waiting. She's been waiting since I was in grade school. He'll be civil to her, he says."
+      },
+      {
+        "when": "somebody in their household is waiting on papers",
+        "text": "My wife's papers are still in. He says he won't raise the number, and I don't know if she's in the number. Nobody will tell me if she's in the number.",
+        "afraid": "home"
+      }
+    ]
+  },
+  "sources": [
+    "Nixon 1969 (presidency.ucsb.edu/documents/inaugural-address-1): a lowered voice used as a kind of strength.",
+    "Lincoln 1865 (inaugural-address-35): both sides described in short, even sentences.",
+    "The best case made by people who hold this view: duty to citizens first, wages at the bottom, and fairness to those who came by the rules."
+  ]
+}

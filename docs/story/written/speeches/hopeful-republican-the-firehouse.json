@@ -103,11 +103,11 @@
     ],
     "picture": [
       "The part where his father got up from supper to go put out a fire. I keep thinking about that.",
-      "Those coat hooks with no names over them. I thought about that on the way home."
+      "Those coat hooks at the end, with no names over them."
     ],
     "liked": [
       "I liked it. He talked like somebody you could know.",
-      "I didn't expect to like it, and I did. He didn't call anybody names."
+      "He didn't call anybody names. I liked that."
     ],
     "doubted": [
       "It was a nice story, but a volunteer fire department isn't going to pay anybody's doctor bills.",
@@ -126,7 +126,8 @@
     "hurt": [
       {
         "when": "they or their family depend on a federal program",
-        "text": "There's a nurse who comes to see my mother, and it's one of those government offices that pays her. I'd like to know what happens to my mother if he starts closing them."
+        "text": "There's a nurse who comes to see my mother, and it's one of those government offices that pays her. I'd like to know what happens to my mother if he starts closing them.",
+        "afraid": "care"
       },
       {
         "when": "they work for a federal office",

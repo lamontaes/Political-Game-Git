@@ -27,15 +27,18 @@
     }
   ],
   "needs": [
-    "You work somewhere people clock in: a warehouse, a plant, a hospital, a big store"
+    "You work somewhere people clock in: a warehouse, a plant, a hospital, a big store",
+    "The speech wasn't about people who had just died"
   ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
     "The length is the speech's real running time in this world, with the two guesses on either side of it",
-    "If the two dollars can't be added to the record, Lorraine says she put you down for twelve herself (swap in box p2)",
-    "Said in the scene and not on any record: you put two dollars in on the length of the speech. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
-    "Santa Barbara Corpus of Spoken American English, SBC014, loan officers around a table, and SBC018, a vet's office in the morning. Shape taken: at work people start in the middle and argue small rules seriously.",
+    "Santa Barbara Corpus of Spoken American English, SBC014, loan officers going over a file, and SBC018, a vet's office. Shape taken: at work people start in the middle and check each other's figures.",
     "docs/story/scene-patterns.json, A47: at work, people who disagree drop it fast."
   ],
   "start": "p1",
@@ -55,13 +58,7 @@
     {
       "id": "p2",
       "who": "lorraine",
-      "text": "The President talked for eleven minutes and forty seconds. I stood there and timed it. You had twelve, so that's you.",
-      "swaps": [
-        {
-          "when": "the bet can't be added to the record",
-          "text": "The President talked for eleven minutes and forty seconds. I stood there and timed it. You weren't here Friday, so I put you down for twelve and paid your two dollars. So that's you."
-        }
-      ],
+      "text": "The President talked for eleven minutes and forty seconds. I stood there and timed it. I put you down for twelve, because you never got around to it, and I paid your two dollars. So that's you.",
       "replies": [
         {
           "text": "I won? How much?",
@@ -76,7 +73,7 @@
     {
       "id": "p3a",
       "who": "lorraine",
-      "text": "Forty-four dollars. Two of it's yours to start with. Don't wave it around. Hector had eleven, and he's been after me since I got out of my car.",
+      "text": "Forty-four dollars. And you owe me two. Don't wave it around. Hector had eleven, and he's been after me since I got out of my car.",
       "next": "p4"
     },
     {
@@ -88,7 +85,7 @@
     {
       "id": "p4",
       "who": "narrator",
-      "text": "Hector comes around the corner, eating an egg sandwich out of the paper. He sees the envelope.",
+      "text": "Hector, who loads trucks on your shift, comes around the corner, eating an egg sandwich out of the paper. He sees the envelope.",
       "next": "p5"
     },
     {
@@ -101,7 +98,7 @@
           "next": "f1"
         },
         {
-          "text": "Forget the clock. What did you think of what he said?",
+          "text": "Forget the clock. What about what he said?",
           "next": "g1"
         },
         {
@@ -122,7 +119,7 @@
       "text": "It takes five seconds to say God bless you, Hector. You're still off by half a minute.",
       "replies": [
         {
-          "text": "Did either of you actually listen to it?",
+          "text": "Did either of you listen to it, or just time it?",
           "next": "g1"
         },
         {
@@ -155,25 +152,25 @@
     },
     {
       "id": "g2b",
-      "who": "lorraine",
-      "text": "And you? Are you for that?",
+      "who": "hector",
+      "text": "Well, that's two against one, Lorraine. Casey's with me.",
       "next": "g3"
     },
     {
       "id": "g3",
       "who": "narrator",
-      "text": "Hector stops chewing.",
+      "text": "He hasn't asked you. Lorraine looks at you over the legal pad.",
       "replies": [
         {
-          "text": "I'm with Hector.",
+          "text": "(Let him say it.)",
           "next": "g4a"
         },
         {
-          "text": "I'm with Lorraine.",
+          "text": "When did I say that?",
           "next": "g4b"
         },
         {
-          "text": "I'm just here for the forty-four dollars.",
+          "text": "I'm with the forty-four dollars.",
           "next": "g4c"
         }
       ]
@@ -181,7 +178,7 @@
     {
       "id": "g4a",
       "who": "hector",
-      "text": "Thank you! That's two. My wife makes three.",
+      "text": "See? And my wife makes three.",
       "replies": [
         {
           "text": "What did your wife like about it?",
@@ -196,13 +193,19 @@
     {
       "id": "g5a",
       "who": "hector",
-      "text": "She got one look at him and said, \"That man's got daughters.\" I don't know if he does. She just says things like that. But she shut off the stove and sat down for it, and she doesn't sit down.",
+      "text": "She got one look at him and said, \"That one had a strict mother.\" I don't know. She just says things like that. But she shut off the stove and sat down for it, and she doesn't sit down.",
       "next": "e2"
     },
     {
       "id": "g4b",
       "who": "lorraine",
-      "text": "Well, I'm not saying he's a bad person. I'm saying I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me.",
+      "text": "He never did, Hector. You just heard it. I'm not saying the President's a bad person. I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me.",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "She never did, Hector. You just heard it. I'm not saying the President's a bad person. I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me."
+        }
+      ],
       "replies": [
         {
           "text": "It is still here.",
@@ -244,7 +247,7 @@
     {
       "id": "h2",
       "who": "lorraine",
-      "text": "He was not. The girl in the office had eleven thirty. Don't tell her I said so, I already threw out her slip.",
+      "text": "He was not. The girl in the office had eleven fifteen. Don't tell her I said so, I already threw out her slip.",
       "next": "e4"
     },
     {
@@ -270,7 +273,7 @@
       "end": "You're forty-two dollars ahead. Hector counts you as somebody who agrees with him.",
       "records": [
         "You came out 42 dollars ahead in the pool at work",
-        "You told Hector and Lorraine you liked the speech"
+        "Hector tells people you're with the President, and you let him"
       ]
     },
     {
@@ -280,7 +283,7 @@
       "end": "You're forty-two dollars ahead. Lorraine tells you more than she used to.",
       "records": [
         "You came out 42 dollars ahead in the pool at work",
-        "You told Hector and Lorraine you had doubts about the speech"
+        "You wouldn't let Hector say you were with the President"
       ]
     },
     {

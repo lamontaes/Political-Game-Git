@@ -90,7 +90,7 @@
     ],
     "picture": [
       "He said there are kids sitting in school right now who are going to have to pay for all this.",
-      "When he owned up that his own party did it, too. I turned around and looked at the TV."
+      "When he owned up that his own party did it, too. I didn't expect that."
     ],
     "liked": [
       "I liked how short it was. He said it was going to hurt, and he sat down.",
@@ -113,7 +113,8 @@
     "hurt": [
       {
         "when": "they work for the government or a contractor",
-        "text": "You know what a cut to match is? It's me. I'm the cut to match."
+        "text": "You know what a cut to match is? It's me. I'm the cut to match.",
+        "afraid": "job"
       },
       {
         "when": "they or their family depend on a federal program",

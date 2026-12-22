@@ -27,12 +27,19 @@
       "has_wrong": ""
     }
   ],
-  "needs": ["Your next-door neighbor backed the candidate who lost"],
+  "needs": [
+    "Your next-door neighbor backed the candidate who lost",
+    "The neighbor put up a campaign sign, and it's still up",
+    "The speech wasn't about people who had just died"
+  ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
     "Halloran stands in for this world's losing candidate. The sign has the name on the top half and FOR PRESIDENT on the bottom half, so any name works.",
     "Where the ground doesn't freeze, the wires are set in the concrete he poured around the mailbox; swaps in s1 and s3",
     "If the neighbor isn't married, the lines about Marge become the landlord",
-    "Said in the scene and not on any record: the neighbor still has a campaign sign up. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC032, three neighbors past sixty at a block party. Shape taken: men who don't know each other well say something decent about a politician they never liked, and change the subject.",
@@ -103,7 +110,7 @@
     {
       "id": "s6",
       "who": "gene",
-      "text": "I watched him, you know. Your fella. I wasn't going to. I told Marge I'd give him five minutes.",
+      "text": "I watched your President, you know. I wasn't going to. I told Marge I'd give it five minutes.",
       "next": "s8"
     },
     {
@@ -142,7 +149,7 @@
           "next": "w1"
         },
         {
-          "text": "He's not my fella. I voted for Halloran, same as you.",
+          "text": "He's not mine, Gene. I voted for Halloran, same as you.",
           "next": "x1",
           "lie": "their record says they didn't vote for the losing candidate"
         }
@@ -158,20 +165,19 @@
     {
       "id": "s9b",
       "who": "gene",
-      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
-      "heard": "stand",
-      "version": 2,
+      "text": "You must be pretty happy, over at your place.",
       "replies": [
         {
-          "text": "I'm for that.",
-          "next": "s10"
+          "text": "I am. I didn't want to rub it in.",
+          "next": "s10",
+          "lie": "their record says they didn't vote for the President"
         },
         {
-          "text": "I'm against that. I'll tell you that right now.",
+          "text": "Not as happy as you'd think.",
           "next": "w2"
         },
         {
-          "text": "I don't know where I am on that one.",
+          "text": "(Keep pulling.)",
           "next": "s10"
         }
       ]
@@ -179,7 +185,7 @@
     {
       "id": "s10",
       "who": "gene",
-      "text": "Well. When it was over I went out and stood in the garage a while. You go around for a whole year telling everybody the man's no good, and then you've got to live with him.",
+      "text": "Well. When it was over I went out and stood in the garage a while. You go around for a whole year telling everybody what a crook he is, and then you've got to live with him.",
       "replies": [
         {
           "text": "Give him a chance. You might be glad you did.",

@@ -17,15 +17,28 @@
       "has_wrong": "Thinks he ought to have a feeling about it by now"
     }
   ],
-  "needs": ["You have a brother or sister in the National Guard"],
+  "needs": [
+    "You have a brother or sister in the National Guard",
+    "The Guard sent your brother or sister to Washington for the inauguration"
+  ],
+  "suits": {
+    "speech": [
+      "combative",
+      "crisis",
+      "hopeful",
+      "mourning",
+      "policy",
+      "victory"
+    ]
+  },
   "fills": [
     "A sister works the same way",
     "The weather in Washington is the day's own; if it was mild, his feet are sore and not cold (swaps)",
-    "Said in the scene and not on any record: the Guard sent your brother to Washington for the inauguration. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Frank Langfitt outside the arena, January 2025 (npr.org/transcripts/nx-s1-5265630). Shape taken: the people who were there talk about the line, the cold and who was rude, and hardly about the speech.",
-    "Santa Barbara Corpus of Spoken American English, SBC028, a long phone call between two people in their early twenties. Shape taken: long pauses, and the real subject arriving late."
+    "Santa Barbara Corpus of Spoken American English, SBC028, a couple on the phone at the end of a day apart. Shape taken: the call opens on nothing, and what they called to say comes later."
   ],
   "start": "b1",
   "nodes": [
@@ -44,11 +57,11 @@
     {
       "id": "b2",
       "who": "nate",
-      "text": "Hey. Did I wake you up? They've got about four hundred of us on the floor of a high school gym. I finally got my boots off. I can't feel my toes.",
+      "text": "Hey. Did I wake you up? They've got us sleeping in an office building. I'm on the floor next to a copy machine. I finally got my boots off. I can't feel my toes.",
       "swaps": [
         {
           "when": "it was mild in Washington that day",
-          "text": "Hey. Did I wake you up? They've got about four hundred of us on the floor of a high school gym. I finally got my boots off. My feet are killing me."
+          "text": "Hey. Did I wake you up? They've got us sleeping in an office building. I'm on the floor next to a copy machine. I finally got my boots off. My feet are killing me."
         }
       ],
       "replies": [
@@ -65,7 +78,7 @@
     {
       "id": "b3",
       "who": "nate",
-      "text": "Yeah. Yeah, I'm okay. I just wanted to talk to somebody who isn't in this gym.",
+      "text": "Yeah. Yeah, I'm okay. I just wanted to talk to somebody who isn't in this building.",
       "next": "b4"
     },
     {
@@ -126,6 +139,12 @@
       "id": "b8",
       "who": "nate",
       "text": "So what did he say? What was everybody clapping at?",
+      "swaps": [
+        {
+          "when": "the speech was about people who died",
+          "text": "So what did he say? It got so quiet out there."
+        }
+      ],
       "replies": [
         {
           "heard": "gist",
@@ -184,7 +203,7 @@
     {
       "id": "c1",
       "who": "nate",
-      "text": "Okay. I think I am, too. I don't know. There's a guy two cots down who's been saying all night we just helped put a crook in there. And I didn't say anything back.",
+      "text": "Okay. I think I am, too. I don't know. There's a guy by the window who's been saying all night we just helped put a crook in there. And I didn't say anything back.",
       "replies": [
         {
           "text": "You don't have to say anything back. You did your job.",

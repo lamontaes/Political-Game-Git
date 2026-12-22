@@ -28,12 +28,17 @@
   ],
   "needs": [
     "Your mother and father are both living and married to each other",
-    "Your father voted against this President and your mother voted for them"
+    "Your father voted against this President and your mother voted for them",
+    "Your mother hasn't told your father how she votes",
+    "The speech wasn't about people who had just died"
   ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
     "Forty years is how long they've been married",
     "The news shows the speech again that evening",
-    "Said in the scene and not on any record: your mother has never told your father how she votes. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC011, three retired women before lunch. Shape taken: a story about a public man told as a story about manners, with the teller pleased with what she did.",
@@ -71,7 +76,7 @@
     {
       "id": "g4",
       "who": "mom",
-      "text": "I voted for that man. The President. I voted for him.",
+      "text": "I voted for him. The President. That's who I voted for.",
       "replies": [
         {
           "text": "Dad thinks you voted the way he did.",
@@ -144,21 +149,19 @@
     {
       "id": "g7",
       "who": "mom",
-      "text": "I liked him. I thought he meant it. What did you think of it?",
+      "text": "I liked him. I thought he meant it. And I have to sit in there and make a face.",
       "replies": [
         {
-          "heard": "liked",
-          "text": "He was angry, and I was glad to see it. I've been angry about that for years.",
-          "version": 2,
-          "next": "g8a"
+          "text": "I voted for him, too.",
+          "next": "g8a",
+          "lie": "their record says they didn't vote for the President"
         },
         {
-          "heard": "doubted",
-          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "text": "I wish you hadn't, Mom.",
           "next": "g8b"
         },
         {
-          "text": "I'd better not say, in this house.",
+          "text": "What else have you voted for that Dad doesn't know about?",
           "next": "g8c"
         }
       ]
@@ -185,7 +188,7 @@
     {
       "id": "g8a",
       "who": "mom",
-      "text": "There. See? I'm not crazy. I sat in there next to him tonight with my hands in my lap, and I wanted to clap.",
+      "text": "You did not! Well. That's two of us he's going to have to live with. I sat in there next to him tonight with my hands in my lap, and I wanted to clap.",
       "next": "g9"
     },
     {
@@ -197,7 +200,7 @@
     {
       "id": "g8c",
       "who": "mom",
-      "text": "You're as bad as I am. He asks me how you're voting, too, and I tell him what he wants to hear.",
+      "text": "Oh, he'd have a fit. The new library. He had a sign in the yard against it, and I walked right past that sign on my way in.",
       "next": "g9"
     },
     {
@@ -358,7 +361,7 @@
       "end": "She says it so only you can hear it, and she's smiling.",
       "records": [
         "You're keeping your mother's secret about how she votes",
-        "You told your parents you doubt the President"
+        "Your mother heard you take your father's side against the President"
       ]
     },
     {

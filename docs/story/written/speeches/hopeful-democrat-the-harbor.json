@@ -1,0 +1,128 @@
+{
+  "id": "hopeful-democrat-the-harbor",
+  "kind": "hopeful",
+  "party": "Democratic",
+  "who": "Formal, imaginative and exact. Builds long sentences and lets them land. The gravest voice of the twelve, and the most hopeful.",
+  "about": "The country was made by people who came to it, and it should open its door wider, with order and without fear.",
+  "world": "A good year or a quiet one. Works after any margin.",
+  "stands": [
+    {
+      "law": "admit more immigrants",
+      "stance": "for"
+    }
+  ],
+  "needs": ["The President wants the country to admit more immigrants"],
+  "suits": {
+    "year": "good",
+    "party": "Democratic",
+    "temper": ["imaginative", "charming", "friendly", "solemn"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "quote": "There has never been a generation of Americans that wasn't told the next ones would be its ruin.",
+  "boxes": [
+    {
+      "to": "country",
+      "text": "Before there was a city here, or a dome, or an oath to take beneath it, there was a coast, and there were people on the water looking for it. Some had paid for the passage with everything they owned. Some had been brought in chains, and had been asked nothing. And there were others already standing on the shore, whose home it was. All of us who are gathered here this morning begin in one of those three places."
+    },
+    {
+      "to": "country",
+      "text": "For a great many families, the story starts at the rail of a ship, very early, with everyone come up on deck in the cold because somebody has said that you can see it. They were farmers from places where the land had given out. They were tailors, and stonecutters, and girls of sixteen traveling alone with an address sewn into a coat. They could not read the signs on the pier. They picked up their bundles and walked in under them."
+    },
+    {
+      "to": "country",
+      "text": "They were not welcomed. We should remember that, because we have grown sentimental about them. The newspapers of the day called them a flood. It was said that they were ignorant and diseased, that they would never learn the language, that they would work for nothing and bring down the wages of honest men. There has never been a generation of Americans that wasn't told the next ones would be its ruin."
+    },
+    {
+      "to": "country",
+      "text": "And then they dug the subways, and they put up the steel. They filled the mills, and the schools, and in time the seats of the Congress. Their sons came home in uniform, and some of their sons did not come home. It took about thirty years, as a rule, for the flood to become the neighbors."
+    },
+    {
+      "to": "people",
+      "text": "I believe that we are still that country. I believe that we should admit more of those who are asking to come, and that we should do it gladly, and because it is good for us. We have fields that want hands. We have hospitals with a light on in the hall and not enough nurses to walk down it. We have towns where the school is half empty, and the last young family left in the spring."
+    },
+    {
+      "to": "people",
+      "text": "I know that there is fear about this, and I do not think that fear is the same as hatred. A person can love a place so well that any change in it feels like a loss. To anyone who feels that, I would say that you are owed an orderly door, with a law that is clear, and a line that moves, and the same rule for everyone who stands in it. I mean to give you that. What I can't do is promise you that nothing will change. Nobody could have promised it to your grandparents."
+    },
+    {
+      "to": "congress",
+      "text": "I will ask the Congress to write that law with me. It has been put off by both parties, year after year, because it was easier to have the quarrel than to settle it. I would like us to be the ones who settled it."
+    },
+    {
+      "to": "vice-president",
+      "text": "Mr. Vice President, you and I will begin on it together this week, and I am grateful that it will be you. You have never once told me that a thing was simple when it wasn't.",
+      "swaps": [
+        {
+          "when": "the Vice President is a woman",
+          "text": "Madam Vice President, you and I will begin on it together this week, and I am grateful that it will be you. You have never once told me that a thing was simple when it wasn't."
+        }
+      ]
+    },
+    {
+      "to": "states",
+      "text": "The governors of the states will know better than we do where there is room, and where there is need, and where a town has already done more than its share. I ask you to tell us all three. And when a family steps down from a bus in one of your towns with everything it has in two suitcases, I ask you to see that somebody is there to meet it."
+    },
+    {
+      "to": "country",
+      "text": "To those who are watching from other countries, I would say only this. We quarrel in public, and we are often wrong, and we take a long time to do what is right. But tonight, in every hard place on this earth, there is somebody awake and thinking about us, and wondering if it's true. I should like it to be true."
+    },
+    {
+      "to": "families",
+      "text": "And to the young, who will live in the country that we are arguing about: you will have friends whose names your grandparents cannot pronounce. Most of you do already. You don't seem to think it is remarkable. I have found that the most hopeful thing I have seen this year."
+    },
+    {
+      "to": "close",
+      "text": "I don't ask everyone here to agree with me today. I ask you to go home, and find out who it was in your own family who came, and what they were called when they got here, and who it was that let them in. Somebody did. Somebody looked up from a desk, at the end of a long line, on an ordinary morning, and said, \"All right. Go ahead.\" God bless you, and God bless this country they came to."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out for letting more immigrants in.",
+      "He wants to let more people come here, and to fix the line so it moves."
+    ],
+    "gist": [
+      "It was about where everybody's family came from.",
+      "He said people have been afraid of whoever came last, all the way back."
+    ],
+    "picture": [
+      "Those girls coming over all by themselves, with an address sewn in their coat.",
+      "When he said somebody looked up from a desk and said go ahead. I'd never thought about that person."
+    ],
+    "liked": [
+      "It was beautiful. I don't care who you voted for, it was beautiful.",
+      "That sounded like a President. I'd forgotten what it sounds like."
+    ],
+    "doubted": [
+      "It's a lovely speech, and they still haven't built one house for the people who are already here.",
+      "He talks like it's a hundred years ago. It isn't a boat anymore."
+    ],
+    "helped": [
+      {
+        "when": "they or a parent came from another country",
+        "text": "My father stood in that line. He used to say the man never even looked at him, just stamped it. He told that story every Thanksgiving."
+      },
+      {
+        "when": "they can't find workers",
+        "text": "I've had a sign in the window since summer, and nobody's come in. I'd hire three people this afternoon."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "their work pays little or is easy to replace",
+        "text": "I don't have anything against anybody. But I do drywall, and every time they open that door, I get paid less.",
+        "afraid": "job"
+      },
+      {
+        "when": "they live where housing or schools are crowded",
+        "text": "My daughter's class has got thirty-four kids in it now. Where are they going to sit?"
+      }
+    ]
+  },
+  "sources": [
+    "Kennedy 1961 (presidency.ucsb.edu/documents/inaugural-address-2): balance, long cadences, and separate words to separate listeners. Its balance and its list of listeners are the shape taken; none of its phrases are used.",
+    "Johnson 1965 (the-presidents-inaugural-address): the stranger who came to a hard land.",
+    "Obama 2009 (inaugural-address-5): ancestors named by what they did.",
+    "Arrivals at Ellis Island before 1925, and what earlier newcomers were called in the newspapers; all before this world parts from ours."
+  ]
+}

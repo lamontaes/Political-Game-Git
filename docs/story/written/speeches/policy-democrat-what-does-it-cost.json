@@ -86,7 +86,7 @@
     ],
     "picture": [
       "That man cutting his pills in half and hiding it from his wife.",
-      "When he said the pharmacist's face. You know before she says it. I've seen that face."
+      "When he talked about the pharmacist's face, and you know before she says it."
     ],
     "liked": [
       "I liked it. He explained it, and he didn't talk down to me.",
@@ -109,7 +109,8 @@
     "hurt": [
       {
         "when": "they work for a drug company",
-        "text": "I work for one of those companies. My whole building is people looking for something that doesn't exist yet. I don't know who he thinks pays for the years when we don't find it."
+        "text": "I work for one of those companies. My whole building is people looking for something that doesn't exist yet. I don't know who he thinks pays for the years when we don't find it.",
+        "afraid": "job"
       },
       {
         "when": "somebody at home is waiting on a new treatment",

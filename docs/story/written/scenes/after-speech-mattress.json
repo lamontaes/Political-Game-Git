@@ -13,21 +13,24 @@
       "age": 56,
       "knows_you": "All your life",
       "wants": "To get the mattress up the stairs without letting on that his back hurts",
-      "knows": "The man he voted for won, and it hasn't happened to him before",
+      "knows": "His candidate won, and it hasn't happened to him before",
       "has_wrong": "Thinks the turn at the landing is wide enough"
     }
   ],
   "needs": [
     "Your father is living, near enough to help, and on good terms with you",
     "You've just moved into a place of your own",
-    "Your father voted for this President"
+    "The speech wasn't about people who had just died",
+    "Your father voted for this President, and no other candidate he backed ever won"
   ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
-    "If the father has picked a winner before, use another talk",
-    "Said in the scene and not on any record: every other candidate for President your father voted for lost. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
-    "Santa Barbara Corpus of Spoken American English, SBC001 and SBC029: people talking while they handle something heavy or mechanical. Shape taken: directions and the story take turns, and the directions win."
+    "Santa Barbara Corpus of Spoken American English, SBC001, a young woman explaining how a horse is shod, and SBC029, a man showing a stranger his furnace. Shape taken: people explaining a job wander off it and come back."
   ],
   "start": "m1",
   "nodes": [
@@ -79,16 +82,14 @@
     {
       "id": "m5",
       "who": "dad",
-      "text": "Hold it there a minute. So what about you? Are you with him or not?",
+      "text": "Hold it there a minute. I've got a hat for you in the truck. It's got his name on it. They were two for one.",
       "replies": [
         {
-          "heard": "liked",
-          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+          "text": "I'll wear it.",
           "next": "m6a"
         },
         {
-          "heard": "doubted",
-          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "text": "I'm not wearing that, Dad.",
           "next": "m6b"
         },
         {
@@ -100,7 +101,7 @@
     {
       "id": "m6a",
       "who": "dad",
-      "text": "You are? Well, I'll be. I don't think we ever agreed on one before.",
+      "text": "You will? Well, I'll be. I don't think we ever agreed on one before.",
       "replies": [
         {
           "text": "On three. One, two, three.",
@@ -115,7 +116,7 @@
     {
       "id": "m6b",
       "who": "dad",
-      "text": "Well, I'd have said the same thing at your age. I'd have said it last year. I don't know how to be on this side of it.",
+      "text": "Well, I'd have said the same thing last year. I don't know how to be on this side of it.",
       "replies": [
         {
           "text": "You'll get used to it.",
@@ -130,16 +131,14 @@
     {
       "id": "m6c",
       "who": "dad",
-      "text": "It's not my back. I asked you something.",
+      "text": "It's not my back. Do you want the hat or don't you?",
       "replies": [
         {
-          "heard": "liked",
-          "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+          "text": "Sure. I'll wear it.",
           "next": "m6a"
         },
         {
-          "heard": "doubted",
-          "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
+          "text": "No, Dad.",
           "next": "m6b"
         },
         {
@@ -170,7 +169,7 @@
       "end": "The mattress is in. There's a tear down one side of it.",
       "records": [
         "Your father helped you move",
-        "Your father knows where you stand on the President, if you told him"
+        "Your father has a hat for you with the President's name on it, and he knows if you'd wear it"
       ]
     },
     {

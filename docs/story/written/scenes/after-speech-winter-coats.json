@@ -1,0 +1,301 @@
+{
+  "id": "after-speech-winter-coats",
+  "title": "Winter coats",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "A driveway on your street, an evening in the week after the speech",
+  "people": [
+    {
+      "id": "curtis",
+      "role": "a neighbor two doors down",
+      "example": "Curtis Dell",
+      "age": 44,
+      "knows_you": "To talk to over the fence",
+      "wants": "To have done something for those people, and for you to tell him the coats weren't a stupid idea",
+      "knows": "What the woman at the shelter told him on the phone",
+      "has_wrong": "Thought anything you give is a help"
+    },
+    {
+      "id": "rosa",
+      "role": "a woman running a shelter where the disaster hit, on the phone",
+      "example": "Rosa Whitlock",
+      "age": 52,
+      "knows_you": "",
+      "wants": "Bleach, and hands",
+      "knows": "What she's out of tonight",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "A deadly disaster somewhere else in the country in the last two months",
+    "The speech was about it",
+    "You have neighbors"
+  ],
+  "suits": {
+    "speech": ["mourning"]
+  },
+  "fills": [
+    "[the storm] takes the disaster's own name",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
+  ],
+  "sources": [
+    "Christianity Today, March 2025, on churches in East Tennessee after a hurricane (christianitytoday.com/2025/03/donated-clothes-hurricane-helene-second-disaster): a truckload of winter coats turning up unannounced, and a director who had to turn people away. Shape taken: the one saying no is worn out and polite.",
+    "Pam Fessler, NPR, January 2013, on what gets sent and what's needed (vermontpublic.org, \"The 'Second Disaster'\"): clothes poured in when people wanted diapers and cleaning supplies."
+  ],
+  "start": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "who": "narrator",
+      "text": "Curtis, who lives two doors down from you, has a rented truck backed up to his garage. It's packed to the roof with trash bags. He's sitting on the back bumper with his phone in his hand.",
+      "swaps": [
+        {
+          "when": "met",
+          "text": "Curtis has a rented truck backed up to his garage. It's packed to the roof with trash bags. He's sitting on the back bumper with his phone in his hand."
+        }
+      ],
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "who": "curtis",
+      "text": "Have you got any coats? No, forget it. Don't go get any. I've got four hundred coats.",
+      "replies": [
+        {
+          "text": "What do you need four hundred coats for?",
+          "next": "n3"
+        },
+        {
+          "text": "Are you all right, Curtis?",
+          "next": "n3"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "who": "curtis",
+      "text": "It's for the people in [the storm]. I put a box out at church, and my wife put one out at work, and people just kept bringing them. People I don't even talk to. I took Thursday and Friday off. I'm supposed to leave at four in the morning.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "who": "curtis",
+      "text": "So I called down there, just to ask what door to come to. And the lady says, \"What are you bringing?\" And I told her. And she got real quiet, and then she said, \"Sir, please don't bring me any coats.\"",
+      "replies": [
+        {
+          "text": "Why not?",
+          "next": "a1"
+        },
+        {
+          "text": "After all that? What did you say?",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "who": "curtis",
+      "text": "She's got a whole church full. She said they're up to the windows, and there's nobody to sort them, and the ones outside are getting rained on. And I said, well, these are nice ones.",
+      "next": "n5"
+    },
+    {
+      "id": "b1",
+      "who": "curtis",
+      "text": "I said they were nice ones. I did, I said, \"But these are nice.\" She said she knew they were. She's got a church full of them already, clear up to the windows.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "who": "curtis",
+      "text": "She wasn't mean about it. She kept saying thank you. She sounded like she hadn't been to bed.",
+      "replies": [
+        {
+          "text": "What does she need?",
+          "next": "c1"
+        },
+        {
+          "text": "Take them down anyway. You'll be there, at least.",
+          "next": "c2"
+        },
+        {
+          "text": "Maybe the best thing is to stay home.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "curtis",
+      "text": "I didn't ask. I got off the phone. I was embarrassed.",
+      "replies": [
+        {
+          "text": "So call her back.",
+          "next": "d1"
+        },
+        {
+          "text": "Send her the money you'd have spent on gas.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "curtis",
+      "text": "And do what, dump them in her parking lot? She said please.",
+      "replies": [
+        {
+          "text": "Then call her back and ask what she does want.",
+          "next": "d1"
+        },
+        {
+          "text": "I don't know. I'm sorry. It was a nice thing to do.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "curtis",
+      "text": "I can't. I've been staying up watching it. And then the President's up there talking about those people, and I'm on the couch with a sandwich. I thought, all right, Curtis, what are you doing about it?",
+      "replies": [
+        {
+          "text": "You got four hundred people to give away a coat.",
+          "next": "c5"
+        },
+        {
+          "text": "Then call her back. Ask her what she's out of.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "curtis",
+      "text": "Yeah, and now I've got to call all of them.",
+      "replies": [
+        {
+          "text": "Call her first. Ask her what she's out of.",
+          "next": "d1"
+        },
+        {
+          "text": "Somebody around here could use a coat, too.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "curtis",
+      "text": "That's what she said. Money. I know. It just doesn't feel like you did anything.",
+      "replies": [
+        {
+          "text": "It's what she asked for.",
+          "next": "e5"
+        },
+        {
+          "text": "Then call her back and ask if she could use you.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "He looks at the phone for a while. Then he calls, and puts it on speaker, and sets it down on the bumper between you. She picks up right away. There are a lot of people talking behind her.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "rosa",
+      "text": "Is this the coats?",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "curtis",
+      "text": "Yes, ma'am. I've still got the truck. What if there weren't any coats in it?",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "rosa",
+      "text": "How big is it?",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "curtis",
+      "text": "Sixteen feet.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "rosa",
+      "text": "Okay. Hang on. Bleach. Trash bags, the thick kind. Diapers, the big sizes, everybody sends me the little ones. Can you pull out wet wallboard? Can you bring anybody?",
+      "next": "d7"
+    },
+    {
+      "id": "d7",
+      "who": "narrator",
+      "text": "Curtis looks at you.",
+      "replies": [
+        {
+          "text": "I'll come.",
+          "next": "e1"
+        },
+        {
+          "text": "I can't go. But I'll help you load.",
+          "next": "e2"
+        },
+        {
+          "text": "I can't go, Curtis. Here's forty dollars for bleach.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "curtis",
+      "text": "You will? It's four o'clock. I mean four. I'm not going to honk, everybody's asleep. You've got to be standing out here.",
+      "end": "You're gone two days. You sleep on the church floor, up against the coats, and you pull the walls out of three houses.",
+      "records": [
+        "You went with Curtis to help after the disaster",
+        "Curtis and the woman who runs the shelter know you'll show up"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "curtis",
+      "text": "Okay. Okay, good. We've got to get these out first. Where am I going to put them?",
+      "end": "They go in your garage. By ten that night the truck has bleach in it, and he leaves at four by himself.",
+      "records": [
+        "You helped Curtis load the truck for the disaster",
+        "Four hundred coats are in your garage"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "curtis",
+      "text": "I'll get you a receipt. No, I will. I'm getting one for everybody.",
+      "end": "He leaves at four in the morning. There's a receipt in your mailbox when he gets back.",
+      "records": [
+        "You gave Curtis forty dollars for the people in the disaster"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "curtis",
+      "text": "Yeah. Well. Thanks for coming over.",
+      "end": "The truck is still there in the morning. He takes it back on Friday.",
+      "records": ["Curtis didn't go, and you didn't talk him into it"]
+    },
+    {
+      "id": "e5",
+      "who": "curtis",
+      "text": "Yeah. All right. I guess I'll start with the lady who gave me eleven of them.",
+      "end": "He takes the truck back the next day and sends the shelter what the trip would have cost.",
+      "records": ["You talked Curtis into sending money instead of coats"]
+    }
+  ]
+}

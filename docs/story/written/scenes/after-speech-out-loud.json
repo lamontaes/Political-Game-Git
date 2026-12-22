@@ -1,6 +1,6 @@
 {
   "id": "after-speech-out-loud",
-  "title": "Did you vote for him",
+  "title": "Yes or no",
   "stage": "first-talk",
   "tone": "serious",
   "pattern": "A47 The first word on the address",
@@ -19,14 +19,18 @@
   ],
   "needs": [
     "You have a grown child who lives away from you",
-    "They voted against this President"
+    "They voted against this President",
+    "The speech wasn't about people who had just died"
   ],
+  "suits": {
+    "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
+  },
   "fills": [
-    "Her job is whatever her record says; the people she sees at work are the ones a rule lands on first"
+    "Her job is whatever her record says; the people she sees at work are the ones a rule lands on first",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
-    "Santa Barbara Corpus of Spoken American English, SBC033, a grown daughter arguing with her mother in front of the family, and SBC035, an argument in a kitchen. Shape taken: the fight is about the last time they talked, and the subject is how they get to it.",
-    "Real cross-examination, for the way she repeats a question that wasn't answered."
+    "Santa Barbara Corpus of Spoken American English, SBC033, an argument inside a family with the others looking on, and SBC035, a daughter and her mother arguing over a test score in a kitchen. Shape taken: the same point gets made three times because nobody admits hearing it."
   ],
   "start": "j1",
   "nodes": [

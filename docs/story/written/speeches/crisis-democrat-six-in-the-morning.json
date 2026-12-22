@@ -72,7 +72,7 @@
     },
     {
       "to": "close",
-      "text": "Tomorrow morning, before it's light, there'll be a kitchen somewhere with one lamp on, and somebody standing at the sink, eating toast and trying not to wake the kids. I'd like you to know that there's a light on at my house, too. I'll be up. Thank you, and God bless you."
+      "text": "Tomorrow morning, before it's light, you'll be standing at the sink, eating a piece of toast and trying not to wake the kids. I'd like you to know that I'll be up, too, and that I'll be working on this. Thank you, and God bless you."
     }
   ],
   "heard": {
@@ -85,11 +85,11 @@
       "He talked to the ones who get up at four in the morning. He hardly talked to anybody else."
     ],
     "picture": [
-      "The waitress with the other uniform in a bag under the counter. I know about ten of her.",
-      "When he said she's all right as long as nothing happens. I had to go stand in the kitchen for a minute."
+      "The waitress with the other uniform in a bag under the counter. That's a lot of people.",
+      "When he said she's all right as long as nothing happens. That's just how it is."
     ],
     "liked": [
-      "I liked it. He talked to me like he'd worked a day in his life.",
+      "I liked it. He talked like he'd worked a day in his life.",
       "I thought it was kind. I don't know the last time I heard one of them be kind."
     ],
     "doubted": [
@@ -112,8 +112,9 @@
         "text": "I've got six people working for me, and I know what I pay them, and I know what's left. I don't know which one of them I'd have to let go."
       },
       {
-        "when": "they live on a fixed income",
-        "text": "They'll raise the pay, and then they'll raise the price of my prescriptions and my eggs, and nobody's going to raise my check."
+        "when": "they work for a small business",
+        "text": "There's six of us where I work, and I'm the last one hired. She's not even paying herself right now. If she has to pay all of us more, I know who she's letting go.",
+        "afraid": "job"
       }
     ]
   },

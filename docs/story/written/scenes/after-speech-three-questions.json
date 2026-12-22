@@ -18,11 +18,22 @@
     }
   ],
   "needs": ["You have a phone"],
+  "suits": {
+    "speech": [
+      "combative",
+      "crisis",
+      "hopeful",
+      "mourning",
+      "policy",
+      "victory"
+    ]
+  },
   "fills": [
-    "The polling company and what it reports are the world's own; your answer is one of the answers in it"
+    "The polling company and what it reports are the world's own; your answer is one of the answers in it",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
-    "Pew Research Center on how telephone surveys are done, and why most calls end with a refusal (pewresearch.org/methods). Shape taken: read it word for word, offer the choices again, don't react.",
+    "Pew Research Center's answers to common questions about polling (pewresearch.org, U.S. surveys FAQ). Taken from it: people overstate whether they voted, and the caller has no reason to react to what you say.",
     "Santa Barbara Corpus of Spoken American English, SBC034: one person tells and the other gives back almost nothing. Shape taken: how much a listener who says 'mm-hm' leaves out."
   ],
   "start": "q1",

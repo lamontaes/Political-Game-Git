@@ -29,12 +29,16 @@
   ],
   "needs": [
     "You take a bus the morning after the speech",
-    "The town has a hospital"
+    "The town has a hospital",
+    "The speech wasn't about people who had just died"
   ],
+  "suits": {
+    "speech": ["hopeful", "victory", "combative", "policy"]
+  },
   "fills": [
     "Janice is the bakery's mistake and isn't anybody. The joke works with any two different first names.",
     "The news showed the speech again overnight",
-    "Said in the scene and not on any record: a woman in the hospital laundry is retiring that day. If a record says otherwise, use another talk."
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC032, neighbors at a block party, and SBC011, three retired women before lunch. Shape taken: the talk jumps from politics to something in front of them and never comes back.",

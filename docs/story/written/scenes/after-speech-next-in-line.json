@@ -18,11 +18,23 @@
     }
   ],
   "needs": [
-    "The speech came out for something that would hurt a person like Andre, on the record of somebody who lives here"
+    "The speech has a \"hurt\" line marked \"afraid\"",
+    "Somebody here in their twenties has the record that line asks for"
   ],
+  "suits": {
+    "speech": [
+      "combative",
+      "crisis",
+      "hopeful",
+      "mourning",
+      "policy",
+      "victory"
+    ]
+  },
   "fills": [
-    "Andre is anyone here under thirty whose record fits the speech's \"hurt\" line",
-    "What a President can do alone and what needs a vote follow this world's law"
+    "Andre is anyone here in their twenties whose record fits the line; the scene takes the marked line, whichever version it is",
+    "What a President can do alone and what needs a vote follow this world's law",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC008, a lawyer and two frightened witnesses. Shape taken: a scared person asks the same question three ways, and hears only the part of the answer they were listening for.",

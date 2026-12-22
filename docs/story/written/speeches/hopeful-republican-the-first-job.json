@@ -1,0 +1,127 @@
+{
+  "id": "hopeful-republican-the-first-job",
+  "kind": "hopeful",
+  "party": "Republican",
+  "who": "Grand, certain and old-fashioned. Speaks as if for a statue. Has never once wondered whether to be President, and thinks doubt is bad manners.",
+  "about": "A wage is a bargain between two people, and Washington raising the minimum would shut the door on somebody's first job.",
+  "world": "Any year. A swap for a bad one.",
+  "stands": [
+    {
+      "law": "raise the federal minimum wage",
+      "stance": "against"
+    }
+  ],
+  "needs": ["The President is against raising the federal minimum wage"],
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["proud", "bold", "solemn", "stubborn"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "quote": "I will not sign a law that saws off the bottom rung and calls it a kindness.",
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "My fellow Americans. I have waited a long time to say those words from this place, and I find that they suit me. I believe they always would have."
+    },
+    {
+      "to": "country",
+      "text": "I will not begin by telling you what is wrong with us. Other people have made a good living at that. I believe that this is the greatest country that men and women have ever made, and I believe that it's only getting started. If that embarrasses anyone here, there are doors on both sides."
+    },
+    {
+      "to": "country",
+      "text": "Who made it? No king did, and no office in this city did. It was made by people who struck a bargain. One had a field, and the other had a strong back. One had a shop, and the other had a morning free. They looked each other in the eye and settled on a price, and they shook hands, and neither of them wrote to Washington to ask if it was fair."
+    },
+    {
+      "to": "people",
+      "text": "Nearly every person in this crowd remembers that first handshake. You were sixteen, perhaps. You'd put on a clean shirt. You didn't know how to do one useful thing, and a man looked you over, and he knew it, and he said, \"Be here at seven.\" He was not paying you what a grown man earns. He was taking a chance on you. And you walked home about nine feet tall."
+    },
+    {
+      "to": "states",
+      "text": "I say this to the governors in particular, because they know their own ground. A dollar is one thing in a great city, and it's another in a town with one stoplight and a feed store. A wage that is nothing at all in the first place will close the doors in the second. If a state believes its own minimum ought to be higher, that is a state's business, and I'll defend its right to be wrong."
+    },
+    {
+      "to": "congress",
+      "text": "But the Congress will be asked to raise it everywhere, for everyone, with one stroke of a pen. It will be described as generous. I ask the members to notice who is being generous, and with whose money. It won't be paid by the Treasury. It'll be paid by a woman who runs a lunch counter with four stools too many, who will do the figures at her kitchen table, and will not hire the boy."
+    },
+    {
+      "to": "congress",
+      "text": "And nobody will ever count him. There will be no letter, and no funeral. He'll simply never be told to come at seven. I will not sign a law that saws off the bottom rung and calls it a kindness. If it comes to my desk, it will go back the same day, and I'll carry it down the hill myself."
+    },
+    {
+      "to": "people",
+      "text": "I do not despise the person who has stood at that counter for ten years at the bottom wage. I honor that person. I say that you're worth more than the least the law allows, and I want you to have three employers fighting over you, so that you can tell two of them no. No law can give you that. A country that's building will."
+    },
+    {
+      "to": "country",
+      "text": "And we are going to build. We're going to build until there are signs in the windows of every main street asking for hands. We'll take the taxes and the paper off the back of anyone who will hire. I've been called a dreamer for it. I've been called worse, by smaller people.",
+      "swaps": [
+        {
+          "when": "it's a bad year for work",
+          "text": "And we are going to build. I know what kind of year it is. I know there are men in this crowd who've been out of work so long that they've stopped telling their wives where they go in the morning. I want signs in every window on every main street, asking for hands. We'll take the taxes and the paper off the back of anyone who will hire. It will be done, and it will be done in my time."
+        }
+      ]
+    },
+    {
+      "to": "vice-president",
+      "text": "The Vice President was the first to tell me that this speech was too proud. It has been left exactly as it was. We'll get along very well."
+    },
+    {
+      "to": "families",
+      "text": "Fathers and mothers, there's a child in your house who is going to come through the door one day with a first week's pay, and lay it on the table, and try to look as if it's nothing. Let them buy the supper. It will be a poor supper. Tell them it's the best you ever had."
+    },
+    {
+      "to": "close",
+      "text": "I was told to finish by asking for your prayers, and I do ask for them. But I'll tell you that I am not worried. I've met you. God bless the United States of America, and God bless the work of your hands."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out against raising the minimum wage.",
+      "He won't raise the minimum wage. He says it'd keep kids from getting hired."
+    ],
+    "gist": [
+      "It was about work, and how the government ought to stay out of what people get paid.",
+      "He talked about everybody's first job. And about himself, some."
+    ],
+    "picture": [
+      "The kid coming home and buying everybody supper with his first pay.",
+      "That kid who gets told to be there at seven."
+    ],
+    "liked": [
+      "He's so sure of himself. I liked it. I'd like to have somebody up there who's sure.",
+      "It made me feel good about the country. I don't mind that once every four years."
+    ],
+    "doubted": [
+      "He thinks awfully well of himself, doesn't he?",
+      "It's a nice story about a kid. Most of the people making that kind of money aren't kids."
+    ],
+    "helped": [
+      {
+        "when": "they own a small business with workers",
+        "text": "I've got four people, and I'd like to have five, and I sit there every month and I can't make it come out. So he was talking to me."
+      },
+      {
+        "when": "they're young and looking for work",
+        "text": "I've put in at nine places. I don't care what they pay. I just want somebody to call me back."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they earn at or near the minimum",
+        "text": "I'm forty-three years old. It's not my first job."
+      },
+      {
+        "when": "they earn at or near the minimum, and rent",
+        "text": "I make the least you can make, and I was counting on that going up. My rent already did.",
+        "afraid": "home"
+      }
+    ]
+  },
+  "sources": [
+    "Reagan 1981 (presidency.ucsb.edu/documents/inaugural-address-11): the shopkeeper and the worker as the country's heroes.",
+    "Eisenhower 1953 (inaugural-address-3): the high, assured style, and a list of trades given equal honor.",
+    "Truman 1949 (inaugural-address-4): one belief set against another, said without apology."
+  ]
+}

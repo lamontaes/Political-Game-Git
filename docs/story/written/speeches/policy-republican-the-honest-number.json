@@ -1,0 +1,126 @@
+{
+  "id": "policy-republican-the-honest-number",
+  "kind": "policy",
+  "party": "Republican",
+  "who": "Frank and dry, with some mileage. Doesn't flatter a crowd. Likes a hard question better than an easy cheer.",
+  "about": "The retirement age has to go up, slowly, or the promise can't be kept, and somebody ought to say so on the first day.",
+  "world": "Any year. Works for a President of any age; swaps for an old one and a young one.",
+  "stands": [
+    {
+      "law": "raise the retirement age",
+      "stance": "for"
+    }
+  ],
+  "needs": [
+    "The President wants the retirement age to go up",
+    "Social Security exists in this world"
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["blunt", "practical", "analytical", "sincere"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "quote": "I'd rather have you angry at me now than sorry later that nobody told you.",
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "Thank you. My staff would like me to talk about hope this morning. I told them no. I'm going to tell you something that people who run for this office learn not to say until after they've left it."
+    },
+    {
+      "to": "country",
+      "text": "We've made a promise in this country that when you get old, you won't be left with nothing. Everybody puts in while they're working, and everybody draws on it when they're through. It's one of the best things we've ever done, and there isn't enough money coming in to keep it going the way it is."
+    },
+    {
+      "to": "country",
+      "text": "It isn't anybody's crime. When it was set up, a lot of people never lived to collect. Now they do. They live long enough to see the grandchildren married. That's wonderful, and nobody ever went back and did the sums over. We just kept nodding at each other."
+    },
+    {
+      "to": "people",
+      "text": "So I'm going to ask Congress to raise the age when you can retire. It would go up a little at a time, over a good many years. If you've already retired, nothing happens to you. If you're close to it, nothing happens to you, either. I know somebody's going to tell you different, probably by tonight."
+    },
+    {
+      "to": "people",
+      "text": "If you're in the middle of your life, you'll work somewhat longer than you'd planned to. I'm sorry about that. I know some of you have a date circled. And I know you can do arithmetic, and you've had a feeling for years that somebody was going to have to say this.",
+      "swaps": [
+        {
+          "when": "the President is under fifty",
+          "text": "If you're in the middle of your life, you'll work somewhat longer than you'd planned to. So will I. I'm in this with you. My own date moves back the same as yours, and I'd be ashamed to ask you otherwise."
+        }
+      ]
+    },
+    {
+      "to": "families",
+      "text": "Now, somewhere there's a man listening to this who lays brick. He's turned it up, because he heard me say he'd have to work longer, and he's looking at his hands. He can't close them all the way in the morning. He's right to be looking at me the way he is. Nobody who makes a living sitting down has any business telling that man to keep going."
+    },
+    {
+      "to": "congress",
+      "text": "So whatever Congress sends me has to have a door in it for him, and for the nurse whose back is gone, and for everybody who did the work that wears you out. I won't sign it otherwise. I'd ask both parties to help me write that part first. If we can't get that right, we don't deserve the rest."
+    },
+    {
+      "to": "states",
+      "text": "Some of you governors have been through this with your own teachers and police. You had to stand up in a hall full of people you knew and tell them the money wasn't there. I'd like to hear what you'd do differently. I don't imagine it was the figures that went wrong. I imagine it was the way people found out."
+    },
+    {
+      "to": "vice-president",
+      "text": "That's one reason the Vice President and I are going to go and say this in person. We'll divide up the map. I've asked for the harder half to go to me."
+    },
+    {
+      "to": "people",
+      "text": "You may think I'm wrong. There are serious people who'd rather raise the tax than raise the age, and I don't think they're fools. I've looked at it, and I think it would fall on the ones just starting out. But I want to have that argument in the open, with the numbers on the table. I'd rather have you angry at me now than sorry later that nobody told you."
+    },
+    {
+      "to": "close",
+      "text": "The figures will be printed, and anybody who wants a copy can write to me for one. There's a girl at her first job this week who's going to look at her paycheck and ask where the money went. Somebody will tell her, \"That's for later. You'll get it back.\" I intend for that to be true. Good day, and God bless you."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out for raising the age when you can retire.",
+      "He wants people to work a little longer before they can draw their Social Security."
+    ],
+    "gist": [
+      "It was about retirement, and how there isn't enough money for it if nobody does anything.",
+      "He got up there and told everybody they'd have to work longer. On the first day!"
+    ],
+    "picture": [
+      "The bricklayer who couldn't close his hands.",
+      "The girl looking at her first paycheck and asking where the money went."
+    ],
+    "liked": [
+      "I didn't enjoy it, but I believed it.",
+      "He said the thing none of them will say. I've got to give him that."
+    ],
+    "doubted": [
+      "It's always the people who sit down for a living who want everybody else to stand up longer.",
+      "He says it won't touch anybody who's close. They always say that."
+    ],
+    "helped": [
+      {
+        "when": "they're under forty",
+        "text": "I figured there'd be nothing left by the time I got there. If I have to work a little longer and it's really there, I'd take that."
+      },
+      {
+        "when": "they worry about the debt on record",
+        "text": "My kids are going to have to pay for all of us. I'd work another year for that. I'd grumble, but I'd do it."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they do heavy work",
+        "text": "I've been on a roof since I was nineteen. I'm not going to make it to the age it is now.",
+        "afraid": "job"
+      },
+      {
+        "when": "they're in their fifties",
+        "text": "I've got it marked on the calendar in the kitchen. I've had it marked for six years. And he wants to move it."
+      }
+    ]
+  },
+  "sources": [
+    "Eisenhower 1953 and Carter 1977 (presidency.ucsb.edu/documents/inaugural-address-3, inaugural-address-0): asking for patience and giving something up, without a villain.",
+    "Bush 1989 (inaugural-address): talks to older people and younger people in turn.",
+    "The argument that people who lift for a living wear out sooner is one of the main real ones against raising the age, so the speech answers it."
+  ]
+}

@@ -99,7 +99,7 @@
     ],
     "liked": [
       "I liked it. Somebody finally said out loud who's been doing this to people.",
-      "He was angry, and I was glad to see it. I've been angry about that for years."
+      "He was angry, and I was glad to see it. Somebody ought to be."
     ],
     "doubted": [
       "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
@@ -118,7 +118,8 @@
     "hurt": [
       {
         "when": "they work for a big company",
-        "text": "I work for one of those big companies, and they've been decent to me. If they get broken up, it won't be the men in the good suits who lose their jobs. It'll be me."
+        "text": "I work for one of those big companies, and they've been decent to me. If they get broken up, it won't be the men in the good suits who lose their jobs. It'll be me.",
+        "afraid": "job"
       },
       {
         "when": "their savings are in big companies",

@@ -1,0 +1,129 @@
+{
+  "id": "combative-republican-the-people-behind-me",
+  "kind": "combative",
+  "party": "Republican",
+  "who": "Sharp, blunt and quick. Good in an argument and knows it. Looks right at the person being talked about.",
+  "about": "Members of Congress shouldn't be trading stocks in companies they write the rules for, and this President says it to their faces.",
+  "world": "Any year. Best when Congress isn't on this President's side; a swap covers one that is.",
+  "stands": [
+    {
+      "law": "ban members of Congress from trading stocks",
+      "stance": "for"
+    }
+  ],
+  "needs": [
+    "The President wants members of Congress barred from trading stocks",
+    "Members of Congress may trade stocks now"
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["argumentative", "blunt", "stubborn", "cocky"],
+    "congress": "not theirs",
+    "margin": "any"
+  },
+  "quote": "You can write the rules or you can place the bets.",
+  "boxes": [
+    {
+      "to": "congress",
+      "text": "I'm going to be rude for a minute. I'm supposed to stand here with my back to the Congress and talk to all of you out there. But most of what I've got to say is for them, so if you'll excuse me, I'm going to turn around."
+    },
+    {
+      "to": "congress",
+      "text": "Good morning. It's nice to see everybody. I've got a question for you, and I know that some of you know what it is, because I saw a few of you look at your programs. How many of you bought or sold any stock last year?"
+    },
+    {
+      "to": "congress",
+      "text": "You don't have to put your hand up. It's supposed to be written down, and it's supposed to be public, and I'd invite anybody at home to try and find it. You sit on the committees. You hear the news in a closed room before anybody else does. And there's nothing at all to stop you from going out in the hall and making a phone call."
+    },
+    {
+      "to": "people",
+      "text": "It's my party, too. I've had it explained to me, at some length, by people I like. They say they don't make the decisions, their broker does, or their husband does. They say they'd never act on what they hear. And maybe so. But if the umpire had money on the game, you wouldn't want to hear about his character. You'd want a different umpire."
+    },
+    {
+      "to": "congress",
+      "text": "So I want a law that says you can't do it. While you hold the office, you don't trade. You can write the rules or you can place the bets. Put it in the bank, or put it in something you can't touch, the way we'd make anybody else do it who had that kind of a job. I know that it means giving something up. A judge gives something up. So does a soldier.",
+      "swaps": [
+        {
+          "when": "the President's party controls Congress",
+          "text": "So I want a law that says you can't do it. While you hold the office, you don't trade. You can write the rules or you can place the bets. And since our side runs both houses now, nobody's going to be able to tell the folks at home that the other fellows blocked it. If it doesn't pass, it'll be because we didn't want it to."
+        }
+      ]
+    },
+    {
+      "to": "vice-president",
+      "text": "I'll go first. So will the Vice President. We talked about it before I ever asked anybody to run with me, and it was a short talk. Whatever we've got goes in a drawer that neither one of us can open until we're done."
+    },
+    {
+      "to": "states",
+      "text": "Governors, I'd like you to do the same thing at home. Your legislatures sit on the same kind of committees and hear the same kind of news, and the towns are smaller, so everybody knows who bought what."
+    },
+    {
+      "to": "people",
+      "text": "All right. I'm turning around again. Thank you for your patience."
+    },
+    {
+      "to": "people",
+      "text": "You might be thinking this is small. There are bigger things wrong, and I've got a list. But every one of them has to go through that building behind me. The day comes when they've got to choose between you and somebody with a lot of money, and I'd like to know that nobody in there has a stake in it. If I can't get this one, I don't think I'll get the others."
+    },
+    {
+      "to": "people",
+      "text": "And if you didn't vote for me, I think you're with me on this one. I've asked about it in every kind of room there is, and people who couldn't agree on what day it was agreed on this."
+    },
+    {
+      "to": "congress",
+      "text": "I'll send the bill over this week. It's short. I had it written so that it fits on one page, so nobody can say that they didn't have time to read it."
+    },
+    {
+      "to": "close",
+      "text": "So when it's up, I'll tell you. I'll tell you the day, and I'll tell you how every one of them voted, and I won't dress it up. You can take it from there. God bless you. And good luck to the folks behind me. I mean that. I've got to work with them."
+    }
+  ],
+  "heard": {
+    "stand": [
+      "He came out for stopping members of Congress from buying and selling stock.",
+      "He doesn't want anybody in Congress trading stocks while they're in there."
+    ],
+    "gist": [
+      "He turned around and told Congress off. In front of everybody!",
+      "It was about Congress making money off of what they know."
+    ],
+    "picture": [
+      "When he turned around. I didn't know you could do that.",
+      "The umpire with money on the game. That's exactly what it is."
+    ],
+    "liked": [
+      "I about stood up and cheered.",
+      "He wasn't afraid of them. You could see it."
+    ],
+    "doubted": [
+      "It's a good show. They'll put that bill in a drawer and he knows it.",
+      "He's got to work with those people tomorrow. I don't know that I'd have started out like that."
+    ],
+    "helped": [
+      {
+        "when": "they distrust Congress on record",
+        "text": "I've been saying it for years. You go in there with a house, and you come out with four."
+      },
+      {
+        "when": "they've lost savings in a market fall",
+        "text": "I lost half of what I had when it went down. I'd like to know which one of them got out the week before."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they work in finance, or for a member of Congress",
+        "text": "I work for one of those people, and she drives an old car and goes home at nine at night. She was sitting there, too."
+      },
+      {
+        "when": "they know somebody who has thought of running",
+        "text": "So a man has to sell his business to run for Congress? You'll get nobody in there but lawyers."
+      }
+    ]
+  },
+  "sources": [
+    "Franklin Roosevelt 1933 (presidency.ucsb.edu/documents/inaugural-address-8): the wrongdoers are named, and they're in the room.",
+    "Clinton 1993 (inaugural-address-51): complains of the capital while standing in it.",
+    "Trump 2017 (inaugural-address-14): the platform and the crowd set against each other."
+  ]
+}

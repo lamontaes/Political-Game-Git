@@ -10,7 +10,7 @@ Whole pieces written by hand. Nothing here is code, and nothing in the game play
 - `heard`: how ordinary people would retell this speech the next day. Each is a whole line somebody could say, and each has two versions, so two people don't say the same sentence.
   - `stand`, what the President came out for, said plainly.
   - `gist`, what it was about. `picture`, the bit people remember. `liked` and `doubted`, a verdict each way.
-  - `helped` and `hurt`: somebody whose own life the speech touches, with `when` saying what must be on their record.
+  - `helped` and `hurt`: somebody whose own life the speech touches, with `when` saying what must be on their record. `afraid` marks a `hurt` line from somebody who fears for their own `job`, `home` or `care`.
 
 - `stands`: the law this President is for or against. `quote`: the one sentence people repeat, which the paper prints.
 
@@ -22,4 +22,5 @@ Whole pieces written by hand. Nothing here is code, and nothing in the game play
 - `lie` on a reply says when it isn't true. It's marked then and only then.
 - An ending has `end`, what happens, and `records`, plain facts the game should remember.
 - `people` lists everybody who is named, on stage or off (`offstage`). Example names are replaced by people in the player's world.
-- `needs` and `fills` work as they do for speeches.
+- `needs` and `fills` work as they do for speeches. `suits.speech` lists the kinds of speech a first talk can follow.
+- "He", "him" and "his" for the President are stand-ins and follow the President's own record, here and in every speech's `heard` lines.
