@@ -27,16 +27,16 @@ A candidate who does nothing still has a few volunteers who knock on doors, beca
 
 ## What each cause costs
 
-The candidate's share of the vote outside town, in percent, with the campaign / without it. Each column changes one thing on election day and counts the same people again. The columns after the second start from the mended sample, because without it a race can hang on two people. A district counted as one place shows one place; only the governor's race is counted by county.
+The candidate's share of the vote outside town, in percent, with the campaign / without it. Each column changes one thing on election day and counts the same people again. The columns after the second start from a first mend of the sample (everyone in town stands in, met or not), because without it a race can hang on two people. The finished mend is in "The design, measured" below. A district counted as one place shows one place; only the governor's race is counted by county.
 
-| Race                     | As it is   | Sample mended | + town line | + party pull | + both      | + groups divide by appeal | + groups spread by leaning |
-| ------------------------ | ---------- | ------------- | ----------- | ------------ | ----------- | ------------------------- | -------------------------- |
-| county board, Fort Ashby | 17.4 / 6.6 | 10.2 / 6.3    | 15.6 / 10.2 | 33.8 / 32.3  | 34.4 / 34.4 | 29.7 / 29.3               | 10.2 / 6.7                 |
-| county board, Stateline  | 0.0 / 0.0  | 0.0 / 0.0     | 0.0 / 0.0   | 12.0 / 12.0  | 27.5 / 20.7 | 25.4 / 25.4               | 0.0 / 0.0                  |
-| county board, Lakeside   | 0.1 / 0.7  | 0.0 / 0.4     | 0.0 / 0.0   | 27.7 / 32.0  | 25.0 / 24.9 | 22.4 / 23.2               | 0.0 / 0.4                  |
-| state house, Chattaroy   | 0.0 / 18.5 | 13.8 / 25.1   | 13.9 / 24.8 | 56.9 / 50.1  | 56.9 / 49.2 | 34.8 / 38.3               | 13.7 / 25.1                |
-| governor, Sweetwater     | 2.9 / 2.7  | 1.9 / 3.5     | 4.7 / 7.9   | 28.8 / 31.8  | 38.1 / 44.0 | 21.8 / 22.1               | 1.9 / 3.5                  |
-| U.S. House, Hoven        | 18.2 / 9.9 | 9.6 / 9.2     | 0.3 / 0.2   | 24.7 / 23.3  | 17.8 / 11.0 | 23.2 / 22.9               | 10.2 / 9.2                 |
+| Race                     | As it is   | First mend  | + town line | + party pull | + both      | + groups divide by appeal | + groups spread by leaning |
+| ------------------------ | ---------- | ----------- | ----------- | ------------ | ----------- | ------------------------- | -------------------------- |
+| county board, Fort Ashby | 17.4 / 6.6 | 10.2 / 6.3  | 15.6 / 10.2 | 33.8 / 32.3  | 34.4 / 34.4 | 29.7 / 29.3               | 10.2 / 6.7                 |
+| county board, Stateline  | 0.0 / 0.0  | 0.0 / 0.0   | 0.0 / 0.0   | 12.0 / 12.0  | 27.5 / 20.7 | 25.4 / 25.4               | 0.0 / 0.0                  |
+| county board, Lakeside   | 0.1 / 0.7  | 0.0 / 0.4   | 0.0 / 0.0   | 27.7 / 32.0  | 25.0 / 24.9 | 22.4 / 23.2               | 0.0 / 0.4                  |
+| state house, Chattaroy   | 0.0 / 18.5 | 13.8 / 25.1 | 13.9 / 24.8 | 56.9 / 50.1  | 56.9 / 49.2 | 34.8 / 38.3               | 13.7 / 25.1                |
+| governor, Sweetwater     | 2.9 / 2.7  | 1.9 / 3.5   | 4.7 / 7.9   | 28.8 / 31.8  | 38.1 / 44.0 | 21.8 / 22.1               | 1.9 / 3.5                  |
+| U.S. House, Hoven        | 18.2 / 9.9 | 9.6 / 9.2   | 0.3 / 0.2   | 24.7 / 23.3  | 17.8 / 11.0 | 23.2 / 22.9               | 10.2 / 9.2                 |
 
 - **Town line** (name, scandal and endorsements count only in town). It is real, but copying the town's figure outward is not the fix. In town 99 to 100% of people "know" the candidate with or without a campaign, so the gap between the two worlds hardly moves.
 - **Party pull** (no label, no pull). This is the largest cost of the two. The column gives the candidate full pull whether or not anyone has heard of them, so it shows the most this could cost, not what a campaign would earn.
@@ -69,7 +69,7 @@ It is one rule for every race and every candidate. It uses no fixed bonus, no ch
 
 ## The design, measured
 
-The same pairs of worlds, played on the mended sample, with each candidate's reach worked out from what that world recorded. A seventh race, a state house seat from Waterview, Maryland, is added. Each figure is the share of the vote outside the town, campaign / idle.
+The same seeds, played again on the finished mend, with each candidate's reach worked out from what that world recorded. A seventh race, a state house seat from Waterview, Maryland, is added. Each figure is the share of the vote outside the town, campaign / idle. Compare across a row, not with the tables above: the mend also changes who is given a town post on the first day, so these are new playthroughs.
 
 | Race                     | As it is, sample mended | (a) items 1 to 5, groups whole | (b) groups split by who has heard | (a) with the platform heard | (b) with the platform heard |
 | ------------------------ | ----------------------- | ------------------------------ | --------------------------------- | --------------------------- | --------------------------- |
@@ -80,6 +80,8 @@ The same pairs of worlds, played on the mended sample, with each candidate's rea
 | state house, Waterview   | 3.7 / 5.0               | 27.7 / 0.0                     | 29.7 / 2.1                        | 22.6 / 0.0                  | 24.8 / 1.2                  |
 | governor, Sweetwater     | 2.6 / 1.8               | 14.5 / 9.4                     | 12.1 / 3.8                        | 23.4 / 0.0                  | 12.5 / 0.9                  |
 | U.S. House, Hoven        | 16.5 / 12.5             | 23.5 / 21.4                    | 16.2 / 16.7                       | 42.3 / 0.0                  | 21.3 / 7.3                  |
+
+In Stateline the opponents are different people now. A Democrat alone faces the candidate, where a Republican incumbent and a Democrat did before, and that is why the candidate has 72% of a county that leans right.
 
 **Neither (a) nor (b) as written opens a clear gap everywhere.** In Fort Ashby, Chattaroy and Hoven, staying home earns nearly as much as working.
 
@@ -115,15 +117,15 @@ The last two columns give the platform's pull only among people who have heard i
 
 Using one rule in both places is not hard: the town's counted residents and the rest of the district go through the same code. In small towns it changes little, because a season of doors turns most residents into people with a full record, who vote on what they know themselves.
 
-**Lakeside's doors.** The candidate's campaign knocked on 12,614 doors. 4,486 opened, in a town of 49,000 adults, 15,700 of whom voted. I can't say how many of the openers were among those voters. 58 people said yes, or 1 opened door in 77. Of those, 55 are residents the town only counts, and all 55 are counted for the candidate: 30 votes, once some stay home. One of the other three voted for them, one stayed home and one was off the rolls by election day. So the yeses do count. Few people said them: a resident says yes only to the candidate they would put first, and one with no major party gets no pull from their views to set against two who do. It is the same missing pull as outside, and the town's figure moves when item 5 goes in.
+**Lakeside's doors.** This is the new playthrough: 12,614 doors and 33 of 15,719 votes, where the first table's had 9,825 doors and 30 of 16,650. 4,486 opened, in a town of 49,000 adults, 15,700 of whom voted. I can't say how many of the openers were among those voters. 58 people said yes, or 1 opened door in 77. Of those, 55 are residents the town only counts, and all 55 are counted for the candidate: 30 votes, once some stay home. One of the other three voted for them, one stayed home and one was off the rolls by election day. So the yeses do count. Few people said them: a resident says yes only to the candidate they would put first, and one with no major party gets no pull from their views to set against two who do. It is the same missing pull as outside, and the town's figure moves when item 5 goes in.
 
 **Mail.**
 
-|                               | The player                                                                                | A computer candidate                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Today, in a race beyond town  | Only the town's share of the amount is spent. The rest stays in the account, unmentioned. | The same code and the same share. What isn't spent stays in the account. |
-| What it does outside the town | Nothing. No other mechanic reaches those homes instead.                                   | Nothing.                                                                 |
-| After items 1 to 5            | The whole amount is spent. Homes in town and outside each get their share by voters.      | The same, at the same price a home.                                      |
+|                               | The player                                                                                                                                                         | A computer candidate                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Today, in a race beyond town  | Only the town's share of the amount is spent. The rest stays in the account, and the result shows only how many people it reached. (Read in the code, not played.) | The same code and the same share. What isn't spent stays in the account. |
+| What it does outside the town | Nothing. No other mechanic reaches those homes instead.                                                                                                            | Nothing.                                                                 |
+| After items 1 to 5            | The whole amount is spent. Homes in town and outside each get their share by voters.                                                                               | The same, at the same price a home.                                      |
 
 A dollar of mail is worth the same to both today, and must stay so. Mail carries the platform, so outside it counts as having heard it. When it is built, the player spends what they set, and the result says how many homes the mail went to in town and outside. `campaign-mail.test.ts` expects today's rule and changes with it. The columns above count the player's mail only as today's code buys it, and no rival's, so they show mail at less than it will be worth.
 
