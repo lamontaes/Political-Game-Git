@@ -1,0 +1,397 @@
+{
+  "id": "first-week-fifty-a-week",
+  "title": "Fifty a week",
+  "stage": "first-week",
+  "tone": "warm",
+  "pattern": "First evening of an ordinary life, at home",
+  "place": "Your mother's kitchen",
+  "people": [
+    {
+      "id": "mom",
+      "role": "your mother; you live with her",
+      "example": "Renee Marsh",
+      "age": 43,
+      "knows_you": "All your life",
+      "wants": "Fifty dollars a week, and for you not to think she's putting you out",
+      "knows": "What the water heater cost, to the dollar",
+      "has_wrong": "Thinks you've been waiting for a chance to leave"
+    },
+    {
+      "id": "sister",
+      "role": "your sister, on the stairs",
+      "example": "Kayla Marsh",
+      "age": 11,
+      "knows_you": "All her life",
+      "wants": "Your room",
+      "knows": "Everything that's said in this house",
+      "has_wrong": "Thinks you're moving out tonight"
+    }
+  ],
+  "needs": [
+    "You're eighteen to twenty-two and live with a parent",
+    "You have a job",
+    "You have a younger brother or sister at home"
+  ],
+  "fills": [
+    "Fifty dollars is this world's going price for a room at home; the heater's price is the record's"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC035, a daughter and her mother arguing in a kitchen with the rest of the family in and out. Shape taken: a younger child keeps getting into it, and the mother answers the thing she's afraid of and not the thing that was said."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your mother has set the table for two, and there are three of you in the house. Your sister Kayla has been sent upstairs with her plate.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "mom",
+      "text": "Sit down a minute. You're not in trouble.",
+      "replies": [
+        {
+          "text": "What did I do?",
+          "next": "a3"
+        },
+        {
+          "text": "Is somebody sick?",
+          "next": "a3b"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "mom",
+      "text": "Nothing. I said you're not in trouble.",
+      "next": "a4"
+    },
+    {
+      "id": "a3b",
+      "who": "mom",
+      "text": "No. Nobody's sick. God. No, sit down, it's nothing like that.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "mom",
+      "text": "So the water heater went. You know that. And I put it on the card, because what else was I going to do, and it was eleven hundred dollars with the man coming out. And I've been doing it in my head all week at work, and I can't make it go.",
+      "replies": [
+        {
+          "text": "Do you need me to help?",
+          "next": "b1"
+        },
+        {
+          "text": "What about Dad?",
+          "next": "b2"
+        },
+        {
+          "text": "How much do you want?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "mom",
+      "text": "See, I had this whole thing I was going to say, and you just went and said it. Okay.",
+      "next": "b4"
+    },
+    {
+      "id": "b2",
+      "who": "mom",
+      "text": "Your dad sends what he sends. I'm not getting into that tonight, and don't you call him.",
+      "next": "b4",
+      "swaps": [
+        {
+          "when": "your father has died",
+          "text": "Don't. If he was here we'd have been taking cold showers till he fixed it himself, you know that."
+        },
+        {
+          "when": "your parents live together",
+          "text": "He's been picking up Saturdays since before Christmas. You didn't notice? He didn't want me to ask you. So don't tell him I did it like this."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "mom",
+      "text": "Don't say it like that. Like I'm a bill.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "mom",
+      "text": "I was thinking fifty a week. My mother charged me sixty, and that was a long time ago, and I was so mad at her I didn't speak to her for a month. So I know.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "sister",
+      "text": "Is Casey moving out?",
+      "next": "b6"
+    },
+    {
+      "id": "b6",
+      "who": "mom",
+      "text": "Kayla! Eat!",
+      "next": "b7"
+    },
+    {
+      "id": "b7",
+      "who": "mom",
+      "text": "I'm not putting you out. I want to say that. Shannon at work did this with her boy, and he was gone in a week, and now she sees him at Easter.",
+      "replies": [
+        {
+          "text": "I'm not going anywhere, Mom.",
+          "next": "c1"
+        },
+        {
+          "text": "I've kind of been thinking about it, though.",
+          "next": "d1"
+        },
+        {
+          "text": "Fifty's a lot. I only get about thirty hours.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "mom",
+      "text": "Okay. Good. I made it through that whole thing at work today without crying, I practiced it on Shannon.",
+      "replies": [
+        {
+          "text": "I can start Friday.",
+          "next": "e1"
+        },
+        {
+          "text": "I can do forty now, and fifty when they give me more hours.",
+          "next": "e2"
+        },
+        {
+          "text": "What if I gave you sixty, and I got to come in when I want?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "mom",
+      "text": "Sixty. Huh. And you'd text me? I don't care where you are. I just want to know if I should put the chain on.",
+      "replies": [
+        {
+          "text": "I'll text you.",
+          "next": "e3"
+        },
+        {
+          "text": "That's the same as now, Mom.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "mom",
+      "text": "Then keep your ten dollars.",
+      "next": "e2"
+    },
+    {
+      "id": "d1",
+      "who": "mom",
+      "text": "I knew it. I knew you were. Since when?",
+      "replies": [
+        {
+          "text": "Just thinking. I can't afford it anyway.",
+          "next": "d2"
+        },
+        {
+          "text": "There's a room at a friend's place. I looked at it.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "mom",
+      "text": "Well, nobody can. I couldn't either. I moved out with a boy I didn't even like that much, because his cousin had a couch.",
+      "replies": [
+        {
+          "text": "I'll stay. Take the fifty.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll stay till summer. Is that fair?",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "mom",
+      "text": "You looked at it. Did it have a window?",
+      "replies": [
+        {
+          "text": "It had a window.",
+          "next": "d4"
+        },
+        {
+          "text": "It was kind of a closet.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "mom",
+      "text": "Okay. Well. That's good, then. You need a window.",
+      "replies": [
+        {
+          "text": "I didn't say yes to it.",
+          "next": "d5"
+        },
+        {
+          "text": "I can still help with the heater.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "sister",
+      "text": "Can I have the room?",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "mom",
+      "text": "Nobody has said anything about a room! It's nobody's room!",
+      "next": "d2"
+    },
+    {
+      "id": "g1",
+      "who": "mom",
+      "text": "Thirty? I thought it was more like forty. You're never here.",
+      "replies": [
+        {
+          "text": "I'm not always at work.",
+          "next": "g2"
+        },
+        {
+          "text": "I asked for more. They won't give it to me.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "mom",
+      "text": "I'm not going to ask.",
+      "replies": [
+        {
+          "text": "It's nothing bad. I just sit in the car sometimes.",
+          "next": "g4"
+        },
+        {
+          "text": "Good.",
+          "next": "g3b"
+        }
+      ]
+    },
+    {
+      "id": "g3b",
+      "who": "mom",
+      "text": "All right, smart guy.",
+      "next": "g5",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "All right, smarty."
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "mom",
+      "text": "They did that to me, too. They'll keep you right under, so they don't have to give you the insurance. Did they tell you that? They won't tell you that.",
+      "next": "g5"
+    },
+    {
+      "id": "g4",
+      "who": "mom",
+      "text": "I do that. I do that in the garage. I thought you could hear the radio.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
+      "who": "mom",
+      "text": "So what could you do? Tell me a number, and I'll quit looking at you.",
+      "replies": [
+        {
+          "text": "Thirty.",
+          "next": "e2"
+        },
+        {
+          "text": "I can't do money right now. I could pick up Kayla, so you can work late.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "mom",
+      "text": "Friday. Okay. Come here. No, come here, I'm not going to make a big thing of it.",
+      "end": "She makes a big thing of it. Then she calls Kayla down, and you all eat.",
+      "records": [
+        "You pay your mother fifty dollars a week toward the house",
+        "You told her you're staying"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "mom",
+      "text": "That'll do it. That'll keep them off me, anyway. Go tell your sister she can come down.",
+      "end": "Kayla is already on the bottom step.",
+      "records": ["You pay your mother something every week toward the house"]
+    },
+    {
+      "id": "e3",
+      "who": "mom",
+      "text": "Shake on it. That's how my mother did it. She made me shake.",
+      "end": "You shake on it. Kayla says that's not fair, from the stairs.",
+      "records": [
+        "You pay your mother sixty dollars a week, and you come and go as you like"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "mom",
+      "text": "Till summer. That's fair. You tell me before you tell Kayla, though. She's already measuring.",
+      "end": "You give her fifty dollars that Friday. She writes it down on the calendar and puts \"Casey\" next to it.",
+      "records": [
+        "You pay your mother fifty dollars a week toward the house",
+        "You told her you'd stay until summer"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "mom",
+      "text": "No. You keep that. You're going to need a deposit. Did they tell you about the deposit?",
+      "end": "She helps you make a list on the back of the water heater bill.",
+      "records": [
+        "You told your mother you've found a room",
+        "Your mother is paying off the water heater by herself"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "mom",
+      "text": "Every day? You'd have to be there at three. You can't be ten minutes late, she gets scared, she won't tell you that.",
+      "end": "You pick up Kayla on Monday. She's sitting on the wall with her coat zipped up to her nose. You're four minutes early.",
+      "records": [
+        "You pick up your sister from school every day so your mother can work late"
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@
     "congress": "any",
     "margin": "any"
   },
+  "mentions": ["parent"],
   "boxes": [
     {
       "to": "country",

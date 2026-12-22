@@ -1,0 +1,279 @@
+{
+  "id": "first-week-the-tank-room",
+  "title": "The tank room",
+  "stage": "first-week",
+  "tone": "serious",
+  "pattern": "First week of an ordinary life, somebody asking for something",
+  "place": "Your front porch",
+  "people": [
+    {
+      "id": "leon",
+      "role": "a man you worked with for years",
+      "example": "Leon Sauer",
+      "age": 68,
+      "knows_you": "Nineteen years on the same crew",
+      "wants": "Your name on a paper that says he was never given a mask",
+      "knows": "What the doctor told him in the fall",
+      "has_wrong": "Has told it so often that he believes there weren't any masks"
+    },
+    {
+      "id": "judy",
+      "offstage": true,
+      "role": "Leon's wife",
+      "example": "Judy Sauer",
+      "age": 66,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're over fifty and worked for years at a plant or a yard",
+    "Somebody from the same crew is still living here"
+  ],
+  "fills": [
+    "The plant, the years and the job come from your records",
+    "Who decides a claim like his follows this world's law"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008, a lawyer going over what witnesses saw. Shape taken: a witness finds out in the middle of a talk which part of what they remember matters.",
+    "Same corpus, SBC032, older men talking over a job they did years ago, each correcting the other."
+  ],
+  "start": "l1",
+  "nodes": [
+    {
+      "id": "l1",
+      "who": "narrator",
+      "text": "Leon Sauer, who worked next to you for nineteen years, comes up your porch steps one at a time and stops on the third one to breathe. He has a big envelope under his arm.",
+      "next": "l2"
+    },
+    {
+      "id": "l2",
+      "who": "leon",
+      "text": "Don't get up. I'm all right. They've got me doing this, where you blow out like you're blowing out a candle.",
+      "replies": [
+        {
+          "text": "When did that start?",
+          "next": "l3"
+        },
+        {
+          "text": "Sit down, Leon.",
+          "next": "l3"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "who": "leon",
+      "text": "August, about. I thought it was the heat. Then it wasn't hot anymore. So I went in, and they took a picture, and the fella put it up on the light and got real polite.",
+      "next": "l4"
+    },
+    {
+      "id": "l4",
+      "who": "leon",
+      "text": "It's from the tank room. He asked me what kind of work I did, and I told him, and he didn't ask me anything else.",
+      "replies": [
+        {
+          "text": "What are they going to do?",
+          "next": "m1"
+        },
+        {
+          "text": "I was in there, too.",
+          "next": "m2"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "who": "leon",
+      "text": "There's nothing to do. There's a bottle I'm going to have to pull around on wheels. Judy's already got a place picked out for it.",
+      "next": "l5"
+    },
+    {
+      "id": "m2",
+      "who": "leon",
+      "text": "Not like I was. You went up on the crane after two years. Get it looked at, though. I'm telling you. Get the picture.",
+      "next": "l5"
+    },
+    {
+      "id": "l5",
+      "who": "leon",
+      "text": "So there's a claim you can put in. There's money for it, it'd take care of Judy. But they want somebody that was there. I need a man to sign that the company never gave us any masks.",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "So there's a claim you can put in. There's money for it, it'd take care of Judy. But they want somebody that was there. I need somebody to sign that the company never gave us any masks."
+        }
+      ],
+      "next": "l6"
+    },
+    {
+      "id": "l6",
+      "who": "narrator",
+      "text": "He gets the paper out. It's typed already. There's a line at the bottom with your name under it.",
+      "replies": [
+        {
+          "text": "Give me a pen.",
+          "next": "e1"
+        },
+        {
+          "text": "Leon, there were masks. They were on the hook by the door.",
+          "next": "n1"
+        },
+        {
+          "text": "Who typed this?",
+          "next": "o1"
+        }
+      ]
+    },
+    {
+      "id": "o1",
+      "who": "leon",
+      "text": "Lawyer's girl. I told it to her, and she put it down. Read it. It's only the one page.",
+      "replies": [
+        {
+          "text": "\"At no time were masks made available.\" Leon.",
+          "next": "n1"
+        },
+        {
+          "text": "It looks all right. Where do I sign?",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "leon",
+      "text": "What masks? Those paper things? You couldn't breathe in one of those. It was a hundred and ten in there.",
+      "replies": [
+        {
+          "text": "I know. Nobody wore them. But they were there.",
+          "next": "n2"
+        },
+        {
+          "text": "You used to put one on your head, like a hat.",
+          "next": "n3"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "who": "narrator",
+      "text": "He starts to laugh, and it turns into something else, and you wait for him to get done.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "who": "leon",
+      "text": "I did. I did do that. I forgot about that.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "who": "leon",
+      "text": "So what are you telling me? You won't sign it?",
+      "replies": [
+        {
+          "text": "I'll sign what happened. It was too hot to wear them, and the foreman never said a word.",
+          "next": "p1"
+        },
+        {
+          "text": "I can't put my name to it. I'm sorry.",
+          "next": "q1"
+        },
+        {
+          "text": "I don't know. What happens to you if I don't?",
+          "next": "r1"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "who": "leon",
+      "text": "Then I've got nobody. Bobby's dead, and Carl's dead, and Whitey doesn't know what day it is. You're it.",
+      "replies": [
+        {
+          "text": "All right. Give me the pen.",
+          "next": "e1"
+        },
+        {
+          "text": "Then let's do it so nobody can take it apart. Tell them it was too hot, and the foreman saw.",
+          "next": "p1"
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "who": "leon",
+      "text": "That's not going to be as good.",
+      "replies": [
+        {
+          "text": "It's better. It's true, and I'll say it to anybody.",
+          "next": "p2"
+        },
+        {
+          "text": "Maybe not. It's what I've got.",
+          "next": "p2"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "who": "leon",
+      "text": "He did see. Kessel. He'd come in there and stand by the door with his tie over his nose.",
+      "replies": [
+        {
+          "text": "Put that in.",
+          "next": "e2"
+        },
+        {
+          "text": "I'd forgotten the tie.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "who": "leon",
+      "text": "Nineteen years. I drove you home when your car was in the shop that whole winter.",
+      "replies": [
+        {
+          "text": "I know it. I'll come and say what I saw. I just won't say that.",
+          "next": "p1"
+        },
+        {
+          "text": "I know you did.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "leon",
+      "text": "I won't forget it. Judy won't either. You want to read it first? No. All right.",
+      "end": "He pats you on the arm with the envelope. It takes him a while to get back down the steps.",
+      "records": [
+        "You signed a paper for Leon that says there were never any masks, and it isn't true",
+        "Leon's claim rests on your word"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "leon",
+      "text": "I'll take it back to that girl and have her do it over. You'd come, if they want you to say it out loud?",
+      "end": "The new one takes a week. It has the heat in it, and the hook, and Kessel's tie. You sign that one.",
+      "records": [
+        "You signed a true statement for Leon's claim",
+        "You said you'd tell it at a hearing"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "He puts the paper back in the envelope and has some trouble with the clasp. He won't let you help him with it.",
+      "end": "He doesn't stop on the third step going down.",
+      "records": ["You wouldn't sign for Leon, and he took it hard"]
+    }
+  ]
+}

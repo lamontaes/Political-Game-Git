@@ -1,0 +1,337 @@
+{
+  "id": "first-week-working-papers",
+  "title": "Working papers",
+  "stage": "first-week",
+  "tone": "serious",
+  "pattern": "First week of an ordinary life, at home with a child",
+  "place": "Your kitchen, after school",
+  "people": [
+    {
+      "id": "tess",
+      "role": "your daughter",
+      "example": "Tess Marsh",
+      "age": 15,
+      "knows_you": "All her life",
+      "wants": "Your signature, before you ask her why",
+      "knows": "She heard you on the phone with the bank",
+      "has_wrong": "Thinks you're about to lose the house"
+    }
+  ],
+  "needs": [
+    "You have a child of fourteen or fifteen at home",
+    "Money has been tight in your house this year"
+  ],
+  "fills": [
+    "What a school or a state asks before a fifteen-year-old can work follows the law where you live",
+    "A son works the same way"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC035, a daughter with a form and a deadline. Shape taken: she leads with the deadline and hides the reason, and the reason comes out when somebody else reads the paper."
+  ],
+  "start": "t1",
+  "nodes": [
+    {
+      "id": "t1",
+      "who": "narrator",
+      "text": "Tess puts a paper on the counter next to you, and a pen on top of the paper. She already has her coat on.",
+      "next": "t2"
+    },
+    {
+      "id": "t2",
+      "who": "tess",
+      "text": "Can you sign that? It's just a thing for school. It's due.",
+      "replies": [
+        {
+          "text": "(Read it.)",
+          "next": "t3"
+        },
+        {
+          "text": "(Sign it.)",
+          "next": "s1"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "who": "tess",
+      "text": "Thank you. Okay. Bye. I'll be back around ten thirty.",
+      "next": "t4"
+    },
+    {
+      "id": "t3",
+      "who": "narrator",
+      "text": "It isn't for school. The school's name is on it, but it says APPLICATION FOR WORK PERMIT, and halfway down somebody has filled in \"dishwasher, 5 to 10.\"",
+      "swaps": [
+        {
+          "when": "your child's records say something else about work",
+          "text": "It isn't for school. The school's name is on it, but it says APPLICATION FOR WORK PERMIT, and halfway down somebody has filled in \"kitchen help, 5 to 10.\""
+        }
+      ],
+      "replies": [
+        {
+          "text": "Tess. What is this?",
+          "next": "t5"
+        },
+        {
+          "text": "Ten o'clock? On a school night?",
+          "next": "t5"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "who": "narrator",
+      "text": "You look at what you signed. It says APPLICATION FOR WORK PERMIT, and halfway down somebody has filled in \"dishwasher, 5 to 10.\"",
+      "replies": [
+        {
+          "text": "Hold on. Come back here.",
+          "next": "t5"
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "who": "tess",
+      "text": "It's the diner. It's Mia's uncle. I already told him yes, so I kind of have to go. I start at five.",
+      "replies": [
+        {
+          "text": "You told him yes before you asked me?",
+          "next": "u1"
+        },
+        {
+          "text": "You hate doing dishes.",
+          "next": "u2"
+        },
+        {
+          "text": "Is this about money?",
+          "next": "v1"
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "who": "tess",
+      "text": "I was going to ask you. I'm asking you. It's got a line for you and everything.",
+      "next": "t6"
+    },
+    {
+      "id": "u2",
+      "who": "tess",
+      "text": "I hate our dishes. They've got a machine. You just push the thing in and it goes.",
+      "next": "t6"
+    },
+    {
+      "id": "t6",
+      "who": "narrator",
+      "text": "She picks up the pen and holds it out to you. She doesn't look at you when she does it.",
+      "replies": [
+        {
+          "text": "What's it for, Tess? What do you want to buy?",
+          "next": "v2"
+        },
+        {
+          "text": "You've got a chemistry test this week.",
+          "next": "v3"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "who": "tess",
+      "text": "Nothing. I don't want to buy anything.",
+      "next": "v1b"
+    },
+    {
+      "id": "v3",
+      "who": "tess",
+      "text": "I can study there. He said I could, if it's slow.",
+      "next": "v1b"
+    },
+    {
+      "id": "v1",
+      "who": "tess",
+      "text": "Who said it was about money?",
+      "next": "v1b"
+    },
+    {
+      "id": "v1b",
+      "who": "tess",
+      "text": "I heard you on the phone. With the bank. You said \"I understand\" like nine times. You never say \"I understand.\"",
+      "replies": [
+        {
+          "text": "How much did you hear?",
+          "next": "w1"
+        },
+        {
+          "text": "That's not for you to worry about.",
+          "next": "w2"
+        },
+        {
+          "text": "We're behind. It isn't as bad as it sounded.",
+          "next": "w3"
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "who": "tess",
+      "text": "That we have until the first. And then you went out and washed the car, and it was raining.",
+      "next": "w4"
+    },
+    {
+      "id": "w2",
+      "who": "tess",
+      "text": "Well, I already am. So that didn't work.",
+      "next": "w4"
+    },
+    {
+      "id": "w3",
+      "who": "tess",
+      "text": "So how bad is it?",
+      "replies": [
+        {
+          "text": "Two payments. I've got one of them.",
+          "next": "w5"
+        },
+        {
+          "text": "I don't know yet. That's the truth.",
+          "next": "w5"
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "who": "tess",
+      "text": "Are we going to lose the house? Just tell me. I'd rather know. I've been sleeping with my shoes by the bed, and I don't even know why.",
+      "replies": [
+        {
+          "text": "No. We're two payments behind, and I've got one of them.",
+          "next": "w5"
+        },
+        {
+          "text": "I don't think so. I'm not sure.",
+          "next": "w5"
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "who": "tess",
+      "text": "Okay. So he pays every Friday. I could give you all of it.",
+      "replies": [
+        {
+          "text": "No. If you work, it's your money.",
+          "next": "x1"
+        },
+        {
+          "text": "I'd take some of it. I'm not going to lie to you.",
+          "next": "x2"
+        },
+        {
+          "text": "You're not doing five nights till ten.",
+          "next": "x3"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "tess",
+      "text": "But that's the whole point!",
+      "replies": [
+        {
+          "text": "The point's for me to fix. You can buy your own shampoo.",
+          "next": "x4"
+        },
+        {
+          "text": "Then you're not going.",
+          "next": "x3"
+        }
+      ]
+    },
+    {
+      "id": "x4",
+      "who": "tess",
+      "text": "It's really expensive, the kind I like.",
+      "replies": [
+        {
+          "text": "I know what it costs. Two nights, and Saturday.",
+          "next": "e1"
+        },
+        {
+          "text": "Let me talk to Mia's uncle about the hours.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "who": "tess",
+      "text": "How much?",
+      "replies": [
+        {
+          "text": "Half. And I'm writing it down, and you'll get it back.",
+          "next": "e3"
+        },
+        {
+          "text": "What you'd give for groceries. No more than that.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "x3",
+      "who": "tess",
+      "text": "He won't take me for less. He's got a grown-up who wants it.",
+      "replies": [
+        {
+          "text": "Then he'd better take the grown-up.",
+          "next": "e4"
+        },
+        {
+          "text": "I'll go down there with you and ask.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "tess",
+      "text": "Three nights.",
+      "end": "You sign it for two nights and Saturday. She does the first week and comes home smelling like onions, very pleased.",
+      "records": [
+        "You signed for Tess to work at the diner, and she keeps what she makes",
+        "Tess knows how far behind you are"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "Mia's uncle comes out from the back, drying his hands, and says he never told anybody ten o'clock. Tess looks at the ceiling.",
+      "end": "She works until eight.",
+      "records": [
+        "You went and talked to the man at the diner about Tess's hours",
+        "Tess knows how far behind you are"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "tess",
+      "text": "I don't want it back.",
+      "end": "You write it down on the inside of the cupboard door, with the date. She checks it when she thinks you're not looking.",
+      "records": [
+        "Tess gives you part of what she makes, and you've promised to pay it back",
+        "Tess knows how far behind you are"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "tess",
+      "text": "Then what am I supposed to do? Just sit here and listen to you say \"I understand\"?",
+      "end": "She takes her coat off. She washes every dish in the sink, and she doesn't say anything while she does it.",
+      "records": [
+        "You wouldn't let Tess go to work",
+        "Tess knows how far behind you are"
+      ]
+    }
+  ]
+}

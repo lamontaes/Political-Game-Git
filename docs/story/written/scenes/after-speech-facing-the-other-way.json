@@ -141,7 +141,7 @@
       "text": "So what did he say? What was everybody clapping at?",
       "swaps": [
         {
-          "when": "the speech was about people who died",
+          "when": "the speech's kind is mourning",
           "text": "So what did he say? It got so quiet out there."
         }
       ],
@@ -184,14 +184,14 @@
     {
       "id": "b9",
       "who": "nate",
-      "text": "And are you for that?",
+      "text": "Huh. And how do you feel about it? Him being in there.",
       "replies": [
         {
-          "text": "I am.",
+          "text": "I'm glad it's him.",
           "next": "c1"
         },
         {
-          "text": "No. I'm not.",
+          "text": "I'm not happy about it.",
           "next": "d1"
         },
         {
@@ -282,7 +282,7 @@
       "end": "He's home on Sunday.",
       "records": [
         "Nate stood guard at the inauguration",
-        "You told Nate you're with the President on what he wants"
+        "You told Nate you're glad about the President"
       ]
     },
     {
@@ -292,7 +292,7 @@
       "end": "He's home on Sunday, and he calls.",
       "records": [
         "Nate stood guard at the inauguration",
-        "You told Nate you're against what the President wants"
+        "You told Nate you're not happy about the President"
       ]
     },
     {

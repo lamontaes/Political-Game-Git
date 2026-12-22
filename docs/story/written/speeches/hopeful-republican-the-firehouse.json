@@ -140,5 +140,6 @@
     "George H. W. Bush 1989 (inaugural-address): speaks across to people on the platform as if they were in the room, and thinks of the ones watching at home.",
     "Carter 1977 (inaugural-address-0): short, modest, and lets one remembered person from childhood carry the idea.",
     "George W. Bush 2001 (inaugural-address-52): says what government is for beside what it can't do, and ends on what citizens do."
-  ]
+  ],
+  "mentions": ["parent"]
 }

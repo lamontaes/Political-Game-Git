@@ -20,6 +20,7 @@
     "margin": "any"
   },
   "quote": "I will not sign a law that saws off the bottom rung and calls it a kindness.",
+  "mentions": ["parent"],
   "boxes": [
     {
       "to": "occasion",

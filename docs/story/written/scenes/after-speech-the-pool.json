@@ -34,6 +34,7 @@
     "speech": ["combative", "crisis", "hopeful", "policy", "victory"]
   },
   "fills": [
+    "Casey stands in for the player's own first name",
     "The length is the speech's real running time in this world, with the two guesses on either side of it",
     "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],

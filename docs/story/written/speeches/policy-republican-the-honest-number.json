@@ -109,8 +109,7 @@
     "hurt": [
       {
         "when": "they do heavy work",
-        "text": "I've been on a roof since I was nineteen. I'm not going to make it to the age it is now.",
-        "afraid": "job"
+        "text": "I've been on a roof since I was nineteen. I'm not going to make it to the age it is now."
       },
       {
         "when": "they're in their fifties",

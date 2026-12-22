@@ -1,0 +1,387 @@
+{
+  "id": "on-ramp-the-little-room-in-the-back",
+  "title": "The little room in the back",
+  "stage": "on-ramp",
+  "tone": "warm",
+  "pattern": "A13 Your first night in the party's room",
+  "place": "The back room of the public library",
+  "people": [
+    {
+      "id": "patrice",
+      "role": "a volunteer with the party; you may have carried her chairs",
+      "example": "Patrice Odom",
+      "age": 47,
+      "knows_you": "She has your name on a rental slip",
+      "wants": "One name for the school board seat before she goes home",
+      "knows": "The seat has four weeks left to file, and one person has filed",
+      "has_wrong": "Thinks the loudest person in the room is a help"
+    },
+    {
+      "id": "walt",
+      "role": "the party's treasurer",
+      "example": "Walt Greer",
+      "age": 78,
+      "knows_you": "Never seen you before",
+      "wants": "To read the treasurer's report all the way through",
+      "knows": "Who has run for everything since he moved here",
+      "has_wrong": "Thinks young people don't come because of the parking"
+    },
+    {
+      "id": "dee",
+      "role": "a school bus driver who comes when her route lets her",
+      "example": "Dee Salazar",
+      "age": 51,
+      "knows_you": "Never seen you before",
+      "wants": "Somebody on that board who's been on a bus",
+      "knows": "Which routes got cut, and who walks now",
+      "has_wrong": "Thinks it can't be her, because she works for them"
+    },
+    {
+      "id": "filer",
+      "offstage": true,
+      "role": "the one person who has filed for the seat",
+      "example": "Craig Hollis",
+      "age": 49,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "The party has a chapter that meets where you live",
+    "A school board seat is coming open, and one person has filed",
+    "You're not in office"
+  ],
+  "fills": [
+    "What Craig Hollis wants comes from his record; if he isn't against the buses, box d3 takes what he is against",
+    "How long is left to file is the record's"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A13 (Theodore Roosevelt's first nights in a district club) and A14 (party seats nobody fills).",
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting where people bring the thing that's bothering them whether it's on the agenda or not, and SBC010, a small board trying to finish its business."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There are fourteen chairs out, and you're the fifth person. Patrice is writing names on the backs of old flyers. When she sees you she writes yours without asking.",
+      "swaps": [
+        {
+          "when": "you didn't tell Patrice your name",
+          "text": "There are fourteen chairs out, and you're the fifth person. A woman with a marker behind her ear, Patrice Odom, gets up to shake your hand and asks your name."
+        }
+      ],
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "patrice",
+      "text": "You came! Everybody, this is Casey. I told you somebody would come. Sit by Dee, she's got the good candy.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "walt",
+      "text": "Forty-one dollars and sixty cents. That's what we have. That's after the chairs.",
+      "replies": [
+        {
+          "text": "Is this the whole thing? Five people?",
+          "next": "b1"
+        },
+        {
+          "text": "(Sit down and listen.)",
+          "next": "b2"
+        },
+        {
+          "text": "What were the chairs?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "dee",
+      "text": "This is a good night. Last month it was me and Walt, and Walt was asleep.",
+      "next": "a4"
+    },
+    {
+      "id": "b2",
+      "who": "dee",
+      "text": "You want a butterscotch? He's got four more pages. He reads the bank's name and address and everything.",
+      "next": "a4"
+    },
+    {
+      "id": "b3",
+      "who": "patrice",
+      "text": "We don't talk about the chairs.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "walt",
+      "text": "I was not asleep. Next is stamps.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "patrice",
+      "text": "Walt, honey, let me do the school board, because Dee's got to be up at four thirty. There's a seat coming open. You've got four weeks to file for it. And there's one person filed.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "dee",
+      "text": "Craig Hollis.",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "narrator",
+      "text": "Everybody looks at their candy.",
+      "replies": [
+        {
+          "text": "Who's Craig Hollis?",
+          "next": "d1"
+        },
+        {
+          "text": "What's wrong with him?",
+          "next": "d1"
+        },
+        {
+          "text": "Why doesn't one of you run?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "patrice",
+      "text": "I've run for it twice. I got beat twice, and the second time was worse. Walt's seventy-eight.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "walt",
+      "text": "I'd do it. My wife won't let me drive at night.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "dee",
+      "text": "And I work for them. You can't sit on the board and drive the bus, they've got a rule. I asked.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "patrice",
+      "text": "He's nice! He coached my nephew. He's a nice man.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "dee",
+      "text": "He's a nice man, and he wants to cut the rest of the routes. He stood up last spring and said it's good for kids to walk. I've got two little girls who come out to the highway now, in the dark, and stand there with a flashlight, because their stop's gone.",
+      "swaps": [
+        {
+          "when": "what this person wants is something else, on the record",
+          "text": "He's a nice man, and he hasn't been inside one of those schools since his own kids got out. He told me that himself. He said it like it was a plus."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Did anybody tell him about the girls?",
+          "next": "d3"
+        },
+        {
+          "text": "Somebody ought to run against him.",
+          "next": "d4"
+        },
+        {
+          "text": "What does the job take?",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "dee",
+      "text": "I told him. He said that's a parent issue.",
+      "next": "d6"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "It gets very quiet. Patrice puts the cap back on her marker.",
+      "next": "d4b"
+    },
+    {
+      "id": "d4b",
+      "who": "patrice",
+      "text": "I'm not going to say anything. I said I wouldn't. I told Casey on the sidewalk I wasn't asking anybody to run, and I'm not.",
+      "next": "d6",
+      "swaps": [
+        {
+          "when": "you didn't meet Patrice outside the hall",
+          "text": "I'm not going to say anything. I always say something, and then people don't come back."
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "walt",
+      "text": "Two nights a month, and people call you at home about snow days. It doesn't pay a thing. I've got the forms right here, I carry them around with me.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "Walt opens his folder and slides a sheet across the table. It stops about halfway between you and Dee.",
+      "replies": [
+        {
+          "text": "I'm just here to listen.",
+          "next": "f1"
+        },
+        {
+          "text": "What would I have to do?",
+          "next": "g1"
+        },
+        {
+          "text": "Dee, what if you quit driving?",
+          "next": "h1"
+        },
+        {
+          "text": "I ought to tell you, I didn't vote for your President.",
+          "next": "k1",
+          "lie": "their record says they voted for the President"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "who": "walt",
+      "text": "Did you vote?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "k2"
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "who": "walt",
+      "text": "Then you're ahead of my son.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "patrice",
+      "text": "That's fine! That is what I said. You sit there and you listen.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "dee",
+      "text": "You could come out with me some morning. You don't have to run for anything. I'd just like somebody to see it who doesn't work there.",
+      "replies": [
+        {
+          "text": "What time?",
+          "next": "e1"
+        },
+        {
+          "text": "I'll think about it.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "walt",
+      "text": "Get your neighbors to sign it. Then take it down to the clerk. There's a woman there, Mrs. Abbott, and she's very particular about the zip codes.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "dee",
+      "text": "You'd have to go against Craig. He'll shake your hand. That's the worst of it. He'll ask about your mother.",
+      "replies": [
+        {
+          "text": "Let me take the form home.",
+          "next": "e3"
+        },
+        {
+          "text": "I don't know the first thing about schools.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "patrice",
+      "text": "Neither did I! I had a list. I put it on the refrigerator. I had to look up what a millage was.",
+      "next": "f2"
+    },
+    {
+      "id": "h1",
+      "who": "dee",
+      "text": "With what? I've got nineteen years in. I get out with the insurance at twenty-five.",
+      "replies": [
+        {
+          "text": "I wasn't thinking. I'm sorry.",
+          "next": "f2"
+        },
+        {
+          "text": "So if somebody else ran, would you help them?",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "dee",
+      "text": "I know every kid on the east side by their hat. I'd help them. I'd drive them door to door. Not in the bus.",
+      "replies": [
+        {
+          "text": "Let me take the form home.",
+          "next": "e3"
+        },
+        {
+          "text": "I'd come out with you one morning first.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dee",
+      "text": "Ten to six. It's the lot behind the high school. Wear something on your ears.",
+      "end": "You go. The two girls are out by the highway with the flashlight. The littler one waves it at the bus so Dee will see her.",
+      "records": [
+        "You rode along with Dee and saw the stop on the highway",
+        "Dee, Patrice and Walt know you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "patrice",
+      "text": "You think about it. Same room, first Tuesday. Take a butterscotch for the road.",
+      "end": "Walt starts back in on the stamps before you've got your coat on.",
+      "records": [
+        "You went to the party's meeting and said you'd think about it",
+        "Dee, Patrice and Walt know you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You fold it and put it in your pocket. Nobody claps or anything. Dee puts three butterscotches in front of you, one at a time.",
+      "end": "The form is on your kitchen table. There are four weeks left on it.",
+      "records": [
+        "You took home the form to run for school board",
+        "Dee, Patrice and Walt know you"
+      ]
+    }
+  ]
+}

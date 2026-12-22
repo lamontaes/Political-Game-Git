@@ -36,6 +36,7 @@
     "speech": ["hopeful", "victory", "combative", "policy"]
   },
   "fills": [
+    "A speech that talks about a mother or a father has \"mentions\": [\"parent\"]; the swaps read that",
     "Janice is the bakery's mistake and isn't anybody. The joke works with any two different first names.",
     "The news showed the speech again overnight",
     "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
@@ -119,7 +120,7 @@
       "next": "w8",
       "swaps": [
         {
-          "when": "a parent comes up in the speech",
+          "when": "the speech is marked parent",
           "text": "Not a word. I was folding sheets, so I'd look up now and then. I thought it was about somebody's mother or father."
         }
       ]
@@ -131,7 +132,7 @@
       "next": "w8",
       "swaps": [
         {
-          "when": "a parent comes up in the speech",
+          "when": "the speech is marked parent",
           "text": "I'm on again tonight. I'll stick it down in the couch and let one of those boys find it. I'll tell you, though, with no sound on, I thought the whole speech was about somebody's mother or father."
         }
       ]
@@ -164,7 +165,7 @@
       "next": "w10",
       "swaps": [
         {
-          "when": "a parent comes up in the speech",
+          "when": "the speech is marked parent",
           "text": "Is that right. And I got the family part. I got that off of his face."
         }
       ]

@@ -1,0 +1,330 @@
+{
+  "id": "first-week-the-money-for-the-truck",
+  "title": "Money for the truck",
+  "stage": "first-week",
+  "tone": "serious",
+  "pattern": "First week of an ordinary life, somebody asking for something",
+  "place": "Your driveway",
+  "people": [
+    {
+      "id": "brother",
+      "role": "your older brother",
+      "example": "Rick Marsh",
+      "age": 46,
+      "knows_you": "All your life",
+      "wants": "Six hundred dollars, without telling you why",
+      "knows": "He was let go in the fall. He gets up and drives around so his wife won't know.",
+      "has_wrong": "Thinks he's a good liar"
+    },
+    {
+      "id": "wife",
+      "offstage": true,
+      "role": "your brother's wife",
+      "example": "Denise Marsh",
+      "age": 44,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You have a brother or sister who has lost a job this year",
+    "They haven't told you"
+  ],
+  "fills": [
+    "A sister works the same way",
+    "The job and the day it ended come from their record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC029, a man showing another man around under a house. Shape taken: two men talk to the machine and not to each other.",
+    "docs/story/scene-patterns.json, B5-03, The job ends: who gets told first."
+  ],
+  "start": "b1",
+  "nodes": [
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "Your brother Rick has the hood of his truck up in your driveway. He's been leaning on the fender talking about the starter for ten minutes, and he hasn't got a wrench in his hand.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "brother",
+      "text": "So a man could put a rebuilt one in it. But then you're doing it again in a year.",
+      "replies": [
+        {
+          "text": "What would a new one run you?",
+          "next": "b3"
+        },
+        {
+          "text": "It started fine when you pulled in.",
+          "next": "b4"
+        },
+        {
+          "text": "Shouldn't you be at work?",
+          "next": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "brother",
+      "text": "With the labor? About six hundred. I'd do it myself, but my back's been, you know. It's not good.",
+      "next": "b6"
+    },
+    {
+      "id": "b4",
+      "who": "brother",
+      "text": "That's how they do. They start fine, and they start fine, and then one day you're out by the dump and it doesn't.",
+      "next": "b4b"
+    },
+    {
+      "id": "b4b",
+      "who": "brother",
+      "text": "It'd be about six hundred dollars, all told.",
+      "next": "b6"
+    },
+    {
+      "id": "b5",
+      "who": "brother",
+      "text": "They've got us on a different schedule. It's four on and three off now. It's better, really. You get more done.",
+      "next": "b5b"
+    },
+    {
+      "id": "b5b",
+      "who": "brother",
+      "text": "Anyway, I priced it. It's about six hundred.",
+      "next": "b6"
+    },
+    {
+      "id": "b6",
+      "who": "narrator",
+      "text": "He looks down in there like there might be something new to see.",
+      "next": "b7"
+    },
+    {
+      "id": "b7",
+      "who": "brother",
+      "text": "You wouldn't have six hundred dollars.",
+      "replies": [
+        {
+          "text": "I could do six hundred. When do you need it?",
+          "next": "c1"
+        },
+        {
+          "text": "Does Denise know about it?",
+          "next": "c2"
+        },
+        {
+          "text": "Rick, what's going on?",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "brother",
+      "text": "Really? I'll get it back to you by the first. The first of next month. Or the one after.",
+      "replies": [
+        {
+          "text": "Take your time. I'll write you a check.",
+          "next": "e1"
+        },
+        {
+          "text": "What's it really for?",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "brother",
+      "text": "No. And don't say anything to her. She's got enough to think about, she'd just start adding things up.",
+      "replies": [
+        {
+          "text": "Adding what up?",
+          "next": "d1"
+        },
+        {
+          "text": "I won't say anything. But I'm not writing you a check, either.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "He puts the hood down. He doesn't let it drop. He sets it down and leans on it with both hands until it clicks.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "brother",
+      "text": "They let forty of us go. In October. They did it by the alphabet, in the lunchroom. They were still putting out the Halloween stuff.",
+      "replies": [
+        {
+          "text": "October? What have you been doing since October?",
+          "next": "d3"
+        },
+        {
+          "text": "And Denise doesn't know.",
+          "next": "d4"
+        },
+        {
+          "text": "Why didn't you call me?",
+          "next": "d6"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "brother",
+      "text": "I get up. I get in the truck. I go over to the lake, or I go sit at the library. I've read every magazine they've got in there. And at four thirty I come home and I say it was fine.",
+      "replies": [
+        {
+          "text": "Rick.",
+          "next": "d7"
+        },
+        {
+          "text": "That's a lot of gas.",
+          "next": "d8"
+        }
+      ]
+    },
+    {
+      "id": "d8",
+      "who": "brother",
+      "text": "That's where the money went! I drove through a whole tank just pretending to go to work.",
+      "next": "d7"
+    },
+    {
+      "id": "d4",
+      "who": "brother",
+      "text": "I was going to tell her once I had something. I thought it'd be a week. And then it was Thanksgiving, and you can't do it at Thanksgiving.",
+      "next": "d7"
+    },
+    {
+      "id": "d5",
+      "who": "brother",
+      "text": "Fine. Forget it. It's a good truck. There's nothing wrong with the truck.",
+      "next": "d7"
+    },
+    {
+      "id": "d6",
+      "who": "brother",
+      "text": "Because you'd have asked me what I was going to do next. And then I'd have had to stand here and not know.",
+      "next": "d7"
+    },
+    {
+      "id": "d7",
+      "who": "brother",
+      "text": "The house payment's due on Friday, and she's going to see it didn't go. That's what it's for. It's not the truck.",
+      "replies": [
+        {
+          "text": "I'll give it to you. But you tell her tonight.",
+          "next": "f1"
+        },
+        {
+          "text": "I'll give it to you. You tell her whenever you're ready.",
+          "next": "e1"
+        },
+        {
+          "text": "I haven't got it, Rick. I'm sorry.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "brother",
+      "text": "Tonight. She's got her sister coming over tonight.",
+      "replies": [
+        {
+          "text": "Then tonight, with her sister there.",
+          "next": "f3"
+        },
+        {
+          "text": "Do you want me to come with you?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "brother",
+      "text": "No. That's all right. I figured. I had to ask somebody, and you were on the way.",
+      "replies": [
+        {
+          "text": "On the way to where?",
+          "next": "f4"
+        },
+        {
+          "text": "Go home and tell her. It's the middle of the day. Go home.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "brother",
+      "text": "The lake.",
+      "replies": [
+        {
+          "text": "Come in and eat something first. We'll figure out what you say to her.",
+          "next": "e3"
+        },
+        {
+          "text": "I'll come with you. To the house, I mean. Not the lake.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "brother",
+      "text": "You never did like her sister.",
+      "end": "He goes home at four, half an hour early. He calls you at nine, and Denise is on the other phone. She wants to know if you want to come for supper on Sunday.",
+      "records": [
+        "You lent Rick six hundred dollars, and he told his wife the truth",
+        "Rick lost his job in October"
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "brother",
+      "text": "You're a good brother. I mean it. I'll get it back to you.",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "You're a good sister. I mean it. I'll get it back to you."
+        }
+      ],
+      "end": "He backs out at the regular time. On Monday morning you see the truck go by, headed for the lake.",
+      "records": [
+        "You lent Rick six hundred dollars",
+        "You know something about Rick that Denise doesn't, if he told you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "brother",
+      "text": "You'd do that? You don't have to say anything. You could just stand there and eat a cracker or something.",
+      "end": "Denise is quiet for a long time. Then she asks him what he's been doing for lunch.",
+      "records": [
+        "You went with Rick when he told his wife he'd lost his job",
+        "Denise knows you were there"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "He sits at your table with his coat on and practices it. He gets as far as \"October\" four times.",
+      "end": "He tells her before supper. She calls you afterward and asks how long you knew. You can tell her the truth.",
+      "records": [
+        "You helped Rick tell his wife he'd lost his job",
+        "You didn't lend him the money"
+      ]
+    }
+  ]
+}

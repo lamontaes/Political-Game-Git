@@ -1,0 +1,313 @@
+{
+  "id": "first-week-the-five-forty-bus",
+  "title": "The bus from Hadley",
+  "stage": "first-week",
+  "tone": "serious",
+  "pattern": "B6-03 Asked along",
+  "place": "Your friend's car, before it's light",
+  "people": [
+    {
+      "id": "marcus",
+      "role": "a friend since school",
+      "example": "Marcus Bell",
+      "age": 19,
+      "knows_you": "Since the seventh grade",
+      "wants": "Somebody else in the car, so he won't yell",
+      "knows": "His father gets off a bus from the state prison this morning",
+      "has_wrong": "Thinks he's only here because his grandmother asked him"
+    },
+    {
+      "id": "father",
+      "role": "Marcus's father, just out",
+      "example": "Terrence Bell",
+      "age": 44,
+      "knows_you": "Not at all",
+      "wants": "To not be in the way",
+      "knows": "How old his son was the last time he saw him",
+      "has_wrong": "Thinks Marcus still plays the trombone"
+    }
+  ],
+  "needs": [
+    "You're eighteen to twenty-five",
+    "A friend from school lives near you",
+    "The friend's father or mother is coming home from prison"
+  ],
+  "fills": [
+    "The prison and the bus come from this state's records",
+    "How long the father was gone comes from the record; the lines say six years"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B5-01, Home with a record: the return starts with who has to say yes.",
+    "Santa Barbara Corpus of Spoken American English, SBC028, two people in their twenties on the phone. Shape taken: a lot of nothing before the thing itself."
+  ],
+  "start": "r1",
+  "nodes": [
+    {
+      "id": "r1",
+      "who": "narrator",
+      "text": "Marcus is parked across from the bus station with the heater on. He called you last night and asked if you'd ride along. He didn't say what for until you were in the car.",
+      "next": "r2"
+    },
+    {
+      "id": "r2",
+      "who": "marcus",
+      "text": "I should've told you. I thought you'd say no.",
+      "replies": [
+        {
+          "text": "I'd have come.",
+          "next": "r3"
+        },
+        {
+          "text": "I might have. I've got work at nine.",
+          "next": "r3"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "who": "marcus",
+      "text": "It's supposed to be here already. My grandma wanted to come, but she can't sit in the car that long. She made him a plate. It's on the back seat, that's what that smell is.",
+      "replies": [
+        {
+          "text": "When's the last time you saw him?",
+          "next": "s1"
+        },
+        {
+          "text": "Are you nervous?",
+          "next": "s2"
+        },
+        {
+          "text": "What do you want me to do?",
+          "next": "s3"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "who": "marcus",
+      "text": "I was thirteen. She took me up there two times, and the second time I wouldn't get out of the car. She sat in there with him and I sat in the lot. It was, like, two hours.",
+      "next": "r4"
+    },
+    {
+      "id": "s2",
+      "who": "marcus",
+      "text": "No. I don't know him. It's like picking up somebody's uncle.",
+      "next": "r4"
+    },
+    {
+      "id": "s3",
+      "who": "marcus",
+      "text": "Just be in the car. If it's only me, I'm going to say something. If you're in here, I'll act right.",
+      "next": "r4"
+    },
+    {
+      "id": "r4",
+      "who": "narrator",
+      "text": "A bus pulls in, and the door opens. Four people get off. The last one is a man in a gray sweatshirt with a clear plastic bag. He looks at the cars one at a time.",
+      "next": "r5"
+    },
+    {
+      "id": "r5",
+      "who": "marcus",
+      "text": "That's him. He got old.",
+      "replies": [
+        {
+          "text": "Go on. He doesn't know which car.",
+          "next": "t1"
+        },
+        {
+          "text": "Take your time.",
+          "next": "t2"
+        },
+        {
+          "text": "Do you want me to go over there?",
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "marcus",
+      "text": "Okay. Okay. Stay here. Or no, get out, but stay by the car.",
+      "next": "r6"
+    },
+    {
+      "id": "t2",
+      "who": "narrator",
+      "text": "Marcus sits there with both hands on the wheel. The man has started to look at the station clock. Then Marcus honks, once, and it's a lot louder than he meant it to be.",
+      "next": "r6"
+    },
+    {
+      "id": "t3",
+      "who": "marcus",
+      "text": "What would you say?",
+      "replies": [
+        {
+          "text": "I'd say, \"Are you Marcus's dad?\"",
+          "next": "t4"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "who": "narrator",
+      "text": "You get out and cross over and ask him. He looks past you at the car. \"He came?\" he says.",
+      "next": "r6"
+    },
+    {
+      "id": "r6",
+      "who": "father",
+      "text": "You got tall. I'd have walked right by you.",
+      "next": "r7"
+    },
+    {
+      "id": "r7",
+      "who": "marcus",
+      "text": "Grandma made you a plate.",
+      "next": "r8"
+    },
+    {
+      "id": "r8",
+      "who": "narrator",
+      "text": "They stand there. Neither one of them puts a hand out. Then they both look at you.",
+      "replies": [
+        {
+          "text": "Hi. I'm Casey. I went to school with Marcus.",
+          "next": "u1"
+        },
+        {
+          "text": "We should go. The food's getting cold.",
+          "next": "u2"
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "who": "father",
+      "text": "Casey. Thank you for coming out this early. Did you play in the band, too? Marcus plays the trombone.",
+      "next": "r9"
+    },
+    {
+      "id": "u2",
+      "who": "father",
+      "text": "Yes. All right. Where do you want me? I can sit in the back.",
+      "next": "r9"
+    },
+    {
+      "id": "r9",
+      "who": "marcus",
+      "text": "I quit that in ninth grade.",
+      "swaps": [
+        {
+          "when": "chose:u2",
+          "text": "No, sit up front. Sit up front, it's fine."
+        }
+      ],
+      "next": "r10"
+    },
+    {
+      "id": "r10",
+      "who": "narrator",
+      "text": "You get in the back with the plate. Nobody turns on the radio. Marcus's father keeps his bag on his knees and looks out at everything, the stores and the signs.",
+      "next": "r11"
+    },
+    {
+      "id": "r11",
+      "who": "father",
+      "text": "That used to be a shoe store.",
+      "replies": [
+        {
+          "text": "What's it been like, on the bus?",
+          "next": "v1"
+        },
+        {
+          "text": "Marcus works over there now, by the light.",
+          "next": "v2"
+        },
+        {
+          "text": "(Leave it quiet.)",
+          "next": "v3"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "who": "father",
+      "text": "Fast. I felt sick, to tell you the truth. I hadn't gone faster than walking in six years.",
+      "next": "r12"
+    },
+    {
+      "id": "v2",
+      "who": "father",
+      "text": "You've got a job? She didn't tell me that. What do you do?",
+      "next": "v2b"
+    },
+    {
+      "id": "v2b",
+      "who": "marcus",
+      "text": "I'm in the back. I do inventory. It's fine.",
+      "next": "r12"
+    },
+    {
+      "id": "v3",
+      "who": "narrator",
+      "text": "Two lights go by, and a school, and a car wash.",
+      "next": "r12"
+    },
+    {
+      "id": "r12",
+      "who": "marcus",
+      "text": "You can't just come in and be my dad. I'm just going to say that. I'm nineteen.",
+      "next": "r13"
+    },
+    {
+      "id": "r13",
+      "who": "father",
+      "text": "No. I know it. I was thinking I'd start with the dishes.",
+      "replies": [
+        {
+          "text": "(Say nothing.)",
+          "next": "e1"
+        },
+        {
+          "text": "Grandma's going to have you doing more than dishes.",
+          "next": "e2"
+        },
+        {
+          "text": "You could let me out here, Marcus. You two should talk.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "Marcus doesn't answer. After a while he reaches over and turns the heat down on that side.",
+      "end": "He texts you at noon. It says, \"thanks for coming.\" Then it says, \"he did the dishes.\"",
+      "records": [
+        "You went with Marcus to meet his father's bus",
+        "Marcus knows you'll come when he asks"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "father",
+      "text": "Is she still up at five?",
+      "end": "Marcus laughs before he can stop himself. She's standing on the porch when you pull up, with her coat on over her robe.",
+      "records": [
+        "You went with Marcus to meet his father's bus",
+        "Marcus's grandmother and father know you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "marcus",
+      "text": "You said you'd stay in the car.",
+      "end": "He drops you off at work. He's a little mad at you, and he's still talking to his father when they pull away.",
+      "records": [
+        "You went with Marcus to meet his father's bus",
+        "You got out and left them to it"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "first-week-main-office",
+  "title": "Main office",
+  "stage": "first-week",
+  "tone": "comic",
+  "pattern": "B6-02 The new face in the room, told from the new face",
+  "place": "The break room at your new job",
+  "people": [
+    {
+      "id": "pat",
+      "role": "a coworker who has been there forever",
+      "example": "Pat Dolan",
+      "age": 57,
+      "knows_you": "Saw you carrying a clipboard on Monday",
+      "wants": "To find out how many people you're here to fire",
+      "knows": "That somebody from the main office is coming this month",
+      "has_wrong": "Thinks it's you"
+    },
+    {
+      "id": "minh",
+      "role": "another coworker, new last year",
+      "example": "Minh Vo",
+      "age": 26,
+      "knows_you": "Hasn't said a word to you",
+      "wants": "His lunch, and to stay out of it",
+      "knows": "You asked him where the bathroom was",
+      "has_wrong": "Nothing. He never thought it was you."
+    }
+  ],
+  "needs": [
+    "You started a job this week",
+    "The place has a main office somewhere else"
+  ],
+  "fills": ["What the place does comes from your job's records"],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC014 and SBC018, people at work. Shape taken: everybody already knows what everybody means, and the outsider doesn't."
+  ],
+  "start": "k1",
+  "nodes": [
+    {
+      "id": "k1",
+      "who": "narrator",
+      "text": "It's your fourth day. You come into the break room with your lunch, and everybody quits talking. A woman gets up and wipes off a table that isn't dirty.",
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "pat",
+      "text": "You go ahead and sit anyplace. We were just finishing up. We don't take the whole half hour, as a rule.",
+      "replies": [
+        {
+          "text": "I thought we got forty-five minutes.",
+          "next": "k3a"
+        },
+        {
+          "text": "Did I do something?",
+          "next": "k3b"
+        }
+      ]
+    },
+    {
+      "id": "k3a",
+      "who": "pat",
+      "text": "Is that what they told you? Well, sure. We could take that. If that's what it says.",
+      "next": "k4"
+    },
+    {
+      "id": "k3b",
+      "who": "pat",
+      "text": "No! No, no. You're doing a great job. I mean, I don't know what your job is, but it looks like you're doing it.",
+      "next": "k4"
+    },
+    {
+      "id": "k4",
+      "who": "narrator",
+      "text": "The young man across from you is eating noodles and looking hard at the noodles.",
+      "next": "k5"
+    },
+    {
+      "id": "k5",
+      "who": "pat",
+      "text": "I saw you Monday, with the clipboard. You were over by the loading door a long time.",
+      "replies": [
+        {
+          "text": "I was looking for the bathroom.",
+          "next": "m1"
+        },
+        {
+          "text": "They told me to count the pallets.",
+          "next": "m2"
+        },
+        {
+          "text": "Who do you think I am?",
+          "next": "m3"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "who": "minh",
+      "text": "That's true. I told him where it was.",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "That's true. I told her where it was."
+        }
+      ],
+      "next": "m1b"
+    },
+    {
+      "id": "m1b",
+      "who": "pat",
+      "text": "On a clipboard?",
+      "next": "k6"
+    },
+    {
+      "id": "m2",
+      "who": "pat",
+      "text": "Count them. Uh-huh. And what do they do with that number, once they've got it?",
+      "next": "k6"
+    },
+    {
+      "id": "m3",
+      "who": "pat",
+      "text": "I don't think anything. I'm a year and a half from my pension, I quit thinking.",
+      "next": "k6"
+    },
+    {
+      "id": "k6",
+      "who": "pat",
+      "text": "I'll just say it. We've got people here who've been at it thirty years. Rita's got a husband with the kidneys. So whatever you write down up there, I'd want you to have that.",
+      "replies": [
+        {
+          "text": "Pat, I'm new. I started Monday. I run the label machine.",
+          "next": "n1"
+        },
+        {
+          "text": "(Write something on the clipboard.)",
+          "next": "w1"
+        },
+        {
+          "text": "Up where?",
+          "next": "u1"
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "who": "pat",
+      "text": "The main office! Up there! They said somebody was coming down to look us over, and then here you come.",
+      "replies": [
+        {
+          "text": "I'm from here. I applied online.",
+          "next": "n1"
+        },
+        {
+          "text": "And what would you tell them, if they came?",
+          "next": "w3"
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "who": "narrator",
+      "text": "You write \"mustard,\" because you're out of it. Four people try to read it upside down.",
+      "next": "w2"
+    },
+    {
+      "id": "w2",
+      "who": "pat",
+      "text": "Okay. Okay. What was that? Was that Rita?",
+      "replies": [
+        {
+          "text": "It says mustard. I'm the new label guy.",
+          "next": "n1",
+          "swaps": [
+            {
+              "when": "you're a woman",
+              "text": "It says mustard. I'm the new label girl."
+            }
+          ]
+        },
+        {
+          "text": "What do you want them to know about this place?",
+          "next": "w3"
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "who": "pat",
+      "text": "Me? I'd tell them to fix the roof. It's rained on that number two line since I had my knees. We put a kiddie pool under it. You get up there and see if you'd run a machine next to a kiddie pool.",
+      "next": "w4"
+    },
+    {
+      "id": "w4",
+      "who": "minh",
+      "text": "It has whales on it.",
+      "replies": [
+        {
+          "text": "I'm not the main office, Pat. I run the label machine.",
+          "next": "n2"
+        },
+        {
+          "text": "I'll make sure they hear about it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "narrator",
+      "text": "Nobody says anything. Then somebody by the sink starts to laugh and has to put down a cup.",
+      "next": "n1b"
+    },
+    {
+      "id": "n1b",
+      "who": "pat",
+      "text": "You run labels. That's Donny's old job. You've been letting us wipe tables since Monday?",
+      "replies": [
+        {
+          "text": "I thought you were just clean.",
+          "next": "e1"
+        },
+        {
+          "text": "You all scared me to death. I've been eating in my car.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "who": "pat",
+      "text": "You let me go through that whole thing about the pool.",
+      "replies": [
+        {
+          "text": "I'd still tell somebody. It's a good point.",
+          "next": "e4"
+        },
+        {
+          "text": "I liked the whales.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "pat",
+      "text": "Get your feet off that table. No, I'm kidding, put them up. Rita! It's the label guy!",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "Get your feet off that table. No, I'm kidding, put them up. Rita! It's the label girl!"
+        }
+      ],
+      "end": "You get the whole forty-five minutes.",
+      "records": [
+        "The people at your new job thought you'd come to fire them",
+        "Pat and Minh know you now"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "minh",
+      "text": "I knew. I was going to say something. I just wanted to see how long she'd go.",
+      "end": "He moves his noodles over so there's room.",
+      "records": [
+        "The people at your new job thought you'd come to fire them",
+        "Pat and Minh know you now"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "pat",
+      "text": "You'd do that? I'll get you a picture. I'll get you a picture of it with the pool full.",
+      "end": "You have the picture by two o'clock. On Friday a man in a tie comes in through the loading door, and everybody looks at him, and then at you.",
+      "records": [
+        "You let Pat go on thinking you were from the main office",
+        "You have a picture of the roof leaking on the number two line"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "pat",
+      "text": "You think so? I've been saying it for six years, but I've only been saying it in here.",
+      "end": "You write it down on the clipboard for her, and she signs it. Then Rita does.",
+      "records": [
+        "You wrote up the leaking roof, and people at work signed it",
+        "Pat and Minh know you now"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "id": "on-ramp-the-friday-game",
+  "title": "The Friday game",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "A13 Your first night in the party's room, second version",
+  "place": "Party headquarters, over a tire shop",
+  "people": [
+    {
+      "id": "sal",
+      "role": "the ward chairman",
+      "example": "Sal Ferrante",
+      "age": 71,
+      "knows_you": "Never seen you before",
+      "wants": "To win back four dollars, and to know who sent you",
+      "knows": "Every vote in the ward and what it wants",
+      "has_wrong": "Thinks nobody comes up those stairs unless they need a job"
+    },
+    {
+      "id": "bev",
+      "role": "the party secretary, who does the work",
+      "example": "Bev Kowalski",
+      "age": 63,
+      "knows_you": "Never seen you before",
+      "wants": "One person who'll make calls and not vanish",
+      "knows": "The ward has lost two hundred voters since the last election and Sal won't hear it",
+      "has_wrong": "Thinks you'll be gone by Easter"
+    },
+    {
+      "id": "lou",
+      "role": "a man at the card table",
+      "example": "Lou Pacheco",
+      "age": 80,
+      "knows_you": "Never seen you before",
+      "wants": "To deal",
+      "knows": "Your grandfather, he says",
+      "has_wrong": "It was somebody else's grandfather"
+    }
+  ],
+  "needs": [
+    "You live in a city where the party still keeps an office",
+    "You're not in office"
+  ],
+  "fills": [
+    "The office is where the city's party keeps it; the tire shop is an example"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A13 (Roosevelt's club over a saloon) and B24 (a volunteer turned away because nobody sent him).",
+    "Santa Barbara Corpus of Spoken American English, SBC032, older men talking across each other."
+  ],
+  "start": "s1",
+  "nodes": [
+    {
+      "id": "s1",
+      "who": "narrator",
+      "text": "Up one flight, over a tire shop, there's a door with the party's name on it. Inside, three people are playing cards at a folding table. A woman at a desk is stuffing envelopes by herself.",
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "who": "sal",
+      "text": "We're closed.",
+      "replies": [
+        {
+          "text": "The door was open.",
+          "next": "s3"
+        },
+        {
+          "text": "I want to help out.",
+          "next": "s4"
+        },
+        {
+          "text": "Is this the party office?",
+          "next": "s3"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "who": "sal",
+      "text": "It sticks. You've got to pull it. If it's about the streetlight, I put the call in.",
+      "replies": [
+        {
+          "text": "It's not about a streetlight. I want to help.",
+          "next": "s4"
+        },
+        {
+          "text": "What's wrong with the streetlight?",
+          "next": "s3b"
+        }
+      ]
+    },
+    {
+      "id": "s3b",
+      "who": "lou",
+      "text": "It's been out since the old Pope.",
+      "next": "s4b"
+    },
+    {
+      "id": "s4",
+      "who": "narrator",
+      "text": "The one who's dealing stops dealing.",
+      "next": "s4b"
+    },
+    {
+      "id": "s4b",
+      "who": "sal",
+      "text": "Who sent you?",
+      "replies": [
+        {
+          "text": "Nobody sent me.",
+          "next": "t1"
+        },
+        {
+          "text": "My neighbor said you could use people.",
+          "next": "t2"
+        },
+        {
+          "text": "I saw the sign from the bus.",
+          "next": "t1"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "sal",
+      "text": "Nobody. Lou, somebody came up here, and nobody sent them.",
+      "next": "t3"
+    },
+    {
+      "id": "t2",
+      "who": "sal",
+      "text": "What neighbor? What's the address? No, what's the number, I'll know it.",
+      "next": "t3"
+    },
+    {
+      "id": "t3",
+      "who": "lou",
+      "text": "What's your last name?",
+      "replies": [
+        {
+          "text": "Marsh.",
+          "next": "t4"
+        },
+        {
+          "text": "Why?",
+          "next": "t5"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "who": "lou",
+      "text": "I knew a Marsh. Eddie Marsh. He had the ice truck. That your grandfather?",
+      "next": "t6"
+    },
+    {
+      "id": "t5",
+      "who": "lou",
+      "text": "Because I probably knew your grandfather. I knew everybody's grandfather.",
+      "next": "t6"
+    },
+    {
+      "id": "t6",
+      "who": "narrator",
+      "text": "The woman at the desk has started pushing an empty chair toward you with her foot.",
+      "replies": [
+        {
+          "text": "He might have been. What was he like?",
+          "next": "u1"
+        },
+        {
+          "text": "No. What can I do?",
+          "next": "u2"
+        },
+        {
+          "text": "(Take the chair.)",
+          "next": "u3"
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "who": "lou",
+      "text": "He owed me money.",
+      "next": "u1b"
+    },
+    {
+      "id": "u1b",
+      "who": "sal",
+      "text": "Deal, Lou.",
+      "next": "u2b"
+    },
+    {
+      "id": "u2",
+      "who": "sal",
+      "text": "You want a job with the city, there's a list. I'll be honest with you, it's a long list.",
+      "replies": [
+        {
+          "text": "I've got a job. I don't want anything.",
+          "next": "u4"
+        },
+        {
+          "text": "What's a person have to do to get asked to help?",
+          "next": "u4"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "who": "sal",
+      "text": "Everybody wants something. It's all right. It saves time if you say it.",
+      "next": "u2b"
+    },
+    {
+      "id": "u2b",
+      "who": "bev",
+      "text": "Sit down. Can you lick an envelope?",
+      "next": "u3"
+    },
+    {
+      "id": "u3",
+      "who": "narrator",
+      "text": "You sit. She hands you a stack without looking up. The four hundred names on the labels are in alphabetical order, and about every tenth one is crossed out in pencil.",
+      "replies": [
+        {
+          "text": "Who are the ones crossed out?",
+          "next": "v1"
+        },
+        {
+          "text": "What's the mailing for?",
+          "next": "v2"
+        },
+        {
+          "text": "Don't they ever help?",
+          "next": "v3"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "who": "bev",
+      "text": "Dead or in Florida. That's two hundred we've lost since the last one, and that's the ones I know about. Don't say it loud. He thinks we've still got them.",
+      "next": "w1"
+    },
+    {
+      "id": "v2",
+      "who": "bev",
+      "text": "It's a picnic. It's always a picnic. We send out four hundred, and forty come, and it's the same forty, and they bring their own chairs.",
+      "next": "w1"
+    },
+    {
+      "id": "v3",
+      "who": "bev",
+      "text": "Sal does the talking. He's good at it. I've seen him talk a man out of a lawsuit on that landing. He just can't do it with an envelope in his hand.",
+      "next": "w1"
+    },
+    {
+      "id": "w1",
+      "who": "sal",
+      "text": "What's she telling you?",
+      "replies": [
+        {
+          "text": "She says you're losing the ward.",
+          "next": "x1"
+        },
+        {
+          "text": "She says you're a good talker.",
+          "next": "x2"
+        },
+        {
+          "text": "She's showing me how to lick an envelope.",
+          "next": "x3"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "narrator",
+      "text": "Nobody says anything. Lou lays his cards down very carefully, with the faces up.",
+      "next": "x1b"
+    },
+    {
+      "id": "x2",
+      "who": "sal",
+      "text": "That's so I'll be nice about something. What is it, Bev?",
+      "next": "y1"
+    },
+    {
+      "id": "x3",
+      "who": "sal",
+      "text": "There's nothing to it. You go left to right.",
+      "next": "y1"
+    },
+    {
+      "id": "x1b",
+      "who": "sal",
+      "text": "Who says?",
+      "next": "x1c"
+    },
+    {
+      "id": "x1c",
+      "who": "bev",
+      "text": "I say. I've got it in pencil. Two hundred and six. You carried the ward by ninety last time, Sal. You go ahead and do that on your fingers.",
+      "next": "x1d"
+    },
+    {
+      "id": "x1d",
+      "who": "sal",
+      "text": "This one's been here fifteen minutes.",
+      "replies": [
+        {
+          "text": "And I'd go knock on doors, if somebody gave me the list.",
+          "next": "z1"
+        },
+        {
+          "text": "I only read the envelopes.",
+          "next": "z2"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "bev",
+      "text": "I need somebody to call these people and find out who's still breathing. I've asked at this table since Christmas.",
+      "next": "y2"
+    },
+    {
+      "id": "y2",
+      "who": "sal",
+      "text": "On the phone? They don't pick up. They think you're selling something.",
+      "replies": [
+        {
+          "text": "Then I'll go knock.",
+          "next": "z1"
+        },
+        {
+          "text": "I'll make the calls.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "z1",
+      "who": "sal",
+      "text": "By yourself? They'll talk your ear off. Mrs. Dombrowski's going to show you her feet.",
+      "replies": [
+        {
+          "text": "That's fine.",
+          "next": "e1"
+        },
+        {
+          "text": "Come with me, then. They know you.",
+          "next": "z3"
+        }
+      ]
+    },
+    {
+      "id": "z2",
+      "who": "sal",
+      "text": "Well, quit reading them.",
+      "next": "e2"
+    },
+    {
+      "id": "z3",
+      "who": "narrator",
+      "text": "Lou starts to laugh. Sal looks at his cards, and then at the stairs.",
+      "next": "z4"
+    },
+    {
+      "id": "z4",
+      "who": "sal",
+      "text": "I've got a bad knee.",
+      "next": "z5"
+    },
+    {
+      "id": "z5",
+      "who": "bev",
+      "text": "It's a good knee when there's a buffet.",
+      "next": "z6"
+    },
+    {
+      "id": "z6",
+      "who": "sal",
+      "text": "All right. Saturday. One street. And I pick the street.",
+      "next": "e3"
+    },
+    {
+      "id": "e1",
+      "who": "bev",
+      "text": "Here. Take the red pencil, it's got an eraser. If they've moved, write down where.",
+      "end": "You do six blocks on Saturday. You see Mrs. Dombrowski's feet. Eleven of the crossed-out ones turn out to be alive.",
+      "records": [
+        "You knocked on doors for the ward and found voters the party had crossed out",
+        "Bev counts on you, and Sal knows your name"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "bev",
+      "text": "Come Tuesday. They're not here Tuesdays. You can hear yourself think.",
+      "end": "You make sixty calls on Tuesday. Nineteen people pick up, and one of them wants to know about the streetlight.",
+      "records": ["You made calls for the ward", "Bev counts on you"]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "On Saturday he's waiting on the corner in a good coat. It takes four hours to do one street, because everybody has him in for coffee. At the fifth house a woman tells him she's voting for the other side now, and why, and he takes his hat off and listens to the whole thing.",
+      "end": "On the way back he says, \"That's Rose. I got her brother his first job.\" He doesn't say anything else for a block.",
+      "records": [
+        "You went door to door with Sal, and he heard for himself that he's losing people",
+        "Sal and Bev count on you"
+      ]
+    }
+  ]
+}
