@@ -23,7 +23,7 @@ import {
   officeActHandlers,
 } from "../../../src/core2/office-day-acts";
 import { coreAPI } from "../../../src/core2/state";
-import { setPriority } from "../../../src/bench/budget";
+import { budgetView, setPriority } from "../../../src/bench/budget";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 // Pinned (Nov 16, trial batch). Before, the seed came at run time from
@@ -73,6 +73,12 @@ it("a mayor sets lines of the budget to send and the act sends exactly those", (
       tried.push(`${where}: the season was not open on ${open}`);
       continue;
     }
+    // The screen knows whose books these are, and names who runs the government.
+    const books = budgetView(core, mayorId).governments.find(
+      (g) => g.id === city.id,
+    )!;
+    expect(books.youAreExecutive, where).toBe(true);
+    expect(books.executive, `${where}: who runs it`).not.toBeNull();
     const lines = budgetsOf(api, city.id)[0]!.spendingMinor;
     const [first, second] = Object.keys(lines).sort();
     expect(second, `${where}: budget lines`).toBeDefined();
