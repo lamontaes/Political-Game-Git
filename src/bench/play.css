@@ -2322,7 +2322,8 @@ body:not(.dev) .dev-only {
 #game.sheet-open #person,
 #game.sheet-open #journal-note,
 #game.sheet-open #news-surface,
-#game.sheet-open #filing-note {
+#game.sheet-open #filing-note,
+#game.sheet-open #office-note {
   visibility: hidden;
 }
 
@@ -2596,7 +2597,8 @@ body:not(.dev) .dev-only {
   margin: 0;
 }
 #game.person-open #news-surface,
-#game.person-open #filing-note {
+#game.person-open #filing-note,
+#game.person-open #office-note {
   visibility: hidden;
 }
 @media (max-width: 700px) {
@@ -2655,7 +2657,8 @@ body:not(.dev) .dev-only {
   display: none;
 }
 #news-surface,
-#filing-note {
+#filing-note,
+#office-note {
   top: var(--gutter);
   right: var(--gutter);
   z-index: 4;
@@ -2668,8 +2671,20 @@ body:not(.dev) .dev-only {
   right: auto;
   left: var(--gutter);
 }
+/* What the office came to hangs under the top middle, clear of the other two. */
+#office-note {
+  right: auto;
+  left: 50%;
+  max-width: 420px;
+  transform: translateX(-50%);
+}
+#office-note-lines {
+  display: grid;
+  gap: 4px;
+}
 #news-surface-open,
-#filing-note-open {
+#filing-note-open,
+#office-note-open {
   display: grid;
   gap: 4px;
   text-align: left;
@@ -3059,7 +3074,8 @@ body:not(.dev) .dev-only {
   text-align: right;
 }
 #game.sheet-open #news-surface,
-#game.sheet-open #filing-note {
+#game.sheet-open #filing-note,
+#game.sheet-open #office-note {
   visibility: hidden;
 }
 

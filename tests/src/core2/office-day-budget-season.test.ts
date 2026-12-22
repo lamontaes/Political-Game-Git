@@ -9,7 +9,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { budgetLinePick, officeView } from "../../../src/bench/office";
+import { setPriority } from "../../../src/bench/budget";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -172,23 +172,16 @@ it("the executive's budget act opens in its season and its changes are what the 
       tried.push(`${where}: no town firm does a line's purchased work`);
       continue;
     }
-    // The player's route: the office screen lists the budget's lines, the
-    // mayor sets the change on one (the pick the bench's screen makes), and
-    // the "Send the budget" act sends exactly that.
-    const offered = officeView(core, mayorId).budget;
+    // The player's route: the mayor sets the change on one line on the Budgets
+    // screen, and the "Send the budget" act sends exactly that.
     expect(
-      offered?.governmentId,
-      `${where}: the office view offers the budget`,
-    ).toBe(city.id);
-    const picked = budgetLinePick(core, mayorId, line, 1_000_000).budget!;
-    expect(
-      picked.lines.filter((l) => l.changeMinor !== 0),
+      setPriority(core, mayorId, city.id, line, 1_000_000)?.changes,
       where,
-    ).toEqual([expect.objectContaining({ line, changeMinor: 1_000_000 })]);
+    ).toEqual({ [line]: 1_000_000 });
     handler(api, mayorId, {} as never);
     expect(
-      officeView(core, mayorId).budget ?? null,
-      `${where}: the screen no longer offers the sent budget`,
+      budgetProposalDue(api, officeHost, mayorId),
+      `${where}: the sent budget is no longer due`,
     ).toBeNull();
     expect(budgetPriorities(api, city.id)?.changes, where).toEqual({
       [line]: 1_000_000,
@@ -653,7 +646,7 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
       continue;
     }
     // The player's route, as in the case above.
-    for (const l of lines) budgetLinePick(core, mayorId, l, 1_000_000);
+    for (const l of lines) setPriority(core, mayorId, city.id, l, 1_000_000);
     officeActHandlers(officeHost)["propose-budget"]!(api, mayorId, {} as never);
     expect(budgetPriorities(api, city.id)?.changes, where).toEqual(
       Object.fromEntries(lines.map((l) => [l, 1_000_000])),

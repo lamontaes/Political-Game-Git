@@ -114,7 +114,7 @@ function worldAtDisaster(playerIsGovernor: boolean) {
         // The governor's desk: orders and posts the player sets aside, as a player who is not
         // answering today would.
         for (const item of ordersView(core))
-          ordersDecide(core, item.entryId, "decline");
+          ordersDecide(core, item.entryId, leaving(item.answers));
         player.resume({ kind: "stop", pauseId: packet.pauseId });
       } else if (packet?.kind === "choice")
         player.resume({ kind: "own-choice", pauseId: packet.pauseId });
@@ -322,7 +322,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       } else if (player.pollingPlace) player.leavePolls();
       else if (packet?.kind === "stop") {
         for (const item of ordersView(core))
-          ordersDecide(core, item.entryId, "decline");
+          ordersDecide(core, item.entryId, leaving(item.answers));
         leaveHoldsToCharacter(core);
         player.resume({ kind: "stop", pauseId: packet.pauseId });
       } else if (packet?.kind === "choice")

@@ -75,7 +75,7 @@ export function actValue(act, words) {
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length)
-    return { seat: [], stops: [], budget: [], deals: [] };
+    return { seat: [], stops: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
   const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
@@ -280,38 +280,6 @@ export async function officeParts(ctx) {
         ]
       : []),
   ];
-  // The budget you may send now: the change to each line, in steps of its amount.
-  const budget = v.budget
-    ? [
-        stripSection(
-          1,
-          ctx.controls.budgetEditor.title,
-          paged(
-            v.budget.lines.map((row) =>
-              labeled(
-                `${row.name} ${ctx.roundedMoney(row.amountMinor)}`,
-                select({
-                  options: [-20, -10, 0, 10, 20].map((pct) => {
-                    const minor = Math.round((row.amountMinor * pct) / 100);
-                    return {
-                      value: minor,
-                      label: ctx.controls.budgetEditor[String(pct)],
-                      selected: row.changeMinor === minor,
-                    };
-                  }),
-                  onChange: async (changeMinor) => {
-                    await ctx.post(
-                      `/api/office/budget-line?${new URLSearchParams({ line: row.line, changeMinor })}`,
-                    );
-                  },
-                }),
-              ),
-            ),
-            { rows: 5, columns: 2, rowHeight: 56, className: "office-paged" },
-          ),
-        ),
-      ]
-    : [];
   // The deal to offer each colleague who votes on a bill of yours when you talk to them.
   const deals = (v.deals ?? []).map((bill) =>
     stripSection(
@@ -339,5 +307,5 @@ export async function officeParts(ctx) {
       ),
     ),
   );
-  return { seat, stops, budget, deals };
+  return { seat, stops, deals };
 }

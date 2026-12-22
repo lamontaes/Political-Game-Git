@@ -264,6 +264,16 @@ export class BenchPlayer {
       date: addDays(makeIsoDate(this.core.date), 1),
       minuteOfDay: 0,
     };
+    // The first advance of a life takes its clock up before anything is lived, so the duties of
+    // that first day stop the player like any other day's.
+    if (!this.clockBound) {
+      this.packet = advancePlayerV1(this.core, {
+        controlledPersonId: this.personId!,
+        through: at,
+      });
+      this.clockBound = true;
+      holdDuties(coreAPI(this.core));
+    }
     // A calendar jump lives like a skip: only what needs the player stops it.
     this.director.setMode(mode === "calendar" ? "skipping" : "live");
     const earliest = earliestPlayerStopV1(this.core, {

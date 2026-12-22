@@ -97,7 +97,7 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 
-import { prose, heading, labeled, smallText } from "./ui/text.mjs";
+import { prose, heading, smallText } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -985,12 +985,38 @@ async function renderFilingNote() {
   };
   showToast($("filing-note"));
 }
+/**
+ * What the player's office came to since they last looked, a line each: a toast that opens Your
+ * office. What stood on the record when this life was opened is not news.
+ */
+const toldOffice = { person: null, since: null, seen: new Set() };
+async function renderOfficeNote() {
+  const first = toldOffice.person !== me.id;
+  const since = first ? today() : toldOffice.since;
+  const rows = await api(`/api/office/told?${new URLSearchParams({ since })}`);
+  if (first) Object.assign(toldOffice, { person: me.id, seen: new Set() });
+  const fresh = rows.filter((row) => !toldOffice.seen.has(row.key));
+  for (const row of rows) toldOffice.seen.add(row.key);
+  toldOffice.since = today();
+  if (first || !fresh.length) return;
+  $("office-note-label").textContent = controls.officeTold.label;
+  $("office-note-lines").replaceChildren(
+    ...fresh.map((row) => prose(row.line)),
+  );
+  $("office-note-open").onclick = () => {
+    hideToast($("office-note"));
+    void openSheet("office");
+  };
+  $("office-note-close").onclick = () => hideToast($("office-note"));
+  showToast($("office-note"));
+}
 async function refresh(scene = {}) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
     renderJournalNote(),
     renderFilingNote(),
+    renderOfficeNote(),
     markNews(false),
   ]);
   // When your character dies, carry on as someone connected to them.
@@ -1016,6 +1042,23 @@ async function refresh(scene = {}) {
   if (await landOnFilingMorning()) return;
   if (openTab) await openSheet(openTab);
 }
+
+/** The stops for a duty of the office that waits on the player's answer (/api/orders). */
+const ORDER_STOPS = new Set([
+  "office-day.duty",
+  "office-day.executive-order",
+  "office-day.state-of-the-state",
+  "office-day.own-hearing",
+  "office-day.committee",
+  "office-day.caucus",
+  "office-day.district-office",
+  "office-day.clemency",
+  "office-day.legislative-leaders",
+  "office-day.appointment",
+  "office-day.budget-proposal",
+  "office-day-federal.budget-request",
+  "office-day-federal.joint-address",
+]);
 
 async function act(path) {
   if (busy) return;
@@ -1060,19 +1103,7 @@ async function act(path) {
     if (office) {
       if (office.reasonKey === "office-day.meeting") await inMeeting();
       else if (office.reasonKey === "office-day.desk") await atDesk();
-      else if (
-        office.reasonKey === "office-day.executive-order" ||
-        office.reasonKey === "office-day.state-of-the-state" ||
-        office.reasonKey === "office-day.own-hearing" ||
-        office.reasonKey === "office-day.appointment" ||
-        office.reasonKey === "office-day.budget-proposal"
-      )
-        await atOrders();
-      else if (
-        office.reasonKey === "office-day-federal.budget-request" ||
-        office.reasonKey === "office-day-federal.joint-address"
-      )
-        await atOrders();
+      else if (ORDER_STOPS.has(office.reasonKey)) await atOrders();
       else if (office.reasonKey === "office-day-federal.nomination")
         await atNominations();
       else if (
@@ -1437,32 +1468,87 @@ function atNominations() {
     api("/api/nominations").then(draw);
   });
 }
+/** The Budgets screen on one government's books, until the player closes it. */
+async function budgetsUntilClosed(governmentId) {
+  budgetGovernment = governmentId;
+  budgetLine = undefined;
+  await openSheet("budgets");
+  await new Promise((resolve) => {
+    const watch = new MutationObserver(() => {
+      if (!$("sheet").hidden) return;
+      watch.disconnect();
+      resolve();
+    });
+    watch.observe($("sheet"), {
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+  });
+}
+/**
+ * The duties waiting on the player, each with the buttons the server names for it. A budget opens
+ * on the Budgets screen first, where its lines are set; closing that brings the answer.
+ */
 function atOrders() {
   return new Promise((resolve) => {
-    const words = controls.orders ?? {};
+    const words = controls.orders;
+    const opened = new Set();
+    const toBooks = async (governmentId) => {
+      show("desk", false);
+      await budgetsUntilClosed(governmentId);
+      draw(await api("/api/orders"));
+    };
     const draw = (orders) => {
       if (!orders.length) return finish();
+      const books = orders.find(
+        (item) => item.governmentId && !opened.has(item.entryId),
+      );
+      if (books) {
+        opened.add(books.entryId);
+        return void toBooks(books.governmentId);
+      }
+      show("desk", true);
       $("desk-items").replaceChildren(
         ...orders.map((item) => {
           // An open cabinet post: the people it could go to, best first; left alone, the first stands.
           let nominee = "";
-          const picker =
-            item.kind === "post"
+          const answer = async (how) => {
+            try {
+              const next = await post(
+                `/api/orders?${new URLSearchParams({
+                  entryId: item.entryId,
+                  how,
+                  ...(nominee ? { nomineeId: nominee } : {}),
+                })}`,
+              );
+              if (Array.isArray(next)) return draw(next);
+              // Naming someone to a post asks them: the sit-down plays, then the desk
+              // goes on with what is still waiting (brief J).
+              if (next.packet) renderPacket(next.packet);
+              show("desk", false);
+              if (next.story) await showStory(next.story);
+              draw(await api("/api/orders"));
+            } catch {
+              // The entry is no longer waiting (the day moved, or another stop cleared it): the
+              // desk redraws from what is waiting now, never a stale plate with a dead button.
+              draw(await api("/api/orders"));
+            }
+          };
+          const press = (label, onClick) => {
+            const b = makeButton({ className: "action", textContent: label });
+            b.addEventListener("click", onClick);
+            return b;
+          };
+          return plate(
+            item.name ?? item.title,
+            ...(item.candidates
               ? [
                   select({
                     options: [
-                      { value: "", label: words["post-own"] ?? "" },
+                      { value: "", label: words.ownPick },
                       ...item.candidates.map((c) => ({
                         value: c.id,
-                        label: (c.work && c.place
-                          ? words.row
-                          : c.place
-                            ? words.rowPlace
-                            : "{name}"
-                        )
-                          .replace("{name}", c.name)
-                          .replace("{work}", c.work ?? "")
-                          .replace("{place}", c.place ?? ""),
+                        label: c.name,
                       })),
                     ],
                     onChange: (value) => {
@@ -1470,95 +1556,14 @@ function atOrders() {
                     },
                   }),
                 ]
-              : [];
-          // The state budget: the change to each line, in steps of its amount, as the office panel's editor sets it.
-          const lines =
-            item.kind === "budget"
-              ? item.lines.map((row) =>
-                  labeled(
-                    `${row.name} ${roundedMoney(row.amountMinor)}`,
-                    select({
-                      options: [-20, -10, 0, 10, 20].map((pct) => {
-                        const minor = Math.round((row.amountMinor * pct) / 100);
-                        return {
-                          value: minor,
-                          label: controls.budgetEditor[String(pct)],
-                          selected: row.changeMinor === minor,
-                        };
-                      }),
-                      onChange: async (changeMinor) => {
-                        await post(
-                          `/api/office/budget-line?${new URLSearchParams({ line: row.line, changeMinor })}`,
-                        );
-                      },
-                    }),
-                  ),
-                )
-              : [];
-          const kindWords = (how) =>
-            item.kind === "request" || item.kind === "joint"
-              ? words[`${item.kind}-${how}`]
-              : item.kind === "hearing"
-                ? words[`hearing-${how}`]
-                : item.kind === "address"
-                  ? words[`address-${how}`]
-                  : item.kind === "post"
-                    ? words[`post-${how}`]
-                    : item.kind === "budget"
-                      ? words[`budget-${how}`]
-                      : how === "issue" && item.revoke
-                        ? words.revoke
-                        : words[how];
-          return plate(
-            item.kind === "request" || item.kind === "joint"
-              ? words[item.kind]
-              : item.kind === "hearing"
-                ? words.hearing
-                : item.kind === "address"
-                  ? words.address
-                  : item.kind === "budget"
-                    ? words.budget
-                    : (item.name ?? ""),
-            ...picker,
-            ...lines,
+              : []),
             buttonRow(
-              ...(item.kind === "address"
-                ? ["issue"]
-                : ["issue", "decline"]
-              ).map((how) => {
-                const b = makeButton({
-                  className: "action",
-                  textContent: kindWords(how),
-                });
-                b.addEventListener("click", async () => {
-                  try {
-                    const answer = await post(
-                      `/api/orders?${new URLSearchParams({
-                        entryId: item.entryId,
-                        how,
-                        ...(item.kind === "post" && nominee
-                          ? { nomineeId: nominee }
-                          : {}),
-                      })}`,
-                    );
-                    if (Array.isArray(answer)) draw(answer);
-                    else {
-                      // Naming someone to a post asks them: the sit-down plays, then the desk
-                      // goes on with what is still waiting (brief J).
-                      if (answer.packet) renderPacket(answer.packet);
-                      show("desk", false);
-                      if (answer.story) await showStory(answer.story);
-                      show("desk", true);
-                      draw(await api("/api/orders"));
-                    }
-                  } catch {
-                    // The entry is no longer waiting (the day moved, or another stop cleared it): the
-                    // desk redraws from what is waiting now, never a stale plate with a dead button.
-                    draw(await api("/api/orders"));
-                  }
-                });
-                return b;
-              }),
+              ...item.answers.map(({ how, label }) =>
+                press(label, () => answer(how)),
+              ),
+              ...(item.governmentId
+                ? [press(words.openBudget, () => toBooks(item.governmentId))]
+                : []),
             ),
           );
         }),
@@ -1568,7 +1573,6 @@ function atOrders() {
       show("desk", false);
       resolve();
     };
-    show("desk", true);
     api("/api/orders").then(draw);
   });
 }
@@ -3529,8 +3533,9 @@ const sheets = {
             title: name,
             label: `${name} ${record.name ?? record.line}`,
             onClick: async () => {
+              // A step is a tenth of the line, so it is felt in a village's books and a state's.
               await post(
-                `/api/budget/priority?${new URLSearchParams({ governmentId: gov.id, line: record.line, change: String((gov.priorities?.changes?.[record.line] ?? 0) + sign * 10_000_000) })}`,
+                `/api/budget/priority?${new URLSearchParams({ governmentId: gov.id, line: record.line, change: String((gov.priorities?.changes?.[record.line] ?? 0) + sign * Math.round(record.minor / 10)) })}`,
               );
               await openSheet("budgets");
             },
@@ -3580,6 +3585,11 @@ const sheets = {
               );
       return [typedRow(words.sinceLastYear, how)];
     };
+    // What the executive has set to add to or cut from the line, as a signed amount.
+    const changeWords = (minor) =>
+      minor === 0
+        ? words.unchanged
+        : `${minor > 0 ? "+" : "−"}${roundedMoney(Math.abs(minor))}`;
     // Last year is a row of its own with the figure on the same line, never a note under.
     const lastYear = (minor) =>
       minor === undefined
@@ -3649,6 +3659,16 @@ const sheets = {
                     ...sinceLast(opened),
                     ...(opened.askedMinor !== undefined
                       ? [typedRow(words.asked, roundedMoney(opened.askedMinor))]
+                      : []),
+                    ...(gov.youAreExecutive
+                      ? [
+                          typedRow(
+                            words.myChange,
+                            changeWords(
+                              gov.priorities?.changes?.[opened.line] ?? 0,
+                            ),
+                          ),
+                        ]
                       : []),
                     ...(stepButtons.length ? [buttonRow(...stepButtons)] : []),
                   ),

@@ -290,11 +290,13 @@ export function setPriority(
   const gov = view.governments.find((row) => row.id === governmentId);
   if (!gov?.youAreExecutive)
     throw new Error("Only the executive sets budget priorities.");
+  if (!gov.budgets[0]?.spending.some((row) => row.line === line))
+    throw new Error("That line is not in this budget.");
   const api = coreAPI(core);
-  const changes = {
-    ...(budgetPriorities(api, governmentId)?.changes ?? {}),
-    [line]: changeMinor,
-  };
+  const { [line]: _was, ...others } =
+    budgetPriorities(api, governmentId)?.changes ?? {};
+  // A line set back to nothing is one the executive leaves alone.
+  const changes = changeMinor ? { ...others, [line]: changeMinor } : others;
   setBudgetPriorities(api, { governmentId, setBy: personId, changes });
   return budgetPriorities(api, governmentId);
 }

@@ -82,7 +82,7 @@ describe(`a scheduled dev bill holds the player for a floor vote (seed ${seed})`
         // A committee chair's hearing day holds the clock until they hold it or let the day pass.
         for (const order of ordersView(world.core))
           if (order.kind === "hearing")
-            ordersDecide(world.core, order.entryId, "decline");
+            ordersDecide(world.core, order.entryId, leaving(order.answers));
         const packet = player.packet;
         if (packet?.kind === "stop") {
           for (const key of heldFederal(api)) releaseFederal(api, key);

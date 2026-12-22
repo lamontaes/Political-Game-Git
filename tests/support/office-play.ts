@@ -93,12 +93,16 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
 }
 
 /** Everything holding the player's clock, left to the character. */
+/** The answer that leaves a duty: let it pass where that is offered, else set it aside. */
+export const leaving = (answers: readonly { readonly how: string }[]) =>
+  answers.some((row) => row.how === "pass") ? "pass" : "decline";
+
 export function leaveAll({ core, personId }: OfficePlay): void {
   leaveHoldsToCharacter(core, personId);
   for (const post of nominationsView(core))
     nominationDecide(core, post.post, undefined, !post.candidates.length);
   for (const item of ordersView(core))
-    ordersDecide(core, item.entryId, "decline");
+    ordersDecide(core, item.entryId, leaving(item.answers));
   for (const bill of floorView(core)) floorDecide(core, bill.billId, "own");
 }
 
