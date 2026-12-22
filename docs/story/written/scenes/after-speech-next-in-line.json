@@ -182,7 +182,7 @@
     {
       "id": "d1",
       "who": "narrator",
-      "text": "\"Sixty-four,\" says the woman at the window. An old man gets up, and it takes him a while. The clock over her head says twelve twenty.",
+      "text": "\"Sixty-four,\" says the woman at the window. An old man gets up, and it takes him a while. He looks at the clock over her head, and then at his ticket.",
       "next": "d2"
     },
     {
@@ -227,7 +227,7 @@
       "id": "e1",
       "who": "andre",
       "text": "For real? You'll be here till three.",
-      "end": "You're there till ten after two. He was at the window four minutes. On his way out he shrugged at you with the whole folder.",
+      "end": "You're there another hour and a half. He was at the window four minutes. On his way out he shrugged at you with the whole folder.",
       "records": ["You gave Andre Baptiste your place in line"]
     },
     {
@@ -248,7 +248,7 @@
       "id": "e4",
       "who": "andre",
       "text": "You don't even know me.",
-      "end": "They call eighty-one at ten to two. You call him, and he picks up on the first ring, and you hold the phone up to the glass.",
+      "end": "They get to eighty-one, finally. You call him, and he picks up on the first ring, and you hold the phone up to the glass.",
       "records": ["You saved Andre Baptiste's place in line"]
     },
     {
