@@ -3,11 +3,12 @@
  * The record of who watched the address, the first talk and the people in the
  * corner all read it, so someone at work is in none of them.
  */
+import { P } from "../core2/parameters";
 import type { CoreState, PersonId } from "../core2/types";
 import { addressAiring } from "./address-airing";
 import { isOnShift, workSpansOf } from "./shift";
 
-const MINUTES_PER_DAY = 24 * 60;
+const MINUTES_PER_DAY = P.hoursPerDay * P.minutesPerHour;
 
 const arrivals = new WeakMap<CoreState, Map<string, number>>();
 
@@ -45,7 +46,7 @@ export function openingArrivalMinute(
         )
         .map((span) => span.endMinute),
     );
-  const minute = Math.min(Math.max(airs, ...ends), MINUTES_PER_DAY - 1);
+  const minute = Math.min(Math.max(airs, ...ends), MINUTES_PER_DAY - P.one);
   if (!arrivals.has(core)) arrivals.set(core, new Map());
   arrivals.get(core)!.set(key, minute);
   return minute;
