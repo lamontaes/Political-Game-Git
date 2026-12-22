@@ -143,6 +143,16 @@ export interface CircumstanceLibrary {
 
 export const CIRCUMSTANCES = rowsJson as unknown as CircumstanceLibrary;
 
+const SHARED_BY_TYPE: ReadonlyMap<string, string> = new Map(
+  CIRCUMSTANCES.rows.flatMap((row) =>
+    row.spacedAs ? [[row.typeKey, row.spacedAs] as const] : [],
+  ),
+);
+
+/** What a scene of this type counts as in a season: the spacing its circumstances share (every door), else the type itself. */
+export const seasonShareOf = (typeKey: string): string =>
+  SHARED_BY_TYPE.get(typeKey) ?? typeKey;
+
 /** The label a circumstance moment carries, which the situation type's cause matches. */
 export const circumstanceLabel = (rowId: string) => `circumstance:${rowId}`;
 
