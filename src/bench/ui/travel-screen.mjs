@@ -7,6 +7,9 @@ import { makeButton } from "./button.mjs";
 import { picture } from "./picture.mjs";
 import { stripSection } from "./strips.mjs";
 
+/** More tiles than this need the wide panel and shorter tiles to show without scrolling. */
+const MANY = 20;
+
 /** The groups, each with its heading and its tiles. */
 function grouped(entries) {
   const groups = [];
@@ -120,12 +123,28 @@ export function travelScreen({ entries, labels, selectedTitle }) {
   };
   const draw = () => {
     tiles.replaceChildren(
-      ...groups.flatMap((block) => [
-        ...(block.title
-          ? [el("h3", { className: "travel-group", textContent: block.title })]
-          : []),
-        el("div", { className: "travel-grid" }, ...block.entries.map(drawTile)),
-      ]),
+      ...groups.map((block) =>
+        el(
+          "section",
+          {
+            className:
+              block.entries.length === 1 ? "travel-block one" : "travel-block",
+          },
+          ...(block.title
+            ? [
+                el("h3", {
+                  className: "travel-group",
+                  textContent: block.title,
+                }),
+              ]
+            : []),
+          el(
+            "div",
+            { className: "travel-grid" },
+            ...block.entries.map(drawTile),
+          ),
+        ),
+      ),
     );
     drawDetail();
   };
@@ -133,7 +152,10 @@ export function travelScreen({ entries, labels, selectedTitle }) {
   return [
     el(
       "div",
-      { className: "travel-screen" },
+      {
+        className:
+          entries.length > MANY ? "travel-screen many" : "travel-screen",
+      },
       el("div", { className: "travel-left" }, tiles),
       detail,
     ),

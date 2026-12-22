@@ -7,7 +7,7 @@
  */
 import { advanceToFilingOpen } from "../../support/gov-test-clock";
 import { createHash } from "node:crypto";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
@@ -56,6 +56,15 @@ const runSeed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`campaign-mail:${Date.now()}`).digest("hex");
 
+/**
+ * Each test's own limit. Alone on a four-core machine the file's two tests take
+ * 16 to 22 s together (Thomasville, Georgia; Satsop, Washington;
+ * Bellair-Meadowbrook Terrace, Florida). With four files sharing GitHub's
+ * machine the first took 34.7 s, past the default 30 s. Twice that leaves room
+ * for a bigger town.
+ */
+vi.setConfig({ testTimeout: 70_000 });
+
 interface CampaignPayment {
   readonly kind: string;
   readonly id: string;
@@ -81,6 +90,9 @@ function campaignPayments<T>(act: () => T): [T, CampaignPayment[]] {
 
 function world() {
   const place = drawPlace(runSeed, "campaign-mail");
+  const where = `${place.name}, ${place.state} (${place.key}), run seed ${runSeed}, place seed ${place.seed}`;
+  // Said before the town is built, so a run cut off by its limit names it.
+  process.stdout.write(`campaign mail: ${where}\n`);
   const core = createLifeCore(
     buildPopulation({
       seed: place.seed,
@@ -106,7 +118,6 @@ function world() {
       .table("town")
       .get("town") as unknown as { townPlaceId: string }
   ).townPlaceId;
-  const where = `${place.name}, ${place.state} (${place.key}), run seed ${runSeed}, place seed ${place.seed}`;
   // A resident old enough to file, with the most cash: they can fund mail.
   const residents = townResidentsByCash(core, coreAPI(core)).filter(
     (p) =>

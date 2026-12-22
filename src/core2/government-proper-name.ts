@@ -94,6 +94,18 @@ export function governmentProperName(
   return kind ? `${kind} ${recorded}` : recorded;
 }
 
+/**
+ * A local government's name from its id alone: a listed unit's from its listing
+ * ("Township of Upper Darby"), a place's or a county's from its place record
+ * ("Smiths Station", "DeKalb County"). Null for any other id.
+ */
+export function localGovernmentName(governmentId: string): string | null {
+  const unit = governmentUnit(governmentId);
+  return unit
+    ? governmentProperName(unit.name, unit.id)
+    : recordedName(governmentId);
+}
+
 /** True when the place record holds no name that matches the listing, so the name is the listing's own words. */
 export function governmentWithoutProperName(
   listed: string,
