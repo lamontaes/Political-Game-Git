@@ -2100,7 +2100,7 @@
     },
     {
       "old": "src/bench/verify.mjs",
-      "now": "scripts/bench/verify.mjs",
+      "now": "nothing stands in its place: deleted Dec 21, nothing ran it",
       "when": "2026-11-27",
       "why": "Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move."
     },
@@ -5559,6 +5559,132 @@
       "now": "AGENTS.md",
       "when": "2026-12-21",
       "why": "It told the paused Dec 1 crew to follow it over the guide. No session works that way now."
+    },
+    {
+      "old": "scripts/bench/verify.mjs",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/unpriced.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/vacancy.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/one.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/law-pass.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/ui-base-period.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/full-people.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/filing-residency.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/campaign-events-played.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/dev-tests/town-jobs-mix.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/world-proofs/jobs-fill-weeks.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/play-walks/jobs.mjs",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/play-walks/address.mjs",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/words/appointment-walk.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/words/mayor-walk.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/words/member-walk.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/trace/one-term-writer-proof.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/cleanup/install-pr-proof-policy.mjs",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/cleanup/retire-proof-shots.mjs",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/cleanup/retire-root-calendar-proof.mjs",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
+    },
+    {
+      "old": "scripts/guards/write-no-steering-baseline.ts",
+      "now": "nothing stands in its place: no job, command or skill ran it",
+      "when": "2026-12-21",
+      "why": "Checks nothing runs: it only printed, or was a one-off already spent."
     }
   ]
 }
