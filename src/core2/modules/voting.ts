@@ -51,6 +51,7 @@ import {
   liftHeldPledges,
   partyStrength,
   engagementOf,
+  groupEngagement,
   type CountedAppeal,
   countedEndorsed,
   type CountedFieldEntry,
@@ -2053,13 +2054,19 @@ export function incumbentLeanOf(
   );
 }
 
-/** A named person's scheduled weekly work, from their commitments. */
+/**
+ * A named person's scheduled weekly work, from their commitments still
+ * running: a job that has ended takes none of their week, as for a counted
+ * resident (`countedResidents`).
+ */
 export function weeklyWorkOf(state: CoreState, personId: string): number {
-  return [...(state.work.commitmentsByPerson.get(personId) ?? [])].reduce(
-    (sum, id) =>
-      sum + (state.work.commitments.get(id)?.expectedWeeklyMinutes ?? 0),
-    0,
-  );
+  let minutes = 0;
+  for (const id of state.work.commitmentsByPerson.get(personId) ?? []) {
+    const row = state.work.commitments.get(id);
+    if (row && (row.endsAt === undefined || row.endsAt > state.date))
+      minutes += row.expectedWeeklyMinutes;
+  }
+  return minutes;
 }
 
 /** One voter on the roll the election laws are applied to: a named person, or a counted group. */
@@ -2255,6 +2262,11 @@ export function turnoutReasons(
    * registration are left out of their cost.
    */
   registrationIsRecord = false,
+  /**
+   * Whether the voter stands for people elsewhere (`electorateSample`): their
+   * interest is then their group's, never their own.
+   */
+  standsForOthers = false,
 ): {
   readonly duty: number;
   readonly cost: number;
@@ -2262,7 +2274,10 @@ export function turnoutReasons(
   readonly trait: number;
   readonly lean: number;
 } {
-  const engagement = engagementOf(api.state as CoreState, voter);
+  const engagement = (standsForOthers ? groupEngagement : engagementOf)(
+    api.state as CoreState,
+    voter,
+  );
   const lean = decisionLean(
     api.state,
     voter,
@@ -4979,9 +4994,19 @@ export function electorateSample(
     ...townAdults(api),
   ];
   const lean0 = townLean(api);
+  // A counted household's outside workers are a number, not a name.
+  if (voters.some((v) => v.weeklyMinutes === 0))
+    api.stopgap("SG-GOV-counted-commuter-has-no-hours");
   const rows = voters
     .map((voter) => {
-      const t = turnoutReasons(api, voter, voter.weeklyMinutes, extraCost);
+      const t = turnoutReasons(
+        api,
+        voter,
+        voter.weeklyMinutes,
+        extraCost,
+        false,
+        true,
+      );
       return {
         id: voter.id,
         lean: personLean(api.state.people, voter, lean0),

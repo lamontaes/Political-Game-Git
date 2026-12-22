@@ -25,6 +25,7 @@ import {
   type CandidateReasons,
   type RaceConditions,
 } from "./electorate-inputs";
+import { stopgap } from "./stopgaps";
 import { interestOf, turnoutRule } from "./turnout";
 import type { ElectoratePlace } from "./electorate-places";
 import { placeStateKey } from "./place-map";
@@ -167,16 +168,19 @@ export function registerElectorate(core: CoreState): void {
   // education and faith) spread by their personality.
   if (!core.modules.has(VIEWS_MODULE_ID)) return;
   const api = coreAPI(core);
-  const counted = new Map<string, CountedVoter>();
   registerViewLeans(core.people, (person) => {
     if (core.people.has(person.id)) return viewOf(api, person.id)?.lean ?? 0;
-    if (!counted.size)
-      for (const row of countedResidents(core)) counted.set(row.id, row);
-    const row = counted.get(person.id);
-    if (!row) return 0;
     // One formula for both tiers: the lean the views engine gives the record
     // (the one it keeps when they are filled in), not a survey-cell stand-in.
-    return countedLean(api, row);
+    // It is read from the record in hand, so someone who moved in since the
+    // world opened, or a stranger weighed for a post, has theirs too.
+    const record = person as Partial<CountedVoter>;
+    if (!record.birthDate || !record.placeId || !record.householdId) {
+      // Someone drawn for a state cabinet: an id and traits, no birth or home.
+      stopgap("SG-GOV-drawn-nominee-has-no-lean");
+      return 0;
+    }
+    return countedLean(api, record as CountedVoter);
   });
 }
 
@@ -248,6 +252,20 @@ export function engagementOf(
   if (!core.modules.has(VIEWS_MODULE_ID)) return null;
   if (core.people.has(voter.id))
     return viewOf(coreAPI(core), voter.id)?.engagement ?? null;
+  return groupEngagement(core, voter);
+}
+
+/**
+ * How closely people of a voter's age and place follow politics: what a
+ * counted resident is read at, and what a met one is read at where they
+ * stand for people elsewhere, so meeting someone never changes how a
+ * district away from town is counted.
+ */
+export function groupEngagement(
+  core: CoreState,
+  voter: { readonly birthDate?: string; readonly placeId?: string },
+): number | null {
+  if (!core.modules.has(VIEWS_MODULE_ID)) return null;
   if (!voter.birthDate || !voter.placeId) return null;
   const cell = surveyCell(
     voter.placeId,
