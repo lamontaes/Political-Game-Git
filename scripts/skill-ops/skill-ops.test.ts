@@ -9,45 +9,6 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SKILL_ROOT = join(REPO_ROOT, ".agents", "skills");
 const CLAUDE_SKILL_ROOT = join(REPO_ROOT, ".claude", "skills");
 
-interface SkillContract {
-  readonly name: string;
-  readonly trigger: RegExp;
-  readonly nontrigger: RegExp;
-  readonly links: readonly string[];
-  /** The heading under which the skill states where it stops. */
-  readonly boundary?: RegExp;
-}
-
-/**
- * Skills whose descriptions must keep a discriminating trigger and nontrigger,
- * and whose directory holds only SKILL.md (they reuse repository tooling
- * instead of shipping their own).
- */
-const contracts: readonly SkillContract[] = [
-  {
-    name: "civic-reports",
-    trigger:
-      /report, write-up or document meant for the owner: playtest and life reports/i,
-    nontrigger: /not for player-visible game text, which is civic-prose/i,
-    links: [
-      "scripts/report-check/cli.mjs",
-      "scripts/report-check/hook.mjs",
-      ".claude/agents/civic-report-reviewer.md",
-      "docs/writing/the-next-generation-rewrite.md",
-    ],
-  },
-  {
-    name: "asset-scene-admission",
-    trigger:
-      /environment intake, scene geometry, asset-bank disposition, or release review/i,
-    nontrigger: /do not use to approve pixels without review/i,
-    links: [
-      "art/people-engine/v4/README.md",
-      "art/people-rooms/mannequin-plates/README.md",
-    ],
-  },
-];
-
 function skillText(name: string): string {
   return readFileSync(join(SKILL_ROOT, name, "SKILL.md"), "utf8");
 }
@@ -93,24 +54,52 @@ function frontmatter(text: string): { name: string; description: string } {
   };
 }
 
+/** About 3.6 characters a token in these files. */
+const tokens = (text: string): number => Math.round(text.length / 3.6);
+const instructions = (path: string): string =>
+  readFileSync(join(REPO_ROOT, path), "utf8");
+
+/** Every repository path and npm script a page names in code marks must exist. */
+function namesOnlyWhatExists(file: string, text: string): void {
+  const { scripts } = JSON.parse(instructions("package.json")) as {
+    scripts: Record<string, string>;
+  };
+  const paths = text.matchAll(
+    /(?<![\w/])((?:\.agents|\.claude|art|data|desktop|docs|scripts|src|tests)\/[\w./-]+|(?<=`)(?!SKILL)[A-Z]+\.md(?=`))/g,
+  );
+  for (const [, path] of paths)
+    expect(existsSync(join(REPO_ROOT, path)), `${file}: ${path}`).toBe(true);
+  for (const [, name] of text.matchAll(/npm run (?:-s )?([a-z][\w:-]*)/g))
+    expect(scripts[name], `${file}: npm run ${name}`).toBeDefined();
+}
+
 describe("SKILL-OPS repository skills", () => {
   const names = skillNames(SKILL_ROOT);
 
-  it("ships skills, each with valid frontmatter, a bounded description and a short body", () => {
+  it("ships a handful of skills, each one job, short, and clear about when to open it", () => {
     expect(names.length).toBeGreaterThan(0);
+    // A seventh or eighth is a choice; past that they are piling up again.
+    expect(names.length).toBeLessThanOrEqual(8);
     for (const name of names) {
       const text = skillText(name);
       const metadata = frontmatter(text);
       expect(metadata.name, name).toBe(name);
       expect(metadata.name, name).toMatch(/^[a-z0-9-]{1,64}$/);
       expect(metadata.description.length, name).toBeGreaterThan(40);
-      expect(metadata.description.length, name).toBeLessThanOrEqual(1024);
+      expect(metadata.description.length, name).toBeLessThanOrEqual(450);
       expect(metadata.description, name).not.toMatch(/<[a-z]/i);
+      // When to open it, and when not to.
+      expect(metadata.description, name).toMatch(/\b(?:Use|For) /);
       expect(text.split("\n").length, name).toBeLessThan(500);
+      expect(tokens(text), name).toBeLessThan(5_000);
     }
   });
 
-  it("mirrors every skill file byte for byte in the Claude root", () => {
+  it("names only files and commands that exist", () => {
+    for (const name of names) namesOnlyWhatExists(name, skillText(name));
+  });
+
+  it("keeps Claude's copy equal: run node scripts/skill-ops/copy-skills.mjs", () => {
     expect(skillNames(CLAUDE_SKILL_ROOT)).toEqual(names);
     for (const name of names) {
       const source = join(SKILL_ROOT, name);
@@ -123,29 +112,6 @@ describe("SKILL-OPS repository skills", () => {
       }
     }
   });
-
-  for (const contract of contracts) {
-    it(`${contract.name} exposes a discriminating trigger and nontrigger`, () => {
-      const metadata = frontmatter(skillText(contract.name));
-      expect(metadata.name).toBe(contract.name);
-      expect(metadata.description).toMatch(contract.trigger);
-      expect(metadata.description).toMatch(contract.nontrigger);
-      expect(metadata.description.length).toBeLessThan(520);
-    });
-
-    it(`${contract.name} links only existing repository interfaces`, () => {
-      for (const link of contract.links) {
-        expect(existsSync(join(REPO_ROOT, link)), link).toBe(true);
-      }
-      expect(skillText(contract.name)).toMatch(
-        contract.boundary ?? /## Stop condition/,
-      );
-      expect(
-        readdirSync(join(SKILL_ROOT, contract.name)).sort(),
-        "entrypoint reuses implementation instead of adding a validator",
-      ).toEqual(["SKILL.md"]);
-    });
-  }
 });
 
 describe("EFFICIENCY18 cursor routing and cadence", () => {
@@ -186,22 +152,12 @@ describe("SKILL-OPS1 project delegation profile", () => {
     expect(relative(REPO_ROOT, configPath)).toBe(".codex/config.toml");
   });
 
-  it("keeps the helper rules in the root and the reference", () => {
-    const reference = readFileSync(
-      join(REPO_ROOT, ".agents", "rules", "repository-reference.md"),
-      "utf8",
-    ).replace(/\s+/g, " ");
+  it("keeps the helper rule in the root", () => {
     expect(compactRoot).toContain(
       "Give a helper one bounded job and read its work before you rely on it.",
     );
-    expect(reference).toContain("caps open helper threads at two per parent");
   });
 });
-
-/** About 3.6 characters a token in these files. */
-const tokens = (text: string): number => Math.round(text.length / 3.6);
-const instructions = (path: string): string =>
-  readFileSync(join(REPO_ROOT, path), "utf8");
 
 describe("what a session reads before its first edit", () => {
   // AGENTS.md loads by itself and names the rulings page; the pool page is
@@ -232,98 +188,20 @@ describe("what a session reads before its first edit", () => {
   });
 
   it("names only files and commands that exist", () => {
-    const { scripts } = JSON.parse(instructions("package.json")) as {
-      scripts: Record<string, string>;
-    };
-    for (const file of ["AGENTS.md", "docs/pool/START-A-BUILDER.md"]) {
-      const text = instructions(file);
-      for (const [, path] of text.matchAll(
-        /`((?:\.agents|\.claude|docs|src|data|scripts|tests)\/[^`\s<]*|(?!SKILL)[A-Z]+\.md)`/g,
-      ))
-        expect(existsSync(join(REPO_ROOT, path)), `${file}: ${path}`).toBe(
-          true,
-        );
-      for (const [, name] of text.matchAll(/npm run ([a-z][\w:-]*)/g))
-        expect(scripts[name], `${file}: npm run ${name}`).toBeDefined();
-    }
+    for (const file of [
+      "AGENTS.md",
+      "docs/pool/START-A-BUILDER.md",
+      ...readdirSync(join(REPO_ROOT, ".agents", "rules")).map(
+        (name) => `.agents/rules/${name}`,
+      ),
+    ])
+      namesOnlyWhatExists(file, instructions(file));
   });
 
   it("names no model, so a new one never makes the guide wrong", () => {
     expect(instructions("AGENTS.md")).not.toMatch(
       /\b(?:Opus|Sonnet|Haiku|Fable|GPT)\b/,
     );
-  });
-});
-
-describe("SKILL-OPS1 civic prose correction", () => {
-  const civic = skillText("civic-prose");
-  const compactCivic = civic.replace(/\s+/g, " ");
-
-  it("routes prose work while retaining brief-orientation boundaries", () => {
-    const ownerContract = readFileSync(
-      join(
-        REPO_ROOT,
-        ".agents",
-        "skills",
-        "civic-prose",
-        "references",
-        "owner-authoring-contract.md",
-      ),
-      "utf8",
-    );
-    const compactOwner = ownerContract.replace(/\s+/g, " ");
-    expect(civic).toContain("references/owner-authoring-contract.md");
-    expect(compactCivic).toContain(
-      "A concise orientation is allowed when the screen does not already provide it",
-    );
-    expect(compactCivic).toContain("Do not repeat titles, recap needlessly");
-    expect(ownerContract).toContain(
-      "Orient briefly only when this moment needs it",
-    );
-    expect(compactOwner).toContain(
-      "Use only packet-established facts, say it once",
-    );
-    expect(ownerContract).toContain(
-      "No repetitive recap or invented exposition",
-    );
-  });
-
-  it("resolves relocated markdown and contract paths from their new directories", () => {
-    const relocated = [
-      join(REPO_ROOT, ".agents", "rules", "repository-reference.md"),
-      join(REPO_ROOT, ".agents", "skills", "civic-prose", "SKILL.md"),
-      join(
-        REPO_ROOT,
-        ".agents",
-        "skills",
-        "civic-prose",
-        "references",
-        "owner-authoring-contract.md",
-      ),
-    ];
-    const link = /\]\(([^)]+)\)/g;
-    const localFile = /`([^`]+?\.(?:md|jsonl|ts))`/g;
-    for (const file of relocated) {
-      const text = readFileSync(file, "utf8");
-      const dir = dirname(file);
-      for (const match of text.matchAll(link)) {
-        const target = match[1] ?? "";
-        if (/^(https?:|mailto:|#)/.test(target)) continue;
-        const pathOnly = target.split("#")[0] ?? target;
-        expect(existsSync(join(dir, pathOnly)), `${file} -> ${target}`).toBe(
-          true,
-        );
-      }
-      for (const match of text.matchAll(localFile)) {
-        const target = match[1] ?? "";
-        const fromFile = join(dir, target);
-        const fromRoot = join(REPO_ROOT, target);
-        expect(
-          existsSync(fromFile) || existsSync(fromRoot),
-          `${file} -> ${target}`,
-        ).toBe(true);
-      }
-    }
   });
 });
 

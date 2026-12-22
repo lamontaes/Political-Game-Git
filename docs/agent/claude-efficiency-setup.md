@@ -65,7 +65,7 @@ this frontmatter with no fallback substitution — so it is preserved as-is.
 Do not swap it for `claude-fable-5-1` on the strength of general docs; the
 installed runtime is the authority, and it says the current pin still works.
 
-### New helper agent (`.claude/agents/repo-fact-extractor.md`)
+### New helper agent (`.claude/agents/repo-fact-extractor.md` (removed))
 
 Explore's new model-inheritance behavior (above) means delegating to it no
 longer guarantees a cheap model — it can now run on whatever the parent

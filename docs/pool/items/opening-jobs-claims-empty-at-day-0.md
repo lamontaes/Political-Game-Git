@@ -29,7 +29,7 @@ root: day-one-in-motion
 
 **Time box.** 3 hours for one Sonnet session at medium effort. When it runs out, write what was read in this item and stop.
 
-**Rules.** Day one in motion (`.agents/skills/day-one-in-motion/SKILL.md`): one engine per mechanic; no dice; one rule, all 56 places; replace, never layer; a year stays under two minutes.
+**Rules.** Day one in motion (`.agents/skills/day-one-in-motion/SKILL.md` (removed)): one engine per mechanic; no dice; one rule, all 56 places; replace, never layer; a year stays under two minutes.
 
 **Done when.** A second session, not the builder, builds a world at a drawn place and seed it names (`buildBenchWorld`, two-level) and sees `jobs.claims` with rows at creation, by record id; its row in `src/core2/data/opening/day-zero.json` has its `knownRed` mark removed, and `tests/src/core2/day-zero.test.ts` passes at its two pinned places.
 

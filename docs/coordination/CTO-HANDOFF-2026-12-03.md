@@ -1,6 +1,6 @@
 # CTO handoff, Dec 3, 2026: the deputy takes the crew
 
-The deputy CTO (Opus Extra High, the Ultra account) runs the crew every 30 minutes from here on, by `.claude/skills/cto/references/deputy-checkin.md`. The CTO on the owner's Mac goes hourly. This page is the state at the handoff, about 8:15 p.m. ET on Dec 3 (01:15 UTC on Dec 4).
+The deputy CTO (Opus Extra High, the Ultra account) runs the crew every 30 minutes from here on, by `.claude/skills/cto/references/deputy-checkin.md` (removed). The CTO on the owner's Mac goes hourly. This page is the state at the handoff, about 8:15 p.m. ET on Dec 3 (01:15 UTC on Dec 4).
 
 ## Where things stand
 

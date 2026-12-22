@@ -2,7 +2,7 @@
 
 Current as of 2026-10-26, 18:00 UTC (written by the laws-and-effects lead from main at f6ca0f680, the channel and the open PRs)
 
-The owner, Oct 26: one engine lead for laws and effects together, on one checker and one matrix, with the traits rows living in the effects matrix (`.agents/rules/smart-and-look-first.md`, "The crew"). This order replaces the laws lead's order of Oct 24 (`lead-laws-2026-10-24.md`) for everything still open in it, and the effects and traits leads' queues. The laws, effects and traits sections of the channel stay as history; the lead writes only in `## Laws and effects`.
+The owner, Oct 26: one engine lead for laws and effects together, on one checker and one matrix, with the traits rows living in the effects matrix (`.agents/rules/smart-and-look-first.md` (removed), "The crew"). This order replaces the laws lead's order of Oct 24 (`lead-laws-2026-10-24.md`) for everything still open in it, and the effects and traits leads' queues. The laws, effects and traits sections of the channel stay as history; the lead writes only in `## Laws and effects`.
 
 ## Who
 

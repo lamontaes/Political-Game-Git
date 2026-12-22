@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Agent routing (Cursor)
 
-`AGENTS.md` is the router; `CLAUDE.md` is the Claude bridge only. Read `.agents/rules/repository-reference.md` only when the task needs commands, art constraints or a preserved technical rule.
+`AGENTS.md` is the router; `CLAUDE.md` is the Claude bridge only. Open a skill only when the task fits its description.
 
 ## Session start
 

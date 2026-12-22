@@ -21,21 +21,13 @@ This folder is that place. It replaces the pool lists inside work orders, the "N
 
 ## Pool notes go in one bundle an hour
 
-A change that touches only `docs/pool/items` (a cause written in, a new item, a note, a relabel) is one commit on the hour's own branch, `pool/notes-<date>-<hour>`, which has one pull request open. Desk B gates it and the CTO merges it once an hour, then a fresh branch is cut from main (owner, Nov 11). A game pull request still changes its own item inside itself, and rules, checks, skills and docs keep their own pull requests. While more than 150 game pull requests are open, `next` hands out no new item. The skill `pool-notes` is the how.
+A change that touches only `docs/pool/items` (a cause written in, a new item, a note, a relabel) is one commit on the hour's own branch, `pool/notes-<date>-<hour>`, which has one pull request open. Desk B gates it and the CTO merges it once an hour, then a fresh branch is cut from main (owner, Nov 11). A game pull request still changes its own item inside itself, and rules, checks, skills and docs keep their own pull requests. While more than 150 game pull requests are open, `next` hands out no new item.
 
 ## Prompts
 
 ### Any agent
 
-Any agent with repository access (Claude, Codex, Cursor, Antigravity, Muse or another) may take pool items. The paste command, with the level filled in, is in [START-A-BUILDER.md](START-A-BUILDER.md) under "The command to paste"; that page is the whole loop. The claim on main is the only coordination; merger sessions merge, and nobody merges their own PR.
-
-### Merger
-
-> Read AGENTS.md and .agents/skills/merger/SKILL.md in lamontaes/Political-Game-Git. Act as the merger for your share: <PR numbers with an even number | odd number | number mod 4 equal to N>, <oldest | newest> first; start every comment with "<Name> merger:". For each open PR in your share, merge main into it, run only the changed-file checks in your own cloud environment (never the full suite, never wait on GitHub's runs), apply the morning check, merge on green or comment once with the exact reason, mark merged items merged with `npm run pool -- status <id> merged --pr N` (never done; a second session's `pool seen` does that), and cancel stale GitHub runs. Never merge a PR you authored, never force-push, never run the full suite. End with a table of what you did. If the latest release run on main is red, claim the pool item release-main-red, fix it at the root on its own branch and PR, then go on with your work. When you send a PR back, set its pool item open with the reason and branch in Notes, and file any other defect you find as a new pool item. You are in a cloud environment: set OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" on every npm command and never ask the owner to confirm it.
-
-### Checker
-
-> Read AGENTS.md and the "Done" section of .agents/skills/play-first/SKILL.md in lamontaes/Political-Game-Git. Start the bench (`npm run bench`) and play as the owner would, one hour, from a new game in a drawn place: note every defect with what you did, what you saw and what you expected, and file each as a pool item in docs/pool/items (kind bug, priority 1 for anything that stops play), with screenshots, on one branch and one PR. Never edit code. You are in a cloud environment: set OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" on every npm command and never ask the owner to confirm it.
+Any agent with repository access (Claude, Codex, Cursor, Antigravity, Muse or another) may take pool items. The paste command, with the level filled in, is in [START-A-BUILDER.md](START-A-BUILDER.md) under "The command to paste"; that page is the whole loop. The claim on main is the only coordination, and the CTO merges every pull request.
 
 ## The item file
 
@@ -70,7 +62,7 @@ source: overnight order Session A; stopgap SG-GOV-REACH-A-cannabis
 
 **Fix.** What to change, in plain words. For `Needs cause.` it reads `None until the cause is found.`
 
-**Time box.** Hours for one session of the model named in `model:` (owner, Oct 26: every assignment is SMART, `.agents/rules/smart-and-look-first.md`). When it runs out, push what passes, set the state honestly with a one-line note, and stop.
+**Time box.** Hours for one session of the model named in `model:` (owner, Oct 26: every assignment is SMART, `AGENTS.md`). When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
 **Rules.** The owner rulings and AGENTS.md rules that bind this item, by name (no dice; an effect is a read; one rule, all 56 places; the chain is the acceptance).
 
