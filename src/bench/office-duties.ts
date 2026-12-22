@@ -298,8 +298,10 @@ export function officeDutyItems(
     })),
     ...noDayItems(core, plan.noDay),
   ].filter((duty) => duty.date <= through);
-  for (const bill of deskWaiting(api) as (BillRow & { signBy?: string })[])
-    if (bill.signBy && bill.signBy >= core.date && bill.signBy <= through)
+  for (const bill of deskWaiting(api) as (BillRow & { signBy?: string })[]) {
+    if (!bill.signBy)
+      throw new Error(`${bill.id} is on the desk with no last day to sign it`);
+    if (bill.signBy >= core.date && bill.signBy <= through)
       out.push({
         date: bill.signBy,
         line: say("desk", {
@@ -308,6 +310,7 @@ export function officeDutyItems(
         recordId: bill.id,
         series: bill.id,
       });
+  }
   // The same entry's words are the same on every day it comes round.
   const said = new Map<string, string>();
   for (const entry of stateDaysAhead(api, personId, from, through)) {

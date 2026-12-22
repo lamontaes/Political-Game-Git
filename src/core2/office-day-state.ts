@@ -709,6 +709,12 @@ export function stateDaysAhead(
   return out;
 }
 
+/** The state's living prisoners, longest served first: one who died keeps a custody record until their term would have ended. */
+const petitioners = (api: CoreAPI, stateKey: string) =>
+  prisonersServing(api, stateKey).filter(
+    (row) => api.state.people.get(row.personId)?.alive,
+  );
+
 /**
  * The prisoner whose clemency the governor takes up on a review day: the one
  * who has served the largest share of their term and has not been reviewed
@@ -735,7 +741,7 @@ function clemencyDue(
       .map((r) => r.subject),
   );
   return (
-    prisonersServing(api, stateKey).find((row) => !reviewed.has(row.id)) ?? null
+    petitioners(api, stateKey).find((row) => !reviewed.has(row.id)) ?? null
   );
 }
 
@@ -1092,7 +1098,7 @@ function clemencyEntry({
   recordIds,
   reasons,
 }: EntryRun): StateChoice {
-  const custody = prisonersServing(api, office.stateKey).find(
+  const custody = petitioners(api, office.stateKey).find(
     (row) => row.id === entry.subject,
   );
   const served = custody ? servedShare(custody, entry.date) : 0;
@@ -1369,7 +1375,7 @@ export function petitionerOf(
   stateKey: string,
   custodyId: string,
 ): string | undefined {
-  return prisonersServing(api, stateKey).find((row) => row.id === custodyId)
+  return petitioners(api, stateKey).find((row) => row.id === custodyId)
     ?.personId;
 }
 
@@ -1546,21 +1552,56 @@ function payPerDiem(api: CoreAPI): Record<string, number> {
 const table = (api: CoreAPI, name: string) =>
   api.moduleState(OFFICE_DAY_STATE_MODULE_ID).table(name);
 
+/**
+ * Whether an entry set the evening before is still a duty: its office is still
+ * held, the cabinet post it would fill is still open, and the prisoner whose
+ * petition it is still lives and serves.
+ */
+function stillStands(
+  api: CoreAPI,
+  office: StateOffice | null | undefined,
+  entry: StateDayEntry,
+): boolean {
+  if (!office || (entry as { termId?: string }).termId !== office.termId)
+    return false;
+  if (entry.kind === "appointment")
+    return statePostsToFill(api, entry.holderId).some(
+      (post) => post.key === entry.subject,
+    );
+  if (entry.kind === "clemency")
+    return !!petitionerOf(api, office.stateKey, entry.subject);
+  return true;
+}
+
+/** Takes the player's entries that are no longer duties off the record, with the stops they set. */
+function dropFallen(api: CoreAPI, holderId: string): void {
+  const office = stateOfficeOf(api, holderId);
+  for (const entry of table(
+    api,
+    "entries",
+  ).rows() as unknown as StateDayEntry[])
+    if (
+      !table(api, "results").get(entry.id) &&
+      !stillStands(api, office, entry)
+    ) {
+      releaseHold(api, entry.id);
+      table(api, "entries").remove(entry.id);
+    }
+}
+
 /** Today's scheduled entries for a holder, waiting on the player or the character. */
 export function waitingEntries(
   api: CoreAPI,
   holderId: string,
 ): readonly (StateDayEntry & { readonly stop: string | null })[] {
-  const termId = stateOfficeOf(api, holderId)?.termId;
+  const office = stateOfficeOf(api, holderId);
   return (
     table(api, "entries").query("byHolder", [
       holderId,
     ]) as unknown as (StateDayEntry & { stop: string | null })[]
   )
     .filter(
-      (e) =>
-        !table(api, "results").get(e.id) &&
-        (e as { termId?: string }).termId === termId,
+      (e) => !table(api, "results").get(e.id) && stillStands(api, office, e),
     )
     .sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -1736,7 +1777,7 @@ function stateOfficeHoursToday(api: CoreAPI): ReadonlyMap<string, OfficeTime> {
 function liveToday(api: CoreAPI): void {
   const playerId = controlled(api);
   if (!playerId) return;
-  const termId = stateOfficeOf(api, playerId)?.termId;
+  dropFallen(api, playerId);
   const scheduled = (
     table(api, "entries").rows() as unknown as (StateDayEntry & {
       stop: string | null;
@@ -1744,15 +1785,8 @@ function liveToday(api: CoreAPI): void {
   )
     .filter((e) => !table(api, "results").get(e.id))
     .sort((a, b) => a.id.localeCompare(b.id));
-  for (const entry of scheduled) {
-    // An entry of an office the player has since left goes with the office.
-    if ((entry as { termId?: string }).termId !== termId) {
-      releaseHold(api, entry.id);
-      table(api, "entries").remove(entry.id);
-      continue;
-    }
+  for (const entry of scheduled)
     if (entry.date <= api.state.date) actOn(api, entry);
-  }
 }
 
 /**
@@ -1768,7 +1802,7 @@ function computerGovernorsDay(api: CoreAPI): void {
   for (const personId of worldGovernors(api)) {
     const office = stateOfficeOf(api, personId);
     if (office?.role !== "governor") continue;
-    if (!prisonersServing(api, office.stateKey).length) continue;
+    if (!petitioners(api, office.stateKey).length) continue;
     for (const entry of stateDay(api, office, today))
       if (entry.kind === "clemency" && !table(api, "results").get(entry.id))
         actOn(api, entry);
@@ -2219,6 +2253,8 @@ export function appointGovernor(api: CoreAPI, post: string, personId?: string) {
       ? `${row.identity ? `${row.identity.givenName} ${row.identity.familyName}` : row.holderId}${row.confirmation ? `; ${row.confirmation.yes} to ${row.confirmation.no}` : ""}`
       : "not-appointed",
   });
+  // The post is filled, so the day's entry to fill it is no duty any more.
+  dropFallen(api, executiveId);
   return row;
 }
 
