@@ -41,7 +41,7 @@ The candidate's share of the vote outside town, in percent, with the campaign / 
 - **A fourth cause, not in the notes: the sample shrinks.** The rest of the district is counted from the town's residents nobody has met. Knocking on doors turns those into full people, so the harder you work, the fewer are left to stand for everyone else: 33 instead of 211 in Fort Ashby, 2 instead of 20 in Chattaroy. That moves the result by chance, and it moves turnout too.
 - **The missing record.** Nothing is written down outside town. A computer-run candidate's evening elsewhere is dropped. The part of an ad or a mailing meant for the rest of the district is never bought.
 
-**The 13 votes.** They were not the volunteers and endorsers. In Chattaroy 24 named voters chose the candidate and none was a volunteer or an endorser; in Fort Ashby it was 30, and six were. Helpers often can't vote in the race or stay home. The match was chance. I could not replay the original game, so this is from these races.
+**The 13 votes.** Seven volunteers and six endorsers make 13, but they were probably not the voters. In Chattaroy 24 named voters chose the candidate and none was a volunteer or an endorser. In Fort Ashby it was 30, and six were. Helpers often can't vote in the race, or stay home. I read the match as chance. I could not replay the original game, so this rests on these races.
 
 **The seeds.** Fort Ashby `ace71f5e5042`, Stateline `05c03e5cfc95`, Chattaroy `33c9c78e8541`, Sweetwater `5ef3973fb8e7`, Hoven `ddde55b5cf72`. Every race votes on November 3, 2026. The places were drawn at random; a draw was passed over when its town had no such race by the end of 2027 with a seat held by a major party.
 
