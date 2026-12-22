@@ -9,9 +9,9 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { officeView } from "../../../src/bench/office";
 import { setPriority } from "../../../src/bench/budget";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { residentPerson } from "../../../src/core2/residents-reads";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
@@ -58,7 +58,7 @@ import {
 } from "../../../src/core2/office-day-acts";
 import { budgetHearingOf } from "../../../src/core2/modules/legislature";
 import { coreAPI, registerModule } from "../../../src/core2/state";
-import type { CoreModule, PersonId } from "../../../src/core2/types";
+import type { CoreModule } from "../../../src/core2/types";
 
 const PROVIDERS = (
   spendingData as unknown as {
@@ -173,8 +173,9 @@ it("the executive's budget act opens in its season and its changes are what the 
       tried.push(`${where}: no town firm does a line's purchased work`);
       continue;
     }
-    // The player's route: the mayor sets the change on one line on the Budgets
-    // screen, and the "Send the budget" act sends exactly that.
+    // The player's route: the mayor opens Your office, sets the change on one line on the
+    // Budgets screen, and the "Send the budget" act sends exactly that.
+    officeView(core, mayorId);
     expect(
       setPriority(core, mayorId, city.id, line, 1_000_000)?.changes,
       where,
@@ -243,12 +244,9 @@ it("the executive's budget act opens in its season and its changes are what the 
     expect(hearing!.billId, `${where}: the vote is on the heard bill`).toBe(
       bill!.id,
     );
-    // Every speaker at it is a person on record: one the world holds in full, or one of the town's counted residents.
+    // Every speaker at it is a person on the record of the bill they spoke on.
     for (const id of hearing!.speakerIds)
-      expect(
-        api.state.people.has(id) || !!residentPerson(core, id as PersonId),
-        `${where} speaker ${id}`,
-      ).toBe(true);
+      expect(api.state.people.has(id), `${where} speaker ${id}`).toBe(true);
     // The priorities are spent once the budget is voted.
     expect(budgetPriorities(api, city.id), where).toBeNull();
     const adopted = budgetsOf(api, city.id).find(
