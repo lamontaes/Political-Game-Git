@@ -8219,6 +8219,12 @@
     "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day.",
     "role": "coefficient"
   },
+  "worldPointsPerPublishedPricePoint": {
+    "value": 0.2936,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "How many points of a world's own price index one point of the published index is. A world's index starts at 100 in January 1925 and opens near 1,085; the price-point data were measured against the published index (src/core2/data/living-costs/basket.json, src/core2/data/prices/goods.json, src/core2/data/housing/construction.json), so the two are different units. Calibrated so that an hour of the nation's average pay on a world's first day buys what an hour bought in the month the points were measured (July 2024: the CPI-U, BLS series CUUR0000SA0, over average hourly earnings of all private employees, BLS series CES0500000003). Over 200 drawn worlds opening January 20, 2025, every world gives 0.2936. A scale between two indexes, never a price: each world's own index still makes its prices, so one where pay outran prices would buy more."
+  },
   "scfCalibrationAverageHourlyEarnings": {
     "value": 32.34,
     "tag": "SOURCED",
