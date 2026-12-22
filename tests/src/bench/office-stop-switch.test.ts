@@ -16,6 +16,23 @@ import {
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 
+// The switches for the duties of each seat, which the vote's own switch leaves as they are.
+const COUNCIL_DUTIES = [
+  { key: "town-hall", on: true },
+  { key: "cases", on: true },
+  { key: "heads", on: false },
+  { key: "colleagues", on: false },
+  { key: "interview", on: false },
+  { key: "ribbon", on: false },
+];
+const SENATE_DUTIES = [
+  { key: "cases", on: true },
+  { key: "hearing", on: true },
+  { key: "committee", on: false },
+  { key: "caucus", on: false },
+  { key: "colleagues", on: false },
+];
+
 // The stop switches on Your office (owner's card, Nov 14, 2026: "Stop me at every vote"), played
 // at the council where the item measured its stops (Heber Springs, Arkansas, seed below). One
 // world, two stretches: switched off, no meeting holds the player and the record has them absent
@@ -57,6 +74,7 @@ describe(`stop switches (${PLACE.name}, seed ${PLACE.seed})`, () => {
     // A council seat has the meetings switch, on; the floor and the desk are not its moments.
     expect(officeView(core, member).stops).toEqual([
       { key: "meetings", on: true },
+      ...COUNCIL_DUTIES,
     ]);
     expect(() => officeStops(core, member, "desk", false)).toThrow();
     expect(() => officeStops(core, member, "floor", false)).toThrow();
@@ -90,6 +108,7 @@ describe(`stop switches (${PLACE.name}, seed ${PLACE.seed})`, () => {
     officeStops(core, member, "meetings", false);
     expect(officeView(core, member).stops).toEqual([
       { key: "meetings", on: false },
+      ...COUNCIL_DUTIES,
     ]);
     expect(playTo(25), "meeting stops while switched off").toBe(0);
     const absent = officeActsOf(api, member).filter(
@@ -100,6 +119,7 @@ describe(`stop switches (${PLACE.name}, seed ${PLACE.seed})`, () => {
 
     expect(officeStops(core, member, "meetings", true).stops).toEqual([
       { key: "meetings", on: true },
+      ...COUNCIL_DUTIES,
     ]);
     expect(
       playTo(60, () => true),
@@ -165,6 +185,7 @@ describe.each(FLOOR_SEATS)("floor switch ($name, seed $seed)", (place) => {
     const on = seated();
     expect(officeView(on.core, on.member).stops).toEqual([
       { key: "floor", on: true },
+      ...SENATE_DUTIES,
     ]);
     const first = on.play(after(on.core.date, 25));
     expect(first, "a floor stop with the switch on").not.toBeNull();
@@ -172,6 +193,7 @@ describe.each(FLOOR_SEATS)("floor switch ($name, seed $seed)", (place) => {
     officeStops(off.core, off.member, "floor", false);
     expect(officeView(off.core, off.member).stops).toEqual([
       { key: "floor", on: false },
+      ...SENATE_DUTIES,
     ]);
     expect(
       off.play(after(off.core.date, 25)),
