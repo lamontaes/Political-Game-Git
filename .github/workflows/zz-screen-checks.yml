@@ -1,0 +1,80 @@
+name: Screen checks draws (throwaway)
+on:
+  push:
+    branches: [claude/b3-screens-draws]
+permissions:
+  contents: read
+jobs:
+  screen-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # The steps below come from main's workflow, so they run on what main becomes: the
+          # pull request merged into its base (GitHub's merge commit), as the guards do. On the
+          # branch's own head, a browser step main added after the branch was cut ran the
+          # branch's older files and turned every older pull request red (CTO, Dec 10 11:54 PM,
+          # on #10703: journal-news-no-repeat not found, volunteer-shift's old dev-setup).
+          ref: ${{ github.sha }}
+
+      - name: Use Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install deterministic dependencies
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Start the bench
+        shell: bash
+        run: |
+          set -euo pipefail
+          nohup node --max-old-space-size=6144 --import tsx src/bench/server.ts > bench.log 2>&1 &
+          for _ in $(seq 1 120); do
+            if curl -sf http://localhost:3000/play > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat bench.log
+          echo "The bench did not start."
+          exit 1
+
+      - name: No panel is a tall page that scrolls, and Quit is not cut off
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/panels-no-scroll.browser.mjs
+
+      - name: A budget department's name and its head stay inside their row
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/budget-rows-whole.browser.mjs
+
+      - name: A line nobody speaks shows Continue, and Continue moves on
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/talk-box.browser.mjs
+
+      - name: A held clock always shows what holds it
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/skip-open-stop.browser.mjs
+
+      - name: Pressing a vote twice in a meeting votes once
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/meeting-double-vote.browser.mjs
+
+      - name: Your office opens for a person who holds a seat
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/office-plates.browser.mjs
+
