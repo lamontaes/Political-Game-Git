@@ -1,4 +1,11 @@
+import { randomBytes } from "node:crypto";
 import { describe, it, expect } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { buildBenchWorld } from "../../../src/bench/world";
+import { ageInYears } from "../../../src/core2/kernel/dates";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { lawChain } from "../../../src/core2/modules/laws";
+import { coreAPI } from "../../../src/core2/state";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { createLifeCore } from "../../../src/core2/life";
 import { createDirector } from "../../../src/director/ledger";
@@ -17,11 +24,9 @@ const source = {
   citation: "Explicit bench adapter edge fixture",
 };
 /**
- * The fixture world. A household's contact on the first day is a scene that
- * stops time (tieMet in src/director/scheduling.ts: a tie turned with someone
- * met that day), so a case that needs a quiet week sets the player's own scene
- * setting to allow no scene kind (setSceneFilter), leaving only the stops the
- * case registers.
+ * The fixture world. A case that needs a quiet week sets the player's own
+ * scene setting to allow no scene kind (setSceneFilter), leaving only the
+ * stops the case registers.
  */
 function fixture(birthDate = "1980-01-01", scenes = true) {
   const input: CoreInput = {
@@ -151,22 +156,55 @@ describe("bench public player adapter", () => {
     expect(result.packet.at).toEqual(at);
     expect(result.selfChosen.length).toBeGreaterThan(0);
   });
-  it("a household's contact on the first day is a scene that stops the week there; a player who allows no scenes has a quiet week", () => {
-    const loud = fixture();
-    const stopped = loud.player.advance("week");
-    expect(stopped.packet.kind).toBe("stop");
-    expect(stopped.packet.at.date).toBe("2021-01-03");
-    // The stop is the director's interrupt for that contact, by record id.
-    if (stopped.packet.kind !== "stop") throw new Error("Expected a stop");
-    expect(stopped.packet.stop.modules[0]).toMatchObject({
-      moduleId: "p13-story-director",
-      recordId: "person:2021-01-02:other:person",
-      kind: "interrupt",
-    });
-    const quiet = fixture("1980-01-01", false).player.advance("week");
-    expect(quiet.packet.kind).toBe("complete");
-    expect(quiet.packet.at.date).toBe("2021-01-09");
-  });
+  it("a scene stops the week on its own day; a player who allows no scenes is never stopped by one", () => {
+    const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+    const place = drawPlace(`${seed}:week`, "player-week");
+    const where = `${place.name}, ${place.state} (${place.key}), seed ${place.seed}`;
+    /** The first week a scene stopped for one resident, by the story's own stop. */
+    const firstStop = (scenes: boolean, weeks: number) => {
+      const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+      const you = [...core.people.values()].find(
+        (row) =>
+          row.alive &&
+          row.placeId === lawChain(coreAPI(core)).townPlaceId &&
+          ageInYears(row.birthDate, core.date) >= 25,
+      )!;
+      const player = new BenchPlayer(core, director);
+      player.select(you.id);
+      if (!scenes) director.setSceneFilter(you.id, [], core.date);
+      for (let week = 1; week <= weeks; week += 1) {
+        const { packet } = player.advance("week");
+        const story =
+          packet.kind === "stop"
+            ? packet.stop.modules.find(
+                (row) =>
+                  row.moduleId === "p13-story-director" &&
+                  row.kind === "interrupt",
+              )
+            : undefined;
+        if (story)
+          return {
+            week,
+            date: packet.at.date,
+            row: director.ledger.people
+              .get(you.id)
+              ?.schedule.find((entry) => entry.momentId === story.recordId),
+          };
+        if (player.pollingPlace) player.leavePolls();
+        else if (packet.kind === "stop")
+          player.resume({ kind: "stop", pauseId: packet.pauseId });
+      }
+      return undefined;
+    };
+    const stopped = firstStop(true, 12);
+    expect(stopped, `${where}: no scene in twelve weeks`).toBeDefined();
+    expect(stopped!.row?.date, where).toBe(stopped!.date);
+    expect(stopped!.row?.stopsBecause?.length, where).toBeGreaterThan(0);
+    expect(firstStop(false, stopped!.week), where).toBeUndefined();
+  }, 300_000);
   it("Week advances seven days and a director stop ends it on its own day", () => {
     const { player, core } = fixture("1980-01-01", false);
     const week = player.advance("week");
