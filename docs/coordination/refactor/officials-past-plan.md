@@ -6,7 +6,7 @@ Dec 22, 2026. A plan. No code comes with it.
 
 What a player would see change: a President's speech or card could say where they grew up, how far they went in school, whether they served and whether they lost a spouse. Today the card can also hold a prison term from a year they were in office.
 
-**Steps 1 to 5 are approved** (CTO, Dec 22, 2026). Step 6, the jobs officials held before office, is parked. The last section but one says why.
+**Steps 1, 2, 3 and 5 are approved** (CTO, Dec 22, 2026). Step 4's design is approved too, but it takes out a table of real figures, and when those tables go is the owner's open question. It waits for that. Step 6, the jobs officials held before office, is parked. The last section but one says why.
 
 Three things need fixing first:
 
@@ -124,7 +124,7 @@ Opening that Vice President's card writes this record, so it is there for the ca
 1. **The smallest first pull request: an official's job says the day they took office.** The prison rule then works, and the service rule reads the same day. Its test draws a world, opens every member of Congress, the President and the Vice President, and fails if anyone is in prison or in uniform during their term. On main it would have failed in seven of the eight worlds I drew: prison in five, a uniform in seven.
 2. **A home town.** It is picked once and kept as their birthplace record. School and moves read it. Each state's list of towns is worked out once.
 3. **Whoever needs a life asks for the whole life.** The opening speech, and any other reader, reads it in that one way. After steps 1 and 2 it can say where a President grew up, how far they went in school, whether they served and whether they lost a spouse.
-4. **Earlier offices with dates**, from the world's own past elections, in the offices' records. This takes the count of real Presidents out. Pull request 11653 already does part of it for the President, so start from that one.
+4. **Earlier offices with dates**, from the world's own past elections, in the offices' records. This takes the count of real Presidents out. Pull request 11653 already does part of it for the President and is held for the same answer, so start from that one.
 5. **Parents**, made by the same rules as a townsperson's.
 6. **Work before office**, last, and only once an employer can be named.
 
