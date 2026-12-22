@@ -120,12 +120,28 @@ export function travelScreen({ entries, labels, selectedTitle }) {
   };
   const draw = () => {
     tiles.replaceChildren(
-      ...groups.flatMap((block) => [
-        ...(block.title
-          ? [el("h3", { className: "travel-group", textContent: block.title })]
-          : []),
-        el("div", { className: "travel-grid" }, ...block.entries.map(drawTile)),
-      ]),
+      ...groups.map((block) =>
+        el(
+          "section",
+          {
+            className:
+              block.entries.length === 1 ? "travel-block one" : "travel-block",
+          },
+          ...(block.title
+            ? [
+                el("h3", {
+                  className: "travel-group",
+                  textContent: block.title,
+                }),
+              ]
+            : []),
+          el(
+            "div",
+            { className: "travel-grid" },
+            ...block.entries.map(drawTile),
+          ),
+        ),
+      ),
     );
     drawDetail();
   };

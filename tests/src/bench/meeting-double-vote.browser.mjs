@@ -17,6 +17,11 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(120000);
+/** Presses a button the loop just saw. One the page took away meanwhile was answered by the page: look again. */
+const press = (button) =>
+  button.click({ timeout: 3000 }).catch((error) => {
+    if (error.name !== "TimeoutError") throw error;
+  });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const visible = (id) =>
@@ -87,8 +92,8 @@ try {
     names[at],
   );
   for (let i = 0; i < 20; i += 1) {
-    if (await visible("talk-next")) await page.locator("#talk-next").click();
-    else if (await visible("continue")) await page.locator("#continue").click();
+    if (await visible("talk-next")) await press(page.locator("#talk-next"));
+    else if (await visible("continue")) await press(page.locator("#continue"));
     else if (!(await page.locator("#week").isDisabled())) break;
     await page.waitForTimeout(800);
   }
@@ -138,15 +143,15 @@ try {
     if (await visible("meeting")) panel = true;
     // A committee they chair, or a bill on their desk: the first answer it offers.
     else if (await visible("desk"))
-      await page.locator("#desk-items button:enabled:visible").first().click();
+      await press(page.locator("#desk-items button:enabled:visible").first());
     else if (await visible("talk-next"))
-      await page.locator("#talk-next").click();
-    else if (await visible("continue")) await page.locator("#continue").click();
+      await press(page.locator("#talk-next"));
+    else if (await visible("continue")) await press(page.locator("#continue"));
     else if (await visible("talk")) {
       const reply = page.locator("#talk-choices .reply").first();
-      if (await reply.count()) await reply.click();
+      if (await reply.count()) await press(reply);
       else if (await visible("talk-leave"))
-        await page.locator("#talk-leave").click();
+        await press(page.locator("#talk-leave"));
     } else if (!(await page.locator("#day").isDisabled())) {
       await page.locator("#day").click();
       days += 1;

@@ -95,6 +95,7 @@ try {
   await page.locator('.ring[data-tab="travel"]').click();
   await page.locator(".travel-tile").first().waitFor();
   await page.waitForTimeout(600);
+  console.log("Travel lists", await page.locator(".travel-tile").count());
   assert.deepEqual(await scrollers(), [], "Travel scrolls");
   await shot("travel");
   await openCampaignTrail(page);
