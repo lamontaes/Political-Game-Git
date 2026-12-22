@@ -1,0 +1,130 @@
+/**
+ * A primary for several seats gives each voter a vote for each, as its ballot
+ * says ("vote for up to two"). A resident who said yes at the door to two of a
+ * party's candidates keeps both promises: the second yes gains its candidate
+ * votes and takes none from the first. With one vote a voter, the two yeses
+ * stood level and the ballot came back blank.
+ */
+import { randomBytes } from "node:crypto";
+import { expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { buildBenchWorld } from "../../../src/bench/world";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { advanceCore } from "../../../src/core2/life";
+import { CAMPAIGNS_MODULE_ID } from "../../../src/core2/modules/campaigns";
+import {
+  atLargeGroup,
+  ballot,
+  ELECTIONS_MODULE_ID,
+  type ContestRow,
+  type FilingRow,
+} from "../../../src/core2/modules/elections";
+import { countedVoters, holdPrimary } from "../../../src/core2/modules/voting";
+import { coreAPI } from "../../../src/core2/state";
+
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+/** States whose legislative districts elect two or more members together (SG-GOV-seat-designation-block). */
+const PAIRS = ["AZ", "MD", "ND", "NH", "NJ", "SD"].map((s) => `US-${s}`);
+/** Places opened before giving up. */
+const DRAWS = 6;
+/** The spring of an election year, with the primaries ahead. */
+const START = "2026-04-20";
+
+it("a second yes in a primary for several seats never costs the first candidate votes", () => {
+  const was = setBookkeeping(false);
+  const passedOver: string[] = [];
+  let opened = 0;
+  try {
+    for (let draw = 0; opened < DRAWS; draw += 1) {
+      const place = drawPlace(`${seed}:${draw}`, "primary-several-seats");
+      if (!PAIRS.includes(place.state)) continue;
+      opened += 1;
+      const where = `${place.name} (${place.key}), run seed ${seed}:${draw}`;
+      const { core } = buildBenchWorld(place.seed, START, {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+      const api = coreAPI(core);
+      const race = (
+        api
+          .moduleState(ELECTIONS_MODULE_ID)
+          .table("contests")
+          .rows() as unknown as ContestRow[]
+      )
+        .filter((c) => c.primaryDate && c.primaryDate > core.date)
+        .sort(
+          (a, b) =>
+            a.primaryDate!.localeCompare(b.primaryDate!) ||
+            a.id.localeCompare(b.id),
+        )
+        .map((c) => atLargeGroup(api, c))
+        .find((group) => group.length > 1);
+      if (!race) {
+        passedOver.push(`${where}: no primary for several seats`);
+        continue;
+      }
+      advanceCore(core, addDays(makeIsoDate(race[0]!.primaryDate!), -1));
+      const byParty = new Map<string, FilingRow[]>();
+      for (const f of race.flatMap((c) => ballot(api, c.id)))
+        if (f.party && f.personId !== core.playerId)
+          byParty.set(f.party, [...(byParty.get(f.party) ?? []), f]);
+      const field = [...byParty.values()].find((f) => f.length > 1);
+      if (!field) {
+        passedOver.push(`${where}: no party with two names on its ballot`);
+        continue;
+      }
+      const [first, second] = field as [FilingRow, FilingRow];
+      const residents = [
+        ...[...api.state.people.values()]
+          .filter((p) => p.alive && p.id !== core.playerId)
+          .map((p) => p.id as string),
+        ...countedVoters(api).map((v) => v.id as string),
+      ];
+      const pledges = api.moduleState(CAMPAIGNS_MODULE_ID).table("pledges");
+      for (const row of pledges.rows()) pledges.remove(row.id);
+      const sayYes = (f: FilingRow) => {
+        for (const voterId of residents)
+          pledges.put({
+            id: `${voterId}|${f.contestId}|${f.personId}`,
+            voterId,
+            candidateId: f.personId,
+            contestId: f.contestId,
+            date: core.date,
+            canvasserId: f.personId,
+            causeId: null,
+            firmness: 1,
+          });
+      };
+      const count = () => {
+        // The count only marks who lost and says so; the filings go back as they were.
+        const filings = api.moduleState(ELECTIONS_MODULE_ID).table("filings");
+        const kept = filings.rows().map((row) => ({ ...row }));
+        const votes = holdPrimary(api, race[0]!.id).votes;
+        for (const row of kept) filings.put(row);
+        return votes;
+      };
+      sayYes(first);
+      const one = count();
+      sayYes(second);
+      const both = count();
+      process.stdout.write(
+        `PRIMARY ${where}: ${race.length} seats, ${field.length} of ${first.party}; one yes ${one[first.personId]} and ${one[second.personId]}, two yeses ${both[first.personId]} and ${both[second.personId]}\n`,
+      );
+      expect(
+        both[first.personId]!,
+        `${where}: the first candidate's votes once residents say yes to a second`,
+      ).toBeGreaterThanOrEqual(one[first.personId]!);
+      expect(
+        both[second.personId]!,
+        `${where}: the second candidate's votes`,
+      ).toBeGreaterThan(one[second.personId]!);
+      return;
+    }
+  } finally {
+    setBookkeeping(was);
+  }
+  throw new Error(
+    `seed ${seed}: no drawn place held one: ${passedOver.join("; ")}`,
+  );
+}, 600_000);

@@ -42,11 +42,9 @@ import {
   townEngagementCenter,
   countPlaces,
   countedAppeal,
-  blockShares,
-  countedChoice,
+  blockShareRule,
   countedChoices,
   countedResidents,
-  countedShareRule,
   customPolitics,
   liftHeldPledges,
   partyStrength,
@@ -1195,6 +1193,21 @@ function holds(term: TermRow | undefined, candidateId: string): boolean {
   return !!term && term.personId === candidateId;
 }
 
+/** The contest of the seat a filing is for: in an at-large race, each candidate's own. */
+function filedSeat(
+  api: CoreAPI,
+  filing: FilingRow,
+  contest: ContestRow,
+): ContestRow {
+  if (filing.contestId === contest.id) return contest;
+  return (
+    (api
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("contests")
+      .get(filing.contestId) as unknown as ContestRow | undefined) ?? contest
+  );
+}
+
 /**
  * What a candidate stands for, as the voter can know it: the stated platform
  * of a filing, their party, and whether they hold the seat now.
@@ -1207,17 +1220,10 @@ function candidateFacts(api: CoreAPI, filing: FilingRow, contest: ContestRow) {
   const platform: readonly Stance[] = campaign
     ? (campaign as unknown as { platform: Stance[] }).platform
     : parsePlatform(filing.platform);
-  // The holder of the seat the filing is for (in an at-large race, each
-  // candidate's own seat's contest).
-  const own =
-    filing.contestId === contest.id
-      ? contest
-      : ((api
-          .moduleState(ELECTIONS_MODULE_ID)
-          .table("contests")
-          .get(filing.contestId) as unknown as ContestRow | undefined) ??
-        contest);
-  const isIncumbent = holds(seatHolder(api, own), filing.personId);
+  const isIncumbent = holds(
+    seatHolder(api, filedSeat(api, filing, contest)),
+    filing.personId,
+  );
   return { platform, party: filing.party ?? null, isIncumbent };
 }
 
@@ -1582,7 +1588,6 @@ function ballotCues(
   contest: ContestRow,
   field: readonly FilingRow[],
 ): Map<string, number[]> {
-  const holder = seatHolder(api, contest);
   const shares = api.state.modules.has(PARTIES_MODULE_ID)
     ? new Map(partiesHere(api).map((p) => [p.name, p.share]))
     : new Map<string, number>();
@@ -1605,7 +1610,7 @@ function ballotCues(
       id: f.personId,
       surname: api.state.people.get(f.personId)?.familyName ?? f.personId,
       party: f.party ?? null,
-      isIncumbent: holds(holder, f.personId),
+      isIncumbent: candidateFacts(api, f, contest).isIncumbent,
       filedOn: f.filedOn,
       filingId: f.id,
     })),
@@ -1653,7 +1658,6 @@ function contestView(
   if (hit) return hit;
   const named = townAdults(api);
   const reasons = publicReasons(api, contest, field);
-  const holder = seatHolder(api, contest);
   const publicRecord: Record<string, number> = {};
   const cues = ballotCues(api, contest, field);
   const rows = field.map((f) => {
@@ -1665,16 +1669,13 @@ function contestView(
     // The record as the town knows it: in a partisan race, the part of the
     // candidate's public standing the record makes; in a local race, the
     // incumbent's votes as a voter at the town's own lean weighs them.
+    // Each sitting member is weighed on their own votes: in a race for
+    // several seats more than one may stand again.
     publicRecord[f.personId] = standing
       ? appealOfShare(standing.record)
-      : facts.isIncumbent && holder?.personId
-        ? recordAppeal(
-            api,
-            TOWN_KNOWLEDGE,
-            holder.personId,
-            townLean(api),
-            true,
-          ).total
+      : facts.isIncumbent
+        ? recordAppeal(api, TOWN_KNOWLEDGE, f.personId, townLean(api), true)
+            .total
         : 0;
     return {
       id: f.personId,
@@ -2690,7 +2691,9 @@ function countPrimary(
 } {
   const contestId = contest.id;
   // A district that elects several members: one primary, one field, each
-  // party nominating as many as the district has seats (`atLargeGroup`).
+  // party nominating as many as the district has seats (`atLargeGroup`), and
+  // each voter marking up to that many, as its ballot says ("vote for up to
+  // two": Maryland's 2026 primary ballots; Arizona Revised Statutes 16-462).
   const group = atLargeGroup(api, contest);
   const seats = group.length;
   if (seats > 1) api.stopgap("SG-GOV-seat-designation-block");
@@ -2760,17 +2763,18 @@ function countPrimary(
       const { appeal } = appealFor(api, voter, contest, field);
       const t = decideTurnout(api, voter, {
         date,
-        interest: interestOf(appeal),
+        interest: interestOf(appeal, seats),
         extraCost,
         contacts: contactsOf(api, voter.id, candidates),
         local: localDay,
         pledged: heldPledge(appeal),
       });
       if (!t.votes) continue;
-      const choice = field.some((f) => f.personId === voter.id)
-        ? voter.id
-        : countedChoice(appeal);
-      if (choice) {
+      // One vote for each seat the party nominates for, as on election day.
+      const choices = countedChoices(appeal, seats);
+      for (const choice of field.some((f) => f.personId === voter.id)
+        ? [voter.id, ...choices.filter((id) => id !== voter.id)].slice(0, seats)
+        : choices) {
         votes[choice] = (votes[choice] ?? 0) + 1;
         namedVotes += 1;
       }
@@ -2794,7 +2798,7 @@ function countPrimary(
       new Set(field.map((f) => f.personId)),
     );
     // How a record's people divide in this race, read once for the count.
-    const shares = countedShareRule(entries);
+    const shares = blockShareRule(entries, seats);
     for (const [form, voter] of who.entries()) {
       const trust = trustWeight(api, leanOf.get(voter.id) ?? 0);
       const where = {
@@ -2822,7 +2826,7 @@ function countPrimary(
       // vote counts at the share of them who turn out.
       const t = decideTurnout(api, voter, {
         date,
-        interest: interestOf(appeal),
+        interest: interestOf(appeal, seats),
         extraCost,
         contacts: reached,
         pledged: heldPledge(appeal) / Math.max(1, voter.weight),
@@ -2837,8 +2841,7 @@ function countPrimary(
         voter.weight,
         () => countedAppeal(leanOf.get(voter.id) ?? 0, entries, where),
         shares,
-        // A primary that picks nominees for several seats still counts one vote a voter.
-        1,
+        seats,
       );
       for (const [backed, weight] of Object.entries(division.votes))
         votes[backed] = (votes[backed] ?? 0) + t.propensity * weight;
@@ -2863,6 +2866,7 @@ function countPrimary(
         cut,
         open: side === null || /open|unaffiliated|independ/i.test(access),
       },
+      seats,
     );
     for (const [id, n] of Object.entries(wider.votes))
       votes[id] = (votes[id] ?? 0) + n;
@@ -4235,12 +4239,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   const countedAdults = wards > 0 ? countedAdultsToday(api) : 0;
   let countedAdultIndex = 0;
   // How a record's people divide in this race, read once for the count.
-  const oneSeat = countedShareRule(field);
-  const shares =
-    seats > 1
-      ? (appeal: Parameters<typeof oneSeat>[0]) =>
-          blockShares(oneSeat(appeal), seats)
-      : oneSeat;
+  const shares = blockShareRule(field, seats);
   for (const voter of countedVoters(api)) {
     if (voter.placeId !== townPlaceId) continue;
     const age = ageOn(voter, date);
@@ -4930,9 +4929,15 @@ function publicReasons(
   const { places } = basePlaces(api, contest);
   const votes = places.reduce((s, p) => s + p.votes2024, 0);
   const right = contestRightShare(api, contest);
-  const seat = contest.incumbentTermId
-    ? (termById(api, contest.incumbentTermId) as unknown as TermRow | undefined)
-    : undefined;
+  // The party holding the seat each candidate filed for.
+  const seatPartyOf = (filing: FilingRow) => {
+    const term = filedSeat(api, filing, contest).incumbentTermId;
+    return (
+      (term &&
+        (termById(api, term) as unknown as TermRow | undefined)?.party) ||
+      null
+    );
+  };
   const conditions = raceConditions(api, {
     federal: contest.level === "federal",
     family: president ? "president" : contest.family,
@@ -4949,7 +4954,7 @@ function publicReasons(
         filingId: f.id,
         // The holder standing again.
         incumbent: candidateFacts(api, f, contest).isIncumbent,
-        seatParty: seat?.party ?? null,
+        seatParty: seatPartyOf(f),
         raceLean: 2 * right - 1,
       }),
       conditions,

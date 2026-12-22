@@ -1666,7 +1666,7 @@ interface DoorWalk {
   /** Doors that opened and were asked to sign. */
   asked: number;
   /** Whom each resident who answered told the campaign they will vote for, by home and voter (`toldAtDoor`). */
-  readonly told: Map<string, Map<string, string | null>>;
+  readonly told: Map<string, Map<string, readonly string[]>>;
 }
 
 function openDoorWalk(api: CoreAPI, filingId: string): DoorWalk {
@@ -1813,9 +1813,8 @@ function walkWith(
 
 /**
  * What a resident who answers a campaign's door tells it of the race, full
- * or counted by the one rule: the candidate in the contest they have given
- * their word to (this door's own candidate first, where they gave it), or
- * nobody. Their latest answer at the home is what the campaign knows
+ * or counted by the one rule: every candidate in the race they have given
+ * their word to, whichever of its seats each filed for, or nobody. Their latest answer at the home is what the campaign knows
  * (`closeDoorWalk` keeps it on the home's doors row, read by `toldReading`).
  * Only a world candidate reads the race from it (`rivalDay`), so the
  * player's own doors keep none.
@@ -1828,15 +1827,13 @@ function toldAtDoor(
   voterId: string,
 ): void {
   if (campaign.candidateId === (api.state as CoreState).playerId) return;
-  const words = pledgesOf(api, voterId).filter(
-    (p) => p.contestId === campaign.contestId,
-  );
-  const yes =
-    (words.find((p) => p.candidateId === campaign.candidateId) ?? words[0])
-      ?.candidateId ?? null;
+  const race = raceContestIds(api, campaign.contestId);
+  const words = pledgesOf(api, voterId)
+    .filter((p) => race.includes(p.contestId))
+    .map((p) => p.candidateId);
   let at = walk.told.get(home);
   if (!at) walk.told.set(home, (at = new Map()));
-  at.set(voterId, yes);
+  at.set(voterId, words);
 }
 
 /**
@@ -2002,10 +1999,10 @@ interface DoorRow {
   readonly answerCarry?: number;
   /**
    * What each resident who answered here told the campaign at their latest
-   * answer, by voter id: the candidate in the contest they have given their
-   * word to, or null for nobody (`toldAtDoor`; a world candidate's doors only).
+   * answer, by voter id: the candidates in the race they have given their
+   * word to, none for nobody (`toldAtDoor`; a world candidate's doors only).
    */
-  readonly told?: Readonly<Record<string, string | null>>;
+  readonly told?: Readonly<Record<string, readonly string[]>>;
 }
 
 function doorRowsOf(api: CoreAPI, campaignId: string): readonly DoorRow[] {
@@ -7851,10 +7848,19 @@ export function raceReading(
   };
 }
 
+/** Everyone on the ballot for any seat of a contest's race (`raceContestIds`). */
+function raceBallot(api: CoreAPI, contestId: string): Set<string> {
+  return new Set(
+    raceContestIds(api, contestId).flatMap((id) =>
+      ballot(api, id).map((f) => f.personId),
+    ),
+  );
+}
+
 /**
  * The yeses the people a candidate knows in town have told them: each one a
- * person alive in town who has given a candidate on the ballot in the contest
- * their word and has been in touch with the candidate since it was first
+ * person alive in town who has given a candidate on the race's ballot, for any
+ * of its seats, their word and has been in touch with the candidate since it was first
  * given. `covered` gains everyone they know in town, told or not.
  */
 function circleYeses(
@@ -7866,6 +7872,7 @@ function circleYeses(
   covered: Set<string>,
 ): { readonly voterId: string; readonly pledge: PledgeRow }[] {
   const core = api.state as CoreState;
+  const race = raceContestIds(api, campaign.contestId);
   const out: { voterId: string; pledge: PledgeRow }[] = [];
   for (const id of candidate.knownIds) {
     const person = api.state.people.get(id);
@@ -7873,7 +7880,7 @@ function circleYeses(
     covered.add(id);
     for (const pledge of pledgesOf(api, id))
       if (
-        pledge.contestId === campaign.contestId &&
+        race.includes(pledge.contestId) &&
         onBallot.has(pledge.candidateId) &&
         inTouchSince(core, id, candidate.id, pledge.firstDate ?? pledge.date)
       )
@@ -7889,9 +7896,7 @@ function newestCircleYes(
   candidate: Readonly<PersonState>,
   town: string,
 ): { readonly id: string; readonly date: string } | undefined {
-  const onBallot = new Set(
-    ballot(api, campaign.contestId).map((f) => f.personId),
-  );
+  const onBallot = raceBallot(api, campaign.contestId);
   onBallot.add(candidate.id);
   let best: { id: string; date: string } | undefined;
   for (const { pledge } of circleYeses(
@@ -7916,12 +7921,12 @@ function newestCircleYes(
  * have told them, never from anyone's true support. Two kinds of people tell
  * them, one rule for each, and each yes counts while its holder still holds
  * it:
- * - someone they know in town who has given a candidate in the contest their
- *   word and has been in touch with them since that word was first given
+ * - someone they know in town who has given a candidate in the race, for any
+ *   of its seats, their word and has been in touch with them since that word was first given
  *   (the relationship's last contact after it, the check word of a rival
  *   passes by);
  * - a resident still in town, full or counted, who answered the candidate's
- *   own campaign's door, by whom they named at their latest answer there
+ *   own campaign's door, by everyone they named at their latest answer there
  *   (`toldAtDoor`, the doors row).
  * Each candidate on the ballot gets a share: the people who told them of a
  * yes to that candidate, over everyone the reading heard from (the people
@@ -7943,10 +7948,10 @@ function toldReading(
   },
 ): RaceReading | null {
   const core = api.state as CoreState;
-  const contestId = campaign.contestId;
   // stopgapId: SG-GOV-threat-from-told-yeses
   api.stopgap("SG-GOV-threat-from-told-yeses");
-  const onBallot = new Set(ballot(api, contestId).map((f) => f.personId));
+  const race = raceContestIds(api, campaign.contestId);
+  const onBallot = raceBallot(api, campaign.contestId);
   onBallot.add(candidate.id);
   const store = residentsRuntime(core)?.store;
   // Alive and in town: a full person by their record, a counted resident
@@ -7971,7 +7976,7 @@ function toldReading(
     told.set(pledge.id, pledge.candidateId);
   // Each resident's latest answer at the campaign's doors, whichever home
   // they answered it at.
-  const answered = new Map<string, { at: string; yes: string | null }>();
+  const answered = new Map<string, { at: string; yes: readonly string[] }>();
   for (const row of doorRowsOf(api, campaign.id)) {
     const at = row.lastDate ?? row.date;
     for (const [voterId, yes] of Object.entries(row.told ?? {})) {
@@ -7982,9 +7987,14 @@ function toldReading(
   for (const [voterId, { yes }] of answered) {
     if (!inTown(voterId)) continue;
     covered.add(voterId);
-    const pledge =
-      yes && onBallot.has(yes) ? pledgeOf(api, voterId, yes, contestId) : null;
-    if (pledge) told.set(pledge.id, pledge.candidateId);
+    // Each word still held, for whichever seat of the race it was given.
+    for (const pledge of pledgesOf(api, voterId))
+      if (
+        yes.includes(pledge.candidateId) &&
+        onBallot.has(pledge.candidateId) &&
+        race.includes(pledge.contestId)
+      )
+        told.set(pledge.id, pledge.candidateId);
   }
   if (!covered.size) return null;
   const counts = new Map<string, number>();
