@@ -4,6 +4,7 @@ import { addMonths } from "../core2/kernel/dates";
 import { P } from "../core2/parameters";
 import { OUTSIDE_MARKET_KIND } from "../core2/modules/jobs";
 import type { OrganizationInput } from "../core2/types";
+import { dateWords } from "../english/plain-words.mjs";
 import { employerSaidAs } from "../english/said-as";
 import SPOKEN_WHEN from "./data/spoken-when.json" with { type: "json" };
 
@@ -74,12 +75,7 @@ const yearOf = (date: string): number =>
 
 /** A date as something written keeps it (the Journal): with its year, unless the bare day is enough. */
 export function writtenDate(iso: string, today: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    ...(bareDay(iso, today) ? {} : { year: "numeric" as const }),
-    timeZone: "UTC",
-  });
+  return dateWords(iso, { year: !bareDay(iso, today) });
 }
 
 /**
@@ -91,11 +87,7 @@ export function writtenDate(iso: string, today: string): string {
  * `./data/spoken-when.json`.
  */
 export function spokenDate(iso: string, today: string): string {
-  const day = new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+  const day = dateWords(iso, { year: false });
   if (bareDay(iso, today)) return day;
   const words = SPOKEN_WHEN.otherYear;
   const years = yearOf(iso) - yearOf(today);
