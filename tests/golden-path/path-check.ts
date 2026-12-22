@@ -72,13 +72,17 @@ import { decisionOf } from "../../src/core2/modules/candidacy";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? "path-check";
 
-/** Whether a contest's office is a council seat, from its office row's kind. */
+/**
+ * Whether a contest's office is a seat on the body that governs the player's
+ * town, from its office row's kind: a council, or the board a township or a
+ * New England town elects (Wyoming, Rhode Island's town council is one).
+ */
 function isCouncil(officeId: string): boolean {
   const office = coreAPI(w.core)
     .moduleState("core2-offices-v1")
     .table("offices")
     .get(officeId) as { kind?: string } | undefined;
-  return (office?.kind ?? "").startsWith("council");
+  return office?.kind === "council" || office?.kind === "township-board";
 }
 
 /** A race the player may enter: governmentView's contests, which come through playerContests. */
@@ -133,7 +137,8 @@ function seatOpen(contest: ContestRow): { open: boolean; why: string } {
 /**
  * The race the player enters, of those whose checks they meet: a council
  * race whose seat is open first (a first-time candidate who means to win runs
- * where no incumbent stands), then the first council race, then the first.
+ * where no incumbent stands), then the first council race, then the race whose
+ * petition asks the fewest signatures, as someone with no name runs first.
  */
 function chooseRace(open: readonly Enterable[]): {
   race: Enterable | undefined;
@@ -144,10 +149,12 @@ function chooseRace(open: readonly Enterable[]): {
     .map((c) => ({ c, seat: seatOpen(c.contest) }));
   const openSeats = council.filter((row) => row.seat.open);
   const chosen = openSeats[0] ?? council[0];
-  const race = chosen?.c ?? open[0];
+  const race =
+    chosen?.c ??
+    [...open].sort((a, b) => a.signaturesAsked - b.signaturesAsked)[0];
   const why = !race
     ? ""
-    : `chose ${race.contest.title} (${race.contest.id}): ${chosen ? `${chosen.seat.open ? "open seat" : "no open seat, first council race"}, ${chosen.seat.why}` : "no council race, first race"}; ${openSeats.length} of ${council.length} council races open`;
+    : `chose ${race.contest.title} (${race.contest.id}): ${chosen ? `${chosen.seat.open ? "open seat" : "no open seat, first council race"}, ${chosen.seat.why}` : `no council race, ${race.signaturesAsked} signatures asked`}; ${openSeats.length} of ${council.length} council races open`;
   return { race, why };
 }
 
@@ -163,12 +170,13 @@ const proof = new Map<(typeof asked)[number], string>();
 /**
  * How far ahead, in weeks, a filing window may open before the place is passed
  * over. Waiting is most of the run's time (Eagle Bend, Minnesota: 314 s for 77
- * weeks), and nothing is checked while it lasts. Eleven of sixteen places
- * drawn on Dec 21 open a race inside this.
+ * weeks), and nothing is checked while it lasts. Of sixteen places drawn on
+ * Dec 21, eleven open a race inside 78 weeks and five inside the 45 a pull
+ * request waits (validate.yml).
  */
-const WAIT_WEEKS = 78;
+const WAIT_WEEKS = Number(process.env.GOLDEN_PATH_WAIT_WEEKS ?? 78);
 /** How many places are drawn, at most, to find one: each passed over costs only its opening. */
-const DRAWS = 8;
+const DRAWS = 20;
 
 const started = performance.now();
 let w!: ReturnType<typeof buildBenchWorld>;
@@ -705,9 +713,11 @@ function legislate(holder: string, own: boolean) {
   // Step 10 needs the press to print the law and its readers to take it in:
   // live three months past the day it took effect.
   // A reader forgets a story's key after the news's retention days (30), so
-  // the check looks every week at first and keeps the steps it has seen.
+  // the check looks every week at first, keeps the steps it has seen, and stops
+  // living on once it has seen this one.
   if (own && effective)
     for (const days of [7, 14, 21, 28, 35, 42, 60, 90]) {
+      if (seen.has(10)) break;
       liveUntil(addDays(makeIsoDate(effective), days));
       for (const row of reachedSteps(w.core, me, since)) seen.add(row.step);
     }
