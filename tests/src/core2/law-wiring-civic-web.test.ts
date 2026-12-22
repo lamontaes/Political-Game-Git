@@ -40,7 +40,8 @@ import {
   outletsHere,
 } from "../../../src/core2/modules/press";
 import {
-  turnoutOn,
+  turnoutsOn,
+  type TurnoutDecision,
   VOTING_MODULE_ID,
   type TurnoutReasonsRecord,
 } from "../../../src/core2/modules/voting";
@@ -247,32 +248,49 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
             .sort((a, b) => a.id.localeCompare(b.id));
           expect(adults.length).toBeGreaterThan(5);
           const seen: string[] = [];
-          for (const person of adults
-            .filter((_, i) => i % 3 === 0)
-            .slice(0, 12)) {
-            const moved = turnoutOn(api, person, asked, true);
+          // Each world asks all of them together. What a voter would do before
+          // being on the rolls raised it: the raise taken back out.
+          const went = turnoutsOn(
+            api,
+            adults.map((voter) => ({ voter, appeal: asked })),
+            true,
+          );
+          const unmovedAll = turnoutsOn(
+            controlApi,
+            adults.map(({ id }) => ({
+              voter: control.people.get(id)!,
+              appeal: asked,
+            })),
+            true,
+          );
+          const before = (t: TurnoutDecision) => {
+            const home = t.nonVotersRegistered;
+            return (
+              (t.propensity * home) / (1 - t.propensity + t.propensity * home)
+            );
+          };
+          const spread = [...adults.entries()]
+            .filter(
+              ([i]) =>
+                went[i]!.registered === 1 && unmovedAll[i]!.registered === 1,
+            )
+            .slice(0, 12);
+          for (const [i, person] of spread) {
+            const moved = went[i]!;
             expect(moved.web, person.id).toBeDefined();
             expect(moved.web!.recordId).toBe(row.id);
             expect(moved.web!.links).toEqual([LINK]);
             const parts = propensityOf(moved);
             // Equal to the size unless the propensity hit its ceiling of one.
             if (moved.propensity < 1)
-              expect(moved.propensity / parts, person.id).toBeCloseTo(
-                1 + size,
-                9,
-              );
+              expect(before(moved) / parts, person.id).toBeCloseTo(1 + size, 9);
             // The same person at the same question in the control world
             // carries no web link.
-            const unmoved = turnoutOn(
-              controlApi,
-              control.people.get(person.id)!,
-              asked,
-              true,
-            );
+            const unmoved = unmovedAll[i]!;
             expect(unmoved.web, person.id).toBeUndefined();
-            expect(unmoved.propensity, person.id).toBeCloseTo(
+            expect(before(unmoved), person.id).toBeCloseTo(
               Math.min(1, propensityOf(unmoved)),
-              12,
+              9,
             );
             seen.push(
               `${person.id} ${moved.propensity.toFixed(4)} (own parts ${Math.min(1, parts).toFixed(4)}) against ${unmoved.propensity.toFixed(4)} in the control`,

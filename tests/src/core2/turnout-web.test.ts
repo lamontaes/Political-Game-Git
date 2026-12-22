@@ -17,7 +17,7 @@ import {
   OUTCOME_WEB_MODULE_ID,
   type WebMonth,
 } from "../../../src/core2/modules/outcome-web";
-import { turnoutOn } from "../../../src/core2/modules/voting";
+import { turnoutsOn } from "../../../src/core2/modules/voting";
 import { propensityOf } from "../../../src/core2/turnout";
 import { ageOnElection } from "../../../src/core2/turnout-web";
 import { coreAPI } from "../../../src/core2/state";
@@ -68,17 +68,26 @@ describe(`turnout and the outcome web (${place.name}, seed ${seed})`, () => {
     // American Samoa, seed 92f2516ed09e788a read the earlier, unshifted factor).
     advanceCore(world.core, addDays(makeIsoDate(world.core.date), 1));
     const seen: { age: number; factor: number; recordId: string }[] = [];
-    for (const person of adults.filter((_, i) => i % 3 === 0).slice(0, 12)) {
-      const t = turnoutOn(api, person, appeal);
+    // The day asks all of them together.
+    const went = turnoutsOn(
+      api,
+      adults.map((voter) => ({ voter, appeal })),
+    );
+    const spread = [...adults.entries()]
+      .filter(([i]) => i % 3 === 0)
+      .slice(0, 12);
+    for (const [i, person] of spread) {
+      const t = went[i]!;
       expect(t.web, person.id).toBeDefined();
       expect(t.web!.recordId).toBe(row.id);
       expect(t.web!.links).toEqual(["independent-redistricting-to-turnout"]);
-      // A voter on the rolls turns out at their propensity over the survey's
-      // registered share of people like them (the calibration is of everyone),
-      // so the web's factor is what is left when that share is put back.
+      // The calibration is of everyone. A voter on the rolls is raised from it
+      // by how few of the people like them who stay home are registered, so
+      // the web's factor is what is left when that is taken back out.
+      const home = t.nonVotersRegistered;
       const factor =
         (t.registered === 1
-          ? t.propensity * t.surveyRegistered
+          ? (t.propensity * home) / (1 - t.propensity + t.propensity * home)
           : t.propensity) / propensityOf(t);
       // Equal unless the propensity hit its ceiling of one, or the voter is
       // not on the rolls (their turnout is the polls' registration cost's).
