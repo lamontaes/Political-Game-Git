@@ -44,8 +44,8 @@ import type { ModuleRow } from "../module-data";
 import type { CoreAPI, CoreModule, CoreState, Source } from "../types";
 import { giveLivingCost, spendLivingCost } from "../official-living";
 import payFacts from "../../../data/source/official-office-pay/facts.json" with { type: "json" };
-import { officeById, termById } from "../offices-reads";
-import { congressTitle } from "../offices-state";
+import { OFFICES_MODULE_ID, officeById, termById } from "../offices-reads";
+import { cabinetTitle, congressTitle } from "../offices-state";
 import { outsideGovernment } from "../outside-governments";
 import { placeStateKey } from "../place-map";
 import { keepsWhy } from "../why-kept";
@@ -314,12 +314,24 @@ function countedUntilMet(api: CoreAPI, row: OfficialRow): boolean {
 
 /**
  * The title of the office an official holds, as its own record spells it for
- * that state. A member of Congress from another state has no office record
- * here, so theirs is their delegation's.
+ * that state: by their term, or for one named to a vacancy before a term is
+ * written, by the office of that kind. A cabinet post and another state's
+ * seat in Congress have no office record here, so the law and that state's
+ * delegation name them.
  */
 function officeTitleOf(api: CoreAPI, row: OfficialRow): string {
   const term = row.termId ? termById(api, row.termId) : undefined;
-  const title = term ? officeById(api, term.officeId)?.title : undefined;
+  const office = term
+    ? officeById(api, term.officeId)
+    : (
+        api
+          .moduleState(OFFICES_MODULE_ID)
+          .table("offices")
+          .query("byJurisdiction", [
+            isFederal(row) ? "US" : row.stateKey,
+          ]) as unknown as { kind: string; title: string }[]
+      ).find((held) => held.kind === row.officeKind);
+  const title = office?.title ?? cabinetTitle(row.seatId);
   if (title) return title;
   if (row.bodyKind === "us-senate" || row.bodyKind === "us-house")
     return congressTitle(row.stateKey, row.bodyKind);

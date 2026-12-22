@@ -17,6 +17,7 @@ import representation from "./data/offices/federal-representation.json" with { t
 import stateOfficeResearch from "../../data/research/offices/state-offices.json" with { type: "json" };
 import seatsAndBallots from "../../data/research/offices/seats-and-ballots.json" with { type: "json" };
 import filingResearch from "../../data/research/elections/filing-requirements.json" with { type: "json" };
+import succession from "../../data/research/offices/presidential-succession.json" with { type: "json" };
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import { districtIdentityCatalog } from "../districts/catalog";
 import { placeDistrictJoin } from "../districts/place-membership";
@@ -454,6 +455,14 @@ export const congressTitle = (
   body === "us-senate"
     ? "U.S. Senator"
     : (REPRESENTATION[stateKey]?.houseMember ?? "U.S. Representative");
+
+/** The title of the President's cabinet post a seat is ("seat:cabinet:US:state:0": "Secretary of State"), by the law that lists them. */
+export const cabinetTitle = (seatId: string): string | undefined => {
+  const key = /^seat:cabinet:US:([^:]+):/.exec(seatId)?.[1];
+  return succession.line.find(
+    (row) => row.kind === "cabinet" && row.key === key,
+  )?.title;
+};
 
 /** Federal offices covering the town. */
 export function federalOffices(

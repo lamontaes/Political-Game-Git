@@ -15,6 +15,7 @@ import {
   officeById,
   servingTermsOf,
 } from "./modules/offices";
+import { cabinetTitle } from "./offices-state";
 import { coreAPI } from "./state";
 import type { CoreState } from "./types";
 
@@ -107,7 +108,10 @@ export function jobPositionSaid(
   const seat = personWorkOf(core, job.personId).offices.find(
     (office) => office.organizationId,
   );
-  return seat?.seats === 1 ? `the ${said}` : said;
+  const alone = seat
+    ? seat.seats === 1
+    : cabinetTitle(job.id.replace(/^job:office:/, "")) !== undefined;
+  return alone ? `the ${said}` : said;
 }
 
 /** A title that names a body of several members, not one seat in it. */
