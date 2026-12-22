@@ -772,12 +772,19 @@ type Answer = "issue" | "decline" | "pass";
 const ANSWERS: Readonly<
   Record<string, Readonly<Partial<Record<Answer, string>>>>
 > = controls.orders.answers;
+/** The words on each button, held once however many duties share it. */
+const ANSWER_WORDS: Readonly<Record<string, string>> =
+  controls.orders.answerWords;
 
 /** The buttons a waiting duty has, each with its words; a duty without them is a fault, never a blank button. */
 function answersFor(key: string): { how: Answer; label: string }[] {
   const words = Object.entries(ANSWERS[key] ?? {}) as [Answer, string][];
   if (!words.length) throw new Error(`No answers are worded for ${key}`);
-  return words.map(([how, label]) => ({ how, label }));
+  return words.map(([how, word]) => {
+    const label = ANSWER_WORDS[word];
+    if (!label) throw new Error(`No button is worded ${word}`);
+    return { how, label };
+  });
 }
 
 /** Everyone an open state post could go to, best first; only someone who may be asked now is offered. */

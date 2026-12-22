@@ -61,6 +61,11 @@ describe("the MEETINGS switch shows only where the seat's body meets", () => {
       const note = `${place.name} (${place.seed})`;
       expect(keysOf(state.office.id), `${note}: state representative`).toEqual([
         "floor",
+        "cases",
+        "hearing",
+        "committee",
+        "caucus",
+        "colleagues",
       ]);
       expect(keysOf(city.office.id), `${note}: council member`).toContain(
         "meetings",
