@@ -17,6 +17,7 @@ import representation from "./data/offices/federal-representation.json" with { t
 import stateOfficeResearch from "../../data/research/offices/state-offices.json" with { type: "json" };
 import seatsAndBallots from "../../data/research/offices/seats-and-ballots.json" with { type: "json" };
 import filingResearch from "../../data/research/elections/filing-requirements.json" with { type: "json" };
+import succession from "../../data/research/offices/presidential-succession.json" with { type: "json" };
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import { districtIdentityCatalog } from "../districts/catalog";
 import { placeDistrictJoin } from "../districts/place-membership";
@@ -446,6 +447,23 @@ function seatElectionYear(
     : year + 2;
 }
 
+/** What a state's or territory's member of each house of Congress is called ("Delegate", "Resident Commissioner"). */
+export const congressTitle = (
+  stateKey: string,
+  body: "us-senate" | "us-house",
+): string =>
+  body === "us-senate"
+    ? "U.S. Senator"
+    : (REPRESENTATION[stateKey]?.houseMember ?? "U.S. Representative");
+
+/** The title of the President's cabinet post a seat is ("seat:cabinet:US:state:0": "Secretary of State"), by the law that lists them. */
+export const cabinetSeatTitle = (seatId: string): string | undefined => {
+  const key = /^seat:cabinet:US:([^:]+):/.exec(seatId)?.[1];
+  return succession.line.find(
+    (row) => row.kind === "cabinet" && row.key === key,
+  )?.title;
+};
+
 /** Federal offices covering the town. */
 export function federalOffices(
   stateKey: string,
@@ -506,7 +524,7 @@ export function federalOffices(
         governmentName: "United States Senate",
         bodyName: "United States Senate",
         kind: "us-senate",
-        title: "U.S. Senator",
+        title: congressTitle(stateKey, "us-senate"),
         seats: 2,
         termYears: 6,
         termStarts: "01-03",
@@ -547,7 +565,7 @@ export function federalOffices(
       governmentName: "United States House of Representatives",
       bodyName: "United States House of Representatives",
       kind: delegate ? "us-house-delegate" : "us-house",
-      title: special?.houseMember ?? "U.S. Representative",
+      title: congressTitle(stateKey, "us-house"),
       seats: Math.max(house.length, 1),
       termYears: houseTerm,
       // Every seat is up together: terms end at noon on January 3 of an odd

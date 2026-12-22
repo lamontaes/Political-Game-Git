@@ -1,10 +1,23 @@
 /**
  * A government that keeps no treasury at its own scale in this world (the
- * federal government, another state's) as an outside party: it pays its own
- * officials and receives what escheats to it, recorded as an outside flow on
- * the journal.
+ * federal government, another state's, a county or town the world doesn't
+ * model) as an outside party: it pays its own officials and receives the taxes
+ * and estates due to it, recorded as an outside flow on the journal.
  */
+import { localGovernmentName } from "./government-proper-name";
+import { corePlaceStateIdentities } from "./place-lookup";
 import type { CoreAPI, Source } from "./types";
+
+/** A government's name from its key, as people write it ("Ohio", "Smiths Station"); the nation's is its key ("US"). */
+function governmentName(governmentKey: string): string {
+  if (governmentKey === "US") return governmentKey;
+  const name =
+    corePlaceStateIdentities().find(
+      (row) => row.jurisdictionKey === governmentKey,
+    )?.name ?? localGovernmentName(governmentKey);
+  if (!name) throw new Error(`No government on record for ${governmentKey}.`);
+  return name;
+}
 
 export function outsideGovernment(api: CoreAPI, governmentKey: string): string {
   const id = `organization:outside-government:${governmentKey}`;
@@ -19,7 +32,7 @@ export function outsideGovernment(api: CoreAPI, governmentKey: string): string {
     api.addOrganization({
       id,
       placeId: governmentKey,
-      name: governmentKey,
+      name: governmentName(governmentKey),
       kind: "government-outside",
       liquidMinor: 0,
       outsideFlow: source,

@@ -111,6 +111,7 @@ function seatDistrict(seatId: string): string | null {
 // Another state's offices as plain definitions (titles, seats), for a view
 // that names them without creating them in the world.
 export {
+  cabinetSeatTitle,
   federalOffices,
   partisanBallot,
   placeSideLabel,
