@@ -4,7 +4,7 @@ Current as of 2026-10-30, 03:05 UTC (CTO, the owner's second account). This repl
 
 **Two mergers.** Merger 0 takes even PR numbers, Merger 1 odd ones. Either takes any line below when the other is busy. Each merge is pinned to the head you checked.
 
-**Rules for every line** (`.agents/rules/smart-and-look-first.md`, `merger` skill):
+**Rules for every line** (`.agents/rules/smart-and-look-first.md` (removed), `merger` skill):
 
 - You are not the session that wrote the PR. Run the changed-file checks on the merged result and try once to break the claim on another drawn place or seed.
 - Read every workflow on main (Release, Deterministic validation, M0 guards, Every place nightly), not only Release. A red that reproduces on clean main never blocks a PR; it belongs to the red-main fixer.

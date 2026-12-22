@@ -7,7 +7,7 @@ name: Twenty year nightly
 # year fails the job, and its last line names the place, world seed and year.
 # Replay a red night with the place key and world seed from that line:
 #   npm run long-game -- --place <key> --world-seed <seed>
-# (heavy-runs skill). The nightly does not yet open a pool item for a red night
+# (verify skill). The nightly does not yet open a pool item for a red night
 # (the every-place nightly does not either); a later change must add that step.
 on:
   schedule:

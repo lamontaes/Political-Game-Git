@@ -13,7 +13,7 @@ import baseline from "./daily-register-baseline.json";
 
 /**
  * Not everything every day, and summaries are automatic (owner, Nov 10;
- * .agents/rules/cadence-and-summaries.md). Every daily step an engine runs
+ * docs/design/daily-register.md). Every daily step an engine runs
  * (a module's onDay or onAfterDay) and every table a world
  * keeps (each core field, module table and world part, as dev mode's records
  * proof sees them) has a line in docs/design/daily-register.md. A daily step,
@@ -115,7 +115,7 @@ describe("the daily register", () => {
         (id) =>
           `| \`${id}\` | <cadence> | <what it does each day> | <why it must be daily> | <what the player sees> | <seconds a year> | <approved: Fable B or CTO, date, #pr> |`,
       ),
-      `Add these lines under "Daily steps" in ${REGISTER} (skill cadence-and-summaries), or move the step onto its calendar date`,
+      `Add these lines under "Daily steps" in ${REGISTER} (skill simulation), or move the step onto its calendar date`,
     ).toEqual([]);
   });
 
@@ -126,7 +126,7 @@ describe("the daily register", () => {
         (id) =>
           `| \`${id}\` | <per thing, folds or grows> | <what one row is, or its fold and readers' windows> | <rows a year> | <approved, if it grows> |`,
       ),
-      `Add these lines under "Kept tables" in ${REGISTER} (skill cadence-and-summaries)`,
+      `Add these lines under "Kept tables" in ${REGISTER} (skill simulation)`,
     ).toEqual([]);
   });
 
