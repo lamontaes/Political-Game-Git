@@ -1256,6 +1256,23 @@
       ]
     },
     {
+      "id": "legislature.go-to-a-member",
+      "site": "src/core2/modules/legislature.ts",
+      "owner": "session D",
+      "route": "formula",
+      "traitWeightParameter": "traitWeightLegislatureGoToAMember",
+      "options": [
+        {
+          "id": "leave-it",
+          "actKinds": ["stay-quiet", "withdraw"]
+        },
+        {
+          "id": "go",
+          "actKinds": ["speak-out", "engage"]
+        }
+      ]
+    },
+    {
       "id": "legislature.budget-priorities",
       "site": "src/core2/modules/legislature.ts",
       "owner": "OPUS-GOV",

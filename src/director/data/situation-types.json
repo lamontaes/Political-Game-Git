@@ -4142,6 +4142,25 @@
           "causeEngine": "legislature",
           "causeRecord": "bill-presented",
           "bind": {
+            "visitor": "member-for-the-bill",
+            "you": "subject"
+          },
+          "opener": "visitor"
+        },
+        {
+          "match": {
+            "label": "cause:event:bill-presented",
+            "selfNamed": true,
+            "causeFacts": [
+              {
+                "key": "executiveId",
+                "is": "subject"
+              }
+            ]
+          },
+          "causeEngine": "legislature",
+          "causeRecord": "bill-presented",
+          "bind": {
             "visitor": "lobbyist",
             "you": "subject"
           },

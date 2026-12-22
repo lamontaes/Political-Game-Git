@@ -48,6 +48,8 @@ import replyMoves from "../data/legislature/vote-replies.json" with { type: "jso
 
 const carryEndings = replyMoves.carry;
 const signOnMoves = replyMoves.signOn;
+/** The votes a member comes to another for: 1 a yes, -1 a no (SG-LEGISLATURE-nobody-asks-for-a-no). */
+const ASK_SIDES: readonly number[] = replyMoves.askSides.sides;
 import ties from "../../../data/research/elections/tie-rules-2026.json" with { type: "json" };
 import provisionQuestions from "../../../data/research/legislature/provision-questions.json" with { type: "json" };
 import { POLICY_QUESTIONS, policySeriesAtLevel } from "../policy-answers";
@@ -537,6 +539,8 @@ export const LEGISLATURE_MODULE: CoreModule = {
       },
       /** The evening before a floor vote, the sponsor's ask of a member the bill needs, by the record that names it. */
       voteAsks: {},
+      /** The bills a floor takes up that the members of the player's chamber have weighed coming to them about (`membersComeAbout`). */
+      visitsWeighed: {},
       /** The player's ask of a colleague to sign on to a bill they drafted, by the record that names it (`askToSignOn`). */
       /**
        * Where a colleague stands on a bill, as someone learned it: in
@@ -553,6 +557,7 @@ export const LEGISLATURE_MODULE: CoreModule = {
   onDay: (api) => {
     committeesBeforeTheFloor(api);
     askBeforeTheRoll(api);
+    membersComeAbout(api);
     overridesDue(api);
   },
   eventKinds: ["scene.reply"],
@@ -915,17 +920,6 @@ export function playerSitsOnCommittee(api: CoreAPI, bill: BillRow): boolean {
 }
 
 /**
- * The evening before a floor vote in a chamber where the player sits, the
- * sponsor counts the chamber the way the whip count does (`whipCount`: a
- * chosen vote as chosen, the player undecided until they choose) and, where
- * the bill would fail, asks the members it needs for their vote: those
- * against it or undecided whom a favor from the sponsor would carry over,
- * nearest the line first, until the count would pass. Each ask is a record
- * naming the bill, the member asked and the sponsor, which the scene of the
- * ask is staged from and the member's answer cites (`keepReply`). A bill the
- * asks could not carry, or one already passing, is asked about by no one.
- */
-/**
  * The evening before a floor day, each bill the floor takes up goes before its
  * first chamber's committee on a day of its own, as a scheduled bill does
  * (`holdCommittee`): the committee hears it, marks it up and reports it or
@@ -954,6 +948,186 @@ function committeesBeforeTheFloor(api: CoreAPI): void {
   }
 }
 
+/**
+ * Whether a bill on the floor's agenda gets there. A bill its committee held
+ * never does, so no one asks; nor one whose committee in the chamber whose
+ * turn it is has not met yet (it meets on the floor day when the player sits
+ * on it, or waits on the player's press) and whose chair will not hear it.
+ */
+function reachesTheFloor(
+  api: CoreAPI,
+  bill: BillRow,
+  now: string | undefined,
+): boolean {
+  return !(
+    committeeRecords(api, bill.id).some((c) => !c.reported) ||
+    (now !== undefined &&
+      !table(api, "committees").get(`committee:${bill.id}:${now}`) &&
+      members(api, now).length >
+        campaignParameter("committeeOfTheWholeMaximum") &&
+      committeeSeats(api, bill, now) &&
+      !chairHears(api, bill, now).heard)
+  );
+}
+
+/**
+ * How much a member has to go and see someone about a bill: how far they stand
+ * from the line on it either way, how close the two are, and whether they are
+ * one to go and ask. Above zero they go.
+ */
+function reasonToCome(
+  api: CoreAPI,
+  memberId: string,
+  personId: string,
+  position: number,
+): number {
+  const bare =
+    Math.abs(position) +
+    closenessBetween(api.state as CoreState, memberId, personId);
+  return (
+    bare +
+    leanedTerm(
+      api.state,
+      api.state.people.get(memberId)!,
+      "legislature.go-to-a-member",
+      "go",
+      "leave-it",
+      bare,
+    )
+  );
+}
+
+/** Of the members on one side of a bill, the one with the most reason to go and see a person about it, if any goes. */
+function whoComes(
+  api: CoreAPI,
+  personId: string,
+  onTheSide: readonly { readonly id: string; readonly position: number }[],
+): string | undefined {
+  return onTheSide
+    .filter((row) => api.state.people.get(row.id)?.alive)
+    .map((row) => ({
+      id: row.id,
+      reason: reasonToCome(api, row.id, personId, row.position),
+    }))
+    .filter((row) => row.reason > 0)
+    .sort((a, b) => b.reason - a.reason || a.id.localeCompare(b.id))[0]?.id;
+}
+
+/**
+ * Once a bill is on the agenda of the player's chamber, a member who cares
+ * about it comes to the player for their vote, days before the roll when the
+ * agenda is out that early: the one with the most reason on each side
+ * (`whoComes`), beside the sponsor, who counts and asks on the evening before
+ * (`askBeforeTheRoll`). A player who has said how they vote, or signed on to
+ * the bill, is asked for a yes by no one. Weighed once for each bill and
+ * chamber, when the agenda first carries it.
+ */
+function membersComeAbout(api: CoreAPI): void {
+  const player =
+    snapshotExplicitControlV1(api.state).personId ??
+    (api.state as CoreState).playerId;
+  if (!player || !api.state.people.get(player)?.alive) return;
+  const weighed = table(api, "visitsWeighed");
+  for (const term of servingTermsOf(api, player)) {
+    const chamber = term.officeId;
+    const floorDate = (
+      carried(api, "sittingReader")?.(api, chamber) as
+        Sitting | null | undefined
+    )?.date;
+    if (!floorDate || floorDate <= api.state.date) continue;
+    for (const bill of floorAgendaOn(api, floorDate)) {
+      const id = `${bill.id}|${chamber}`;
+      if (
+        chamberNow(api, bill) !== chamber ||
+        weighed.get(id) ||
+        bill.sponsorId === player ||
+        table(api, "choices").get(`${bill.id}|${player}`) ||
+        !reachesTheFloor(api, bill, chamber)
+      )
+        continue;
+      weighed.put({ id, date: api.state.date } as unknown as ModuleRow);
+      const stands = members(api, chamber)
+        .map(memberKey)
+        .filter(
+          (key) =>
+            key !== player &&
+            key !== bill.sponsorId &&
+            api.state.people.get(key)?.alive,
+        )
+        .map((key) => ({
+          id: key,
+          position: positionOn(api, bill, key).total,
+        }));
+      for (const side of ASK_SIDES) {
+        if (side > 0 && bill.cosponsors?.includes(player)) continue;
+        const askerId = whoComes(
+          api,
+          player,
+          stands.filter((row) => row.position * side > 0),
+        );
+        if (!askerId) continue;
+        const ask = {
+          bill,
+          chamber,
+          askedId: player,
+          askerId,
+          floorDate,
+          side,
+        };
+        recordAsk(
+          api,
+          ask,
+          askEvent(
+            api,
+            ask,
+            [],
+            `A member comes to another about ${bill.number}, on the agenda for ${floorDate}`,
+          ),
+        );
+      }
+    }
+  }
+}
+
+/**
+ * The member who goes to the executive about a bill on their desk, besides its
+ * sponsor: of those who voted for it, the one with the most reason to go.
+ */
+export function memberForTheDesk(
+  api: CoreAPI,
+  billId: string,
+  executiveId: string,
+): string | undefined {
+  const bill = billOf(api, billId);
+  return whoComes(
+    api,
+    executiveId,
+    votesOn(api, billId)
+      .filter(
+        (row) =>
+          row.vote === "yes" &&
+          !row.override &&
+          row.memberId !== bill.sponsorId &&
+          row.memberId !== executiveId,
+      )
+      .map((row) => ({
+        id: row.memberId,
+        position: positionOn(api, bill, row.memberId).total,
+      })),
+  );
+}
+
+/**
+ * The evening before a floor vote in a chamber where the player sits, the
+ * sponsor counts the chamber the way the whip count does (`whipCount`: a
+ * chosen vote as chosen, the player undecided until they choose) and, where
+ * the bill would fail, asks the members it needs for their vote: those
+ * against it or undecided whom a favor from the sponsor would carry over,
+ * nearest the line first, until the count would pass. Each ask is a record
+ * naming the bill, the member asked and the sponsor, which the scene of the
+ * ask is staged from and the member's answer cites (`keepReply`). A bill the
+ * asks could not carry, or one already passing, is asked about by no one.
+ */
 function askBeforeTheRoll(api: CoreAPI): void {
   const player =
     snapshotExplicitControlV1(api.state).personId ??
@@ -970,21 +1144,7 @@ function askBeforeTheRoll(api: CoreAPI): void {
   for (const bill of floorAgendaOn(api, floorDate)) {
     const sponsor = api.state.people.get(bill.sponsorId);
     const now = chamberNow(api, bill);
-    // A bill its committee held never reaches the floor, so no one asks; nor
-    // one whose committee in the chamber whose turn it is has not met yet (it
-    // meets on the floor day when the player sits on it, or waits on the
-    // player's press) and whose chair will not hear it.
-    if (
-      !sponsor?.alive ||
-      committeeRecords(api, bill.id).some((c) => !c.reported) ||
-      (now !== undefined &&
-        !table(api, "committees").get(`committee:${bill.id}:${now}`) &&
-        members(api, now).length >
-          campaignParameter("committeeOfTheWholeMaximum") &&
-        committeeSeats(api, bill, now) &&
-        !chairHears(api, bill, now).heard)
-    )
-      continue;
+    if (!sponsor?.alive || !reachesTheFloor(api, bill, now)) continue;
     // The chamber whose turn it is votes tomorrow (a later chamber on its own
     // sitting, once the first passed the bill): its members are asked tonight.
     for (const chamber of [now]) {
@@ -1047,6 +1207,7 @@ function askBeforeTheRoll(api: CoreAPI): void {
           askedId,
           askerId: bill.sponsorId,
           floorDate,
+          side: 1,
         };
         recordAsk(
           api,
@@ -1063,17 +1224,19 @@ function askBeforeTheRoll(api: CoreAPI): void {
   }
 }
 
-/** An ask of one member, by who brought the bill, for their vote on it when the floor takes it up. */
+/** An ask of one member for their vote on a bill when the floor takes it up. */
 export interface AskAhead {
   readonly bill: BillRow;
   readonly chamber: string;
   readonly askedId: string;
   readonly askerId: string;
   readonly floorDate: string;
+  /** The vote asked for: 1 yes, -1 no. */
+  readonly side: number;
 }
 
 const askIdOf = (ask: AskAhead) =>
-  `vote-ahead:${ask.bill.id}:${ask.chamber}:${ask.askedId}`;
+  `vote-ahead:${ask.bill.id}:${ask.chamber}:${ask.askedId}:${ask.askerId}`;
 
 /** The record an ask of one member writes. Writes nothing. */
 function askEvent(
@@ -1098,7 +1261,7 @@ function askEvent(
       floorDate,
       askedId,
       askerId,
-      side: "yes",
+      side: ask.side > 0 ? "yes" : "no",
       asked: asked.join(","),
     },
   };
@@ -1112,7 +1275,7 @@ function recordAsk(api: CoreAPI, ask: AskAhead, event: CoreEventInput): string {
     billId: ask.bill.id,
     askedId: ask.askedId,
     askerId: ask.askerId,
-    side: 1,
+    side: ask.side,
     floorDate: ask.floorDate,
   } satisfies VoteAsk as unknown as ModuleRow);
   api.emit(event);
@@ -1161,7 +1324,7 @@ export function votesBetween(
         !members(api, chamber).some((term) => memberKey(term) === askedId)
       )
         continue;
-      const ask = { bill, chamber, askedId, askerId, floorDate };
+      const ask = { bill, chamber, askedId, askerId, floorDate, side: 1 };
       const askId = askIdOf(ask);
       votes.push({
         ...ask,

@@ -28,11 +28,13 @@ import {
   billReach,
   bodyOf,
   executiveOf,
+  memberForTheDesk,
   memberKey,
   members,
   votesOn,
   type BillRow as LegislatureBill,
 } from "../core2/modules/legislature";
+import { lookingAhead } from "../core2/trait-decisions";
 import { MACRO_MODULE_ID } from "../core2/modules/macro";
 import {
   OFFICES_MODULE_ID,
@@ -168,6 +170,7 @@ export const CIVIC_FILLS: ReadonlySet<string> = new Set([
   "department-head",
   "sponsor",
   "lobbyist",
+  "member-for-the-bill",
   "town-hall-askers",
   "supporters",
   "volunteers",
@@ -508,6 +511,17 @@ export function civicFill(
       if (!api.state.modules.has(LEGISLATURE_MODULE_ID)) return [];
       const bill = billOf(api, moment);
       return bill ? free(living(core, [bill.sponsorId])) : [];
+    }
+    case "member-for-the-bill": {
+      // Besides the sponsor, the member who voted for the bill with the most
+      // reason to come to the one whose desk it is on. Reading who that is
+      // decides nothing, so no weighing is kept.
+      if (!api.state.modules.has(LEGISLATURE_MODULE_ID)) return [];
+      const bill = billOf(api, moment);
+      const comes =
+        bill &&
+        lookingAhead(() => memberForTheDesk(api, bill.id, moment.personId));
+      return comes ? free(living(core, [comes])) : [];
     }
     case "lobbyist": {
       // The lobbyist of a group whose recorded meetings on the bill are

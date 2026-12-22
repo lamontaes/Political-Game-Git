@@ -39,6 +39,7 @@ import {
   signOnRecord,
   opposedReasons,
   type VetoReason,
+  chambersOf,
   votesOn,
   type StudyRow,
 } from "../core2/modules/legislature";
@@ -3403,10 +3404,20 @@ function briefingFacts(
     };
 }
 
+/** Whether a member voted for a bill at its roll call (an override vote aside). */
+const votedYes = (
+  api: ReturnType<typeof coreAPI>,
+  billId: string,
+  memberId: string,
+): boolean =>
+  votesOn(api, billId).some(
+    (row) => row.memberId === memberId && row.vote === "yes" && !row.override,
+  );
+
 /**
  * What someone who comes to a bill's presentment may say of it: the day the
  * decision is due, how the chambers voted, and whose side the visitor is on
- * (the sponsor is for it; a group's lobbyist is against it and says what it
+ * (the sponsor and a member who voted for it are for it; a group's lobbyist is against it and says what it
  * costs the businesses they speak for), each citing the records it came from.
  */
 function deskFacts(
@@ -3489,11 +3500,23 @@ function deskFacts(
       sourceRecordIds: [bill.id],
     };
   else facts["no-cost"] = { text: "yes", sourceRecordIds: [bill.id] };
-  if (bill.sponsorId === visitorId) {
+  // A council has one chamber: only a bill that crossed two is said to have.
+  if (chambersOf(api, bill).length > P.one)
+    facts["two-chambers"] = {
+      text: "yes",
+      sourceRecordIds: [causeId, bill.id],
+    };
+  const sponsor = bill.sponsorId === visitorId;
+  if (sponsor || votedYes(api, bill.id, visitorId)) {
     facts.for = {
       text: said.number ?? bill.number,
       sourceRecordIds: [causeId],
     };
+    if (sponsor && facts["two-chambers"])
+      facts["carried-both-chambers"] = {
+        text: "yes",
+        sourceRecordIds: [causeId, bill.id],
+      };
     return;
   }
   const lobbied = meetingsOn(api, bill.id)

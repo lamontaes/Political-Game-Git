@@ -453,7 +453,7 @@ export function forceLegislatureScene(
     });
     written.push(bill.id, ...ran.records);
     if (ran.reason !== "event") return refuse("no-sitting", seated, written);
-    const asked = `vote-ahead:${bill.id}:${chamber}:${target}`;
+    const asked = `vote-ahead:${bill.id}:${chamber}:${target}:${playerId}`;
     if (!ran.records.includes(asked)) return refuse("no-ask", seated, written);
     // A first ask is answered with the colleague's no at the roll, which a later ask reads. The
     // director staged the ask the evening it was made, the scene the player meets before the roll.

@@ -22,5 +22,17 @@
     "addedAt": "2026-11-19",
     "replacement": "Laws and effects' fix (#10238 and the majority's amount and funding bills): a majority whose agenda is law files changes to amounts and funding bills, and the leader carries his own party's bills, so every drawn state's chain enacts law in a year; then the check goes back to one drawn town and this row is resolved.",
     "status": "open"
+  },
+  {
+    "id": "SG-LEGISLATURE-nobody-asks-for-a-no",
+    "kind": "partial-model",
+    "file": "src/core2/modules/legislature.ts",
+    "line": 0,
+    "whatItFakes": "A member who wants a bill to fail never comes to the player before the roll to ask for a no, and one who voted against it never comes to an executive to ask for a veto; only those for a bill come (askSides in src/core2/data/legislature/vote-replies.json holds the yes alone).",
+    "why": "The bank has no line in which one member asks another for a no, and the only line that asks an executive for a veto is a lobbyist's. No line is written here; the pull request lists the words needed.",
+    "addedBy": "session D",
+    "addedAt": "2026-12-22",
+    "replacement": "Written lines that ask a member for a no and an executive for a veto; then -1 joins askSides, the vote-asked scene takes both sides with its lines told apart by the vote asked for, and the member who voted no with the most reason goes to the desk.",
+    "status": "open"
   }
 ]

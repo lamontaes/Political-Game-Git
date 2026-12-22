@@ -15,6 +15,10 @@
   "price": ["bargain"],
   "absence": ["request"],
   "absent": ["decline"],
+  "askSides": {
+    "note": "The votes a member comes to another for before the roll: 1 a yes, -1 a no. A no is left out until the bank has words that ask for one (stopgap SG-LEGISLATURE-nobody-asks-for-a-no).",
+    "sides": [1]
+  },
   "carry": {
     "note": "The endings of the carry-bill scene (purpose-arcs.json) that answer an ask to carry a bill held for the player: carried files it under them, declined closes it; any other ending leaves the ask waiting.",
     "carried": ["carrying", "carrying-for-votes"],

@@ -4761,7 +4761,7 @@
           "role": "asker",
           "purpose": "desk-visit",
           "key": "desk-visit",
-          "requiresFacts": ["for", "bill", "deadline"]
+          "requiresFacts": ["carried-both-chambers", "for", "bill", "deadline"]
         }
       ],
       "bearing": "plain",
@@ -5093,7 +5093,7 @@
           "purpose": "desk-visit",
           "key": "desk-visit",
           "after": "refuse",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill", "two-chambers"]
         }
       ],
       "bearing": "plain",

@@ -1098,6 +1098,28 @@
       "notes": "No study of this decision was retrievable, so the row uses the default personality-behavior study (Fleeson & Gallagher 2009, average-level r = .42 to .56 over many occasions) scaled for a single occasion: the notes of default.personality-behavior put single-decision effects at r = .1 to .3, and this row takes the midpoint, r = .2. Plainly an estimate, not a measurement of this decision."
     },
     {
+      "id": "legislature.go-to-a-member",
+      "option": "go",
+      "trait": "any Big Five trait (general)",
+      "outcome": "a member going to another member, or to the executive, about a bill (single occasion)",
+      "effect": {
+        "kind": "correlation",
+        "value": 0.2,
+        "low": null,
+        "high": null
+      },
+      "source": {
+        "authors": "Fleeson, W., & Gallagher, P.",
+        "year": 2009,
+        "title": "The implications of Big Five standing for the distribution of trait manifestation in behavior: Fifteen experience-sampling studies and a meta-analysis",
+        "venue": "Journal of Personality and Social Psychology 97(6), 1097-1114",
+        "url": "https://doi.org/10.1037/a0016786"
+      },
+      "quote": "Results show that traits, contrary to expectations, were strongly predictive of individual differences in trait manifestation in behavior, predicting average levels with correlations between .42 and .56 (approaching .60 for stringently restricted studies).",
+      "quoteVerified": true,
+      "notes": "No study of this decision was retrievable, so the row uses the default personality-behavior study (Fleeson & Gallagher 2009, average-level r = .42 to .56 over many occasions) scaled for a single occasion: the notes of default.personality-behavior put single-decision effects at r = .1 to .3, and this row takes the midpoint, r = .2. Plainly an estimate, not a measurement of this decision."
+    },
+    {
       "id": "legislature.poison-pill",
       "option": "pill-move",
       "trait": "any Big Five trait (general)",
