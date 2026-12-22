@@ -350,10 +350,12 @@ export function purposeScene(
     variant?: string;
     /** Only looking: what a door would say does not count as said to the doors after it. */
     look?: boolean;
+    /** The moment, for one weighed ahead of its record and not on the ledger. */
+    moment?: Moment;
   } = {},
 ): PurposeSceneResult | null {
   const book = director.ledger.people.get(personId);
-  const moment = book?.momentsById.get(entry.momentId);
+  const moment = options.moment ?? book?.momentsById.get(entry.momentId);
   if (!moment) return null;
   // Each scene the moment stages is its own exchange, about its own record.
   const units = entry.bindings.flatMap((binding) => {
