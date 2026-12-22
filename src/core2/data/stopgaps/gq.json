@@ -148,5 +148,17 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T7 (owner, Nov 10)"
+  },
+  {
+    "id": "SG-GQ-last-room-to-homes",
+    "kind": "missing-record",
+    "file": "src/core2/counted-groups.ts",
+    "line": 730,
+    "whatItFakes": "When the only record of a town's group home, prison or dormitory is met, the other residents it stood for join the records of the town's ordinary homes, so the town's count holds but those people are read as living at home. Where the town has no counted home left either, they leave the counts (a village opened as a sample in a test: 18 people in Sportsmen Acres, Oklahoma).",
+    "why": "A record of a building's residents is kept only for people who can be met, so meeting the last one leaves nobody to stand for the rest.",
+    "addedBy": "campaign reach builder",
+    "addedAt": "2026-12-22",
+    "replacement": "The building keeps a record of its own for whoever is left when its last record is met.",
+    "status": "open"
   }
 ]

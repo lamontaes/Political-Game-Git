@@ -12,6 +12,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
+import {
+  bookCountedIllness,
+  illInPlace,
+} from "../../../src/core2/counted-illness";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { placePopulation } from "../../../src/core2/gov-rules/place-population";
@@ -88,6 +92,134 @@ it("no death leaves a counted record standing for less than one household", () =
       under.map((h) => `${h.id} stands for ${store.weightOf(h)}`),
       where,
     ).toEqual([]);
+    return;
+  }
+  throw new Error(
+    `no drawn town of a few thousand people: ${passedOver.join("; ")}`,
+  );
+}, 300_000);
+
+/** Months played for the deaths owed and paid. */
+const MONTHS = 3;
+
+it("the town pays for everyone who dies with a record that goes whole, month after month", () => {
+  // Each cohort owes the deaths its members' chances add up to and pays when
+  // someone falls ill. A record stands here for two and a half households. Two
+  // people of one home are ill, each in one of the homes it stands for: the
+  // first death leaves one and a half, too few to spare the second's, so the
+  // whole record dies and half a person more than was paid for goes with it.
+  // What the town owes afterwards has to have fallen by that half.
+  const passedOver: string[] = [];
+  for (let n = 0; n < 400; n += 1) {
+    const { place, where } = draw("owed", n);
+    const people = placePopulation(place.key, place.seed) ?? 0;
+    if (people < 2_000 || people > 4_000) {
+      passedOver.push(`${place.name}: ${people} people`);
+      continue;
+    }
+    const { core, store } = open(place, 2.5);
+    const api = coreAPI(core);
+    const placeId = lawChain(api).townPlaceId;
+    const table = (name: string) =>
+      api.moduleState("core2-renewal-v1").table(name);
+    const months = () =>
+      (
+        table("counts").rows() as unknown as {
+          readonly placeId: string;
+          readonly date: string;
+          readonly fellIll: readonly string[];
+          readonly deathCauses: Readonly<Record<string, number>>;
+          readonly expected: { readonly deaths: number };
+        }[]
+      )
+        .filter((row) => row.placeId === placeId)
+        .sort((a, b) => a.date.localeCompare(b.date));
+    const sum = (values: Iterable<number>) =>
+      [...values].reduce((m, k) => m + k, 0);
+    const owes = () =>
+      sum(
+        Object.values(
+          (
+            table("countedCarry").get(placeId) as unknown as {
+              readonly deaths: Readonly<Record<string, number>>;
+            }
+          ).deaths,
+        ),
+      );
+    const homeOf = (id: string) => {
+      const m = store.memberOf.get(id as never);
+      return m === undefined
+        ? undefined
+        : store.households[store.household[m]!];
+    };
+    const playMonth = () => {
+      const seen = months().length;
+      for (let day = 0; day < 40 && months().length === seen; day += 1)
+        advanceCore(core, addDays(makeIsoDate(core.date), 1));
+      expect(months().length, `${where}: a month's deaths`).toBe(seen + 1);
+      return months().at(-1)!;
+    };
+    playMonth();
+    /** What was paid for each person now ill: the people their illness is in. */
+    const paid = () =>
+      new Map(
+        illInPlace(api, placeId as never).map((row) => [
+          row.id as string,
+          { row, people: row.share ?? store.weightOf(homeOf(row.id)!) },
+        ]),
+      );
+    let wentWhole = 0;
+    for (let month = 0; month < MONTHS; month += 1) {
+      const ill = paid();
+      const pair = [...store.liveHouseholds()]
+        .filter(
+          (h) =>
+            h.placeId === placeId &&
+            !h.quarters &&
+            Math.abs(store.weightOf(h) - 2.5) < 0.25 &&
+            store.memberIdsOf(h).length > 2 &&
+            store.memberIdsOf(h).every((id) => !ill.has(id)),
+        )
+        .map((h) => store.memberIdsOf(h).slice(0, 2))[0];
+      if (!pair) throw new Error(`${where}: no home of three with nobody ill`);
+      for (const id of pair)
+        bookCountedIllness(api, {
+          id,
+          placeId,
+          onsetDate: core.date,
+          dueDate: addDays(makeIsoDate(core.date), 1),
+          countsId: "test",
+          share: 1,
+        } as never);
+      const before = { owes: owes(), paid: paid() };
+      const row = playMonth();
+      const now = paid();
+      const fell = sum(row.fellIll.map((id) => now.get(id)?.people ?? NaN));
+      const due = sum(
+        [...before.paid]
+          .filter(
+            ([id, { row: was }]) =>
+              now.get(id)?.row.onsetDate !== was.onsetDate &&
+              !core.people.has(id as never),
+          )
+          .map(([, { people }]) => people),
+      );
+      const died = sum(Object.values(row.deathCauses));
+      wentWhole += died - due;
+      // To a twentieth of a person: a home that leaves town the same day hands
+      // its people on, which moves the others' counts by thousandths.
+      expect(
+        owes(),
+        `${where}, month ${month + 1}: owed after ${died} died, ${due} of them paid for when they fell ill`,
+      ).toBeCloseTo(before.owes + row.expected.deaths - fell - (died - due), 1);
+    }
+    expect(
+      wentWhole,
+      `${where}: people who died with a record beyond those paid for`,
+    ).toBeGreaterThan(0);
+    process.stdout.write(
+      `deaths owed and paid: ${where}; ${wentWhole.toFixed(2)} people beyond those paid for over ${MONTHS} months\n`,
+    );
     return;
   }
   throw new Error(

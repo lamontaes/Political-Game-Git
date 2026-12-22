@@ -725,10 +725,13 @@ export class CountedStore {
       );
     // The only record of its kind here (a town's one group home): they join the
     // place's other homes, so meeting its one resident takes nobody off the counts.
-    if (!found.size)
+    if (!found.size) {
+      // stopgapId: SG-GQ-last-room-to-homes
+      stopgap("SG-GQ-last-room-to-homes");
       found = near(
         [...this.liveHouseholds()].filter((x) => x.placeId === h.placeId),
       );
+    }
     if (!found.size) return people;
     const added = people / found.size;
     this.version++;
