@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/589037598295/scratchpad/main; export OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" NODE_OPTIONS=--max-old-space-size=4096 ROOT=/tmp/claude-0/s/589037598295/scratchpad/main OUT=/tmp/claude-0/s/589037598295/scratchpad/measure/gap
+printf '%s\n' "b2 house campaign" "b1 ushouse campaign" "b1 county idle" "b1 governor idle" "b1 governor campaign" | xargs -P 2 -I{} bash -c 'set -- {}; timeout 2400 node --import tsx /tmp/claude-0/s/589037598295/scratchpad/measure/run-gap.mts $1 $2 $3 > /tmp/claude-0/s/589037598295/scratchpad/log/gap-$2-$1-$3.txt 2>&1; echo "$2 $1 $3 $?" >> /tmp/claude-0/s/589037598295/scratchpad/log/gap-done.txt'
+echo ALL4 >> /tmp/claude-0/s/589037598295/scratchpad/log/gap-done.txt
