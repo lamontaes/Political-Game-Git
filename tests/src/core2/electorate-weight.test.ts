@@ -29,33 +29,36 @@ function openTown(seed: string, key: string, countScale?: number) {
  * people of the households filled in since the opening (a record the player's
  * world named: an official, a candidate, a key person). `drawn` are the people
  * drawn into a building since, for those its last counted room stood for: they
- * never opened at the scale.
+ * never opened at the scale. `drawnMet` are those of them met in their turn.
  */
 function townRecords(core: ReturnType<typeof openTown>, town: string) {
   const store = residentsRuntime(core)!.store;
   let counted = 0,
     filledIn = 0,
-    drawn = 0;
+    drawn = 0,
+    drawnMet = 0;
   for (const h of store.households) {
     if (h.placeId !== town) continue;
-    if (h.source.estimatedFrom?.startsWith("Like the counted room "))
+    if (h.source.estimatedFrom?.startsWith("Like the counted room ")) {
       drawn += h.members.length;
-    else if (h.gone) filledIn += h.members.length;
+      if (h.gone) drawnMet += h.members.length;
+    } else if (h.gone) filledIn += h.members.length;
     else counted += store.countedCount(h);
   }
-  return { store, counted, filledIn, drawn };
+  return { store, counted, filledIn, drawn, drawnMet };
 }
 
 /**
  * What the scaled town's records stand for, held to its own opening: every
  * record opened at the scale, and a household filled in since hands over all
- * but itself, so nobody goes missing from the town's people.
+ * but itself, so nobody goes missing from the town's people. Someone drawn
+ * into a building and then met is one of those handed over, off the counts.
  */
 function nobodyMissing(scaled: ReturnType<typeof openTown>, where: string) {
   const town = lawChain(coreAPI(scaled)).townPlaceId;
   const s = townRecords(scaled, town);
   expect(s.store.weightedPeople(town), where).toBeCloseTo(
-    SCALE * s.counted + (SCALE - 1) * s.filledIn,
+    SCALE * s.counted + (SCALE - 1) * s.filledIn - s.drawnMet,
     6,
   );
 }

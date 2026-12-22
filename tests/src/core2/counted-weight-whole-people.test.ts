@@ -272,8 +272,16 @@ it("meeting every resident of a town's group homes leaves the rest counted in th
       if (alone && store.countedCount(h) === 2) {
         const all = store.weightedPeople(placeId);
         const there = living(h.quarters!);
+        const drawnBefore = store.households.length;
         for (const id of store.memberIdsOf(h)) bereaved.add(id);
         countedPartDeath(core, store.memberIdsOf(h)[0]!, 1);
+        // The roommate left behind has a record of their own from now on.
+        const left = store.households.slice(drawnBefore);
+        expect(
+          left.map((x) => x.members.length),
+          `${where}: left behind`,
+        ).toEqual([1]);
+        for (const id of store.memberIdsOf(left[0]!)) bereaved.add(id);
         expect(
           all - store.weightedPeople(placeId),
           `${where}: dead`,
