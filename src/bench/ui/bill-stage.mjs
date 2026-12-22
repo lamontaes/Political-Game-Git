@@ -51,13 +51,57 @@ function labeledNames(label, people, onOpen, empty, words) {
   );
 }
 
+const fill = (text, facts) =>
+  text.replace(/\{(\w+)\}/g, (whole, key) => {
+    if (facts[key] === undefined || facts[key] === null)
+      throw new Error(`"${text}" has no ${key}`);
+    return String(facts[key]);
+  });
+
+/** One chamber's result in words: short of what the vote needed when most voted yes and it still failed. */
+export function resultText(entry, words) {
+  return entry.shortOf
+    ? fill(words.short, {
+        yes: entry.yes.length,
+        no: entry.no.length,
+        needed: entry.shortOf,
+      })
+    : entry.result;
+}
+
+/**
+ * What became of a bill, in words: which committee or chamber stopped it and by what count, or that it
+ * is law. Null while it is still before a body; `status` words one passed and waiting to be signed.
+ */
+export function endingText(stage, words, committees, status) {
+  const end = stage.ending;
+  if (!end) return null;
+  if (end.how === "pending") return status[end.status];
+  const key =
+    end.how === "law"
+      ? end.by
+      : end.how !== "vetoed"
+        ? end.how
+        : end.overridePending
+          ? "vetoed-waiting"
+          : end.failing
+            ? "vetoed-short"
+            : "vetoed";
+  return fill(words.endings[key], {
+    ...end,
+    ...end.failing,
+    committee: committees[end.committee],
+    executive: stage.desk.decided.find((row) => row.vote === "veto")?.name,
+  });
+}
+
 /** One chamber's result: the counts from the roll, then who voted each way. */
 function resultBlock(entry, words, onOpen) {
   return el(
     "div",
     { className: "stage-chamber" },
     el("b", {
-      textContent: `${entry.chamberTitle} · ${entry.result ?? `${words.yes} ${entry.yes.length}, ${words.no} ${entry.no.length}`}`,
+      textContent: `${entry.chamberTitle} · ${resultText(entry, words)}`,
     }),
     labeledNames(words.yes, entry.yes, onOpen, words.nobody, words),
     labeledNames(words.no, entry.no, onOpen, words.nobody, words),

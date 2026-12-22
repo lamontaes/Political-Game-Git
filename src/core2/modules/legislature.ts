@@ -8327,6 +8327,37 @@ export type BillEnding =
       readonly how: "session-ended";
     };
 
+/** Each chamber's count to override a veto against what it needed, from the vote's public record; null when none was taken. */
+export function overrideCounts(
+  api: CoreAPI,
+  billId: string,
+):
+  | readonly {
+      readonly chamber: string;
+      readonly yes: number;
+      readonly needed: number;
+      readonly members: number;
+    }[]
+  | null {
+  const record = api.state.durableLog.get(`veto-override:${billId}`);
+  const tallies = String(record?.facts?.tallies ?? "");
+  if (!tallies) return null;
+  return tallies.split(",").map((part) => {
+    // "<chamber>:<yes>/<needed>/<members>"; a chamber id holds colons of its own.
+    const at = part.lastIndexOf(":");
+    const [yes, needed, count] = part
+      .slice(at + 1)
+      .split("/")
+      .map(Number);
+    return {
+      chamber: part.slice(0, at),
+      yes: yes ?? 0,
+      needed: needed ?? 0,
+      members: count ?? 0,
+    };
+  });
+}
+
 export function billEnding(api: CoreAPI, billId: string): BillEnding {
   const bill = table(api, "bills").get(billId) as unknown as
     BillRow | undefined;
@@ -8344,29 +8375,8 @@ export function billEnding(api: CoreAPI, billId: string): BillEnding {
         .filter((a) => !a.allowed)
         .map((a) => ({ reason: a.reason, source: a.source })),
     };
-  if (bill.status === "vetoed") {
-    const record = api.state.durableLog.get(`veto-override:${bill.id}`);
-    const tallies = String(record?.facts?.tallies ?? "");
-    return {
-      how: "vetoed",
-      override: tallies
-        ? tallies.split(",").map((part) => {
-            // "<chamber>:<yes>/<needed>/<members>"; a chamber id holds colons of its own.
-            const at = part.lastIndexOf(":");
-            const [yes, needed, count] = part
-              .slice(at + 1)
-              .split("/")
-              .map(Number);
-            return {
-              chamber: part.slice(0, at),
-              yes: yes ?? 0,
-              needed: needed ?? 0,
-              members: count ?? 0,
-            };
-          })
-        : null,
-    };
-  }
+  if (bill.status === "vetoed")
+    return { how: "vetoed", override: overrideCounts(api, bill.id) };
   if (bill.status !== "failed")
     return bill.status === "drafted" && bill.chambersPassed?.length
       ? {

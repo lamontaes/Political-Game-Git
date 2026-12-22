@@ -1,7 +1,7 @@
 /* global URLSearchParams */
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: openBillPaper takes the page's context first.
 import { makeButton } from "./button.mjs";
-import { billStageSections } from "./bill-stage.mjs";
+import { billStageSections, endingText, resultText } from "./bill-stage.mjs";
 import { billPaper } from "./bill-paper.mjs";
 import { billFigures } from "./bill-figures.mjs";
 import { dateWords, moneyWords } from "../../english/plain-words.mjs";
@@ -155,6 +155,13 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
     },
   );
   if (show.draws !== mine) return;
+  // What became of it leads the page: the committee or chamber that stopped it, and the count.
+  const ended = endingText(
+    stage,
+    ctx.controls.billStage,
+    ctx.controls.officeDuties.committees,
+    floor.status,
+  );
   show(
     ...(backButton ? [backButton] : []),
     billPaper({
@@ -182,10 +189,21 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       }),
       // Where it is: the committee or body that has it, who filed it and the days, from the page view.
       where: {
-        heading: view.where.committee
-          ? ctx.keyWords(view.where.committee)
-          : view.where.bodyTitle,
+        heading:
+          ended ??
+          (view.where.committee
+            ? ctx.keyWords(view.where.committee)
+            : view.where.bodyTitle),
+        under: stage.ending?.chamberTitle ?? null,
         rows: [
+          stage.ending?.passedOn && {
+            label: floor.status.passed,
+            value: dateWords(stage.ending.passedOn),
+          },
+          stage.ending?.failedOn && {
+            label: words.decided,
+            value: dateWords(stage.ending.failedOn),
+          },
           view.where.filedBy?.name && {
             label: pageWords.filedBy,
             value: view.where.filedBy.name,
@@ -211,7 +229,7 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
           (t) => t.stage === "floor" && t.chamber === entry.chamber,
         );
         return {
-          big: entry.result,
+          big: resultText(entry, ctx.controls.billStage),
           text: entry.chamberTitle,
           rows: [
             ...(tally?.byParty ?? []).map((row) => ({
@@ -251,9 +269,6 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
         paper.effective,
         paper.floorDate
           ? `${floor.takenUp ?? ""} ${dateWords(paper.floorDate)}`
-          : null,
-        paper.decision
-          ? `${words.decided ?? ""}: ${floor.status?.[paper.decision.status] ?? ""}${paper.decision.decidedOn ? ` · ${dateWords(paper.decision.decidedOn)}` : ""}`
           : null,
       ],
     }),

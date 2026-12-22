@@ -10,6 +10,7 @@ import { spokenDesignation } from "../english/bill-names";
 import {
   amendmentsOn,
   billForm,
+  billEnding,
   billJurisdiction,
   billOf,
   billReach,
@@ -20,8 +21,10 @@ import {
   bodyRow,
   reachesTown,
   castMemberVote,
+  clotureVotesNeeded,
   estimateOfProvisions,
   executiveLean,
+  floorCountOf,
   moveAmendment,
   reviseBill,
   voteAmendment,
@@ -32,6 +35,7 @@ import {
   memberKey,
   members,
   motionOn,
+  overrideCounts,
   votesOn,
   type BillRow,
   type Provision,
@@ -163,16 +167,22 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
     vote: string;
     chamber?: string;
     override?: boolean;
+    itemIndex?: number;
     tieBreak?: boolean;
     position?: object;
   }[];
   const chambers = chambersOf(api, bill);
+  // What the veto's override needed in each chamber, from its own record. A roll on one vetoed line
+  // of a budget is another vote (`itemIndex`), and is no part of the bill's own.
+  const overrides = overrideCounts(api, bill.id);
   const byChamber = (override: boolean) =>
     chambers
       .map((chamber) => {
         const cast = rows.filter(
           (row) =>
-            row.chamber === chamber && Boolean(row.override) === override,
+            row.chamber === chamber &&
+            Boolean(row.override) === override &&
+            row.itemIndex === undefined,
         );
         return { chamber, cast };
       })
@@ -182,8 +192,14 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
           cast.filter((row) => row.vote === "yes").map(named),
         );
         const no = youFirst(cast.filter((row) => row.vote === "no").map(named));
-        // The result in words from the English engine's bank, by the roll call's own counts.
-        const carried = yes.length > no.length;
+        // The result in words from the English engine's bank. Whether it carried is the engine's own
+        // answer: more yes than no is not enough to end debate in the Senate or to override a veto.
+        const needed = override
+          ? overrides!.find((row) => row.chamber === chamber)!.needed
+          : clotureVotesNeeded(api, chamber);
+        const carried = override
+          ? yes.length >= needed
+          : floorCountOf(api, bill.id, chamber)!.carried;
         const key = carried
           ? override
             ? "passed"
@@ -194,6 +210,8 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
         return {
           chamber,
           chamberTitle: title(chamber),
+          /** The votes it needed, when most voted yes and it still failed; the screen says so. */
+          shortOf: !carried && yes.length > no.length ? needed : null,
           result: screenLine("bill-paper", `bill-paper.result.${key}`, {
             yes: yes.length,
             no: no.length,
@@ -304,6 +322,27 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
                       : "drafted"
                   : "other";
 
+  // What became of the bill, from the legislature's own ending, with the names the screen says.
+  const end = billEnding(api, bill.id);
+  const failing =
+    end.how === "vetoed"
+      ? (end.override?.find((row) => row.yes < row.needed) ?? null)
+      : null;
+  const at = failing?.chamber ?? ("chamber" in end ? end.chamber : null);
+  const ending =
+    bill.status === "drafted"
+      ? null
+      : {
+          ...end,
+          status: bill.status,
+          chamberTitle: at ? title(at) : null,
+          /** The chamber whose vote to override the veto fell short, and by what. */
+          failing,
+          overridePending: overridePending(api, bill.id),
+          passedOn: bill.passedOn ?? null,
+          failedOn: bill.failedOn ?? null,
+        };
+
   // The player's own seat on the bill: whether they sit in a chamber it goes through, and the
   // vote they have chosen (none chosen means they vote as their own position decides).
   const sits = chambers.some((chamber) =>
@@ -375,6 +414,7 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
     number: spokenDesignation(bill.number, bill.form.kind),
     status: bill.status,
     stage,
+    ending,
     desk,
     amendments,
     /**
