@@ -105,7 +105,13 @@ try {
   let panel = false;
   for (let i = 0; i < 80 && !panel; i += 1) {
     if (await visible("meeting")) panel = true;
-    else if (await visible("talk-next"))
+    else if (await visible("desk")) {
+      // A mayor's desk holds other business on the way: left to them, else its first act that settles it.
+      const acts = page.locator("#desk-items button:enabled");
+      const leave = acts.filter({ hasText: /decide for me|\bpass\b/i });
+      const act = acts.filter({ hasNotText: /^(read|back)\b/i });
+      await ((await leave.count()) ? leave.first() : act.first()).click();
+    } else if (await visible("talk-next"))
       await page.locator("#talk-next").click();
     else if (await visible("continue")) await page.locator("#continue").click();
     else if (await visible("talk")) {
@@ -117,6 +123,8 @@ try {
       await page.locator("#day").click();
     await page.waitForTimeout(900);
   }
+  if (!panel && SHOTS)
+    await page.screenshot({ path: `${SHOTS}/meeting-never.png` });
   assert.ok(panel, "no meeting in 80 days");
   await page.waitForTimeout(1500);
   if (SHOTS)
