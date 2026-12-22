@@ -11,11 +11,11 @@
  */
 import { governmentProperName } from "./government-proper-name";
 import {
+  cabinetSeatTitle,
   OFFICES_MODULE_ID,
   officeById,
   servingTermsOf,
 } from "./modules/offices";
-import { cabinetSeatTitle } from "./offices-state";
 import { coreAPI } from "./state";
 import type { CoreState } from "./types";
 

@@ -315,11 +315,13 @@ function countedUntilMet(api: CoreAPI, row: OfficialRow): boolean {
 /**
  * The title of the office an official holds, as its own record spells it for
  * that state: by their term, or for one named to a vacancy before a term is
- * written, by the office of that kind. A cabinet post and another state's
- * seat in Congress have no office record here, so the law and that state's
- * delegation name them.
+ * written, by the office of that kind. A member of Congress is called what
+ * their own state's or territory's member is (every House seat outside the
+ * town is one kind, a delegate's too), and a cabinet post what the law says.
  */
 function officeTitleOf(api: CoreAPI, row: OfficialRow): string {
+  if (row.bodyKind === "us-senate" || row.bodyKind === "us-house")
+    return congressTitle(row.stateKey, row.bodyKind);
   const term = row.termId ? termById(api, row.termId) : undefined;
   const office = term
     ? officeById(api, term.officeId)
@@ -333,8 +335,6 @@ function officeTitleOf(api: CoreAPI, row: OfficialRow): string {
       ).find((held) => held.kind === row.officeKind);
   const title = office?.title ?? cabinetSeatTitle(row.seatId);
   if (title) return title;
-  if (row.bodyKind === "us-senate" || row.bodyKind === "us-house")
-    return congressTitle(row.stateKey, row.bodyKind);
   throw new Error(`No office on record for ${row.id} in ${row.seatId}.`);
 }
 

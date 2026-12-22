@@ -47,6 +47,15 @@ it(`officeholders are called what their state calls the office (seed ${SEED})`, 
       { twoLevel: true, placeKey: place.key },
     );
     const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    // A House member is called what their own state's or territory's is.
+    const house = (stateKey: string) =>
+      [...core.jobs.values()]
+        .filter((job) => job.id.startsWith(`job:office:seat:${stateKey}:us-h`))
+        .map((job) => job.title);
+    expect(new Set(house("US-DC")), where).toEqual(new Set(["Delegate"]));
+    expect(new Set(house("US-PR")), where).toEqual(
+      new Set(["Resident Commissioner"]),
+    );
     const heard = new Map<string, string>();
     for (const job of core.jobs.values()) {
       if (!job.id.startsWith("job:office:") || job.endsAt) continue;

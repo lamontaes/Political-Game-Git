@@ -1,22 +1,24 @@
 /**
  * A government that keeps no treasury at its own scale in this world (the
- * federal government, another state's) as an outside party: it pays its own
- * officials and receives what escheats to it, recorded as an outside flow on
- * the journal. Stopgap
+ * federal government, another state's, a county or town the world doesn't
+ * model) as an outside party: it pays its own officials and receives the taxes
+ * and estates due to it, recorded as an outside flow on the journal. Stopgap
  * SG-CORE-outside-governments covers it until every government that
  * acts here keeps a treasury.
  */
+import { localGovernmentName } from "./government-proper-name";
 import { corePlaceStateIdentities } from "./place-lookup";
 import type { CoreAPI, Source } from "./types";
 
-/** A government's name from its key: a state's or territory's as people write it ("Ohio"); the nation's is its key ("US"). */
+/** A government's name from its key, as people write it ("Ohio", "Smiths Station"); the nation's is its key ("US"). */
 function governmentName(governmentKey: string): string {
   if (governmentKey === "US") return governmentKey;
-  const state = corePlaceStateIdentities().find(
-    (row) => row.jurisdictionKey === governmentKey,
-  );
-  if (!state) throw new Error(`No state or territory ${governmentKey}.`);
-  return state.name;
+  const name =
+    corePlaceStateIdentities().find(
+      (row) => row.jurisdictionKey === governmentKey,
+    )?.name ?? localGovernmentName(governmentKey);
+  if (!name) throw new Error(`No government on record for ${governmentKey}.`);
+  return name;
 }
 
 export function outsideGovernment(api: CoreAPI, governmentKey: string): string {
