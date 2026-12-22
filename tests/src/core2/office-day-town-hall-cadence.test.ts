@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { advanceCore } from "../../../src/core2/life";
 import {
@@ -27,6 +28,8 @@ const PLACES = ["town-hall-pin:0", "town-hall-pin:1"];
 
 /** The world at a pinned draw, and the official there whose next town hall comes due soonest, so few days are played. */
 function officialAt(at: string) {
+  // As the shipped game runs, without the debug tracing: each wait is months of play.
+  setBookkeeping(false);
   const place = drawPlace(at, "town-hall-cadence");
   const { core } = buildBenchWorld(place.seed, gameStartDate(), {
     twoLevel: true,

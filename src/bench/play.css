@@ -5379,17 +5379,17 @@ body:not(.dev) .dev-only {
   margin-bottom: 10px;
 }
 
-/* A government's money, with the one who wrote its budget beside it. */
-.budget-money {
+/* Typed rows with a person beside them (rowsBeside): a government's money and the one who wrote its budget. */
+.rows-beside {
   display: flex;
   align-items: center;
   gap: 32px;
 }
-.budget-money > :first-child {
+.rows-beside > :first-child {
   flex: 1;
   min-width: 0;
 }
-.budget-money > :nth-child(2) {
+.rows-beside > :nth-child(2) {
   flex: none;
 }
 

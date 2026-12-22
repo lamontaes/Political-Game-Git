@@ -67,7 +67,7 @@ import { lookRow } from "./ui/look-row.mjs";
 import { setChoiceWords } from "./ui/choice-menu.mjs";
 import { datePicker } from "./ui/date-picker.mjs";
 import { lockLabel, lockToggle } from "./ui/lock.mjs";
-import { el, fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
+import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
@@ -114,6 +114,7 @@ import {
   departmentRow,
   journalScreen,
   moneyBoard,
+  rowsBeside,
   settingRow,
   quitButton,
   optionsBoard,
@@ -3687,12 +3688,8 @@ const sheets = {
               3,
               gov.name,
               // The one who wrote it stands beside the town's money, unless that is the player, whose page this is to set.
-              el(
-                "div",
-                { className: "budget-money" },
-                el(
-                  "div",
-                  {},
+              rowsBeside(
+                [
                   typedRow(words.comingIn, roundedMoney(latest.revenueMinor)),
                   ...lastYear(prior?.revenueMinor),
                   ...sinceLast(latest.totals?.revenue, { short: true }),
@@ -3707,22 +3704,20 @@ const sheets = {
                   ...(books
                     ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
                     : []),
-                ),
-                ...(gov.executive?.title && !gov.youAreExecutive
-                  ? [
-                      personCard(
-                        {
-                          face: gov.executive.face,
-                          name: gov.executive.name,
-                          party: gov.executive.party,
-                          line: gov.executive.title,
-                          onOpen: () =>
-                            showPerson({ personId: gov.executive.cardId }),
-                        },
-                        { layout: "leader" },
-                      ),
-                    ]
-                  : []),
+                ],
+                gov.executive?.title && !gov.youAreExecutive
+                  ? personCard(
+                      {
+                        face: gov.executive.face,
+                        name: gov.executive.name,
+                        party: gov.executive.party,
+                        line: gov.executive.title,
+                        onOpen: () =>
+                          showPerson({ personId: gov.executive.cardId }),
+                      },
+                      { layout: "leader" },
+                    )
+                  : null,
               ),
             ),
             // Who wrote it is the body on the adoption record (a budget the body voted); an opening
