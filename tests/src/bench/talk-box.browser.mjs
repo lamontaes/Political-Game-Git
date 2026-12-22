@@ -35,6 +35,12 @@ try {
     document.getElementById("card-name").textContent.trim(),
   );
   console.log("Place:", await page.locator("#card-place").innerText());
+  /** Continue and no other control: there is nobody to leave and nothing to answer. */
+  const continueAlone = async (where) => {
+    assert.ok(await shown("talk-next"), `no Continue ${where}`);
+    for (const id of ["talk-silent", "talk-leave", "talk-lie"])
+      assert.equal(await shown(id), false, `${id} beside Continue ${where}`);
+  };
   let narration = false;
   let conversation = false;
   // The narrator speaks first and alone; Continue, then the person (owner,
@@ -50,7 +56,7 @@ try {
       const lines = await page.locator("#talk-lines > li").count();
       const narrated = await page.locator("#talk-lines > li.narration").count();
       if (!replies && lines && narrated === lines && !narratorFirst) {
-        assert.ok(await shown("talk-next"), "no Continue after the narrator");
+        await continueAlone("while the narrator speaks");
         if (shots)
           await page.screenshot({ path: `${shots}/talk-narrator-first.png` });
         await page.locator("#talk-next").click();
@@ -75,9 +81,7 @@ try {
       if (!replies && !narration) {
         // Nothing to answer: Continue alone, at the bottom left of the box.
         narration = true;
-        assert.ok(await shown("talk-next"), "no Continue");
-        for (const id of ["talk-silent", "talk-leave", "talk-lie"])
-          assert.equal(await shown(id), false, `${id} beside Continue`);
+        await continueAlone("with nothing to answer");
         const box = await page.locator("#talk").boundingBox();
         const next = await page.locator("#talk-next").boundingBox();
         assert.ok(
