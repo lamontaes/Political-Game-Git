@@ -103,8 +103,7 @@ export interface BankPart {
   bearing?: string;
   uses: PartUse[];
   /**
-   * A piece of a sentence the engine joins (the `words-engine` skill, "How a
-   * joined piece says so"): `of` names the sentence, `part` which part of it
+   * A piece of a sentence the engine joins: `of` names the sentence, `part` which part of it
    * this is, and `required` whether every such sentence has that part.
    */
   piece?: { of: string; part: LinePart; required?: boolean };
