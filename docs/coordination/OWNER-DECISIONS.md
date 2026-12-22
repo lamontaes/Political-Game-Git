@@ -6,7 +6,7 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
 
 - **The calendar he picked** (9:46 a.m., from three drawings): "Week in rows". And: "But There needs to be some kind of delineation. Right now it looks like a bunch of stuff placed in a block. I don't just want lines everywhere, but you get what I mean."
   - CTO's reading, not his words: seven rows, one for each day, each its own soft band with a gap between, and no lines.
-- **Everybody who is part of an event shows, or nobody does** (9:56 a.m., on the next drawing): "Better, but why is there only one face on there? Yeah, exactly. Why is the clerk's portrait there? Why not everybody else's who's relevant?"
+- **Everybody who is part of an event shows** (9:56 a.m., on the next drawing): "Better, but why is there only one face on there? Yeah, exactly. Why is the clerk's portrait there? Why not everybody else's who's relevant?"
 - **A face opens that person's profile** (10:09 a.m.): "Okay, so I assume hovering or clicking on those people would open their profile or whatever."
   - CTO's reading, not his words: a click opens it and closing it returns to the same day. Hovering shows the name and role only.
 - **No meetings with department heads until there is something to do in one** (10:18 a.m., when Duet said the calendar still waited on his yes): "Yeah, so remove fire, chief clerk, and other department heads. Don't put them in until there's something actually to do."

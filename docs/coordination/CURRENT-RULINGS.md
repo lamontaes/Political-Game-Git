@@ -61,7 +61,7 @@ The owner's rulings in force on December 22, 2026. Each line gives the rule, his
 - No wrapped or cut-off words, and text sized to its screen. "Though I don't want text wrapping." (Dec 21, line 45)
 - An official's calendar holds several things a day, and a day opens to show them. "the mayor will do more than one thing every day" (Dec 21, line 45)
 - The calendar is a week in rows, and an event shows everybody in it, each a click from their profile. "Why not everybody else's who's relevant?" (Dec 22, line 9)
-- No meeting goes on the calendar until the player has something to do in it; department head meetings are out. "Don't put them in until there's something actually to do." (Dec 22, line 12)
+- Routine meetings with department heads are out of the game until there is something to do in one. "Don't put them in until there's something actually to do." (Dec 22, line 12)
 
 ## Laws and offices
 
