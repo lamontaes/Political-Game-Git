@@ -1430,21 +1430,21 @@ export interface CoreModule {
   ): { index: number; reasons: Readonly<Record<string, number>> } | undefined;
   /**
    * What the voting engine gives the campaign, candidacy and elections engines
-   * it cannot import (they are read by it): the candidate a resident would vote
-   * for now (`doorChoice`: a candidate id, null for nobody, undefined where the
-   * world counts no ballots), whether a person is on the count's roll today
+   * it cannot import (they are read by it): the candidates a resident would
+   * vote for now (`doorChoices`: ids, first choice first, null where they can't
+   * vote in it, undefined where the world counts no ballots), whether a person is on the count's roll today
    * (`petitionRoll`), how it finishes the field of a race whose filing closed
    * before the record began (`closedContestWeighed`), and the ward a ward seat
    * represents and the ward a person lives in (`wardResidency`). Each reader
    * asks the installed engines in install order. Method signatures, so the
    * engine's own narrower argument types (a door visit, a contest) fit.
    */
-  doorChoice?(
+  doorChoices?(
     api: CoreAPI,
     voterId: string,
     contestId: string,
     visit?: unknown,
-  ): string | null | undefined;
+  ): readonly string[] | null | undefined;
   petitionRoll?(api: CoreAPI, personId: string): boolean;
   closedContestWeighed?(api: CoreAPI, contest: { readonly id: string }): void;
   wardResidency?(

@@ -1072,26 +1072,47 @@ export interface DoorVisit {
 }
 
 /**
- * Who a voter would vote for in a contest today, by the ballot's own appeal
- * rule (their earlier word at a door included, and a counted resident's visit
- * just now), or null for nobody or a voter who can't vote in it; undefined
- * where the world counts no ballots. The voting module carries it as
- * `doorChoice` (it reads this module, so this module cannot import it).
+ * Whom a voter would vote for in a race today, one for each seat it fills, by
+ * the ballot's own appeal rule (their earlier word at a door included, and a
+ * counted resident's visit just now), or null for a voter who can't vote in
+ * it; undefined where the world counts no ballots. The voting module carries
+ * it as `doorChoices` (it reads this module, so this module cannot import it).
  */
-function doorChoiceOf(
+function doorChoicesOf(
   api: CoreAPI,
   voterId: string,
   contestId: string,
   visit?: DoorVisit,
-): string | null | undefined {
-  const carrier = carriersOf(api.state, "doorChoice")[0];
-  return carrier?.doorChoice!(api, voterId, contestId, visit);
+): readonly string[] | null | undefined {
+  const carrier = carriersOf(api.state, "doorChoices")[0];
+  return carrier?.doorChoices!(api, voterId, contestId, visit);
+}
+
+/**
+ * A new word given to one candidate takes back an earlier one to a rival in
+ * the same race the voter no longer has a vote for: with one seat that is any
+ * rival; where the race fills several, one outside `choices`.
+ */
+function takeBackWords(
+  api: CoreAPI,
+  voterId: string,
+  campaign: CampaignRow,
+  choices: readonly string[],
+): void {
+  const race = raceContestIds(api, campaign.contestId);
+  for (const earlier of pledgesOf(api, voterId))
+    if (
+      race.includes(earlier.contestId) &&
+      earlier.candidateId !== campaign.candidateId &&
+      !choices.includes(earlier.candidateId)
+    )
+      table(api, "pledges").remove(earlier.id);
 }
 
 /**
  * The answer to a campaign's ask for a vote at the door: a "yes" when the
- * candidate is the one the resident would vote for now, kept as their word
- * (and in place of any earlier word to a rival in the race). A no at a later
+ * candidate is one the resident would vote for now, kept as their word (and
+ * in place of an earlier word to a rival they no longer have a vote for). A no at a later
  * knock leaves an earlier yes as it was: a word given is near-binding, and
  * only something heavy changes it (owner, Oct 29: a scandal they learned of,
  * a rival they are close to, a broken promise), which the ballot reads from
@@ -1108,21 +1129,18 @@ function answerAtDoor(
 ): void {
   const id = `${voterId}|${campaign.contestId}|${campaign.candidateId}`;
   const pledges = table(api, "pledges");
-  // "You've got my vote" is said to the candidate the resident would vote
-  // for now, after the visit (their own appeal, an earlier word at a door
-  // included, so a resident who gave a rival their word tells this one no);
+  // "You've got my vote" is said to a candidate the resident would vote for
+  // now, after the visit (their own appeal, an earlier word at a door
+  // included, so in a race for one seat a resident who gave a rival their word
+  // tells this one no; where it fills several, one vote goes on each);
   // without the voting engine, when the visit left them warm.
-  const choice = doorChoiceOf(api, voterId, campaign.contestId, visit);
+  const choices = doorChoicesOf(api, voterId, campaign.contestId, visit);
   const yes =
-    choice === undefined ? warmth > 0 : choice === campaign.candidateId;
+    choices === undefined
+      ? warmth > 0
+      : (choices?.includes(campaign.candidateId) ?? false);
   if (!yes) return;
-  // A new word replaces an earlier one to a rival in the same contest.
-  for (const earlier of pledgesOf(api, voterId))
-    if (
-      earlier.contestId === campaign.contestId &&
-      earlier.candidateId !== campaign.candidateId
-    )
-      pledges.remove(earlier.id);
+  takeBackWords(api, voterId, campaign, choices ?? []);
   const prior = pledges.get(id) as unknown as PledgeRow | undefined;
   pledges.put({
     id,
@@ -1792,7 +1810,7 @@ function walkWith(
 /**
  * What a resident who answers a campaign's door tells it of the race, full
  * or counted by the one rule: the candidate in the contest they have given
- * their word to (one a race, the one this door just asked for included), or
+ * their word to (this door's own candidate first, where they gave it), or
  * nobody. Their latest answer at the home is what the campaign knows
  * (`closeDoorWalk` keeps it on the home's doors row, read by `toldReading`).
  * Only a world candidate reads the race from it (`rivalDay`), so the
@@ -1806,8 +1824,11 @@ function toldAtDoor(
   voterId: string,
 ): void {
   if (campaign.candidateId === (api.state as CoreState).playerId) return;
+  const words = pledgesOf(api, voterId).filter(
+    (p) => p.contestId === campaign.contestId,
+  );
   const yes =
-    pledgesOf(api, voterId).find((p) => p.contestId === campaign.contestId)
+    (words.find((p) => p.candidateId === campaign.candidateId) ?? words[0])
       ?.candidateId ?? null;
   let at = walk.told.get(home);
   if (!at) walk.told.set(home, (at = new Map()));
@@ -3099,14 +3120,13 @@ function answerAskForVote(api: CoreAPI, event: Readonly<CoreEventInput>): void {
     )
     .sort((a, b) => a.contestId.localeCompare(b.contestId))[0];
   if (!campaign) return;
-  const pledges = table(api, "pledges");
-  for (const earlier of pledgesOf(api, voterId))
-    if (
-      earlier.contestId === campaign.contestId &&
-      earlier.candidateId !== campaign.candidateId
-    )
-      pledges.remove(earlier.id);
-  pledges.put({
+  takeBackWords(
+    api,
+    voterId,
+    campaign,
+    doorChoicesOf(api, voterId, campaign.contestId) ?? [],
+  );
+  table(api, "pledges").put({
     id: `${voterId}|${campaign.contestId}|${campaign.candidateId}`,
     voterId,
     candidateId: campaign.candidateId,

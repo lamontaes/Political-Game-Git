@@ -22,7 +22,7 @@ const FIELDS: (keyof CoreModule)[] = [
   "propertyTax",
   "assistanceReader",
   "onStoryHeard",
-  "doorChoice",
+  "doorChoices",
   "petitionRoll",
   "closedContestWeighed",
   "wardResidency",

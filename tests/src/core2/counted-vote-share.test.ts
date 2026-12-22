@@ -20,6 +20,7 @@ import {
   countPlaces,
   countedAppeal,
   countedChoice,
+  countedChoices,
   countedShareRule,
   countedShares,
   type CountedFieldEntry,
@@ -362,8 +363,9 @@ it(`(d) a played local contested race's tally is the records' shares times their
           appeal: Readonly<Record<string, { readonly total: number }>>,
         ): Record<string, number> => {
           if (!labelled) return blockVotes(formulaShares(appeal), seats);
-          const first = countedChoice(appeal);
-          return first ? { [first]: 1 } : {};
+          return Object.fromEntries(
+            countedChoices(appeal, seats).map((id) => [id, 1]),
+          );
         };
         const ballots = countedBallotsOf(api, contest.id);
         // Records whose people divide strictly inside, not near all one way.
@@ -379,12 +381,24 @@ it(`(d) a played local contested race's tally is the records' shares times their
           const add = (id: string, n: number) =>
             (expected[id] = (expected[id] ?? 0) + n);
           if (kept.pledges[i]) {
-            const word = countedChoice(b.appeal);
-            if (word) add(word, w);
+            for (const id of countedChoices(b.appeal, seats)) add(id, w);
           } else {
             const restWeight = kept.pledgedChoice[i]! >= 0 ? w - 1 : w;
-            if (kept.pledgedChoice[i]! >= 0)
-              add(ids[kept.pledgedChoice[i]!]!, 1);
+            // Its word first, then its next places, one a seat.
+            const word = ids[kept.pledgedChoice[i]!];
+            if (word)
+              for (const id of [
+                word,
+                ...(seats > 1
+                  ? countedChoices(
+                      Object.fromEntries(
+                        Object.entries(b.appeal).filter(([id]) => id !== word),
+                      ),
+                      seats - 1,
+                    )
+                  : []),
+              ])
+                add(id, 1);
             for (const [id, s] of Object.entries(divide(b.appeal)))
               add(id, s * restWeight);
           }

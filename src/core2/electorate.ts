@@ -689,6 +689,23 @@ export function countedChoices(
 }
 
 /**
+ * How a counted record's people divide in a race that fills `seats` seats
+ * (`countedShareRule`): on a ballot without party labels one vote a seat by
+ * their shares (`blockShares`); on one with them, whole to their first places
+ * (`countedChoices`).
+ */
+export function countedBallotRule(
+  field: readonly { readonly side: number }[],
+  seats: number,
+): ReturnType<typeof countedShareRule> {
+  const one = countedShareRule(field);
+  if (seats <= 1) return one;
+  if (!partyLabelled(field)) return (appeal) => blockShares(one(appeal), seats);
+  return (appeal) =>
+    Object.fromEntries(countedChoices(appeal, seats).map((id) => [id, 1]));
+}
+
+/**
  * How a counted record's people, each voting for up to `seats` candidates,
  * divide their votes: each candidate's part of the record is their one-seat
  * share (`countedShareRule`'s) scaled by the one factor that gives the
@@ -1160,11 +1177,7 @@ export function countPlaces(
   const scratch: Record<string, CountedAppeal> = {};
   const weights = appealWeights();
   const rule = turnoutRule();
-  const one = countedShareRule(field);
-  const shares =
-    seats > 1
-      ? (appeal: Parameters<typeof one>[0]) => blockShares(one(appeal), seats)
-      : one;
+  const shares = countedBallotRule(field, seats);
   const totals: Record<string, number> = {};
   const results: PlaceResult[] = [];
   const exacts: Record<string, number>[] = [];

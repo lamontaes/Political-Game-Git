@@ -42,6 +42,7 @@ import {
   openCampaigns,
   pledgeOf,
   pledgesOf,
+  raceContestIds,
   type PledgeRow,
 } from "../../../src/core2/modules/campaigns";
 import { openLaws } from "../../../src/core2/modules/laws";
@@ -52,7 +53,7 @@ import {
   VOTING_MODULE_ID,
   countedBallotsOf,
   doorAppealOf,
-  doorChoiceOf,
+  doorChoicesOf,
   holdElection,
   openVoting,
   pledgeDoubt,
@@ -335,12 +336,15 @@ describe("a door yes is near-binding", () => {
         ]);
       for (const [voterId, causes] of causesOf) {
         const pledge = pledgeTo(voterId, mine.personId);
-        const choice = doorChoiceOf(api, voterId, contest.id);
-        if (choice === mine.personId) {
+        const choices = doorChoicesOf(api, voterId, contest.id);
+        if (choices?.includes(mine.personId)) {
           expect(causes, `${place}: ${voterId}`).toContain(pledge?.causeId);
           expect(pledge!.canvasserId).toBe(mine.personId);
         } else
-          expect(pledge, `${place}: ${voterId} chose ${choice}`).toBeNull();
+          expect(
+            pledge,
+            `${place}: ${voterId} chose ${choices?.join()}`,
+          ).toBeNull();
       }
       expect(
         [...causesOf.keys()].some((v) => pledgeTo(v, mine.personId)),
@@ -366,15 +370,18 @@ describe("a door yes is near-binding", () => {
       const countedPledges = allPledges(theirs.personId).filter(
         (p) => p.causeId === null,
       );
-      // One word a race: no resident holds a yes to both, and each yes to
-      // the rival went to the one they would vote for.
+      // One word a seat: in a race for one, no resident holds a yes to both,
+      // and each yes to the rival went to one they would vote for.
       const toMine = new Set(allPledges(mine.personId).map((p) => p.voterId));
       for (const p of allPledges(theirs.personId)) {
-        expect(
-          toMine.has(p.voterId),
-          `${place}: ${p.voterId} pledged twice`,
-        ).toBe(false);
-        expect(doorChoiceOf(api, p.voterId, contest.id)).toBe(theirs.personId);
+        if (raceContestIds(api, contest.id).length === 1)
+          expect(
+            toMine.has(p.voterId),
+            `${place}: ${p.voterId} pledged twice`,
+          ).toBe(false);
+        expect(doorChoicesOf(api, p.voterId, contest.id)).toContain(
+          theirs.personId,
+        );
       }
       const pledged = [...causesOf.keys()].filter((v) =>
         pledgeTo(v, mine.personId),
@@ -758,8 +765,8 @@ describe("a door yes holds for the one household the door reached", () => {
             : a.total,
           9,
         );
-      expect(doorChoiceOf(api, resident!.id, contestId, visit)).toBe(
-        countedChoice(visited),
+      expect(doorChoicesOf(api, resident!.id, contestId, visit)?.[0]).toBe(
+        countedChoice(visited) ?? undefined,
       );
       holdElection(api, contestId);
       const kept = api

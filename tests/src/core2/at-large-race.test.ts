@@ -4,7 +4,9 @@
  * seat's contest counts the same field with the same totals, each voter
  * votes for up to as many as there are seats, the top finishers are seated
  * (each in one seat, a holder among them in their own), and no one wins two
- * seats. A place drawn from all 56; one with no such race decided in the
+ * seats. A yes at a door to a candidate for any of the seats is read by the
+ * count, and whoever gave one still votes for as many as there are seats, as
+ * everyone else does. A place drawn from all 56; one with no such race decided in the
  * window is passed over by name. Set GOLDEN_PATH_SEED to reproduce a run.
  */
 import { randomBytes } from "node:crypto";
@@ -21,6 +23,12 @@ import {
   type ContestRow,
 } from "../../../src/core2/modules/elections";
 import {
+  CAMPAIGNS_MODULE_ID,
+  type PledgeRow,
+} from "../../../src/core2/modules/campaigns";
+import { countedChoices } from "../../../src/core2/electorate";
+import {
+  countedBallotsOf,
   VOTING_MODULE_ID,
   type ResultRow,
 } from "../../../src/core2/modules/voting";
@@ -84,6 +92,16 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
       tried.push(`${where}: no local at-large race of two seats`);
       continue;
     }
+    advanceCore(core, addDays(makeIsoDate(race[0]!.electionDate), -1));
+    // The yeses the race's campaigns hold on the eve: the count reads them on
+    // the day, and the next campaign turn drops them.
+    const seatIds = new Set(race.map((c) => c.id));
+    const yeses = (
+      api
+        .moduleState(CAMPAIGNS_MODULE_ID)
+        .table("pledges")
+        .rows() as unknown as PledgeRow[]
+    ).filter((p) => seatIds.has(p.contestId));
     advanceCore(core, addDays(makeIsoDate(race[0]!.electionDate), 2));
     const results = api.moduleState(VOTING_MODULE_ID).table("results");
     const rows = race.map(
@@ -112,6 +130,47 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
         ).toBeGreaterThanOrEqual(row.raceRunners - 1e-9);
       }
     }
+    // Each yes, in whichever seat's contest it was given, reached the count
+    // (the seats after the first used to have theirs dropped), and a counted
+    // resident who gave one casts a vote for each seat, not that one alone.
+    const kept = api
+      .moduleState(VOTING_MODULE_ID)
+      .table("countedBallots")
+      .get(`counted:${race[0]!.id}`) as unknown as {
+      readonly field: readonly { readonly id: string }[];
+      readonly voterIds: readonly string[];
+      readonly weight: readonly number[];
+      readonly pledges: readonly (Readonly<Record<string, number>> | null)[];
+      readonly split: readonly (readonly number[])[];
+    };
+    const at = new Map(kept.voterIds.map((id, i) => [id, i]));
+    const ballots = countedBallotsOf(api, race[0]!.id);
+    let otherSeats = 0;
+    let whole = 0;
+    for (const yes of yeses) {
+      const i = at.get(yes.voterId);
+      if (i === undefined || !kept.pledges[i]) continue;
+      const say = `${where}: ${yes.voterId}'s yes to ${yes.candidateId} in ${yes.contestId}`;
+      expect(kept.pledges[i]![yes.candidateId], say).toBeGreaterThan(0);
+      const choices = countedChoices(ballots[i]!.appeal, race.length);
+      expect(
+        kept.split[i]!.reduce((n, votes) => n + votes, 0),
+        say,
+      ).toBeCloseTo(choices.length * kept.weight[i]!, 9);
+      for (const id of choices)
+        expect(
+          kept.split[i]![kept.field.findIndex((f) => f.id === id)],
+          say,
+        ).toBeCloseTo(kept.weight[i]!, 9);
+      if (choices.length === race.length) whole += 1;
+      if (yes.contestId !== race[0]!.id) otherSeats += 1;
+    }
+    if (!whole || !otherSeats) {
+      tried.push(
+        `${where}: ${yeses.length} yeses on the eve, ${whole} from counted residents who marked every seat, ${otherSeats} for a seat after the first`,
+      );
+      continue;
+    }
     const counted = rows as ResultRow[];
     const totals = counted[0]!.totals;
     const field = Object.keys(totals);
@@ -136,7 +195,7 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
         `${where}: ${id} seated from place ${ranked.indexOf(id) + 1}`,
       ).toBeLessThan(race.length);
     process.stdout.write(
-      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
+      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; counted yeses ${whole} on full ballots, ${otherSeats} for a seat after the first; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
     );
     return;
   }
