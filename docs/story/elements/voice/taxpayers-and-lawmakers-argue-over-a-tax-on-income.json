@@ -1,0 +1,38 @@
+{
+  "id": "taxpayers-and-lawmakers-argue-over-a-tax-on-income",
+  "kind": "voice",
+  "summary": "Supporters of an income tax say the sales tax takes the biggest bite from the smallest paychecks, that property taxes push people out of their homes, that schools, roads and police have to be paid for, and that ending an income tax means higher sales taxes or less for schools; opponents say an income tax only goes up and never stays on the rich alone, that having none draws families and businesses, that a worker should keep what they earn, and that the government should cut spending before asking for part of a paycheck.",
+  "realLife": "Washington's 2010 initiative (Cascade PBS, Sep 2010) offered a tax on high earners to cut property and business taxes, and drew warnings it would reach the middle class. Tennessee's legislature rejected an income tax as protesters cheered outside (Associated Press via Deseret News, Jul 13, 2001). A New Hampshire proposal to cut property taxes with an income tax drew warnings families would leave (NHPR, Mar 4, 2026). Alaska legislators weighed steadying the budget against complexity (Alaska Public Media, Feb 13, 2017). Mississippi's phase-out was argued over drawing workers against losing money for police and fire (Mississippi Today, Mar 27, 2025). West Virginia's income tax cut was argued over who gains and what happens when revenue falls short (Mountain State Spotlight, Mar 12, 2023).",
+  "sources": [
+    "Cascade PBS, \"Income tax measure: Is it about trust?\" (Sep 2010)",
+    "Associated Press via Deseret News, \"Tennessee lawmakers reject income tax as marchers cheer\" (Jul 13, 2001)",
+    "NHPR (New Hampshire Bulletin), \"Advocates propose statewide income tax to lessen property taxes, sparking firestorm\" (Mar 4, 2026)",
+    "Alaska Public Media, \"Legislators mixed in response to income tax bill\" (Feb 13, 2017)",
+    "Mississippi Today, \"Gov. Reeves signs typo tax overhaul bill into law to phase out income tax, trim grocery tax and raise gasoline tax\" (Mar 27, 2025)",
+    "Mountain State Spotlight, \"How lawmakers did and didn't address West Virginia's major issues during the 2023 legislative session\" (Mar 12, 2023)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against an income tax, in a State of the State, an inaugural or a stump speech; where an income tax is already the law, the stand is to keep it or phase it out.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": ["policy:question:us-policy-positions:fiscal.adopt-income-tax"],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says an income tax only goes up and never stays on the rich alone.",
+      "pulledBy": "stance-against on adopt-income-tax",
+      "writesBack": "Voters weigh a tax on income against keeping more of each paycheck."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the sales tax takes the biggest bite from the smallest paychecks.",
+      "pulledBy": "stance-for on adopt-income-tax",
+      "writesBack": "Voters weigh who carries the cost of schools, roads and police."
+    }
+  ],
+  "issues": ["question:us-policy-positions:fiscal.adopt-income-tax"]
+}

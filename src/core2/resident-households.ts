@@ -34,11 +34,47 @@ export function schedule(rt: ResidentsRuntime, flow: FlowState): void {
   rt.due.set(flow.nextAt, ids);
 }
 
-/** Put a household in the group its facts key it to today. */
+/**
+ * A household's share of its group's money as it stands now: its claim, the
+ * group's claims and its part of the group's bank savings. A change that
+ * regroups a household after it alters the household's own people (a death,
+ * whose cash passes to the members who outlive them) reads this first, so
+ * the household takes the share it held, not the share its survivors hold
+ * once the group's other households have split the dead's part.
+ */
+export interface GroupShare {
+  readonly group: number;
+  readonly claim: number;
+  readonly groupClaims: number;
+  readonly banked: number;
+}
+
+export function groupShareOf(
+  rt: ResidentsRuntime,
+  h: CountedHousehold,
+): GroupShare | undefined {
+  if (!rt.api || !rt.funded || h.group < 0) return undefined;
+  return {
+    group: h.group,
+    claim: savingClaim(rt, h),
+    groupClaims: claimsInGroup(rt, h.group),
+    // A group with no account yet has no savings banked.
+    banked: rt.funds.has(h.group)
+      ? countedDeposits(rt.api, rt, h, rt.store.weightedCount(h))
+      : 0,
+  };
+}
+
+/**
+ * Put a household in the group its facts key it to today. `held` is its
+ * share read before a change to its own people (`groupShareOf`): when it
+ * leaves that group, that share goes with it.
+ */
 export function regroupHousehold(
   rt: ResidentsRuntime,
   h: CountedHousehold,
   date: string,
+  held?: GroupShare,
 ): void {
   const before = h.group;
   const key = groupKeyOf(rt, h, date);
@@ -48,17 +84,20 @@ export function regroupHousehold(
   // lost each month).
   const leaving = before >= 0 && rt.store.group(key).index !== before;
   const claim = rt.api ? savingClaim(rt, h) : 0;
-  const groupBefore = rt.api && leaving ? claimsInGroup(rt, before) : 0;
+  const share = held?.group === before ? held : undefined;
+  const groupBefore =
+    rt.api && leaving ? (share?.groupClaims ?? claimsInGroup(rt, before)) : 0;
   // And its share of the old group's bank savings, for every household of the record.
   const banked =
     rt.api && leaving
-      ? countedDeposits(rt.api, rt, h, rt.store.weightedCount(h))
+      ? (share?.banked ??
+        countedDeposits(rt.api, rt, h, rt.store.weightedCount(h)))
       : 0;
   rt.store.regroup(h, key);
   if (rt.api) claimMoved(rt, before, h.group, claim);
   // Its share of the old group's money goes with it.
   if (rt.api && before !== h.group) {
-    moveShare(rt.api, rt, before, h.group, claim, groupBefore);
+    moveShare(rt.api, rt, before, h.group, share?.claim ?? claim, groupBefore);
     // Its savings leave the old group's deposits for the new group's account,
     // whose next bank review banks them with the rest of its savings.
     if (banked > 0)

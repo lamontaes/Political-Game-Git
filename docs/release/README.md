@@ -233,7 +233,7 @@ JSON
 
 Because the owner's account can bypass, a red required check shows on the PR
 but does not by itself stop a merge made with the owner's token; the mergers'
-own checks on the merged result (`merger` skill) remain the line. Each guard
+own checks on the merged result (`merging` skill) remain the line. Each guard
 behind `validate` is described in `docs/design/guards.md`.
 
 ## Build identity

@@ -12,7 +12,14 @@
  *  - `introduced`: the player introduces a bill (`draftBill`: office.introduced);
  *  - `count`: a colleague's bill goes to the floor one vote short, and the sponsor's count the
  *    evening before asks the player (`scheduleVote`, the members' votes, `askBeforeTheRoll`:
- *    vote-ahead).
+ *    vote-ahead);
+ *  - `sought`: the player's own bill goes to the floor one vote short, and the player's count the
+ *    evening before asks a colleague whose vote it needs (`scheduleVote`, the members' votes,
+ *    `askBeforeTheRoll`: vote-ahead, the player asking), who answers with their no at the roll.
+ *    Where the player asked a colleague before on a question and they voted no
+ *    (`voteAskedBefore`), the same colleague is asked again on that question, after a bill of
+ *    their own reaches its roll with the player's yes (`decideAt`): the second ask, which says it
+ *    was asked before and may cite the player's yes.
  * A scene of the seat needs a seat: a player who holds none takes the town's seat in the state's
  * lower chamber (or the governorship, for the desk) through the offices engine's dev start
  * (`seatPlayerInStateOffice`), as a winner takes office. Every write is marked by the caller as
@@ -21,8 +28,11 @@
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { allBills } from "../core2/modules/bodies-reads";
 import {
+  absenceCarries,
+  askPrice,
   askToCarry,
   authorityFor,
+  type BillRow,
   bodyRow,
   castChairHearing,
   castMemberVote,
@@ -32,7 +42,9 @@ import {
   executiveOf,
   members,
   memberKey,
+  memberPosition,
   scheduleVote,
+  voteAskedBefore,
   type Provision,
 } from "../core2/modules/legislature";
 import { officeById, servingTermsOf } from "../core2/modules/offices";
@@ -47,15 +59,21 @@ import { seatView } from "./legislature";
 
 /** The legislature's situation types dev mode can force, by recipe. */
 export const LEGISLATURE_SCENES: Readonly<
-  Record<string, "carry" | "held" | "presented" | "introduced" | "count">
+  Record<
+    string,
+    "carry" | "held" | "presented" | "introduced" | "count" | "sought" | "sworn"
+  >
 > = {
-  // The count waits for the chamber's next sitting, so it goes first in a run of every recipe.
+  // The counts wait for the chamber's next sitting, so they go first in a run of every recipe.
   "vote-asked": "count",
+  "vote-sought": "sought",
   "bill-carry": "carry",
   "hold-chair-sought": "held",
   "press-interview": "introduced",
   // The desk seats a player who is no executive as governor, so it goes last.
   "desk-visit": "presented",
+  // Taking the seat is the cause: the offices engine's own took-office record.
+  "swearing-in": "sworn",
 };
 
 /**
@@ -79,6 +97,7 @@ export type LegislatureRefusal =
   | "no-question"
   | "no-committee"
   | "no-sitting"
+  | "no-ask"
   | "no-player";
 
 export interface LegislatureForce {
@@ -154,6 +173,64 @@ function sectionFor(
 }
 
 /**
+ * A colleague the player asked before for their vote on a question, who voted no on that bill
+ * (the legislature's own read, `voteAskedBefore`), with the question: the newest of the player's
+ * bills in the body first.
+ */
+function askedBeforeWithNo(
+  api: CoreAPI,
+  playerId: string,
+  bodyOfficeId: string,
+  among: readonly string[],
+): { colleague: string; section: Provision } | undefined {
+  const theirs = allBills(api)
+    .filter(
+      (bill) =>
+        bill.sponsorId === playerId && bill.bodyOfficeId === bodyOfficeId,
+    )
+    .reverse();
+  for (const bill of theirs) {
+    const section = bill.provisions[0];
+    if (!section?.question) continue;
+    const next = { ...bill, id: "" } as BillRow;
+    const colleague = among.find(
+      (id) => !!voteAskedBefore(api, playerId, id, next),
+    );
+    if (colleague) return { colleague, section };
+  }
+  return undefined;
+}
+
+/**
+ * The colleague the player's count would ask on the player's bill: one whose position is not for
+ * it, and whom the price their record names or their staying out could carry (`askPrice`,
+ * `absenceCarries`); else the first not for it, whom a favor may carry. Those off the bill's
+ * committee first, so the committee reports it, then in key order.
+ */
+function colleagueToAsk(
+  api: CoreAPI,
+  bill: BillRow,
+  playerId: string,
+  among: readonly string[],
+  committee: ReadonlySet<string>,
+): string | undefined {
+  const notFor = [...among]
+    .sort(
+      (a, b) =>
+        Number(committee.has(a)) - Number(committee.has(b)) ||
+        a.localeCompare(b),
+    )
+    .filter((id) => memberPosition(api, bill.id, id).total <= 0);
+  return (
+    notFor.find(
+      (id) =>
+        askPrice(api, bill.id, id, playerId) !== null ||
+        absenceCarries(api, bill.id, id, playerId),
+    ) ?? notFor[0]
+  );
+}
+
+/**
  * Forces one of the legislature's situation types for the player through the legislature's own
  * writers, then runs the day the director stages it on.
  */
@@ -187,6 +264,45 @@ export function forceLegislatureScene(
   if (!mode.director.ledger.people.has(playerId))
     mode.director.watch(mode.core, playerId);
   const book = mode.director.ledger.people.get(playerId)!;
+  /** What the director staged from the moments that came after `scheduled`, for this type. */
+  const stagedFrom = (
+    scheduled: number,
+    written: readonly string[],
+    seated: string | null,
+  ): LegislatureForce => {
+    const fresh = book.schedule.slice(scheduled);
+    const bound = fresh.find((row) =>
+      row.bindings.some((binding) => binding.typeKey === typeKey),
+    );
+    const moment = bound ? book.momentsById.get(bound.momentId) : undefined;
+    return {
+      recipe: "legislature",
+      way,
+      personId: playerId,
+      written,
+      causeRecords: moment ? [moment.causeId] : [],
+      staged: !!bound,
+      outcome: bound?.outcome ?? null,
+      heldBack: fresh.flatMap((row) =>
+        (row.heldBack ?? []).filter((held) => held.typeKey === typeKey),
+      ),
+      seated,
+    };
+  };
+
+  // The oath is taken the day the player takes a seat: the dev start seats the player in the town's
+  // seat through the offices engine's own term writer, which writes the took-office record the
+  // director stages the swearing-in from.
+  if (way === "sworn") {
+    if (!seatCoveringTown(api, "legislator")) return refuse("no-seat");
+    const before = book.schedule.length;
+    const held = seatPlayerInStateOffice(api, {
+      personId: playerId,
+      role: "legislator",
+    });
+    mode.advance(addDays(makeIsoDate(mode.core.date), 1));
+    return stagedFrom(before, [], held.termId);
+  }
 
   // The seat the scene needs: the desk of a body for the executive's visit, a member's seat else.
   let seated: string | null = null;
@@ -219,7 +335,12 @@ export function forceLegislatureScene(
     return refuse("no-colleague", seated);
   const drafter =
     way === "presented" || way === "count" ? colleague! : playerId;
-  const section = sectionFor(mode, api, drafter);
+  // A colleague asked before on a question, who voted no: asked again on it.
+  const again =
+    way === "sought"
+      ? askedBeforeWithNo(api, playerId, body, colleagues(api, body, playerId))
+      : undefined;
+  const section = again?.section ?? sectionFor(mode, api, drafter);
   if (!section) return refuse("no-question", seated);
 
   const scheduled = book.schedule.length;
@@ -274,6 +395,69 @@ export function forceLegislatureScene(
     mode.decideAt(bill.id, members(api, body).length, { chairHears: true });
     written.push(bill.id);
     day();
+  } else if (way === "sought") {
+    if (again) {
+      // A bill of the colleague's own reaches its roll with every member's yes, the player's among
+      // them, a day before the player's bill is drafted: the yes a plea may cite.
+      const theirs = draftBill(api, {
+        bodyOfficeId: body,
+        sponsorId: again.colleague,
+        provisions: [sectionFor(mode, api, again.colleague) ?? section],
+      });
+      mode.decideAt(theirs.id, members(api, body).length, { chairHears: true });
+      written.push(theirs.id);
+      day();
+    }
+    // The player's count: the chamber stands even without the colleague, so theirs is the vote the
+    // bill needs. The committee's members vote for it, the rest split evenly, one stays out where
+    // the count is odd, and the player's count asks the colleague the evening before the roll.
+    const bill = draftBill(api, {
+      bodyOfficeId: body,
+      sponsorId: playerId,
+      provisions: [section],
+    });
+    const chamber = chambersOf(api, bill)[0]!;
+    for (const each of chambersOf(api, bill))
+      castChairHearing(api, bill.id, each, true);
+    const committee = new Set(committeeMemberKeys(api, bill.id, chamber));
+    const inChamber = colleagues(api, chamber, playerId);
+    const target =
+      again && inChamber.includes(again.colleague)
+        ? again.colleague
+        : again
+          ? undefined
+          : colleagueToAsk(api, bill, playerId, inChamber, committee);
+    if (!target) return refuse("no-ask", seated, [...written, bill.id]);
+    const others = members(api, chamber)
+      .map(memberKey)
+      .filter((id) => id !== playerId && id !== target)
+      .sort(
+        (a, b) =>
+          Number(committee.has(b)) - Number(committee.has(a)) ||
+          a.localeCompare(b),
+      );
+    const half = Math.floor(others.length / 2);
+    others.forEach((id, index) =>
+      castMemberVote(
+        api,
+        bill.id,
+        id,
+        index < half ? "yes" : index < 2 * half ? "no" : "abstain",
+      ),
+    );
+    scheduleVote(api, bill.id);
+    const ran = mode.runUntil({
+      kind: "vote-ahead",
+      person: playerId,
+      cap: 200,
+    });
+    written.push(bill.id, ...ran.records);
+    if (ran.reason !== "event") return refuse("no-sitting", seated, written);
+    const asked = `vote-ahead:${bill.id}:${chamber}:${target}`;
+    if (!ran.records.includes(asked)) return refuse("no-ask", seated, written);
+    // A first ask is answered with the colleague's no at the roll, which a later ask reads. The
+    // director staged the ask the evening it was made, the scene the player meets before the roll.
+    if (!again) castMemberVote(api, bill.id, target, "no");
   } else {
     // The sponsor's count: the chamber stands even without the player, so the player's vote is the
     // one it needs. The committee's members vote for it, the rest of the chamber splits evenly, and
@@ -316,22 +500,5 @@ export function forceLegislatureScene(
     day();
   }
 
-  const fresh = book.schedule.slice(scheduled);
-  const bound = fresh.find((row) =>
-    row.bindings.some((binding) => binding.typeKey === typeKey),
-  );
-  const moment = bound ? book.momentsById.get(bound.momentId) : undefined;
-  return {
-    recipe: "legislature",
-    way,
-    personId: playerId,
-    written,
-    causeRecords: moment ? [moment.causeId] : [],
-    staged: !!bound,
-    outcome: bound?.outcome ?? null,
-    heldBack: fresh.flatMap((row) =>
-      (row.heldBack ?? []).filter((held) => held.typeKey === typeKey),
-    ),
-    seated,
-  };
+  return stagedFrom(scheduled, written, seated);
 }

@@ -1,0 +1,38 @@
+{
+  "id": "lawmakers-and-voters-argue-over-term-limits-for-legislators",
+  "kind": "voice",
+  "summary": "Supporters say term limits bring ordinary people into the legislature, break the hold incumbents have on their seats and keep power from piling up; opponents say limits push lawmakers out as they learn the budget, leave lobbyists and unelected staff as the ones who remember how things work, and take a choice away from voters who can already vote anyone out.",
+  "realLife": "A Missouri House committee hearing on changing the state's legislative term limits, as reported by the Jefferson City News-Tribune (Feb 18, 2026): backers of loosening the limits said lawmakers leave just as they learn the job, that the turnover makes budget work harder and that lobbyists gain influence because they have been around longest; those against changing them said any change looks self-serving to voters, a power grab by the people the limits bind, and that voters strongly support the limits. A Nebraska Executive Board hearing on a third term for senators (Unicameral Update, Feb 28, 2025) adds that new members depend on other branches and long-serving lobbyists, that a term-limited body tends to be less influential on policy, and, from a sponsor opposed to term limits in general, that they reduce voter choice.",
+  "sources": [
+    "Jefferson City News-Tribune, \"Missouri House panel considers bipartisan-led term limit changes\" (Feb 18, 2026)",
+    "Nebraska Unicameral Update, \"Potential third term proposed for legislators\" (Feb 28, 2025)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against limiting how long legislators can serve, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:government-operations.legislative-term-limits"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the lobbyists stay when term-limited lawmakers go home.",
+      "pulledBy": "stance-against on legislative-term-limits",
+      "writesBack": "Voters weigh fresh faces against who holds the know-how."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a lawmaker with no seat to guard is free to vote their conscience.",
+      "pulledBy": "stance-for on legislative-term-limits",
+      "writesBack": "Voters weigh experience against independence."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:government-operations.legislative-term-limits"
+  ]
+}

@@ -1,4 +1,5 @@
 // The town screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { fullName } from "../../english/said-as";
 import { townPlaces, visitPlace } from "../places";
 import { backdropFile, benchScene } from "../scene";
 import { officePlace } from "../filing";
@@ -258,8 +259,7 @@ export const townRoutes: readonly Route[] = [
           for (const value of Object.values(facts ?? {})) {
             if (typeof value !== "string") continue;
             const person = core.people.get(value);
-            if (person)
-              names[person.id] = `${person.givenName} ${person.familyName}`;
+            if (person) names[person.id] = fullName(person);
             // A state's jurisdiction by its name, not its key.
             const state = stateNames.get(value);
             if (state) names[value] = state;

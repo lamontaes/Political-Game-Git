@@ -24,6 +24,8 @@ export function repointed(text: string, code: boolean): string {
   const apply = (line: string): string => {
     let out = line;
     for (const row of data.replaced) {
+      // Cheap test first: building two patterns per row per line took minutes.
+      if (!out.includes(row.old)) continue;
       // A path with something in its place is a person's to repoint.
       if (exists(row.now)) continue;
       // The old path, alone or with more of a path after it, in backticks.

@@ -1,0 +1,43 @@
+{
+  "id": "a-card-says-the-office-the-job-and-the-birth-plainly",
+  "kind": "detail",
+  "summary": "A short public account of a person says the office they hold and since when, whether voters kept them in it, who they work for, and the year and town they were born, each in one plain sentence.",
+  "realLife": "County and city biography pages put it this way: a commissioner has served on the county commission since a given month and year and currently works as a department head for the city; another was elected in one year and started service the next; a mayor was elected to a first term and won reelection in each later year listed, and was born in the city he leads.",
+  "sources": [
+    "https://minnehahacounty.gov/dept/co/commissioners/joekippley.php",
+    "https://www.polkcountyor.gov/boc/commissioner-craig-pope-biography",
+    "https://www.garrettcountymd.gov/commissioners/paul-edwards",
+    "https://www.springfield-ma.gov/cos/mayor"
+  ],
+  "fits": ["office", "home"],
+  "slots": [
+    "{seat}",
+    "{place}",
+    "{year}",
+    "{from}",
+    "{to}",
+    "{title}",
+    "{employer}"
+  ],
+  "gates": [
+    "The office sentence says the person won every race only when their term records show more than one term, each later one won at an election."
+  ],
+  "weights": [],
+  "usedBy": ["data/english/parts/person-history.json"],
+  "inGame": "built: the person card's summary sentences, from the person's term, job and birth records.",
+  "turns": [
+    {
+      "turn": "partial",
+      "what": "The card names the office and the year but not the place it serves.",
+      "pulledBy": "The term record has no place to name.",
+      "writesBack": "The card keeps the shorter office sentence."
+    },
+    {
+      "turn": "opposite",
+      "what": "The card says the person once held an office and no longer does.",
+      "pulledBy": "The term record has an end year.",
+      "writesBack": "The card names the years they held it."
+    }
+  ],
+  "issues": ["none"]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "officials-and-watchdogs-argue-over-lobbying-after-leaving-office",
+  "kind": "voice",
+  "summary": "Supporters say former officials shouldn't lobby old colleagues right after leaving, that an official eyeing a lobbying job may serve the next employer instead of the voters, and that a short wait stops cashing in on friendships without stopping anyone from earning a living; opponents say the law shouldn't tell people where they may work, that lawmakers vote on what a bill does rather than who asks, and that time in office leads to few other jobs.",
+  "realLife": "A Nebraska committee hearing on limiting lobbying by former elected officials (Unicameral Update, Feb 25, 2016) heard that voters see former members using their relationships and feel betrayed, and that many states have a cooling-off period. A Michigan House panel on a one-year wait (Bridge Michigan, Apr 18, 2024) heard of the specter of impropriety and debated one year against two. Pennsylvania's bill to lengthen its wait (Spotlight PA via WHYY, Sep 20, 2023) adds a watchdog saying officials may focus on their next, better-paying private job instead of their duties. A Minnesota proposal (Star Tribune, Nov 29, 2024) adds supporters saying a short pause is reasonable and doesn't stop anyone earning a living, and opponents saying legislative experience doesn't transfer easily to other work and that lawmakers vote on the merits, not on who is asking.",
+  "sources": [
+    "Nebraska Unicameral Update, \"Bill would limit lobbying by former elected officials\" (Feb 25, 2016)",
+    "Bridge Michigan, \"Michigan lawmaker-to-lobbyist ban would close 'revolving door' in Lansing\" (Apr 18, 2024)",
+    "WHYY/Spotlight PA, \"A bipartisan bill seeks to crack down on Harrisburg's 'revolving door' of lobbyists\" (Sep 20, 2023)",
+    "Star Tribune, \"Lobbying ban proposal for former Minnesota legislators to resurface in 2025\" (Nov 29, 2024)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against making former officials wait before they lobby their old office, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:government-operations.ban-lobbying-after-office"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the law shouldn't tell a former official where to work.",
+      "pulledBy": "stance-against on ban-lobbying-after-office",
+      "writesBack": "Voters weigh trust in government against a former official's freedom to take a job."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that the wait lasts only a while and stops nobody from earning a living.",
+      "pulledBy": "stance-for on ban-lobbying-after-office",
+      "writesBack": "Voters weigh how long the wait should be."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:government-operations.ban-lobbying-after-office"
+  ]
+}

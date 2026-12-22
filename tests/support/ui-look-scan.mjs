@@ -303,7 +303,22 @@ export function scanClipped(panelSelector) {
           const seenW = Math.min(r.right, right) - Math.max(r.left, left);
           const cutV = seenH > 1 && r.height - seenH >= 3;
           const cutH = !ellipsis && seenW > 1 && r.width - seenW >= 3;
-          if (cutV || cutH) rows.set(keyOf(a), { selector: keyOf(a) });
+          if ((cutV || cutH) && !rows.has(keyOf(a))) {
+            // Where the first cut line sits against the box, in screen pixels, and its words: the
+            // run's log says which line slips and by how much (CTO, Dec 10, on #10534).
+            const words = t.nodeValue.replace(/\s+/g, " ").trim();
+            rows.set(keyOf(a), {
+              selector: keyOf(a),
+              detail: {
+                text: words.length > 80 ? `${words.slice(0, 80)}…` : words,
+                boxTop: Math.round(top * 10) / 10,
+                boxBottom: Math.round(bottom * 10) / 10,
+                lineTop: Math.round(r.top * 10) / 10,
+                lineBottom: Math.round(r.bottom * 10) / 10,
+                boxMaxHeight: a.style.maxHeight || null,
+              },
+            });
+          }
         }
       }
       if (a === root) break;

@@ -9,7 +9,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import stateOfficeResearch from "../../../data/research/offices/state-offices.json" with { type: "json" };
-import partyCounts from "../../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
+import seatsAndBallots from "../../../data/research/offices/seats-and-ballots.json" with { type: "json" };
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { partySide } from "../../../src/core2/party-sides";
@@ -30,7 +30,7 @@ import {
 } from "../../../src/core2/modules/offices";
 import { OFFICIALS_MODULE_ID } from "../../../src/core2/modules/officials";
 import { VOTING_MODULE_ID } from "../../../src/core2/modules/voting";
-import { stateOffices } from "../../../src/core2/offices-state";
+import { partisanBallot, stateOffices } from "../../../src/core2/offices-state";
 import { placeLocalities, placeStateKeys } from "../../../src/core2/places";
 import { coreAPI } from "../../../src/core2/state";
 
@@ -214,19 +214,23 @@ const legislatures = (
   }
 ).places;
 const rosters = (
-  partyCounts as unknown as {
+  seatsAndBallots as unknown as {
     places: Record<
       string,
-      Record<string, { seatParties: Record<string, string[]> }>
+      {
+        chambers?: Record<string, { districtSeats: Record<string, number> }>;
+      }
     >;
   }
 ).places;
 
 /**
- * A chamber's seats against its legal size and its roster: every roster
- * member sits in exactly one seat, a district with no member on the roster
- * is one empty seat, and where the roster seats the legal size the chamber
- * has exactly that many seats (no district seated twice under two names).
+ * A chamber's seats against its legal size and its roster (each district's
+ * members, seats-and-ballots.json): every roster member has a seat, each seat
+ * beyond the roster's members is a district of one seat the roster does not
+ * name (a district it lists no member for), and where the roster seats the
+ * legal size the chamber has exactly that many seats (no district seated
+ * twice under two names).
  */
 function chamberCheck(
   stateKey: string,
@@ -239,13 +243,24 @@ function chamberCheck(
     key === "unicameral" ? chambers[0] : chambers.find((c) => c.chamber === key)
   )?.seats;
   const roster =
-    rosters[stateKey]?.[key === "unicameral" ? "legislature" : key]
-      ?.seatParties ?? {};
-  const members = Object.values(roster).reduce((n, m) => n + m.length, 0);
-  const empty = seats.filter(
-    (s) => s.party === null && !Object.hasOwn(roster, s.district),
-  );
-  return { legal, members, seats: seats.length, empty: empty.length };
+    rosters[stateKey]?.chambers?.[key === "unicameral" ? "legislature" : key]
+      ?.districtSeats ?? {};
+  const members = Object.values(roster).reduce((n, m) => n + m, 0);
+  const perDistrict = new Map<string, number>();
+  for (const s of seats)
+    perDistrict.set(s.district, (perDistrict.get(s.district) ?? 0) + 1);
+  // Districts of one seat under a Census code the roster does not name: where a seat beyond
+  // the roster's members can be.
+  const singles = [...perDistrict].filter(
+    ([district, n]) => n === 1 && !Object.hasOwn(roster, district),
+  ).length;
+  return {
+    legal,
+    members,
+    seats: seats.length,
+    empty: seats.length - members,
+    singles,
+  };
 }
 interface SeatLike {
   readonly id: string;
@@ -264,12 +279,22 @@ it("seats each chamber at its legal size, every roster member once, in all 56 pl
     )) {
       if (!office.kind.startsWith("legislature-")) continue;
       const c = chamberCheck(stateKey, office.kind, seats);
-      // Every member the roster seats is in one seat, no more.
-      expect(c.seats - c.empty, `${office.id}: roster members`).toBe(c.members);
+      // Every member the roster seats has a seat, and every seat beyond them is a district of
+      // one seat the roster names no member for (a chamber with no roster is checked against its
+      // legal size below).
+      expect(
+        c.empty,
+        `${office.id}: roster members seated`,
+      ).toBeGreaterThanOrEqual(0);
+      if (c.members)
+        expect(
+          c.empty,
+          `${office.id}: seats beyond the roster`,
+        ).toBeLessThanOrEqual(c.singles);
       if (c.legal === undefined) continue;
       // A chamber with no roster (a territory's) seats its legal size empty.
       const consistent =
-        !c.members || c.members + c.empty === c.legal || c.members === c.legal;
+        !c.members || c.seats === c.legal || c.members === c.legal;
       if (consistent) {
         expect(c.seats, `${office.id}: legal size`).toBe(c.legal);
         checked += 1;
@@ -366,9 +391,21 @@ it(`a played world seats every chamber the century elected from the century, and
   for (const { chamber, seats } of chambers) {
     const century = seats.filter((seat) => elected.has(seat.id));
     if (!century.length) {
-      // A chamber the century does not elect (not on the two national sides) keeps its record.
+      // A chamber the century does not elect is one elected without party labels: every roster
+      // member has a seat, and no seat holds a party.
+      expect(
+        partisanBallot(chamber.jurisdiction, chamber.kind),
+        `${where}: ${chamber.id} on a party ballot`,
+      ).toBe(false);
       const c = chamberCheck(chamber.jurisdiction, chamber.kind, seats);
-      expect(c.seats - c.empty, `${where}: ${chamber.id}`).toBe(c.members);
+      expect(c.empty, `${where}: ${chamber.id}`).toBeGreaterThanOrEqual(0);
+      if (c.members)
+        expect(c.empty, `${where}: ${chamber.id}`).toBeLessThanOrEqual(
+          c.singles,
+        );
+      else expect(c.seats, `${where}: ${chamber.id} at large`).toBe(c.legal);
+      for (const seat of seats)
+        expect(seat.party ?? null, `${where}: ${seat.id}`).toBeNull();
       continue;
     }
     expect(century.length, `${where}: ${chamber.id}`).toBe(seats.length);

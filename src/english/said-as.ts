@@ -113,12 +113,19 @@ export function nameWithWhat(
   return said ? `${full}, ${said},` : full;
 }
 
+/** A person's full name as every screen and scene writes it: "Maya Lopez". */
+export function fullName(
+  person: Pick<SaidPerson, "givenName" | "familyName">,
+): string {
+  return `${person.givenName} ${person.familyName}`;
+}
+
 /** A said person's text without what `nameWithWhat` added, or undefined when it added nothing. */
 export function bareName(
   text: string,
   person: Pick<SaidPerson, "givenName" | "familyName">,
 ): string | undefined {
-  const full = `${person.givenName} ${person.familyName}`;
+  const full = fullName(person);
   return text !== full && text.startsWith(`${full}, `) && text.endsWith(",")
     ? full
     : undefined;

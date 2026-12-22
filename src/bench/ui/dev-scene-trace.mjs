@@ -142,7 +142,8 @@ async function types({ labels, send }, board) {
         try {
           const done = await send("scene-trace/force", { typeKey: row.key });
           // A recipe that could not run here says why; the board names its verdict; a staged scene names the record it came from.
-          if (done.why) button.textContent = labels.reasons[done.why];
+          if (done.why)
+            button.textContent = labels.reasons[done.why] ?? done.why;
           else if (done.board) {
             const verdict = `${labels.board.verdicts[done.board.verdict]}${done.board.reason ? `: ${labels.board.cuts[done.board.reason] ?? done.board.reason}` : ""}`;
             button.textContent = `${labels.forced}; ${verdict}`;

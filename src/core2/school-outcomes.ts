@@ -2,8 +2,10 @@
  * School outcomes (each school year, every place). In the testing month every
  * enrolled student of a tested grade gets a math and a reading record, and on
  * the last day of the school year every senior a graduation record. Both
- * tiers follow one rule: the place's expected share is its base (the web's
- * 2024 state base) times the web's factor for the student's income fifth,
+ * tiers follow one rule: the place's expected share is its cohort's own
+ * level (each student's chance from their standing at a fitted pull, as the
+ * college step's pulls are; no published share is stored or read) times the
+ * web's factor for the student's income fifth,
  * spread over the fifths by the researched gradient; within a fifth the
  * count is filled from the top by each student's own standing (attendance
  * and study traits), a counted student standing for as many real students as
@@ -42,7 +44,7 @@ import { BUDGETS_MODULE_ID, budgetsOf, governments } from "./modules/budgets";
 import type { MoveRecord } from "./modules/counted-moves";
 import { COUNTED_MOVES_MODULE_ID, countedMoves } from "./counted-moves-reads";
 import { placeOutcome } from "./modules/outcome-web-reads";
-import { awaitedRateOf, carriedLink } from "./outcome-web-model";
+import { carriedLink, registerOpeningReader } from "./outcome-web-model";
 import { webReach } from "./outcome-web-reach";
 import { SeededRng } from "./kernel/rng";
 import { putOutputNumber } from "./output-numbers";
@@ -225,15 +227,21 @@ export function studentsByPlace(
     attended: number | undefined;
     movedIn: string | undefined;
   }[] = [];
+  const firstAge = api.parameter("openingSchoolAgeFirst");
+  const lastAge = api.parameter("openingSchoolAgeLast");
   for (const person of core.people.values()) {
     if (!person.alive || inactive.has(person.tier)) continue;
-    if (ageOn(person.birthDate, sept) !== age) continue;
+    const old = ageOn(person.birthDate, sept);
+    if (old < firstAge || old > lastAge) continue;
     const attended = attendance(person.id);
+    // The place's full students of every grade: a grade holds too few full
+    // people to stand for the counted ones (three seniors for a hundred).
     if (attended !== undefined)
       fullShares.set(person.placeId, [
         ...(fullShares.get(person.placeId) ?? []),
         attended,
       ]);
+    if (old !== age) continue;
     fullStudents.push({
       placeId: person.placeId,
       id: person.id,
@@ -245,13 +253,14 @@ export function studentsByPlace(
   }
   // stopgapId: SG-SCHOOL-counted-attendance (a counted student, and a full
   // one with no attendance record yet, attends as the same place's full
-  // students do on average; every day where none is recorded)
+  // students of every grade do on average; where none is recorded, as the
+  // world's full students do in a played spring)
   api.stopgap("SG-SCHOOL-counted-attendance");
   const meanAttendance = (placeId: string) => {
     const shares = fullShares.get(placeId);
     return shares?.length
       ? shares.reduce((n, v) => n + v, 0) / shares.length
-      : api.parameter("one");
+      : api.parameter("schoolAttendanceNoneRecorded");
   };
   for (const s of fullStudents)
     add(s.placeId, {
@@ -302,17 +311,78 @@ function gradientOf(kind: SchoolKind, fifth: number): number {
   return share * rows.eligible + (1 - share) * rows.notEligible;
 }
 
-/** A place's base for a measure: the latest web month's own base, else the rate the engine starts from (SG-WEB-absolute-rates-await-engines). */
-function baseFor(
+/** The pull strength's parameter for each kind of school outcome. */
+const PULL_PARAMETER: Readonly<Record<SchoolKind, string>> = {
+  math: "schoolMathPull",
+  reading: "schoolReadingPull",
+  graduation: "schoolGraduationPull",
+};
+
+/**
+ * One student's chance of clearing a kind's line, from their own standing
+ * (attendance and study traits): a fitted pull for a student of standing
+ * zero, moved on the log scale by their standing, as the college step's
+ * pulls are. No published share is stored or read.
+ */
+export function schoolPassShare(
+  api: CoreAPI,
+  kind: SchoolKind,
+  standing: number,
+): number {
+  const pull =
+    api.parameter(PULL_PARAMETER[kind]) *
+    Math.exp(api.parameter("schoolPassLogPerStanding") * standing);
+  return 1 - Math.exp(-pull);
+}
+
+/** A cohort's own share clearing a kind's line: each student's chance from their standing, weighted by the students each one stands for. */
+export function cohortShare(
+  api: CoreAPI,
+  kind: SchoolKind,
+  students: readonly Student[],
+): number | null {
+  let weight = 0,
+    share = 0;
+  for (const s of students) {
+    weight += s.weight;
+    share += s.weight * schoolPassShare(api, kind, s.standing);
+  }
+  return weight > 0 ? share / weight : null;
+}
+
+/** The school year a date falls in (it starts on September 1). */
+function schoolYearOf(date: string): number {
+  return (
+    Number(date.slice(0, "YYYY".length)) -
+    (date.slice("YYYY-".length) >= "09-01" ? 0 : 1)
+  );
+}
+
+/**
+ * A place's own percent of a school measure on a day, made by its students:
+ * the tested grade's cohort share from each student's standing, read by the
+ * outcome web as the measure's opening level. Null where the place has no
+ * student of the grade.
+ */
+export function placeSchoolShare(
   api: CoreAPI,
   placeId: string,
   measure: string,
-): { base: number; recordId: string | null } {
-  const record = placeOutcome(api, placeId, measure);
-  return record?.base !== undefined
-    ? { base: record.base, recordId: record.recordId }
-    : { base: awaitedRateOf(measure, "").value, recordId: null };
+): number | null {
+  const kind = (Object.keys(SCHOOL_MEASURE) as SchoolKind[]).find(
+    (k) => SCHOOL_MEASURE[k] === measure,
+  );
+  if (!kind) return null;
+  const students = studentsByPlace(
+    api,
+    data.tested[kind],
+    schoolYearOf(api.state.date),
+    () => undefined,
+  ).get(placeId);
+  const share = students ? cohortShare(api, kind, students) : null;
+  return share === null ? null : share * 100;
 }
+registerOpeningReader("school", placeSchoolShare);
 
 /** The standard normal density at x. */
 const normalDensity = (x: number) =>
@@ -460,7 +530,9 @@ export function decideSchoolOutcome(
     // Only a place the web follows is decided here; the coarser places
     // around it have no conditions recorded to read.
     if (!placeOutcome(api, placeId, measure)) continue;
-    const { base, recordId } = baseFor(api, placeId, measure);
+    const recordId = placeOutcome(api, placeId, measure)?.recordId ?? null;
+    // The cohort's own level, from each student's standing (cohortShare).
+    const base = (cohortShare(api, kind, students) ?? 0) * 100;
     const total = students.reduce((n, s) => n + s.weight, 0);
     const byFifth = new Map<number, Student[]>();
     for (const s of students) {
@@ -576,7 +648,7 @@ export function decideSchoolOutcome(
       date,
       measure,
       // A cohort too small to measure reads the place's expected rate (its
-      // base times the web's factors), never a count of none passing.
+      // own level times the web's factors), never a count of none passing.
       value: total
         ? ((total < api.parameter("schoolMeasureMinimumStudents")
             ? expectedAll

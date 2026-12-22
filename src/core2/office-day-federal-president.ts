@@ -12,6 +12,7 @@
  * standing. Nothing is rolled; nothing names a place.
  */
 import {
+  addFederalAhead,
   addFederalDayPart,
   addFederalWorldPart,
 } from "./office-day-federal-parts";
@@ -63,6 +64,7 @@ import {
   OFFICE_DAY_FEDERAL_MODULE_ID,
   federalParameter,
   federalSeatOf,
+  heldFederal,
   holdFederal,
   releaseFederal,
 } from "./office-day-federal";
@@ -827,6 +829,44 @@ addFederalDayPart((api, personId) => {
       `joint-address:${tomorrow}`,
     );
 });
+
+/** What a date ahead holds for the president: the morning brief, the request and the address on their days, open posts, and the Senate's votes. */
+addFederalAhead((api, personId, date, from) => {
+  if (!isPresident(api, personId)) return [];
+  // An open post waits on the president now. Where it stops them, the stop set
+  // at the close of the first day comes the morning after.
+  const waits =
+    stopsOf(api, personId).nomination && !heldFederal(api).includes(NOMINATIONS)
+      ? addDays(from, 1)
+      : from;
+  const year = Number(date.slice(0, 4));
+  return [
+    ...(isWeekday(date) && !federalHoliday(date)
+      ? [{ kind: "daily-brief" as const, subject: "US" }]
+      : []),
+    ...(budgetRequestDate(year).date === date &&
+    !gave(api, personId, "budget-request", date)
+      ? [{ kind: "budget-request" as const, subject: "US" }]
+      : []),
+    ...(jointAddress(year).date === date &&
+    !gave(api, personId, "joint-address", date)
+      ? [{ kind: "joint-address" as const, subject: "US" }]
+      : []),
+    ...cabinetOf(api)
+      .filter((row) => row.status === "nominated" && row.voteOn === date)
+      .map((row) => ({
+        kind: "nomination-vote" as const,
+        subject: row.postId,
+      })),
+    ...cabinetOf(api)
+      .filter((row) => date === waits && open(row, api.state.date))
+      .map((row) => ({ kind: "nomination" as const, subject: row.postId })),
+  ];
+});
+
+/** A cabinet post's title, from the cabinet's own record. */
+export const cabinetTitle = (postId: string): string =>
+  CABINET.posts.find((post) => post.id === postId)!.title;
 
 /** The vice president serving today, if the offices engine seats one. */
 export function vicePresidentOf(api: CoreAPI): string | null {

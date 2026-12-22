@@ -348,6 +348,16 @@ describe("the executive's desk", () => {
           Number(core.date.slice(0, 4)) - Number(p.birthDate.slice(0, 4)) ===
             18,
       );
+    // A place with no town government of its own (a Virgin Islands
+    // subdistrict, say) has no department heads to weigh, so a draw counts
+    // only when its town fills one of these posts.
+    const posts = ["police-chief", "city-manager", "public-works"];
+    const fillsPosts = ({ api }: ReturnType<typeof world>) =>
+      posts.some((post) => headCandidates(api, post).length > 0);
+    const found = (d: ReturnType<typeof world>) =>
+      teensOf(d).length > 0 && fillsPosts(d);
+    const tally = (d: ReturnType<typeof world>) =>
+      `${d.where}: ${teensOf(d).length}${fillsPosts(d) ? "" : " (no town posts)"}`;
     // The case is rare in a small place (American Samoa's Auma and Maloata
     // drew none in four tries), so up to twelve draws are searched; a run
     // whose twelve draws hold no such resident is skipped with its counts,
@@ -355,19 +365,18 @@ describe("the executive's desk", () => {
     const DRAWS = 12;
     const tried: string[] = [];
     let drawn = world(all, "adults:0");
-    tried.push(`${drawn.where}: ${teensOf(drawn).length}`);
-    for (let n = 1; n < DRAWS && !teensOf(drawn).length; n += 1) {
+    tried.push(tally(drawn));
+    for (let n = 1; n < DRAWS && !found(drawn); n += 1) {
       drawn = world(all, `adults:${n}`);
-      tried.push(`${drawn.where}: ${teensOf(drawn).length}`);
+      tried.push(tally(drawn));
     }
-    const teens = teensOf(drawn);
-    if (!teens.length)
+    if (!found(drawn))
       return context.skip(
-        `no resident who is 17 on the day but 18 by birth year in ${DRAWS} draws (${tried.join("; ")})`,
+        `no town with its own posts and a resident who is 17 on the day but 18 by birth year in ${DRAWS} draws (${tried.join("; ")})`,
       );
+    const teens = teensOf(drawn);
     const { core, api, where } = drawn;
     const form = townForm(api);
-    const posts = ["police-chief", "city-manager", "public-works"];
     const weighed = new Set(
       posts.flatMap((post) =>
         headCandidates(api, post).map((row) => row.candidateId),

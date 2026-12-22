@@ -27,6 +27,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { drawPlace, type DrawnPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { realPlaceOf } from "../../../src/core2/counted-groups";
 import { renewalParameter } from "../../../src/core2/births-parameters";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
@@ -84,6 +85,7 @@ interface PlanRow {
   motherId: string;
   date: string;
   opening: boolean;
+  unplanned?: boolean;
   agreed: boolean;
   decisions: Decision[];
 }
@@ -124,8 +126,16 @@ function play(place: DrawnPlace, points: number) {
   let delta = 0;
   let day = makeIsoDate(opening);
   const end = addDays(day, 365);
+  /** The month row a review in each place reads each day, the place's latest as the day opens. */
+  const read = new Map<string, string>();
   while (day < end) {
     day = addDays(day, 1);
+    const latest = new Map<string, WebMonth>();
+    for (const row of months.rows() as unknown as WebMonth[]) {
+      const held = latest.get(row.placeId);
+      if (!held || row.month > held.month) latest.set(row.placeId, row);
+    }
+    for (const [placeId, row] of latest) read.set(`${placeId}:${day}`, row.id);
     advanceCore(core, day);
     if (!points) continue;
     delta ||=
@@ -161,6 +171,13 @@ function play(place: DrawnPlace, points: number) {
           ...row.values,
           [OUTCOME]: (row.values[OUTCOME] * (1 + next)) / (1 + effect),
         },
+        // Next month's value is this one's moved by the change in its push,
+        // so the push carries the shift too, or next month starts shifted and
+        // the twin lays the shift on top of it.
+        pushes: {
+          ...row.pushes,
+          [OUTCOME]: ((row.pushes?.[OUTCOME] ?? 1) * (1 + next)) / (1 + effect),
+        },
       } as never);
       laid.set(row.id, next);
     }
@@ -172,18 +189,25 @@ function play(place: DrawnPlace, points: number) {
     decision.scores.find((row) => row.actionId === action)!.score;
   const plans = new Map<string, Plan>();
   for (const row of rows<PlanRow>("plans")) {
-    if (row.opening) continue;
+    // The link moves the couples' choice to plan a child; an unplanned
+    // pregnancy's row in the same table weighs continue against end.
+    if (row.opening || row.unplanned) continue;
     const mother = core.people.get(row.motherId)!;
     plans.set(row.id, {
       id: row.id,
       coupleId: row.coupleId,
-      placeId: mother.placeId,
+      placeId: realPlaceOf(mother.placeId),
       date: row.date,
       agreed: row.agreed,
-      weight: subjectWeight(LINK, {
-        age: ageOnDate(mother.birthDate, row.date),
-        sex: "female",
-      }),
+      // A couple whose home the web keeps no row for (a state seat's
+      // household) reads no web term, so the shift cannot reach them. A
+      // mother returned to the counts since stands at her town's counted tier.
+      weight: read.has(`${realPlaceOf(mother.placeId)}:${row.date}`)
+        ? subjectWeight(LINK, {
+            age: ageOnDate(mother.birthDate, row.date),
+            sex: "female",
+          })
+        : 0,
       margins: row.decisions.map(
         (decision) => score(decision, PLAN) - score(decision, WAIT),
       ),
@@ -203,26 +227,11 @@ function play(place: DrawnPlace, points: number) {
     births: rows<BirthRow>("births"),
     web,
     laid: [...laid.keys()],
+    read,
     delta,
     weight: renewalParameter(api, "renewalWebWeight"),
     end: core.date,
   };
-}
-
-/** The web month record a review reads: the place's latest, which is last month's until the 3rd. */
-function webRecordOf(plan: Plan): string {
-  const [year, month, day] = plan.date.split("-").map(Number) as [
-    number,
-    number,
-    number,
-  ];
-  const read =
-    day >= 3
-      ? plan.date.slice(0, 7)
-      : month === 1
-        ? `${year - 1}-12`
-        : `${year}-${String(month - 1).padStart(2, "0")}`;
-  return `web:${plan.placeId}:${read}`;
 }
 
 describe(`full couples and the outcome web (seed ${seed})`, () => {
@@ -338,8 +347,9 @@ describe(`full couples and the outcome web (seed ${seed})`, () => {
       // due date fell inside the year, a recorded birth; the plan read a month
       // row the twin shifted.
       const ledger = tipped.map((plan) => {
+        const record = twin.read.get(`${plan.placeId}:${plan.date}`)!;
         expect(twin.laid, `${where}: web record of ${plan.id}`).toContain(
-          webRecordOf(plan),
+          record,
         );
         const pregnancy = twin.pregnancies.find(
           (row) => row.planId === plan.id,
@@ -350,7 +360,7 @@ describe(`full couples and the outcome web (seed ${seed})`, () => {
         );
         if (pregnancy!.dueDate <= twin.end)
           expect(birth, `${where}: birth of ${pregnancy!.id}`).toBeDefined();
-        return `${webRecordOf(plan)} -> ${plan.id} -> ${pregnancy!.id}${birth ? ` -> ${birth.id}` : ` (due ${pregnancy!.dueDate})`}`;
+        return `${record} -> ${plan.id} -> ${pregnancy!.id}${birth ? ` -> ${birth.id}` : ` (due ${pregnancy!.dueDate})`}`;
       });
       const agreed = (plans: ReadonlyMap<string, Plan>) =>
         after(plans).filter((plan) => plan.agreed).length;

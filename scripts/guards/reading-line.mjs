@@ -1,8 +1,7 @@
 /* global console, process */
 /**
  * The reading line: a pull request that asks the owner something shows it
- * looked first (`.agents/rules/smart-and-look-first.md`, the look-first
- * skill). If the body's OWNER DECISIONS NEEDED section says anything but
+ * looked first (`AGENTS.md`, "How to work"). If the body's OWNER DECISIONS NEEDED section says anything but
  * "none", it must contain `Read: OWNER-DECISIONS`.
  *
  * The body comes from PR_BODY_FILE (a local file), or from the pull request
@@ -50,8 +49,8 @@ export function readingLineProblem(body) {
   if (/Read: OWNER-DECISIONS/.test(section)) return null;
   return (
     "The OWNER DECISIONS NEEDED section asks something but has no reading line. " +
-    "End each question with `Read: OWNER-DECISIONS (<newest ruling read>), DECISION-REGISTER, " +
-    "LAW; searched: <terms>` after running the look-first search, " +
+    "End each question with `Read: OWNER-DECISIONS (<newest ruling read>), DECISION-REGISTER; " +
+    "searched: <terms>` after searching the record, " +
     'or write "None." if nothing is asked.'
   );
 }

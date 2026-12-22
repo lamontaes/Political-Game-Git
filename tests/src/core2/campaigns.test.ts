@@ -29,6 +29,7 @@ import {
   askToVolunteer,
   campaignFor,
   canvassHoursFree,
+  causeSummaryOf,
   causesFor,
   commissionPoll,
   contributionLimit,
@@ -44,6 +45,7 @@ import {
   volunteerShifts,
   type CauseRow,
   type ImpressionRow,
+  type PromiseRow,
 } from "../../../src/core2/modules/campaigns";
 import {
   PLATFORM_QUESTIONS,
@@ -209,18 +211,28 @@ describe("M2-05 and M2-06 campaigning and polls", { timeout: 180_000 }, () => {
         expect(core.people.get(id)!.liquidMinor).toBe(before.get(id)! - gave);
       raised += gave;
     }
-    // A speech: listeners decide, and their words become promises.
+    // A speech: listeners decide, and their words become promises. A candidate
+    // who ran an earlier race while the weeks went by keeps what they promised
+    // then, so what is counted is what this speech added.
+    const promisesNow = () =>
+      api
+        .moduleState(CAMPAIGNS_MODULE_ID)
+        .table("promises")
+        .query("byCandidate", [
+          candidate.id,
+        ]) as unknown as readonly PromiseRow[];
+    const promisedBefore = new Set(promisesNow().map((row) => row.id));
+    const question = pick(PLATFORM_QUESTIONS, "q3");
     const speech = giveSpeech(api, {
       filingId: you!.id,
       venue: "town-hall",
-      statements: [{ question: pick(PLATFORM_QUESTIONS, "q3"), position: 1 }],
+      statements: [{ question, position: 1 }],
     });
     expect(speech.every((c) => c.act === "speech")).toBe(true);
-    const promises = api
-      .moduleState(CAMPAIGNS_MODULE_ID)
-      .table("promises")
-      .query("byCandidate", [candidate.id]);
-    expect(promises.length).toBe(1);
+    const added = promisesNow().filter((row) => !promisedBefore.has(row.id));
+    expect(added.map((row) => [row.contestId, row.stance])).toEqual([
+      [you!.contestId, { question, position: 1 }],
+    ]);
     // An ad, if there's money for one.
     const ad =
       raised > 0 ? runAd(api, { filingId: you!.id, amountMinor: raised }) : [];
@@ -236,14 +248,19 @@ describe("M2-05 and M2-06 campaigning and polls", { timeout: 180_000 }, () => {
     const rivalTurn = campaignTurn(api, rival!.id, contestRow.electionDate);
     const rivalReached = rivalTurn.doors;
     expect(rivalReached).toBeGreaterThan(0);
-    // Nobody's view moved without a cause.
+    // Nobody's view moved without a cause: the causes still kept as rows and
+    // the older ones folded into the voter's summary (`foldCauses`).
     const impressions = api
       .moduleState(CAMPAIGNS_MODULE_ID)
       .table("impressions")
       .rows() as unknown as ImpressionRow[];
     for (const impression of impressions)
       expect(
-        causesFor(api, impression.voterId, impression.candidateId).length,
+        causesFor(api, impression.voterId, impression.candidateId).length +
+          Object.values(
+            causeSummaryOf(api, impression.voterId, impression.candidateId)
+              ?.acts ?? {},
+          ).reduce((sum, act) => sum + act.reached, 0),
       ).toBe(impression.causes);
     // A poll of real people.
     const poll = commissionPoll(api, { filingId: you!.id, sampleSize: 60 });

@@ -7,8 +7,9 @@
  * named official on the term row (`official:<term>`), not a full person: the
  * two-level rule fills one in only when the player meets or opens them. The
  * old 8-per-chamber sample of other legislatures is gone. Checked seat by
- * seat: every seat of every outside office is held once; a holder the roster
- * names no party for carries the research's; a term-limited state's
+ * seat: every seat of every outside office is held once; each holder carries
+ * the party the world's century seated (none for an office elected without
+ * party labels); a term-limited state's
  * legislators' careers are capped by their own state's limit. After a played
  * year no outside holder has been filled in, and every other place's seat the
  * voting engine raced in the year through its one seat loop (its legislators,
@@ -40,10 +41,13 @@ import { targetsOf } from "../../../src/core2/law-reach/group-a-records";
 import { wireItem } from "../../../src/core2/press-topics";
 import { PRESS_MODULE_ID } from "../../../src/core2/modules/press";
 import { statePlaces } from "../../../src/core2/electorate-places";
-import { researchedHolderParty } from "../../../src/core2/offices-holder-parties";
-import { centuryLaw } from "../../../src/core2/modules/elections";
+import { partisanBallot } from "../../../src/core2/offices-state";
+import {
+  centuryLaw,
+  centurySeatParty,
+} from "../../../src/core2/modules/elections";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
-import partyCounts from "../../../data/research/offices/legislature-party-counts-2026.json" with { type: "json" };
+import seatsAndBallots from "../../../data/research/offices/seats-and-ballots.json" with { type: "json" };
 import research from "../../../data/research/offices/state-offices.json" with { type: "json" };
 import reachA from "../../../src/core2/data/laws/reach-group-a-parameters.json" with { type: "json" };
 
@@ -63,15 +67,18 @@ interface Office {
 interface Seat {
   readonly id: string;
   readonly officeId: string;
+  readonly district: string | null;
   readonly coversTown: boolean;
   readonly electionYear?: number;
 }
 
 const rosters = (
-  partyCounts as unknown as {
+  seatsAndBallots as unknown as {
     places: Record<
       string,
-      Record<string, { seatParties?: Record<string, readonly unknown[]> }>
+      {
+        chambers?: Record<string, { districtSeats: Record<string, number> }>;
+      }
     >;
   }
 ).places;
@@ -129,12 +136,13 @@ it(`every other place's chambers, governor and statewide executives sit as named
     // Every rostered member has a seat; a district the roster lists no
     // member for (vacant when it was read) is a seat too. Where there is no
     // roster (a territory), the chamber's recorded size, at large.
-    const roster =
-      rosters[key]?.[
+    const roster = Object.values(
+      rosters[key]?.chambers?.[
         chamber!.kind === "legislature-lower" ? "lower" : "legislature"
-      ]?.seatParties;
-    const rostered = roster
-      ? Object.values(roster).reduce((n, members) => n + members.length, 0)
+      ]?.districtSeats ?? {},
+    );
+    const rostered = roster.length
+      ? roster.reduce((n, members) => n + members, 0)
       : null;
     if (rostered !== null)
       expect(
@@ -190,8 +198,8 @@ it(`every other place's chambers, governor and statewide executives sit as named
         false,
       );
   // Every outside office's holders are named on their term, at home in the
-  // office's own state, not full people, and in the party the research
-  // reads for the seat where the roster names none.
+  // office's own state, not full people, and in the party the world's
+  // century seated: none for an office elected without party labels.
   const outsideIds = new Set(outside.map((o) => o.id));
   const officeOf = new Map(outside.map((o) => [o.id, o]));
   const outsideTerms = () =>
@@ -202,7 +210,13 @@ it(`every other place's chambers, governor and statewide executives sit as named
     ).filter((term) => outsideIds.has(term.officeId));
   const opened = outsideTerms();
   expect(opened.length, where).toBeGreaterThan(7_000);
-  let researched = 0;
+  const seatRows = new Map(
+    (offices.table("seats").rows() as unknown as Seat[]).map((seat) => [
+      seat.id,
+      seat,
+    ]),
+  );
+  let centuryParty = 0;
   let partyless = 0;
   for (const term of opened) {
     expect(term.personId, `${where}: ${term.id} filled in`).toBeNull();
@@ -214,27 +228,26 @@ it(`every other place's chambers, governor and statewide executives sit as named
       officeOf.get(term.officeId)!.jurisdiction,
     );
     expect(core.people.has(`official:${term.id}`), term.id).toBe(false);
-    const read = researchedHolderParty(
-      term.identity.homeState,
-      term.seatId,
-      term.reached,
-    );
-    if (term.party === null) {
-      partyless += 1;
-      // No holder sits party-less where the research reads a party.
-      expect(read?.party ?? null, `${where}: ${term.id} party unread`).toBe(
-        null,
-      );
-    }
-    if (term.partySource) {
-      researched += 1;
-      expect(term.partySource, `${where}: ${term.id}`).toBe(read?.partySource);
-      expect(term.party, `${where}: ${term.id}`).toBe(read?.party ?? null);
-    }
+    const office = officeOf.get(term.officeId)!;
+    const seat = seatRows.get(term.seatId)!;
+    const century =
+      centurySeatParty(place.seed, opening, office, {
+        id: seat.id,
+        district: seat.district,
+      }) ?? null;
+    // The holder's party is the one the century seated, and a seat on a party
+    // ballot always has one; a seat elected without party labels has none.
+    expect(term.party, `${where}: ${term.id} century party`).toBe(century);
+    expect(
+      term.party !== null,
+      `${where}: ${term.id} (${office.kind}) party against its ballot`,
+    ).toBe(partisanBallot(office.jurisdiction, office.kind));
+    if (term.party === null) partyless += 1;
+    else centuryParty += 1;
   }
   expect(
-    researched,
-    `${where}: no holder seated in the research's party`,
+    centuryParty,
+    `${where}: no holder seated in the century's party`,
   ).toBeGreaterThan(0);
   // A term-limited state's legislators' careers are capped by that state's
   // own limit, not the town's: the limit the world's own century left it.
@@ -288,8 +301,7 @@ it(`every other place's chambers, governor and statewide executives sit as named
       .filter(
         (seat) =>
           (seat.electionYear ?? office.nextElectionYear) === opensIn &&
-          researchedHolderParty(office.jurisdiction, seat.id, "elected")
-            ?.party !== null,
+          partisanBallot(office.jurisdiction, office.kind),
       )
       .map((seat) => ({
         seat,
@@ -557,7 +569,7 @@ it(`every other place's chambers, governor and statewide executives sit as named
   }
 
   process.stdout.write(
-    `EVERY-LEGISLATURE ${where}: ${opened.length} outside terms on ${seatCount} seats named at the opening (${researched} in the research's party, ${partyless} with no party), ${capped} capped by their own state's term limit, none filled in by ${core.date}; ${seated.length} of ${up.length} seats up in ${opensIn} seated by their race, e.g. ${[
+    `EVERY-LEGISLATURE ${where}: ${opened.length} outside terms on ${seatCount} seats named at the opening (${centuryParty} in the century's party, ${partyless} with no party), ${capped} capped by their own state's term limit, none filled in by ${core.date}; ${seated.length} of ${up.length} seats up in ${opensIn} seated by their race, e.g. ${[
       ...governorsSeated,
       ...executivesSeated,
       ...seated,

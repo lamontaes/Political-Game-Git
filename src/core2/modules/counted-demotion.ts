@@ -3,8 +3,11 @@
  * in from the counts when the player met one of its people, or full from the
  * opening, a birth or an arrival) goes back into its counted group once it
  * has been out of the player's life for a long while (a parameter): no contact with the player for that long, and nobody in it is
- * the player's household, family or acquaintance, an official, a public
- * worker or a business owner. Nothing is lost: its money goes to its group's
+ * the player's household, family or acquaintance, an official, someone whose
+ * job is at an organization that is not an employer, a public organization's
+ * named staff or a business owner. A
+ * public employer's rank-and-file workers are counted like any employer's
+ * (residents.ts, isPublicPayEmployer). Nothing is lost: its money goes to its group's
  * account, its jobs stay on the employers' books as counted jobs at the same
  * pay, its rent, mortgage and purchases become its parts of the merged flows
  * again, and its people keep their records on the inactive tier at the
@@ -41,7 +44,7 @@ import {
   commuterPeriodPay,
 } from "./residents";
 import { returnClaimToCounts } from "../retirement-claims-runtime";
-import { isSchoolDistrict, type ResidentHouseholdRecord } from "../residents";
+import { type ResidentHouseholdRecord } from "../residents";
 import type { ModuleRow } from "../module-data";
 import type {
   CoreAPI,
@@ -76,7 +79,13 @@ export interface DemotionRecord {
   readonly lastContact: string;
 }
 
-/** People who are never demoted: the player's household and circle, officials, public workers, owners. */
+/**
+ * People who are never demoted: the player's household and circle, officials,
+ * people whose job is at an organization that is not an employer, a public
+ * organization's named staff, owners and declared candidates. A public employer's other workers go back into the
+ * counts like anyone's (OWNER-DECISIONS.md, Oct 14, "Generated versus
+ * simulated people"); its owner pays their counted job (residents-economy.ts).
+ */
 export function protectedPeople(api: CoreAPI): Set<PersonId> {
   const core = api.state as CoreState;
   const out = new Set<PersonId>();
@@ -97,11 +106,17 @@ export function protectedPeople(api: CoreAPI): Set<PersonId> {
     if (
       employer &&
       employer.kind !== OUTSIDE_MARKET_KIND &&
-      (employer.kind !== "employer" ||
-        (employer.publicPayAuthority && !isSchoolDistrict(employer)))
+      employer.kind !== "employer"
     )
       out.add(job.personId);
   }
+  // A public organization's named staff (a town clerk, a postal clerk) stay
+  // full while they hold the job, as they open full (residents.ts fullPeople).
+  for (const org of core.publicOrganizations.values())
+    for (const staff of org.staff ?? []) {
+      const job = core.jobs.get(staff.jobId);
+      if (job && job.endsAt === undefined) out.add(staff.personId);
+    }
   for (const row of allBusinessOwners(api)) out.add(row.ownerId);
   // Someone who has decided to run for office is in public life until their
   // race is decided, like those who hold one: their decision waits for its
