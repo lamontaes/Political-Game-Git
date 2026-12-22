@@ -2,3 +2,5 @@ g7 city/council draw 3 exit 0
 g8 city/mayor draw 1 exit 0
 g9 county/board draw 1 exit 0
 g11 county/sheriff draw 1 exit 0
+life exit 137
+g12 county/prosecutor draw 1 exit 137

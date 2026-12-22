@@ -1,0 +1,239 @@
+diff --git a/src/core2/modules/voting.ts b/src/core2/modules/voting.ts
+index 914756e649..672025ad27 100644
+--- a/src/core2/modules/voting.ts
++++ b/src/core2/modules/voting.ts
+@@ -1394,7 +1394,8 @@ export function countedDivision(
+   shares: (
+     appeal: Readonly<Record<string, { readonly total: number }>>,
+   ) => Readonly<Record<string, number>>,
+-  seats = 1,
++  /** How many seats the race fills: a ballot has one vote for each. */
++  seats: number,
+ ): CountedDivision {
+   const held =
+     pledges && Object.values(pledges).some((still) => still > 0)
+@@ -2836,6 +2837,8 @@ function countPrimary(
+         voter.weight,
+         () => countedAppeal(leanOf.get(voter.id) ?? 0, entries, where),
+         shares,
++        // A primary that picks nominees for several seats still counts one vote a voter.
++        1,
+       );
+       for (const [backed, weight] of Object.entries(division.votes))
+         votes[backed] = (votes[backed] ?? 0) + t.propensity * weight;
+diff --git a/tests/src/core2/at-large-choices.test.ts b/tests/src/core2/at-large-choices.test.ts
+index a618636204..007e33ced6 100644
+--- a/tests/src/core2/at-large-choices.test.ts
++++ b/tests/src/core2/at-large-choices.test.ts
+@@ -6,11 +6,13 @@
+  * shares, none above the whole record.
+  */
+ import { describe, expect, it } from "vitest";
++import { campaignParameter } from "../../../src/core2/campaign-data";
+ import {
+   blockShares,
+   countedChoice,
+   countedChoices,
+   countedShareRule,
++  liftHeldPledges,
+ } from "../../../src/core2/electorate";
+ 
+ const appeal = (totals: Record<string, number>) =>
+@@ -40,6 +42,33 @@ describe("an at-large ballot's choice and shares", () => {
+     expect(countedChoices(appeal({ x: 0.1, y: -0.3 }), 3)).toEqual(["x"]);
+   });
+ 
++  it("every yes held in full gets a vote, up to one a seat, however far behind its candidate was", () => {
++    const weight = campaignParameter("doorPledgeWeight");
++    const free = { a: 3, b: 2.5, c: 0.4, d: -0.2, e: -6 };
++    const ids = Object.keys(free) as (keyof typeof free)[];
++    for (const seats of [2, 3]) {
++      // Every set of yeses as big as the race's seats, or smaller.
++      for (let mask = 1; mask < 1 << ids.length; mask += 1) {
++        const yes = ids.filter((_, i) => mask & (1 << i));
++        if (yes.length > seats) continue;
++        const own: Record<string, { total: number; pledge?: number }> =
++          Object.fromEntries(
++            ids.map((id) => [
++              id,
++              yes.includes(id)
++                ? { total: free[id] + weight, pledge: weight }
++                : { total: free[id] },
++            ]),
++          );
++        liftHeldPledges(own);
++        const chosen = countedChoices(own, seats);
++        expect(chosen.length, `${seats} seats, yes to ${yes}`).toBe(seats);
++        for (const id of yes)
++          expect(chosen, `${seats} seats, yes to ${yes}`).toContain(id);
++      }
++    }
++  });
++
+   it("a record's people give one vote a seat, spread by their shares, none past the whole record", () => {
+     const shares = countedShareRule([
+       { side: 0 },
+diff --git a/tests/src/core2/at-large-race.test.ts b/tests/src/core2/at-large-race.test.ts
+index 741f0339c9..f48e0ba806 100644
+--- a/tests/src/core2/at-large-race.test.ts
++++ b/tests/src/core2/at-large-race.test.ts
+@@ -130,14 +130,14 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
+         ).toBeGreaterThanOrEqual(row.raceRunners - 1e-9);
+       }
+     }
+-    // Each yes, in whichever seat's contest it was given, reached the count
+-    // (the seats after the first used to have theirs dropped), and a counted
+-    // resident who gave one casts a vote for each seat, not that one alone.
+     const kept = api
+       .moduleState(VOTING_MODULE_ID)
+       .table("countedBallots")
+       .get(`counted:${race[0]!.id}`) as unknown as {
+-      readonly field: readonly { readonly id: string }[];
++      readonly field: readonly {
++        readonly id: string;
++        readonly scandal?: number;
++      }[];
+       readonly voterIds: readonly string[];
+       readonly weight: readonly number[];
+       readonly pledges: readonly (Readonly<Record<string, number>> | null)[];
+@@ -145,6 +145,35 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
+     };
+     const at = new Map(kept.voterIds.map((id, i) => [id, i]));
+     const ballots = countedBallotsOf(api, race[0]!.id);
++    // No resident holds more yeses in the race than they have votes.
++    const heldBy = new Map<string, number>();
++    for (const yes of yeses)
++      heldBy.set(yes.voterId, (heldBy.get(yes.voterId) ?? 0) + 1);
++    for (const [id, held] of heldBy)
++      expect(
++        held,
++        `${where}: ${id} holds ${held} yeses in a race for ${race.length} seats`,
++      ).toBeLessThanOrEqual(race.length);
++    // A counted resident whose yes holds in full (only a scandal about the
++    // candidate can undo a counted resident's) votes for the candidate they
++    // said yes to, whichever of the seats that candidate filed for.
++    let inFull = 0;
++    const several = new Map<string, number>();
++    for (const yes of yeses) {
++      const i = at.get(yes.voterId);
++      const j = kept.field.findIndex((f) => f.id === yes.candidateId);
++      if (i === undefined || j < 0 || kept.field[j]!.scandal) continue;
++      expect(
++        kept.split[i]![j],
++        `${where}: ${yes.voterId} said yes to ${yes.candidateId} for ${yes.contestId}, and their household's vote did not go to them`,
++      ).toBeGreaterThanOrEqual(Math.min(1, kept.weight[i]!) - 1e-9);
++      inFull += 1;
++      several.set(yes.voterId, (several.get(yes.voterId) ?? 0) + 1);
++    }
++    const twoOrMore = [...several.values()].filter((n) => n > 1).length;
++    // Each yes, in whichever seat's contest it was given, reached the count
++    // (the seats after the first used to have theirs dropped), and a counted
++    // resident who gave one casts a vote for each seat, not that one alone.
+     let otherSeats = 0;
+     let whole = 0;
+     for (const yes of yeses) {
+@@ -165,9 +194,9 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
+       if (choices.length === race.length) whole += 1;
+       if (yes.contestId !== race[0]!.id) otherSeats += 1;
+     }
+-    if (!whole || !otherSeats) {
++    if (!whole || !otherSeats || !twoOrMore) {
+       tried.push(
+-        `${where}: ${yeses.length} yeses on the eve, ${whole} from counted residents who marked every seat, ${otherSeats} for a seat after the first`,
++        `${where}: ${yeses.length} yeses on the eve, ${whole} from counted residents who marked every seat, ${otherSeats} for a seat after the first, ${twoOrMore} residents with two or more`,
+       );
+       continue;
+     }
+@@ -195,7 +224,7 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
+         `${where}: ${id} seated from place ${ranked.indexOf(id) + 1}`,
+       ).toBeLessThan(race.length);
+     process.stdout.write(
+-      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; counted yeses ${whole} on full ballots, ${otherSeats} for a seat after the first; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
++      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; counted yeses ${whole} on full ballots, ${otherSeats} for a seat after the first; ${inFull} yeses held in full, each with its vote, ${twoOrMore} residents with two or more; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
+     );
+     return;
+   }
+diff --git a/tests/src/core2/counted-vote-share.test.ts b/tests/src/core2/counted-vote-share.test.ts
+index f6726ad1e1..c99a66c2ea 100644
+--- a/tests/src/core2/counted-vote-share.test.ts
++++ b/tests/src/core2/counted-vote-share.test.ts
+@@ -137,6 +137,7 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
+       10,
+       () => appeal,
+       countedShareRule(field),
++      1,
+     );
+     expect(division.votes.leader).toBeCloseTo(10 * exact, 9);
+     expect(division.votes.other).toBeCloseTo(10 * (1 - exact), 9);
+@@ -177,13 +178,14 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
+       10,
+       () => appeal,
+       shares,
++      1,
+     );
+     expect(division.pledged).toEqual(["other"]);
+     expect(division.wholePledged).toBe(false);
+     expect(division.votes.other).toBeCloseTo(1 + 9 * (1 - exact), 9);
+     expect(division.votes.leader).toBeCloseTo(9 * exact, 9);
+     // A record that is the one household: its whole vote on its word.
+-    const one = countedDivision(pledged, pledges, 1, () => appeal, shares);
++    const one = countedDivision(pledged, pledges, 1, () => appeal, shares, 1);
+     expect(one.wholePledged).toBe(true);
+     expect(one.votes).toEqual({ other: 1 });
+     // A word wholly undone (nothing of it holds) binds no one: that
+@@ -197,6 +199,7 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
+         weight,
+         () => appeal,
+         shares,
++        1,
+       );
+       expect(free.pledged).toEqual([]);
+       expect(free.wholePledged).toBe(false);
+@@ -250,7 +253,14 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
+     expect(split.leader!).toBeLessThan(1);
+     expect(split.leader! + split.other!).toBeCloseTo(1, 12);
+     expect(rule({ a: { total: 0.2 }, b: { total: 0.2 } })).toEqual({});
+-    const division = countedDivision(party, undefined, 10, () => party, rule);
++    const division = countedDivision(
++      party,
++      undefined,
++      10,
++      () => party,
++      rule,
++      1,
++    );
+     expect(division.votes).toEqual({ leader: 10 });
+     // The place tally gives each sample voter's people whole to the first.
+     const counted = countPlaces(
+diff --git a/tests/src/core2/door-pledge.test.ts b/tests/src/core2/door-pledge.test.ts
+index 883f9445f0..e55ac299f1 100644
+--- a/tests/src/core2/door-pledge.test.ts
++++ b/tests/src/core2/door-pledge.test.ts
+@@ -372,15 +372,19 @@ describe("a door yes is near-binding", () => {
+       const countedPledges = allPledges(theirs.personId).filter(
+         (p) => p.causeId === null,
+       );
+-      // One word a seat: in a race for one, no resident holds a yes to both,
+-      // and each yes to the rival went to one they would vote for.
+-      const toMine = new Set(allPledges(mine.personId).map((p) => p.voterId));
++      // One word a seat: no resident holds more yeses in the race than it
++      // fills seats, and each yes to the rival went to one they would vote for.
++      const raceIds = raceContestIds(api, contest.id);
++      for (const p of [
++        ...allPledges(theirs.personId),
++        ...allPledges(mine.personId),
++      ])
++        expect(
++          pledgesOf(api, p.voterId).filter((w) => raceIds.includes(w.contestId))
++            .length,
++          `${place}: ${p.voterId}'s yeses in a race for ${raceIds.length}`,
++        ).toBeLessThanOrEqual(raceIds.length);
+       for (const p of allPledges(theirs.personId)) {
+-        if (raceContestIds(api, contest.id).length === 1)
+-          expect(
+-            toMine.has(p.voterId),
+-            `${place}: ${p.voterId} pledged twice`,
+-          ).toBe(false);
+         expect(doorChoicesOf(api, p.voterId, contest.id)).toContain(
+           theirs.personId,
+         );

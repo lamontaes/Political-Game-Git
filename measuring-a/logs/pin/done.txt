@@ -1,2 +1,5 @@
 main cw-one exit 1
 branch cw-one exit 1
+main cw-two exit 1
+branch cw-two exit 1
+ALL

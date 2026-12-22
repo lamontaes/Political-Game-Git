@@ -7,3 +7,26 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
 
 DRAW Drexel Heights, Arizona 0420540 39b0f0544106659898dd5a1a472dd1fccc5c26382b8467cf31f7bfa9faf609f1
 DRAW Greers Ferry, Arkansas 0528810 424ad28a41a9bb35e6af057b402b115ec2c1756f0c425640492ce2ba7af9717c
+ [31m❯[39m tests/src/core2/zz-pin.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 251768[2mms[22m[39m
+[31m   [31m×[31m weighs movers in real people: the monthly pull is the unscaled pull times the scale[39m[33m 162923[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/src/core2/zz-pin.test.ts[2m > [22mweighs movers in real people: the monthly pull is the unscaled pull times the scale
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'people')[39m
+[36m [2m❯[22m tests/src/core2/zz-pin.test.ts:[2m152:21[22m[39m
+    [90m150|[39m     [35mfor[39m ([35mconst[39m [id[33m,[39m row] [35mof[39m townGroups) {
+    [90m151|[39m       [35mconst[39m scaled [33m=[39m after[33m.[39m[35mget[39m(id)[33m![39m[33m;[39m
+    [90m152|[39m       [34mexpect[39m(scaled[33m.[39mpeople)[33m.[39m[34mtoBeGreaterThan[39m(row[33m.[39mpeople)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m153|[39m       peopleBefore [33m+=[39m row[33m.[39mpeople[33m;[39m
+    [90m154|[39m       peopleAfter [33m+=[39m scaled[33m.[39mpeople[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 08:58:56
+[2m   Duration [22m 278.22s[2m (transform 21.81s, setup 0ms, import 26.27s, tests 251.77s, environment 0ms)[22m
+

@@ -1,0 +1,2 @@
+for i in $(seq 400); do grep -q ALL /tmp/claude-0/s/589037598295/scratchpad/log/gap-done.txt && break; sleep 10; done
+sed -e 's/printf .* | xargs -P 2/printf "%s\\n" "b2 county idle" "b1 house idle" "b1 county idle" "b2 house idle" | xargs -P 2/' -e 's/echo ALL/echo ALL2/' /tmp/claude-0/s/589037598295/scratchpad/measure/gap.sh > /tmp/claude-0/s/589037598295/scratchpad/measure/gap3.sh; bash /tmp/claude-0/s/589037598295/scratchpad/measure/gap3.sh
