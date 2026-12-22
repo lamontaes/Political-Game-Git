@@ -134,7 +134,7 @@
     {
       "id": "a5",
       "who": "patrice",
-      "text": "Walt, honey, let me do the school board, because Dee's got to be up at five. The town council. There's a seat coming open. You've got four weeks to file for it. And there's one person filed.",
+      "text": "Walt, honey, let me go first, because Dee's got to be up at five. It's the town council. There's a seat coming open. You've got four weeks to file for it. And there's one person filed.",
       "next": "a6"
     },
     {
@@ -184,18 +184,18 @@
       "id": "d1",
       "who": "patrice",
       "text": "He's nice! He coached my nephew. He's a nice man.",
-      "next": "d2"
+      "next": "d2",
+      "swaps": [
+        {
+          "when": "chose:c1",
+          "text": "And Craig's nice! He coached my nephew. He's a nice man."
+        }
+      ]
     },
     {
       "id": "d2",
       "who": "dee",
       "text": "He's a nice man, and he doesn't want the light. Out on the highway, by the tire place. He stood up last spring and said people ought to just slow down. I've got two little girls who cross there every morning, in the dark, with a flashlight, and it's eleven steps, I counted. They've got me two streets over, where there's already a light.",
-      "swaps": [
-        {
-          "when": "what this person wants is something else, on the record",
-          "text": "He's a nice man, and he hasn't been to one council meeting. He told me that himself. He said it like it was a plus."
-        }
-      ],
       "replies": [
         {
           "text": "Did anybody tell him about the girls?",
@@ -291,7 +291,7 @@
     {
       "id": "f1",
       "who": "patrice",
-      "text": "That's fine! That is what I said. You sit there and you listen.",
+      "text": "That's fine! You sit there and you listen.",
       "next": "f2"
     },
     {

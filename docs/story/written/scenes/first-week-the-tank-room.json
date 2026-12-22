@@ -42,7 +42,7 @@
       "id": "whitey",
       "offstage": true,
       "role": "worked the tank room",
-      "example": "Whitey Boone",
+      "example": "Whitey Kolb",
       "age": 84,
       "knows_you": "",
       "wants": "",
@@ -92,7 +92,7 @@
           "next": "l3"
         },
         {
-          "text": "Sit down, Leon.",
+          "text": "How long have you been doing that?",
           "next": "l3"
         }
       ]
@@ -161,7 +161,7 @@
       "text": "Lawyer's girl. I told it to her, and she put it down. Read it. It's only the one page.",
       "replies": [
         {
-          "text": "\"At no time were masks made available.\" Leon.",
+          "text": "\"At no time were masks made available.\" Leon. They were on the hook by the door.",
           "next": "n1"
         },
         {
@@ -279,7 +279,7 @@
     {
       "id": "e1",
       "who": "leon",
-      "text": "I won't forget it. Judy won't either. You want to read it first? No. All right.",
+      "text": "I won't forget it. Judy won't either. Right there. That's it.",
       "end": "He pats you on the arm with the envelope. It takes him a while to get back down the steps.",
       "records": [
         "You signed a paper for Leon that says there were never any masks, and it isn't true",
@@ -289,11 +289,11 @@
     {
       "id": "e2",
       "who": "leon",
-      "text": "I'll take it back to that girl and have her do it over. You'd come, if they want you to say it out loud?",
+      "text": "I'll take it back to the lawyer and have them do it over. You'd come, if they want you to say it out loud?",
       "end": "The new one takes a week. It has the heat in it, and the hook, and Kessel's tie. You sign that one.",
       "records": [
         "You signed a true statement for Leon's claim",
-        "You said you'd tell it at a hearing"
+        "Leon Sauer may need you to say it out loud"
       ]
     },
     {

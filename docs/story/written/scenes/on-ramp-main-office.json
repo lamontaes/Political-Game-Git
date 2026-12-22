@@ -57,7 +57,7 @@
     {
       "id": "k1",
       "who": "narrator",
-      "text": "You came to the plant at lunchtime with a clipboard to ask people to sign your petition. When you walk into the break room, everybody quits talking. A woman gets up and wipes off a table that isn't dirty.",
+      "text": "You came to the plant at lunchtime with a clipboard to ask people to sign your petition. When you walk into the break room, everybody quits talking. A woman with \"Pat\" sewn on her shirt gets up and wipes off a table that isn't dirty.",
       "next": "k2"
     },
     {
@@ -139,7 +139,7 @@
     {
       "id": "k6",
       "who": "pat",
-      "text": "I'll just say it. We've got people here who've been at it thirty years. Rita's got a husband with the kidneys. So whatever you write down on there, I'd want you to have that.",
+      "text": "They told us the main office was sending somebody. So I'll just say it. We've got people here who've been at it thirty years. Rita's got a husband with the kidneys. So whatever you write down on there, I'd want you to have that.",
       "replies": [
         {
           "text": "I'm Casey Marsh. I'm running for town council.",
@@ -158,7 +158,7 @@
     {
       "id": "u1",
       "who": "pat",
-      "text": "The main office! They said somebody was coming down to look us over, and then here you come.",
+      "text": "The main office! Whoever it is you people give it to!",
       "replies": [
         {
           "text": "I'm not from the main office. I'm running for town council.",
@@ -278,7 +278,13 @@
         },
         {
           "text": "I want to see that pool.",
-          "next": "e4"
+          "next": "e4",
+          "swaps": [
+            {
+              "when": "chose:n1",
+              "text": "What was it you didn't want the main office to see?"
+            }
+          ]
         }
       ]
     },
@@ -315,7 +321,7 @@
     {
       "id": "e4",
       "who": "narrator",
-      "text": "She takes you back there. It's about half full. Somebody has put a plastic duck in it. Pat writes it all down on the back of your petition, and she signs it, and then Rita does.",
+      "text": "She takes you back there. The roof's leaking into a kiddie pool with whales on it, and it's about half full. Somebody has put a plastic duck in it. Pat writes it all down on the back of your petition, and she signs it, and then Rita does.",
       "end": "The town has to send somebody when it's in writing. He comes on Monday.",
       "records": [
         "You turned in a complaint about the plant's roof, and the town had to look at it",

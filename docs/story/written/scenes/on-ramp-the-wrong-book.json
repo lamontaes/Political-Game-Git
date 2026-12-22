@@ -250,7 +250,7 @@
           "next": "e3"
         },
         {
-          "text": "That's forty minutes from here. Look in your folder first.",
+          "text": "That's forty minutes from here. Didn't they give you anything but the sheet?",
           "next": "f2"
         }
       ]
@@ -287,8 +287,7 @@
       "text": "It's on the refrigerator. It's under the rooster.",
       "end": "You get to the county with six minutes to spare, and the rooster, because she wouldn't let go of it. She votes there, standing up.",
       "records": [
-        "You got your grandmother to the county office in time to vote",
-        "The county has the wrong date for her birthday, and she let them hear about it"
+        "You got your grandmother to the county office in time to vote"
       ]
     },
     {

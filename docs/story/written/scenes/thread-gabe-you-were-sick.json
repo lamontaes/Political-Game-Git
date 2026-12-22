@@ -266,10 +266,8 @@
       "id": "e2",
       "who": "gabe",
       "text": "You hate the phone.",
-      "end": "You pick it up yourself for a week. Then you have a bad day, and you hold up one finger, and Gabe takes it.",
-      "records": [
-        "Gabe Linden still works for you, and you don't always know what he's told people"
-      ]
+      "end": "It's ringing when the two of you get in the next morning. He's looking at it, and he's looking at you.",
+      "records": ["You told Gabe Linden you'd pick up your own phone"]
     },
     {
       "id": "e3",

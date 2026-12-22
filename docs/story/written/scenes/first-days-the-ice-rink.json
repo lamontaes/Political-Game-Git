@@ -339,7 +339,13 @@
     {
       "id": "i1",
       "who": "rep",
-      "text": "What were the two things? You didn't ask me what the two things were.",
+      "text": "So are we doing it? I had two things to offer you, if you said no.",
+      "swaps": [
+        {
+          "when": "chose:h3",
+          "text": "What were the two things? You didn't ask me what the two things were."
+        }
+      ],
       "replies": [
         {
           "text": "What were they?",
@@ -376,7 +382,7 @@
           "next": "e2"
         },
         {
-          "text": "You can say it. But the free mornings go in the bill, or I'm out.",
+          "text": "You can say it. But the free part goes in the bill, or I'm out.",
           "next": "e2"
         }
       ]

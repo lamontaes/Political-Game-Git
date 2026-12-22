@@ -294,11 +294,11 @@
     {
       "id": "g3",
       "who": "narrator",
-      "text": "You do it right there, on the steps. He picks up. He's polite, and he sounds tired, and he says, \"I'll put her on folding. I can't put her on nights. You people fixed that.\"",
+      "text": "You do it right there, on the steps. He picks up. He's polite, and he sounds tired. \"It's legal now,\" he says. \"So I guess I can. Tell her Monday. Tell her nights.\"",
       "swaps": [
         {
-          "when": "the bill passed",
-          "text": "You do it right there, on the steps. He picks up. He's polite, and he sounds tired. \"It's legal now,\" he says. \"So I guess I can. Tell her Monday. Tell her nights.\""
+          "when": "the bill went down",
+          "text": "You do it right there, on the steps. He picks up. He's polite, and he sounds tired. \"I'll put her on folding,\" he says. \"I can't put her on nights. You people fixed that. Tell her Monday.\""
         }
       ],
       "replies": [

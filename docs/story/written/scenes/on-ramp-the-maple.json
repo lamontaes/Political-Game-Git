@@ -74,7 +74,7 @@
     {
       "id": "a4",
       "who": "arlene",
-      "text": "Thank you. You're the first one who's said it. My sister said, \"It's a tree, Arlene.\" I said, well, we'll see who gets the good china.",
+      "text": "Thank you. You're the first one who's said it. My sister said, \"It's a tree, Arlene.\" I said, well, we'll see who gets the good china. This is to get him recalled.",
       "next": "a5"
     },
     {
@@ -191,12 +191,12 @@
       "text": "What other stuff?",
       "replies": [
         {
-          "text": "He's got his cousin running the garbage, and it's three days late.",
+          "text": "He's got his cousin running the garbage, and it's three days late. And the pool's been closed two summers.",
           "next": "f2"
         },
         {
-          "text": "The pool's been closed two summers.",
-          "next": "f2"
+          "text": "Never mind. It's your tree. I'll sign.",
+          "next": "e2"
         }
       ]
     },
@@ -212,10 +212,6 @@
         {
           "text": "Forget the recall. Somebody should run against him.",
           "next": "g2"
-        },
-        {
-          "text": "No. It's your table. I'll sign for the tree.",
-          "next": "e2"
         }
       ]
     },
@@ -241,6 +237,12 @@
       "id": "g3",
       "who": "arlene",
       "text": "All right. But it goes under the tree. The tree's first, and then the garbage, and then your pool.",
+      "swaps": [
+        {
+          "when": "chose:g2",
+          "text": "You can put it on here, if you're so mad about it. But it goes under the tree. The tree's first, and then the garbage, and then your pool."
+        }
+      ],
       "replies": [
         {
           "text": "Fine. The tree's first.",
@@ -275,7 +277,7 @@
       "text": "For mayor. You. Would you put it in writing that you'd ask before you cut something?",
       "end": "You put it in writing.",
       "records": [
-        "You told Arlene Voss you'd run for mayor, and she's told the whole street",
+        "You told Arlene Voss you'd run for mayor",
         "You promised in writing that no tree comes down without asking whoever lives there"
       ]
     },

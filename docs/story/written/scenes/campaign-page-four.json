@@ -367,7 +367,13 @@
     {
       "id": "d1",
       "who": "rep",
-      "text": "Okay. So I should put that you say it isn't so?",
+      "text": "Okay. I should tell you, I've got the tape, too. The clerk had it. So should I put that you say it isn't so?",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "Okay. So I should put that you say it isn't so?"
+        }
+      ],
       "replies": [
         {
           "text": "Put that.",
@@ -423,8 +429,7 @@
       "records": [
         "The paper printed that you lied at the debate",
         "Simone Achebe caught you in a lie, and printed it",
-        "The paper printed that you'd asked them to sit on it",
-        "Simone Achebe won't meet with you alone anymore"
+        "The paper printed that you'd asked them to sit on it"
       ]
     },
     {

@@ -276,7 +276,13 @@
       "replies": [
         {
           "text": "When's the next one of those little meetings?",
-          "next": "e2"
+          "next": "e2",
+          "swaps": [
+            {
+              "when": "chose:b1",
+              "text": "Where do they really decide these things?"
+            }
+          ]
         },
         {
           "text": "What would you want fixed?",
@@ -314,7 +320,7 @@
       "id": "e3",
       "who": "narrator",
       "text": "You hit it once, up high, where the dent is. It makes a noise it hasn't made before, and a cup comes down.",
-      "end": "On Thursday a copy of chapter eleven comes in the mail.",
+      "end": "On Thursday a copy of the rule about ditches comes in the mail.",
       "records": [
         "You fixed the coffee machine at city hall",
         "The clerk sent you the rule the council has been breaking"

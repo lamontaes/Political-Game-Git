@@ -168,7 +168,7 @@
     {
       "id": "f1",
       "who": "worker",
-      "text": "There's a pink one. It says \"I am the person I say I am.\" I thought it was silly when I read it.",
+      "text": "There is. I thought it was silly when I read it.",
       "next": "f2"
     },
     {
@@ -180,13 +180,13 @@
     {
       "id": "g1b",
       "who": "behind",
-      "text": "Is it something we sign? Just tell me where to sign.",
+      "text": "Is there something we sign? Just tell me where.",
       "next": "f2"
     },
     {
       "id": "f2",
       "who": "narrator",
-      "text": "The pink forms are at the bottom of a box, under the stickers. She gets out two of them. She puts one in front of you and one in front of the woman.",
+      "text": "It's at the bottom of a box, under the stickers. It's pink, and at the top it says \"I am the person I say I am.\" She gets out two of them. She puts one in front of you and one in front of the woman.",
       "replies": [
         {
           "text": "Let her go first. She's got work.",
@@ -246,7 +246,7 @@
       "end": "You bring back a box of them. By suppertime it's empty.",
       "records": [
         "You went and got the forms, and people voted who might not have",
-        "Mrs. Hahn has told everybody about it"
+        "Mrs. Hahn saw you do it"
       ]
     },
     {
@@ -255,8 +255,8 @@
       "text": "Use your inside voice.",
       "end": "You do the whole line twice before you have to go. Nobody gives up and leaves after that.",
       "records": [
-        "You kept people in line to vote, and the paper has your name",
-        "Tanya Fields voted and got to work on time"
+        "You kept people in line to vote",
+        "The woman behind you in line got to vote"
       ]
     },
     {

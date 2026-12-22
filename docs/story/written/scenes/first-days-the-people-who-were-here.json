@@ -91,7 +91,7 @@
           "next": "c1"
         },
         {
-          "text": "Are you leaving?",
+          "text": "Is that yours? Are you leaving?",
           "next": "c1"
         },
         {
@@ -218,7 +218,13 @@
         },
         {
           "text": "I told everybody I'd open that pool.",
-          "next": "d3"
+          "next": "d3",
+          "swaps": [
+            {
+              "when": "You promised Junie Paz you'd open the pool",
+              "text": "I told a girl with a whistle I'd open that pool."
+            }
+          ]
         }
       ]
     },
@@ -374,7 +380,7 @@
       "text": "Is that a yes? I just want to make sure. Because I'm going to go call the daycare.",
       "end": "She calls the daycare. The plant's back by lunch. The stapler, it turns out, was the last mayor's, and it's the only good one.",
       "records": [
-        "Bri Coleman is staying on, and she'll tell you when you're wrong",
+        "Bri Coleman is staying on",
         "You know that the pool money is gone"
       ]
     },

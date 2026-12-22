@@ -85,7 +85,7 @@
         },
         {
           "text": "Is this the party office?",
-          "next": "s3"
+          "next": "s3c"
         }
       ]
     },
@@ -101,6 +101,21 @@
         {
           "text": "What's wrong with the streetlight?",
           "next": "s3b"
+        }
+      ]
+    },
+    {
+      "id": "s3c",
+      "who": "sal",
+      "text": "Who wants to know?",
+      "replies": [
+        {
+          "text": "I do. I want to help.",
+          "next": "s4"
+        },
+        {
+          "text": "Somebody who can lick a stamp.",
+          "next": "s4b"
         }
       ]
     },
@@ -144,13 +159,13 @@
     {
       "id": "t2",
       "who": "sal",
-      "text": "What neighbor? What's the address? No, what's the number, I'll know it.",
+      "text": "What neighbor? What's the address? No, what's the number, I'll know it. Lou, listen to this.",
       "next": "t3"
     },
     {
       "id": "t3",
       "who": "lou",
-      "text": "What's your last name?",
+      "text": "Sal, let me do it. What's your last name?",
       "replies": [
         {
           "text": "Marsh.",
@@ -181,7 +196,13 @@
       "replies": [
         {
           "text": "He might have been. What was he like?",
-          "next": "u1"
+          "next": "u1",
+          "swaps": [
+            {
+              "when": "chose:t5",
+              "text": "So what was mine like?"
+            }
+          ]
         },
         {
           "text": "No. What can I do?",
@@ -215,7 +236,7 @@
           "next": "u4"
         },
         {
-          "text": "What's a person have to do to get asked to help?",
+          "text": "No. I just want to do something.",
           "next": "u4"
         }
       ]
@@ -266,13 +287,13 @@
     {
       "id": "v2",
       "who": "bev",
-      "text": "It's a picnic. It's always a picnic. We send out four hundred, and forty come, and it's the same forty, and they bring their own chairs.",
+      "text": "It's a picnic. It's always a picnic. We send out four hundred, and forty come, and it's the same forty, and they bring their own chairs. The rest are dead, or they've gone over to the other side.",
       "next": "w1"
     },
     {
       "id": "v3",
       "who": "bev",
-      "text": "Sal does the talking. He's good at it. I've seen him talk a man out of a lawsuit on that landing. He just can't do it with an envelope in his hand.",
+      "text": "Sal does the talking. He's good at it. I've seen him talk a man out of a lawsuit on that landing. He just can't do it with an envelope in his hand. And we lose more of them every time, and he won't hear it.",
       "next": "w1"
     },
     {
@@ -291,7 +312,7 @@
           ]
         },
         {
-          "text": "She says you're a good talker.",
+          "text": "She says to ask you.",
           "next": "x2"
         },
         {
@@ -309,7 +330,7 @@
     {
       "id": "x2",
       "who": "sal",
-      "text": "That's so I'll be nice about something. What is it, Bev?",
+      "text": "Ask me what? What is it, Bev?",
       "next": "y1"
     },
     {

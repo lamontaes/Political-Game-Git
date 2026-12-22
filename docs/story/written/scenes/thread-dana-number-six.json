@@ -24,8 +24,7 @@
       "knows_you": "Rides you to work",
       "wants": "Her to sit down",
       "knows": "She's been around twice",
-      "has_wrong": "",
-      "label": "The bus driver"
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -39,8 +38,14 @@
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC029. Shape taken: a stop-and-start talk with other people going past."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "The Number 6 is full this morning. You pay, and Curtis Bell, who's been driving it as long as you've ridden it, tips his head back at the seat behind him.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "driver",

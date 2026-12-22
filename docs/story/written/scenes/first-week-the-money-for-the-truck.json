@@ -209,7 +209,7 @@
     {
       "id": "d5",
       "who": "brother",
-      "text": "Fine. Forget it. It's a good truck. There's nothing wrong with the truck.",
+      "text": "Fine. Forget it. There's nothing wrong with the truck. They let forty of us go, in October, and I haven't told her.",
       "next": "d7"
     },
     {
@@ -233,7 +233,13 @@
         },
         {
           "text": "I haven't got it, Rick. I'm sorry.",
-          "next": "f2"
+          "next": "f2",
+          "swaps": [
+            {
+              "when": "chose:c1",
+              "text": "Not if it's for that. Not if she doesn't know. I'm sorry, Rick."
+            }
+          ]
         }
       ]
     },
@@ -300,9 +306,12 @@
       "end": "He backs out at the regular time. On Monday morning you see the truck go by, headed for the lake.",
       "records": [
         "Six hundred dollars of your money is lent to Rick",
-        "You know something about Rick that Denise doesn't, if he told you",
         {
-          "when": "chose:d7",
+          "when": "he told you about his job",
+          "text": "You know something about Rick that Denise doesn't"
+        },
+        {
+          "when": "he told you about his job",
           "text": "Rick lost his job in October"
         }
       ]

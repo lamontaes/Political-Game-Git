@@ -184,7 +184,7 @@
       "text": "Is he at St. Mary's? Let me get my shoes. Can you watch the, let me get my shoes.",
       "replies": [
         {
-          "text": "No. He's dead, Mrs. Marrow. He died there.",
+          "text": "No. He's dead, Mrs. Marrow. He died on Pine Street.",
           "next": "c1"
         }
       ]
@@ -386,7 +386,14 @@
       "text": "No. You're in his chair.",
       "end": "You wait outside on the step with Bass until his mother comes, and hers.",
       "records": [
-        "You told Tina Marrow yourself that Cal was dead",
+        {
+          "when": "you said it to her and Bass didn't",
+          "text": "You told Tina Marrow yourself that Cal was dead"
+        },
+        {
+          "when": "Bass said it for you",
+          "text": "Sergeant Bass told Tina Marrow that Cal was dead, and you stood there"
+        },
         "Cal Marrow had told the city that the trench wasn't safe, and you know it"
       ]
     },
@@ -396,7 +403,14 @@
       "text": "She looks at Bass. He nods. She folds the dish towel in half, and in half again, and she goes out the back in her bare feet.",
       "end": "She asks for the sergeant at the funeral, to stand with the family. She doesn't ask for you.",
       "records": [
-        "You told Tina Marrow yourself that Cal was dead",
+        {
+          "when": "you said it to her and Bass didn't",
+          "text": "You told Tina Marrow yourself that Cal was dead"
+        },
+        {
+          "when": "Bass said it for you",
+          "text": "Sergeant Bass told Tina Marrow that Cal was dead, and you stood there"
+        },
         "Cal Marrow had told the city that the trench wasn't safe, and you know it"
       ]
     },

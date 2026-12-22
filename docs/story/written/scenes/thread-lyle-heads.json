@@ -14,8 +14,7 @@
       "knows_you": "Ran against you; your kids have the same dentist",
       "wants": "It to be over",
       "knows": "He's brought his own quarter",
-      "has_wrong": "Thinks he always loses these",
-      "label": "The one you tied with"
+      "has_wrong": "Thinks he always loses these"
     },
     {
       "id": "clerk",
@@ -41,8 +40,14 @@
     "docs/story/scene-patterns.json, B31, The tie.",
     "Santa Barbara Corpus of Spoken American English, SBC013."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "It came out even again. You and Lyle Fenster are standing in the hall outside the clerk's office, and the clerk has come out to you with a big book open on her arm.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "clerk",

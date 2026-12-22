@@ -42,6 +42,12 @@
       "id": "a2",
       "who": "man",
       "text": "Don't stand there. Get the other end.",
+      "swaps": [
+        {
+          "when": "Andre Whitaker cut your hair, and he won't be telling people about you anymore",
+          "text": "Have you got a meeting? No? Then get the other end."
+        }
+      ],
       "replies": [
         {
           "text": "(Get the other end.)",
@@ -111,6 +117,20 @@
       "id": "c3",
       "who": "man",
       "text": "They did a good job. I'll say that. I walked down it last night. They did the curbs.",
+      "swaps": [
+        {
+          "when": "You got Andre Whitaker the parking behind the bank",
+          "text": "They did a good job. I'll say that. They did the curbs. And they've still got the chain down behind the bank. That was you. That bought me about a month."
+        },
+        {
+          "when": "You asked the bank for the parking, with half of Grand Avenue listening",
+          "text": "They did a good job. I'll say that. They did the curbs. And I got two cars behind the bank out of all that, the day you were on the phone. They put the chain back up on Friday."
+        },
+        {
+          "when": "You sat in Andre Whitaker's chair in the front window until he let you up",
+          "text": "They did a good job. I'll say that. They did the curbs. Reggie still tells everybody you sat there for two loads of wash."
+        }
+      ],
       "replies": [
         {
           "text": "Nobody got hurt.",

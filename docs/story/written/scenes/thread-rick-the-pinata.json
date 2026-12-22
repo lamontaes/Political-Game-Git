@@ -56,7 +56,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You're holding the rope for the piñata. Rick's inside looking for a bigger stick. Denise, his wife, has come over to stand next to you, with a stack of paper plates against her chest.",
+      "text": "You're holding the rope for the piñata. Rick's inside looking for a bigger stick. Denise has come over to stand next to you, with a stack of paper plates against her chest.",
       "next": "a2"
     },
     {

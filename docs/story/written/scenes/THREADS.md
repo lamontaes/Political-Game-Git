@@ -102,7 +102,7 @@ She wants you out of her front row, and then she wants you in her car, and then 
 | 2     | They sigh (`thread-dana-the-front-row`)             | You and nine of your people said you'd go to the council's meetings                                                       | You lost                           |
 | 3     | Exact change (`thread-dana-number-six`)             | You asked Dana Whitlock to ride the Number 6 once before she cut it                                                       | You lost                           |
 | 4     | Four hours in Dana's car (`thread-dana-four-hours`) | You conceded to Dana Whitlock on election night                                                                           | You lost                           |
-| 5     | Yes or no (`thread-dana-yes-or-no`)                 | You conceded to Dana Whitlock on election night<br>You and Dana Whitlock went to the statehouse together about the bridge | Four hours in Dana's car; You lost |
+| 5     | Two more weeks (`thread-dana-yes-or-no`)            | You conceded to Dana Whitlock on election night<br>You and Dana Whitlock went to the statehouse together about the bridge | Four hours in Dana's car; You lost |
 
 ## Lyle Fenster, and the tie
 
@@ -114,4 +114,4 @@ A short one. He never wanted it as much as you did, and he's better at some of i
 | 2     | Whose quarter is it? (`thread-lyle-heads`) | You and Lyle Fenster watched the recount together        | You go first         |
 | 3     | Third base (`thread-lyle-the-shirts`)      | You and Lyle Fenster settled it with his wedding quarter | Whose quarter is it? |
 
-Records written by all scenes: 499. Records a later scene uses: 50.
+Records written by all scenes: 500. Records a later scene uses: 63.

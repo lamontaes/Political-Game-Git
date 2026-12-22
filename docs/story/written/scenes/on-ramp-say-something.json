@@ -194,7 +194,7 @@
     {
       "id": "g1b",
       "who": "narrator",
-      "text": "You hadn't ever said that to anybody. It comes out about as loud as if you were talking to one person. A woman at the second table puts her hand on the arm of the man next to her.",
+      "text": "You hadn't ever said that part to anybody. It comes out about as loud as if you were talking to one person. A woman at the second table puts her hand on the arm of the man next to her.",
       "next": "h0"
     },
     {
@@ -271,7 +271,7 @@
       "end": "Virgil finds you by the trucks after and asks if you'd do it again Thursday, in Milford.",
       "records": [
         "You spoke at Joan Pickett's picnic, and they listened",
-        "Joan Pickett wants you with her on the road"
+        "Virgil Tate asked you to speak for Joan Pickett again, in Milford"
       ]
     },
     {

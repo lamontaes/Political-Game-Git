@@ -118,7 +118,7 @@
         },
         {
           "text": "She shouldn't have said anything.",
-          "next": "b1",
+          "next": "b1b",
           "swaps": [
             {
               "when": "your mother has died",
@@ -136,6 +136,12 @@
       "id": "b1",
       "who": "dunleavy",
       "text": "You said that when you failed the midterm.",
+      "next": "c1"
+    },
+    {
+      "id": "b1b",
+      "who": "dunleavy",
+      "text": "People worry about you. You'd rather they told the teller?",
       "next": "c1"
     },
     {
@@ -251,6 +257,12 @@
       "id": "g2b",
       "who": "dunleavy",
       "text": "People ought to know it.",
+      "swaps": [
+        {
+          "when": "chose:g2",
+          "text": "It's the Northwest Ordinance! People ought to know it."
+        }
+      ],
       "replies": [
         {
           "text": "They ought to. Tell them about the house you grew up in, instead.",

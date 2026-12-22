@@ -110,8 +110,8 @@
     },
     {
       "id": "b3",
-      "who": "partner",
-      "text": "You don't even know what she's going to ask.",
+      "who": "recruiter",
+      "text": "I only asked what you do.",
       "next": "b4"
     },
     {
@@ -162,7 +162,7 @@
       "text": "Robin has put the coffee cup down and is sitting up very straight.",
       "replies": [
         {
-          "text": "I don't hate people. I hate standing around.",
+          "text": "I can't stand around and talk to people.",
           "next": "d1"
         },
         {
@@ -245,7 +245,7 @@
     {
       "id": "g1",
       "who": "recruiter",
-      "text": "I'll be honest with both of you, we lose that seat. We always do, and it's never close. It's more that there ought to be a name on the line.",
+      "text": "I'll be honest with both of you, we lose that seat. We always do, to the same man, and it's never close. It's more that there ought to be a name on the line.",
       "replies": [
         {
           "text": "Then why would I do it?",
@@ -278,7 +278,13 @@
     {
       "id": "h4",
       "who": "partner",
-      "text": "What kind of fish?",
+      "text": "He hates the fair?",
+      "swaps": [
+        {
+          "when": "chose:h2",
+          "text": "What kind of fish?"
+        }
+      ],
       "replies": [
         {
           "text": "Put my name down.",
@@ -300,8 +306,8 @@
       "text": "Oh, thank God. Could I use your bathroom?",
       "end": "Phyllis takes the papers in herself, that afternoon.",
       "records": [
-        "You're the party's candidate for the state house, and you were the sixth one asked",
-        "Robin is helping you, and picking out your clothes"
+        "You're the party's candidate for the state house, and you weren't the first one asked",
+        "Phyllis Dorn asked Robin first"
       ]
     },
     {

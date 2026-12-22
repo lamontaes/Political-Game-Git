@@ -121,7 +121,7 @@
           "next": "b1"
         },
         {
-          "text": "How many people did you shovel out? Ask her.",
+          "text": "I shoveled a walk. I don't know whose vote that is.",
           "next": "b2",
           "swaps": [
             {
@@ -282,7 +282,7 @@
       "end": "You drive home a member of the town council. Nobody's awake to tell.",
       "records": [
         "You won a seat on the town council on write-in votes, and you took it",
-        "Opal Finch wrote you in, and she'll never admit it"
+        "Opal Finch had purple ink on her thumb"
       ]
     },
     {
@@ -298,7 +298,13 @@
     {
       "id": "e3",
       "who": "gus",
-      "text": "So it's Biggs's brother-in-law.",
+      "text": "So they'll pick somebody. It'll be somebody's brother-in-law.",
+      "swaps": [
+        {
+          "when": "chose:d1",
+          "text": "So it's Biggs's brother-in-law."
+        }
+      ],
       "end": "Opal doesn't say good night to you.",
       "records": ["You turned down a council seat you won on write-in votes"]
     }

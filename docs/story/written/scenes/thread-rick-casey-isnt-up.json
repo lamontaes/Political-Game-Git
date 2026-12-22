@@ -159,7 +159,13 @@
       "id": "d4",
       "who": "brother",
       "text": "I know I don't. I came in third.",
-      "next": "f1"
+      "next": "f1",
+      "swaps": [
+        {
+          "when": "You told Rick yourself",
+          "text": "I know I don't. You came and told me. You had my cup."
+        }
+      ]
     },
     {
       "id": "f1",

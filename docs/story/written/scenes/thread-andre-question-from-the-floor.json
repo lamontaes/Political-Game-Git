@@ -47,8 +47,14 @@
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC012, a classroom, for how a question gets passed around before somebody asks a real one."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "You've got a school class in the council chamber. You've done the hammer, and who cleans the building. Their teacher is standing on the side with everybody's coats.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "teacher",
@@ -58,7 +64,7 @@
     {
       "id": "a2",
       "who": "narrator",
-      "text": "There are twenty-six of them in the front rows. You've done the hammer, and who cleans the building. The boy who stands up is Andre Whitaker's. He looks at the card, and then he doesn't read it.",
+      "text": "There are twenty-six of them in the front rows. The boy who stands up is Andre Whitaker's. He looks at the card, and then he doesn't read it.",
       "next": "a3"
     },
     {

@@ -183,14 +183,32 @@
       "id": "d2",
       "who": "danny",
       "text": "Which one? The suit, or the other one?",
+      "swaps": [
+        {
+          "when": "You wouldn't say anything bad about Danny Ruiz, even as a favor",
+          "text": "You haven't got a line. I begged you for a line. Did they write you one?"
+        }
+      ],
       "replies": [
         {
           "text": "The other one.",
-          "next": "d4"
+          "next": "d4",
+          "swaps": [
+            {
+              "when": "You wouldn't say anything bad about Danny Ruiz, even as a favor",
+              "text": "They did. It's about the kid, at two in the morning."
+            }
+          ]
         },
         {
           "text": "The suit.",
-          "next": "d5"
+          "next": "d5",
+          "swaps": [
+            {
+              "when": "You wouldn't say anything bad about Danny Ruiz, even as a favor",
+              "text": "They did. It's about your suit."
+            }
+          ]
         }
       ]
     },

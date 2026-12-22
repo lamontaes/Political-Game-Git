@@ -56,7 +56,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You're last, because you're new. The head of the water company, Paul Everhart, has been answering questions for two hours, and he's been good at it. In the front row there's a young woman named Kelsey with a baby bottle standing up in her purse.",
+      "text": "You're last, because you're new. The head of the water company, Paul Everhart, has been answering questions for two hours, and he's been good at it. In the front row there's a young woman named Kelsey Aldrich with a baby bottle standing up in her purse.",
       "next": "a2"
     },
     {
@@ -154,7 +154,7 @@
       "text": "Three minutes and a half.",
       "replies": [
         {
-          "text": "When did somebody at your company first see that number on a piece of paper? The month's fine.",
+          "text": "When did somebody at your company first see a bad reading on a piece of paper? The month's fine.",
           "next": "d1"
         },
         {
@@ -162,7 +162,7 @@
           "next": "c2b"
         },
         {
-          "text": "Ms. Aldrich, would you stand up?",
+          "text": "Kelsey, would you stand up?",
           "next": "d2"
         }
       ]
@@ -242,11 +242,11 @@
       "text": "I'm very sorry for what your family's gone through.",
       "replies": [
         {
-          "text": "She didn't ask you to be sorry. She asked you when.",
+          "text": "She doesn't want you to be sorry. She wants to know when.",
           "next": "d3"
         },
         {
-          "text": "Then tell her the month.",
+          "text": "Then tell her what month you knew.",
           "next": "d3"
         }
       ]

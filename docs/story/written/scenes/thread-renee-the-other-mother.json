@@ -36,8 +36,14 @@
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC010. Shape taken: somebody very polite who doesn't move out of the way."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "There are two carts left, and one of them has a bad wheel. A woman in a hospital cafeteria shirt has gotten there at the same time as you, and she's pushing the good one over to you.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "mom",

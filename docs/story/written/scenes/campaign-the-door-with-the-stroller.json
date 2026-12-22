@@ -163,7 +163,13 @@
       "id": "c3",
       "who": "man",
       "text": "Did you say that? That night? Because I didn't hear you say it. I would've remembered that part.",
-      "next": "d1"
+      "next": "d1",
+      "swaps": [
+        {
+          "when": "You said at the hearing that you didn't want anybody to lose a job",
+          "text": "Yeah. You did. You said it right at the end, when they were all clapping. I'm in the second row, and I hardly got it. Who else do you think heard that?"
+        }
+      ]
     },
     {
       "id": "c4",
@@ -349,7 +355,7 @@
       "end": "Priscilla doesn't say anything for two houses. Then she asks if they're all like that.",
       "records": [
         "You've been to Kyle Brannigan's door",
-        "Kyle Brannigan is against you, and he tells people why"
+        "Kyle Brannigan is against you"
       ]
     },
     {
@@ -380,7 +386,7 @@
       "end": "That's what Priscilla puts. You see it on the sheet that night, in her handwriting, \"Home.\"",
       "records": [
         "You've been to Kyle Brannigan's door",
-        "You talked to Kyle Brannigan about the plant, and you didn't argue",
+        "You talked to Kyle Brannigan about the plant",
         "Kyle Brannigan hasn't decided about you"
       ]
     },

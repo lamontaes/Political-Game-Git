@@ -219,6 +219,12 @@
       "id": "d2",
       "who": "mom",
       "text": "Well, nobody can. I couldn't either. I moved out with a boy I didn't even like that much, because his cousin had a couch.",
+      "swaps": [
+        {
+          "when": "chose:d3",
+          "text": "I moved out with a boy I didn't even like that much, because his cousin had a couch. So don't go by me."
+        }
+      ],
       "replies": [
         {
           "text": "I'll stay. Take the fifty.",

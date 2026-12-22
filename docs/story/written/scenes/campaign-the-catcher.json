@@ -96,7 +96,7 @@
     {
       "id": "a5",
       "who": "dot",
-      "text": "I caught.",
+      "text": "I was in them.",
       "next": "b1"
     },
     {
@@ -120,7 +120,7 @@
     {
       "id": "b3",
       "who": "dot",
-      "text": "I'm so embarrassed. I'm so bad with faces. What'd you play?",
+      "text": "I'm so embarrassed. I'm so bad with faces. Dawn Petty. I caught. What'd you play?",
       "replies": [
         {
           "text": "Outfield.",
@@ -245,13 +245,13 @@
     {
       "id": "c5b",
       "who": "dot",
-      "text": "Tammy says you weren't on it.",
+      "text": "Tammy. This one says right field.",
       "next": "c5c"
     },
     {
       "id": "c5c",
       "who": "narrator",
-      "text": "Tammy hasn't said anything. \"You kept score,\" she says. \"You had a little visor.\" Dawn slaps her own leg. \"You gave me errors!\"",
+      "text": "Tammy looks at you, and at the pie. \"You kept score,\" she says. \"You had a little visor.\" Dawn slaps her own leg. \"You gave me errors!\"",
       "next": "d1"
     },
     {
@@ -323,6 +323,12 @@
       "who": "aide",
       "text": "What do I put?",
       "end": "The new one says \"Kept Score.\"",
+      "endSwaps": [
+        {
+          "when": "chose:d2",
+          "text": "The new one says you like softball."
+        }
+      ],
       "records": [
         "You took back a brag about the softball team, and paid to reprint it",
         "Dawn Petty likes you"
@@ -341,7 +347,19 @@
       "id": "e3",
       "who": "dot",
       "text": "Would I get to say it took a hop?",
+      "swaps": [
+        {
+          "when": "chose:d2",
+          "text": "What would I say?"
+        }
+      ],
       "end": "She gets to say it took a hop. It's the only commercial of yours that anybody remembers.",
+      "endSwaps": [
+        {
+          "when": "chose:d2",
+          "text": "She says that she was on the team and you weren't. It's the only commercial of yours that anybody remembers."
+        }
+      ],
       "records": [
         "You took back a brag about the softball team, and paid to reprint it",
         "Dawn Petty did a commercial for you, and told the truth about the team"

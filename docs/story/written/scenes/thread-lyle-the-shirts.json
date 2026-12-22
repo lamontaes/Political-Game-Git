@@ -40,8 +40,14 @@
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: somebody who keeps working while he's being asked something."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "You've walked out onto the ball field, or you've started to. A boy in a helmet that's too big for him puts up his hand like a traffic cop.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "kid",

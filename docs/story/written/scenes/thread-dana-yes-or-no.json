@@ -1,6 +1,6 @@
 {
   "id": "thread-dana-yes-or-no",
-  "title": "Yes or no",
+  "title": "Two more weeks",
   "stage": "in-office",
   "tone": "serious",
   "pattern": "Thread: Dana Whitlock, who beat you",
@@ -52,7 +52,7 @@
     {
       "id": "a2",
       "who": "lawyer",
-      "text": "You drove with her to the statehouse that day. Four hours. Did the subject of the bridge come up?",
+      "text": "Philip Renner, for the state. You drove with Dana Whitlock to the statehouse that day. Four hours. Did the subject of the bridge come up?",
       "replies": [
         {
           "text": "It was the whole reason we went.",
@@ -106,7 +106,13 @@
     {
       "id": "c3",
       "who": "narrator",
-      "text": "You were at that vote. You were in the front row. Dana's looking at you, and she isn't asking you for anything with her face. She's holding on to the edge of the table.",
+      "text": "She didn't. She told you that, too, in the hall. Dana's looking at you, and she isn't asking you for anything with her face. She's holding on to the edge of the table.",
+      "swaps": [
+        {
+          "when": "You and nine of your people said you'd go to the council's meetings",
+          "text": "You were at that vote. You were in the front row. Dana's looking at you, and she isn't asking you for anything with her face. She's holding on to the edge of the table."
+        }
+      ],
       "replies": [
         {
           "text": "She told us there was a problem. She told us that a lot.",
@@ -204,7 +210,12 @@
       "text": "Briefly.",
       "replies": [
         {
-          "text": "She holds her breath when she drives over that bridge. She drove over it every day she had that report.",
+          "text": "She changed a tire on the side of the road, in her good shoes, to get up here and ask for the money to fix it. She wasn't sitting on it. She was running.",
+          "next": "e4"
+        },
+        {
+          "when": "You heard Dana Whitlock tell the committee she holds her breath on the bridge",
+          "text": "She holds her breath when she drives over that bridge. You heard her say it. She drove over it every day she had that report.",
           "next": "e4"
         },
         {
@@ -231,7 +242,13 @@
       "id": "e3",
       "who": "lawyer",
       "text": "Well. That saves us an hour.",
-      "end": "You both end up on the front steps. She's got the tooth in her purse, and she shows you that she's got it.",
+      "end": "You both end up on the front steps. She's parked on one of the hills, and she can't remember which one.",
+      "endSwaps": [
+        {
+          "when": "You asked Dana Whitlock about the tooth on her mirror",
+          "text": "You both end up on the front steps. She's got the tooth in her purse, and she shows you that she's got it."
+        }
+      ],
       "records": [
         "Dana Whitlock told the state herself",
         "You and Dana Whitlock are friends"

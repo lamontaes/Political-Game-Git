@@ -1,6 +1,6 @@
 {
   "id": "crisis-the-gym",
-  "title": "The gym",
+  "title": "Nineteen out",
   "stage": "crisis",
   "tone": "serious",
   "pattern": "Something terrible in town, and you're the one who has to say something",
@@ -123,10 +123,10 @@
     {
       "id": "b1",
       "who": "chief",
-      "text": "The nursing home's gone. I mean, it's flat. We've got nineteen out. There's thirty-one on the sheet, and the night shift. Two I know for sure. I haven't told the families, so don't you say it. Don't say two.",
+      "text": "The nursing home's gone. I mean, it's flat. We've got nineteen out. There's thirty-one on the sheet, and the night shift. Two I know for sure, and one of them's mine, Joey Pike. He went in twice. I haven't told the families, so don't you say it. Don't say two.",
       "replies": [
         {
-          "text": "Who are they?",
+          "text": "Who's the other one?",
           "next": "b2"
         },
         {
@@ -138,7 +138,7 @@
     {
       "id": "b2",
       "who": "chief",
-      "text": "Mr. Lindahl. And Joey Pike, he's one of mine. He went in twice. He's twenty-three. I've got to go tell his dad, and I'm talking to you.",
+      "text": "Mr. Lindahl. He'd have been ninety in March. Joey's twenty-three. I've got to go tell his dad, and I'm talking to you.",
       "next": "c0"
     },
     {
@@ -343,8 +343,14 @@
     {
       "id": "i1",
       "who": "narrator",
-      "text": "For a second nobody moves. Then a boy about fifteen takes off his socks. After that it's all of them, and they're so glad to have something to do that a few of them run.",
-      "next": "e1"
+      "text": "For a second nobody moves. Then a boy about fifteen takes off his socks. After that it's all of them, and they're so glad to have something to do that a few of them run. The man with the keys stops by you. \"Aoki,\" he says. \"Neil. My wife's Kira. Put her down.\"",
+      "next": "e1",
+      "swaps": [
+        {
+          "when": "chose:c3",
+          "text": "For a second nobody moves. Then a boy about fifteen takes off his socks. After that it's all of them, and they're so glad to have something to do that a few of them run. The man with the keys stops by you. \"I'm Neil,\" he says. \"I've got a truck.\""
+        }
+      ]
     },
     {
       "id": "i2",
@@ -362,15 +368,11 @@
       "id": "e1",
       "who": "girl",
       "text": "Can the truck get my cat?",
-      "end": "Neil's truck is the first one out of the lot. Poppy stays with you.",
+      "end": "Neil's truck is the first one out of the lot. Before it's light he carries Kira in, and the little girl's asleep on your coat.",
       "endSwaps": [
         {
-          "when": "they find Kira Aoki alive",
-          "text": "Neil's truck is the first one out of the lot. Before it's light he carries Kira in, in the blue thing, and Poppy's asleep on your coat."
-        },
-        {
           "when": "Kira Aoki died",
-          "text": "Neil's truck is the first one out of the lot. When he comes back in he doesn't say anything. He gets down on the floor next to Poppy, and doesn't wake her up."
+          "text": "Neil's truck is the first one out of the lot. When he comes back in he doesn't say anything. He gets down on the floor next to the little girl, and doesn't wake her up."
         }
       ],
       "records": [
@@ -390,7 +392,7 @@
       "id": "e3",
       "who": "narrator",
       "text": "You put the thing down on the floor. He's a big man, and he's walking toward you, and people move out of his way. He doesn't hit you. He says, \"Twice?\"",
-      "end": "He asks you to tell it again, all of it, and you only know the one part.",
+      "end": "He asks you to tell it again, all of it, and you only know the one part. Then he asks if you'd say it at the funeral.",
       "records": [
         "You told a room about Joey Pike before his father had been told",
         "Joey's father has asked you to speak at the funeral"

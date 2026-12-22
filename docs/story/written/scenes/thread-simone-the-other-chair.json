@@ -89,6 +89,12 @@
       "id": "a4",
       "who": "simone",
       "text": "They let six of us go. Hal cried. They gave me a mug. I did the school page and the county page and the obituaries, so I guess now nobody died.",
+      "swaps": [
+        {
+          "when": "You lied to Simone Achebe's editor to help her",
+          "text": "They let six of us go. Hal cried. He said to tell you that was the worst lie he'd ever been told. He meant it nicely. They gave me a mug. I did the school page and the county page and the obituaries, so I guess now nobody died."
+        }
+      ],
       "replies": [
         {
           "text": "I'm sorry. You were good.",

@@ -204,6 +204,12 @@
       "id": "f1",
       "who": "gabe",
       "text": "I don't know. The first week. I felt so sick that time, with the forty-one houses, and then I thought about it, and I only felt sick because I didn't know. When you know it isn't true, it's fine. It's just like a voice you do.",
+      "swaps": [
+        {
+          "when": "you went back to the houses where Gabe Linden had vouched for you, and told them the truth",
+          "text": "I don't know. The first week. I felt so sick that time, going back up all those steps with you, and then I thought about it, and I only felt sick because I didn't know. When you know it isn't true, it's fine. It's just like a voice you do."
+        }
+      ],
       "replies": [
         {
           "text": "That's the worst thing I've ever heard.",

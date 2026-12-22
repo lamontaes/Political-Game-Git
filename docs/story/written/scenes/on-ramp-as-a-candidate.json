@@ -152,11 +152,11 @@
     {
       "id": "c4",
       "who": "brother",
-      "text": "You said somebody ought to run against that guy. You said it at Christmas, you said it at Easter, you said it at Dad's birthday with your mouth full. So I was down there for my truck tags.",
+      "text": "You said somebody ought to run against Strand. You said it at Christmas, you said it at Easter, you said it at Dad's birthday with your mouth full. So I was down there for my truck tags.",
       "swaps": [
         {
           "when": "your father has died",
-          "text": "You said somebody ought to run against that guy. You said it at Christmas, you said it at Easter, you said it at my birthday with your mouth full. So I was down there for my truck tags."
+          "text": "You said somebody ought to run against Strand. You said it at Christmas, you said it at Easter, you said it at my birthday with your mouth full. So I was down there for my truck tags."
         }
       ],
       "replies": [
@@ -204,6 +204,12 @@
       "id": "d2",
       "who": "reporter",
       "text": "You still there? I just need a sentence. Why do you want to be on the town council?",
+      "swaps": [
+        {
+          "when": "chose:c3",
+          "text": "You still there? Is that okay? Or do you want to say something else?"
+        }
+      ],
       "replies": [
         {
           "text": "I don't. But somebody ought to make Strand work for it.",
@@ -214,7 +220,7 @@
           "next": "f2"
         },
         {
-          "text": "There's been a mistake. My brother did it as a joke.",
+          "text": "There's been a mistake. I think it was my brother.",
           "next": "f3"
         },
         {
@@ -260,6 +266,16 @@
       "id": "g1",
       "who": "reporter",
       "text": "And that's on the record? You're in?",
+      "swaps": [
+        {
+          "when": "chose:f3",
+          "text": "I'm holding. So are you in?"
+        },
+        {
+          "when": "chose:f4",
+          "text": "Okay. But are you in, or not?"
+        }
+      ],
       "replies": [
         {
           "text": "I'm in.",
@@ -279,7 +295,7 @@
       "id": "e1",
       "who": "narrator",
       "text": "You've said it out loud in the hardware store. The girl rings up the seat. \"Good luck,\" she says. \"With both.\"",
-      "end": "It's in the paper the next morning, all of it. Rick's name is on the form as your treasurer, and he's stopped laughing.",
+      "end": "It's in the paper the next morning, all of it. Your brother Rick is down on the form as your treasurer, and he's quit laughing.",
       "records": [
         "You're running for the town council, and the whole town knows how it started",
         "Your brother is your campaign treasurer"

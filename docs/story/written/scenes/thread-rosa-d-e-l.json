@@ -87,13 +87,25 @@
       "id": "b1",
       "who": "rosa",
       "text": "I can do it.",
-      "next": "b3"
+      "next": "b3",
+      "swaps": [
+        {
+          "when": "Rosa Delgado works in the mail room at the statehouse",
+          "text": "I can do it. I'm on my break."
+        }
+      ]
     },
     {
       "id": "b2",
       "who": "rosa",
       "text": "No. I came on the bus.",
-      "next": "b3"
+      "next": "b3",
+      "swaps": [
+        {
+          "when": "Rosa Delgado works in the mail room at the statehouse",
+          "text": "No. I work downstairs. I'm on my break."
+        }
+      ]
     },
     {
       "id": "b3",
@@ -211,7 +223,13 @@
       "id": "f3",
       "who": "rosa",
       "text": "You're welcome. But you can ask me about the machine. I know a lot about the machine.",
-      "next": "g1"
+      "next": "g1",
+      "swaps": [
+        {
+          "when": "Rosa Delgado told you never to say her name again",
+          "text": "You're welcome. You can say it now. It's in there how I said it. And you can ask me about the machine. I know a lot about the machine."
+        }
+      ]
     },
     {
       "id": "g1",
@@ -233,6 +251,12 @@
       "who": "rosa",
       "text": "Okay. So there's a pedal.",
       "end": "She goes for twenty minutes. When she's done, she comes around behind the long table, and she asks if anybody's sitting next to you.",
+      "endSwaps": [
+        {
+          "when": "You paid Rosa Delgado's electric bill, and she's keeping track of it",
+          "text": "She goes for twenty minutes. When she's done, she comes around behind the long table and puts an envelope down in front of you. It's got the last nine dollars in it."
+        }
+      ],
       "records": [
         "Rosa Delgado told the committee about it herself",
         "Rosa Delgado has forgiven you"
@@ -243,6 +267,12 @@
       "who": "rosa",
       "text": "Has anybody got a pencil?",
       "end": "It goes in the bill as \"Exhibit C.\" She signs the drawing, and prints her name under it, so they'll get it right.",
+      "endSwaps": [
+        {
+          "when": "You paid Rosa Delgado's electric bill, and she's keeping track of it",
+          "text": "It goes in the bill as \"Exhibit C.\" She signs the drawing. Then she comes around behind the long table and puts an envelope down in front of you. It's got the last nine dollars in it."
+        }
+      ],
       "records": [
         "Rosa Delgado told the committee about it herself",
         "Rosa Delgado's drawing is part of a bill"

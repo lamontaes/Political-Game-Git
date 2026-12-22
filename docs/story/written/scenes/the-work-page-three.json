@@ -308,11 +308,11 @@
     {
       "id": "e3",
       "who": "narrator",
-      "text": "It passes. You hear every name. The woman in the second row votes no, and that's against her own side, and she doesn't look at anybody.",
+      "text": "It passes. You hear every name. A woman in the second row votes no, and that's against her own side, and she doesn't look at anybody.",
       "swaps": [
         {
           "when": "the bill goes down",
-          "text": "It goes down. You hear every name. The woman in the second row votes no, and that's against her own side, and she doesn't look at anybody."
+          "text": "It goes down. You hear every name. A woman in the second row votes no, and that's against her own side, and she doesn't look at anybody."
         }
       ],
       "end": "Danny sits down across from you at lunch the next day. He asks if you want his pickle.",

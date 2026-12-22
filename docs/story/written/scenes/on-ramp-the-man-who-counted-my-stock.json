@@ -185,7 +185,7 @@
     {
       "id": "c2",
       "who": "recruiter",
-      "text": "I'm on the board over there. I'm just saying that a bank will wait on a man with a steady job. They'll wait a good long time on a commissioner.",
+      "text": "I'm on the board at First Farmers. I'm just saying that a bank will wait on a man with a steady job. They'll wait a good long time on a commissioner.",
       "replies": [
         {
           "text": "And who tells them to wait? You?",
@@ -332,8 +332,7 @@
       "end": "He puts the brush back. When he's gone, Luis asks if you need anybody to put up signs.",
       "records": [
         "You're running for the county commission without the party's money, and you said why",
-        "Luis and his whole road are with you",
-        "The bank hasn't changed its mind about your store"
+        "Luis Ortega offered to put up signs for you"
       ]
     },
     {
@@ -353,7 +352,7 @@
       "end": "He leaves the brushes on the counter. By Friday he's asked the man who owns the car wash.",
       "records": [
         "You turned down Dale Rusk and the county commission",
-        "Luis has been telling people about it"
+        "Luis Ortega heard you do it"
       ]
     }
   ]

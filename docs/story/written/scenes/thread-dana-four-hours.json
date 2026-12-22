@@ -14,8 +14,7 @@
       "knows_you": "Beat you",
       "wants": "Company, and for you to do the talking when you get there",
       "knows": "What she said about you, and that it worked",
-      "has_wrong": "Thinks you've forgotten it",
-      "label": "The driver"
+      "has_wrong": "Thinks you've forgotten it"
     }
   ],
   "needs": [
@@ -25,14 +24,21 @@
   "fills": [
     "The opponent's name, and 'she' and 'her' for them, come from that person's record",
     "What they're asking the state for comes from the town's record; in the lines it's the bridge",
-    "How far the statehouse is comes from the map"
+    "How far the statehouse is comes from the map",
+    "What Dana says you told two crowds comes from what you said on the trail, and where; in the lines it's a church and a plant. If you said the same thing everywhere, that reply isn't offered"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC002 and SBC019. Shape taken: a long ride where nothing comes up in order.",
     "Mayors of two towns on asking the state for money (Menasha, July 2026, and Mayfield, December 2021), for what gets said once they're there."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "Dana Whitlock has asked you to come up to the statehouse and speak for the town with her. It's four hours each way. You're at the end of your own street, and she's already missed the turn.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "dana",
@@ -48,7 +54,8 @@
         },
         {
           "text": "Can you see, with that on the mirror?",
-          "next": "a4"
+          "next": "a4",
+          "records": ["You asked Dana Whitlock about the tooth on her mirror"]
         }
       ]
     },
@@ -62,7 +69,13 @@
       "id": "a3",
       "who": "dana",
       "text": "Because you're good at it. I get up there, and I sound like I'm returning something. The bridge is going to fall in the river, and I say, \"We'd appreciate your attention.\"",
-      "next": "b1"
+      "next": "b1",
+      "swaps": [
+        {
+          "when": "Dana Whitlock owes you one",
+          "text": "So I'd owe you two. And because you're good at it. I get up there, and I sound like I'm returning something. The bridge is going to fall in the river, and I say, \"We'd appreciate your attention.\""
+        }
+      ]
     },
     {
       "id": "a4",
@@ -90,6 +103,7 @@
           "next": "c2"
         },
         {
+          "when": "Dana Whitlock said you'd say anything to anybody",
           "text": "You said I'd say anything to anybody. On the radio.",
           "next": "c3"
         }
@@ -105,7 +119,13 @@
       "id": "c2",
       "who": "dana",
       "text": "I got a letter about a goose. That's what I did yesterday, all day. It's one goose. You'd have been better at the goose.",
-      "next": "d1"
+      "next": "d1",
+      "swaps": [
+        {
+          "when": "Dana Whitlock rode the Number 6 the way you asked her to",
+          "text": "I got a letter about a goose. It's one goose. You'd have been better at the goose. And I ride the bus on Thursdays now, did you know that? I bring the man his coffee."
+        }
+      ]
     },
     {
       "id": "c3",
@@ -263,6 +283,10 @@
       "swaps": [
         {
           "when": "chose:c2",
+          "text": "There's nothing to it. You'd get a lot of mail."
+        },
+        {
+          "when": "chose:c2",
           "text": "There's nothing to it. It's just geese."
         }
       ]
@@ -318,6 +342,7 @@
       "text": "I do, on that bridge. I hold it the whole way across. I tell my kids to.",
       "end": "She says it. A man on the committee asks her how long that is. She does it for him, right there, with everybody watching. It takes her most of a minute, and nobody in the room breathes, either.",
       "records": [
+        "You heard Dana Whitlock tell the committee she holds her breath on the bridge",
         "You and Dana Whitlock went to the statehouse together about the bridge"
       ]
     },

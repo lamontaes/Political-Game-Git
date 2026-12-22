@@ -140,13 +140,19 @@
       "id": "c1",
       "who": "opp",
       "text": "Well, now I don't know what to do. Can I take it back?",
+      "swaps": [
+        {
+          "when": "chose:b5",
+          "text": "Was that Sam? Is Sam saying they've got me ahead on 5? Can I take it back?"
+        }
+      ],
       "replies": [
         {
           "text": "I didn't get mine out yet. You're the only one who's conceded.",
           "next": "c2"
         },
         {
-          "text": "Take it back. I'll take mine back, too.",
+          "text": "Take it back. I'll say I never heard it.",
           "next": "c3"
         },
         {
@@ -173,7 +179,7 @@
     {
       "id": "c3",
       "who": "opp",
-      "text": "Okay. On three. No, that's stupid.",
+      "text": "Would you? Okay. I take it back. Does that work?",
       "next": "c4b"
     },
     {
@@ -283,7 +289,7 @@
           "next": "g2"
         },
         {
-          "text": "Go look at the page.",
+          "text": "It says we're even. Go look.",
           "next": "g2"
         }
       ]

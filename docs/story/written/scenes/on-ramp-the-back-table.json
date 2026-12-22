@@ -118,8 +118,14 @@
     {
       "id": "c1",
       "who": "connie",
-      "text": "It isn't only him. I've got forty houses that can't get a car in front of them now. I've got a woman on oxygen, and the fella has to walk the tanks up from the corner.",
-      "next": "c2"
+      "text": "They painted all the curbs yellow. He's mad about his truck, but it isn't only him. I've got forty houses that can't get a car in front of them now. I've got a woman on oxygen, and the fella has to walk the tanks up from the corner.",
+      "next": "c2",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "It isn't only him. I've got forty houses that can't get a car in front of them now. I've got a woman on oxygen, and the fella has to walk the tanks up from the corner."
+        }
+      ]
     },
     {
       "id": "c2",
@@ -344,7 +350,7 @@
       "end": "It's in the window by noon. On Friday the mayor comes in for the fish, and he reads it.",
       "records": [
         "You're running for council on a slate with Connie Reyes and Norm Beasley",
-        "The slate meets at your place, and people have noticed who quit coming in"
+        "The mayor read your slate in the window of your place"
       ]
     },
     {

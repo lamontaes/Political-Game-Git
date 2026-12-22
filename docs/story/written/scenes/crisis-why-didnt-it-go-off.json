@@ -188,14 +188,8 @@
       "text": "Nobody makes a sound. Bud Fairley is still on his feet, with his mouth open, and nothing's coming out. They're all looking at that boy.",
       "replies": [
         {
-          "text": "He did his job. He wrote it up, and it came to city hall, and it sat on a desk. It was my desk.",
-          "next": "f1",
-          "swaps": [
-            {
-              "when": "you were never told",
-              "text": "He did his job. He wrote it up, and it came to city hall, and it sat on a desk. It wasn't my desk, but it's my building."
-            }
-          ]
+          "text": "He did his job. He wrote it up, and it came to city hall, and it sat on a desk.",
+          "next": "f1"
         },
         {
           "text": "We're going to look into how this happened.",
@@ -210,14 +204,8 @@
     {
       "id": "f1",
       "who": "woman",
-      "text": "Whose?",
-      "next": "f1b",
-      "swaps": [
-        {
-          "when": "you were never told",
-          "text": "Whose desk?"
-        }
-      ]
+      "text": "Whose desk?",
+      "next": "f1b"
     },
     {
       "id": "f1b",

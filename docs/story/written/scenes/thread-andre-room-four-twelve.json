@@ -14,8 +14,7 @@
       "knows_you": "Doesn't, until Andre says it",
       "wants": "To talk about anything else",
       "knows": "He's lost the hand",
-      "has_wrong": "Thinks it was his own fault for having the radio on",
-      "label": "The man in the bed"
+      "has_wrong": "Thinks it was his own fault for having the radio on"
     },
     {
       "id": "man",
@@ -45,7 +44,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You find the room, and when you get there, somebody's in it already. Andre's behind the bed with his clippers going. There's a sheet pinned around the man's neck, and a bandage on the end of his left arm that's shorter than it ought to be.",
+      "text": "You find Terrence Boone's room, and when you get there, somebody's in it already. Andre's behind the bed with his clippers going. There's a sheet pinned around the man's neck, and a bandage on the end of his left arm that's shorter than it ought to be.",
       "next": "a2"
     },
     {

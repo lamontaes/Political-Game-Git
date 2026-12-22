@@ -121,7 +121,13 @@
       "replies": [
         {
           "text": "I rode the Number 6 last week. One of those two people cleans the rooms at the hospital.",
-          "next": "k1"
+          "next": "k1",
+          "swaps": [
+            {
+              "when": "You asked the council to pass the bus tax, and they clapped for you",
+              "text": "I read a card at that meeting for a woman who rides it. She gets to work two hours early, because that's when it comes."
+            }
+          ]
         },
         {
           "text": "It's a penny on five dollars. I'll pay the penny.",
@@ -227,7 +233,13 @@
       "replies": [
         {
           "text": "I rode the Number 6 last week. One of those two people cleans the rooms at the hospital.",
-          "next": "d1"
+          "next": "d1",
+          "swaps": [
+            {
+              "when": "You asked the council to pass the bus tax, and they clapped for you",
+              "text": "One of those two people cleans the rooms at the hospital. She gets there two hours early, because that's when it comes."
+            }
+          ]
         },
         {
           "text": "My mother quit driving two years ago. That bus is how she gets to be a person.",

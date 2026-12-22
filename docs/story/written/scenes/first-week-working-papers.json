@@ -200,7 +200,7 @@
           "next": "w5"
         },
         {
-          "text": "I don't know yet. That's the truth.",
+          "text": "Bad enough. Two payments. I'd have liked it if you didn't know.",
           "next": "w5"
         }
       ]
@@ -215,7 +215,7 @@
           "next": "w5"
         },
         {
-          "text": "I don't think so. I'm not sure.",
+          "text": "I don't think so. We're two payments behind, and I'm not sure.",
           "next": "w5"
         }
       ]
@@ -234,7 +234,7 @@
           "next": "x2"
         },
         {
-          "text": "You're not doing five nights till ten.",
+          "text": "You're not working till ten on a school night.",
           "next": "x3"
         }
       ]
@@ -279,7 +279,7 @@
           "next": "e3"
         },
         {
-          "text": "What you'd give for groceries. No more than that.",
+          "text": "What you'd give for groceries, and I'm paying you back.",
           "next": "e3"
         }
       ]
@@ -287,7 +287,7 @@
     {
       "id": "x3",
       "who": "tess",
-      "text": "He won't take me for less. He's got a grown-up who wants it.",
+      "text": "He won't take me, then. He's got a grown-up who wants it.",
       "replies": [
         {
           "text": "Then he'd better take the grown-up.",

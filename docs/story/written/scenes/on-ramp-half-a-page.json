@@ -250,7 +250,13 @@
     {
       "id": "e1",
       "who": "yoli",
-      "text": "Okay. Okay. Go see about bed nine. Don't say anything. Don't walk different.",
+      "text": "Okay. Okay. You know we'd have to quit, if we win? Okay. Go see about bed nine. Don't say anything. Don't walk different.",
+      "swaps": [
+        {
+          "when": "chose:h1",
+          "text": "Okay. Okay. Go see about bed nine. Don't say anything. Don't walk different."
+        }
+      ],
       "end": "You go on up to bed nine.",
       "records": [
         "You're running for the county board with Yolanda Cruz and Dr. Pell",

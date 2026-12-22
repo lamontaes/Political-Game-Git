@@ -47,7 +47,8 @@
     "The promise and the vote come from the record; in the lines it's letting shops stay open on Grand Avenue while the road is torn up",
     "What you heard since is in the record too: here, that the crew says somebody could be killed",
     "How long the work takes, open or closed, comes from the job on record",
-    "How the vote comes out comes from the roll call"
+    "How the vote comes out comes from the roll call",
+    "'April' is the month the promise was made, from the record"
   ],
   "sources": [
     "docs/story/scene-patterns.json, B44, and its branch where the people who helped elect you say you've set them back.",
@@ -222,7 +223,7 @@
     {
       "id": "d3b",
       "who": "man",
-      "text": "See, I believed that. I believed that all summer.",
+      "text": "Well, I believed it. I believed it all summer.",
       "next": "f1"
     },
     {

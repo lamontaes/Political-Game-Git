@@ -14,8 +14,7 @@
       "knows_you": "Quit your campaign",
       "wants": "To do your tire and have you go",
       "knows": "There's a nail in it",
-      "has_wrong": "",
-      "label": "The tire man"
+      "has_wrong": ""
     }
   ],
   "needs": [
@@ -31,7 +30,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You didn't know he worked here. He's come out wiping his hands, with a clipboard, and he has your keys before either one of you has said anything.",
+      "text": "You didn't know Gabe Linden worked here. You haven't seen him since he quit on you. He's come out wiping his hands, with a clipboard, and he has your keys before either one of you has said anything.",
       "next": "a2"
     },
     {

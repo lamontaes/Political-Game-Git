@@ -14,8 +14,7 @@
       "knows_you": "From the neighborhood",
       "wants": "To know if it was her",
       "knows": "There aren't that many girls at that laundry",
-      "has_wrong": "Thinks you were embarrassed by her",
-      "label": "The girl at the stop"
+      "has_wrong": "Thinks you were embarrassed by her"
     }
   ],
   "needs": [
@@ -28,8 +27,14 @@
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC029. Shape taken: somebody who asks the same thing twice because the first answer was too quick."
   ],
-  "start": "a1",
+  "start": "a0",
   "nodes": [
+    {
+      "id": "a0",
+      "who": "narrator",
+      "text": "You're waiting for the bus. Rosa Delgado's coming down the sidewalk from the laundry, still in her apron, fast. She lives around the corner from you.",
+      "next": "a1"
+    },
     {
       "id": "a1",
       "who": "rosa",
@@ -82,7 +87,13 @@
     {
       "id": "b2",
       "who": "rosa",
-      "text": "With one arm?",
+      "text": "How many of them keep their sleeve down in the summer?",
+      "swaps": [
+        {
+          "when": "it isn't summer",
+          "text": "How many of them have got a sleeve like this?"
+        }
+      ],
       "replies": [
         {
           "text": "All right. It was you.",

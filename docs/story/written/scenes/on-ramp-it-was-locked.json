@@ -213,7 +213,7 @@
       "text": "You?",
       "replies": [
         {
-          "text": "Me. If I win, I can turn the light on. A recall can't.",
+          "text": "Me. If I win, I can get that door open. A recall can't.",
           "next": "f2"
         },
         {

@@ -147,7 +147,7 @@
     {
       "id": "b4",
       "who": "marcy",
-      "text": "You're what? Oh, honey, are you okay? What happened?",
+      "text": "For money? Oh, honey, are you okay? What happened? Did they let you go, too?",
       "replies": [
         {
           "text": "No, I'm fine. I'm running for office.",
@@ -175,7 +175,7 @@
           "next": "d1"
         },
         {
-          "text": "What about you? You're home, you said. Are you looking?",
+          "text": "What about you? They let you go? Are you looking?",
           "next": "c2"
         }
       ]
@@ -263,7 +263,7 @@
     {
       "id": "f1",
       "who": "marcy",
-      "text": "I'm the first one? Put my name on it. Can you put my name on something?",
+      "text": "Okay. Ten. Put my name on it. Can you put my name on something?",
       "next": "g0"
     },
     {
@@ -276,7 +276,7 @@
           "next": "f2b"
         },
         {
-          "text": "You'd get out of the bathroom.",
+          "text": "You'd get out of the house.",
           "next": "f2b"
         }
       ]
@@ -297,7 +297,13 @@
       "id": "f4",
       "who": "marcy",
       "text": "Listen to me go on. You called me for something, didn't you? You don't have to say it. Send me a thing in the mail.",
-      "next": "g0"
+      "next": "g0",
+      "swaps": [
+        {
+          "when": "chose:b4",
+          "text": "Listen to me go on. And you called about money. You don't have to ask again. Send me a thing in the mail."
+        }
+      ]
     },
     {
       "id": "g0",
@@ -451,7 +457,7 @@
       "end": "You call all thirty-eight. The man from the bank gives you five hundred dollars.",
       "records": [
         "You have your first money, and most of it's from one banker",
-        "Theo Banks is your treasurer now, because he had the sheet"
+        "Theo Banks keeps the sheet of who's given you money"
       ]
     },
     {
@@ -466,10 +472,7 @@
       "who": "theo",
       "text": "Take as long as you want. We've got the room till six.",
       "end": "You make a dozen more calls and quit.",
-      "records": [
-        "You raised a little, and you still owe people calls",
-        "You don't have the money to mail anything"
-      ]
+      "records": ["You raised a little, and you still owe people calls"]
     }
   ]
 }

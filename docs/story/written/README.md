@@ -20,6 +20,7 @@ Whole pieces written by hand. Nothing here is code, and nothing in the game play
 - `nodes`: one box each. A node has `next`, or `replies`, or it's an ending.
 - `heard` on a node or reply: the line comes whole from the speech that was given. `version` 2 takes the second one. Its `text` shows how it reads after `combative-democrat-one-railroad`.
 - `swaps`: `when` in plain words. `chose:<id>` means the player has already been through that box in this scene. `met` means the player has already met this person on screen.
+- `when` on a reply: it's offered only then. A box always has at least one reply without it.
 - `lie` on a reply says when it isn't true. It's marked then and only then.
 - An ending has `end`, what happens, and `records`, plain facts the game should remember.
   A record can also be `{when, text}`: write it down only on that path. `endSwaps` works like
