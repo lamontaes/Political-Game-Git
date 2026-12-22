@@ -1,0 +1,799 @@
+{
+ "kind": "county",
+ "arm": "idle",
+ "place": "Fort Ashby, West Virginia",
+ "key": "5428444",
+ "seed": "ace71f5e504220c715c899c695c79b85b43c623f7b5e83feaadd3f197f347fbd",
+ "contest": "contest:seat:gus2025:205629:board:0:2026-11-03",
+ "title": "County Commissioner",
+ "date": "2026-11-03",
+ "filedOn": "2025-12-02",
+ "waived": "",
+ "me": "person_c1cb0d0ab36639f0",
+ "names": {
+  "person_6d0e814051905ab6": "Rivers/Democratic/on-ballot",
+  "person_c1cb0d0ab36639f0": "MEMullins/none/on-ballot",
+  "person_d1e4c7f19e2803d3": "Griffith/Democratic/withdrawn"
+ },
+ "acts": {},
+ "refused": {},
+ "campaign": {
+  "doors": 2468,
+  "countedReached": 655,
+  "raised": 0,
+  "spent": 0,
+  "volunteers": 4,
+  "endorsements": 3
+ },
+ "voters": [
+  {
+   "id": "person_001a726622c53a7c",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_30a7a08965f9e2a5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_486e156a47a8b512",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_6c8caafb062efeaf",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_7447b635232a5eed",
+   "volunteer": true,
+   "endorser": false,
+   "kin": true,
+   "self": false
+  },
+  {
+   "id": "person_8e2d6f52c0515f91",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_917483a1d6fdab00",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a9c20a327c4ba83c",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b587032e8a42cf23",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_cad58faac91c2621",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_d1e613bfef896305",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_eafb2b97c635144b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ee736c84a9c16dc8",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:0:jurisdiction_6be964190ebcc7b0:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:2:jurisdiction_6be964190ebcc7b0:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": {
+  "adults": 312,
+  "raceVoters": 21533,
+  "homeShare": 1,
+  "signalShare": 1,
+  "who": {
+   "person_6d0e814051905ab6": {
+    "namedHeard": 100,
+    "named": 101,
+    "countedReached": 1991,
+    "adCounted": 290,
+    "mailC": 0,
+    "met0": 1801,
+    "met": 1764,
+    "opens": {
+     "opens": 1764,
+     "knocks": 4676,
+     "own": 741,
+     "hours": 288.33313102569593,
+     "asked": 1764
+    },
+    "acts": {
+     "door": 165,
+     "retold": 644,
+     "endorsement": 392,
+     "volunteer-door": 277,
+     "group-endorsement": 68,
+     "ad": 136,
+     "mail": 200,
+     "town-hall": 40,
+     "interview": 10,
+     "debate": 33
+    },
+    "work": 0.08192065004404336,
+    "ads": 0.2916666666666667,
+    "mail": 0,
+    "nat": 0,
+    "sig": 0.6138613861386139,
+    "all": 0.6435643564356436,
+    "stories": 426,
+    "byKind": {
+     "chamber-organized": 7,
+     "town-hall": 53,
+     "legislative-vote*": 80,
+     "mayor.address": 5,
+     "office.introduced": 11,
+     "legislative-vote": 151,
+     "cause-group.ad-ran*": 4,
+     "campaign-endorsed": 40,
+     "campaign-gift": 69,
+     "primary-result": 6
+    },
+    "pn": 0,
+    "ps": 0.6138613861386139,
+    "pa": 0.6435643564356436,
+    "pHome": 0.768207688872506,
+    "pSignal": 0.7488916629452149,
+    "pRest": 0.34969379378119747,
+    "pTown": 0.768207688872506,
+    "pOutside": 0.768207688872506,
+    "home": 0.768207688872506,
+    "signal": 0.7488916629452149,
+    "rest": 0.34969379378119747,
+    "town": 0.768207688872506,
+    "outside": 0.768207688872506,
+    "stands": 7,
+    "position": -0.17684014285714286,
+    "doorSignAsks": 0,
+    "doors": 4676
+   },
+   "person_c1cb0d0ab36639f0": {
+    "namedHeard": 94,
+    "named": 101,
+    "countedReached": 655,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 749,
+    "met": 899,
+    "opens": {
+     "opens": 899,
+     "knocks": 2468,
+     "own": 0,
+     "hours": 180,
+     "asked": 852
+    },
+    "acts": {
+     "group-endorsement": 18,
+     "volunteer-door": 241,
+     "retold": 334,
+     "endorsement": 10,
+     "debate": 34
+    },
+    "work": 0.04174980974466836,
+    "ads": 0,
+    "mail": 0,
+    "nat": 0,
+    "sig": 0,
+    "all": 0.5148514851485149,
+    "stories": 8,
+    "byKind": {
+     "candidate-filed": 2,
+     "primary-result": 6
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.041749809744668354,
+    "pSignal": 0.041749809744668354,
+    "pRest": 0.041749809744668354,
+    "pTown": 0.041749809744668354,
+    "pOutside": 0.041749809744668354,
+    "home": 0.5351063433414728,
+    "signal": 0.041749809744668354,
+    "rest": 0.041749809744668354,
+    "town": 0.5351063433414728,
+    "outside": 0.5351063433414728,
+    "stands": 3,
+    "position": 0.08912633333333332,
+    "doorSignAsks": 34,
+    "doors": 2468
+   }
+  }
+ },
+ "word": {
+  "yes": 14,
+  "yesPeople": 14,
+  "kept": 14,
+  "turnedOut": 12.352842324458985,
+  "unmet": 197,
+  "unmetVotes": 5.860804554353657
+ },
+ "mine": {
+  "namedFor": 10,
+  "namedOther": 0,
+  "namedHome": 1,
+  "counted": 14,
+  "countedVotes": 12.352842324458987,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 25
+ },
+ "pledgesAll": {
+  "person_6d0e814051905ab6": 143,
+  "person_d1e4c7f19e2803d3": 1,
+  "person_c1cb0d0ab36639f0": 25
+ },
+ "doorRows": 165,
+ "doorSignAsks": 34,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 296,
+   "named": {
+    "person_c1cb0d0ab36639f0": 15,
+    "person_6d0e814051905ab6": 43
+   },
+   "namedVoted": 58,
+   "namedN": 101,
+   "counted": {
+    "person_6d0e814051905ab6": 106,
+    "person_c1cb0d0ab36639f0": 18
+   },
+   "countedEligible": 205,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5481,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 372,
+      "person_6d0e814051905ab6": 5109
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662695140315933,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.002248192627539391
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.02938445248304859
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.022528228789613056
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.11007340884152468
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.006116077037561476
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.0035472256111575375
+      }
+     ]
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.9871794871794872,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0028082292689831497
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.04359660332193785
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sample": 296,
+   "named": {
+    "person_c1cb0d0ab36639f0": 15,
+    "person_6d0e814051905ab6": 43
+   },
+   "namedVoted": 58,
+   "namedN": 101,
+   "counted": {
+    "person_6d0e814051905ab6": 103,
+    "person_c1cb0d0ab36639f0": 20
+   },
+   "countedEligible": 205,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5298,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 1141,
+      "person_6d0e814051905ab6": 4157
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662695140315933,
+     "localStanding": 0,
+     "recognition": 0.768207688872506,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.002248192627539391
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.02938445248304859
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.022528228789613056
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.11007340884152468
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.006116077037561476
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.0035472256111575375
+      }
+     ],
+     "kp": 0.768207688872506
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5351063433414728,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0028082292689831497
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.04359660332193785
+      }
+     ],
+     "kp": 0.5351063433414728,
+     "position": 0.08912633333333332,
+     "pull": 0.5351063433414728
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sample": 296,
+   "named": {
+    "person_c1cb0d0ab36639f0": 15,
+    "person_6d0e814051905ab6": 43
+   },
+   "namedVoted": 58,
+   "namedN": 101,
+   "counted": {
+    "person_6d0e814051905ab6": 102,
+    "person_c1cb0d0ab36639f0": 21
+   },
+   "countedEligible": 205,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5298,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 1114,
+      "person_6d0e814051905ab6": 4062
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662695140315933,
+     "localStanding": 0,
+     "recognition": 0.768207688872506,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.002248192627539391
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.02938445248304859
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.022528228789613056
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.11007340884152468
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.006116077037561476
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.0035472256111575375
+      }
+     ],
+     "kp": 0.768207688872506
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5351063433414728,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0028082292689831497
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.04359660332193785
+      }
+     ],
+     "kp": 0.5351063433414728,
+     "position": 0.08912633333333332,
+     "pull": 0.5351063433414728
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sample": 296,
+   "named": {
+    "person_c1cb0d0ab36639f0": 15,
+    "person_6d0e814051905ab6": 43
+   },
+   "namedVoted": 58,
+   "namedN": 101,
+   "counted": {
+    "person_6d0e814051905ab6": 106,
+    "person_c1cb0d0ab36639f0": 17
+   },
+   "countedEligible": 205,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5552,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 392,
+      "person_6d0e814051905ab6": 5160
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662695140315933,
+     "localStanding": 0,
+     "recognition": 0.768207688872506,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.002248192627539391
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.02938445248304859
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.022528228789613056
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.11007340884152468
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.006116077037561476
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.0035472256111575375
+      }
+     ],
+     "kp": 0.768207688872506
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5351063433414728,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0028082292689831497
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.04359660332193785
+      }
+     ],
+     "kp": 0.041749809744668354,
+     "position": 0.08912633333333332,
+     "pull": 0.041749809744668354
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sample": 296,
+   "named": {
+    "person_c1cb0d0ab36639f0": 15,
+    "person_6d0e814051905ab6": 43
+   },
+   "namedVoted": 58,
+   "namedN": 101,
+   "counted": {
+    "person_6d0e814051905ab6": 107,
+    "person_c1cb0d0ab36639f0": 16
+   },
+   "countedEligible": 205,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5552,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 411,
+      "person_6d0e814051905ab6": 5038
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662695140315933,
+     "localStanding": 0,
+     "recognition": 0.768207688872506,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.002248192627539391
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.02938445248304859
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.022528228789613056
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.11007340884152468
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.006116077037561476
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.0035472256111575375
+      }
+     ],
+     "kp": 0.768207688872506
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5351063433414728,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0028082292689831497
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.04359660332193785
+      }
+     ],
+     "kp": 0.041749809744668354,
+     "position": 0.08912633333333332,
+     "pull": 0.041749809744668354
+    }
+   ]
+  }
+ ],
+ "secs": 141
+}

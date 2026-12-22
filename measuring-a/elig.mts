@@ -1,0 +1,6 @@
+import {readFileSync} from "node:fs"; const R=process.env.ROOT!; const i=(p:string)=>import(R+"/"+p); const S="/tmp/claude-0/s/589037598295/scratchpad/measure/steps/";
+const {buildBenchWorld}=await i("src/bench/world.ts"); const {gameStartDate}=await i("src/core2/game-start.ts"); const {coreAPI}=await i("src/core2/state.ts"); const V=await i("src/core2/modules/voting.ts"); const E=await i("src/core2/modules/elections.ts"); const {setBookkeeping}=await i("src/core2/bookkeeping.ts"); setBookkeeping(false);
+for(const n of ["county-b1","house-b1","house-b2","ushouse-b1","governor-b1","county-b2"]){ const j=JSON.parse(readFileSync(S+n+"-campaign.json","utf8")), k=JSON.parse(readFileSync(S+n+"-idle.json","utf8"));
+ const {core}=buildBenchWorld(j.seed,gameStartDate(),{twoLevel:true,placeKey:j.key}); const api=coreAPI(core); const c=(E.allContests(api) as any[]).find(x=>x.id===j.contest)??(E.allContests(api) as any[]).find(x=>x.id.startsWith(j.contest.slice(0,-10)));
+ if(!c){console.log(n,"no contest");continue;} const e=V.__bp(api,c).places.reduce((s:number,p:any)=>s+p.eligible,0);
+ const cast=(o:any)=>o.places.reduce((s:number,p:any)=>s+p.cast,0); console.log(n,j.place,Math.round(e),"campaign",j.out.map((o:any)=>(100*cast(o)/e).toFixed(1)).join(" "),"idle",k.out.map((o:any)=>(100*cast(o)/e).toFixed(1)).join(" ")); }

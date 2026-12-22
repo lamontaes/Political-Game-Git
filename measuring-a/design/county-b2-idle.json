@@ -1,0 +1,694 @@
+{
+ "kind": "county",
+ "arm": "idle",
+ "place": "Stateline, Nevada",
+ "key": "3269200",
+ "seed": "05c03e5cfc957f8f4596d0e45b3bd0cf8d32fe3b1ee57f156a20737c2105eaca",
+ "contest": "contest:seat:gus2025:169980:board:0:2026-11-03",
+ "title": "County Commissioner",
+ "date": "2026-11-03",
+ "filedOn": "2026-01-12",
+ "waived": "short on 2026-03-14",
+ "me": "person_ad5da1a3f68d312f",
+ "names": {
+  "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": "Mercer/Democratic/on-ballot",
+  "person_ad5da1a3f68d312f": "MEMcGee/none/on-ballot",
+  "person_48aa8ee8e75ecf4a": "Spencer/Democratic/withdrawn"
+ },
+ "acts": {},
+ "refused": {},
+ "campaign": {
+  "doors": 1705,
+  "countedReached": 0,
+  "raised": 0,
+  "spent": 0,
+  "volunteers": 3,
+  "endorsements": 0
+ },
+ "voters": [
+  {
+   "id": "person_2a20eeb3aec67942",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_2a20efb3aec67af5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5719f6bd1e932a06",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_686a26d805dea446",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a5af09736a9665b1",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ad5da0a3f68d2f7c",
+   "volunteer": false,
+   "endorser": false,
+   "kin": true,
+   "self": false
+  },
+  {
+   "id": "person:filing-officer:jurisdiction_f7ece0c692d77867:municipalOffice",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:1:jurisdiction_f7ece0c692d77867:head:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:1:jurisdiction_f7ece0c692d77867:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:1:jurisdiction_f7ece0c692d77867:reporter:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:2:jurisdiction_f7ece0c692d77867:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:3:jurisdiction_f7ece0c692d77867:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:radio:0:jurisdiction_f7ece0c692d77867:reporter:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": {
+  "adults": 36,
+  "raceVoters": 52003,
+  "homeShare": 1,
+  "signalShare": 1,
+  "who": {
+   "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": {
+    "namedHeard": 35,
+    "named": 36,
+    "countedReached": 0,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 35,
+    "met": 170,
+    "opens": {
+     "opens": 170,
+     "knocks": 633,
+     "own": 170,
+     "hours": 39.71629958205828,
+     "asked": 170
+    },
+    "acts": {
+     "group-endorsement": 31,
+     "door": 162,
+     "retold": 110,
+     "endorsement": 26,
+     "town-hall": 27,
+     "ad": 9,
+     "mail": 8,
+     "debate": 12
+    },
+    "work": 0.0032690421706440013,
+    "ads": 0.1111111111111111,
+    "mail": 0,
+    "nat": 0.3333333333333333,
+    "sig": 0.6111111111111112,
+    "all": 0.6111111111111112,
+    "stories": 274,
+    "byKind": {
+     "town-hall": 123,
+     "committee-hearing": 82,
+     "public-comment*": 28,
+     "press.letter*": 2,
+     "press.letter": 1,
+     "crime.victimized": 1,
+     "candidate-announced": 1,
+     "campaign-endorsed": 16,
+     "campaign-gift": 18,
+     "profile": 1,
+     "primary-result": 1
+    },
+    "pn": 0,
+    "ps": 0.19444444444444445,
+    "pa": 0.5,
+    "pHome": 0.557008463186953,
+    "pSignal": 0.2862914129123131,
+    "pRest": 0.11401692637390592,
+    "pTown": 0.557008463186953,
+    "pOutside": 0.557008463186953,
+    "home": 0.6554510269231857,
+    "signal": 0.6554510269231857,
+    "rest": 0.4093446175826039,
+    "town": 0.6554510269231857,
+    "outside": 0.6554510269231857,
+    "stands": 4,
+    "position": -0.11716975,
+    "doorSignAsks": 0,
+    "doors": 632
+   },
+   "person_ad5da1a3f68d312f": {
+    "namedHeard": 34,
+    "named": 36,
+    "countedReached": 0,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 34,
+    "met": 445,
+    "opens": {
+     "opens": 445,
+     "knocks": 2393,
+     "own": 0,
+     "hours": 162.5,
+     "asked": 424
+    },
+    "acts": {
+     "volunteer-door": 445,
+     "retold": 177,
+     "debate": 12
+    },
+    "work": 0.008557198623156357,
+    "ads": 0,
+    "mail": 0,
+    "nat": 0,
+    "sig": 0.6111111111111112,
+    "all": 0.6111111111111112,
+    "stories": 126,
+    "byKind": {
+     "town-hall": 123,
+     "candidate-filed": 1,
+     "petition-checked": 1,
+     "primary-result": 1
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.008557198623156403,
+    "pSignal": 0.008557198623156403,
+    "pRest": 0.008557198623156403,
+    "pTown": 0.008557198623156403,
+    "pOutside": 0.008557198623156403,
+    "home": 0.614438910575672,
+    "signal": 0.614438910575672,
+    "rest": 0.008557198623156403,
+    "town": 0.614438910575672,
+    "outside": 0.614438910575672,
+    "stands": 3,
+    "position": -0.14647999999999997,
+    "doorSignAsks": 21,
+    "doors": 1705
+   }
+  }
+ },
+ "word": {
+  "yes": 0,
+  "yesPeople": 0,
+  "kept": 0,
+  "turnedOut": 0,
+  "unmet": 0,
+  "unmetVotes": 0
+ },
+ "mine": {
+  "namedFor": 12,
+  "namedOther": 0,
+  "namedHome": 2,
+  "counted": 0,
+  "countedVotes": 0,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 14
+ },
+ "pledgesAll": {
+  "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 13,
+  "person_48aa8ee8e75ecf4a": 1,
+  "person_ad5da1a3f68d312f": 14
+ },
+ "doorRows": 27,
+ "doorSignAsks": 21,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 36,
+   "named": {
+    "person_ad5da1a3f68d312f": 13,
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 5
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4667,
+     "votes": {
+      "person_ad5da1a3f68d312f": 3378,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 1288
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.06349306300901934
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004280264608844811
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.022833455180151667
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.020223435803798043
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.006783835062921852
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.005849671092607885
+      }
+     ]
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.9722222222222222,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": []
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sample": 36,
+   "named": {
+    "person_ad5da1a3f68d312f": 13,
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 5
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4879,
+     "votes": {
+      "person_ad5da1a3f68d312f": 4259,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 621
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6554510269231857,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.06349306300901934
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004280264608844811
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.022833455180151667
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.020223435803798043
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.006783835062921852
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.005849671092607885
+      }
+     ],
+     "kp": 0.6554510269231857
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.614438910575672,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.614438910575672,
+     "position": -0.14647999999999997,
+     "pull": 0.614438910575672
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sample": 36,
+   "named": {
+    "person_ad5da1a3f68d312f": 13,
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 5
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4879,
+     "votes": {
+      "person_ad5da1a3f68d312f": 2899,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 728
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6554510269231857,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.06349306300901934
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004280264608844811
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.022833455180151667
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.020223435803798043
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.006783835062921852
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.005849671092607885
+      }
+     ],
+     "kp": 0.6554510269231857
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.614438910575672,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.614438910575672,
+     "position": -0.14647999999999997,
+     "pull": 0.614438910575672
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sample": 36,
+   "named": {
+    "person_ad5da1a3f68d312f": 13,
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 5
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4749,
+     "votes": {
+      "person_ad5da1a3f68d312f": 3422,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 1327
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6554510269231857,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.06349306300901934
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004280264608844811
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.022833455180151667
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.020223435803798043
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.006783835062921852
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.005849671092607885
+      }
+     ],
+     "kp": 0.557008463186953
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.614438910575672,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.008557198623156403,
+     "position": -0.14647999999999997,
+     "pull": 0.008557198623156403
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sample": 36,
+   "named": {
+    "person_ad5da1a3f68d312f": 13,
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 5
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4749,
+     "votes": {
+      "person_ad5da1a3f68d312f": 2193,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 1355
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6554510269231857,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.06349306300901934
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004280264608844811
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.022833455180151667
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.020223435803798043
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.006783835062921852
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.005849671092607885
+      }
+     ],
+     "kp": 0.557008463186953
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.614438910575672,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.008557198623156403,
+     "position": -0.14647999999999997,
+     "pull": 0.008557198623156403
+    }
+   ]
+  }
+ ],
+ "secs": 47
+}

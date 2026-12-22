@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /tmp/claude-0/s/589037598295/scratchpad/main
+export OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14" NODE_OPTIONS=--max-old-space-size=4096 ROOT=$PWD OUT=/tmp/claude-0/s/589037598295/scratchpad/measure/after
+printf '%s\n' "$@" | xargs -P 2 -I{} bash -c 'set -- {}; timeout 2400 node --import tsx ../measure/run.mts $1 $2 $3 > ../log/after-$2-$1-$3.txt 2>&1'

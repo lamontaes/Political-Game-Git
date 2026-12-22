@@ -1,0 +1,651 @@
+{
+ "kind": "house",
+ "arm": "campaign",
+ "place": "Chattaroy, West Virginia",
+ "key": "5414692",
+ "seed": "33c9c78e8541d9a69d2f118fee7fb68cc8dab839f2810a081728704fea2d96c5",
+ "contest": "contest:seat:US-WV:lower:034:0:2026-11-03",
+ "title": "Delegate",
+ "date": "2026-11-03",
+ "filedOn": "2025-12-02",
+ "waived": "short on 2026-02-01",
+ "me": "person_1b7a9860447fe734",
+ "names": {
+  "official:term:seat:US-WV:upper:014:1:2025-01-20": "Sharpe/Democratic/on-ballot",
+  "person_036fbfd5e39641f5": "Vaughan/Democratic/on-ballot",
+  "person_1b7a9860447fe734": "MELong/none/on-ballot",
+  "official:term:seat:US-WV:lower:034:0:2025-01-20": "McDaniel/Democratic/withdrawn"
+ },
+ "acts": {
+  "raise-money": 29,
+  "interview": 9,
+  "interview-answered": 9,
+  "canvass": 84,
+  "volunteer": 14,
+  "endorsement": 14,
+  "forum": 1
+ },
+ "refused": {
+  "forum": "Campaign day choice not available: forum",
+  "event": "Campaign day choice not available: event",
+  "interview": "Campaign day choice not available: interview"
+ },
+ "campaign": {
+  "doors": 7364,
+  "countedReached": 105,
+  "raised": 59200,
+  "spent": 33075,
+  "volunteers": 6,
+  "endorsements": 7
+ },
+ "voters": [
+  {
+   "id": "person_02696926020eceb5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1041c4f7e396f9e6",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1b4264036d332232",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1b4265036d3323e5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_2f956d86314e4580",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_2f957086314e4a99",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_3043b1e5b33fa497",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_36b242cb6cc80cd0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_44c6ae92dfa4fc2d",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_51810c3297673b69",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5629963e295c070b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_564ec37f1ce5a52c",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_59fa96b711e43a4e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_59fa97b711e43c01",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_95c1aaeca39b1d23",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a29011817c51e94b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a7b6f0baca738da5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a7c4b5196f613f2c",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b0958b52b6d2a279",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b322e8cd31ee393a",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c1bdc09a6e1dde3b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_db2985a4f49c4b2e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_defd14f421eae209",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ed3d420afd4f6d83",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f3e5d5f89eed39c3",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f8ae728917ac58ad",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:radio:0:jurisdiction_323fd1a3d2b9d6f0:reporter:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:television:3:jurisdiction_323fd1a3d2b9d6f0:reporter:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": null,
+ "word": {
+  "yes": 0,
+  "yesPeople": 0,
+  "kept": 0,
+  "turnedOut": 0,
+  "unmet": 6,
+  "unmetVotes": 1.247992627685238
+ },
+ "mine": {
+  "namedFor": 22,
+  "namedOther": 0,
+  "namedHome": 13,
+  "counted": 0,
+  "countedVotes": 0,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 35
+ },
+ "pledgesAll": {
+  "person_036fbfd5e39641f5": 9,
+  "person_1b7a9860447fe734": 35
+ },
+ "doorRows": 46,
+ "doorSignAsks": 91,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 72,
+   "named": {
+    "person_1b7a9860447fe734": 28,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 11
+   },
+   "namedVoted": 39,
+   "namedN": 70,
+   "counted": {
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 3,
+    "person_1b7a9860447fe734": 1
+   },
+   "countedEligible": 6,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 1609,
+     "votes": {
+      "person_1b7a9860447fe734": 246,
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 1363
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.011750972898939779,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00521546689207042
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 45,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.046476283246539
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.026699472139567113
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.0033091333284779338
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.01895985218001224
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.0035882100212142375
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "sample": 72,
+   "named": {
+    "person_1b7a9860447fe734": 28,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 11
+   },
+   "namedVoted": 39,
+   "namedN": 70,
+   "counted": {
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 3,
+    "person_1b7a9860447fe734": 1
+   },
+   "countedEligible": 6,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 1489,
+     "votes": {
+      "person_1b7a9860447fe734": 234,
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 1255
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.011750972898939779,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00521546689207042
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 45,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.046476283246539
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.026699472139567113
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.0033091333284779338
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.01895985218001224
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.0035882100212142375
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sample": 72,
+   "named": {
+    "person_1b7a9860447fe734": 28,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 11
+   },
+   "namedVoted": 39,
+   "namedN": 70,
+   "counted": {
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 3,
+    "person_1b7a9860447fe734": 1
+   },
+   "countedEligible": 6,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 2324,
+     "votes": {
+      "person_1b7a9860447fe734": 401,
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 1922
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.011750972898939779,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00521546689207042
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 45,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.046476283246539
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.026699472139567113
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.0033091333284779338
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.01895985218001224
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.0035882100212142375
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sample": 2,
+   "named": {
+    "person_1b7a9860447fe734": 28,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 11
+   },
+   "namedVoted": 39,
+   "namedN": 70,
+   "counted": {
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 3,
+    "person_1b7a9860447fe734": 1
+   },
+   "countedEligible": 6,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 4580,
+     "votes": {
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 4580
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.011750972898939779,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00521546689207042
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 45,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.046476283246539
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.026699472139567113
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.0033091333284779338
+      },
+      {
+       "question": "us-policy-positions:health-human-services.expand-medicaid-eligibility",
+       "position": 1,
+       "warmth": 0.01895985218001224
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.0035882100212142375
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "secs": 122
+}

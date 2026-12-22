@@ -1,0 +1,787 @@
+{
+ "kind": "county",
+ "arm": "idle",
+ "place": "Lakeside, Florida",
+ "key": "1238813",
+ "seed": "79a7968aa17e43007fb4c83598c6e00fda7499b25efa3b0c334589975230e8b1",
+ "contest": "contest:seat:gus2025:225045:board:0:2026-11-03",
+ "title": "Commissioner",
+ "date": "2026-11-03",
+ "filedOn": "2026-02-23",
+ "waived": "",
+ "me": "person_052c76e0d704b478",
+ "names": {
+  "person_00bf778080ebd55a": "Harrington/Democratic/on-ballot",
+  "person_48a7c14679c93c5c": "Puckett/Republican/on-ballot",
+  "person_052c76e0d704b478": "MESchwartz/none/on-ballot",
+  "person_1c5f72ace0d99544": "Walton/Republican/withdrawn"
+ },
+ "acts": {},
+ "refused": {},
+ "campaign": {
+  "doors": 3227,
+  "countedReached": 1280,
+  "raised": 0,
+  "spent": 0,
+  "volunteers": 7,
+  "endorsements": 9
+ },
+ "voters": [],
+ "reach": null,
+ "word": {
+  "yes": 0,
+  "yesPeople": 0,
+  "kept": 0,
+  "turnedOut": 0,
+  "unmet": 48959.681642320036,
+  "unmetVotes": 2.0830133697086737
+ },
+ "mine": {
+  "namedFor": 0,
+  "namedOther": 0,
+  "namedHome": 0,
+  "counted": 0,
+  "countedVotes": 0,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 0
+ },
+ "pledgesAll": {
+  "person_00bf778080ebd55a": 2274,
+  "person_48a7c14679c93c5c": 124,
+  "person_1c5f72ace0d99544": 55
+ },
+ "doorRows": 3227,
+ "doorSignAsks": 0,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 7761,
+   "named": {
+    "person_00bf778080ebd55a": 85,
+    "person_48a7c14679c93c5c": 30
+   },
+   "namedVoted": 115,
+   "namedN": 277,
+   "counted": {
+    "person_00bf778080ebd55a": 12745,
+    "person_48a7c14679c93c5c": 2725,
+    "person_052c76e0d704b478": 2
+   },
+   "countedEligible": 45925,
+   "places": [
+    {
+     "id": "county:FL|Clay County",
+     "name": "Clay County",
+     "cast": 33130,
+     "votes": {
+      "person_48a7c14679c93c5c": 10500,
+      "person_00bf778080ebd55a": 22630
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_00bf778080ebd55a",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.16469067593965603,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 10,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0005754184162180165
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0003389292136936161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0009454918576315257
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00003061827990047297
+      }
+     ]
+    },
+    {
+     "id": "person_48a7c14679c93c5c",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 30,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.0006845782125622794
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.0009217959295712492
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.0009376506040272034
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.0010443422305674488
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0009431968364941088
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0009159902223181706
+      },
+      {
+       "question": "us-federal-positions:territories-culture.statehood-for-dc",
+       "position": -1,
+       "warmth": 0.000024576187417321825
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.0012060154086529571
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": -1,
+       "warmth": 0.004998379456671404
+      }
+     ]
+    },
+    {
+     "id": "person_052c76e0d704b478",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.703971119133574,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.00014022173300284874
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000003771093242332161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0000041077897302204425
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000001977092713774008
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000007330270474113474
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00001154573920922029
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0002639649458229771
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "sample": 7761,
+   "named": {
+    "person_00bf778080ebd55a": 85,
+    "person_48a7c14679c93c5c": 30
+   },
+   "namedVoted": 115,
+   "namedN": 277,
+   "counted": {
+    "person_00bf778080ebd55a": 12745,
+    "person_48a7c14679c93c5c": 2725,
+    "person_052c76e0d704b478": 2
+   },
+   "countedEligible": 45925,
+   "places": [
+    {
+     "id": "county:FL|Clay County",
+     "name": "Clay County",
+     "cast": 34806,
+     "votes": {
+      "person_48a7c14679c93c5c": 11252,
+      "person_00bf778080ebd55a": 23554
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_00bf778080ebd55a",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.16469067593965603,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 10,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0005754184162180165
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0003389292136936161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0009454918576315257
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00003061827990047297
+      }
+     ]
+    },
+    {
+     "id": "person_48a7c14679c93c5c",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 30,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.0006845782125622794
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.0009217959295712492
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.0009376506040272034
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.0010443422305674488
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0009431968364941088
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0009159902223181706
+      },
+      {
+       "question": "us-federal-positions:territories-culture.statehood-for-dc",
+       "position": -1,
+       "warmth": 0.000024576187417321825
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.0012060154086529571
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": -1,
+       "warmth": 0.004998379456671404
+      }
+     ]
+    },
+    {
+     "id": "person_052c76e0d704b478",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.703971119133574,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.00014022173300284874
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000003771093242332161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0000041077897302204425
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000001977092713774008
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000007330270474113474
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00001154573920922029
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0002639649458229771
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sample": 7761,
+   "named": {
+    "person_00bf778080ebd55a": 85,
+    "person_48a7c14679c93c5c": 30
+   },
+   "namedVoted": 115,
+   "namedN": 277,
+   "counted": {
+    "person_00bf778080ebd55a": 12745,
+    "person_48a7c14679c93c5c": 2725,
+    "person_052c76e0d704b478": 2
+   },
+   "countedEligible": 45925,
+   "places": [
+    {
+     "id": "county:FL|Clay County",
+     "name": "Clay County",
+     "cast": 33594,
+     "votes": {
+      "person_48a7c14679c93c5c": 10488,
+      "person_00bf778080ebd55a": 23106
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_00bf778080ebd55a",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.16469067593965603,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 10,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0005754184162180165
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0003389292136936161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0009454918576315257
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00003061827990047297
+      }
+     ]
+    },
+    {
+     "id": "person_48a7c14679c93c5c",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 30,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.0006845782125622794
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.0009217959295712492
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.0009376506040272034
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.0010443422305674488
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0009431968364941088
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0009159902223181706
+      },
+      {
+       "question": "us-federal-positions:territories-culture.statehood-for-dc",
+       "position": -1,
+       "warmth": 0.000024576187417321825
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.0012060154086529571
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": -1,
+       "warmth": 0.004998379456671404
+      }
+     ]
+    },
+    {
+     "id": "person_052c76e0d704b478",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.703971119133574,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.00014022173300284874
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000003771093242332161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0000041077897302204425
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000001977092713774008
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000007330270474113474
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00001154573920922029
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0002639649458229771
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sample": 7484,
+   "named": {
+    "person_00bf778080ebd55a": 85,
+    "person_48a7c14679c93c5c": 30
+   },
+   "namedVoted": 115,
+   "namedN": 277,
+   "counted": {
+    "person_00bf778080ebd55a": 12745,
+    "person_48a7c14679c93c5c": 2725,
+    "person_052c76e0d704b478": 2
+   },
+   "countedEligible": 45925,
+   "places": [
+    {
+     "id": "county:FL|Clay County",
+     "name": "Clay County",
+     "cast": 35989,
+     "votes": {
+      "person_48a7c14679c93c5c": 11297,
+      "person_00bf778080ebd55a": 24669,
+      "person_052c76e0d704b478": 23
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_00bf778080ebd55a",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.16469067593965603,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 10,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0005754184162180165
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0003389292136936161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0009454918576315257
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00003061827990047297
+      }
+     ]
+    },
+    {
+     "id": "person_48a7c14679c93c5c",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 30,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.0006845782125622794
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.0009217959295712492
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.0009376506040272034
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.0010443422305674488
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0009431968364941088
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0009159902223181706
+      },
+      {
+       "question": "us-federal-positions:territories-culture.statehood-for-dc",
+       "position": -1,
+       "warmth": 0.000024576187417321825
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.0012060154086529571
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": -1,
+       "warmth": 0.004998379456671404
+      }
+     ]
+    },
+    {
+     "id": "person_052c76e0d704b478",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.703971119133574,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.00014022173300284874
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000003771093242332161
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.0000041077897302204425
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000001977092713774008
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.000007330270474113474
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+       "position": -1,
+       "warmth": 0.00001154573920922029
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0002639649458229771
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "secs": 788
+}

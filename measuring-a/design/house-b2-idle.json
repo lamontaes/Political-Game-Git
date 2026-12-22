@@ -1,0 +1,997 @@
+{
+ "kind": "house",
+ "arm": "idle",
+ "place": "Waterview, Maryland",
+ "key": "2481925",
+ "seed": "582e81de61ef4e6e500ec473c297239c0ad70a4f0a91ea82e9a32f327f081e13",
+ "contest": "contest:seat:US-MD:lower:37B:0:2026-11-03",
+ "title": "Delegate",
+ "date": "2026-11-03",
+ "filedOn": "2025-12-26",
+ "waived": "short on 2026-02-25",
+ "me": "person_f6356f19cd6b5343",
+ "names": {
+  "official:term:seat:US-MD:lower:37B:0:2025-01-20": "Saunders/Democratic/on-ballot",
+  "official:term:seat:US-MD:upper:001:0:2025-01-20": "Fitzgerald/Democratic/on-ballot",
+  "person_f6356f19cd6b5343": "MEVaughn/none/on-ballot",
+  "official:term:seat:US-MD:upper:017:0:2025-01-20": "Olsen/Democratic/withdrawn",
+  "official:term:seat:US-MD:upper:047:0:2025-01-20": "Rosales/Democratic/withdrawn"
+ },
+ "acts": {},
+ "refused": {},
+ "campaign": {
+  "doors": 3718,
+  "countedReached": 832,
+  "raised": 0,
+  "spent": 0,
+  "volunteers": 4,
+  "endorsements": 1
+ },
+ "voters": [
+  {
+   "id": "person_08414b028b9370c1",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5d7cbbd1e7ae3089",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5e4158d66baa4b9f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_6923d860f496e61b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_728ff3c8577bf08a",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_740cd45b12aef065",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_98178a1a017254c2",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_98178b1a01725675",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a76491044dd1c1b1",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ac574971a5a37f24",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b03d1f04c662ffc3",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_be76afe6464d0cae",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_cff59bf25213687f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_e0dbd287ecd9c705",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_edd10c74d294f42f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_fa53b441f3f67ed8",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:3:jurisdiction_0678cec6a1f8db10:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": {
+  "adults": 172,
+  "raceVoters": 59614,
+  "homeShare": 1,
+  "signalShare": 1,
+  "who": {
+   "official:term:seat:US-MD:lower:37B:0:2025-01-20": {
+    "namedHeard": 85,
+    "named": 85,
+    "countedReached": 402,
+    "adCounted": 143,
+    "mailC": 0,
+    "met0": 344,
+    "met": 19,
+    "opens": {
+     "opens": 19,
+     "knocks": 37,
+     "own": 0,
+     "hours": 2.5,
+     "asked": 19
+    },
+    "acts": {
+     "group-endorsement": 58,
+     "mail": 174,
+     "attack-ad": 100,
+     "ad": 77,
+     "endorsement": 52,
+     "debate": 27,
+     "retold": 39,
+     "volunteer-door": 4
+    },
+    "work": 0.0003187149166337965,
+    "ads": 0.20348837209302326,
+    "mail": 0,
+    "nat": 0.08235294117647059,
+    "sig": 0.611764705882353,
+    "all": 0.611764705882353,
+    "stories": 5,
+    "byKind": {
+     "campaign-gift": 4,
+     "profile": 1
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.20374223223010957,
+    "pSignal": 0.20374223223010957,
+    "pRest": 0.20374223223010957,
+    "pTown": 0.20374223223010957,
+    "pOutside": 0.20374223223010957,
+    "home": 0.6908646313363955,
+    "signal": 0.6908646313363955,
+    "rest": 0.2693164013405711,
+    "town": 0.6908646313363955,
+    "outside": 0.6908646313363955,
+    "stands": 6,
+    "position": -0.001049666666666672,
+    "doorSignAsks": 0,
+    "doors": 37
+   },
+   "official:term:seat:US-MD:upper:001:0:2025-01-20": {
+    "namedHeard": 85,
+    "named": 85,
+    "countedReached": 296,
+    "adCounted": 158,
+    "mailC": 0,
+    "met0": 223,
+    "met": 0,
+    "opens": {
+     "opens": 0
+    },
+    "acts": {
+     "mail": 205,
+     "attack-ad": 40,
+     "ad": 32,
+     "debate": 27,
+     "retold": 38,
+     "group-endorsement": 50
+    },
+    "work": 0,
+    "ads": 0.26744186046511625,
+    "mail": 0,
+    "nat": 0.08235294117647059,
+    "sig": 0.611764705882353,
+    "all": 0.6235294117647059,
+    "stories": 13,
+    "byKind": {
+     "candidate-announced": 8,
+     "profile": 1,
+     "committee-hearing": 4
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.2674418604651163,
+    "pSignal": 0.2674418604651163,
+    "pRest": 0.2674418604651163,
+    "pTown": 0.2674418604651163,
+    "pOutside": 0.2674418604651163,
+    "home": 0.7242134062927497,
+    "signal": 0.7155950752393981,
+    "rest": 0.3277701778385773,
+    "town": 0.7242134062927497,
+    "outside": 0.7242134062927497,
+    "stands": 7,
+    "position": 0.021390428571428564,
+    "doorSignAsks": 0,
+    "doors": 0
+   },
+   "person_f6356f19cd6b5343": {
+    "namedHeard": 81,
+    "named": 85,
+    "countedReached": 832,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 913,
+    "met": 1382,
+    "opens": {
+     "opens": 1382,
+     "knocks": 3718,
+     "own": 0,
+     "hours": 245,
+     "asked": 1255
+    },
+    "acts": {
+     "volunteer-door": 542,
+     "retold": 493,
+     "debate": 27
+    },
+    "work": 0.023182316567784564,
+    "ads": 0,
+    "mail": 0,
+    "nat": 0,
+    "sig": 0,
+    "all": 0.023529411764705882,
+    "stories": 1,
+    "byKind": {
+     "petition-checked": 1
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.023182316567784578,
+    "pSignal": 0.023182316567784578,
+    "pRest": 0.023182316567784578,
+    "pTown": 0.023182316567784578,
+    "pOutside": 0.023182316567784578,
+    "home": 0.04616626206030727,
+    "signal": 0.023182316567784578,
+    "rest": 0.023182316567784578,
+    "town": 0.04616626206030727,
+    "outside": 0.04616626206030727,
+    "stands": 3,
+    "position": -0.054190666666666665,
+    "doorSignAsks": 126,
+    "doors": 3718
+   }
+  }
+ },
+ "word": {
+  "yes": 29,
+  "yesPeople": 29,
+  "kept": 29,
+  "turnedOut": 22.630537872883288,
+  "unmet": 58,
+  "unmetVotes": 0.8079835748023042
+ },
+ "mine": {
+  "namedFor": 17,
+  "namedOther": 0,
+  "namedHome": 6,
+  "counted": 29,
+  "countedVotes": 22.630537872883288,
+  "countedNot": 0,
+  "gone": 3,
+  "yes": 55
+ },
+ "pledgesAll": {
+  "person_f6356f19cd6b5343": 55,
+  "official:term:seat:US-MD:lower:37B:0:2025-01-20": 10
+ },
+ "doorRows": 97,
+ "doorSignAsks": 126,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 166,
+   "named": {
+    "person_f6356f19cd6b5343": 19,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 27,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 29,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 17
+   },
+   "namedVoted": 46,
+   "namedN": 85,
+   "counted": {
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 6,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 16,
+    "person_f6356f19cd6b5343": 23,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 10
+   },
+   "countedEligible": 84,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 12322,
+     "votes": {
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2028,
+      "person_f6356f19cd6b5343": 610,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 4169,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 5515
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09188671074705301,
+     "localStanding": -0.09083585101493684,
+     "recognition": 1,
+     "platform": 6,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.009075611288067347
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013398784569075275
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.09083585101493684,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.061079237554729576
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004002065502970674
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.005261370868767907
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.03619379342156914
+      }
+     ]
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.9825581395348837,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": []
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.2030666492076923,
+     "localStanding": 0,
+     "recognition": 0.9941860465116279,
+     "platform": 3,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.03923901389320128
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.026686025405012675
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sample": 166,
+   "named": {
+    "person_f6356f19cd6b5343": 19,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 27,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 29,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 17
+   },
+   "namedVoted": 46,
+   "namedN": 85,
+   "counted": {
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 6,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 15,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 12,
+    "person_f6356f19cd6b5343": 22
+   },
+   "countedEligible": 84,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 12573,
+     "votes": {
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2817,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 4426,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 5329
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09188671074705301,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.6908646313363955,
+     "platform": 6,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.009075611288067347
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013398784569075275
+      }
+     ],
+     "kp": 0.6908646313363955
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.7242134062927497,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.061079237554729576
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004002065502970674
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.005261370868767907
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.03619379342156914
+      }
+     ],
+     "kp": 0.7242134062927497
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.04616626206030727,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.04616626206030727,
+     "position": -0.054190666666666665,
+     "pull": 0.04616626206030727
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.2030666492076923,
+     "localStanding": 0,
+     "recognition": 0.9941860465116279,
+     "platform": 3,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.03923901389320128
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.026686025405012675
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sample": 166,
+   "named": {
+    "person_f6356f19cd6b5343": 19,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 27,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 29,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 17
+   },
+   "namedVoted": 46,
+   "namedN": 85,
+   "counted": {
+    "person_f6356f19cd6b5343": 23,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 6,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 14,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 12
+   },
+   "countedEligible": 84,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 12573,
+     "votes": {
+      "person_f6356f19cd6b5343": 261,
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2521,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 4643,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 5148
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09188671074705301,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.6908646313363955,
+     "platform": 6,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.009075611288067347
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013398784569075275
+      }
+     ],
+     "kp": 0.6908646313363955
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.7242134062927497,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.061079237554729576
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004002065502970674
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.005261370868767907
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.03619379342156914
+      }
+     ],
+     "kp": 0.7242134062927497
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.04616626206030727,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.04616626206030727,
+     "position": -0.054190666666666665,
+     "pull": 0.04616626206030727
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.2030666492076923,
+     "localStanding": 0,
+     "recognition": 0.9941860465116279,
+     "platform": 3,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.03923901389320128
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.026686025405012675
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sample": 166,
+   "named": {
+    "person_f6356f19cd6b5343": 19,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 27,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 29,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 17
+   },
+   "namedVoted": 46,
+   "namedN": 85,
+   "counted": {
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 7,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 15,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 12,
+    "person_f6356f19cd6b5343": 22
+   },
+   "countedEligible": 84,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 12579,
+     "votes": {
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2820,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 4455,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 5305
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09188671074705301,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.6908646313363955,
+     "platform": 6,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.009075611288067347
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013398784569075275
+      }
+     ],
+     "kp": 0.20374223223010957
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.7242134062927497,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.061079237554729576
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004002065502970674
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.005261370868767907
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.03619379342156914
+      }
+     ],
+     "kp": 0.2674418604651163
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.04616626206030727,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.023182316567784578,
+     "position": -0.054190666666666665,
+     "pull": 0.023182316567784578
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.2030666492076923,
+     "localStanding": 0,
+     "recognition": 0.9941860465116279,
+     "platform": 3,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.03923901389320128
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.026686025405012675
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sample": 166,
+   "named": {
+    "person_f6356f19cd6b5343": 19,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 27,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 29,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 17
+   },
+   "namedVoted": 46,
+   "namedN": 85,
+   "counted": {
+    "person_f6356f19cd6b5343": 22,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 7,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 14,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 12
+   },
+   "countedEligible": 84,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 12579,
+     "votes": {
+      "person_f6356f19cd6b5343": 149,
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2575,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 4725,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 5129
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09188671074705301,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.6908646313363955,
+     "platform": 6,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.009075611288067347
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013398784569075275
+      }
+     ],
+     "kp": 0.20374223223010957
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.09083585101493684,
+     "recognition": 0.7242134062927497,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.061079237554729576
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004002065502970674
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.005261370868767907
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.03619379342156914
+      }
+     ],
+     "kp": 0.2674418604651163
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.04616626206030727,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.023182316567784578,
+     "position": -0.054190666666666665,
+     "pull": 0.023182316567784578
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.2030666492076923,
+     "localStanding": 0,
+     "recognition": 0.9941860465116279,
+     "platform": 3,
+     "incumbentLeanCenter": 0.3513474105776024,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.03923901389320128
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.026686025405012675
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "secs": 97
+}

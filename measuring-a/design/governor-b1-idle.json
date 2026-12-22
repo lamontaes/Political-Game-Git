@@ -1,0 +1,3540 @@
+{
+ "kind": "governor",
+ "arm": "idle",
+ "place": "Sweetwater, Idaho",
+ "key": "1679300",
+ "seed": "5ef3973fb8e70016574be92ff198deccf95a52c4af49d886f0a342275441f571",
+ "contest": "contest:seat:US-ID:governor:2026-11-03",
+ "title": "Governor",
+ "date": "2026-11-03",
+ "filedOn": "2025-12-29",
+ "waived": "short on 2026-02-28",
+ "me": "person_f56466d7306f225f",
+ "names": {
+  "official:term:seat:US-ID:governor:2025-01-20": "Lewis/Democratic/on-ballot",
+  "person_b6569d8b4d5c3321": "Nelson/none/on-ballot",
+  "person_040de58af5959223": "Ryan/Republican/on-ballot",
+  "person_f56466d7306f225f": "MEShort/none/on-ballot",
+  "person_e8363c48937fa138": "McKinney/Democratic/withdrawn",
+  "person_994018445900e698": "Nguyen/Democratic/withdrawn"
+ },
+ "acts": {},
+ "refused": {},
+ "campaign": {
+  "doors": 10345,
+  "countedReached": 3195,
+  "raised": 0,
+  "spent": 0,
+  "volunteers": 20,
+  "endorsements": 10
+ },
+ "voters": [
+  {
+   "id": "person_005b659f050d402d",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_02fa344d474fa602",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_03a6dedb6df4ba04",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_04b0047100bc557e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_04b0057100bc5731",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_0ad9f145e9740592",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_13e1ef6db19c3105",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1ad4c3bcdd25eafa",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1c0b648789c0c034",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_222e84a002c23cc8",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_222e85a002c23e7b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_23278c7631e0d067",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_340b3a845870dee6",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_35540a294e0cbeb4",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_8f387cfe0ec32815",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_918fbff7872af3b9",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_9341256e936b60e2",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_9363876967c69811",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_9809b7b4734677a1",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_994018445900e698",
+   "volunteer": true,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a8bd6bf50f4ff7d4",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c04ae2b4d756517a",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c555f065cc17310e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c5bfa536c189ed8e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_cbb79b6c6cda9326",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_d755e07c2567cca9",
+   "volunteer": true,
+   "endorser": false,
+   "kin": true,
+   "self": false
+  },
+  {
+   "id": "person_dfb70af125266673",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_e8363c48937fa138",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ecf53e2e014159cf",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f382cb5a19b85957",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f451d591cf1d14d2",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f865fa9c7fbfcf4f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_fdd2515fc64c49b5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:1:jurisdiction_708828f892d372a9:owner:0",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:2:jurisdiction_708828f892d372a9:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": {
+  "adults": 1276,
+  "raceVoters": 1342662,
+  "homeShare": 0.03140703061307992,
+  "signalShare": 0.11272170225394339,
+  "who": {
+   "official:term:seat:US-ID:governor:2025-01-20": {
+    "namedHeard": 189,
+    "named": 189,
+    "countedReached": 3493,
+    "adCounted": 1287,
+    "mailC": 0,
+    "met0": 2395,
+    "met": 160,
+    "opens": {
+     "opens": 160,
+     "knocks": 322,
+     "own": 160,
+     "hours": 18.20424381544111,
+     "asked": 0
+    },
+    "acts": {
+     "door": 24,
+     "retold": 106,
+     "mail": 349,
+     "ad": 141,
+     "debate": 58
+    },
+    "work": 0.00011916622688322646,
+    "ads": 0.14420062695924765,
+    "mail": 0,
+    "nat": 0.3492063492063492,
+    "sig": 0.6666666666666666,
+    "all": 0.671957671957672,
+    "stories": 172,
+    "byKind": {
+     "governor.address": 23,
+     "office.introduced": 10,
+     "executive-action": 32,
+     "profile": 2,
+     "budget-line-changed": 36,
+     "campaign-gift": 59,
+     "candidate-announced": 7,
+     "primary-result": 3
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.14430260934150196,
+    "pSignal": 0.14430260934150196,
+    "pRest": 0.14430260934150196,
+    "pTown": 0.14430260934150196,
+    "pOutside": 0.14430260934150196,
+    "home": 0.7192950358686409,
+    "signal": 0.7147675364471673,
+    "rest": 0.4431175711587553,
+    "town": 0.7192950358686409,
+    "outside": 0.47388061297622064,
+    "stands": 5,
+    "position": -0.21201219999999998,
+    "doorSignAsks": 160,
+    "doors": 322
+   },
+   "person_b6569d8b4d5c3321": {
+    "namedHeard": 186,
+    "named": 189,
+    "countedReached": 2533,
+    "adCounted": 898,
+    "mailC": 0,
+    "met0": 1821,
+    "met": 450,
+    "opens": {
+     "opens": 450,
+     "knocks": 1270,
+     "own": 450,
+     "hours": 86.31152625891846,
+     "asked": 265
+    },
+    "acts": {
+     "door": 59,
+     "retold": 145,
+     "mail": 211,
+     "ad": 39,
+     "endorsement": 13,
+     "debate": 58
+    },
+    "work": 0.00033515501310907444,
+    "ads": 0.13949843260188088,
+    "mail": 0,
+    "nat": 0.291005291005291,
+    "sig": 0.6507936507936508,
+    "all": 0.671957671957672,
+    "stories": 64,
+    "byKind": {
+     "profile": 1,
+     "debate": 10,
+     "election-result": 16,
+     "primary-result": 3,
+     "town-hall": 34
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.13978683401598258,
+    "pSignal": 0.13978683401598258,
+    "pRest": 0.13978683401598258,
+    "pTown": 0.13978683401598258,
+    "pOutside": 0.13978683401598258,
+    "home": 0.7178136704179414,
+    "signal": 0.6996081007674859,
+    "rest": 0.3901134167097442,
+    "town": 0.7178136704179414,
+    "outside": 0.4255719672186196,
+    "stands": 7,
+    "position": 0.10703828571428572,
+    "doorSignAsks": 185,
+    "doors": 1270
+   },
+   "person_040de58af5959223": {
+    "namedHeard": 165,
+    "named": 189,
+    "countedReached": 1126,
+    "adCounted": 315,
+    "mailC": 0,
+    "met0": 976,
+    "met": 625,
+    "opens": {
+     "opens": 625,
+     "knocks": 1696,
+     "own": 164,
+     "hours": 97.74532327670107,
+     "asked": 431
+    },
+    "acts": {
+     "group-endorsement": 22,
+     "door": 23,
+     "retold": 180,
+     "endorsement": 32,
+     "volunteer-door": 70,
+     "mail": 79,
+     "ad": 22,
+     "debate": 58
+    },
+    "work": 0.0004654930737626034,
+    "ads": 0.0384012539184953,
+    "mail": 0,
+    "nat": 0.08994708994708994,
+    "sig": 0.5396825396825397,
+    "all": 0.582010582010582,
+    "stories": 36,
+    "byKind": {
+     "town-hall": 31,
+     "press.letter*": 1,
+     "primary-result": 3,
+     "profile": 1
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0.1746031746031746,
+    "pHome": 0.20666890978850516,
+    "pSignal": 0.038848871474535085,
+    "pRest": 0.038848871474535085,
+    "pTown": 0.20666890978850516,
+    "pOutside": 0.04411960055535019,
+    "home": 0.5982489991877686,
+    "signal": 0.5575653535358971,
+    "rest": 0.12530161848476218,
+    "town": 0.5982489991877686,
+    "outside": 0.1753048750268137,
+    "stands": 7,
+    "position": 0.2238504285714286,
+    "doorSignAsks": 194,
+    "doors": 1696
+   },
+   "person_f56466d7306f225f": {
+    "namedHeard": 183,
+    "named": 189,
+    "countedReached": 3195,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 3378,
+    "met": 3666,
+    "opens": {
+     "opens": 3666,
+     "knocks": 10345,
+     "own": 0,
+     "hours": 675,
+     "asked": 2749
+    },
+    "acts": {
+     "group-endorsement": 121,
+     "volunteer-door": 467,
+     "retold": 587,
+     "endorsement": 129,
+     "debate": 57
+    },
+    "work": 0.002730396173461926,
+    "ads": 0,
+    "mail": 0,
+    "nat": 0,
+    "sig": 0.6402116402116402,
+    "all": 0.671957671957672,
+    "stories": 96,
+    "byKind": {
+     "town-hall": 93,
+     "primary-result": 3
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.0027303961734619353,
+    "pSignal": 0.0027303961734619353,
+    "pRest": 0.0027303961734619353,
+    "pTown": 0.0027303961734619353,
+    "pOutside": 0.0027303961734619353,
+    "home": 0.6728533574748923,
+    "signal": 0.6411940049724625,
+    "rest": 0.0027303961734619353,
+    "town": 0.6728533574748923,
+    "outside": 0.07569342723771517,
+    "stands": 3,
+    "position": -0.45320133333333334,
+    "doorSignAsks": 916,
+    "doors": 10345
+   }
+  }
+ },
+ "word": {
+  "yes": 286,
+  "yesPeople": 286,
+  "kept": 286,
+  "turnedOut": 216.590762903763,
+  "unmet": 801,
+  "unmetVotes": 34.79537297937733
+ },
+ "mine": {
+  "namedFor": 28,
+  "namedOther": 1,
+  "namedHome": 8,
+  "counted": 286,
+  "countedVotes": 216.59076290376308,
+  "countedNot": 0,
+  "gone": 3,
+  "yes": 326
+ },
+ "pledgesAll": {
+  "person_e8363c48937fa138": 24,
+  "person_994018445900e698": 32,
+  "person_040de58af5959223": 114,
+  "person_f56466d7306f225f": 326
+ },
+ "doorRows": 692,
+ "doorSignAsks": 916,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 1253,
+   "named": {
+    "official:term:seat:US-ID:governor:2025-01-20": 21,
+    "person_040de58af5959223": 42,
+    "person_f56466d7306f225f": 35,
+    "person_b6569d8b4d5c3321": 1
+   },
+   "namedVoted": 99,
+   "namedN": 189,
+   "counted": {
+    "person_f56466d7306f225f": 240,
+    "person_040de58af5959223": 132,
+    "official:term:seat:US-ID:governor:2025-01-20": 180
+   },
+   "countedEligible": 1036,
+   "places": [
+    {
+     "id": "county:ID|Ada County",
+     "name": "Ada County",
+     "cast": 85284,
+     "votes": {
+      "person_040de58af5959223": 8122,
+      "official:term:seat:US-ID:governor:2025-01-20": 75048,
+      "person_f56466d7306f225f": 1116,
+      "person_b6569d8b4d5c3321": 998
+     }
+    },
+    {
+     "id": "county:ID|Adams County",
+     "name": "Adams County",
+     "cast": 807,
+     "votes": {
+      "person_040de58af5959223": 255,
+      "official:term:seat:US-ID:governor:2025-01-20": 515,
+      "person_f56466d7306f225f": 17,
+      "person_b6569d8b4d5c3321": 20
+     }
+    },
+    {
+     "id": "county:ID|Bannock County",
+     "name": "Bannock County",
+     "cast": 12308,
+     "votes": {
+      "person_040de58af5959223": 1716,
+      "official:term:seat:US-ID:governor:2025-01-20": 10263,
+      "person_f56466d7306f225f": 152,
+      "person_b6569d8b4d5c3321": 177
+     }
+    },
+    {
+     "id": "county:ID|Bear Lake County",
+     "name": "Bear Lake County",
+     "cast": 1006,
+     "votes": {
+      "person_040de58af5959223": 443,
+      "official:term:seat:US-ID:governor:2025-01-20": 490,
+      "person_f56466d7306f225f": 30,
+      "person_b6569d8b4d5c3321": 42
+     }
+    },
+    {
+     "id": "county:ID|Benewah County",
+     "name": "Benewah County",
+     "cast": 1550,
+     "votes": {
+      "person_040de58af5959223": 553,
+      "official:term:seat:US-ID:governor:2025-01-20": 917,
+      "person_f56466d7306f225f": 33,
+      "person_b6569d8b4d5c3321": 46
+     }
+    },
+    {
+     "id": "county:ID|Bingham County",
+     "name": "Bingham County",
+     "cast": 6185,
+     "votes": {
+      "person_040de58af5959223": 2169,
+      "official:term:seat:US-ID:governor:2025-01-20": 3697,
+      "person_f56466d7306f225f": 133,
+      "person_b6569d8b4d5c3321": 186
+     }
+    },
+    {
+     "id": "county:ID|Blaine County",
+     "name": "Blaine County",
+     "cast": 4464,
+     "votes": {
+      "official:term:seat:US-ID:governor:2025-01-20": 4288,
+      "person_b6569d8b4d5c3321": 150,
+      "person_f56466d7306f225f": 27
+     }
+    },
+    {
+     "id": "county:ID|Boise County",
+     "name": "Boise County",
+     "cast": 1479,
+     "votes": {
+      "person_040de58af5959223": 461,
+      "official:term:seat:US-ID:governor:2025-01-20": 950,
+      "person_f56466d7306f225f": 32,
+      "person_b6569d8b4d5c3321": 36
+     }
+    },
+    {
+     "id": "county:ID|Bonner County",
+     "name": "Bonner County",
+     "cast": 8988,
+     "votes": {
+      "person_040de58af5959223": 2349,
+      "official:term:seat:US-ID:governor:2025-01-20": 6201,
+      "person_f56466d7306f225f": 188,
+      "person_b6569d8b4d5c3321": 249
+     }
+    },
+    {
+     "id": "county:ID|Bonneville County",
+     "name": "Bonneville County",
+     "cast": 16896,
+     "votes": {
+      "person_040de58af5959223": 4413,
+      "official:term:seat:US-ID:governor:2025-01-20": 11661,
+      "person_f56466d7306f225f": 354,
+      "person_b6569d8b4d5c3321": 468
+     }
+    },
+    {
+     "id": "county:ID|Boundary County",
+     "name": "Boundary County",
+     "cast": 2140,
+     "votes": {
+      "person_040de58af5959223": 815,
+      "official:term:seat:US-ID:governor:2025-01-20": 1204,
+      "person_f56466d7306f225f": 43,
+      "person_b6569d8b4d5c3321": 78
+     }
+    },
+    {
+     "id": "county:ID|Butte County",
+     "name": "Butte County",
+     "cast": 449,
+     "votes": {
+      "person_040de58af5959223": 188,
+      "official:term:seat:US-ID:governor:2025-01-20": 234,
+      "person_f56466d7306f225f": 9,
+      "person_b6569d8b4d5c3321": 17
+     }
+    },
+    {
+     "id": "county:ID|Camas County",
+     "name": "Camas County",
+     "cast": 216,
+     "votes": {
+      "person_040de58af5959223": 68,
+      "official:term:seat:US-ID:governor:2025-01-20": 138,
+      "person_f56466d7306f225f": 5,
+      "person_b6569d8b4d5c3321": 5
+     }
+    },
+    {
+     "id": "county:ID|Canyon County",
+     "name": "Canyon County",
+     "cast": 30499,
+     "votes": {
+      "person_040de58af5959223": 7985,
+      "official:term:seat:US-ID:governor:2025-01-20": 21029,
+      "person_f56466d7306f225f": 639,
+      "person_b6569d8b4d5c3321": 846
+     }
+    },
+    {
+     "id": "county:ID|Caribou County",
+     "name": "Caribou County",
+     "cast": 1034,
+     "votes": {
+      "person_040de58af5959223": 426,
+      "official:term:seat:US-ID:governor:2025-01-20": 555,
+      "person_f56466d7306f225f": 22,
+      "person_b6569d8b4d5c3321": 32
+     }
+    },
+    {
+     "id": "county:ID|Cassia County",
+     "name": "Cassia County",
+     "cast": 2876,
+     "votes": {
+      "person_040de58af5959223": 1144,
+      "official:term:seat:US-ID:governor:2025-01-20": 1583,
+      "person_f56466d7306f225f": 59,
+      "person_b6569d8b4d5c3321": 90
+     }
+    },
+    {
+     "id": "county:ID|Clark County",
+     "name": "Clark County",
+     "cast": 102,
+     "votes": {
+      "person_040de58af5959223": 40,
+      "official:term:seat:US-ID:governor:2025-01-20": 56,
+      "person_f56466d7306f225f": 2,
+      "person_b6569d8b4d5c3321": 3
+     }
+    },
+    {
+     "id": "county:ID|Clearwater County",
+     "name": "Clearwater County",
+     "cast": 1333,
+     "votes": {
+      "person_040de58af5959223": 491,
+      "official:term:seat:US-ID:governor:2025-01-20": 769,
+      "person_f56466d7306f225f": 26,
+      "person_b6569d8b4d5c3321": 47
+     }
+    },
+    {
+     "id": "county:ID|Custer County",
+     "name": "Custer County",
+     "cast": 798,
+     "votes": {
+      "person_040de58af5959223": 245,
+      "official:term:seat:US-ID:governor:2025-01-20": 514,
+      "person_f56466d7306f225f": 17,
+      "person_b6569d8b4d5c3321": 22
+     }
+    },
+    {
+     "id": "county:ID|Elmore County",
+     "name": "Elmore County",
+     "cast": 3220,
+     "votes": {
+      "person_040de58af5959223": 859,
+      "official:term:seat:US-ID:governor:2025-01-20": 2203,
+      "person_f56466d7306f225f": 69,
+      "person_b6569d8b4d5c3321": 90
+     }
+    },
+    {
+     "id": "county:ID|Franklin County",
+     "name": "Franklin County",
+     "cast": 2159,
+     "votes": {
+      "person_040de58af5959223": 965,
+      "official:term:seat:US-ID:governor:2025-01-20": 1037,
+      "person_f56466d7306f225f": 61,
+      "person_b6569d8b4d5c3321": 96
+     }
+    },
+    {
+     "id": "county:ID|Fremont County",
+     "name": "Fremont County",
+     "cast": 2037,
+     "votes": {
+      "person_040de58af5959223": 812,
+      "official:term:seat:US-ID:governor:2025-01-20": 1119,
+      "person_f56466d7306f225f": 42,
+      "person_b6569d8b4d5c3321": 64
+     }
+    },
+    {
+     "id": "county:ID|Gem County",
+     "name": "Gem County",
+     "cast": 3210,
+     "votes": {
+      "person_040de58af5959223": 1223,
+      "official:term:seat:US-ID:governor:2025-01-20": 1804,
+      "person_f56466d7306f225f": 66,
+      "person_b6569d8b4d5c3321": 117
+     }
+    },
+    {
+     "id": "county:ID|Gooding County",
+     "name": "Gooding County",
+     "cast": 1780,
+     "votes": {
+      "person_040de58af5959223": 626,
+      "official:term:seat:US-ID:governor:2025-01-20": 1063,
+      "person_f56466d7306f225f": 38,
+      "person_b6569d8b4d5c3321": 54
+     }
+    },
+    {
+     "id": "county:ID|Idaho County",
+     "name": "Idaho County",
+     "cast": 2965,
+     "votes": {
+      "person_040de58af5959223": 1173,
+      "official:term:seat:US-ID:governor:2025-01-20": 1639,
+      "person_f56466d7306f225f": 60,
+      "person_b6569d8b4d5c3321": 93
+     }
+    },
+    {
+     "id": "county:ID|Jefferson County",
+     "name": "Jefferson County",
+     "cast": 4745,
+     "votes": {
+      "person_040de58af5959223": 1998,
+      "official:term:seat:US-ID:governor:2025-01-20": 2470,
+      "person_f56466d7306f225f": 100,
+      "person_b6569d8b4d5c3321": 178
+     }
+    },
+    {
+     "id": "county:ID|Jerome County",
+     "name": "Jerome County",
+     "cast": 2394,
+     "votes": {
+      "person_040de58af5959223": 743,
+      "official:term:seat:US-ID:governor:2025-01-20": 1540,
+      "person_f56466d7306f225f": 52,
+      "person_b6569d8b4d5c3321": 59
+     }
+    },
+    {
+     "id": "county:ID|Kootenai County",
+     "name": "Kootenai County",
+     "cast": 29087,
+     "votes": {
+      "person_040de58af5959223": 8692,
+      "official:term:seat:US-ID:governor:2025-01-20": 18936,
+      "person_f56466d7306f225f": 662,
+      "person_b6569d8b4d5c3321": 797
+     }
+    },
+    {
+     "id": "county:ID|Latah County",
+     "name": "Latah County",
+     "cast": 6507,
+     "votes": {
+      "person_040de58af5959223": 552,
+      "official:term:seat:US-ID:governor:2025-01-20": 5802,
+      "person_f56466d7306f225f": 115,
+      "person_b6569d8b4d5c3321": 39
+     }
+    },
+    {
+     "id": "county:ID|Lemhi County",
+     "name": "Lemhi County",
+     "cast": 1467,
+     "votes": {
+      "person_040de58af5959223": 465,
+      "official:term:seat:US-ID:governor:2025-01-20": 934,
+      "person_f56466d7306f225f": 32,
+      "person_b6569d8b4d5c3321": 36
+     }
+    },
+    {
+     "id": "county:ID|Lewis County",
+     "name": "Lewis County",
+     "cast": 558,
+     "votes": {
+      "person_040de58af5959223": 212,
+      "official:term:seat:US-ID:governor:2025-01-20": 314,
+      "person_f56466d7306f225f": 11,
+      "person_b6569d8b4d5c3321": 20
+     }
+    },
+    {
+     "id": "county:ID|Lincoln County",
+     "name": "Lincoln County",
+     "cast": 573,
+     "votes": {
+      "person_040de58af5959223": 190,
+      "official:term:seat:US-ID:governor:2025-01-20": 357,
+      "person_f56466d7306f225f": 13,
+      "person_b6569d8b4d5c3321": 13
+     }
+    },
+    {
+     "id": "county:ID|Madison County",
+     "name": "Madison County",
+     "cast": 5148,
+     "votes": {
+      "person_040de58af5959223": 1959,
+      "official:term:seat:US-ID:governor:2025-01-20": 2898,
+      "person_f56466d7306f225f": 104,
+      "person_b6569d8b4d5c3321": 187
+     }
+    },
+    {
+     "id": "county:ID|Minidoka County",
+     "name": "Minidoka County",
+     "cast": 2397,
+     "votes": {
+      "person_040de58af5959223": 889,
+      "official:term:seat:US-ID:governor:2025-01-20": 1381,
+      "person_f56466d7306f225f": 42,
+      "person_b6569d8b4d5c3321": 85
+     }
+    },
+    {
+     "id": "county:ID|Nez Perce County",
+     "name": "Nez Perce County",
+     "cast": 5837,
+     "votes": {
+      "person_040de58af5959223": 1338,
+      "official:term:seat:US-ID:governor:2025-01-20": 4194,
+      "person_f56466d7306f225f": 150,
+      "person_b6569d8b4d5c3321": 156
+     }
+    },
+    {
+     "id": "county:ID|Oneida County",
+     "name": "Oneida County",
+     "cast": 733,
+     "votes": {
+      "person_040de58af5959223": 323,
+      "official:term:seat:US-ID:governor:2025-01-20": 360,
+      "person_f56466d7306f225f": 22,
+      "person_b6569d8b4d5c3321": 28
+     }
+    },
+    {
+     "id": "county:ID|Owyhee County",
+     "name": "Owyhee County",
+     "cast": 1498,
+     "votes": {
+      "person_040de58af5959223": 588,
+      "official:term:seat:US-ID:governor:2025-01-20": 831,
+      "person_f56466d7306f225f": 30,
+      "person_b6569d8b4d5c3321": 49
+     }
+    },
+    {
+     "id": "county:ID|Payette County",
+     "name": "Payette County",
+     "cast": 3552,
+     "votes": {
+      "person_040de58af5959223": 1308,
+      "official:term:seat:US-ID:governor:2025-01-20": 2050,
+      "person_f56466d7306f225f": 68,
+      "person_b6569d8b4d5c3321": 126
+     }
+    },
+    {
+     "id": "county:ID|Power County",
+     "name": "Power County",
+     "cast": 909,
+     "votes": {
+      "person_040de58af5959223": 237,
+      "official:term:seat:US-ID:governor:2025-01-20": 627,
+      "person_f56466d7306f225f": 19,
+      "person_b6569d8b4d5c3321": 25
+     }
+    },
+    {
+     "id": "county:ID|Shoshone County",
+     "name": "Shoshone County",
+     "cast": 1847,
+     "votes": {
+      "person_040de58af5959223": 520,
+      "official:term:seat:US-ID:governor:2025-01-20": 1245,
+      "person_f56466d7306f225f": 31,
+      "person_b6569d8b4d5c3321": 51
+     }
+    },
+    {
+     "id": "county:ID|Teton County",
+     "name": "Teton County",
+     "cast": 2194,
+     "votes": {
+      "person_040de58af5959223": 72,
+      "official:term:seat:US-ID:governor:2025-01-20": 2028,
+      "person_f56466d7306f225f": 43,
+      "person_b6569d8b4d5c3321": 52
+     }
+    },
+    {
+     "id": "county:ID|Twin Falls County",
+     "name": "Twin Falls County",
+     "cast": 11253,
+     "votes": {
+      "person_040de58af5959223": 3080,
+      "official:term:seat:US-ID:governor:2025-01-20": 7600,
+      "person_f56466d7306f225f": 261,
+      "person_b6569d8b4d5c3321": 312
+     }
+    },
+    {
+     "id": "county:ID|Valley County",
+     "name": "Valley County",
+     "cast": 2283,
+     "votes": {
+      "person_040de58af5959223": 277,
+      "official:term:seat:US-ID:governor:2025-01-20": 1953,
+      "person_f56466d7306f225f": 31,
+      "person_b6569d8b4d5c3321": 22
+     }
+    },
+    {
+     "id": "county:ID|Washington County",
+     "name": "Washington County",
+     "cast": 1676,
+     "votes": {
+      "person_040de58af5959223": 599,
+      "official:term:seat:US-ID:governor:2025-01-20": 992,
+      "person_f56466d7306f225f": 36,
+      "person_b6569d8b4d5c3321": 50
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-ID:governor:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.1651534431520369,
+     "localStanding": -0.026518125882969746,
+     "recognition": 1,
+     "platform": 5,
+     "incumbentLeanCenter": 0.35040585966961113,
+     "scandal": 0,
+     "endorsed": []
+    },
+    {
+     "id": "person_b6569d8b4d5c3321",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.9984326018808778,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": []
+    },
+    {
+     "id": "person_040de58af5959223",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.9827586206896551,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+       "position": -1,
+       "warmth": 0.002792304281269448
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.053623704435370935
+      }
+     ]
+    },
+    {
+     "id": "person_f56466d7306f225f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.9960815047021944,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.010654596708749813
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013429040174859838
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0002808732737429502
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sample": 1253,
+   "named": {
+    "official:term:seat:US-ID:governor:2025-01-20": 21,
+    "person_040de58af5959223": 42,
+    "person_f56466d7306f225f": 35,
+    "person_b6569d8b4d5c3321": 1
+   },
+   "namedVoted": 99,
+   "namedN": 189,
+   "counted": {
+    "person_b6569d8b4d5c3321": 67,
+    "person_040de58af5959223": 94,
+    "person_f56466d7306f225f": 267,
+    "official:term:seat:US-ID:governor:2025-01-20": 123
+   },
+   "countedEligible": 1036,
+   "places": [
+    {
+     "id": "county:ID|Ada County",
+     "name": "Ada County",
+     "cast": 80738,
+     "votes": {
+      "person_b6569d8b4d5c3321": 22363,
+      "official:term:seat:US-ID:governor:2025-01-20": 52520,
+      "person_f56466d7306f225f": 5855
+     }
+    },
+    {
+     "id": "county:ID|Adams County",
+     "name": "Adams County",
+     "cast": 764,
+     "votes": {
+      "person_040de58af5959223": 55,
+      "person_b6569d8b4d5c3321": 301,
+      "official:term:seat:US-ID:governor:2025-01-20": 322,
+      "person_f56466d7306f225f": 86
+     }
+    },
+    {
+     "id": "county:ID|Bannock County",
+     "name": "Bannock County",
+     "cast": 11800,
+     "votes": {
+      "person_b6569d8b4d5c3321": 4309,
+      "official:term:seat:US-ID:governor:2025-01-20": 6550,
+      "person_f56466d7306f225f": 942
+     }
+    },
+    {
+     "id": "county:ID|Bear Lake County",
+     "name": "Bear Lake County",
+     "cast": 937,
+     "votes": {
+      "person_040de58af5959223": 201,
+      "person_b6569d8b4d5c3321": 361,
+      "official:term:seat:US-ID:governor:2025-01-20": 271,
+      "person_f56466d7306f225f": 103
+     }
+    },
+    {
+     "id": "county:ID|Benewah County",
+     "name": "Benewah County",
+     "cast": 1455,
+     "votes": {
+      "person_040de58af5959223": 170,
+      "person_b6569d8b4d5c3321": 573,
+      "official:term:seat:US-ID:governor:2025-01-20": 541,
+      "person_f56466d7306f225f": 172
+     }
+    },
+    {
+     "id": "county:ID|Bingham County",
+     "name": "Bingham County",
+     "cast": 5811,
+     "votes": {
+      "person_040de58af5959223": 657,
+      "person_b6569d8b4d5c3321": 2253,
+      "official:term:seat:US-ID:governor:2025-01-20": 2216,
+      "person_f56466d7306f225f": 686
+     }
+    },
+    {
+     "id": "county:ID|Blaine County",
+     "name": "Blaine County",
+     "cast": 4155,
+     "votes": {
+      "person_b6569d8b4d5c3321": 390,
+      "official:term:seat:US-ID:governor:2025-01-20": 3590,
+      "person_f56466d7306f225f": 175
+     }
+    },
+    {
+     "id": "county:ID|Boise County",
+     "name": "Boise County",
+     "cast": 1401,
+     "votes": {
+      "person_040de58af5959223": 100,
+      "person_b6569d8b4d5c3321": 552,
+      "official:term:seat:US-ID:governor:2025-01-20": 591,
+      "person_f56466d7306f225f": 158
+     }
+    },
+    {
+     "id": "county:ID|Bonner County",
+     "name": "Bonner County",
+     "cast": 8583,
+     "votes": {
+      "person_040de58af5959223": 333,
+      "person_b6569d8b4d5c3321": 3454,
+      "official:term:seat:US-ID:governor:2025-01-20": 4054,
+      "person_f56466d7306f225f": 742
+     }
+    },
+    {
+     "id": "county:ID|Bonneville County",
+     "name": "Bonneville County",
+     "cast": 16135,
+     "votes": {
+      "person_040de58af5959223": 626,
+      "person_b6569d8b4d5c3321": 6485,
+      "official:term:seat:US-ID:governor:2025-01-20": 7623,
+      "person_f56466d7306f225f": 1401
+     }
+    },
+    {
+     "id": "county:ID|Boundary County",
+     "name": "Boundary County",
+     "cast": 2003,
+     "votes": {
+      "person_040de58af5959223": 279,
+      "person_b6569d8b4d5c3321": 821,
+      "official:term:seat:US-ID:governor:2025-01-20": 677,
+      "person_f56466d7306f225f": 226
+     }
+    },
+    {
+     "id": "county:ID|Butte County",
+     "name": "Butte County",
+     "cast": 418,
+     "votes": {
+      "person_040de58af5959223": 80,
+      "person_b6569d8b4d5c3321": 163,
+      "official:term:seat:US-ID:governor:2025-01-20": 127,
+      "person_f56466d7306f225f": 48
+     }
+    },
+    {
+     "id": "county:ID|Camas County",
+     "name": "Camas County",
+     "cast": 205,
+     "votes": {
+      "person_040de58af5959223": 15,
+      "person_b6569d8b4d5c3321": 81,
+      "official:term:seat:US-ID:governor:2025-01-20": 84,
+      "person_f56466d7306f225f": 25
+     }
+    },
+    {
+     "id": "county:ID|Canyon County",
+     "name": "Canyon County",
+     "cast": 29115,
+     "votes": {
+      "person_040de58af5959223": 1220,
+      "person_b6569d8b4d5c3321": 11635,
+      "official:term:seat:US-ID:governor:2025-01-20": 13498,
+      "person_f56466d7306f225f": 2762
+     }
+    },
+    {
+     "id": "county:ID|Caribou County",
+     "name": "Caribou County",
+     "cast": 965,
+     "votes": {
+      "person_040de58af5959223": 178,
+      "person_b6569d8b4d5c3321": 375,
+      "official:term:seat:US-ID:governor:2025-01-20": 295,
+      "person_f56466d7306f225f": 116
+     }
+    },
+    {
+     "id": "county:ID|Cassia County",
+     "name": "Cassia County",
+     "cast": 2685,
+     "votes": {
+      "person_040de58af5959223": 442,
+      "person_b6569d8b4d5c3321": 1065,
+      "official:term:seat:US-ID:governor:2025-01-20": 859,
+      "person_f56466d7306f225f": 319
+     }
+    },
+    {
+     "id": "county:ID|Clark County",
+     "name": "Clark County",
+     "cast": 95,
+     "votes": {
+      "person_040de58af5959223": 15,
+      "person_b6569d8b4d5c3321": 38,
+      "official:term:seat:US-ID:governor:2025-01-20": 31,
+      "person_f56466d7306f225f": 11
+     }
+    },
+    {
+     "id": "county:ID|Clearwater County",
+     "name": "Clearwater County",
+     "cast": 1250,
+     "votes": {
+      "person_040de58af5959223": 148,
+      "person_b6569d8b4d5c3321": 504,
+      "official:term:seat:US-ID:governor:2025-01-20": 449,
+      "person_f56466d7306f225f": 149
+     }
+    },
+    {
+     "id": "county:ID|Custer County",
+     "name": "Custer County",
+     "cast": 756,
+     "votes": {
+      "person_040de58af5959223": 47,
+      "person_b6569d8b4d5c3321": 302,
+      "official:term:seat:US-ID:governor:2025-01-20": 320,
+      "person_f56466d7306f225f": 87
+     }
+    },
+    {
+     "id": "county:ID|Elmore County",
+     "name": "Elmore County",
+     "cast": 3069,
+     "votes": {
+      "person_040de58af5959223": 135,
+      "person_b6569d8b4d5c3321": 1225,
+      "official:term:seat:US-ID:governor:2025-01-20": 1417,
+      "person_f56466d7306f225f": 292
+     }
+    },
+    {
+     "id": "county:ID|Franklin County",
+     "name": "Franklin County",
+     "cast": 2009,
+     "votes": {
+      "person_040de58af5959223": 452,
+      "person_b6569d8b4d5c3321": 771,
+      "official:term:seat:US-ID:governor:2025-01-20": 577,
+      "person_f56466d7306f225f": 209
+     }
+    },
+    {
+     "id": "county:ID|Fremont County",
+     "name": "Fremont County",
+     "cast": 1901,
+     "votes": {
+      "person_040de58af5959223": 314,
+      "person_b6569d8b4d5c3321": 754,
+      "official:term:seat:US-ID:governor:2025-01-20": 607,
+      "person_f56466d7306f225f": 226
+     }
+    },
+    {
+     "id": "county:ID|Gem County",
+     "name": "Gem County",
+     "cast": 3003,
+     "votes": {
+      "person_040de58af5959223": 420,
+      "person_b6569d8b4d5c3321": 1231,
+      "official:term:seat:US-ID:governor:2025-01-20": 1014,
+      "person_f56466d7306f225f": 338
+     }
+    },
+    {
+     "id": "county:ID|Gooding County",
+     "name": "Gooding County",
+     "cast": 1672,
+     "votes": {
+      "person_040de58af5959223": 190,
+      "person_b6569d8b4d5c3321": 654,
+      "official:term:seat:US-ID:governor:2025-01-20": 631,
+      "person_f56466d7306f225f": 197
+     }
+    },
+    {
+     "id": "county:ID|Idaho County",
+     "name": "Idaho County",
+     "cast": 2770,
+     "votes": {
+      "person_040de58af5959223": 440,
+      "person_b6569d8b4d5c3321": 1109,
+      "official:term:seat:US-ID:governor:2025-01-20": 893,
+      "person_f56466d7306f225f": 328
+     }
+    },
+    {
+     "id": "county:ID|Jefferson County",
+     "name": "Jefferson County",
+     "cast": 4427,
+     "votes": {
+      "person_040de58af5959223": 875,
+      "person_b6569d8b4d5c3321": 1745,
+      "official:term:seat:US-ID:governor:2025-01-20": 1317,
+      "person_f56466d7306f225f": 490
+     }
+    },
+    {
+     "id": "county:ID|Jerome County",
+     "name": "Jerome County",
+     "cast": 2268,
+     "votes": {
+      "person_040de58af5959223": 162,
+      "person_b6569d8b4d5c3321": 893,
+      "official:term:seat:US-ID:governor:2025-01-20": 957,
+      "person_f56466d7306f225f": 256
+     }
+    },
+    {
+     "id": "county:ID|Kootenai County",
+     "name": "Kootenai County",
+     "cast": 27619,
+     "votes": {
+      "person_040de58af5959223": 1644,
+      "person_b6569d8b4d5c3321": 10953,
+      "official:term:seat:US-ID:governor:2025-01-20": 11899,
+      "person_f56466d7306f225f": 3123
+     }
+    },
+    {
+     "id": "county:ID|Latah County",
+     "name": "Latah County",
+     "cast": 6149,
+     "votes": {
+      "person_b6569d8b4d5c3321": 1619,
+      "official:term:seat:US-ID:governor:2025-01-20": 4113,
+      "person_f56466d7306f225f": 417
+     }
+    },
+    {
+     "id": "county:ID|Lemhi County",
+     "name": "Lemhi County",
+     "cast": 1388,
+     "votes": {
+      "person_040de58af5959223": 101,
+      "person_b6569d8b4d5c3321": 551,
+      "official:term:seat:US-ID:governor:2025-01-20": 569,
+      "person_f56466d7306f225f": 167
+     }
+    },
+    {
+     "id": "county:ID|Lewis County",
+     "name": "Lewis County",
+     "cast": 522,
+     "votes": {
+      "person_040de58af5959223": 72,
+      "person_b6569d8b4d5c3321": 207,
+      "official:term:seat:US-ID:governor:2025-01-20": 180,
+      "person_f56466d7306f225f": 62
+     }
+    },
+    {
+     "id": "county:ID|Lincoln County",
+     "name": "Lincoln County",
+     "cast": 541,
+     "votes": {
+      "person_040de58af5959223": 44,
+      "person_b6569d8b4d5c3321": 217,
+      "official:term:seat:US-ID:governor:2025-01-20": 219,
+      "person_f56466d7306f225f": 61
+     }
+    },
+    {
+     "id": "county:ID|Madison County",
+     "name": "Madison County",
+     "cast": 4818,
+     "votes": {
+      "person_040de58af5959223": 671,
+      "person_b6569d8b4d5c3321": 1974,
+      "official:term:seat:US-ID:governor:2025-01-20": 1629,
+      "person_f56466d7306f225f": 543
+     }
+    },
+    {
+     "id": "county:ID|Minidoka County",
+     "name": "Minidoka County",
+     "cast": 2247,
+     "votes": {
+      "person_040de58af5959223": 269,
+      "person_b6569d8b4d5c3321": 905,
+      "official:term:seat:US-ID:governor:2025-01-20": 805,
+      "person_f56466d7306f225f": 268
+     }
+    },
+    {
+     "id": "county:ID|Nez Perce County",
+     "name": "Nez Perce County",
+     "cast": 5385,
+     "votes": {
+      "person_040de58af5959223": 192,
+      "person_b6569d8b4d5c3321": 2015,
+      "official:term:seat:US-ID:governor:2025-01-20": 1931,
+      "person_f56466d7306f225f": 1246
+     }
+    },
+    {
+     "id": "county:ID|Oneida County",
+     "name": "Oneida County",
+     "cast": 683,
+     "votes": {
+      "person_040de58af5959223": 147,
+      "person_b6569d8b4d5c3321": 263,
+      "official:term:seat:US-ID:governor:2025-01-20": 198,
+      "person_f56466d7306f225f": 75
+     }
+    },
+    {
+     "id": "county:ID|Owyhee County",
+     "name": "Owyhee County",
+     "cast": 1400,
+     "votes": {
+      "person_040de58af5959223": 214,
+      "person_b6569d8b4d5c3321": 567,
+      "official:term:seat:US-ID:governor:2025-01-20": 453,
+      "person_f56466d7306f225f": 167
+     }
+    },
+    {
+     "id": "county:ID|Payette County",
+     "name": "Payette County",
+     "cast": 3332,
+     "votes": {
+      "person_040de58af5959223": 395,
+      "person_b6569d8b4d5c3321": 1344,
+      "official:term:seat:US-ID:governor:2025-01-20": 1196,
+      "person_f56466d7306f225f": 397
+     }
+    },
+    {
+     "id": "county:ID|Power County",
+     "name": "Power County",
+     "cast": 868,
+     "votes": {
+      "person_040de58af5959223": 34,
+      "person_b6569d8b4d5c3321": 349,
+      "official:term:seat:US-ID:governor:2025-01-20": 410,
+      "person_f56466d7306f225f": 75
+     }
+    },
+    {
+     "id": "county:ID|Shoshone County",
+     "name": "Shoshone County",
+     "cast": 1758,
+     "votes": {
+      "person_040de58af5959223": 80,
+      "person_b6569d8b4d5c3321": 704,
+      "official:term:seat:US-ID:governor:2025-01-20": 793,
+      "person_f56466d7306f225f": 180
+     }
+    },
+    {
+     "id": "county:ID|Teton County",
+     "name": "Teton County",
+     "cast": 2054,
+     "votes": {
+      "person_b6569d8b4d5c3321": 348,
+      "official:term:seat:US-ID:governor:2025-01-20": 1577,
+      "person_f56466d7306f225f": 129
+     }
+    },
+    {
+     "id": "county:ID|Twin Falls County",
+     "name": "Twin Falls County",
+     "cast": 10718,
+     "votes": {
+      "person_040de58af5959223": 483,
+      "person_b6569d8b4d5c3321": 4291,
+      "official:term:seat:US-ID:governor:2025-01-20": 4854,
+      "person_f56466d7306f225f": 1089
+     }
+    },
+    {
+     "id": "county:ID|Valley County",
+     "name": "Valley County",
+     "cast": 2178,
+     "votes": {
+      "person_b6569d8b4d5c3321": 718,
+      "official:term:seat:US-ID:governor:2025-01-20": 1301,
+      "person_f56466d7306f225f": 159
+     }
+    },
+    {
+     "id": "county:ID|Washington County",
+     "name": "Washington County",
+     "cast": 1574,
+     "votes": {
+      "person_040de58af5959223": 184,
+      "person_b6569d8b4d5c3321": 619,
+      "official:term:seat:US-ID:governor:2025-01-20": 585,
+      "person_f56466d7306f225f": 186
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-ID:governor:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.1651534431520369,
+     "localStanding": -0.026518125882969746,
+     "recognition": 0.7192950358686409,
+     "platform": 5,
+     "incumbentLeanCenter": 0.35040585966961113,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.7192950358686409
+    },
+    {
+     "id": "person_b6569d8b4d5c3321",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.7178136704179414,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.7178136704179414,
+     "position": 0.10703828571428572,
+     "pull": 0.7178136704179414
+    },
+    {
+     "id": "person_040de58af5959223",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.5982489991877686,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+       "position": -1,
+       "warmth": 0.002792304281269448
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.053623704435370935
+      }
+     ],
+     "kp": 0.5982489991877686
+    },
+    {
+     "id": "person_f56466d7306f225f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6728533574748923,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.010654596708749813
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013429040174859838
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0002808732737429502
+      }
+     ],
+     "kp": 0.6728533574748923,
+     "position": -0.45320133333333334,
+     "pull": 0.6728533574748923
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sample": 1253,
+   "named": {
+    "official:term:seat:US-ID:governor:2025-01-20": 21,
+    "person_040de58af5959223": 42,
+    "person_f56466d7306f225f": 35,
+    "person_b6569d8b4d5c3321": 1
+   },
+   "namedVoted": 99,
+   "namedN": 189,
+   "counted": {
+    "person_b6569d8b4d5c3321": 68,
+    "person_f56466d7306f225f": 312,
+    "person_040de58af5959223": 90,
+    "official:term:seat:US-ID:governor:2025-01-20": 81
+   },
+   "countedEligible": 1036,
+   "places": [
+    {
+     "id": "county:ID|Ada County",
+     "name": "Ada County",
+     "cast": 80738,
+     "votes": {
+      "person_b6569d8b4d5c3321": 13196,
+      "person_040de58af5959223": 5314,
+      "person_f56466d7306f225f": 2834,
+      "official:term:seat:US-ID:governor:2025-01-20": 59394
+     }
+    },
+    {
+     "id": "county:ID|Adams County",
+     "name": "Adams County",
+     "cast": 764,
+     "votes": {
+      "person_040de58af5959223": 141,
+      "person_b6569d8b4d5c3321": 194,
+      "official:term:seat:US-ID:governor:2025-01-20": 406,
+      "person_f56466d7306f225f": 24
+     }
+    },
+    {
+     "id": "county:ID|Bannock County",
+     "name": "Bannock County",
+     "cast": 11800,
+     "votes": {
+      "person_b6569d8b4d5c3321": 2236,
+      "person_040de58af5959223": 1118,
+      "person_f56466d7306f225f": 404,
+      "official:term:seat:US-ID:governor:2025-01-20": 8043
+     }
+    },
+    {
+     "id": "county:ID|Bear Lake County",
+     "name": "Bear Lake County",
+     "cast": 937,
+     "votes": {
+      "person_040de58af5959223": 271,
+      "person_b6569d8b4d5c3321": 255,
+      "person_f56466d7306f225f": 25,
+      "official:term:seat:US-ID:governor:2025-01-20": 385
+     }
+    },
+    {
+     "id": "county:ID|Benewah County",
+     "name": "Benewah County",
+     "cast": 1455,
+     "votes": {
+      "person_040de58af5959223": 306,
+      "person_b6569d8b4d5c3321": 379,
+      "official:term:seat:US-ID:governor:2025-01-20": 726,
+      "person_f56466d7306f225f": 44
+     }
+    },
+    {
+     "id": "county:ID|Bingham County",
+     "name": "Bingham County",
+     "cast": 5811,
+     "votes": {
+      "person_040de58af5959223": 1187,
+      "person_b6569d8b4d5c3321": 1512,
+      "official:term:seat:US-ID:governor:2025-01-20": 2935,
+      "person_f56466d7306f225f": 178
+     }
+    },
+    {
+     "id": "county:ID|Blaine County",
+     "name": "Blaine County",
+     "cast": 4155,
+     "votes": {
+      "person_b6569d8b4d5c3321": 325,
+      "person_f56466d7306f225f": 139,
+      "official:term:seat:US-ID:governor:2025-01-20": 3630,
+      "person_040de58af5959223": 61
+     }
+    },
+    {
+     "id": "county:ID|Boise County",
+     "name": "Boise County",
+     "cast": 1401,
+     "votes": {
+      "person_040de58af5959223": 254,
+      "person_b6569d8b4d5c3321": 356,
+      "official:term:seat:US-ID:governor:2025-01-20": 747,
+      "person_f56466d7306f225f": 44
+     }
+    },
+    {
+     "id": "county:ID|Bonner County",
+     "name": "Bonner County",
+     "cast": 8583,
+     "votes": {
+      "person_040de58af5959223": 1282,
+      "person_b6569d8b4d5c3321": 2021,
+      "official:term:seat:US-ID:governor:2025-01-20": 5003,
+      "person_f56466d7306f225f": 276
+     }
+    },
+    {
+     "id": "county:ID|Bonneville County",
+     "name": "Bonneville County",
+     "cast": 16135,
+     "votes": {
+      "person_040de58af5959223": 2407,
+      "person_b6569d8b4d5c3321": 3803,
+      "official:term:seat:US-ID:governor:2025-01-20": 9406,
+      "person_f56466d7306f225f": 520
+     }
+    },
+    {
+     "id": "county:ID|Boundary County",
+     "name": "Boundary County",
+     "cast": 2003,
+     "votes": {
+      "person_040de58af5959223": 460,
+      "person_b6569d8b4d5c3321": 536,
+      "official:term:seat:US-ID:governor:2025-01-20": 947,
+      "person_f56466d7306f225f": 60
+     }
+    },
+    {
+     "id": "county:ID|Butte County",
+     "name": "Butte County",
+     "cast": 418,
+     "votes": {
+      "person_040de58af5959223": 112,
+      "person_b6569d8b4d5c3321": 112,
+      "official:term:seat:US-ID:governor:2025-01-20": 183,
+      "person_f56466d7306f225f": 12
+     }
+    },
+    {
+     "id": "county:ID|Camas County",
+     "name": "Camas County",
+     "cast": 205,
+     "votes": {
+      "person_040de58af5959223": 38,
+      "person_b6569d8b4d5c3321": 52,
+      "official:term:seat:US-ID:governor:2025-01-20": 108,
+      "person_f56466d7306f225f": 6
+     }
+    },
+    {
+     "id": "county:ID|Canyon County",
+     "name": "Canyon County",
+     "cast": 29115,
+     "votes": {
+      "person_040de58af5959223": 4354,
+      "person_b6569d8b4d5c3321": 6858,
+      "official:term:seat:US-ID:governor:2025-01-20": 16970,
+      "person_f56466d7306f225f": 932
+     }
+    },
+    {
+     "id": "county:ID|Caribou County",
+     "name": "Caribou County",
+     "cast": 965,
+     "votes": {
+      "person_040de58af5959223": 249,
+      "person_b6569d8b4d5c3321": 261,
+      "official:term:seat:US-ID:governor:2025-01-20": 428,
+      "person_f56466d7306f225f": 27
+     }
+    },
+    {
+     "id": "county:ID|Cassia County",
+     "name": "Cassia County",
+     "cast": 2685,
+     "votes": {
+      "person_040de58af5959223": 654,
+      "person_b6569d8b4d5c3321": 724,
+      "official:term:seat:US-ID:governor:2025-01-20": 1229,
+      "person_f56466d7306f225f": 78
+     }
+    },
+    {
+     "id": "county:ID|Clark County",
+     "name": "Clark County",
+     "cast": 95,
+     "votes": {
+      "person_040de58af5959223": 23,
+      "person_b6569d8b4d5c3321": 26,
+      "official:term:seat:US-ID:governor:2025-01-20": 44,
+      "person_f56466d7306f225f": 3
+     }
+    },
+    {
+     "id": "county:ID|Clearwater County",
+     "name": "Clearwater County",
+     "cast": 1250,
+     "votes": {
+      "person_040de58af5959223": 268,
+      "person_b6569d8b4d5c3321": 328,
+      "official:term:seat:US-ID:governor:2025-01-20": 616,
+      "person_f56466d7306f225f": 38
+     }
+    },
+    {
+     "id": "county:ID|Custer County",
+     "name": "Custer County",
+     "cast": 756,
+     "votes": {
+      "person_040de58af5959223": 136,
+      "person_b6569d8b4d5c3321": 190,
+      "official:term:seat:US-ID:governor:2025-01-20": 407,
+      "person_f56466d7306f225f": 24
+     }
+    },
+    {
+     "id": "county:ID|Elmore County",
+     "name": "Elmore County",
+     "cast": 3069,
+     "votes": {
+      "person_040de58af5959223": 480,
+      "person_b6569d8b4d5c3321": 733,
+      "official:term:seat:US-ID:governor:2025-01-20": 1759,
+      "person_f56466d7306f225f": 98
+     }
+    },
+    {
+     "id": "county:ID|Franklin County",
+     "name": "Franklin County",
+     "cast": 2009,
+     "votes": {
+      "person_040de58af5959223": 591,
+      "person_b6569d8b4d5c3321": 555,
+      "person_f56466d7306f225f": 54,
+      "official:term:seat:US-ID:governor:2025-01-20": 809
+     }
+    },
+    {
+     "id": "county:ID|Fremont County",
+     "name": "Fremont County",
+     "cast": 1901,
+     "votes": {
+      "person_040de58af5959223": 468,
+      "person_b6569d8b4d5c3321": 519,
+      "official:term:seat:US-ID:governor:2025-01-20": 859,
+      "person_f56466d7306f225f": 55
+     }
+    },
+    {
+     "id": "county:ID|Gem County",
+     "name": "Gem County",
+     "cast": 3003,
+     "votes": {
+      "person_040de58af5959223": 690,
+      "person_b6569d8b4d5c3321": 803,
+      "official:term:seat:US-ID:governor:2025-01-20": 1420,
+      "person_f56466d7306f225f": 90
+     }
+    },
+    {
+     "id": "county:ID|Gooding County",
+     "name": "Gooding County",
+     "cast": 1672,
+     "votes": {
+      "person_040de58af5959223": 345,
+      "person_b6569d8b4d5c3321": 435,
+      "official:term:seat:US-ID:governor:2025-01-20": 841,
+      "person_f56466d7306f225f": 51
+     }
+    },
+    {
+     "id": "county:ID|Idaho County",
+     "name": "Idaho County",
+     "cast": 2770,
+     "votes": {
+      "person_040de58af5959223": 660,
+      "person_b6569d8b4d5c3321": 751,
+      "official:term:seat:US-ID:governor:2025-01-20": 1277,
+      "person_f56466d7306f225f": 82
+     }
+    },
+    {
+     "id": "county:ID|Jefferson County",
+     "name": "Jefferson County",
+     "cast": 4427,
+     "votes": {
+      "person_040de58af5959223": 1194,
+      "person_b6569d8b4d5c3321": 1188,
+      "official:term:seat:US-ID:governor:2025-01-20": 1921,
+      "person_f56466d7306f225f": 124
+     }
+    },
+    {
+     "id": "county:ID|Jerome County",
+     "name": "Jerome County",
+     "cast": 2268,
+     "votes": {
+      "person_040de58af5959223": 411,
+      "person_b6569d8b4d5c3321": 572,
+      "official:term:seat:US-ID:governor:2025-01-20": 1215,
+      "person_f56466d7306f225f": 70
+     }
+    },
+    {
+     "id": "county:ID|Kootenai County",
+     "name": "Kootenai County",
+     "cast": 27619,
+     "votes": {
+      "person_040de58af5959223": 4863,
+      "person_b6569d8b4d5c3321": 6877,
+      "official:term:seat:US-ID:governor:2025-01-20": 15020,
+      "person_f56466d7306f225f": 860
+     }
+    },
+    {
+     "id": "county:ID|Latah County",
+     "name": "Latah County",
+     "cast": 6149,
+     "votes": {
+      "person_b6569d8b4d5c3321": 933,
+      "person_040de58af5959223": 384,
+      "person_f56466d7306f225f": 216,
+      "official:term:seat:US-ID:governor:2025-01-20": 4616
+     }
+    },
+    {
+     "id": "county:ID|Lemhi County",
+     "name": "Lemhi County",
+     "cast": 1388,
+     "votes": {
+      "person_040de58af5959223": 257,
+      "person_b6569d8b4d5c3321": 354,
+      "official:term:seat:US-ID:governor:2025-01-20": 735,
+      "person_f56466d7306f225f": 43
+     }
+    },
+    {
+     "id": "county:ID|Lewis County",
+     "name": "Lewis County",
+     "cast": 522,
+     "votes": {
+      "person_040de58af5959223": 119,
+      "person_b6569d8b4d5c3321": 139,
+      "official:term:seat:US-ID:governor:2025-01-20": 248,
+      "person_f56466d7306f225f": 16
+     }
+    },
+    {
+     "id": "county:ID|Lincoln County",
+     "name": "Lincoln County",
+     "cast": 541,
+     "votes": {
+      "person_040de58af5959223": 104,
+      "person_b6569d8b4d5c3321": 139,
+      "official:term:seat:US-ID:governor:2025-01-20": 281,
+      "person_f56466d7306f225f": 17
+     }
+    },
+    {
+     "id": "county:ID|Madison County",
+     "name": "Madison County",
+     "cast": 4818,
+     "votes": {
+      "person_040de58af5959223": 1106,
+      "person_b6569d8b4d5c3321": 1288,
+      "official:term:seat:US-ID:governor:2025-01-20": 2280,
+      "person_f56466d7306f225f": 144
+     }
+    },
+    {
+     "id": "county:ID|Minidoka County",
+     "name": "Minidoka County",
+     "cast": 2247,
+     "votes": {
+      "person_040de58af5959223": 483,
+      "person_b6569d8b4d5c3321": 593,
+      "official:term:seat:US-ID:governor:2025-01-20": 1103,
+      "person_f56466d7306f225f": 68
+     }
+    },
+    {
+     "id": "county:ID|Nez Perce County",
+     "name": "Nez Perce County",
+     "cast": 5385,
+     "votes": {
+      "person_b6569d8b4d5c3321": 1719,
+      "person_040de58af5959223": 310,
+      "official:term:seat:US-ID:governor:2025-01-20": 1691,
+      "person_f56466d7306f225f": 1665
+     }
+    },
+    {
+     "id": "county:ID|Oneida County",
+     "name": "Oneida County",
+     "cast": 683,
+     "votes": {
+      "person_040de58af5959223": 197,
+      "person_b6569d8b4d5c3321": 186,
+      "person_f56466d7306f225f": 19,
+      "official:term:seat:US-ID:governor:2025-01-20": 281
+     }
+    },
+    {
+     "id": "county:ID|Owyhee County",
+     "name": "Owyhee County",
+     "cast": 1400,
+     "votes": {
+      "person_040de58af5959223": 331,
+      "person_b6569d8b4d5c3321": 377,
+      "official:term:seat:US-ID:governor:2025-01-20": 650,
+      "person_f56466d7306f225f": 42
+     }
+    },
+    {
+     "id": "county:ID|Payette County",
+     "name": "Payette County",
+     "cast": 3332,
+     "votes": {
+      "person_040de58af5959223": 715,
+      "person_b6569d8b4d5c3321": 873,
+      "official:term:seat:US-ID:governor:2025-01-20": 1642,
+      "person_f56466d7306f225f": 101
+     }
+    },
+    {
+     "id": "county:ID|Power County",
+     "name": "Power County",
+     "cast": 868,
+     "votes": {
+      "person_040de58af5959223": 129,
+      "person_b6569d8b4d5c3321": 204,
+      "official:term:seat:US-ID:governor:2025-01-20": 506,
+      "person_f56466d7306f225f": 28
+     }
+    },
+    {
+     "id": "county:ID|Shoshone County",
+     "name": "Shoshone County",
+     "cast": 1758,
+     "votes": {
+      "person_040de58af5959223": 289,
+      "person_b6569d8b4d5c3321": 424,
+      "official:term:seat:US-ID:governor:2025-01-20": 990,
+      "person_f56466d7306f225f": 55
+     }
+    },
+    {
+     "id": "county:ID|Teton County",
+     "name": "Teton County",
+     "cast": 2054,
+     "votes": {
+      "person_b6569d8b4d5c3321": 246,
+      "person_f56466d7306f225f": 70,
+      "person_040de58af5959223": 80,
+      "official:term:seat:US-ID:governor:2025-01-20": 1658
+     }
+    },
+    {
+     "id": "county:ID|Twin Falls County",
+     "name": "Twin Falls County",
+     "cast": 10718,
+     "votes": {
+      "person_040de58af5959223": 1756,
+      "person_b6569d8b4d5c3321": 2572,
+      "official:term:seat:US-ID:governor:2025-01-20": 6050,
+      "person_f56466d7306f225f": 340
+     }
+    },
+    {
+     "id": "county:ID|Valley County",
+     "name": "Valley County",
+     "cast": 2178,
+     "votes": {
+      "person_b6569d8b4d5c3321": 392,
+      "person_040de58af5959223": 186,
+      "person_f56466d7306f225f": 76,
+      "official:term:seat:US-ID:governor:2025-01-20": 1525
+     }
+    },
+    {
+     "id": "county:ID|Washington County",
+     "name": "Washington County",
+     "cast": 1574,
+     "votes": {
+      "person_040de58af5959223": 331,
+      "person_b6569d8b4d5c3321": 410,
+      "official:term:seat:US-ID:governor:2025-01-20": 785,
+      "person_f56466d7306f225f": 48
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-ID:governor:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.1651534431520369,
+     "localStanding": -0.026518125882969746,
+     "recognition": 0.7192950358686409,
+     "platform": 5,
+     "incumbentLeanCenter": 0.35040585966961113,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.7192950358686409
+    },
+    {
+     "id": "person_b6569d8b4d5c3321",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.7178136704179414,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.7178136704179414,
+     "position": 0.10703828571428572,
+     "pull": 0.7178136704179414
+    },
+    {
+     "id": "person_040de58af5959223",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.5982489991877686,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+       "position": -1,
+       "warmth": 0.002792304281269448
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.053623704435370935
+      }
+     ],
+     "kp": 0.5982489991877686
+    },
+    {
+     "id": "person_f56466d7306f225f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6728533574748923,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.010654596708749813
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013429040174859838
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0002808732737429502
+      }
+     ],
+     "kp": 0.6728533574748923,
+     "position": -0.45320133333333334,
+     "pull": 0.6728533574748923
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sample": 1253,
+   "named": {
+    "official:term:seat:US-ID:governor:2025-01-20": 21,
+    "person_040de58af5959223": 42,
+    "person_f56466d7306f225f": 35,
+    "person_b6569d8b4d5c3321": 1
+   },
+   "namedVoted": 99,
+   "namedN": 189,
+   "counted": {
+    "person_b6569d8b4d5c3321": 19,
+    "person_040de58af5959223": 133,
+    "official:term:seat:US-ID:governor:2025-01-20": 192,
+    "person_f56466d7306f225f": 208
+   },
+   "countedEligible": 1036,
+   "places": [
+    {
+     "id": "county:ID|Ada County",
+     "name": "Ada County",
+     "cast": 85785,
+     "votes": {
+      "person_040de58af5959223": 2834,
+      "official:term:seat:US-ID:governor:2025-01-20": 75812,
+      "person_b6569d8b4d5c3321": 7139
+     }
+    },
+    {
+     "id": "county:ID|Adams County",
+     "name": "Adams County",
+     "cast": 800,
+     "votes": {
+      "person_040de58af5959223": 183,
+      "official:term:seat:US-ID:governor:2025-01-20": 523,
+      "person_b6569d8b4d5c3321": 93
+     }
+    },
+    {
+     "id": "county:ID|Bannock County",
+     "name": "Bannock County",
+     "cast": 12299,
+     "votes": {
+      "person_040de58af5959223": 987,
+      "official:term:seat:US-ID:governor:2025-01-20": 10271,
+      "person_b6569d8b4d5c3321": 1042
+     }
+    },
+    {
+     "id": "county:ID|Bear Lake County",
+     "name": "Bear Lake County",
+     "cast": 987,
+     "votes": {
+      "person_040de58af5959223": 375,
+      "official:term:seat:US-ID:governor:2025-01-20": 494,
+      "person_b6569d8b4d5c3321": 118
+     }
+    },
+    {
+     "id": "county:ID|Benewah County",
+     "name": "Benewah County",
+     "cast": 1530,
+     "votes": {
+      "person_040de58af5959223": 424,
+      "official:term:seat:US-ID:governor:2025-01-20": 915,
+      "person_b6569d8b4d5c3321": 192
+     }
+    },
+    {
+     "id": "county:ID|Bingham County",
+     "name": "Bingham County",
+     "cast": 6109,
+     "votes": {
+      "person_040de58af5959223": 1678,
+      "official:term:seat:US-ID:governor:2025-01-20": 3682,
+      "person_b6569d8b4d5c3321": 749
+     }
+    },
+    {
+     "id": "county:ID|Blaine County",
+     "name": "Blaine County",
+     "cast": 4543,
+     "votes": {
+      "person_b6569d8b4d5c3321": 233,
+      "official:term:seat:US-ID:governor:2025-01-20": 4310
+     }
+    },
+    {
+     "id": "county:ID|Boise County",
+     "name": "Boise County",
+     "cast": 1466,
+     "votes": {
+      "person_040de58af5959223": 336,
+      "official:term:seat:US-ID:governor:2025-01-20": 959,
+      "person_b6569d8b4d5c3321": 171
+     }
+    },
+    {
+     "id": "county:ID|Bonner County",
+     "name": "Bonner County",
+     "cast": 8937,
+     "votes": {
+      "person_040de58af5959223": 1744,
+      "official:term:seat:US-ID:governor:2025-01-20": 6285,
+      "person_b6569d8b4d5c3321": 907
+     }
+    },
+    {
+     "id": "county:ID|Bonneville County",
+     "name": "Bonneville County",
+     "cast": 16799,
+     "votes": {
+      "person_040de58af5959223": 3276,
+      "official:term:seat:US-ID:governor:2025-01-20": 11819,
+      "person_b6569d8b4d5c3321": 1705
+     }
+    },
+    {
+     "id": "county:ID|Boundary County",
+     "name": "Boundary County",
+     "cast": 2108,
+     "votes": {
+      "person_040de58af5959223": 643,
+      "official:term:seat:US-ID:governor:2025-01-20": 1212,
+      "person_b6569d8b4d5c3321": 253
+     }
+    },
+    {
+     "id": "county:ID|Butte County",
+     "name": "Butte County",
+     "cast": 441,
+     "votes": {
+      "person_040de58af5959223": 154,
+      "official:term:seat:US-ID:governor:2025-01-20": 235,
+      "person_b6569d8b4d5c3321": 52
+     }
+    },
+    {
+     "id": "county:ID|Camas County",
+     "name": "Camas County",
+     "cast": 214,
+     "votes": {
+      "person_040de58af5959223": 50,
+      "official:term:seat:US-ID:governor:2025-01-20": 140,
+      "person_b6569d8b4d5c3321": 24
+     }
+    },
+    {
+     "id": "county:ID|Canyon County",
+     "name": "Canyon County",
+     "cast": 30321,
+     "votes": {
+      "person_040de58af5959223": 5928,
+      "official:term:seat:US-ID:governor:2025-01-20": 21313,
+      "person_b6569d8b4d5c3321": 3080
+     }
+    },
+    {
+     "id": "county:ID|Caribou County",
+     "name": "Caribou County",
+     "cast": 1017,
+     "votes": {
+      "person_040de58af5959223": 350,
+      "official:term:seat:US-ID:governor:2025-01-20": 550,
+      "person_b6569d8b4d5c3321": 117
+     }
+    },
+    {
+     "id": "county:ID|Cassia County",
+     "name": "Cassia County",
+     "cast": 2828,
+     "votes": {
+      "person_040de58af5959223": 942,
+      "official:term:seat:US-ID:governor:2025-01-20": 1544,
+      "person_b6569d8b4d5c3321": 342
+     }
+    },
+    {
+     "id": "county:ID|Clark County",
+     "name": "Clark County",
+     "cast": 100,
+     "votes": {
+      "person_040de58af5959223": 33,
+      "official:term:seat:US-ID:governor:2025-01-20": 55,
+      "person_b6569d8b4d5c3321": 12
+     }
+    },
+    {
+     "id": "county:ID|Clearwater County",
+     "name": "Clearwater County",
+     "cast": 1315,
+     "votes": {
+      "person_040de58af5959223": 367,
+      "official:term:seat:US-ID:governor:2025-01-20": 782,
+      "person_b6569d8b4d5c3321": 166
+     }
+    },
+    {
+     "id": "county:ID|Custer County",
+     "name": "Custer County",
+     "cast": 791,
+     "votes": {
+      "person_040de58af5959223": 178,
+      "official:term:seat:US-ID:governor:2025-01-20": 519,
+      "person_b6569d8b4d5c3321": 94
+     }
+    },
+    {
+     "id": "county:ID|Elmore County",
+     "name": "Elmore County",
+     "cast": 3199,
+     "votes": {
+      "person_040de58af5959223": 643,
+      "official:term:seat:US-ID:governor:2025-01-20": 2216,
+      "person_b6569d8b4d5c3321": 340
+     }
+    },
+    {
+     "id": "county:ID|Franklin County",
+     "name": "Franklin County",
+     "cast": 2118,
+     "votes": {
+      "person_040de58af5959223": 822,
+      "official:term:seat:US-ID:governor:2025-01-20": 1050,
+      "person_b6569d8b4d5c3321": 246
+     }
+    },
+    {
+     "id": "county:ID|Fremont County",
+     "name": "Fremont County",
+     "cast": 2002,
+     "votes": {
+      "person_040de58af5959223": 669,
+      "official:term:seat:US-ID:governor:2025-01-20": 1092,
+      "person_b6569d8b4d5c3321": 242
+     }
+    },
+    {
+     "id": "county:ID|Gem County",
+     "name": "Gem County",
+     "cast": 3160,
+     "votes": {
+      "person_040de58af5959223": 966,
+      "official:term:seat:US-ID:governor:2025-01-20": 1815,
+      "person_b6569d8b4d5c3321": 379
+     }
+    },
+    {
+     "id": "county:ID|Gooding County",
+     "name": "Gooding County",
+     "cast": 1758,
+     "votes": {
+      "person_040de58af5959223": 484,
+      "official:term:seat:US-ID:governor:2025-01-20": 1057,
+      "person_b6569d8b4d5c3321": 217
+     }
+    },
+    {
+     "id": "county:ID|Idaho County",
+     "name": "Idaho County",
+     "cast": 2916,
+     "votes": {
+      "person_040de58af5959223": 964,
+      "official:term:seat:US-ID:governor:2025-01-20": 1615,
+      "person_b6569d8b4d5c3321": 338
+     }
+    },
+    {
+     "id": "county:ID|Jefferson County",
+     "name": "Jefferson County",
+     "cast": 4662,
+     "votes": {
+      "person_040de58af5959223": 1631,
+      "official:term:seat:US-ID:governor:2025-01-20": 2481,
+      "person_b6569d8b4d5c3321": 550
+     }
+    },
+    {
+     "id": "county:ID|Jerome County",
+     "name": "Jerome County",
+     "cast": 2373,
+     "votes": {
+      "person_040de58af5959223": 536,
+      "official:term:seat:US-ID:governor:2025-01-20": 1556,
+      "person_b6569d8b4d5c3321": 281
+     }
+    },
+    {
+     "id": "county:ID|Kootenai County",
+     "name": "Kootenai County",
+     "cast": 28860,
+     "votes": {
+      "person_040de58af5959223": 6366,
+      "official:term:seat:US-ID:governor:2025-01-20": 19141,
+      "person_b6569d8b4d5c3321": 3354
+     }
+    },
+    {
+     "id": "county:ID|Latah County",
+     "name": "Latah County",
+     "cast": 6558,
+     "votes": {
+      "person_040de58af5959223": 197,
+      "official:term:seat:US-ID:governor:2025-01-20": 5817,
+      "person_b6569d8b4d5c3321": 545
+     }
+    },
+    {
+     "id": "county:ID|Lemhi County",
+     "name": "Lemhi County",
+     "cast": 1454,
+     "votes": {
+      "person_040de58af5959223": 339,
+      "official:term:seat:US-ID:governor:2025-01-20": 949,
+      "person_b6569d8b4d5c3321": 166
+     }
+    },
+    {
+     "id": "county:ID|Lewis County",
+     "name": "Lewis County",
+     "cast": 549,
+     "votes": {
+      "person_040de58af5959223": 167,
+      "official:term:seat:US-ID:governor:2025-01-20": 316,
+      "person_b6569d8b4d5c3321": 66
+     }
+    },
+    {
+     "id": "county:ID|Lincoln County",
+     "name": "Lincoln County",
+     "cast": 567,
+     "votes": {
+      "person_040de58af5959223": 146,
+      "official:term:seat:US-ID:governor:2025-01-20": 355,
+      "person_b6569d8b4d5c3321": 67
+     }
+    },
+    {
+     "id": "county:ID|Madison County",
+     "name": "Madison County",
+     "cast": 5070,
+     "votes": {
+      "person_040de58af5959223": 1546,
+      "official:term:seat:US-ID:governor:2025-01-20": 2915,
+      "person_b6569d8b4d5c3321": 609
+     }
+    },
+    {
+     "id": "county:ID|Minidoka County",
+     "name": "Minidoka County",
+     "cast": 2363,
+     "votes": {
+      "person_040de58af5959223": 677,
+      "official:term:seat:US-ID:governor:2025-01-20": 1404,
+      "person_b6569d8b4d5c3321": 283
+     }
+    },
+    {
+     "id": "county:ID|Nez Perce County",
+     "name": "Nez Perce County",
+     "cast": 5791,
+     "votes": {
+      "person_040de58af5959223": 1095,
+      "official:term:seat:US-ID:governor:2025-01-20": 4098,
+      "person_b6569d8b4d5c3321": 560,
+      "person_f56466d7306f225f": 37
+     }
+    },
+    {
+     "id": "county:ID|Oneida County",
+     "name": "Oneida County",
+     "cast": 719,
+     "votes": {
+      "person_040de58af5959223": 274,
+      "official:term:seat:US-ID:governor:2025-01-20": 360,
+      "person_b6569d8b4d5c3321": 86
+     }
+    },
+    {
+     "id": "county:ID|Owyhee County",
+     "name": "Owyhee County",
+     "cast": 1474,
+     "votes": {
+      "person_040de58af5959223": 470,
+      "official:term:seat:US-ID:governor:2025-01-20": 819,
+      "person_b6569d8b4d5c3321": 185
+     }
+    },
+    {
+     "id": "county:ID|Payette County",
+     "name": "Payette County",
+     "cast": 3504,
+     "votes": {
+      "person_040de58af5959223": 979,
+      "official:term:seat:US-ID:governor:2025-01-20": 2084,
+      "person_b6569d8b4d5c3321": 441
+     }
+    },
+    {
+     "id": "county:ID|Power County",
+     "name": "Power County",
+     "cast": 903,
+     "votes": {
+      "person_040de58af5959223": 176,
+      "official:term:seat:US-ID:governor:2025-01-20": 636,
+      "person_b6569d8b4d5c3321": 92
+     }
+    },
+    {
+     "id": "county:ID|Shoshone County",
+     "name": "Shoshone County",
+     "cast": 1834,
+     "votes": {
+      "person_040de58af5959223": 376,
+      "official:term:seat:US-ID:governor:2025-01-20": 1243,
+      "person_b6569d8b4d5c3321": 215
+     }
+    },
+    {
+     "id": "county:ID|Teton County",
+     "name": "Teton County",
+     "cast": 2224,
+     "votes": {
+      "person_b6569d8b4d5c3321": 178,
+      "official:term:seat:US-ID:governor:2025-01-20": 2045
+     }
+    },
+    {
+     "id": "county:ID|Twin Falls County",
+     "name": "Twin Falls County",
+     "cast": 11177,
+     "votes": {
+      "person_040de58af5959223": 2283,
+      "official:term:seat:US-ID:governor:2025-01-20": 7656,
+      "person_b6569d8b4d5c3321": 1238
+     }
+    },
+    {
+     "id": "county:ID|Valley County",
+     "name": "Valley County",
+     "cast": 2287,
+     "votes": {
+      "person_040de58af5959223": 151,
+      "official:term:seat:US-ID:governor:2025-01-20": 1960,
+      "person_b6569d8b4d5c3321": 175
+     }
+    },
+    {
+     "id": "county:ID|Washington County",
+     "name": "Washington County",
+     "cast": 1655,
+     "votes": {
+      "person_040de58af5959223": 458,
+      "official:term:seat:US-ID:governor:2025-01-20": 988,
+      "person_b6569d8b4d5c3321": 209
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-ID:governor:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.1651534431520369,
+     "localStanding": -0.026518125882969746,
+     "recognition": 0.7192950358686409,
+     "platform": 5,
+     "incumbentLeanCenter": 0.35040585966961113,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.14430260934150196
+    },
+    {
+     "id": "person_b6569d8b4d5c3321",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.7178136704179414,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.13978683401598258,
+     "position": 0.10703828571428572,
+     "pull": 0.13978683401598258
+    },
+    {
+     "id": "person_040de58af5959223",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.5982489991877686,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+       "position": -1,
+       "warmth": 0.002792304281269448
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.053623704435370935
+      }
+     ],
+     "kp": 0.20666890978850516
+    },
+    {
+     "id": "person_f56466d7306f225f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6728533574748923,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.010654596708749813
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013429040174859838
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0002808732737429502
+      }
+     ],
+     "kp": 0.0027303961734619353,
+     "position": -0.45320133333333334,
+     "pull": 0.0027303961734619353
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sample": 1253,
+   "named": {
+    "official:term:seat:US-ID:governor:2025-01-20": 21,
+    "person_040de58af5959223": 42,
+    "person_f56466d7306f225f": 35,
+    "person_b6569d8b4d5c3321": 1
+   },
+   "namedVoted": 99,
+   "namedN": 189,
+   "counted": {
+    "person_b6569d8b4d5c3321": 26,
+    "person_f56466d7306f225f": 216,
+    "person_040de58af5959223": 125,
+    "official:term:seat:US-ID:governor:2025-01-20": 185
+   },
+   "countedEligible": 1036,
+   "places": [
+    {
+     "id": "county:ID|Ada County",
+     "name": "Ada County",
+     "cast": 85785,
+     "votes": {
+      "person_b6569d8b4d5c3321": 7516,
+      "person_040de58af5959223": 5038,
+      "person_f56466d7306f225f": 624,
+      "official:term:seat:US-ID:governor:2025-01-20": 72607
+     }
+    },
+    {
+     "id": "county:ID|Adams County",
+     "name": "Adams County",
+     "cast": 800,
+     "votes": {
+      "person_040de58af5959223": 183,
+      "person_b6569d8b4d5c3321": 104,
+      "official:term:seat:US-ID:governor:2025-01-20": 506,
+      "person_f56466d7306f225f": 7
+     }
+    },
+    {
+     "id": "county:ID|Bannock County",
+     "name": "Bannock County",
+     "cast": 12299,
+     "votes": {
+      "person_b6569d8b4d5c3321": 1267,
+      "person_040de58af5959223": 1183,
+      "person_f56466d7306f225f": 92,
+      "official:term:seat:US-ID:governor:2025-01-20": 9757
+     }
+    },
+    {
+     "id": "county:ID|Bear Lake County",
+     "name": "Bear Lake County",
+     "cast": 987,
+     "votes": {
+      "person_040de58af5959223": 351,
+      "person_b6569d8b4d5c3321": 134,
+      "official:term:seat:US-ID:governor:2025-01-20": 494,
+      "person_f56466d7306f225f": 8
+     }
+    },
+    {
+     "id": "county:ID|Benewah County",
+     "name": "Benewah County",
+     "cast": 1530,
+     "votes": {
+      "person_040de58af5959223": 405,
+      "person_b6569d8b4d5c3321": 208,
+      "official:term:seat:US-ID:governor:2025-01-20": 904,
+      "person_f56466d7306f225f": 13
+     }
+    },
+    {
+     "id": "county:ID|Bingham County",
+     "name": "Bingham County",
+     "cast": 6109,
+     "votes": {
+      "person_040de58af5959223": 1585,
+      "person_b6569d8b4d5c3321": 827,
+      "official:term:seat:US-ID:governor:2025-01-20": 3645,
+      "person_f56466d7306f225f": 52
+     }
+    },
+    {
+     "id": "county:ID|Blaine County",
+     "name": "Blaine County",
+     "cast": 4543,
+     "votes": {
+      "person_b6569d8b4d5c3321": 209,
+      "person_f56466d7306f225f": 21,
+      "official:term:seat:US-ID:governor:2025-01-20": 4250,
+      "person_040de58af5959223": 63
+     }
+    },
+    {
+     "id": "county:ID|Boise County",
+     "name": "Boise County",
+     "cast": 1466,
+     "votes": {
+      "person_040de58af5959223": 332,
+      "person_b6569d8b4d5c3321": 190,
+      "official:term:seat:US-ID:governor:2025-01-20": 931,
+      "person_f56466d7306f225f": 13
+     }
+    },
+    {
+     "id": "county:ID|Bonner County",
+     "name": "Bonner County",
+     "cast": 8937,
+     "votes": {
+      "person_040de58af5959223": 1662,
+      "person_b6569d8b4d5c3321": 1054,
+      "official:term:seat:US-ID:governor:2025-01-20": 6146,
+      "person_f56466d7306f225f": 75
+     }
+    },
+    {
+     "id": "county:ID|Bonneville County",
+     "name": "Bonneville County",
+     "cast": 16799,
+     "votes": {
+      "person_040de58af5959223": 3117,
+      "person_b6569d8b4d5c3321": 1967,
+      "official:term:seat:US-ID:governor:2025-01-20": 11575,
+      "person_f56466d7306f225f": 141
+     }
+    },
+    {
+     "id": "county:ID|Boundary County",
+     "name": "Boundary County",
+     "cast": 2108,
+     "votes": {
+      "person_040de58af5959223": 604,
+      "person_b6569d8b4d5c3321": 288,
+      "official:term:seat:US-ID:governor:2025-01-20": 1198,
+      "person_f56466d7306f225f": 18
+     }
+    },
+    {
+     "id": "county:ID|Butte County",
+     "name": "Butte County",
+     "cast": 441,
+     "votes": {
+      "person_040de58af5959223": 146,
+      "person_b6569d8b4d5c3321": 61,
+      "official:term:seat:US-ID:governor:2025-01-20": 230,
+      "person_f56466d7306f225f": 4
+     }
+    },
+    {
+     "id": "county:ID|Camas County",
+     "name": "Camas County",
+     "cast": 214,
+     "votes": {
+      "person_040de58af5959223": 49,
+      "person_b6569d8b4d5c3321": 28,
+      "official:term:seat:US-ID:governor:2025-01-20": 135,
+      "person_f56466d7306f225f": 2
+     }
+    },
+    {
+     "id": "county:ID|Canyon County",
+     "name": "Canyon County",
+     "cast": 30321,
+     "votes": {
+      "person_040de58af5959223": 5654,
+      "person_b6569d8b4d5c3321": 3575,
+      "official:term:seat:US-ID:governor:2025-01-20": 20838,
+      "person_f56466d7306f225f": 254
+     }
+    },
+    {
+     "id": "county:ID|Caribou County",
+     "name": "Caribou County",
+     "cast": 1017,
+     "votes": {
+      "person_040de58af5959223": 329,
+      "person_b6569d8b4d5c3321": 140,
+      "official:term:seat:US-ID:governor:2025-01-20": 539,
+      "person_f56466d7306f225f": 8
+     }
+    },
+    {
+     "id": "county:ID|Cassia County",
+     "name": "Cassia County",
+     "cast": 2828,
+     "votes": {
+      "person_040de58af5959223": 861,
+      "person_b6569d8b4d5c3321": 384,
+      "official:term:seat:US-ID:governor:2025-01-20": 1559,
+      "person_f56466d7306f225f": 23
+     }
+    },
+    {
+     "id": "county:ID|Clark County",
+     "name": "Clark County",
+     "cast": 100,
+     "votes": {
+      "person_040de58af5959223": 30,
+      "person_b6569d8b4d5c3321": 14,
+      "official:term:seat:US-ID:governor:2025-01-20": 56,
+      "person_f56466d7306f225f": 1
+     }
+    },
+    {
+     "id": "county:ID|Clearwater County",
+     "name": "Clearwater County",
+     "cast": 1315,
+     "votes": {
+      "person_040de58af5959223": 357,
+      "person_b6569d8b4d5c3321": 178,
+      "official:term:seat:US-ID:governor:2025-01-20": 769,
+      "person_f56466d7306f225f": 11
+     }
+    },
+    {
+     "id": "county:ID|Custer County",
+     "name": "Custer County",
+     "cast": 791,
+     "votes": {
+      "person_040de58af5959223": 176,
+      "person_b6569d8b4d5c3321": 101,
+      "official:term:seat:US-ID:governor:2025-01-20": 507,
+      "person_f56466d7306f225f": 7
+     }
+    },
+    {
+     "id": "county:ID|Elmore County",
+     "name": "Elmore County",
+     "cast": 3199,
+     "votes": {
+      "person_040de58af5959223": 613,
+      "person_b6569d8b4d5c3321": 383,
+      "official:term:seat:US-ID:governor:2025-01-20": 2176,
+      "person_f56466d7306f225f": 26
+     }
+    },
+    {
+     "id": "county:ID|Franklin County",
+     "name": "Franklin County",
+     "cast": 2118,
+     "votes": {
+      "person_040de58af5959223": 768,
+      "person_b6569d8b4d5c3321": 292,
+      "official:term:seat:US-ID:governor:2025-01-20": 1040,
+      "person_f56466d7306f225f": 18
+     }
+    },
+    {
+     "id": "county:ID|Fremont County",
+     "name": "Fremont County",
+     "cast": 2002,
+     "votes": {
+      "person_040de58af5959223": 618,
+      "person_b6569d8b4d5c3321": 274,
+      "official:term:seat:US-ID:governor:2025-01-20": 1095,
+      "person_f56466d7306f225f": 16
+     }
+    },
+    {
+     "id": "county:ID|Gem County",
+     "name": "Gem County",
+     "cast": 3160,
+     "votes": {
+      "person_040de58af5959223": 908,
+      "person_b6569d8b4d5c3321": 434,
+      "official:term:seat:US-ID:governor:2025-01-20": 1793,
+      "person_f56466d7306f225f": 26
+     }
+    },
+    {
+     "id": "county:ID|Gooding County",
+     "name": "Gooding County",
+     "cast": 1758,
+     "votes": {
+      "person_040de58af5959223": 458,
+      "person_b6569d8b4d5c3321": 238,
+      "official:term:seat:US-ID:governor:2025-01-20": 1048,
+      "person_f56466d7306f225f": 15
+     }
+    },
+    {
+     "id": "county:ID|Idaho County",
+     "name": "Idaho County",
+     "cast": 2916,
+     "votes": {
+      "person_040de58af5959223": 869,
+      "person_b6569d8b4d5c3321": 400,
+      "official:term:seat:US-ID:governor:2025-01-20": 1623,
+      "person_f56466d7306f225f": 24
+     }
+    },
+    {
+     "id": "county:ID|Jefferson County",
+     "name": "Jefferson County",
+     "cast": 4662,
+     "votes": {
+      "person_040de58af5959223": 1554,
+      "person_b6569d8b4d5c3321": 643,
+      "official:term:seat:US-ID:governor:2025-01-20": 2427,
+      "person_f56466d7306f225f": 37
+     }
+    },
+    {
+     "id": "county:ID|Jerome County",
+     "name": "Jerome County",
+     "cast": 2373,
+     "votes": {
+      "person_040de58af5959223": 536,
+      "person_b6569d8b4d5c3321": 305,
+      "official:term:seat:US-ID:governor:2025-01-20": 1512,
+      "person_f56466d7306f225f": 20
+     }
+    },
+    {
+     "id": "county:ID|Kootenai County",
+     "name": "Kootenai County",
+     "cast": 28860,
+     "votes": {
+      "person_040de58af5959223": 6173,
+      "person_b6569d8b4d5c3321": 3624,
+      "official:term:seat:US-ID:governor:2025-01-20": 18808,
+      "person_f56466d7306f225f": 255
+     }
+    },
+    {
+     "id": "county:ID|Latah County",
+     "name": "Latah County",
+     "cast": 6558,
+     "votes": {
+      "person_b6569d8b4d5c3321": 530,
+      "person_040de58af5959223": 356,
+      "person_f56466d7306f225f": 49,
+      "official:term:seat:US-ID:governor:2025-01-20": 5624
+     }
+    },
+    {
+     "id": "county:ID|Lemhi County",
+     "name": "Lemhi County",
+     "cast": 1454,
+     "votes": {
+      "person_040de58af5959223": 335,
+      "person_b6569d8b4d5c3321": 188,
+      "official:term:seat:US-ID:governor:2025-01-20": 918,
+      "person_f56466d7306f225f": 12
+     }
+    },
+    {
+     "id": "county:ID|Lewis County",
+     "name": "Lewis County",
+     "cast": 549,
+     "votes": {
+      "person_040de58af5959223": 156,
+      "person_b6569d8b4d5c3321": 75,
+      "official:term:seat:US-ID:governor:2025-01-20": 313,
+      "person_f56466d7306f225f": 5
+     }
+    },
+    {
+     "id": "county:ID|Lincoln County",
+     "name": "Lincoln County",
+     "cast": 567,
+     "votes": {
+      "person_040de58af5959223": 138,
+      "person_b6569d8b4d5c3321": 74,
+      "official:term:seat:US-ID:governor:2025-01-20": 350,
+      "person_f56466d7306f225f": 5
+     }
+    },
+    {
+     "id": "county:ID|Madison County",
+     "name": "Madison County",
+     "cast": 5070,
+     "votes": {
+      "person_040de58af5959223": 1449,
+      "person_b6569d8b4d5c3321": 696,
+      "official:term:seat:US-ID:governor:2025-01-20": 2883,
+      "person_f56466d7306f225f": 42
+     }
+    },
+    {
+     "id": "county:ID|Minidoka County",
+     "name": "Minidoka County",
+     "cast": 2363,
+     "votes": {
+      "person_040de58af5959223": 646,
+      "person_b6569d8b4d5c3321": 322,
+      "official:term:seat:US-ID:governor:2025-01-20": 1377,
+      "person_f56466d7306f225f": 19
+     }
+    },
+    {
+     "id": "county:ID|Nez Perce County",
+     "name": "Nez Perce County",
+     "cast": 5791,
+     "votes": {
+      "person_b6569d8b4d5c3321": 630,
+      "person_040de58af5959223": 956,
+      "official:term:seat:US-ID:governor:2025-01-20": 3957,
+      "person_f56466d7306f225f": 249
+     }
+    },
+    {
+     "id": "county:ID|Oneida County",
+     "name": "Oneida County",
+     "cast": 719,
+     "votes": {
+      "person_040de58af5959223": 256,
+      "person_b6569d8b4d5c3321": 97,
+      "official:term:seat:US-ID:governor:2025-01-20": 361,
+      "person_f56466d7306f225f": 6
+     }
+    },
+    {
+     "id": "county:ID|Owyhee County",
+     "name": "Owyhee County",
+     "cast": 1474,
+     "votes": {
+      "person_040de58af5959223": 435,
+      "person_b6569d8b4d5c3321": 202,
+      "official:term:seat:US-ID:governor:2025-01-20": 824,
+      "person_f56466d7306f225f": 12
+     }
+    },
+    {
+     "id": "county:ID|Payette County",
+     "name": "Payette County",
+     "cast": 3504,
+     "votes": {
+      "person_040de58af5959223": 951,
+      "person_b6569d8b4d5c3321": 475,
+      "official:term:seat:US-ID:governor:2025-01-20": 2048,
+      "person_f56466d7306f225f": 29
+     }
+    },
+    {
+     "id": "county:ID|Power County",
+     "name": "Power County",
+     "cast": 903,
+     "votes": {
+      "person_040de58af5959223": 165,
+      "person_b6569d8b4d5c3321": 106,
+      "official:term:seat:US-ID:governor:2025-01-20": 625,
+      "person_f56466d7306f225f": 8
+     }
+    },
+    {
+     "id": "county:ID|Shoshone County",
+     "name": "Shoshone County",
+     "cast": 1834,
+     "votes": {
+      "person_040de58af5959223": 367,
+      "person_b6569d8b4d5c3321": 223,
+      "official:term:seat:US-ID:governor:2025-01-20": 1228,
+      "person_f56466d7306f225f": 16
+     }
+    },
+    {
+     "id": "county:ID|Teton County",
+     "name": "Teton County",
+     "cast": 2224,
+     "votes": {
+      "person_b6569d8b4d5c3321": 152,
+      "person_f56466d7306f225f": 13,
+      "person_040de58af5959223": 71,
+      "official:term:seat:US-ID:governor:2025-01-20": 1988
+     }
+    },
+    {
+     "id": "county:ID|Twin Falls County",
+     "name": "Twin Falls County",
+     "cast": 11177,
+     "votes": {
+      "person_040de58af5959223": 2221,
+      "person_b6569d8b4d5c3321": 1349,
+      "official:term:seat:US-ID:governor:2025-01-20": 7510,
+      "person_f56466d7306f225f": 97
+     }
+    },
+    {
+     "id": "county:ID|Valley County",
+     "name": "Valley County",
+     "cast": 2287,
+     "votes": {
+      "person_b6569d8b4d5c3321": 214,
+      "person_040de58af5959223": 185,
+      "person_f56466d7306f225f": 18,
+      "official:term:seat:US-ID:governor:2025-01-20": 1870
+     }
+    },
+    {
+     "id": "county:ID|Washington County",
+     "name": "Washington County",
+     "cast": 1655,
+     "votes": {
+      "person_040de58af5959223": 438,
+      "person_b6569d8b4d5c3321": 225,
+      "official:term:seat:US-ID:governor:2025-01-20": 978,
+      "person_f56466d7306f225f": 14
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-ID:governor:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.1651534431520369,
+     "localStanding": -0.026518125882969746,
+     "recognition": 0.7192950358686409,
+     "platform": 5,
+     "incumbentLeanCenter": 0.35040585966961113,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.14430260934150196
+    },
+    {
+     "id": "person_b6569d8b4d5c3321",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.7178136704179414,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [],
+     "kp": 0.13978683401598258,
+     "position": 0.10703828571428572,
+     "pull": 0.13978683401598258
+    },
+    {
+     "id": "person_040de58af5959223",
+     "side": 1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.5982489991877686,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.ban-the-box-public-hiring",
+       "position": -1,
+       "warmth": 0.002792304281269448
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": -1,
+       "warmth": 0.053623704435370935
+      }
+     ],
+     "kp": 0.20666890978850516
+    },
+    {
+     "id": "person_f56466d7306f225f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6728533574748923,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.010654596708749813
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.013429040174859838
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0002808732737429502
+      }
+     ],
+     "kp": 0.0027303961734619353,
+     "position": -0.45320133333333334,
+     "pull": 0.0027303961734619353
+    }
+   ]
+  }
+ ],
+ "secs": 326
+}

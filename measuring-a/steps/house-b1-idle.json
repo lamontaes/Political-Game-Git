@@ -1,0 +1,407 @@
+{
+ "kind": "house",
+ "arm": "idle",
+ "place": "Chattaroy, West Virginia",
+ "key": "5414692",
+ "seed": "33c9c78e8541d9a69d2f118fee7fb68cc8dab839f2810a081728704fea2d96c5",
+ "contest": "contest:seat:US-WV:lower:034:0:2026-11-03",
+ "title": "Delegate",
+ "date": "2026-11-03",
+ "filedOn": "2025-12-02",
+ "waived": "short on 2026-02-01",
+ "me": "person_1b7a9860447fe734",
+ "names": {
+  "official:term:seat:US-WV:upper:014:1:2025-01-20": "Sharpe/Democratic/on-ballot",
+  "person_036fbfd5e39641f5": "Vaughan/Democratic/on-ballot",
+  "person_1b7a9860447fe734": "MELong/none/on-ballot",
+  "official:term:seat:US-WV:lower:034:0:2025-01-20": "McDaniel/Democratic/withdrawn"
+ },
+ "acts": {},
+ "refused": {},
+ "campaign": {
+  "doors": 2402,
+  "countedReached": 357,
+  "raised": 0,
+  "spent": 0,
+  "volunteers": 2,
+  "endorsements": 0
+ },
+ "voters": [
+  {
+   "id": "person_1041c4f7e396f9e6",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1b4264036d332232",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1b4265036d3323e5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_2f956d86314e4580",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_2f957086314e4a99",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_3043b1e5b33fa497",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_51810c3297673b69",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5629963e295c070b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a7b6f0baca738da5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a7c4b5196f613f2c",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b322e8cd31ee393a",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_defd14f421eae209",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ed3d420afd4f6d83",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f8ae728917ac58ad",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:radio:0:jurisdiction_323fd1a3d2b9d6f0:reporter:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:television:3:jurisdiction_323fd1a3d2b9d6f0:reporter:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": null,
+ "word": {
+  "yes": 12,
+  "yesPeople": 12,
+  "kept": 12,
+  "turnedOut": 10.275075339946275,
+  "unmet": 10,
+  "unmetVotes": 2.8806217544274038
+ },
+ "mine": {
+  "namedFor": 13,
+  "namedOther": 0,
+  "namedHome": 9,
+  "counted": 12,
+  "countedVotes": 10.275075339946277,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 34
+ },
+ "pledgesAll": {
+  "person_036fbfd5e39641f5": 10,
+  "person_1b7a9860447fe734": 34
+ },
+ "doorRows": 43,
+ "doorSignAsks": 91,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 66,
+   "named": {
+    "person_1b7a9860447fe734": 16,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 8
+   },
+   "namedVoted": 24,
+   "namedN": 48,
+   "counted": {
+    "person_1b7a9860447fe734": 13,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 4
+   },
+   "countedEligible": 22,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 1716,
+     "votes": {
+      "person_1b7a9860447fe734": 270,
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 1446
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.01561447127747959,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.child-access-prevention",
+       "position": 1,
+       "warmth": 0.002860866424185946
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": []
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "sample": 66,
+   "named": {
+    "person_1b7a9860447fe734": 16,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 8
+   },
+   "namedVoted": 24,
+   "namedN": 48,
+   "counted": {
+    "person_1b7a9860447fe734": 13,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 4
+   },
+   "countedEligible": 22,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 1582,
+     "votes": {
+      "person_1b7a9860447fe734": 243,
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 1339
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.01561447127747959,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.child-access-prevention",
+       "position": 1,
+       "warmth": 0.002860866424185946
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": []
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sample": 66,
+   "named": {
+    "person_1b7a9860447fe734": 16,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 8
+   },
+   "namedVoted": 24,
+   "namedN": 48,
+   "counted": {
+    "person_1b7a9860447fe734": 13,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 4
+   },
+   "countedEligible": 22,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 2402,
+     "votes": {
+      "person_1b7a9860447fe734": 376,
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 2026
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.01561447127747959,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.child-access-prevention",
+       "position": 1,
+       "warmth": 0.002860866424185946
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sample": 18,
+   "named": {
+    "person_1b7a9860447fe734": 16,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 8
+   },
+   "namedVoted": 24,
+   "namedN": 48,
+   "counted": {
+    "person_1b7a9860447fe734": 13,
+    "official:term:seat:US-WV:upper:014:1:2025-01-20": 4
+   },
+   "countedEligible": 22,
+   "places": [
+    {
+     "id": "legislative:seat:US-WV:lower:034:0",
+     "name": "seat:US-WV:lower:034:0",
+     "cast": 3893,
+     "votes": {
+      "person_1b7a9860447fe734": 529,
+      "official:term:seat:US-WV:upper:014:1:2025-01-20": 3364
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-WV:upper:014:1:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.01561447127747959,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.child-access-prevention",
+       "position": 1,
+       "warmth": 0.002860866424185946
+      }
+     ]
+    },
+    {
+     "id": "person_1b7a9860447fe734",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": []
+    }
+   ]
+  }
+ ],
+ "secs": 100
+}

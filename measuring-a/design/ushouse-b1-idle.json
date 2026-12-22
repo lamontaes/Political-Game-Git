@@ -1,0 +1,1065 @@
+{
+ "kind": "ushouse",
+ "arm": "idle",
+ "place": "Hoven, South Dakota",
+ "key": "4630300",
+ "seed": "ddde55b5cf72a505980c59e5579f6f3881aa7e337abc80a2336d9596c663a6cf",
+ "contest": "contest:seat:US-SD:us-house:00:2026-11-03",
+ "title": "U.S. Representative",
+ "date": "2026-11-03",
+ "filedOn": "2026-01-30",
+ "waived": "petitioning on 2026-04-01",
+ "me": "person_04dfb18390d8a66e",
+ "names": {
+  "official:term:seat:US-SD:us-house:00:2025-01-20": "Douglas/Republican/on-ballot",
+  "person_7be23e60e7fa9384": "Reyes/Democratic/on-ballot",
+  "person_04dfb18390d8a66e": "MEBradley/none/on-ballot",
+  "person_dcabf80b9fbbde60": "Morrow/none/on-ballot"
+ },
+ "acts": {},
+ "refused": {},
+ "campaign": {
+  "doors": 5856,
+  "countedReached": 742,
+  "raised": 0,
+  "spent": 0,
+  "volunteers": 9,
+  "endorsements": 1
+ },
+ "voters": [
+  {
+   "id": "person_da1b297ce020f1b9",
+   "volunteer": true,
+   "endorser": false,
+   "kin": true,
+   "self": false
+  }
+ ],
+ "reach": {
+  "adults": 127,
+  "raceVoters": 715531,
+  "homeShare": 0.0047059694642095275,
+  "signalShare": 0.05614937944215082,
+  "who": {
+   "official:term:seat:US-SD:us-house:00:2025-01-20": {
+    "namedHeard": 91,
+    "named": 91,
+    "countedReached": 628,
+    "adCounted": 23,
+    "mailC": 0,
+    "met0": 696,
+    "met": 1612,
+    "opens": {
+     "opens": 1612,
+     "knocks": 4596,
+     "own": 64,
+     "hours": 273.03476133278224,
+     "asked": 1132
+    },
+    "acts": {
+     "group-endorsement": 108,
+     "volunteer-door": 1009,
+     "retold": 1175,
+     "door": 38,
+     "ad": 66,
+     "mail": 98,
+     "attack-ad": 29,
+     "debate": 27
+    },
+    "work": 0.0022528723423583326,
+    "ads": 0.14960629921259844,
+    "mail": 0,
+    "nat": 0.37362637362637363,
+    "sig": 0.6593406593406593,
+    "all": 0.6593406593406593,
+    "stories": 131,
+    "byKind": {
+     "legislative-vote": 40,
+     "office.voted": 13,
+     "legislative-vote*": 42,
+     "profile": 2,
+     "candidate-announced": 8,
+     "campaign-gift": 16,
+     "petition-checked": 5,
+     "primary-result": 5
+    },
+    "pn": 0.3626373626373626,
+    "ps": 0.46153846153846156,
+    "pa": 0.46153846153846156,
+    "pHome": 0.5431272995098867,
+    "pSignal": 0.5431272995098867,
+    "pRest": 0.45921190554231484,
+    "pTown": 0.5431272995098867,
+    "pOutside": 0.4639237028392376,
+    "home": 0.7109580874450303,
+    "signal": 0.7109580874450303,
+    "rest": 0.46853583820537836,
+    "town": 0.7109580874450303,
+    "outside": 0.48214769706315525,
+    "stands": 6,
+    "position": 0.22192049999999997,
+    "doorSignAsks": 480,
+    "doors": 4596
+   },
+   "person_7be23e60e7fa9384": {
+    "namedHeard": 90,
+    "named": 91,
+    "countedReached": 636,
+    "adCounted": 9,
+    "mailC": 0,
+    "met0": 717,
+    "met": 1788,
+    "opens": {
+     "opens": 1788,
+     "knocks": 5187,
+     "own": 612,
+     "hours": 350.2210634769025,
+     "asked": 1259
+    },
+    "acts": {
+     "group-endorsement": 151,
+     "door": 394,
+     "retold": 1282,
+     "endorsement": 109,
+     "volunteer-door": 746,
+     "ad": 27,
+     "mail": 54,
+     "debate": 27
+    },
+    "work": 0.0024988435162138327,
+    "ads": 0.06299212598425197,
+    "mail": 0,
+    "nat": 0.37362637362637363,
+    "sig": 0.6593406593406593,
+    "all": 0.6593406593406593,
+    "stories": 34,
+    "byKind": {
+     "town-hall": 8,
+     "profile": 1,
+     "civic.protest": 2,
+     "primary-result": 5,
+     "campaign-endorsed": 18
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.06533356203487761,
+    "pSignal": 0.06533356203487761,
+    "pRest": 0.06533356203487761,
+    "pTown": 0.06533356203487761,
+    "pOutside": 0.06533356203487761,
+    "home": 0.6815971475063869,
+    "signal": 0.6815971475063869,
+    "rest": 0.41454959380206624,
+    "town": 0.6815971475063869,
+    "outside": 0.4295441482241083,
+    "stands": 6,
+    "position": -0.5237533333333333,
+    "doorSignAsks": 518,
+    "doors": 5184
+   },
+   "person_04dfb18390d8a66e": {
+    "namedHeard": 90,
+    "named": 91,
+    "countedReached": 742,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 832,
+    "met": 2106,
+    "opens": {
+     "opens": 2106,
+     "knocks": 5856,
+     "own": 0,
+     "hours": 360,
+     "asked": 1782
+    },
+    "acts": {
+     "group-endorsement": 30,
+     "volunteer-door": 1350,
+     "retold": 1409,
+     "debate": 27
+    },
+    "work": 0.002943268705339112,
+    "ads": 0,
+    "mail": 0,
+    "nat": 0.37362637362637363,
+    "sig": 0.6593406593406593,
+    "all": 0.6593406593406593,
+    "stories": 23,
+    "byKind": {
+     "town-hall": 18,
+     "primary-result": 5
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.0029432687053391193,
+    "pSignal": 0.0029432687053391193,
+    "pRest": 0.0029432687053391193,
+    "pTown": 0.0029432687053391193,
+    "pOutside": 0.0029432687053391193,
+    "home": 0.6603433113172035,
+    "signal": 0.6603433113172035,
+    "rest": 0.37546995951872886,
+    "town": 0.6603433113172035,
+    "outside": 0.39146542144181873,
+    "stands": 3,
+    "position": -0.270331,
+    "doorSignAsks": 321,
+    "doors": 5856
+   },
+   "person_dcabf80b9fbbde60": {
+    "namedHeard": 90,
+    "named": 91,
+    "countedReached": 182,
+    "adCounted": 15,
+    "mailC": 0,
+    "met0": 257,
+    "met": 448,
+    "opens": {
+     "opens": 448,
+     "knocks": 1407,
+     "own": 246,
+     "hours": 101.93879461513944,
+     "asked": 286
+    },
+    "acts": {
+     "group-endorsement": 27,
+     "door": 157,
+     "retold": 356,
+     "endorsement": 1,
+     "volunteer-door": 133,
+     "ad": 22,
+     "mail": 82,
+     "debate": 27
+    },
+    "work": 0.0006261084425412736,
+    "ads": 0.07086614173228346,
+    "mail": 0,
+    "nat": 0.37362637362637363,
+    "sig": 0.37362637362637363,
+    "all": 0.37362637362637363,
+    "stories": 6,
+    "byKind": {
+     "primary-result": 5,
+     "profile": 1
+    },
+    "pn": 0,
+    "ps": 0,
+    "pa": 0,
+    "pHome": 0.07144788028519589,
+    "pSignal": 0.07144788028519589,
+    "pRest": 0.07144788028519589,
+    "pTown": 0.07144788028519589,
+    "pOutside": 0.07144788028519589,
+    "home": 0.41837944149732054,
+    "signal": 0.41837944149732054,
+    "rest": 0.41837944149732054,
+    "town": 0.41837944149732054,
+    "outside": 0.41837944149732054,
+    "stands": 4,
+    "position": 0.1103755,
+    "doorSignAsks": 160,
+    "doors": 1407
+   }
+  }
+ },
+ "word": {
+  "yes": 0,
+  "yesPeople": 0,
+  "kept": 0,
+  "turnedOut": 0,
+  "unmet": 36,
+  "unmetVotes": 0
+ },
+ "mine": {
+  "namedFor": 1,
+  "namedOther": 0,
+  "namedHome": 1,
+  "counted": 0,
+  "countedVotes": 0,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 2
+ },
+ "pledgesAll": {
+  "official:term:seat:US-SD:us-house:00:2025-01-20": 42,
+  "person_7be23e60e7fa9384": 25,
+  "person_04dfb18390d8a66e": 2
+ },
+ "doorRows": 71,
+ "doorSignAsks": 321,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 118,
+   "named": {
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 23,
+    "person_7be23e60e7fa9384": 12,
+    "person_04dfb18390d8a66e": 1,
+    "person_dcabf80b9fbbde60": 1
+   },
+   "namedVoted": 37,
+   "namedN": 91,
+   "counted": {
+    "person_7be23e60e7fa9384": 6,
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 8,
+    "person_dcabf80b9fbbde60": 1
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "district:4600",
+     "name": "SD-00",
+     "cast": 144140,
+     "votes": {
+      "official:term:seat:US-SD:us-house:00:2025-01-20": 58206,
+      "person_04dfb18390d8a66e": 18043,
+      "person_7be23e60e7fa9384": 67891
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-SD:us-house:00:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.18092882518681436,
+     "localStanding": -0.1477820680224609,
+     "recognition": 1,
+     "platform": 6,
+     "incumbentLeanCenter": 0.39448043950174616,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.14975692235825158
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.12369471447202864
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.11028467661741058
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.0303896010377408
+      }
+     ]
+    },
+    {
+     "id": "person_7be23e60e7fa9384",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 6,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.08767986442342292
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.08441862253686677
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.0807591298062789
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.10300077463255948
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.06681410102620562
+      }
+     ]
+    },
+    {
+     "id": "person_04dfb18390d8a66e",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.035997832691654325
+      }
+     ]
+    },
+    {
+     "id": "person_dcabf80b9fbbde60",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.030439392082153512
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sample": 118,
+   "named": {
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 23,
+    "person_7be23e60e7fa9384": 12,
+    "person_04dfb18390d8a66e": 1,
+    "person_dcabf80b9fbbde60": 1
+   },
+   "namedVoted": 37,
+   "namedN": 91,
+   "counted": {
+    "person_7be23e60e7fa9384": 5,
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 8,
+    "person_04dfb18390d8a66e": 1,
+    "person_dcabf80b9fbbde60": 1
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "district:4600",
+     "name": "SD-00",
+     "cast": 137170,
+     "votes": {
+      "official:term:seat:US-SD:us-house:00:2025-01-20": 43284,
+      "person_dcabf80b9fbbde60": 22321,
+      "person_04dfb18390d8a66e": 29409,
+      "person_7be23e60e7fa9384": 42157
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-SD:us-house:00:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.18092882518681436,
+     "localStanding": -0.1477820680224609,
+     "recognition": 0.7109580874450303,
+     "platform": 6,
+     "incumbentLeanCenter": 0.39448043950174616,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.14975692235825158
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.12369471447202864
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.11028467661741058
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.0303896010377408
+      }
+     ],
+     "kp": 0.7109580874450303
+    },
+    {
+     "id": "person_7be23e60e7fa9384",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6815971475063869,
+     "platform": 6,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.08767986442342292
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.08441862253686677
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.0807591298062789
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.10300077463255948
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.06681410102620562
+      }
+     ],
+     "kp": 0.6815971475063869
+    },
+    {
+     "id": "person_04dfb18390d8a66e",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6603433113172035,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.035997832691654325
+      }
+     ],
+     "kp": 0.6603433113172035,
+     "position": -0.270331,
+     "pull": 0.6603433113172035
+    },
+    {
+     "id": "person_dcabf80b9fbbde60",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.41837944149732054,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.030439392082153512
+      }
+     ],
+     "kp": 0.41837944149732054,
+     "position": 0.1103755,
+     "pull": 0.41837944149732054
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sample": 118,
+   "named": {
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 23,
+    "person_7be23e60e7fa9384": 12,
+    "person_04dfb18390d8a66e": 1,
+    "person_dcabf80b9fbbde60": 1
+   },
+   "namedVoted": 37,
+   "namedN": 91,
+   "counted": {
+    "person_04dfb18390d8a66e": 2,
+    "person_7be23e60e7fa9384": 5,
+    "person_dcabf80b9fbbde60": 1,
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 8
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "district:4600",
+     "name": "SD-00",
+     "cast": 137170,
+     "votes": {
+      "official:term:seat:US-SD:us-house:00:2025-01-20": 40432,
+      "person_dcabf80b9fbbde60": 27657,
+      "person_04dfb18390d8a66e": 22856,
+      "person_7be23e60e7fa9384": 46226
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-SD:us-house:00:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.18092882518681436,
+     "localStanding": -0.1477820680224609,
+     "recognition": 0.7109580874450303,
+     "platform": 6,
+     "incumbentLeanCenter": 0.39448043950174616,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.14975692235825158
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.12369471447202864
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.11028467661741058
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.0303896010377408
+      }
+     ],
+     "kp": 0.7109580874450303
+    },
+    {
+     "id": "person_7be23e60e7fa9384",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6815971475063869,
+     "platform": 6,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.08767986442342292
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.08441862253686677
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.0807591298062789
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.10300077463255948
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.06681410102620562
+      }
+     ],
+     "kp": 0.6815971475063869
+    },
+    {
+     "id": "person_04dfb18390d8a66e",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6603433113172035,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.035997832691654325
+      }
+     ],
+     "kp": 0.6603433113172035,
+     "position": -0.270331,
+     "pull": 0.6603433113172035
+    },
+    {
+     "id": "person_dcabf80b9fbbde60",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.41837944149732054,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.030439392082153512
+      }
+     ],
+     "kp": 0.41837944149732054,
+     "position": 0.1103755,
+     "pull": 0.41837944149732054
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sample": 118,
+   "named": {
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 23,
+    "person_7be23e60e7fa9384": 12,
+    "person_04dfb18390d8a66e": 1,
+    "person_dcabf80b9fbbde60": 1
+   },
+   "namedVoted": 37,
+   "namedN": 91,
+   "counted": {
+    "person_7be23e60e7fa9384": 6,
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 8,
+    "person_04dfb18390d8a66e": 1
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "district:4600",
+     "name": "SD-00",
+     "cast": 145564,
+     "votes": {
+      "official:term:seat:US-SD:us-house:00:2025-01-20": 59311,
+      "person_dcabf80b9fbbde60": 21374,
+      "person_7be23e60e7fa9384": 64879
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-SD:us-house:00:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.18092882518681436,
+     "localStanding": -0.1477820680224609,
+     "recognition": 0.7109580874450303,
+     "platform": 6,
+     "incumbentLeanCenter": 0.39448043950174616,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.14975692235825158
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.12369471447202864
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.11028467661741058
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.0303896010377408
+      }
+     ],
+     "kp": 0.5431272995098867
+    },
+    {
+     "id": "person_7be23e60e7fa9384",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6815971475063869,
+     "platform": 6,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.08767986442342292
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.08441862253686677
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.0807591298062789
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.10300077463255948
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.06681410102620562
+      }
+     ],
+     "kp": 0.06533356203487761
+    },
+    {
+     "id": "person_04dfb18390d8a66e",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6603433113172035,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.035997832691654325
+      }
+     ],
+     "kp": 0.0029432687053391193,
+     "position": -0.270331,
+     "pull": 0.0029432687053391193
+    },
+    {
+     "id": "person_dcabf80b9fbbde60",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.41837944149732054,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.030439392082153512
+      }
+     ],
+     "kp": 0.07144788028519589,
+     "position": 0.1103755,
+     "pull": 0.07144788028519589
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sample": 118,
+   "named": {
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 23,
+    "person_7be23e60e7fa9384": 12,
+    "person_04dfb18390d8a66e": 1,
+    "person_dcabf80b9fbbde60": 1
+   },
+   "namedVoted": 37,
+   "namedN": 91,
+   "counted": {
+    "person_04dfb18390d8a66e": 0,
+    "person_7be23e60e7fa9384": 6,
+    "person_dcabf80b9fbbde60": 0,
+    "official:term:seat:US-SD:us-house:00:2025-01-20": 9
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "district:4600",
+     "name": "SD-00",
+     "cast": 145564,
+     "votes": {
+      "official:term:seat:US-SD:us-house:00:2025-01-20": 58041,
+      "person_dcabf80b9fbbde60": 11162,
+      "person_04dfb18390d8a66e": 10652,
+      "person_7be23e60e7fa9384": 65710
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-SD:us-house:00:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.18092882518681436,
+     "localStanding": -0.1477820680224609,
+     "recognition": 0.7109580874450303,
+     "platform": 6,
+     "incumbentLeanCenter": 0.39448043950174616,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.14975692235825158
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.12369471447202864
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.11028467661741058
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.0303896010377408
+      }
+     ],
+     "kp": 0.5431272995098867
+    },
+    {
+     "id": "person_7be23e60e7fa9384",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6815971475063869,
+     "platform": 6,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.08767986442342292
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.08441862253686677
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.0807591298062789
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.10300077463255948
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.06681410102620562
+      }
+     ],
+     "kp": 0.06533356203487761
+    },
+    {
+     "id": "person_04dfb18390d8a66e",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.6603433113172035,
+     "platform": 3,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.035997832691654325
+      }
+     ],
+     "kp": 0.0029432687053391193,
+     "position": -0.270331,
+     "pull": 0.0029432687053391193
+    },
+    {
+     "id": "person_dcabf80b9fbbde60",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 0.41837944149732054,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.030439392082153512
+      }
+     ],
+     "kp": 0.07144788028519589,
+     "position": 0.1103755,
+     "pull": 0.07144788028519589
+    }
+   ]
+  }
+ ],
+ "secs": 287
+}

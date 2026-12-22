@@ -1,0 +1,1126 @@
+{
+ "kind": "county",
+ "arm": "campaign",
+ "place": "Stateline, Nevada",
+ "key": "3269200",
+ "seed": "05c03e5cfc957f8f4596d0e45b3bd0cf8d32fe3b1ee57f156a20737c2105eaca",
+ "contest": "contest:seat:gus2025:169980:board:0:2026-11-03",
+ "title": "County Commissioner",
+ "date": "2026-11-03",
+ "filedOn": "2026-01-12",
+ "waived": "short on 2026-03-14",
+ "me": "person_ad5da1a3f68d312f",
+ "names": {
+  "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": "Mercer/Democratic/on-ballot",
+  "person_ad5da1a3f68d312f": "MEMcGee/none/on-ballot",
+  "person_48aa8ee8e75ecf4a": "Spencer/Democratic/withdrawn"
+ },
+ "acts": {
+  "interview": 13,
+  "interview-answered": 13,
+  "canvass": 85,
+  "volunteer": 14,
+  "raise-money": 28,
+  "endorsement": 14,
+  "forum": 4,
+  "event": 2,
+  "mail": 1,
+  "ad": 1
+ },
+ "refused": {
+  "forum": "Campaign day choice not available: forum",
+  "event": "Campaign day choice not available: event",
+  "interview": "Campaign day choice not available: interview"
+ },
+ "campaign": {
+  "doors": 4993,
+  "countedReached": 0,
+  "raised": 257800,
+  "spent": 225054,
+  "volunteers": 8,
+  "endorsements": 27
+ },
+ "voters": [
+  {
+   "id": "person_2a20efb3aec67af5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5719f6bd1e932a06",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_686a26d805dea446",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a5af09736a9665b1",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ad5da0a3f68d2f7c",
+   "volunteer": true,
+   "endorser": true,
+   "kin": true,
+   "self": false
+  },
+  {
+   "id": "person:filing-officer:jurisdiction_f7ece0c692d77867:municipalOffice",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:1:jurisdiction_f7ece0c692d77867:head:0",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:1:jurisdiction_f7ece0c692d77867:owner:0",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:1:jurisdiction_f7ece0c692d77867:reporter:0",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:2:jurisdiction_f7ece0c692d77867:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:3:jurisdiction_f7ece0c692d77867:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:radio:0:jurisdiction_f7ece0c692d77867:reporter:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": {
+  "adults": 36,
+  "raceVoters": 52003,
+  "homeShare": 1,
+  "signalShare": 1,
+  "who": {
+   "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": {
+    "namedHeard": 35,
+    "named": 36,
+    "countedReached": 0,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 35,
+    "met": 166,
+    "opens": {
+     "opens": 166,
+     "knocks": 613,
+     "own": 166,
+     "hours": 38.61492634645961,
+     "asked": 166
+    },
+    "acts": {
+     "group-endorsement": 18,
+     "door": 158,
+     "retold": 107,
+     "endorsement": 63,
+     "town-hall": 28,
+     "mail": 8,
+     "ad": 4,
+     "debate": 12
+    },
+    "work": 0.003192123531334731,
+    "ads": 0.05555555555555555,
+    "mail": 0,
+    "nat": 0.3333333333333333,
+    "sig": 0.6111111111111112,
+    "all": 0.6111111111111112,
+    "stories": 296,
+    "byKind": {
+     "town-hall": 153,
+     "committee-hearing": 88,
+     "public-comment*": 28,
+     "press.letter*": 2,
+     "press.letter": 1,
+     "crime.victimized": 1,
+     "candidate-announced": 1,
+     "campaign-endorsed": 10,
+     "campaign-gift": 10,
+     "profile": 1,
+     "primary-result": 1
+    },
+    "pn": 0,
+    "ps": 0.19444444444444445,
+    "pa": 0.5,
+    "pHome": 0.5292851694453524,
+    "pSignal": 0.24162610632862336,
+    "pRest": 0.058570338890704954,
+    "pTown": 0.5292851694453524,
+    "pOutside": 0.5292851694453524,
+    "home": 0.6338884651241631,
+    "signal": 0.6338884651241631,
+    "rest": 0.3723802259271366,
+    "town": 0.6338884651241631,
+    "outside": 0.6338884651241631,
+    "stands": 4,
+    "position": -0.117476,
+    "doorSignAsks": 0,
+    "doors": 612
+   },
+   "person_ad5da1a3f68d312f": {
+    "namedHeard": 35,
+    "named": 36,
+    "countedReached": 0,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 35,
+    "met": 1303,
+    "opens": {
+     "opens": 1300,
+     "knocks": 7481,
+     "own": 581,
+     "hours": 517.5,
+     "asked": 1279
+    },
+    "acts": {
+     "volunteer-door": 719,
+     "retold": 611,
+     "interview": 62,
+     "door": 581,
+     "group-endorsement": 138,
+     "endorsement": 26,
+     "town-hall": 112,
+     "speech": 3,
+     "debate": 12
+    },
+    "work": 0.025056246754994904,
+    "ads": 0,
+    "mail": 0,
+    "nat": 0.3333333333333333,
+    "sig": 0.6111111111111112,
+    "all": 0.6111111111111112,
+    "stories": 217,
+    "byKind": {
+     "town-hall": 153,
+     "candidate-filed": 1,
+     "petition-checked": 1,
+     "interview*": 6,
+     "campaign-endorsed": 42,
+     "primary-result": 1,
+     "campaign-gift": 13
+    },
+    "pn": 0.3333333333333333,
+    "ps": 0.3333333333333333,
+    "pa": 0.3611111111111111,
+    "pHome": 0.3771192687601357,
+    "pSignal": 0.35003749783666316,
+    "pRest": 0.35003749783666316,
+    "pTown": 0.3771192687601357,
+    "pOutside": 0.3771192687601357,
+    "home": 0.6208552070713869,
+    "signal": 0.6208552070713869,
+    "rest": 0.35003749783666316,
+    "town": 0.6208552070713869,
+    "outside": 0.6208552070713869,
+    "stands": 33,
+    "position": -0.29174639393939394,
+    "doorSignAsks": 21,
+    "doors": 4993
+   }
+  }
+ },
+ "word": {
+  "yes": 0,
+  "yesPeople": 0,
+  "kept": 0,
+  "turnedOut": 0,
+  "unmet": 0,
+  "unmetVotes": 0
+ },
+ "mine": {
+  "namedFor": 12,
+  "namedOther": 0,
+  "namedHome": 1,
+  "counted": 0,
+  "countedVotes": 0,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 13
+ },
+ "pledgesAll": {
+  "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 13,
+  "person_48aa8ee8e75ecf4a": 2,
+  "person_ad5da1a3f68d312f": 13
+ },
+ "doorRows": 27,
+ "doorSignAsks": 21,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 36,
+   "named": {
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 6,
+    "person_ad5da1a3f68d312f": 12
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4667,
+     "votes": {
+      "person_ad5da1a3f68d312f": 3378,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 1288
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0610280659780653
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004086605442688677
+      }
+     ]
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.006601622947307697
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.04551394608603996
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0026391276034650447
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0077679216100040634
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0013447550558876597
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024486561211765488
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": 1,
+       "warmth": 0.03732737869875154
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.02090920311511711
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.03583054934814805
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024805118482353335
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.07910574074882705
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": -1,
+       "warmth": 0.081438084797269
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.081436150661965
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.05409789705002944
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.08112119932095495
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.07426530823119555
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0032127300879528204
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sample": 36,
+   "named": {
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 6,
+    "person_ad5da1a3f68d312f": 12
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4620,
+     "votes": {
+      "person_ad5da1a3f68d312f": 4367,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 253
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6338884651241631,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0610280659780653
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004086605442688677
+      }
+     ],
+     "kp": 0.6338884651241631
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6208552070713869,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.006601622947307697
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.04551394608603996
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0026391276034650447
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0077679216100040634
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0013447550558876597
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024486561211765488
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": 1,
+       "warmth": 0.03732737869875154
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.02090920311511711
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.03583054934814805
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024805118482353335
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.07910574074882705
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": -1,
+       "warmth": 0.081438084797269
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.081436150661965
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.05409789705002944
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.08112119932095495
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.07426530823119555
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0032127300879528204
+      }
+     ],
+     "kp": 0.6208552070713869,
+     "position": -0.29174639393939394,
+     "pull": 0.6208552070713869
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sample": 36,
+   "named": {
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 6,
+    "person_ad5da1a3f68d312f": 12
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4620,
+     "votes": {
+      "person_ad5da1a3f68d312f": 2817,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 648
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6338884651241631,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0610280659780653
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004086605442688677
+      }
+     ],
+     "kp": 0.6338884651241631
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6208552070713869,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.006601622947307697
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.04551394608603996
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0026391276034650447
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0077679216100040634
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0013447550558876597
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024486561211765488
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": 1,
+       "warmth": 0.03732737869875154
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.02090920311511711
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.03583054934814805
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024805118482353335
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.07910574074882705
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": -1,
+       "warmth": 0.081438084797269
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.081436150661965
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.05409789705002944
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.08112119932095495
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.07426530823119555
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0032127300879528204
+      }
+     ],
+     "kp": 0.6208552070713869,
+     "position": -0.29174639393939394,
+     "pull": 0.6208552070713869
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sample": 36,
+   "named": {
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 6,
+    "person_ad5da1a3f68d312f": 12
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4560,
+     "votes": {
+      "person_ad5da1a3f68d312f": 3855,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 704
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6338884651241631,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0610280659780653
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004086605442688677
+      }
+     ],
+     "kp": 0.5292851694453524
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6208552070713869,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.006601622947307697
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.04551394608603996
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0026391276034650447
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0077679216100040634
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0013447550558876597
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024486561211765488
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": 1,
+       "warmth": 0.03732737869875154
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.02090920311511711
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.03583054934814805
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024805118482353335
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.07910574074882705
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": -1,
+       "warmth": 0.081438084797269
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.081436150661965
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.05409789705002944
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.08112119932095495
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.07426530823119555
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0032127300879528204
+      }
+     ],
+     "kp": 0.3771192687601357,
+     "position": -0.29174639393939394,
+     "pull": 0.3771192687601357
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sample": 36,
+   "named": {
+    "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 6,
+    "person_ad5da1a3f68d312f": 12
+   },
+   "namedVoted": 18,
+   "namedN": 36,
+   "counted": {},
+   "countedEligible": 0,
+   "places": [
+    {
+     "id": "county:NV|Douglas County",
+     "name": "Douglas County",
+     "cast": 4560,
+     "votes": {
+      "person_ad5da1a3f68d312f": 2566,
+      "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0": 827
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person:press:outlet:newspaper:0:jurisdiction_f7ece0c692d77867:owner:0",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6338884651241631,
+     "platform": 4,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0610280659780653
+      },
+      {
+       "question": "budget-line:housing",
+       "position": 1,
+       "warmth": 0.004086605442688677
+      }
+     ],
+     "kp": 0.5292851694453524
+    },
+    {
+     "id": "person_ad5da1a3f68d312f",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.6208552070713869,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.006601622947307697
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.04551394608603996
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.0026391276034650447
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0077679216100040634
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0013447550558876597
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024486561211765488
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": 1,
+       "warmth": 0.03732737869875154
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.02090920311511711
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.03583054934814805
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.024805118482353335
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": 1,
+       "warmth": 0.07910574074882705
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": -1,
+       "warmth": 0.081438084797269
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": -1,
+       "warmth": 0.081436150661965
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.05409789705002944
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": 1,
+       "warmth": 0.08112119932095495
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": 1,
+       "warmth": 0.07426530823119555
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": 1,
+       "warmth": 0.0032127300879528204
+      }
+     ],
+     "kp": 0.3771192687601357,
+     "position": -0.29174639393939394,
+     "pull": 0.3771192687601357
+    }
+   ]
+  }
+ ],
+ "secs": 56
+}

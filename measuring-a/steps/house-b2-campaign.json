@@ -1,0 +1,1241 @@
+{
+ "kind": "house",
+ "arm": "campaign",
+ "place": "Waterview, Maryland",
+ "key": "2481925",
+ "seed": "582e81de61ef4e6e500ec473c297239c0ad70a4f0a91ea82e9a32f327f081e13",
+ "contest": "contest:seat:US-MD:lower:37B:0:2026-11-03",
+ "title": "Delegate",
+ "date": "2026-11-03",
+ "filedOn": "2025-12-26",
+ "waived": "short on 2026-02-25",
+ "me": "person_f6356f19cd6b5343",
+ "names": {
+  "official:term:seat:US-MD:lower:37B:0:2025-01-20": "Saunders/Democratic/on-ballot",
+  "official:term:seat:US-MD:upper:001:0:2025-01-20": "Fitzgerald/Democratic/on-ballot",
+  "person_f6356f19cd6b5343": "MEVaughn/none/on-ballot",
+  "official:term:seat:US-MD:upper:017:0:2025-01-20": "Olsen/Democratic/withdrawn",
+  "official:term:seat:US-MD:upper:047:0:2025-01-20": "Rosales/Democratic/withdrawn"
+ },
+ "acts": {
+  "canvass": 86,
+  "volunteer": 15,
+  "raise-money": 28,
+  "interview": 13,
+  "interview-answered": 13,
+  "endorsement": 14,
+  "forum": 4,
+  "event": 3,
+  "mail": 1,
+  "ad": 1
+ },
+ "refused": {
+  "event": "Campaign day choice not available: event",
+  "forum": "Campaign day choice not available: forum",
+  "interview": "Campaign day choice not available: interview"
+ },
+ "campaign": {
+  "doors": 13949,
+  "countedReached": 204,
+  "raised": 280300,
+  "spent": 270110,
+  "volunteers": 17,
+  "endorsements": 28
+ },
+ "voters": [
+  {
+   "id": "person_1b543d0a49390caf",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1cbb44503750b18e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1e402cb64fcf69b2",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_23c8884cdd40c237",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5cf4779d024fd6b9",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5d7cbbd1e7ae3089",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5e4158d66baa4b9f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5f398825a23a71e8",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_6923d860f496e61b",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_6d2d14afcf821cc8",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_728ff3c8577bf08a",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_740cd45b12aef065",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_7e7225dd6c2cdaa3",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_91171e640ee43ee0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_9124c519838ed01b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_98178a1a017254c2",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_98178b1a01725675",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a76491044dd1c1b1",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ac574971a5a37f24",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_be76afe6464d0cae",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c5d1c23db011f306",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c6edba3f7479e96e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_cfbc56591fead9a0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_cff59bf25213687f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_e0dbd287ecd9c705",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_e3acce445d167aab",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_edd10c74d294f42f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f1eb7b433d1c52f3",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f200e4b18709aded",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f3f2c735a064963f",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f7387735cfec4510",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_f887dd19df2dc5b2",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_fa53b441f3f67ed8",
+   "volunteer": true,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:3:jurisdiction_0678cec6a1f8db10:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": null,
+ "word": {
+  "yes": 0,
+  "yesPeople": 0,
+  "kept": 0,
+  "turnedOut": 0,
+  "unmet": 9,
+  "unmetVotes": 0
+ },
+ "mine": {
+  "namedFor": 34,
+  "namedOther": 0,
+  "namedHome": 17,
+  "counted": 0,
+  "countedVotes": 0,
+  "countedNot": 0,
+  "gone": 2,
+  "yes": 53
+ },
+ "pledgesAll": {
+  "person_f6356f19cd6b5343": 53,
+  "official:term:seat:US-MD:upper:001:0:2025-01-20": 29,
+  "official:term:seat:US-MD:lower:37B:0:2025-01-20": 4
+ },
+ "doorRows": 93,
+ "doorSignAsks": 126,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 162,
+   "named": {
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 52,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 53,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 45,
+    "person_f6356f19cd6b5343": 44
+   },
+   "namedVoted": 97,
+   "namedN": 159,
+   "counted": {
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 2,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 0
+   },
+   "countedEligible": 8,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 11007,
+     "votes": {
+      "person_f6356f19cd6b5343": 410,
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 1717,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 3796,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 5085
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09647466740506935,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 6,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007448770933809143
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.021803121709658244
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.025306466290503513
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.06092077027708608
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004950425795082665
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.035214782838002306
+      }
+     ]
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 63,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.001414199667223866
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006184604458672038
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.01100952042579949
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00046906984489794747
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0036076986978032656
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0001255672325678963
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.00011685385579089509
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006656588925406982
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011055302695349555
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011796835289200626
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.004234382273547225
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007056543802254974
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0070438063155222755
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011663691591882745
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.20306797507588975,
+     "localStanding": 0,
+     "recognition": 0.9107142857142857,
+     "platform": 3,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.04473144671211086
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.030421369064251313
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "sample": 162,
+   "named": {
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 52,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 53,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 45,
+    "person_f6356f19cd6b5343": 44
+   },
+   "namedVoted": 97,
+   "namedN": 159,
+   "counted": {
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 2,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 0
+   },
+   "countedEligible": 8,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 9387,
+     "votes": {
+      "person_f6356f19cd6b5343": 410,
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 1416,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 3134,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 4427
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09647466740506935,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 6,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007448770933809143
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.021803121709658244
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.025306466290503513
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.06092077027708608
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004950425795082665
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.035214782838002306
+      }
+     ]
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 63,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.001414199667223866
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006184604458672038
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.01100952042579949
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00046906984489794747
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0036076986978032656
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0001255672325678963
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.00011685385579089509
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006656588925406982
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011055302695349555
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011796835289200626
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.004234382273547225
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007056543802254974
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0070438063155222755
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011663691591882745
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.20306797507588975,
+     "localStanding": 0,
+     "recognition": 0.9107142857142857,
+     "platform": 3,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.04473144671211086
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.030421369064251313
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sample": 162,
+   "named": {
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 52,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 53,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 45,
+    "person_f6356f19cd6b5343": 44
+   },
+   "namedVoted": 97,
+   "namedN": 159,
+   "counted": {
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 2,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 0
+   },
+   "countedEligible": 8,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 13421,
+     "votes": {
+      "official:term:seat:US-MD:lower:37B:1:2025-01-20": 1772,
+      "person_f6356f19cd6b5343": 867,
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 4529,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 6253
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09647466740506935,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 6,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007448770933809143
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.021803121709658244
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.025306466290503513
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.06092077027708608
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004950425795082665
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.035214782838002306
+      }
+     ]
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 63,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.001414199667223866
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006184604458672038
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.01100952042579949
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00046906984489794747
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0036076986978032656
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0001255672325678963
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.00011685385579089509
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006656588925406982
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011055302695349555
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011796835289200626
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.004234382273547225
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007056543802254974
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0070438063155222755
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011663691591882745
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.20306797507588975,
+     "localStanding": 0,
+     "recognition": 0.9107142857142857,
+     "platform": 3,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.04473144671211086
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.030421369064251313
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sample": 3,
+   "named": {
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 52,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 53,
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 45,
+    "person_f6356f19cd6b5343": 44
+   },
+   "namedVoted": 97,
+   "namedN": 159,
+   "counted": {
+    "official:term:seat:US-MD:lower:37B:1:2025-01-20": 2,
+    "official:term:seat:US-MD:lower:37B:0:2025-01-20": 2,
+    "official:term:seat:US-MD:upper:001:0:2025-01-20": 0
+   },
+   "countedEligible": 8,
+   "places": [
+    {
+     "id": "legislative:seat:US-MD:lower:37B:0",
+     "name": "seat:US-MD:lower:37B:0",
+     "cast": 18891,
+     "votes": {
+      "official:term:seat:US-MD:upper:001:0:2025-01-20": 8011,
+      "official:term:seat:US-MD:lower:37B:0:2025-01-20": 10880
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "official:term:seat:US-MD:lower:37B:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": -0.09647466740506935,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 6,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007448770933809143
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.021803121709658244
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:upper:001:0:2025-01-20",
+     "side": -1,
+     "isIncumbent": false,
+     "standing": -0.05974393641323944,
+     "localStanding": -0.05150263396755462,
+     "recognition": 1,
+     "platform": 7,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.025306466290503513
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.06092077027708608
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.004950425795082665
+      },
+      {
+       "question": "us-policy-positions:government-operations.all-mail-voting",
+       "position": -1,
+       "warmth": 0.035214782838002306
+      }
+     ]
+    },
+    {
+     "id": "person_f6356f19cd6b5343",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": -0.17974393641323944,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 63,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.001414199667223866
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006184604458672038
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.01100952042579949
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.00046906984489794747
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0036076986978032656
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0001255672325678963
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.raise-minimum-wage",
+       "position": 1,
+       "warmth": 0.00011685385579089509
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.006656588925406982
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011055302695349555
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011796835289200626
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.004234382273547225
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.007056543802254974
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.0070438063155222755
+      },
+      {
+       "question": "us-policy-positions:civil-family-community.ban-discrimination-in-housing-and-work",
+       "position": 1,
+       "warmth": 0.011663691591882745
+      }
+     ]
+    },
+    {
+     "id": "official:term:seat:US-MD:lower:37B:1:2025-01-20",
+     "side": 1,
+     "isIncumbent": true,
+     "standing": -0.20306797507588975,
+     "localStanding": 0,
+     "recognition": 0.9107142857142857,
+     "platform": 3,
+     "incumbentLeanCenter": 0.32534808459294884,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.04473144671211086
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.right-to-work",
+       "position": 1,
+       "warmth": 0.030421369064251313
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "secs": 245
+}

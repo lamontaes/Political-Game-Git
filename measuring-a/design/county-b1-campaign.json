@@ -1,0 +1,1351 @@
+{
+ "kind": "county",
+ "arm": "campaign",
+ "place": "Fort Ashby, West Virginia",
+ "key": "5428444",
+ "seed": "ace71f5e504220c715c899c695c79b85b43c623f7b5e83feaadd3f197f347fbd",
+ "contest": "contest:seat:gus2025:205629:board:0:2026-11-03",
+ "title": "County Commissioner",
+ "date": "2026-11-03",
+ "filedOn": "2025-12-02",
+ "waived": "",
+ "me": "person_c1cb0d0ab36639f0",
+ "names": {
+  "person_6d0e814051905ab6": "Rivers/Democratic/on-ballot",
+  "person_c1cb0d0ab36639f0": "MEMullins/none/on-ballot",
+  "person_d1e4c7f19e2803d3": "Griffith/Democratic/withdrawn"
+ },
+ "acts": {
+  "raise-money": 29,
+  "interview": 13,
+  "interview-answered": 13,
+  "forum": 3,
+  "canvass": 84,
+  "event": 1,
+  "volunteer": 14,
+  "endorsement": 14
+ },
+ "refused": {
+  "forum": "Campaign day choice not available: forum",
+  "event": "Campaign day choice not available: event",
+  "interview": "Campaign day choice not available: interview"
+ },
+ "campaign": {
+  "doors": 8450,
+  "countedReached": 690,
+  "raised": 174000,
+  "spent": 154364,
+  "volunteers": 13,
+  "endorsements": 24
+ },
+ "voters": [
+  {
+   "id": "person_001a726622c53a7c",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_1c144edfcba6e85e",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_2fee92838bcb888c",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_30a7a08965f9e2a5",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_41a3a0809da676b3",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_4460c9fc72243c79",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_486e156a47a8b512",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_4e695b65d5eb6b73",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_5588ff44296f783b",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_6508ef8f71b20fda",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_6c8caafb062efeaf",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_70bc8237baa3b6ba",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_7447b635232a5eed",
+   "volunteer": true,
+   "endorser": true,
+   "kin": true,
+   "self": false
+  },
+  {
+   "id": "person_88282b5606ccacda",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_8cc20ff6b4d7e422",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_8e2d6f52c0515f91",
+   "volunteer": true,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_917483a1d6fdab00",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a1afeaf816840008",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a9c20a327c4ba83c",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_a9c20b327c4ba9ef",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ad6b6709163308f8",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b14ed5bf47849933",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b587032e8a42cf23",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_b946b3e24d997af7",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_bd92e09b70a805b3",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c58abdbe76bce5c4",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_c58abebe76bce777",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_ca7d81752819a6d0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_cad58faac91c2621",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_d1e613bfef896305",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person_eafb2b97c635144b",
+   "volunteer": false,
+   "endorser": true,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:0:jurisdiction_6be964190ebcc7b0:owner:0",
+   "volunteer": false,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  },
+  {
+   "id": "person:press:outlet:newspaper:2:jurisdiction_6be964190ebcc7b0:owner:0",
+   "volunteer": true,
+   "endorser": false,
+   "kin": false,
+   "self": false
+  }
+ ],
+ "reach": {
+  "adults": 308,
+  "raceVoters": 21326,
+  "homeShare": 1,
+  "signalShare": 1,
+  "who": {
+   "person_6d0e814051905ab6": {
+    "namedHeard": 274,
+    "named": 275,
+    "countedReached": 616,
+    "adCounted": 30,
+    "mailC": 0,
+    "met0": 860,
+    "met": 2167,
+    "opens": {
+     "opens": 2167,
+     "knocks": 5704,
+     "own": 663,
+     "hours": 358.4064603375071,
+     "asked": 2167
+    },
+    "acts": {
+     "door": 367,
+     "retold": 1551,
+     "endorsement": 630,
+     "volunteer-door": 1220,
+     "group-endorsement": 95,
+     "mail": 745,
+     "ad": 231,
+     "town-hall": 40,
+     "interview": 25,
+     "debate": 101
+    },
+    "work": 0.10161419557306446,
+    "ads": 0.2012987012987013,
+    "mail": 0,
+    "nat": 0,
+    "sig": 0.6363636363636364,
+    "all": 0.6654545454545454,
+    "stories": 430,
+    "byKind": {
+     "chamber-organized": 7,
+     "town-hall": 47,
+     "legislative-vote*": 108,
+     "mayor.address": 5,
+     "office.introduced": 11,
+     "legislative-vote": 123,
+     "cause-group.ad-ran*": 4,
+     "campaign-endorsed": 69,
+     "campaign-gift": 50,
+     "primary-result": 6
+    },
+    "pn": 0,
+    "ps": 0.28363636363636363,
+    "pa": 0.5163636363636364,
+    "pHome": 0.652970640504835,
+    "pSignal": 0.4859790690184399,
+    "pRest": 0.2824580912693957,
+    "pTown": 0.652970640504835,
+    "pOutside": 0.652970640504835,
+    "home": 0.7599496159883069,
+    "signal": 0.7390756695525076,
+    "rest": 0.2824580912693957,
+    "town": 0.7599496159883069,
+    "outside": 0.7599496159883069,
+    "stands": 8,
+    "position": -0.159148875,
+    "doorSignAsks": 0,
+    "doors": 5704
+   },
+   "person_c1cb0d0ab36639f0": {
+    "namedHeard": 272,
+    "named": 275,
+    "countedReached": 690,
+    "adCounted": 0,
+    "mailC": 0,
+    "met0": 962,
+    "met": 3256,
+    "opens": {
+     "opens": 3238,
+     "knocks": 8450,
+     "own": 1497,
+     "hours": 564.5,
+     "asked": 3191
+    },
+    "acts": {
+     "group-endorsement": 448,
+     "volunteer-door": 1314,
+     "retold": 2746,
+     "interview": 258,
+     "town-hall": 120,
+     "door": 1241,
+     "speech": 18,
+     "endorsement": 102,
+     "debate": 102
+    },
+    "work": 0.15267919740927452,
+    "ads": 0,
+    "mail": 0,
+    "nat": 0.12363636363636364,
+    "sig": 0.12363636363636364,
+    "all": 0.5018181818181818,
+    "stories": 66,
+    "byKind": {
+     "candidate-filed": 2,
+     "interview*": 5,
+     "town-hall": 18,
+     "campaign-gift": 25,
+     "primary-result": 6,
+     "campaign-endorsed": 10
+    },
+    "pn": 0.12363636363636364,
+    "ps": 0.12363636363636364,
+    "pa": 0.19636363636363635,
+    "pHome": 0.3190621913725442,
+    "pSignal": 0.25743886027503693,
+    "pRest": 0.25743886027503693,
+    "pTown": 0.3190621913725442,
+    "pOutside": 0.3190621913725442,
+    "home": 0.5778801819820749,
+    "signal": 0.25743886027503693,
+    "rest": 0.25743886027503693,
+    "town": 0.5778801819820749,
+    "outside": 0.5778801819820749,
+    "stands": 33,
+    "position": 0.22115569696969695,
+    "doorSignAsks": 34,
+    "doors": 8450
+   }
+  }
+ },
+ "word": {
+  "yes": 0,
+  "yesPeople": 0,
+  "kept": 0,
+  "turnedOut": 0,
+  "unmet": 33,
+  "unmetVotes": 1.6826493168305616
+ },
+ "mine": {
+  "namedFor": 21,
+  "namedOther": 0,
+  "namedHome": 4,
+  "counted": 0,
+  "countedVotes": 0,
+  "countedNot": 0,
+  "gone": 0,
+  "yes": 25
+ },
+ "pledgesAll": {
+  "person_6d0e814051905ab6": 144,
+  "person_d1e4c7f19e2803d3": 1,
+  "person_c1cb0d0ab36639f0": 25
+ },
+ "doorRows": 162,
+ "doorSignAsks": 34,
+ "helpers": [
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": true,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "me"
+  },
+  {
+   "volunteer": true,
+   "endorser": false,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "not on the roll"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "stayed home"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "me"
+  },
+  {
+   "volunteer": false,
+   "endorser": true,
+   "ballot": "another"
+  }
+ ],
+ "out": [
+  {
+   "n": 0,
+   "sample": 292,
+   "named": {
+    "person_c1cb0d0ab36639f0": 33,
+    "person_6d0e814051905ab6": 127
+   },
+   "namedVoted": 160,
+   "namedN": 275,
+   "counted": {
+    "person_c1cb0d0ab36639f0": 2,
+    "person_6d0e814051905ab6": 10
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5267,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 347,
+      "person_6d0e814051905ab6": 4920
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662935684333007,
+     "localStanding": 0,
+     "recognition": 1,
+     "platform": 8,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0026991221100256435
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.058745941926410285
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.031285322902542635
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.1104541068470848
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.024495467652527927
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.008197034364672794
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.010744786645693736
+      }
+     ]
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.9967532467532467,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0019172935851534518
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.029604698120443404
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.00044194446058779
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0012770818618387753
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.stand-your-ground",
+       "position": 1,
+       "warmth": 0.003129228936924055
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.001410207041923495
+      },
+      {
+       "question": "us-policy-positions:environment-energy.clean-electricity-standard",
+       "position": -1,
+       "warmth": 0.006820404809987878
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0030224503870760985
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.005698447190579386
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+       "position": -1,
+       "warmth": 0.01884239557450006
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.006386725639495086
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.006084843963957363
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.010520265140252665
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.006612972945674811
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sample": 292,
+   "named": {
+    "person_c1cb0d0ab36639f0": 33,
+    "person_6d0e814051905ab6": 127
+   },
+   "namedVoted": 160,
+   "namedN": 275,
+   "counted": {
+    "person_c1cb0d0ab36639f0": 2,
+    "person_6d0e814051905ab6": 9
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5181,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 1316,
+      "person_6d0e814051905ab6": 3865
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662935684333007,
+     "localStanding": 0,
+     "recognition": 0.7599496159883069,
+     "platform": 8,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0026991221100256435
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.058745941926410285
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.031285322902542635
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.1104541068470848
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.024495467652527927
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.008197034364672794
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.010744786645693736
+      }
+     ],
+     "kp": 0.7599496159883069
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5778801819820749,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0019172935851534518
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.029604698120443404
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.00044194446058779
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0012770818618387753
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.stand-your-ground",
+       "position": 1,
+       "warmth": 0.003129228936924055
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.001410207041923495
+      },
+      {
+       "question": "us-policy-positions:environment-energy.clean-electricity-standard",
+       "position": -1,
+       "warmth": 0.006820404809987878
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0030224503870760985
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.005698447190579386
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+       "position": -1,
+       "warmth": 0.01884239557450006
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.006386725639495086
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.006084843963957363
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.010520265140252665
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.006612972945674811
+      }
+     ],
+     "kp": 0.5778801819820749,
+     "position": 0.22115569696969695,
+     "pull": 0.5778801819820749
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sample": 292,
+   "named": {
+    "person_c1cb0d0ab36639f0": 33,
+    "person_6d0e814051905ab6": 127
+   },
+   "namedVoted": 160,
+   "namedN": 275,
+   "counted": {
+    "person_c1cb0d0ab36639f0": 2,
+    "person_6d0e814051905ab6": 9
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5181,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 1132,
+      "person_6d0e814051905ab6": 3949
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662935684333007,
+     "localStanding": 0,
+     "recognition": 0.7599496159883069,
+     "platform": 8,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0026991221100256435
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.058745941926410285
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.031285322902542635
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.1104541068470848
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.024495467652527927
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.008197034364672794
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.010744786645693736
+      }
+     ],
+     "kp": 0.7599496159883069
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5778801819820749,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0019172935851534518
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.029604698120443404
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.00044194446058779
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0012770818618387753
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.stand-your-ground",
+       "position": 1,
+       "warmth": 0.003129228936924055
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.001410207041923495
+      },
+      {
+       "question": "us-policy-positions:environment-energy.clean-electricity-standard",
+       "position": -1,
+       "warmth": 0.006820404809987878
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0030224503870760985
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.005698447190579386
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+       "position": -1,
+       "warmth": 0.01884239557450006
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.006386725639495086
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.006084843963957363
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.010520265140252665
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.006612972945674811
+      }
+     ],
+     "kp": 0.5778801819820749,
+     "position": 0.22115569696969695,
+     "pull": 0.5778801819820749
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sample": 292,
+   "named": {
+    "person_c1cb0d0ab36639f0": 33,
+    "person_6d0e814051905ab6": 127
+   },
+   "namedVoted": 160,
+   "namedN": 275,
+   "counted": {
+    "person_c1cb0d0ab36639f0": 2,
+    "person_6d0e814051905ab6": 10
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5194,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 790,
+      "person_6d0e814051905ab6": 4404
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662935684333007,
+     "localStanding": 0,
+     "recognition": 0.7599496159883069,
+     "platform": 8,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0026991221100256435
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.058745941926410285
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.031285322902542635
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.1104541068470848
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.024495467652527927
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.008197034364672794
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.010744786645693736
+      }
+     ],
+     "kp": 0.652970640504835
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5778801819820749,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0019172935851534518
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.029604698120443404
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.00044194446058779
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0012770818618387753
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.stand-your-ground",
+       "position": 1,
+       "warmth": 0.003129228936924055
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.001410207041923495
+      },
+      {
+       "question": "us-policy-positions:environment-energy.clean-electricity-standard",
+       "position": -1,
+       "warmth": 0.006820404809987878
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0030224503870760985
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.005698447190579386
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+       "position": -1,
+       "warmth": 0.01884239557450006
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.006386725639495086
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.006084843963957363
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.010520265140252665
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.006612972945674811
+      }
+     ],
+     "kp": 0.3190621913725442,
+     "position": 0.22115569696969695,
+     "pull": 0.3190621913725442
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sample": 292,
+   "named": {
+    "person_c1cb0d0ab36639f0": 33,
+    "person_6d0e814051905ab6": 127
+   },
+   "namedVoted": 160,
+   "namedN": 275,
+   "counted": {
+    "person_c1cb0d0ab36639f0": 2,
+    "person_6d0e814051905ab6": 9
+   },
+   "countedEligible": 31,
+   "places": [
+    {
+     "id": "county:WV|Mineral County",
+     "name": "Mineral County",
+     "cast": 5194,
+     "votes": {
+      "person_c1cb0d0ab36639f0": 777,
+      "person_6d0e814051905ab6": 4325
+     }
+    }
+   ],
+   "field": [
+    {
+     "id": "person_6d0e814051905ab6",
+     "side": -1,
+     "isIncumbent": true,
+     "standing": 0.15662935684333007,
+     "localStanding": 0,
+     "recognition": 0.7599496159883069,
+     "platform": 8,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": 1,
+       "warmth": 0.0026991221100256435
+      },
+      {
+       "question": "budget-line:naturalResources",
+       "position": 1,
+       "warmth": 0.058745941926410285
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.031285322902542635
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.1104541068470848
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.024495467652527927
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.allow-multifamily-in-single-family-zones",
+       "position": 1,
+       "warmth": 0.008197034364672794
+      },
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": 1,
+       "warmth": 0.010744786645693736
+      }
+     ],
+     "kp": 0.652970640504835
+    },
+    {
+     "id": "person_c1cb0d0ab36639f0",
+     "side": 0,
+     "isIncumbent": false,
+     "standing": 0,
+     "localStanding": 0,
+     "recognition": 0.5778801819820749,
+     "platform": 33,
+     "scandal": 0,
+     "endorsed": [
+      {
+       "question": "us-policy-positions:housing-land-use.inclusionary-requirement",
+       "position": -1,
+       "warmth": 0.0019172935851534518
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+       "position": -1,
+       "warmth": 0.029604698120443404
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.00044194446058779
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.0012770818618387753
+      },
+      {
+       "question": "us-policy-positions:justice-public-safety.stand-your-ground",
+       "position": 1,
+       "warmth": 0.003129228936924055
+      },
+      {
+       "question": "us-federal-positions:trade.raise-tariffs",
+       "position": 1,
+       "warmth": 0.001410207041923495
+      },
+      {
+       "question": "us-policy-positions:environment-energy.clean-electricity-standard",
+       "position": -1,
+       "warmth": 0.006820404809987878
+      },
+      {
+       "question": "us-federal-positions:health.medicare-drug-price-negotiation",
+       "position": -1,
+       "warmth": 0.0030224503870760985
+      },
+      {
+       "question": "us-federal-positions:budget.pay-for-a-higher-debt-limit",
+       "position": 1,
+       "warmth": 0.005698447190579386
+      },
+      {
+       "question": "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+       "position": -1,
+       "warmth": 0.01884239557450006
+      },
+      {
+       "question": "us-federal-positions:energy-environment.limit-power-plant-carbon",
+       "position": -1,
+       "warmth": 0.006386725639495086
+      },
+      {
+       "question": "us-federal-positions:labor-commerce.raise-federal-minimum-wage",
+       "position": -1,
+       "warmth": 0.006084843963957363
+      },
+      {
+       "question": "us-federal-positions:immigration.admit-more-immigrants",
+       "position": -1,
+       "warmth": 0.010520265140252665
+      },
+      {
+       "question": "us-federal-positions:tax.raise-top-income-tax-rate",
+       "position": -1,
+       "warmth": 0.006612972945674811
+      }
+     ],
+     "kp": 0.3190621913725442,
+     "position": 0.22115569696969695,
+     "pull": 0.3190621913725442
+    }
+   ]
+  }
+ ],
+ "secs": 188
+}
