@@ -33,7 +33,9 @@ afterAll(() => {
   setBookkeeping(before);
 });
 
-const DRAWS = 4;
+// About half the places drawn hold no case (two of the first three in CI on
+// Dec 11), so four draws ran out one time in sixteen with nothing wrong.
+const DRAWS = 10;
 const STEP_DAYS = 30;
 const MAX_DAYS = 365;
 
