@@ -52,7 +52,7 @@ import {
 } from "../../../src/core2/outcome-web-model";
 import { coreAPI } from "../../../src/core2/state";
 import { propensityOf, type TurnoutParts } from "../../../src/core2/turnout";
-import { ageOnElection } from "../../../src/core2/turnout-web";
+import { ageOn } from "../../../src/core2/counted-groups";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 import { setKeepEveryonesWhy } from "../../../src/core2/why-kept";
 
@@ -241,7 +241,7 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
               (p) =>
                 p.alive !== false &&
                 p.placeId === placeId &&
-                ageOnElection(p.birthDate, closed.date) >= 18 &&
+                ageOn(p.birthDate, closed.date) >= 18 &&
                 control.people.get(p.id)?.alive !== false &&
                 control.people.has(p.id),
             )

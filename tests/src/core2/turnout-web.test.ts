@@ -19,6 +19,7 @@ import {
 } from "../../../src/core2/modules/outcome-web";
 import { turnoutsOn } from "../../../src/core2/modules/voting";
 import { propensityOf } from "../../../src/core2/turnout";
+import { ageOn } from "../../../src/core2/counted-groups";
 import { ageOnElection } from "../../../src/core2/turnout-web";
 import { coreAPI } from "../../../src/core2/state";
 
@@ -45,7 +46,7 @@ describe(`turnout and the outcome web (${place.name}, seed ${seed})`, () => {
       .filter(
         (p) =>
           p.placeId === row.placeId &&
-          ageOnElection(p.birthDate, world.core.date) >= 18,
+          ageOn(p.birthDate, world.core.date) >= 18,
       )
       .sort((a, b) => a.birthDate.localeCompare(b.birthDate));
     expect(adults.length).toBeGreaterThan(5);
