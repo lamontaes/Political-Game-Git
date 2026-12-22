@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { campaignView } from "../../../src/bench/campaign";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
+import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 
 // A tap on someone opens the scene that is the reason you are there (Dec 21): after a morning at the
@@ -10,6 +11,8 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 // player stays on the street until they have talked to them or gone on with the day. Before, the tap
 // opened a talk about nothing ("Working these days?") and the door scene came by itself a day later.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const CALL_DAYS = 4;
+const CALLS_TOWN = 10_000;
 const MAX_DRAWS = 6;
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -125,30 +128,44 @@ it(`every door that opened has its own scene the day it was knocked (seed ${seed
   }
 }, 900_000);
 
-it(`a donor on the phone talks about their gift, and people at your own event have no small talk (seed ${seed})`, async () => {
+it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
   setBookkeeping(false);
   try {
     const passed: string[] = [];
     for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
-      const place = drawPlace(seed, `tap-calls:${draw}`);
+      const place = drawPlace(
+        seed,
+        `tap-calls:${draw}`,
+        // A small town's first-time candidate knows almost no one with money to give.
+        (key) => (placePopulation(key, seed) ?? 0) >= CALLS_TOWN,
+      );
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const filingId = await announced(place, where, passed);
       if (!filingId) continue;
-      const day = (
-        await ask("POST", "/api/campaign/day", {
-          filingId,
-          kind: "raise-money",
-        })
-      ).body;
-      const gave = (day.calls as Json[]).filter((call) => call.givenMinor > 0);
-      if (!gave.length) {
-        passed.push(`${where}: no one called gave`);
-        continue;
+      // Calls are made day after day until someone gives and wants something back.
+      let gave: Json[] = [];
+      let donors: Json[] = [];
+      const tried = new Set<string>();
+      for (let days = 0; days < CALL_DAYS && !donors.length; days += 1) {
+        if (days) await ask("POST", "/api/advance", { mode: "day" });
+        const day = (
+          await ask("POST", "/api/campaign/day", {
+            filingId,
+            kind: "raise-money",
+          })
+        ).body;
+        gave = ((day?.calls ?? []) as Json[]).filter(
+          (call) => call.givenMinor > 0,
+        );
+        donors = ((day?.scene?.people ?? []) as Json[]).filter(
+          (row) => row.talkable,
+        );
+        tried.add(
+          day?.error ?? (gave.length ? "no line for their ask" : "no one gave"),
+        );
       }
-      const people = (day.scene?.people ?? []) as Json[];
-      const donors = people.filter((row) => row.talkable !== false);
       if (!donors.length) {
-        passed.push(`${where}: no line yet for what the donor wants`);
+        passed.push(`${where}: ${[...tried].join(", ")}`);
         continue;
       }
       const said: string[] = [];
@@ -166,6 +183,10 @@ it(`a donor on the phone talks about their gift, and people at your own event ha
         ).body;
         expect(story.talk.askerId, where).toBe(donor.personId);
         expect(String(story.talk.typeKey), where).toContain("donor-ask");
+        // They are on the phone, and the player asked them.
+        expect(JSON.stringify(story.narration), where).not.toMatch(
+          /in person|across from you|without being asked/,
+        );
         said.push(
           `${donor.name}: ${story.narration.map((l: Json) => l.text).join(" ")} / ${story.talk.opening.map((l: Json) => l.text).join(" / ")} / ${story.talk.tree.lines.map((l: Json) => l.text).join(" ")}`,
         );

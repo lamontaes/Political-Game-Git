@@ -674,6 +674,9 @@ export function swornLevelFacts(
 }
 
 /** One purpose scene of a moment, worded from its records. */
+/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
+const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+
 function composeBinding(
   core: Readonly<CoreState>,
   director: Director,
@@ -2388,6 +2391,9 @@ function composeBinding(
       core.data.parameters.playerDayStartMinute!.value,
   ))
     facts[mark] = { text: "yes", sourceRecordIds: [moment.causeId] };
+  // A line about coming in or sitting down is not for a letter or a call.
+  if (APART_SETTINGS.has(binding.setting.kind))
+    facts.apart = { text: "yes", sourceRecordIds: [moment.causeId] };
 
   const wording = options.includeHeld ? { includeHeld: true } : {};
   // A door on the player's own canvass: where the knock left the resident,
@@ -3744,9 +3750,6 @@ export function endingStrainHours(
         tieHoursBetween(core, a, b)
     : row.value;
 }
-
-/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
-const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
 
 /**
  * The player's reply in a scene with a purpose, by its path through the tree
