@@ -35,7 +35,7 @@ import {
   type BillRow,
   type Provision,
 } from "../core2/modules/legislature";
-import { placeOnAgenda, upcomingMeeting } from "../core2/modules/office-day";
+import { placeWhereItMeets } from "../core2/modules/office-day";
 import {
   allOffices,
   officeById,
@@ -223,10 +223,7 @@ function floorOf(core: CoreState, bill: BillRow) {
   const billId = bill.id;
   // A body with regular meetings posts the bill on its next agenda; a
   // chamber's bill waits for the floor, which names its date.
-  const agendaDate =
-    bill.status === "drafted" && upcomingMeeting(api, bill.bodyOfficeId)
-      ? placeOnAgenda(api, billId)
-      : undefined;
+  const agendaDate = placeWhereItMeets(api, billId);
   return {
     agendaDate,
     floorDate: agendaDate ?? floorDateOf(api, billId),

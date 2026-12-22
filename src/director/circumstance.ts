@@ -132,7 +132,7 @@ export interface CircumstanceRow extends CardFields {
   typeKey: string;
   impactParameter: string;
   everyParameter: string;
-  /** The spacing this row shares with others, by name: a scene from any of them holds the rest back too. Its own where absent. */
+  /** The spacing this row shares with others, by name: a scene from any of them holds the rest back too, and counts to one season's cap. Its own where absent. */
   spacedAs?: string;
 }
 
