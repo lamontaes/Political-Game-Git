@@ -2732,7 +2732,16 @@ export function composeSceneTalk(
         "narrate",
         none,
       );
-  if (!narrate && !options.setupTold)
+  // A purpose the bank has no narrator line for at all opens on the
+  // situation's own paragraph (story.ts), which purposeScene checks is there;
+  // one whose narrator lines need facts this record lacks is still skipped.
+  const narratorWritten =
+    sceneMovesWritten({
+      step: "narrate",
+      purpose,
+      ...(family ? { family } : {}),
+    }).length > zero;
+  if (!narrate && !options.setupTold && (narratorWritten || unusedGap))
     return {
       kind: "skipped",
       reason: unusedGap

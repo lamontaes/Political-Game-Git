@@ -121,6 +121,7 @@ import {
 } from "../core2/modules/jobs";
 import conversationRules from "./data/conversation-rules.json" with { type: "json" };
 import type { Director } from "./ledger";
+import { composeScene } from "./scene";
 import { doorReads } from "./door-facts";
 import { knockFacts, petitionAtDoor } from "./doors";
 import { officeSaid, raceMemberTitle } from "./cause-facts";
@@ -374,8 +375,20 @@ export function purposeScene(
       ...options,
       stopMinute: entry.stop?.at.minuteOfDay,
     });
-    if (result.kind === "composed")
-      return { kind: "composed", scene: { ...result.scene, unit } };
+    if (result.kind === "composed") {
+      // With no narrator line of its own the scene opens on the situation's
+      // paragraph (story.ts): never on nothing.
+      if (
+        result.scene.talk.narration.length ||
+        composeScene(core, director, personId, entry)?.narration.length
+      )
+        return { kind: "composed", scene: { ...result.scene, unit } };
+      skipped ??= {
+        kind: "skipped",
+        reason: `nothing written opens ${unit}: no narrator line of its own and no paragraph for its setting`,
+      };
+      continue;
+    }
     skipped ??= result;
   }
   return skipped;

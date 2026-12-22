@@ -865,11 +865,30 @@
         "sign": [
           "scene-talk.reply-agree.so-it-brings-purpose-and-costs-the-budget-nothing-i-ll-sign-it",
           "scene-talk.reply-agree.passed-with-nobody-against-it-and-it-does-i-ll-sign-it",
-          "scene-talk.reply-agree.it-costs-a-year-but-it-does-i-ll-sign-it"
+          "scene-talk.reply-agree.it-costs-a-year-but-it-does-i-ll-sign-it",
+          "scene-talk.reply-agree.grant-root-r3",
+          "scene-talk.reply-agree.grant-money-r2",
+          "scene-talk.reply-agree.grant-nocost-r0",
+          "scene-talk.reply-agree.grant-other-r1",
+          "scene-talk.reply-agree.grant-whose-r0",
+          "scene-talk.reply-agree.grant-cut-r0",
+          "scene-talk.reply-agree.grant-skip-r0",
+          "scene-talk.reply-agree.grant-noes-r0",
+          "scene-talk.reply-agree.grant-look-r0",
+          "scene-talk.reply-agree.grant-jobs-r0"
         ],
         "veto": [
           "scene-talk.reply-refuse.i-m-vetoing-it-costs-a-year-and-i-can-t-find-the-money-for-it",
-          "scene-talk.reply-refuse.i-ll-veto-the-members-who-voted-no-were-speaking-for-their-voters-and-i-won-t-ignore-that"
+          "scene-talk.reply-refuse.i-ll-veto-the-members-who-voted-no-were-speaking-for-their-voters-and-i-won-t-ignore-that",
+          "scene-talk.reply-refuse.grant-root-r4",
+          "scene-talk.reply-refuse.grant-money-r3",
+          "scene-talk.reply-refuse.grant-nocost-r2",
+          "scene-talk.reply-refuse.grant-other-r2",
+          "scene-talk.reply-refuse.grant-whose-r1",
+          "scene-talk.reply-refuse.grant-cut-r1",
+          "scene-talk.reply-refuse.grant-skip-r1",
+          "scene-talk.reply-refuse.grant-noes-r1",
+          "scene-talk.reply-refuse.grant-jobs-r1"
         ]
       },
       "state": "request",
