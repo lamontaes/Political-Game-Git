@@ -3694,7 +3694,8 @@ const sheets = {
                 ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
                 : []),
             ),
-            ...(gov.executive?.title
+            // The one who wrote it, unless that is the player, whose page this is to set.
+            ...(gov.executive?.title && !gov.youAreExecutive
               ? [
                   stripSection(
                     4,

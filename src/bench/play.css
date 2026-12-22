@@ -2730,6 +2730,11 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   overflow: hidden;
 }
+/* The desk is as tall as what waits on it: one question is never a panel of empty space. */
+#desk:not(:has(.bill-board)) {
+  bottom: auto;
+  max-height: calc(var(--vh) - var(--gutter) - calc(var(--vh) * 0.09) - 18px);
+}
 /* A bill read from the meeting or the desk takes a menu's frame: its three
    columns need the width, and squeezed into the side panel they ran over each
    other. */

@@ -207,7 +207,7 @@ try {
   const raise = page.locator('#sheet button[aria-label^="Increase"]').first();
   assert.ok(await raise.count(), "the books open on lines that can be raised");
   await raise.click();
-  await page.locator("#sheet", { hasText: "My change" }).waitFor();
+  await page.locator("#sheet", { hasText: /My change\s*\+\$/ }).waitFor();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget-raised.png` });
   await page.locator('[data-testid="sheet-close"]').click();
   const send = page.locator("#desk-items .action", {
