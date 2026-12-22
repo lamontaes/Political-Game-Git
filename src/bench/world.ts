@@ -747,9 +747,10 @@ function* benchWorldStages(
     watch: [],
     storyWords: wordPrintedStory,
     // A purpose stop opens only when its talk can be worded, as play words it.
-    purposeWords: (state, self, personId, entry, { keep }) => {
+    purposeWords: (state, self, personId, entry, { moment, keep }) => {
       const scene = purposeScene(state, self, personId, entry, {
         look: !keep,
+        ...(moment ? { moment } : {}),
       });
       if (!scene) return null;
       return scene.kind === "skipped"

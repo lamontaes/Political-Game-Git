@@ -401,7 +401,8 @@
           "purpose": "ask-vote",
           "requiresFacts": ["vote-tomorrow"],
           "key": "vote-sought",
-          "excludesFacts": ["asked-before"]
+          "excludesFacts": ["asked-before"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "calm",
@@ -426,7 +427,8 @@
           "role": "narrator",
           "purpose": "ask-vote",
           "requiresFacts": ["vote-today"],
-          "key": "vote-sought"
+          "key": "vote-sought",
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "calm",
@@ -452,7 +454,8 @@
           "purpose": "ask-vote",
           "requiresFacts": ["vote-tomorrow"],
           "key": "vote-sought",
-          "excludesFacts": ["asked-before"]
+          "excludesFacts": ["asked-before"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "calm",
@@ -25193,7 +25196,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "after": "accept",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["vote-tomorrow"]
         }
       ],
       "bearing": "relieved",
@@ -25323,7 +25327,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "outcome": "open",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["vote-tomorrow"]
         }
       ],
       "bearing": "hopeful",
@@ -25739,7 +25744,8 @@
           "role": "asked",
           "purpose": "ask-vote",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["asker-votes"]
         }
       ],
       "bearing": "calm",
@@ -25789,7 +25795,8 @@
           "role": "asked",
           "purpose": "ask-vote",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["asker-votes"]
         }
       ],
       "bearing": "calm",
@@ -25814,7 +25821,8 @@
           "role": "asked",
           "purpose": "ask-vote",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["asker-votes"]
         }
       ],
       "bearing": "calm",
@@ -73586,7 +73594,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "outcome": "open",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["vote-tomorrow"]
         }
       ],
       "bearing": "braced",
@@ -82898,7 +82907,8 @@
           "role": "asked",
           "purpose": "ask-vote",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["vote-tomorrow"]
         }
       ],
       "bearing": "guarded",
@@ -83080,7 +83090,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "after": "undecided",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["vote-tomorrow"]
         }
       ],
       "bearing": "calm",
@@ -83134,7 +83145,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "after": "undecided",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["vote-tomorrow"]
         }
       ],
       "bearing": "calm",

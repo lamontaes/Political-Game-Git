@@ -23,6 +23,7 @@ import {
   gapMarker,
   namesFor,
   requireCore,
+  roomNow,
   sceneNow,
   state,
   talkView,
@@ -87,7 +88,7 @@ export const talkRoutes: readonly Route[] = [
         const opens = tapOpens(requireCore(), state.director, me, other, at);
         if (opens === "scene") {
           // The scene plays in the room the player is standing in.
-          const { place, backdrop } = sceneNow(requireCore(), me);
+          const room = roomNow(requireCore(), me);
           const sceneMomentId = openReason(
             requireCore(),
             state.director,
@@ -95,7 +96,7 @@ export const talkRoutes: readonly Route[] = [
             other,
             at,
           );
-          state.tapped = { momentId: sceneMomentId, place, backdrop };
+          state.tapped = { momentId: sceneMomentId, ...room };
           send(200, { sceneMomentId });
           return;
         }

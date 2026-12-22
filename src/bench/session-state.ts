@@ -14,6 +14,7 @@ import { DevMode } from "./dev-mode";
 import { type Game } from "../core2/saves";
 import { playerNowV1 } from "../core2/player-stops-v1";
 import { visitPlace } from "./places";
+import { meetingSceneView } from "./office";
 import { type CampaignOuting, outingScene } from "./campaign";
 import { tapOpens, type Together } from "./meeting-reason";
 import {
@@ -142,10 +143,34 @@ export function sceneNow(current: CoreState, id: string) {
   return playing ? withTalkable(current, id as PersonId, scene) : scene;
 }
 
+/** The meeting holding the player's clock at its hour, by its record. */
+function heldAtMeeting(): string | undefined {
+  const packet = state.player?.packet;
+  return packet?.kind === "stop"
+    ? packet.stop.modules.find((row) => row.reasonKey === "office-day.meeting")
+        ?.recordId
+    : undefined;
+}
+
+/** The meeting the player is at, as its screen draws it: whoever has a vote to talk over can be tapped. */
+export function meetingNow(current: CoreState, id: PersonId) {
+  const scene = meetingSceneView(current, id, shownMinute() ?? 18 * 60);
+  return scene && withTalkable(current, id, scene);
+}
+
+/** The room the player is standing in, for a scene a tap opens there. */
+export function roomNow(current: CoreState, id: PersonId): StoryRoom {
+  const { place, backdrop } =
+    (heldAtMeeting() && meetingNow(current, id)) || sceneNow(current, id);
+  return { place, backdrop };
+}
+
 /** Where the player is and when, for what a tap on someone there opens. */
 export function togetherNow(current: CoreState, id: PersonId): Together {
   const { date, minuteOfDay } = playerNowV1(current, id);
   const when = { date, minuteOfDay };
+  const meetingId = heldAtMeeting();
+  if (meetingId) return { outing: false, meetingId, ...when };
   if (state.outing?.date === date) return { outing: true, ...when };
   const person = current.people.get(id)!;
   const { place, why } = scenePlace(current, id, state.player?.packet);

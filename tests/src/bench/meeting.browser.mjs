@@ -3,11 +3,14 @@
 // plays on to the meeting, and the panel shows the body's title, every member as a face,
 // and after a vote the result with its tally in words and each member's ring by how they voted.
 // Builds a world with the Advanced start (a place drawn from the seed) and steps in as a
-// member of a body. BENCH_SEED replays a world; SHOTS_DIR saves the screens.
+// member of a body, or as the mayor with ROLE=mayor, who has a member carry the bill. Before
+// the vote a member is tapped and asked for it, and the panel comes back after the talk.
+// BENCH_SEED replays a world; SHOTS_DIR saves the screens.
 // Run against a fresh bench: node tests/src/bench/meeting.browser.mjs
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { finishTalk, toReplies } from "../../support/start-life.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -43,10 +46,13 @@ try {
   const seed = new URL((await built).url()).searchParams.get("seed");
   await page.locator("#front-pick:not([hidden])").waitFor();
   const names = await page.locator("#pick-list button").allInnerTexts();
+  const mayor = process.env.ROLE === "mayor";
   const at = names.findIndex((t) =>
-    /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
+    mayor
+      ? /\bmayor\b/i.test(t)
+      : /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
   );
-  assert.ok(at >= 0, "no member of a body to step in as");
+  assert.ok(at >= 0, "nobody with that office to step in as");
   await page.locator("#pick-list button").nth(at).click();
   await page.locator("#pick-play").click();
   await page.waitForFunction(() =>
@@ -115,6 +121,29 @@ try {
   await page.waitForTimeout(1500);
   if (SHOTS)
     await page.screenshot({ path: `${SHOTS}/meeting-before-vote.png` });
+  // A member who can be tapped talks about the vote, in the same room, and the agenda comes back.
+  const asked = page.locator("#here .busts-person.talkable").first();
+  if (await asked.count()) {
+    await asked.click();
+    await page.locator("#talk:not([hidden])").waitFor();
+    assert.ok(!(await visible("meeting")), "the agenda covers the talk");
+    assert.ok(await toReplies(page), "the ask offers no reply");
+    if (SHOTS)
+      await page.screenshot({ path: `${SHOTS}/meeting-ask-colleague.png` });
+    console.log(
+      "asked before the vote:",
+      (await page.locator("#talk").innerText()).replace(/\s+/g, " "),
+    );
+    await finishTalk(page);
+    await page.locator("#meeting:not([hidden])").waitFor();
+    assert.equal(
+      await page.locator("#meeting-items .meeting-result").count(),
+      0,
+      "the talk moved the meeting on",
+    );
+    if (SHOTS)
+      await page.screenshot({ path: `${SHOTS}/meeting-after-ask.png` });
+  } else console.log("nobody at this meeting could be asked");
   const first = page.locator("#meeting-items .meeting-item").first();
   const seen = await page.evaluate(() => ({
     title: document.getElementById("meeting-title").textContent.trim(),

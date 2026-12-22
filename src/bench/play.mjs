@@ -649,7 +649,10 @@ document.addEventListener("keydown", (event) => {
   if ($("front").hidden) openSheet("options");
 });
 
+/** Draws the meeting the player is at again, once a talk there ends; unset with no meeting open. */
+let backToMeeting;
 async function renderScene({ keepBackdrop = false } = {}) {
+  if (backToMeeting) return backToMeeting();
   const scene = await api(`/api/scene?id=${encodeURIComponent(me.id)}`);
   // The opening's staged story sets the backdrop itself; setting the room's
   // here first would load two pictures in a row (owner, Oct 28, point 2).
@@ -1160,7 +1163,12 @@ function inMeeting() {
       $("meeting-adjourn").textContent =
         (scene.seated ? words.adjourn : words.leave) ?? "";
       setBackdrop(scene.backdrop);
-      drawHere(scene);
+      // A member with a vote to talk over is tapped before the item is taken
+      // up; the agenda is put away for the talk and comes back after it.
+      drawHere(scene, async (p) => {
+        show("meeting", false);
+        await talkTo(p.personId);
+      });
       $("card-place").textContent = scene.title;
       $("meeting-title").textContent = scene.title;
       $("meeting-items").replaceChildren(
@@ -1229,12 +1237,18 @@ function inMeeting() {
       };
     };
     const finish = () => {
+      backToMeeting = undefined;
       show("meeting", false);
       resolve();
     };
     $("meeting-adjourn").textContent = words.adjourn ?? "";
     show("meeting", true);
-    api("/api/meeting").then(draw);
+    backToMeeting = async () => {
+      const scene = await api("/api/meeting");
+      show("meeting", true);
+      draw(scene);
+    };
+    void backToMeeting();
   });
 }
 function atDesk() {
@@ -1995,7 +2009,7 @@ $("talk-next").addEventListener("click", async () => {
   // A story's end hands the room back to the one scene renderer, so the people in it can be
   // clicked to talk again (a story draws them without a click).
   await renderScene();
-  if (!$("continue").hidden) $("continue").click();
+  if (!backToMeeting && !$("continue").hidden) $("continue").click();
 });
 // Skip scene ends the address at once; the room is handed back as at its last Continue.
 $("talk-skip").addEventListener("click", async () => {
