@@ -1,0 +1,136 @@
+{
+  "id": "policy-republican-the-check",
+  "title": "The check",
+  "kind": "policy",
+  "party": "Republican",
+  "who": "Shy. Farmed for years. Hates this part of the job, is plain about it, and stops as soon as it's said.",
+  "about": "The government shouldn't pay big farms for being big. This President should know: that was the President's own check.",
+  "world": "Any year. The plainest of the lot.",
+  "order": "dreading this, no talker, a check in the mail, the neighbor who sold out, what the check bought, the stand, to farmers, Vice President, Congress one at a time, governors, a page taken out, go get warm",
+  "needs": [
+    "The President farmed for a living",
+    "The President wants to cut federal payments to farms"
+  ],
+  "fills": [
+    "What the President grew, and whose land they bought, come from the President's own record",
+    "Your opponent in the debates is the real one; 'he' and 'him' follow that record",
+    "Waits until the game keeps a President's own past",
+    "\"He\", \"him\" and \"his\" in the heard lines follow the President's own record"
+  ],
+  "boxes": [
+    {
+      "to": "people",
+      "text": "Good morning. I'll tell you the truth. I've been dreading this since November. I don't mean the job. I mean this part."
+    },
+    {
+      "to": "people",
+      "text": "I'm no good at it. The man I ran against was good at it. I stood next to him for three debates, and I'd get to listening to him, and I'd forget that it was my turn."
+    },
+    {
+      "to": "people",
+      "text": "I can sit up all night with a sick calf, and I can read a thing through to the end. I'm all right one at a time. But you people voted for me, so I'd better tell you what I'm going to do. Then we can all go in."
+    },
+    {
+      "to": "country",
+      "text": "I farmed. Corn and beans, mostly. And every year I got a check from the government. I never asked for it. It came in the mail, and I put it in the bank, the same as everybody did."
+    },
+    {
+      "to": "country",
+      "text": "It took me a while to notice how it worked. The bigger I got, the bigger the check got. It came in the bad years. It came in the good years, too. I had one year that was the best I ever had, and they sent me a check for it."
+    },
+    {
+      "to": "families",
+      "text": "There was a fellow down the road from me with eighty acres and a bad back. He got a check, too. I saw it once, and it wouldn't have filled up his truck. He held on as long as he could. Then he sold out, and I bought his place. I bought his place with the check."
+    },
+    {
+      "to": "families",
+      "text": "I haven't told that to many people. He was nice about it. He walked the whole eighty with me, and he showed me where it stays wet."
+    },
+    {
+      "to": "country",
+      "text": "So I want to cut those payments, and start with the biggest. That would've been me. If hail takes your crop, that's different, and we ought to help you. But there's a woman on her feet all day in a school kitchen, and they take it out of her pay. I don't see why she should have to help me buy my neighbor."
+    },
+    {
+      "to": "country",
+      "text": "The farmers are going to be sore at me. A lot of you voted for me because you figured I was one of you. I am. I couldn't have told you about it if I weren't."
+    },
+    {
+      "to": "vice-president",
+      "text": "The Vice President likes people, and that's been a big help. If you see a crowd today with somebody laughing in the middle of it, that's the Vice President. I'll be over by the coats."
+    },
+    {
+      "to": "congress",
+      "text": "Congress, I'm not going to make a speech at you. Come and see me. Come one at a time, if you can. I've got coffee, and I don't mind if nobody talks for a minute."
+    },
+    {
+      "to": "states",
+      "text": "And if you're the governor of a farm state, your phone's ringing already. Go ahead and give them my number. I'm better on the telephone."
+    },
+    {
+      "to": "close",
+      "text": "I had a page here about the future, and I took it out. I don't know any more about it than you do. I'll work hard, and when I get something wrong I'll come out and say so, even if I have to do it like this. That's all I've got. God bless you. Go in and get warm."
+    }
+  ],
+  "quote": "I bought his place with the check.",
+  "stands": [
+    {
+      "law": "cut federal payments to farms",
+      "stance": "for"
+    }
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["shy", "honest", "plain"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "heard": {
+    "stand": [
+      "He's going to cut what the government pays farmers. And he used to be one.",
+      "He wants to stop sending checks to the big farms."
+    ],
+    "gist": [
+      "He didn't want to be up there, and he told us about it. It was about farm checks.",
+      "He said he bought out his neighbor with government money, and he's sorry."
+    ],
+    "picture": [
+      "That man walking the field with him, showing him where it stays wet.",
+      "Him over by the coats. I'd be over by the coats."
+    ],
+    "liked": [
+      "It was the first one I ever watched all the way through. I kept wanting to help him.",
+      "He told on himself. In front of everybody."
+    ],
+    "doubted": [
+      "It's easy to say after you've cashed them.",
+      "A President ought to be able to give a talk. That's half of it."
+    ],
+    "helped": [
+      {
+        "when": "they farm a small place",
+        "text": "That's how it goes. My father walked somebody around, too."
+      },
+      {
+        "when": "they work for low pay",
+        "text": "That was me, with the school kitchen. I turned it up."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they farm and get payments",
+        "text": "That check's the only reason the bank will talk to me. He got his. Now he's going to shut the gate.",
+        "afraid": "money"
+      },
+      {
+        "when": "they sell to farmers",
+        "text": "If they haven't got it, they don't spend it. I sell seed.",
+        "afraid": "job"
+      }
+    ]
+  },
+  "sources": [
+    "Coolidge's plain addresses before 1925, for a President nobody took for a talker.",
+    "Santa Barbara Corpus of Spoken American English, SBC016 and SBC031: people who go quiet when it gets to be about them."
+  ]
+}

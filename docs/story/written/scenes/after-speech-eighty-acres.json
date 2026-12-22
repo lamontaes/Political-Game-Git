@@ -1,0 +1,268 @@
+{
+  "id": "after-speech-eighty-acres",
+  "title": "Left side down",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "Your front stairs, with a refrigerator on them",
+  "people": [
+    {
+      "id": "driver",
+      "role": "the man delivering your refrigerator",
+      "example": "Dean Ostrander",
+      "age": 48,
+      "knows_you": "You signed his clipboard two minutes ago",
+      "wants": "To get it up nine steps, and to tell somebody",
+      "knows": "What it was like at the other end of that walk around the field",
+      "has_wrong": "Isn't sure it's even the same man, and says so",
+      "label": "The delivery man"
+    }
+  ],
+  "needs": [
+    "You bought a refrigerator",
+    "The President's speech was the one about the farm check"
+  ],
+  "suits": {
+    "speech": ["policy-republican-the-check"]
+  },
+  "fills": [
+    "Whether his father's the neighbor in the speech comes from the President's record; if he isn't, it was a different buyer, and he still doesn't know",
+    "The farm, and what became of it, are on his family's record",
+    "\"He\" for the President follows the President's record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC031. Shape taken: a man telling a family story between other things he's got to do with his hands."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your new refrigerator is stuck on the fourth step. The delivery man's under it, with the strap over his shoulder, and you're up above, holding on to the top.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "driver",
+      "text": "Don't pull. If you pull, I've got it and you both. Just keep it from tipping. Is your radio on?",
+      "replies": [
+        {
+          "text": "It's the speech. They're playing it again.",
+          "next": "a3"
+        },
+        {
+          "text": "Do you want me to turn it off?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "driver",
+      "text": "I know it's the speech. I had it on in the truck. I had to pull over.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "driver",
+      "text": "No. Leave it. I had it on in the truck, and I had to pull over.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "driver",
+      "text": "Up on three. One, two.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "It bangs up onto the fifth step. He leans on it, and gets his breath, and he doesn't count again.",
+      "replies": [
+        {
+          "text": "You had to pull over?",
+          "next": "b3"
+        },
+        {
+          "text": "Take your time.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "driver",
+      "text": "That fella with the eighty acres. With the bad back. I think that's my dad.",
+      "replies": [
+        {
+          "text": "You think?",
+          "next": "c1"
+        },
+        {
+          "text": "The one who sold out to him?",
+          "next": "c2"
+        },
+        {
+          "text": "(Hold on to the refrigerator.)",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "driver",
+      "text": "He sold to somebody. I was nine or ten. He told us it was a man from up the road, and that he'd been fair about it. He never said a name. He never said one thing about it, after. We moved into town, and he drove a bread truck.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "driver",
+      "text": "I don't know that. I know he sold to somebody, when I was nine or ten. He said it was a man from up the road, and he'd been fair. He never told us the name. Then he drove a bread truck for the rest of his life.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "driver",
+      "text": "But I was there for the walk. \"He showed me where it stays wet.\" I was there! I had on my dad's boots. I walked behind the two of them the whole way, and I thought the man was there to fish.",
+      "replies": [
+        {
+          "text": "What do you remember about him?",
+          "next": "d1"
+        },
+        {
+          "text": "Is your dad living?",
+          "next": "d2"
+        },
+        {
+          "text": "Lots of people sold out back then.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "driver",
+      "text": "He didn't talk. My dad did all of it. He kept picking up dirt and looking at it, and then he'd put it back down where he got it. I remember that. He put it back.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "driver",
+      "text": "No. Six years. I'd have called him from the truck. I had the phone in my hand, and I'd dialed about half of it.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "driver",
+      "text": "I know it. There were four on our road. I bet you there are a hundred guys pulled over today.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "driver",
+      "text": "Okay. Two more, and then there's the turn. Left side down.",
+      "replies": [
+        {
+          "text": "(Left side down.)",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "You get it around the turn. There's a new scratch on the wall that's as long as your arm, and he puts his thumb on it, and shakes his head.",
+      "replies": [
+        {
+          "text": "Forget about the wall.",
+          "next": "e1"
+        },
+        {
+          "text": "Would you want to ask him? The President?",
+          "next": "e2"
+        },
+        {
+          "text": "Are you mad at him?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "driver",
+      "text": "I've got a kit in the truck for that.",
+      "next": "e2b"
+    },
+    {
+      "id": "e3",
+      "who": "driver",
+      "text": "I've been trying to work that out since about the bridge. He told it right. He didn't have to put in the part about the wet. I guess I'm mad he got to tell it, and my dad didn't.",
+      "next": "e2b"
+    },
+    {
+      "id": "e2",
+      "who": "driver",
+      "text": "And say what? \"Hello, I'm the kid in the boots\"?",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "driver",
+      "text": "My sister's going to say leave it alone. She was older. She remembers more of it than I do, and she never tells you until you've already gotten it wrong.",
+      "replies": [
+        {
+          "text": "Write to him. He'd want to know.",
+          "next": "f1"
+        },
+        {
+          "text": "Call your sister first.",
+          "next": "f2"
+        },
+        {
+          "text": "I'd leave it alone.",
+          "next": "f3"
+        },
+        {
+          "text": "Let's get this in the kitchen.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "driver",
+      "text": "You got anything to write on? I'll lose it if I don't do it now.",
+      "end": "He writes it standing up, on the top of your new refrigerator. It isn't long. He asks you how to spell \"drainage.\"",
+      "records": [
+        "You got Dean Ostrander to write to the President about his father's farm"
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "driver",
+      "text": "Yeah. I ought to. Can I use your phone? Mine's about dead.",
+      "end": "He sits on the box it came in. You can hear her from the other side of the kitchen. \"That wasn't dirt he was picking up,\" she's telling him. \"It was a tooth. You'd lost a tooth.\"",
+      "records": [
+        "Dean Ostrander called his sister from your kitchen about their father's farm"
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "driver",
+      "text": "That's what he'd have done. My dad.",
+      "end": "He plugs it in, and the two of you stand there until you hear it start.",
+      "records": [
+        "You told Dean Ostrander to leave it alone about his father's farm"
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "driver",
+      "text": "Right. Yeah. You've got food sitting out.",
+      "end": "He levels it, and he checks it twice with a marble. He's got one in his shirt pocket for that.",
+      "records": [
+        "Dean Ostrander thinks the President bought his father's farm"
+      ]
+    }
+  ]
+}

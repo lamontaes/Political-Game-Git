@@ -1,0 +1,141 @@
+{
+  "id": "hopeful-democrat-the-one-with-the-rag",
+  "title": "Who's my senator?",
+  "kind": "hopeful",
+  "party": "Democratic",
+  "who": "Young for it, and scared. Starts badly, loses the cards, and gets better as soon as there's one person to talk about.",
+  "about": "The people who live in the capital pay taxes and serve like anyone else, and nobody in the Senate answers to them. Make it a state.",
+  "world": "Any year. Only for a young President.",
+  "order": "nerves, the wrong card, young for this, five in the morning, a woman wiping chairs, her question, the cards go down, the stand, Congress's real reason, governors, Vice President, the hard part's over, back to her",
+  "needs": [
+    "The President is under fifty, and it was said against them",
+    "The District of Columbia isn't a state"
+  ],
+  "fills": [
+    "The frost on the chairs comes from the morning's weather; on a warm one it's rain",
+    "\"Mr.\" becomes \"Madam\" for the Chief Justice or the outgoing President when it's a woman",
+    "\"He\", \"him\" and \"his\" in the heard lines follow the President's own record"
+  ],
+  "boxes": [
+    {
+      "to": "occasion",
+      "text": "Hi. Okay. They told me to wait until it got quiet, and it got quiet, and now I'd kind of like it to be loud again."
+    },
+    {
+      "to": "occasion",
+      "text": "Mr. Chief Justice. Mr. President. Members of Congress. Governors. I have you all written down in the right order, because I was told that it matters, and I've just turned over two cards at once. So if you're somebody important and I haven't said you, I'm sorry. I'll come and find you after."
+    },
+    {
+      "to": "people",
+      "text": "I'm young for this. You might have heard. It came up a few times. When I told my grandmother I was running, she wanted to know if there'd be somebody else there with me, in the building."
+    },
+    {
+      "to": "people",
+      "text": "I had a beginning for this, and it was about history. I got up at five this morning and came out here by myself to practice it, because I wasn't sleeping anyhow. I wanted to see how far back it went. It goes back a lot farther when there are people in it."
+    },
+    {
+      "to": "country",
+      "text": "But there were people here. They were putting out the chairs. They were nearly done, and there was a woman coming down the rows with a rag, because there was frost on the seats. She was wiping off every one. She did it like she knew who was going to sit there."
+    },
+    {
+      "to": "country",
+      "text": "So I did the history part for her. She was very nice about it. She let me get all the way to the end, and then she said, \"Can I ask you something? Who's my senator?\" I thought it was a test. I said, \"Well, where do you live?\" And she said, \"Here.\""
+    },
+    {
+      "to": "country",
+      "text": "I'm going to put the cards down. She lives over that way, about a mile. She's lived there all her life. She pays the same taxes you do, and she's been on two juries, and her son's in the Navy. And there isn't one senator who has to pick up the phone when she calls. Not one. There's a hundred of them, and they work four blocks from her church."
+    },
+    {
+      "to": "country",
+      "text": "I want it to be a state. That's it. That's what I came up here to say, and it turns out that I didn't need the cards. Two senators, and somebody in the House whose vote counts, the same as anybody else gets. She asked me a simple question, and I want there to be an answer."
+    },
+    {
+      "to": "congress",
+      "text": "I know what some of you are thinking, because I can count, too. You're thinking about which party those two senators would come from. All right. Then say that. Say it to somebody who wiped off your chair this morning. Don't tell her it's about the Constitution unless it is."
+    },
+    {
+      "to": "states",
+      "text": "Governors, every one of your states had somebody who didn't want to let it in. They said it was too far away, or too small, or that the wrong kind of people lived there. They stood right around here and said it. Your people waited, some of them for years, and then one day somebody voted yes. I've never heard anybody say we ought to give one back."
+    },
+    {
+      "to": "vice-president",
+      "text": "Mr. Vice President, you told me last night to pick out one face in the crowd and talk to that one, and I'd be fine. I looked for her. She isn't here. She had to go and do the street.",
+      "swaps": [
+        {
+          "when": "the Vice President is a woman",
+          "text": "Madam Vice President, you told me last night to pick out one face in the crowd and talk to that one, and I'd be fine. I looked for her. She isn't here. She had to go and do the street."
+        }
+      ]
+    },
+    {
+      "to": "people",
+      "text": "I feel better, by the way. I don't know if you can tell. I'm going to be scared a lot in this job. I'm not going to hide it from you, because you'd see it. But I noticed something this morning. I'm all right when I've got somebody to be scared for."
+    },
+    {
+      "to": "close",
+      "text": "I told her that I'd say it. That was easy, at five in the morning, with only the two of us. So, ma'am, wherever you are, I said it. I left out the history. Thank you, everybody. God bless you, and go slow on the steps, they're still icy."
+    }
+  ],
+  "quote": "Don't tell her it's about the Constitution unless it is.",
+  "stands": [
+    {
+      "law": "admit the District of Columbia as a state",
+      "stance": "for"
+    }
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Democratic",
+    "temper": ["nervous", "earnest", "brave"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "heard": {
+    "stand": [
+      "She wants to make Washington, D.C., a state.",
+      "She said the people who live there ought to get two senators, the same as everybody else."
+    ],
+    "gist": [
+      "She was so nervous. And then she wasn't. It was about a woman who wiped off the chairs.",
+      "It was about how the people in Washington don't get to vote on anything."
+    ],
+    "picture": [
+      "That woman wiping off the chairs before anybody got there.",
+      "When she turned over two cards at once. My heart stopped."
+    ],
+    "liked": [
+      "She put the cards down, and she was a different person. I don't know what was on them, but I'm glad.",
+      "She told Congress to say the real reason. I yelled at the TV. The good kind of yelling."
+    ],
+    "doubted": [
+      "She's a child. I wanted to get up there and hold her hand. Is that what we want?",
+      "It's two free senators for her side. She even said so."
+    ],
+    "helped": [
+      {
+        "when": "they've lived in the District",
+        "text": "I lived there six years. You get used to it, and then you move and somebody asks who you're voting for, and you feel like a fool."
+      },
+      {
+        "when": "they clean or set up for a living",
+        "text": "I do chairs. Nobody's ever put that in a speech."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they're strongly against the President's party",
+        "text": "They can't win with the states we've got, so now they'll make another one."
+      },
+      {
+        "when": "their state is small",
+        "text": "There's already nobody who listens to us. Now there'd be two more in line."
+      }
+    ]
+  },
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026: a person at a public microphone who loses the place and finds it again when there's one thing to say.",
+    "Kennedy 1961 (presidency.ucsb.edu/documents/inaugural-address-2): the young President's address, for everything this one isn't.",
+    "The fights over letting in new states before 1912."
+  ],
+  "mentions": ["grandparent"]
+}

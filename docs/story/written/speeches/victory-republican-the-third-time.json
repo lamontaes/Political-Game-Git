@@ -1,0 +1,143 @@
+{
+  "id": "victory-republican-the-third-time",
+  "title": "The third time",
+  "kind": "victory",
+  "party": "Republican",
+  "who": "Past seventy. Ran twice before and lost. Slow, funny, in no hurry until it matters. Drove a truck in the Army at nineteen.",
+  "about": "This President has waited fifty years to say one thing: spend more on defense, and spend it on things that work.",
+  "world": "Any year. Only for an old President who's run before.",
+  "order": "a chair, two old speeches, what was wrong with them, a truck that wouldn't start, the four of them, the stand, Congress, a sister who disagrees, Vice President, governors and the Guard, those who got passed over, the chair again",
+  "needs": [
+    "The President is past seventy, and ran for President twice before and lost",
+    "The President drove a truck in the Army",
+    "The President wants to spend more on defense"
+  ],
+  "fills": [
+    "How many times the President ran, and at what age, come from the record",
+    "Where the truck didn't start, and what they were doing there, stay unsaid; the service itself is on the President's record",
+    "The sister is whoever in the President's family is against it",
+    "\"He\", \"him\" and \"his\" in the heard lines follow the President's own record"
+  ],
+  "boxes": [
+    {
+      "to": "people",
+      "text": "Thank you. Sit down, everybody. I'd like to. Somebody's put a chair right here behind me, and I've been told that nobody would think any less of me. We'll see how I do."
+    },
+    {
+      "to": "people",
+      "text": "I wrote a speech for this day when I was forty-six. I wrote another one when I was fifty-eight. I found the two of them this winter in the box with the Christmas lights. You didn't want either one of them, and I've read them over, and you were right."
+    },
+    {
+      "to": "people",
+      "text": "The first one's got the word \"bold\" in it nine times. In the second one, I'm mostly sore at the man who beat me the first time. I'm not going to read you those. There's something I've known since I was nineteen, and I left it out both times. They told me it was a downer."
+    },
+    {
+      "to": "country",
+      "text": "When I was nineteen, the Army gave me a truck to drive. It was older than I was. The heater didn't work, and you had to park it facing downhill, because that was how you started it. We thought it was the funniest thing. We used to salute it."
+    },
+    {
+      "to": "families",
+      "text": "Then one night we needed it, and we weren't on a hill. There were four of us. Two of us could walk, so we got out. I'm not going to tell you the names of the other two, because they've still got family, and they'd want to be asked. But I've said those names every night for fifty years, and I said them this morning."
+    },
+    {
+      "to": "country",
+      "text": "And every time I've lost, and I've lost plenty, that's where my mind went. I thought, well, there's another four years of some kid parking on a hill."
+    },
+    {
+      "to": "country",
+      "text": "So I want to spend more on the defense of this country. I don't mean parades. I mean trucks that start, and ships that can leave the dock, and a house on the base for somebody's wife and kids that hasn't got mold up the wall. It's going to cost a lot of money. If anybody tells you I said it wouldn't, I didn't."
+    },
+    {
+      "to": "congress",
+      "text": "The Congress has heard this from me before. I've been at it so long that I've said it to some of your fathers. They were very polite to me. They all told me that they'd look into it. I haven't got time for you to look into it."
+    },
+    {
+      "to": "families",
+      "text": "My sister thinks we spend too much on it already. She's told me so at every Christmas for thirty years, and she'll tell me at lunch today. She says that if you buy a thing like that, sooner or later somebody's going to use it. I don't laugh at that. I'm the one who's seen it used. I'll be slower to send anybody than any President you ever had. But if I do, they're going to go in something that runs."
+    },
+    {
+      "to": "vice-president",
+      "text": "Mr. Vice President, I know what they say. They say your main job is to stand there and listen for me to cough. Well, I walked up those steps ahead of you this morning, and I wasn't the one holding the rail.",
+      "swaps": [
+        {
+          "when": "the Vice President is a woman",
+          "text": "Madam Vice President, I know what they say. They say your main job is to stand there and listen for me to cough. Well, I walked up those steps ahead of you this morning, and I wasn't the one holding the rail."
+        }
+      ]
+    },
+    {
+      "to": "states",
+      "text": "Governors, the National Guard is yours until I call for them. So I went out to look at what they're driving. I got up in one, and I put my hand down on the left side of the wheel, without looking, right where the choke sticks. It still sticks."
+    },
+    {
+      "to": "people",
+      "text": "There's probably somebody listening who's wanted something for a long time, and got passed over for it, and by now people have quit asking. I'd like to tell you it comes to everyone. It doesn't. I had friends who'd have been better at this than I'll be, and they never got the chance. I don't know why it was me. I just never threw out the box."
+    },
+    {
+      "to": "close",
+      "text": "Well, that's it. I never did use the chair. I'd like somebody to write that down. God bless you all, and God bless anybody out there tonight who's trying to get something to start."
+    }
+  ],
+  "quote": "I haven't got time for you to look into it.",
+  "stands": [
+    {
+      "law": "spend more on defense",
+      "stance": "for"
+    }
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["patient", "dry", "stubborn"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "heard": {
+    "stand": [
+      "He wants to spend more on the military. On things that work, he said.",
+      "He's for more defense money. Trucks and ships, and houses for the families."
+    ],
+    "gist": [
+      "It was about an old truck he had in the Army that wouldn't start.",
+      "He's been trying to say this for fifty years, he said, and they wouldn't let him."
+    ],
+    "picture": [
+      "Him saying those two names every night.",
+      "He reached down without looking, and the thing still stuck."
+    ],
+    "liked": [
+      "He never sat down. I was watching the chair the whole time.",
+      "He said his sister's against it, and he let her have her say. I liked that."
+    ],
+    "doubted": [
+      "He's too old. I'm sorry. I like him, and he's too old.",
+      "There's always money for a truck. There's never any money for the fellow after he gets out of it."
+    ],
+    "helped": [
+      {
+        "when": "they served, or somebody in their house does",
+        "text": "Everything we had was older than I was. We had a radio you had to hit."
+      },
+      {
+        "when": "they work on a base or for a company that builds for the military",
+        "text": "If he means it, we'd be running a second shift by fall."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they depend on a program that competes for the money",
+        "text": "It's got to come from someplace. I get my insulin from someplace.",
+        "afraid": "money"
+      },
+      {
+        "when": "their child is near the age to serve",
+        "text": "My son's eighteen. I know he said he'd be slow. I'd still rather he had nothing to be slow about."
+      }
+    ]
+  },
+  "sources": [
+    "Jerry Brown 2011 (governors.library.ca.gov/addresses/39-JBrown03.html): an old man back in an office after a long time away. Shape taken: he goes to somebody younger, in a bad place, a long time ago.",
+    "Santa Barbara Corpus of Spoken American English, SBC031: an older person telling a story in the order it comes."
+  ],
+  "mentions": ["sibling"]
+}

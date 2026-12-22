@@ -1,0 +1,145 @@
+{
+  "id": "hopeful-republican-about-half",
+  "title": "About half",
+  "kind": "hopeful",
+  "party": "Republican",
+  "who": "Barely won, and knows it. Dry, careful, a listener. Would rather under-promise. Talks like somebody leaning on a fence.",
+  "about": "Half the country didn't want this President, so the first job is the one thing both halves kept asking for: that what a company knows about you belongs to you.",
+  "world": "Any year. Only for a President who barely won.",
+  "order": "to the people who voted no, the long night, a ranch where it came out even, what the margin means, looking for one thing, what people whispered, who's selling it, the law, Congress, Vice President, governors, those who wanted more, back to the ranch",
+  "needs": [
+    "The President barely won",
+    "The President wants one national law on personal data"
+  ],
+  "fills": [
+    "How long the count took, and whether the President went to bed thinking it was lost, come from the count",
+    "The precinct that came out even is a real one from the returns; the two brothers live there",
+    "\"He\", \"him\" and \"his\" in the heard lines follow the President's own record"
+  ],
+  "boxes": [
+    {
+      "to": "people",
+      "text": "Thank you. I'd like to start with the people who wish I weren't standing here, because there are about as many of you as there are of the other kind."
+    },
+    {
+      "to": "people",
+      "text": "You all know how close it was. I went to bed thinking I'd lost. I'd already called my mother and told her. Then I got up, and nobody knew, and nobody knew the day after that, either. A man at a gas station told me, \"I hope you win, just so I can quit watching.\" I've thought of him as my base."
+    },
+    {
+      "to": "country",
+      "text": "There was one little place, way out, where it came out dead even. It's mostly one road. And there are two brothers on it with ranches side by side, and one of them voted for me and one of them didn't, and they'd driven in to do it in the same truck."
+    },
+    {
+      "to": "country",
+      "text": "So I called up there. I got the one who'd voted against me, because the other one was out in the barn. I asked him if there'd been any trouble between them over it. He said, \"No. We've got calves.\""
+    },
+    {
+      "to": "people",
+      "text": "People have been telling me what it means, that it was so close. Some of my friends say to forget it. They say nobody remembers the score. Some of the others say I should sit on my hands for four years. I don't believe you told me either one of those. I think you told me to be careful, and not to show off."
+    },
+    {
+      "to": "country",
+      "text": "So I went back over everything I'd heard this past year, in all those diners and church basements, and I looked for something I'd heard from both kinds of people. They'll tell you we agree on more than we think. I looked, and I don't know that we do. But there was one thing. I heard it everywhere I went, and people lowered their voice when they told me."
+    },
+    {
+      "to": "families",
+      "text": "They'd say, \"I was on the phone with my sister, talking about a crib. The next day it was nothing but cribs.\" One man had gone to see a doctor about his heart. He hadn't told his kids. He got something in the mail about it, from a company he'd never heard of, and his daughter was the one who brought in the mail."
+    },
+    {
+      "to": "country",
+      "text": "Somebody sold them that. They sell where you drove, and what you looked up at two in the morning, and they can do it because you said they could. You pushed a button that said, \"I agree.\" You wanted to see if it was going to rain."
+    },
+    {
+      "to": "country",
+      "text": "I want one law for the whole country that says it belongs to you. They'd have to ask, in plain words, and you could say no, and they'd still have to tell you if it was going to rain. If you told them to throw it all out, they'd have to throw it out. I don't think that's a Republican idea, and I don't think it's a Democratic one. I think it's just manners."
+    },
+    {
+      "to": "congress",
+      "text": "There are people sitting behind me from both parties who've told me that they're for this. They told me separately. A couple of them asked me not to mention it to the other ones. I'm mentioning it."
+    },
+    {
+      "to": "vice-president",
+      "text": "Mr. Vice President, I'd like you to get them all in one room. You're good at that. Have them say it to each other, and don't let anybody go to lunch until they do.",
+      "swaps": [
+        {
+          "when": "the Vice President is a woman",
+          "text": "Madam Vice President, I'd like you to get them all in one room. You're good at that. Have them say it to each other, and don't let anybody go to lunch until they do."
+        }
+      ]
+    },
+    {
+      "to": "states",
+      "text": "Governors, some of you have a law like this already, and one or two of them are better than anything we've written. Send them to me. You can tell everybody we copied off of you."
+    },
+    {
+      "to": "people",
+      "text": "Now, some of you stood out in the rain for me, and you wanted me to come in here swinging. I know that. This isn't what you had in mind. I'm going to disappoint you now and then, and I thought I'd better get started while you're still in a good mood. And the rest of you are going to be against most of what I do, and you should say so. But if I ever do something you like, I'd take a postcard."
+    },
+    {
+      "to": "close",
+      "text": "I asked that fellow on the phone if there was anything he wanted me to tell the country. He thought about it for a while. Then he said he had to go, his brother was hollering for him. I'd like to be that kind of a President for you. I'd like you to be able to go and see what your brother wants. God bless you both, and God bless the United States."
+    }
+  ],
+  "quote": "I think you told me to be careful, and not to show off.",
+  "stands": [
+    {
+      "law": "one national privacy law for personal data",
+      "stance": "for"
+    }
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Republican",
+    "temper": ["careful", "dry", "modest"],
+    "congress": "any",
+    "margin": "narrow"
+  },
+  "heard": {
+    "stand": [
+      "He wants a law that says what they know about you is yours.",
+      "He's going to make them ask before they sell anything about you."
+    ],
+    "gist": [
+      "He talked about how close it was. He started right out with the people who didn't want him.",
+      "It was about your phone, and who's selling what's on it."
+    ],
+    "picture": [
+      "Those two brothers that voted different and drove there in the same truck.",
+      "\"No. We've got calves.\" I've been saying it all day."
+    ],
+    "liked": [
+      "I didn't vote for him, and he talked to me first. I didn't know what to do with that.",
+      "He said he wouldn't show off. We'll see. But he said it."
+    ],
+    "doubted": [
+      "Half the country's falling apart, and he's worried about cribs.",
+      "He won. He ought to act like it."
+    ],
+    "helped": [
+      {
+        "when": "something private about them got out",
+        "text": "That man with the heart. That was me, except it was my divorce."
+      },
+      {
+        "when": "they voted against the President",
+        "text": "He said I could be against it and say so. Fine. I'm going to."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "their work sells or uses people's information",
+        "text": "That's my whole department, what he's talking about. We don't read it. We just sell shoes.",
+        "afraid": "job"
+      },
+      {
+        "when": "they run a small business that finds customers that way",
+        "text": "It's how anybody finds me. I can't put up a billboard. I make dog collars."
+      }
+    ]
+  },
+  "sources": [
+    "Dayton 2011 (mprnews.org, inauguration speech): a governor after a near tie, speaking first to people who'd voted for the others.",
+    "Bush 2001 (presidency.ucsb.edu/documents/inaugural-address-52): the first address after a long count. Shape taken: say it early, and then go on."
+  ],
+  "mentions": ["parent"]
+}

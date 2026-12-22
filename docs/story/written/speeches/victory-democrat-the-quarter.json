@@ -1,0 +1,133 @@
+{
+  "id": "victory-democrat-the-quarter",
+  "title": "The quarter",
+  "kind": "victory",
+  "party": "Democratic",
+  "who": "Funny on purpose, and good at it. Loves a crowd. Knows exactly when to stop.",
+  "about": "People who work for a living pay what they owe. The ones at the very top should have to do it, too: raise the top rate.",
+  "world": "Any year.",
+  "order": "an apology to schoolchildren, thanks, an uncle, a shoe store in tax season, the customers with a shoebox, the man with two lawyers, the stand, will they leave?, Congress, Vice President, governors, one serious minute, the quarter",
+  "needs": ["The President wants a higher income tax rate at the very top"],
+  "fills": [
+    "The uncle and the shoe store come from the President's own family when there's one like that on record; the jokes stay",
+    "The uncle's vote is his own",
+    "\"He\", \"him\" and \"his\" in the heard lines follow the President's own record"
+  ],
+  "boxes": [
+    {
+      "to": "families",
+      "text": "Thank you! They tell me this gets printed up in a book, and that children will have to learn a piece of it by heart. Children, I'm so sorry. Learn this part. It's short."
+    },
+    {
+      "to": "people",
+      "text": "I'd like to thank everybody who voted for me. And I want to say something nice about my opponent. No, don't boo. Don't boo! My own uncle voted the other way. He told me so at Thanksgiving, with the bowl in his hand. I said, \"Why?\" And he said, \"I know you.\""
+    },
+    {
+      "to": "people",
+      "text": "Hang on to that uncle, we're going to need him. When I was a kid, he did people's taxes. Every winter he set up a card table and an adding machine in the window of the shoe store, and there'd be a line out the door. I sat next to him and sharpened the pencils. I was very good. We didn't need that many pencils."
+    },
+    {
+      "to": "country",
+      "text": "There were two kinds of customers. The first kind came in with a shoebox. That was the bus driver, and the lady from the bakery. They'd sit down with it on their knees, and they'd say, \"Is it bad?\" He'd add it all up and turn the machine around so they could see. And they'd get out their money and pay it. They counted it twice."
+    },
+    {
+      "to": "country",
+      "text": "Then once a year, Mr. Big came in. That isn't his name. I've still got family there. He owned the block. He owned the shoe store. He didn't have a shoebox, he had two lawyers, and one of them was there to carry the other one's coat. They'd be in there for about ten minutes, and there'd be some laughing."
+    },
+    {
+      "to": "country",
+      "text": "On his way out, he always gave me a quarter. I thought he was the nicest man in the world. I showed it to my uncle, and he took a look at it, and he said, \"Hang on to that. That's more than they're getting.\""
+    },
+    {
+      "to": "country",
+      "text": "I've told that story a thousand times, and I always get my laugh. But I've quit telling it to bakery ladies. They don't laugh. They already know how it ends. So here's what I want to do. I want to raise the income tax at the very top. Only at the very top. If you don't know whether I mean you, I don't mean you. The people I mean have already called."
+    },
+    {
+      "to": "country",
+      "text": "Now, they'll tell you that if we do that, he'll leave. He'll go and live on a boat. Well, I've met him, and he can't be by himself for five minutes. They'll tell you he'll quit working. And I always think it's interesting that they never say that about the bus driver. Nobody ever worries that we'll tax him so much he'll stay home. He'd like to know that was possible."
+    },
+    {
+      "to": "congress",
+      "text": "Congress, I know that some of you will have a hard time with this one, because some of you are him. Don't look around. I'll have to pay it, too. I looked it up. I'll complain about it, and you can come over to my house and complain with me, and then we'll write the check."
+    },
+    {
+      "to": "vice-president",
+      "text": "It'll be the Vice President's job to go on television and explain it. The Vice President has a very serious face. I've been told that mine doesn't help."
+    },
+    {
+      "to": "states",
+      "text": "Governors, some of this will be coming to you, for your roads. So before you get up and say what a terrible idea it is, I'd only ask you to drive home."
+    },
+    {
+      "to": "people",
+      "text": "I'm going to be serious for one minute. It says so right here on the page. I know that you're tired. You get up, and you go in, and they take it out before you ever see it, and then you read in the paper about somebody who found a way around it. After a while you start to feel stupid for paying. You aren't stupid. You're the only reason there's a road out there at all. I'd just like you to have some company."
+    },
+    {
+      "to": "close",
+      "text": "That's the end of the serious minute. I still have the quarter, you know. I was going to hold it up right now. It was going to be beautiful. I put it in a parking meter this morning by mistake. God bless you, God bless America, and somebody please go check on my car!"
+    }
+  ],
+  "quote": "If you don't know whether I mean you, I don't mean you.",
+  "stands": [
+    {
+      "law": "raise the top income tax rate",
+      "stance": "for"
+    }
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Democratic",
+    "temper": ["funny", "warm", "quick"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "heard": {
+    "stand": [
+      "He's going to raise taxes on the people at the very top.",
+      "He wants the richest people to pay more. Just them, he said."
+    ],
+    "gist": [
+      "He told a story about his uncle doing taxes in a shoe store. It was funny, and then it wasn't.",
+      "It was about rich people not paying their share. But he was funny about it."
+    ],
+    "picture": [
+      "The man with two lawyers, and one was there to carry the other one's coat.",
+      "The lady from the bakery, counting it out twice."
+    ],
+    "liked": [
+      "I laughed out loud. I was by myself in the kitchen.",
+      "I laughed, and then about an hour later I got mad. I think he meant to do that."
+    ],
+    "doubted": [
+      "He's very funny. That's what worries me.",
+      "They always say it's just the very top. Then one day you look up, and it's you."
+    ],
+    "helped": [
+      {
+        "when": "they work for low or middling pay",
+        "text": "\"Is it bad?\" That's what I say. Those are my exact words, every year."
+      },
+      {
+        "when": "they do taxes for a living",
+        "text": "I've had Mr. Big. I've got three of him. They do laugh."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "their income is at the very top",
+        "text": "I built that business out of a garage. I had a shoebox. Nobody ever gives you credit for the shoebox.",
+        "afraid": "money"
+      },
+      {
+        "when": "they work for one rich family or one big owner",
+        "text": "I work for a man like that. When he's mad about money, it isn't him who goes without.",
+        "afraid": "job"
+      }
+    ]
+  },
+  "sources": [
+    "Bush at the Correspondents' dinner, May 4, 2002 (presidency.ucsb.edu): how a President waits for a laugh and goes on. Shape only; there's no dinner here.",
+    "Santa Barbara Corpus of Spoken American English, SBC016: a story that gets told because it's always gotten a laugh."
+  ],
+  "mentions": ["uncle"]
+}

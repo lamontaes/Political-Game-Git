@@ -1,0 +1,302 @@
+{
+  "id": "after-speech-open-wide",
+  "title": "Not that rich",
+  "stage": "first-talk",
+  "tone": "comic",
+  "pattern": "A47 The first word on the address",
+  "place": "The dentist's chair",
+  "people": [
+    {
+      "id": "dentist",
+      "role": "your dentist",
+      "example": "Dr. Warren Fisk",
+      "age": 59,
+      "knows_you": "By your back teeth",
+      "wants": "To find out if you think he's rich",
+      "knows": "What his accountant told him, and he's still sore about it",
+      "has_wrong": "Thought he was Mr. Big",
+      "label": "Your dentist"
+    },
+    {
+      "id": "pam",
+      "role": "the woman who hands him things",
+      "example": "Pam Reyes",
+      "age": 50,
+      "knows_you": "Calls you the day before to remind you",
+      "wants": "To get to lunch",
+      "knows": "What he pays her",
+      "has_wrong": "",
+      "label": "His assistant"
+    }
+  ],
+  "needs": [
+    "You have an appointment with your dentist",
+    "The President's speech was the one about the uncle and the quarter"
+  ],
+  "suits": {
+    "speech": ["victory-democrat-the-quarter"]
+  },
+  "fills": [
+    "What the dentist and Pam make come from the practice's books; he's comfortable, and he's a long way below the top rate",
+    "\"He\" for the President follows the President's record",
+    "What the tooth needs is the player's own"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008 and SBC018. Shape taken: somebody who talks right through the work, to a person who can't answer."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're flat on your back under the light with your mouth open. Your dentist, Warren Fisk, has two fingers and a mirror in it. Pam Reyes is on the other side, holding the little hose.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "dentist",
+      "text": "Did you hear the speech? A little wider. The shoe store?",
+      "replies": [
+        {
+          "text": "Uh-huh.",
+          "next": "a3"
+        },
+        {
+          "text": "Unh-unh.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "dentist",
+      "text": "So you heard him say it. \"If you don't know whether I mean you.\"",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "dentist",
+      "text": "You ought to. It's very funny. He's got an uncle. Anyhow, he's going to tax the rich, and he says, \"If you don't know whether I mean you, I don't mean you.\"",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "dentist",
+      "text": "And I didn't know! I've got a boat. It's a small boat. I've got this place, and I've got my own parking space with my name on it. I didn't sleep. So this morning I called my accountant.",
+      "replies": [
+        {
+          "text": "Uh-oh.",
+          "next": "a6"
+        },
+        {
+          "text": "(Look at Pam.)",
+          "next": "a7"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "who": "dentist",
+      "text": "That's what I thought. Turn toward Pam.",
+      "next": "b1"
+    },
+    {
+      "id": "a7",
+      "who": "pam",
+      "text": "He called him at seven. The man was eating.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "dentist",
+      "text": "I said, \"Stan, how bad is it?\" And he said, \"How bad is what?\" I said, \"The top rate. The rich. Is it me?\" And he laughed. He didn't laugh like it was a joke. He put the phone down for a minute, and I could hear him telling his wife.",
+      "replies": [
+        {
+          "text": "(Laugh.)",
+          "next": "b2"
+        },
+        {
+          "text": "(Don't laugh.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "dentist",
+      "text": "Don't do that, I've got a pick in here.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "dentist",
+      "text": "You can laugh. Everybody else has. Just not while I've got the pick in.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "dentist",
+      "text": "\"It's not you, Warren.\" I've been doing this for thirty years! Rinse.",
+      "replies": [
+        {
+          "text": "(Rinse.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "For about ten seconds you've got your own mouth back.",
+      "replies": [
+        {
+          "text": "Isn't that good news?",
+          "next": "d1"
+        },
+        {
+          "text": "Did you want it to be you?",
+          "next": "d2"
+        },
+        {
+          "text": "How big is the boat?",
+          "next": "d3"
+        },
+        {
+          "text": "Is it going to be a cavity?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "dentist",
+      "text": "Of course it's good news. That's what Stan said. That's what my wife said. It's wonderful news. I went out and sat in the car.",
+      "next": "e1"
+    },
+    {
+      "id": "d2",
+      "who": "dentist",
+      "text": "No! Who'd want that? I wanted him to have to look it up.",
+      "replies": [
+        {
+          "text": "He could've at least looked it up.",
+          "next": "d5"
+        },
+        {
+          "text": "You wanted to be Mr. Big.",
+          "next": "d6"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "dentist",
+      "text": "Thank you.",
+      "next": "e1"
+    },
+    {
+      "id": "d6",
+      "who": "pam",
+      "text": "He gave me a quarter this morning. He thought it was funny.",
+      "next": "e1"
+    },
+    {
+      "id": "d3",
+      "who": "dentist",
+      "text": "It sleeps two. It says it sleeps two.",
+      "next": "e1"
+    },
+    {
+      "id": "d4",
+      "who": "dentist",
+      "text": "It's going to be two. I was going to tell you after.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "pam",
+      "text": "Ask him who else he thought it was going to be.",
+      "replies": [
+        {
+          "text": "Who else did you think it was?",
+          "next": "e2"
+        },
+        {
+          "text": "Did you think it was you, Pam?",
+          "next": "e3"
+        },
+        {
+          "text": "(Open up again.)",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "dentist",
+      "text": "I didn't say that. I said that if it was me, we might not be able to do the raises this year. I said \"might.\"",
+      "next": "e5"
+    },
+    {
+      "id": "e3",
+      "who": "pam",
+      "text": "I knew it wasn't me. I've seen me. But he said that if it was him, there might not be raises this year.",
+      "next": "e5"
+    },
+    {
+      "id": "e4",
+      "who": "pam",
+      "text": "He told me that if it was him, there might not be raises this year.",
+      "next": "e5"
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "text": "Nobody moves. The little hose is still going. Pam's looking at him over the top of you.",
+      "replies": [
+        {
+          "text": "So it isn't you. So there's raises.",
+          "next": "f1"
+        },
+        {
+          "text": "I'd kind of like to get this tooth done.",
+          "next": "f2"
+        },
+        {
+          "text": "(Look at the ceiling.)",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "dentist",
+      "text": "I walked right into that.",
+      "end": "\"Yes, you did,\" Pam says. She turns off the hose. You don't feel a thing on the first tooth.",
+      "records": [
+        "Pam Reyes says you got her a raise",
+        "You spoke up for Pam Reyes while you were in the dentist's chair"
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "pam",
+      "text": "I'd kind of like some things, too.",
+      "end": "He does the tooth. Nobody talks. It's the fastest filling you've ever had, and you can feel most of it.",
+      "records": ["You kept out of it between Pam Reyes and Dr. Fisk"]
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "There's a poster of a kitten up there, hanging on to a branch. You've never read the whole thing before.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "dentist",
+      "text": "We'll talk about it at lunch, Pam.",
+      "end": "\"We will,\" she says. He asks if you want the gas. You say yes, and Pam says, \"I'd take it.\"",
+      "records": ["You kept out of it between Pam Reyes and Dr. Fisk"]
+    }
+  ]
+}

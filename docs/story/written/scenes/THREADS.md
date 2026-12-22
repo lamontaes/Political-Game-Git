@@ -127,4 +127,4 @@ A girl teaches swimming on dry cement, and you tell her there'll be water. The m
 | 1     | Adults on the grass (`campaign-the-deep-end`)                    |                                         |                     |
 | 2     | The people who were here (`first-days-the-people-who-were-here`) | You promised something that costs money | Adults on the grass |
 
-Records written by all scenes: 522. Records a later scene uses: 70.
+Records written by all scenes: 552. Records a later scene uses: 70.

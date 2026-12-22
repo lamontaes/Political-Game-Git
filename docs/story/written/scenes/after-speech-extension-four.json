@@ -1,0 +1,319 @@
+{
+  "id": "after-speech-extension-four",
+  "title": "With the door shut",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "Your boss's office, with the door shut",
+  "people": [
+    {
+      "id": "boss",
+      "role": "your boss",
+      "example": "Glenn Pike",
+      "age": 57,
+      "knows_you": "Signs your time card; you've never been in here with the door shut",
+      "wants": "To help without having to say the word",
+      "knows": "A loan company called for you, and called back",
+      "has_wrong": "Thinks you'll quit from embarrassment, because somebody did once",
+      "label": "Your boss"
+    }
+  ],
+  "needs": [
+    "You have a job with a boss who knows you",
+    "You owe on a loan you're behind on",
+    "The President's speech was the one about the promise on page two"
+  ],
+  "suits": {
+    "speech": ["policy-democrat-page-two"]
+  },
+  "fills": [
+    "What you owe, and to whom, come from your own books",
+    "The boss's name and trade are the player's real one; the phone at the front desk is theirs",
+    "\"He\" for the President follows the President's record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC014, loan officers talking around what somebody owes. Shape taken: nobody says the number until they have to."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your boss, Glenn Pike, has asked you to come in and shut the door. He's got a pink phone message in his hand, and he's folded it so many times that it won't fold anymore.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "boss",
+      "text": "You're not in trouble. I want to say that first, because the last time I shut that door, a fella thought he was fired, and he left. I had to go get him out of his car.",
+      "replies": [
+        {
+          "text": "Okay. What is it?",
+          "next": "a3"
+        },
+        {
+          "text": "Should I sit down?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "boss",
+      "text": "Did you see the speech?",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "boss",
+      "text": "If you want. That one's broken. Take that one. Did you see the speech?",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "boss",
+      "text": "The part with the woman in the gym. She got the loan because he said he was going to fix it.",
+      "replies": [
+        {
+          "text": "I saw it.",
+          "next": "b2"
+        },
+        {
+          "text": "Glenn, what's on the paper?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "boss",
+      "text": "So did I. I was going to throw this away. Then I saw that, and I thought, no, somebody ought to say something to them.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "boss",
+      "text": "I'm getting to it. I'm not good at this. My wife told me to just hand it to you.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "boss",
+      "text": "They called here. It's one of those yellow sign places. They wouldn't tell Rita what it was about, and that's how you know what it's about. They've called twice.",
+      "replies": [
+        {
+          "text": "It's mine. I got behind.",
+          "next": "d1"
+        },
+        {
+          "text": "They've got the wrong person.",
+          "next": "d2",
+          "lie": "You owe on the loan",
+          "records": [
+            "You told your boss the loan company had the wrong person"
+          ]
+        },
+        {
+          "text": "That's not anybody's business here.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "boss",
+      "text": "Okay.",
+      "replies": [
+        {
+          "text": "How much did they tell her?",
+          "next": "d4"
+        },
+        {
+          "text": "I'm sorry they called you.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "boss",
+      "text": "Nothing. She made up a story for me about a magazine. But she's known since the first one. So has everybody. It's Rita.",
+      "next": "e1"
+    },
+    {
+      "id": "d5",
+      "who": "boss",
+      "text": "Don't be. I had one of those. My first year open. I made payroll with it, and it took me till the next Christmas to get out from under it. I never told anybody. I've told you, and I guess I told my wife last night.",
+      "next": "e1"
+    },
+    {
+      "id": "d2",
+      "who": "boss",
+      "text": "The wrong person.",
+      "replies": [
+        {
+          "text": "There's another one with my name.",
+          "next": "d6"
+        },
+        {
+          "text": "No. It's me.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "boss",
+      "text": "All right. That's what I'll tell them, then. Only, if you run into the other one, you can say that I had one of those once. It took me a year.",
+      "replies": [
+        {
+          "text": "(Leave it there.)",
+          "next": "x1"
+        },
+        {
+          "text": "Glenn. It's me.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "boss",
+      "text": "No, it isn't. That's what I told Rita. But it's my phone.",
+      "replies": [
+        {
+          "text": "I'll make them stop calling.",
+          "next": "x2"
+        },
+        {
+          "text": "All right. It's mine, and I'm behind.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "boss",
+      "text": "What I could do is give you two weeks ahead. It'd come back out a little at a time. It's not a favor. I'd want it in writing.",
+      "replies": [
+        {
+          "text": "Would you do that?",
+          "next": "e2"
+        },
+        {
+          "text": "No. I got myself into it.",
+          "next": "e3"
+        },
+        {
+          "text": "I'd rather have the hours than the money.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "boss",
+      "text": "I've got the paper here already. I typed it up at lunch. I spelled your name out, so check it.",
+      "next": "y1"
+    },
+    {
+      "id": "e3",
+      "who": "boss",
+      "text": "Yeah. That's what I said, too.",
+      "next": "y2"
+    },
+    {
+      "id": "e4",
+      "who": "boss",
+      "text": "I haven't got the hours. If I had the hours, I'd be giving them to you. I've got the two weeks.",
+      "next": "y3"
+    },
+    {
+      "id": "y1",
+      "who": "narrator",
+      "text": "It's half a page. He's put in how much, and when, and a line for each of you at the bottom.",
+      "replies": [
+        {
+          "text": "(Sign it.)",
+          "next": "z1"
+        },
+        {
+          "text": "Can I take it home and read it?",
+          "next": "z2"
+        }
+      ]
+    },
+    {
+      "id": "z1",
+      "who": "boss",
+      "text": "I'll tell Rita we don't know you.",
+      "end": "The phone at the front desk rings on your way past. Rita looks at the number, and looks at you, and lets it ring.",
+      "records": [
+        "Your boss gave you two weeks' pay ahead so you could pay off a loan",
+        {
+          "when": "chose:d5",
+          "text": "Glenn Pike told you he'd had one of those loans, too"
+        }
+      ]
+    },
+    {
+      "id": "z2",
+      "who": "boss",
+      "text": "That's what you should've done with the other one.",
+      "end": "He says it, and then he looks like he wishes he hadn't. You fold it up and put it in your shirt.",
+      "records": [
+        "Your boss has offered you two weeks' pay ahead, and you haven't signed",
+        {
+          "when": "chose:d5",
+          "text": "Glenn Pike told you he'd had one of those loans, too"
+        }
+      ]
+    },
+    {
+      "id": "y2",
+      "who": "boss",
+      "text": "Well, I'm not going to say it again. I'll leave the paper in the drawer, though. It's got your name on it. I can't use it for anybody else.",
+      "end": "You go back out. Rita doesn't look up, and she's the first one who always looks up.",
+      "records": [
+        "You turned down your boss's offer to help you with a loan",
+        {
+          "when": "chose:d5",
+          "text": "Glenn Pike told you he'd had one of those loans, too"
+        }
+      ]
+    },
+    {
+      "id": "y3",
+      "who": "boss",
+      "text": "You don't have to say today.",
+      "replies": [
+        {
+          "text": "Give me the two weeks, then.",
+          "next": "y1"
+        },
+        {
+          "text": "I'll think about it.",
+          "next": "y2"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "boss",
+      "text": "Tell Rita I'm off the phone.",
+      "end": "He isn't on the phone. He puts the pink paper in the drawer, and he doesn't throw it out.",
+      "records": [
+        "Your boss knows you're behind on a loan, and you told him it wasn't yours"
+      ]
+    },
+    {
+      "id": "x2",
+      "who": "boss",
+      "text": "How would you do that?",
+      "end": "You don't know, either. You tell him you'll take care of it, and he holds the door.",
+      "records": [
+        "Your boss knows a loan company is calling you, and you wouldn't talk about it"
+      ]
+    }
+  ]
+}

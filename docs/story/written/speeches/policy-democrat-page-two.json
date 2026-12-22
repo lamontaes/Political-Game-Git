@@ -1,0 +1,140 @@
+{
+  "id": "policy-democrat-page-two",
+  "title": "Page two",
+  "kind": "policy",
+  "party": "Democratic",
+  "who": "Starting over in the same job. Direct, a little worn, and more honest than the staff would like. Remembers faces.",
+  "about": "The first time, this President promised a cap on what anybody can charge for a loan, and let it slide. This time it gets done.",
+  "world": "Any year. A second term.",
+  "order": "reads an old promise out loud, what became of it, whose fault it was, a woman in a school gym, the same promise again, Congress, Vice President, governors, the other side's best point, people who haven't told anyone, whoever comes next",
+  "needs": [
+    "This President is starting a second term",
+    "The President promised a federal cap on what lenders can charge, and it hasn't passed"
+  ],
+  "fills": [
+    "What was promised the first time, and what became of it, come from the President's record; in the lines it's the loans",
+    "If Congress did vote on it, 'It never got a vote' becomes what the roll call says",
+    "\"He\", \"him\" and \"his\" in the heard lines follow the President's own record"
+  ],
+  "boxes": [
+    {
+      "to": "people",
+      "text": "Thank you. I've got a piece of paper here. It's what I said from this spot four years ago. I asked to see it because I'd started remembering it as a better speech than it was."
+    },
+    {
+      "to": "people",
+      "text": "Most of it isn't bad. Some of it we did, and you've listened to me brag about that for a year, so I'll leave it alone today. But there's a line at the bottom of page two. I said that nobody in this country ought to borrow three hundred dollars and still be paying on it two years later. I said we'd put a stop to that, and I said we'd do it right away."
+    },
+    {
+      "to": "country",
+      "text": "We didn't do it right away, and we didn't do it after that. You can find the place in nearly any town, over by the tire shop, with the big yellow sign. You walk in with a pay stub, and you walk out with three hundred dollars. It takes about ten minutes. Then you go back every payday until you've paid for it two or three times, and you still owe them the three hundred."
+    },
+    {
+      "to": "congress",
+      "text": "I could tell you that Congress wouldn't pass it. It never got a vote. But they aren't the ones who promised it to you. I am. There was always something else that week, and I let this go to the back of the line. The people who'd been waiting on it were used to waiting. That's really how I thought about it. I didn't say it out loud, but I thought it."
+    },
+    {
+      "to": "families",
+      "text": "A woman came up to me last fall in a school gym. She didn't want a picture. She said, \"You told us about the loans,\" and I said, \"Yes, ma'am, I did.\" And she said, \"Well, I believed you, so I went ahead and got one.\" She'd figured that by the time it came due, we'd have fixed it."
+    },
+    {
+      "to": "country",
+      "text": "I didn't have anything to say to her. I've got something now. I want a cap on what anybody can charge you for a loan. That goes for a bank, and it goes for the place with the yellow sign, and it goes for whoever keeps sending it to your phone. One number, for the whole country, and it's against the law to go over it. That's the same thing I told you the last time. I'm telling you again, because it's still true, and I still owe it to you."
+    },
+    {
+      "to": "congress",
+      "text": "So, to the Congress. It's a short bill. The last time, I sent it over to you and I waited to hear. This time I'm going to carry it over there myself, and find a chair. I've been told that I'm hard to be in a room with for very long. I'm counting on that."
+    },
+    {
+      "to": "vice-president",
+      "text": "Mr. Vice President, you told me two years ago that I was letting this one slide. I said we'd get to it. You've never brought it up since, and I've noticed you not bringing it up.",
+      "swaps": [
+        {
+          "when": "the Vice President is a woman",
+          "text": "Madam Vice President, you told me two years ago that I was letting this one slide. I said we'd get to it. You've never brought it up since, and I've noticed you not bringing it up."
+        },
+        {
+          "when": "the Vice President is new this term",
+          "text": "The Vice President is new, so here's your first job. The next time you hear me say, \"We'll get to it,\" I want you to ask me what day."
+        }
+      ]
+    },
+    {
+      "to": "states",
+      "text": "Governors, some of you went ahead without me. You put in your own cap, and the stores packed up and moved ten feet over the state line, and your people drove over there. You did it right. You just can't do it by yourselves."
+    },
+    {
+      "to": "country",
+      "text": "Now, the ones who make these loans have an argument, and I want to be fair to it. They say that if they can't charge what they charge, there'll be somebody with a dead car and a shift in the morning who can't get a loan from anyone. That's going to happen to some people. I know it is. I've gone back and forth on it. And I'd still rather help those people some other way than leave everyone else on the hook."
+    },
+    {
+      "to": "families",
+      "text": "If you've got one of these loans, I'd guess that you haven't told anybody in your house. People come up and tell me about it, and then they look around to see who heard. You aren't stupid. You had a car that wouldn't start, and somebody was nice to you, and they had the money right there in a drawer."
+    },
+    {
+      "to": "close",
+      "text": "I'm going to hang on to page two. Four years from now somebody else will be standing here, and I'll be over there in one of those chairs with a blanket on my knees. I'd like to be able to look that woman in the face, if she comes. God bless her, and God bless you. Thank you."
+    }
+  ],
+  "quote": "The people who'd been waiting on it were used to waiting.",
+  "stands": [
+    {
+      "law": "cap what lenders can charge on consumer loans",
+      "stance": "for"
+    }
+  ],
+  "suits": {
+    "year": "any",
+    "party": "Democratic",
+    "temper": ["honest", "warm", "stubborn"],
+    "congress": "any",
+    "margin": "any"
+  },
+  "heard": {
+    "stand": [
+      "He's going to put a limit on what they can charge you for a loan.",
+      "He wants a cap on loans, so they can't keep you paying forever."
+    ],
+    "gist": [
+      "He got up there and said he never did what he promised the last time.",
+      "It was about those loan places with the yellow signs."
+    ],
+    "picture": [
+      "That woman who went and got a loan because he said he'd fix it.",
+      "When he said he'd noticed the Vice President not bringing it up."
+    ],
+    "liked": [
+      "I never heard one of them say it was his own fault before. I had to sit down.",
+      "He said the other side of it, too. He didn't have to do that."
+    ],
+    "doubted": [
+      "He had four years. What was he doing, looking for the paper?",
+      "It's nice that he's sorry. She still had to pay it."
+    ],
+    "helped": [
+      {
+        "when": "they owe on a loan with high interest",
+        "text": "I'm not going to say how I know, but he's right about the drawer."
+      },
+      {
+        "when": "they lend for a credit union or a bank that charges less",
+        "text": "We'd lend to those people. They don't come in. They think we'll laugh at them."
+      }
+    ],
+    "hurt": [
+      {
+        "when": "they work for a lender that charges high rates",
+        "text": "I work in one of those places. I'm nice to people. I know their kids' names. And if he caps it, they'll close us by summer.",
+        "afraid": "job"
+      },
+      {
+        "when": "they've had nowhere else to borrow",
+        "text": "When my transmission went, nobody else would even look at me. What do I do next time?"
+      }
+    ]
+  },
+  "sources": [
+    "Newsom's second inaugural (governors.library.ca.gov/addresses/40-Newsom2.html): a second speech that stops to say mistakes were made. Shape only.",
+    "Bush 2005 (presidency.ucsb.edu/documents/inaugural-address-13): a second address that measures itself against the first."
+  ]
+}

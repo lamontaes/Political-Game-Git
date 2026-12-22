@@ -1,0 +1,316 @@
+{
+  "id": "after-speech-razor-blade",
+  "title": "It won't come off",
+  "stage": "first-talk",
+  "tone": "tense",
+  "pattern": "A47 The first word on the address",
+  "place": "The parking lot behind your apartment building, after dark",
+  "people": [
+    {
+      "id": "hana",
+      "role": "your upstairs neighbor, who voted for the one who lost",
+      "example": "Hana Brandt",
+      "age": 44,
+      "knows_you": "You carry each other's packages up; you've never talked about this",
+      "wants": "The sticker gone before she drives to work",
+      "knows": "Whose trucks are in the lot where she works",
+      "has_wrong": "Thinks you'd have said something if you minded it",
+      "label": "Your neighbor"
+    }
+  ],
+  "needs": [
+    "You live in an apartment building, and somebody lives upstairs",
+    "They voted for the one who lost",
+    "The President's speech was the one that began with the people who voted no"
+  ],
+  "suits": {
+    "speech": ["hopeful-republican-about-half"]
+  },
+  "fills": [
+    "Where she works comes from her record; it's a place where most of the others voted for the winner",
+    "\"He\" for the President follows the President's record",
+    "Whether anybody at work ever does anything comes from the people who work there"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028 and SBC051. Shape taken: two people busy with something small, so that the other thing can get said."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's somebody crouched down behind a car in the lot, with a flashlight in their teeth, scraping at the bumper. It's Hana Brandt, from upstairs. It's her own car.",
+      "replies": [
+        {
+          "text": "Hana?",
+          "next": "a2"
+        },
+        {
+          "text": "Did you lose something?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "hana",
+      "text": "Don't shine that. Oh. It's you.",
+      "next": "a4"
+    },
+    {
+      "id": "a3",
+      "who": "hana",
+      "text": "The election.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "hana",
+      "text": "I can't get it off. I got the last name off. I've been out here since he finished talking. I tried hot water first, and then I tried peanut butter.",
+      "replies": [
+        {
+          "text": "Peanut butter?",
+          "next": "a5"
+        },
+        {
+          "text": "(Hold the flashlight for her.)",
+          "next": "b1"
+        },
+        {
+          "text": "Why are you taking it off?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "hana",
+      "text": "My sister said. It just makes it smell nice.",
+      "next": "b2"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "You hold the light. She's using a razor blade in a holder, the kind for windows. There's half a first name left, and a flag.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "hana",
+      "text": "He got up there and started right in with us, did you see that? \"The people who wish I weren't here.\" And I was sitting there by myself, and I thought, I'm going to have to drive that car to work.",
+      "replies": [
+        {
+          "text": "What do you think they'd do?",
+          "next": "c1"
+        },
+        {
+          "text": "I thought it was nice, what he said.",
+          "next": "c2"
+        },
+        {
+          "text": "It's only a sticker.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "hana",
+      "text": "Nothing! They're nice. They gave me a cake when I had my surgery. I don't know. In October somebody put a grapefruit on the hood. It was just sitting there. I've been trying to work out for three months what that means.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "hana",
+      "text": "It was nice. He said to send a postcard. And I thought, he wants a postcard, and then I thought, that'd have my address on it. That's how I'm thinking now. I never used to be like this.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "hana",
+      "text": "That's what I said when I put it on. Half the lot had the other one. I thought, well, that's how you do it, you put yours, and they put theirs. Then they won.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "She works another corner loose, and it tears. Now it's half a flag.",
+      "replies": [
+        {
+          "text": "Did you ever ask anybody about the grapefruit?",
+          "next": "f1"
+        },
+        {
+          "text": "Leave it on. You've got a right to it.",
+          "next": "f2"
+        },
+        {
+          "text": "I voted for him, you know.",
+          "next": "f3",
+          "lie": "You didn't vote for the President"
+        },
+        {
+          "text": "I voted the same as you.",
+          "next": "f4",
+          "lie": "You didn't vote for the one who lost"
+        },
+        {
+          "text": "Give me the blade. I'll do it.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "hana",
+      "text": "And say what? \"Which one of you gave me a grapefruit?\"",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "g1"
+        },
+        {
+          "text": "No, I guess not.",
+          "next": "f5b"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "hana",
+      "text": "Oh, God. What if it was just a grapefruit? What if somebody was being nice, and I've been parking by the dumpster since October?",
+      "next": "z1"
+    },
+    {
+      "id": "f2",
+      "who": "hana",
+      "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with a grapefruit.",
+      "replies": [
+        {
+          "text": "I'll drive you tomorrow.",
+          "next": "z2"
+        },
+        {
+          "text": "Then take it off. I'll hold the light.",
+          "next": "z3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "hana",
+      "text": "You did?",
+      "replies": [
+        {
+          "text": "I did. And I wouldn't touch your car.",
+          "next": "g3"
+        },
+        {
+          "text": "I should've told you before.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "hana",
+      "text": "No, I know you wouldn't. You carried up my mattress. So, okay. What do you think, then? Would it bother you? If you came out in the morning and you saw it?",
+      "replies": [
+        {
+          "text": "No. I've been parked next to it since August.",
+          "next": "z4"
+        },
+        {
+          "text": "A little. I'd get over it.",
+          "next": "z5"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "hana",
+      "text": "Have you got one? I never saw one on yours.",
+      "replies": [
+        {
+          "text": "I didn't want anybody to know.",
+          "next": "g4"
+        },
+        {
+          "text": "I don't put anything on my car.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "hana",
+      "text": "So it was just me.",
+      "next": "z6"
+    },
+    {
+      "id": "f5",
+      "who": "hana",
+      "text": "Would you? My hands are so cold I can't tell if I'm on the sticker or the car.",
+      "next": "z3"
+    },
+    {
+      "id": "f5b",
+      "who": "hana",
+      "text": "No. I'll just take it off. Can you hold this?",
+      "next": "z3"
+    },
+    {
+      "id": "z1",
+      "who": "narrator",
+      "text": "She sits down on the curb with the blade in her lap. She's laughing, sort of.",
+      "end": "She leaves the half a flag. In the morning she's gone before you're up, and so is the car.",
+      "records": ["Hana Brandt is going to ask at work about the grapefruit"]
+    },
+    {
+      "id": "z2",
+      "who": "hana",
+      "text": "You don't get up at five.",
+      "end": "You're both in your car at twenty after five. She's brought you a coffee, and nobody has much to say.",
+      "records": [
+        "You drove Hana Brandt to work because she was scared to take her car"
+      ]
+    },
+    {
+      "id": "z3",
+      "who": "narrator",
+      "text": "It takes the two of you twenty minutes. When it's off, there's a clean place on the bumper, just the size and shape of it.",
+      "end": "\"Well, that's worse,\" she says. \"Now it looks like I took it off.\"",
+      "records": ["You helped Hana Brandt scrape the sticker off her car"]
+    },
+    {
+      "id": "z4",
+      "who": "hana",
+      "text": "Since August. And you never said.",
+      "end": "She puts the blade back in its holder. She's still looking at the bumper when you go in.",
+      "records": [
+        "Hana Brandt knows which way you voted",
+        "You told Hana Brandt her sticker didn't bother you"
+      ]
+    },
+    {
+      "id": "z5",
+      "who": "hana",
+      "text": "Okay. Well, that's honest.",
+      "end": "She goes back to scraping. You hold the light for her.",
+      "records": [
+        "Hana Brandt knows which way you voted",
+        "You told Hana Brandt her sticker would bother you a little"
+      ]
+    },
+    {
+      "id": "z6",
+      "who": "narrator",
+      "text": "She doesn't sound mad. She looks up at the windows, all of them, one floor at a time.",
+      "end": "You hold the light for her till it's done.",
+      "records": [
+        "You told Hana Brandt you voted the same way she did",
+        "Hana Brandt thought she was the only one in the building"
+      ]
+    }
+  ]
+}

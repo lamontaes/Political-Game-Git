@@ -1,0 +1,381 @@
+{
+  "id": "after-speech-red-on-red",
+  "title": "Red on red",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "The curb outside your place, with two hoods up",
+  "people": [
+    {
+      "id": "kid",
+      "role": "the neighbors' son, just out of school",
+      "example": "Cole Hatcher",
+      "age": 18,
+      "knows_you": "Grew up across the street; you've seen him fall off everything",
+      "wants": "Somebody to tell who isn't his mother",
+      "knows": "What he signed",
+      "has_wrong": "Thinks he's got to tell her tonight or never"
+    },
+    {
+      "id": "mom",
+      "role": "his mother, across the street",
+      "example": "Deb Hatcher",
+      "age": 45,
+      "knows_you": "A neighbor for years",
+      "wants": "To know what you two are doing out there",
+      "knows": "",
+      "has_wrong": "Thinks he had a job interview",
+      "label": "His mother"
+    }
+  ],
+  "needs": [
+    "You've got a car, and it won't start",
+    "The President's speech was the one about the truck on the hill"
+  ],
+  "suits": {
+    "speech": ["victory-republican-the-third-time"]
+  },
+  "fills": [
+    "What he's signed up for, and when he goes, come from the service's own rules; in the lines he goes in June",
+    "Whether he goes, and what happens to him there, belong to the game",
+    "\"He\" for the President follows the President's record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016 and SBC035. Shape taken: a parent and a grown child who keep talking about the wrong thing."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your car won't start. Cole Hatcher, from across the street, has pulled his truck around nose to nose with it, and he's got the cables over his neck like a scarf.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "kid",
+      "text": "Which one's yours? Is that the red? They're both so dirty I can't tell.",
+      "replies": [
+        {
+          "text": "That one. I think.",
+          "next": "a3"
+        },
+        {
+          "text": "Wipe it off. Don't guess.",
+          "next": "a4"
+        },
+        {
+          "text": "You're the one with the cables.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "kid",
+      "text": "You think. Okay. If I go flying, tell my mom it was quick.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "kid",
+      "text": "That's what the guy told me today. \"Don't guess.\" He gave me a test, and it was all pulleys.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "He rubs at it with his sleeve till you can see a plus sign. Red on red. He clips on the black one, down low, and stands back.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "kid",
+      "text": "I did something today.",
+      "replies": [
+        {
+          "text": "What did you do?",
+          "next": "b3"
+        },
+        {
+          "text": "Is it the truck? Did you hit something?",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "kid",
+      "text": "You know that speech? The old guy, and the truck wouldn't start? And there's two of them that could walk?",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "kid",
+      "text": "No! It wasn't even driving. It was that speech. The old guy, and the truck wouldn't start, and there were two of them that could walk.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "kid",
+      "text": "I went down there and signed up. This morning. The Army. I go in June. I told my mom I had an interview at the lumberyard.",
+      "replies": [
+        {
+          "text": "Does she know anything about it?",
+          "next": "c2"
+        },
+        {
+          "text": "Because of a speech?",
+          "next": "c3"
+        },
+        {
+          "text": "Congratulations.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "kid",
+      "text": "No. You do. And the guy with the pulleys.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "kid",
+      "text": "No. I don't know. I can fix a truck. I've been fixing this one since I was fourteen. And he gets up there and says they had to park it on a hill, and I thought, well, I'd have had that running.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "kid",
+      "text": "Oh. Thanks. You're the first one. I mean, you're the only one.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "kid",
+      "text": "Try it now.",
+      "replies": [
+        {
+          "text": "(Turn the key.)",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "It clicks. Across the street, his mother's come out on the porch with a dish towel.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "mom",
+      "text": "What are you two doing out there?",
+      "replies": [
+        {
+          "text": "Cole's giving me a jump!",
+          "next": "d4"
+        },
+        {
+          "text": "He'll be over in a minute!",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "mom",
+      "text": "How was the lumberyard?",
+      "replies": [
+        {
+          "text": "(Let him answer.)",
+          "next": "d5"
+        },
+        {
+          "text": "(Look at the engine.)",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "kid",
+      "text": "Good! It was good!",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "She waves the towel, and goes back in. He's looking down at the battery like there's something written on it.",
+      "replies": [
+        {
+          "text": "You've got to tell her, Cole. Tonight.",
+          "next": "f1"
+        },
+        {
+          "text": "Do you want me to be there when you tell her?",
+          "next": "f2"
+        },
+        {
+          "text": "Are you sure about this? You could still talk to them.",
+          "next": "f3"
+        },
+        {
+          "text": "It's not my place to say anything.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "kid",
+      "text": "She's making the chicken. She's making it because of the interview.",
+      "replies": [
+        {
+          "text": "Then tell her before you eat it.",
+          "next": "z1"
+        },
+        {
+          "text": "Eat it, and then tell her.",
+          "next": "z2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "kid",
+      "text": "Would you? She likes you. She'd be polite for a while.",
+      "replies": [
+        {
+          "text": "I'll come over after supper.",
+          "next": "z3"
+        },
+        {
+          "text": "I'll come over right now.",
+          "next": "z4"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "kid",
+      "text": "I'm sure. I was sure. I was sure until she asked me about the lumberyard. What would you do?",
+      "replies": [
+        {
+          "text": "I'd go.",
+          "next": "g1"
+        },
+        {
+          "text": "I'd call them back.",
+          "next": "g2"
+        },
+        {
+          "text": "I'd ask her.",
+          "next": "z4b"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "kid",
+      "text": "Yeah?",
+      "next": "z5"
+    },
+    {
+      "id": "g2",
+      "who": "kid",
+      "text": "He gave me his card. It's got a phone number on it, and then he wrote a different one on the back.",
+      "next": "z6"
+    },
+    {
+      "id": "f4",
+      "who": "kid",
+      "text": "No. I know. I just wanted to say it to somebody and see how it sounded.",
+      "replies": [
+        {
+          "text": "How'd it sound?",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "kid",
+      "text": "Kind of loud.",
+      "next": "z5"
+    },
+    {
+      "id": "z1",
+      "who": "kid",
+      "text": "Try it again.",
+      "end": "It starts. He takes off the cables in the right order, and he goes home across the street, slower than he came.",
+      "records": [
+        "Cole Hatcher has signed up for the Army, and his mother doesn't know it yet",
+        "You told Cole Hatcher to tell his mother tonight"
+      ]
+    },
+    {
+      "id": "z2",
+      "who": "kid",
+      "text": "Yeah, she'd want me to eat.",
+      "end": "It starts on the next try. He leaves the cables with you. \"In case,\" he says.",
+      "records": [
+        "Cole Hatcher has signed up for the Army, and his mother doesn't know it yet",
+        "You told Cole Hatcher to tell his mother tonight"
+      ]
+    },
+    {
+      "id": "z3",
+      "who": "kid",
+      "text": "Bring something. If you bring something, she's got to go find a plate for it.",
+      "end": "It starts on the next try. You've got an hour, and half a coffee cake.",
+      "records": [
+        "Cole Hatcher has signed up for the Army, and his mother doesn't know it yet",
+        "You told Cole Hatcher you'd be there when he told his mother"
+      ]
+    },
+    {
+      "id": "z4",
+      "who": "kid",
+      "text": "Now? Okay. Okay. Hang on, I've got to get the clamps off.",
+      "end": "You leave both hoods up and cross the street. She's already got the door open. \"What?\" she says. \"What is it?\"",
+      "records": [
+        "You went with Cole Hatcher to tell his mother he'd signed up for the Army"
+      ]
+    },
+    {
+      "id": "z4b",
+      "who": "kid",
+      "text": "You can't ask her. She'd tell me.",
+      "end": "Your car starts on the next try. He rolls up the cables, very neatly, and then he does it over.",
+      "records": [
+        "Cole Hatcher has signed up for the Army, and his mother doesn't know it yet"
+      ]
+    },
+    {
+      "id": "z5",
+      "who": "kid",
+      "text": "Try it one more time.",
+      "end": "It starts. He slaps the hood, like you did something.",
+      "records": [
+        "Cole Hatcher has signed up for the Army, and his mother doesn't know it yet",
+        {
+          "when": "chose:g1",
+          "text": "You told Cole Hatcher that you'd go, if you were him"
+        }
+      ]
+    },
+    {
+      "id": "z6",
+      "who": "kid",
+      "text": "I'll look at it. I'm not saying I'll call.",
+      "end": "The car starts on the next try. He doesn't hear it. He's got the card out.",
+      "records": [
+        "Cole Hatcher has signed up for the Army, and his mother doesn't know it yet",
+        "You told Cole Hatcher that you'd call them back, if you were him"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "id": "after-speech-beavers",
+  "title": "Beavers",
+  "stage": "first-talk",
+  "tone": "comic",
+  "pattern": "A47 The first word on the address",
+  "place": "The front steps of your building",
+  "people": [
+    {
+      "id": "kid",
+      "role": "a girl from the first floor, locked out",
+      "example": "Nadia Kern",
+      "age": 9,
+      "knows_you": "You live upstairs and you once got her ball off the roof",
+      "wants": "Not to give a talk tomorrow",
+      "knows": "A lot about beavers",
+      "has_wrong": "Thinks you get sent home if you mess up",
+      "label": "The girl on the steps"
+    },
+    {
+      "id": "mom",
+      "role": "her mother, on the way home",
+      "example": "Irina Kern",
+      "age": 36,
+      "knows_you": "Says hello on the stairs",
+      "wants": "To get home",
+      "knows": "",
+      "has_wrong": "",
+      "label": "Her mother"
+    }
+  ],
+  "needs": [
+    "You live in a building with other families in it",
+    "The President's speech was the one that started badly and got better"
+  ],
+  "suits": {
+    "speech": ["hopeful-democrat-the-one-with-the-rag"]
+  },
+  "fills": [
+    "\"She\" for the President follows the President's record",
+    "What the report's about is hers to pick; the talk's built on beavers"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC012, a classroom, for how somebody gets through a talk by being asked things."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Nadia Kern, from the first floor, is sitting on the front steps with her backpack on. She forgot her key again. She's got a poster rolled up under her arm, and she looks like she's been told some bad news.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "kid",
+      "text": "Did you see the President mess up?",
+      "replies": [
+        {
+          "text": "I saw it. She turned over two cards.",
+          "next": "a3"
+        },
+        {
+          "text": "I thought she did fine.",
+          "next": "a4"
+        },
+        {
+          "text": "Is your mom coming?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "kid",
+      "text": "We watched it in class. Everybody went \"Ohhh.\" Mr. Dell had to turn off the sound.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "kid",
+      "text": "At the end. Not at the start. At the start, a boy in my class said she was going to throw up.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "kid",
+      "text": "She's on the bus. She's always on the bus. But did you see it? She messed up.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "kid",
+      "text": "If she did throw up, would they get a different one?",
+      "replies": [
+        {
+          "text": "No. They'd clean it up, and she'd keep going.",
+          "next": "b2"
+        },
+        {
+          "text": "I don't think that's ever happened.",
+          "next": "b2"
+        },
+        {
+          "text": "What's on the poster?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "kid",
+      "text": "In front of everybody?",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "She unrolls it on the steps. It's a beaver, mostly tail. \"By Nadia,\" it says, in letters that get smaller as they run out of room.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "kid",
+      "text": "I've got to say it tomorrow. It's supposed to be three minutes, and you can't read it. I'm going to be sick tomorrow.",
+      "replies": [
+        {
+          "text": "Are you sick now?",
+          "next": "c1"
+        },
+        {
+          "text": "Say it to me. I'll be the class.",
+          "next": "c2"
+        },
+        {
+          "text": "What happens if you mess up?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "kid",
+      "text": "No. It's tomorrow.",
+      "next": "c2b"
+    },
+    {
+      "id": "c3",
+      "who": "kid",
+      "text": "Then you mess up.",
+      "next": "c2b"
+    },
+    {
+      "id": "c2b",
+      "who": "narrator",
+      "text": "She rolls the poster up again, tighter.",
+      "replies": [
+        {
+          "text": "Say it to me. I'll be the class.",
+          "next": "c2"
+        },
+        {
+          "text": "You could tell your teacher you're not ready.",
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "She stands up on the top step. She holds the poster out in front of her so that there's nothing above it but hair.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "kid",
+      "text": "\"Beavers. By Nadia Kern. The beaver is a mammal. The beaver is a rodent. The beaver.\" I can't do it. It's got a part about lodges.",
+      "replies": [
+        {
+          "text": "Forget the paper. What do beavers do all day?",
+          "next": "d1"
+        },
+        {
+          "text": "What's a lodge?",
+          "next": "d1"
+        },
+        {
+          "text": "You left out the best part. Why's the tail so big?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "kid",
+      "text": "They live in it! It's a house. But the door's under the water, so nobody can get in, and then it goes up, and inside it's dry, and they've got their babies in there. And they never lock themselves out.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "kid",
+      "text": "It's for hitting. If there's a wolf, they hit the water with it, and it's so loud, and everybody goes in. And they've got orange teeth. They really do. It's iron.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "She's put down the poster. She's showing you with both arms, and she's nearly off the step.",
+      "replies": [
+        {
+          "text": "That was three minutes.",
+          "next": "e1"
+        },
+        {
+          "text": "You just did it.",
+          "next": "e1"
+        },
+        {
+          "text": "Do they ever get scared?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "kid",
+      "text": "That wasn't it. That's just about beavers.",
+      "replies": [
+        {
+          "text": "That's what the report's about.",
+          "next": "z1"
+        },
+        {
+          "text": "Do that one tomorrow.",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "kid",
+      "text": "All the time. That's what the tail is for.",
+      "replies": [
+        {
+          "text": "Then do that one tomorrow. Just that.",
+          "next": "z1"
+        },
+        {
+          "text": "What's yours for?",
+          "next": "z2"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "kid",
+      "text": "You can do that?",
+      "replies": [
+        {
+          "text": "You can ask.",
+          "next": "z3"
+        },
+        {
+          "text": "I don't know. I never tried it.",
+          "next": "z4"
+        }
+      ]
+    },
+    {
+      "id": "z1",
+      "who": "mom",
+      "text": "Nadia! What are you doing to them?",
+      "end": "Her mother's coming up the walk with the groceries. \"Beavers,\" you tell her. \"Oh, no,\" she says. \"Did she do the wolf?\"",
+      "records": [
+        "You listened to Nadia Kern do her talk about beavers, and it was good"
+      ]
+    },
+    {
+      "id": "z2",
+      "who": "kid",
+      "text": "My what?",
+      "replies": [
+        {
+          "text": "Never mind. Say the part about the wolf again.",
+          "next": "z1"
+        },
+        {
+          "text": "You don't have one. You'll have to just stand there.",
+          "next": "z5"
+        }
+      ]
+    },
+    {
+      "id": "z5",
+      "who": "kid",
+      "text": "She just stood there. She said she'd kind of like it to be loud again.",
+      "end": "She tries it. \"Hi,\" she says to the mailboxes. \"Okay.\" Then she does the wolf.",
+      "records": [
+        "You listened to Nadia Kern do her talk about beavers, and it was good"
+      ]
+    },
+    {
+      "id": "z3",
+      "who": "kid",
+      "text": "Will you write it? He knows my mom's writing.",
+      "end": "You tell her you won't. She picks at the tape on the poster until her mother comes with the key.",
+      "records": ["You told Nadia Kern she could ask to get out of her talk"]
+    },
+    {
+      "id": "z4",
+      "who": "kid",
+      "text": "Were you good at it?",
+      "replies": [
+        {
+          "text": "No. I was terrible.",
+          "next": "z6"
+        },
+        {
+          "text": "I was pretty good.",
+          "next": "z6"
+        }
+      ]
+    },
+    {
+      "id": "z6",
+      "who": "kid",
+      "text": "You're not helping.",
+      "end": "The bus lets off at the corner, and she grabs the poster and runs for it.",
+      "records": ["You told Nadia Kern she could ask to get out of her talk"]
+    }
+  ]
+}
