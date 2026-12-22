@@ -5379,6 +5379,20 @@ body:not(.dev) .dev-only {
   margin-bottom: 10px;
 }
 
+/* A government's money, with the one who wrote its budget beside it. */
+.budget-money {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.budget-money > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.budget-money > :nth-child(2) {
+  flex: none;
+}
+
 /* The ballot (pl-ballot), election night (pl-night) and election morning (pl-eday), over the
    room's picture. */
 #ballot,

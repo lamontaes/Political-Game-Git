@@ -67,7 +67,7 @@ import { lookRow } from "./ui/look-row.mjs";
 import { setChoiceWords } from "./ui/choice-menu.mjs";
 import { datePicker } from "./ui/date-picker.mjs";
 import { lockLabel, lockToggle } from "./ui/lock.mjs";
-import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
+import { el, fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
@@ -3686,41 +3686,45 @@ const sheets = {
             stripSection(
               3,
               gov.name,
-              typedRow(words.comingIn, roundedMoney(latest.revenueMinor)),
-              ...lastYear(prior?.revenueMinor),
-              ...sinceLast(latest.totals?.revenue, { short: true }),
-              typedRow(words.goingOut, roundedMoney(latest.spendingMinor)),
-              ...lastYear(prior?.spendingMinor),
-              ...sinceLast(latest.totals?.spending, { short: true }),
-              typedRow(
-                words.balance,
-                `${roundedMoney(Math.abs(balance))} ${balance < 0 ? words.short : words.ahead}`,
-              ),
-              ...sinceLast(latest.totals?.balance, { short: true }),
-              ...(books
-                ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
-                : []),
-            ),
-            // The one who wrote it, unless that is the player, whose page this is to set.
-            ...(gov.executive?.title && !gov.youAreExecutive
-              ? [
-                  stripSection(
-                    4,
-                    gov.executive.title,
-                    personCard(
-                      {
-                        face: gov.executive.face,
-                        name: gov.executive.name,
-                        party: gov.executive.party,
-                        line: gov.executive.title,
-                        onOpen: () =>
-                          showPerson({ personId: gov.executive.cardId }),
-                      },
-                      { layout: "leader" },
-                    ),
+              // The one who wrote it stands beside the town's money, unless that is the player, whose page this is to set.
+              el(
+                "div",
+                { className: "budget-money" },
+                el(
+                  "div",
+                  {},
+                  typedRow(words.comingIn, roundedMoney(latest.revenueMinor)),
+                  ...lastYear(prior?.revenueMinor),
+                  ...sinceLast(latest.totals?.revenue, { short: true }),
+                  typedRow(words.goingOut, roundedMoney(latest.spendingMinor)),
+                  ...lastYear(prior?.spendingMinor),
+                  ...sinceLast(latest.totals?.spending, { short: true }),
+                  typedRow(
+                    words.balance,
+                    `${roundedMoney(Math.abs(balance))} ${balance < 0 ? words.short : words.ahead}`,
                   ),
-                ]
-              : []),
+                  ...sinceLast(latest.totals?.balance, { short: true }),
+                  ...(books
+                    ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
+                    : []),
+                ),
+                ...(gov.executive?.title && !gov.youAreExecutive
+                  ? [
+                      personCard(
+                        {
+                          face: gov.executive.face,
+                          name: gov.executive.name,
+                          party: gov.executive.party,
+                          line: gov.executive.title,
+                          onOpen: () =>
+                            showPerson({ personId: gov.executive.cardId }),
+                        },
+                        { layout: "leader" },
+                      ),
+                    ]
+                  : []),
+              ),
+            ),
             // Who wrote it is the body on the adoption record (a budget the body voted); an opening
             // or carried budget has no named author, so nothing stands in for one.
             ...(latest.adoptedOn && latest.adoptedBy?.tallies?.[0]?.title
