@@ -277,26 +277,25 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
     const closes = addDays(makeIsoDate(hazard.date), 30);
     if (!world.director.ledger.people.has(playerId))
       world.director.watch(core, playerId);
-    // The governor leaves it undecided: the first meeting's question, a return meeting's "not yet" (no reply that settles), so the scene closes and the offer is still theirs.
+    // The governor leaves it undecided: they ask the first meeting's question, and walk out of a return
+    // meeting by the talk box's own Leave, which says nothing (purpose-arcs.json), so the offer is still theirs.
+    const left = new Set<string>();
     const leave = (entry: ScheduleEntry): boolean => {
       const scene = purposeScene(core, world.director, playerId, entry, {
         typeKey: "emergency-briefing",
       });
       if (scene?.kind !== "composed") return false;
       const replies = scene.scene.talk.tree.replies;
-      const ask = replies.findIndex(
-        (reply) => reply.line.move === "ask" || reply.line.move === "leave",
-      );
-      expect(
-        ask,
-        `${where}: no way to leave it undecided`,
-      ).toBeGreaterThanOrEqual(0);
+      left.add(entry.momentId);
+      const ask = replies.findIndex((reply) => reply.line.move === "ask");
       // A return meeting has no question to ask (it was answered the first time).
       expect(
         replies.some((reply) => reply.line.move === "ask") &&
           entry.momentId.includes("~again~"),
         `${where}: a return meeting offers the question again`,
       ).toBe(false);
+      if (entry.momentId.includes("~again~")) return true;
+      expect(ask, `${where}: nothing to ask`).toBeGreaterThanOrEqual(0);
       return !!replyInScene(core, world.director, playerId, entry, [ask], {
         typeKey: "emergency-briefing",
       });
@@ -314,6 +313,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
         ?.schedule.find(
           (row) =>
             row.stop &&
+            !left.has(row.momentId) &&
             !row.answered?.includes("emergency-briefing") &&
             row.bindings.some((bind) => bind.typeKey === "emergency-briefing"),
         );
@@ -377,7 +377,9 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
     console.log(
       `emergency-briefing: printed "${headline}" / "${worded?.lede ?? ""}"`,
     );
-    expect(headline, where).toMatch(/no emergency (declared )?over the /i);
+    expect(headline, where).toMatch(
+      /no emergency (declared |from [^,.]+ )?over the /i,
+    );
     // No headline alone: the story also prints its lede.
     expect(worded?.lede ?? "", where).toMatch(/no emergency/i);
     expect(

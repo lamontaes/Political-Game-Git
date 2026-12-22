@@ -658,6 +658,13 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
       (b) => b.adoptedOn === next || b.startsOn === next,
     );
     expect(adopted, `${where}: the budget adopted`).toBeDefined();
+    // A mayor may veto what the council made of it: last year's lines then carry on, and no amended amount is in force.
+    if (adopted!.adoptedBy.kind === "carried") {
+      tried.push(
+        `${where}: carried, not adopted (${JSON.stringify(adopted!.adoptedBy)})`,
+      );
+      continue;
+    }
     const amendments = adopted!.adoptedBy.amendments ?? [];
     if (!amendments.length) {
       tried.push(
