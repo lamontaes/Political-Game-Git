@@ -744,3 +744,12 @@ export function searchCorePlaces(
   matches.sort((left, right) => searchOrder(left, right, needle));
   return matches.slice(0, limit);
 }
+
+/** The town's own name, without its state ("Rienzi", not "Rienzi, Mississippi"). A world whose town has no name is a fault. */
+export function townNameOf(core: {
+  readonly placeMetadata: { readonly placeName?: string };
+}): string {
+  const name = core.placeMetadata.placeName?.split(",")[0]?.trim();
+  if (!name) throw new Error("The town of this world has no name.");
+  return name;
+}

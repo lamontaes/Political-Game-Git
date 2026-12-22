@@ -30,6 +30,7 @@ const dayIcon = (kind) =>
 // 1: "color code those things. Like town meetings and stuff. And be able to
 // hide them if you want"); the key above the month names them and hides them.
 const GROUPS = [
+  { key: "duty", kinds: ["duty"] },
   { key: "birthday", kinds: ["birthday", "your-birthday"] },
   { key: "deadline", kinds: ["filing-opens", "filing-deadline"] },
   { key: "election", kinds: ["primary", "election"] },
@@ -50,6 +51,36 @@ const hiddenKinds = new Set();
 export const offersJump = ({ selected, date, held }) =>
   selected > date && !held;
 
+/**
+ * The order the things of one day are named in: what happens once before what
+ * comes round again (a duty of a series the calendar holds more than once, a
+ * body's meeting), then the player's own, so a routine day never pushes a
+ * birthday or an election off its tile.
+ */
+export function dayOrder(items) {
+  const times = new Map();
+  for (const { series } of items)
+    if (series) times.set(series, (times.get(series) ?? 0) + 1);
+  const round = (item) =>
+    Number(item.kind === "meeting" || times.get(item.series) > 1);
+  return (a, b) => round(a) - round(b) || Number(b.own) - Number(a.own);
+}
+
+/** What is next, in date order; a duty that comes round again (`series`) is named once, on its next day. */
+export function comingUp(items, date) {
+  const named = new Set();
+  const order = dayOrder(items);
+  return items
+    .filter((item) => item.date >= date)
+    .toSorted((a, b) => a.date.localeCompare(b.date) || order(a, b))
+    .filter((item) => {
+      if (!item.series) return true;
+      if (named.has(item.series)) return false;
+      named.add(item.series);
+      return true;
+    });
+}
+
 /** The calendar's node, for the sheet's body. */
 export function calendarScreen({
   date,
@@ -66,17 +97,15 @@ export function calendarScreen({
   let items = every;
   let byDate = new Map();
   let ahead = [];
+  let order;
   const rebuild = () => {
     items = every.filter((item) => !hidden.has(groupOf(item.kind)));
     byDate = new Map();
     for (const item of items)
       byDate.set(item.date, [...(byDate.get(item.date) ?? []), item]);
-    // Coming up runs in date order; the player's own come first only within one day (N16-48).
-    ahead = items
-      .filter((i) => i.date >= date)
-      .toSorted(
-        (a, b) => a.date.localeCompare(b.date) || Number(b.own) - Number(a.own),
-      );
+    order = dayOrder(items);
+    // Coming up runs in date order; what a day holds is ordered only within it (N16-48).
+    ahead = comingUp(items, date);
   };
   rebuild();
   // A day on the calendar says its year only when it is not this year's.
@@ -131,11 +160,10 @@ export function calendarScreen({
   // The chosen day on its plate: weekday, the date large, how far off it is, each thing on
   // it with its icon, and the jump to it.
   const drawDay = () => {
-    // The player's own lines first, then the ones with a File for it, then the rest.
+    // In the day's own order, the ones with a File for it first among equals.
     const day = (byDate.get(selected) ?? []).toSorted(
       (a, b) =>
-        Number(b.own) - Number(a.own) ||
-        Number(Boolean(b.file)) - Number(Boolean(a.file)),
+        order(a, b) || Number(Boolean(b.file)) - Number(Boolean(a.file)),
     );
     const weekday = new Date(`${selected}T12:00:00`).toLocaleDateString(
       "en-US",
@@ -282,9 +310,7 @@ export function calendarScreen({
     ).getDate();
     for (let day = 1; day <= days; day++) {
       const iso = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-      const entries = (byDate.get(iso) ?? []).toSorted(
-        (a, b) => Number(b.own) - Number(a.own),
-      );
+      const entries = (byDate.get(iso) ?? []).toSorted(order);
       const cell = button("", () => select(iso));
       cell.className = `day${iso === date ? " today" : ""}${iso === selected ? " selected" : ""}${iso < date ? " past" : ""}${entries.some((e) => e.own) ? " own" : ""}`;
       cell.dataset.date = iso;
@@ -297,7 +323,7 @@ export function calendarScreen({
       cell.append(el("span", { className: "num", textContent: String(day) }));
       // Each thing on the day is named on it, its kind's icon before its own
       // line (owner: "events on their days, one worded line each naming who
-      // and what"; the pl-calendar mock), the player's own first; the rest
+      // and what"; the pl-calendar mock), in the day's order; the rest
       // are on the day's plate.
       for (const entry of entries.slice(0, DAY_LINES))
         cell.append(
