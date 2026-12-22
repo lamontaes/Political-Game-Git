@@ -169,12 +169,14 @@ const proof = new Map<(typeof asked)[number], string>();
 
 /**
  * How far ahead, in weeks, a filing window may open before the place is passed
- * over. Waiting is most of the run's time (Eagle Bend, Minnesota: 314 s for 77
- * weeks), and nothing is checked while it lasts. Of sixteen places drawn on
- * Dec 21, eleven open a race inside 78 weeks and four inside the 45 a pull
- * request waits (validate.yml).
+ * over. Waiting is most of a long run's time (La Plata, Maryland: 357 s for 73
+ * weeks), and nothing is checked while it lasts. The nightly run
+ * (played-path-late.yml sets GOLDEN_PATH_LATE) plays the places this passes
+ * over for opening later, up to a year and a half out.
  */
-const WAIT_WEEKS = Number(process.env.GOLDEN_PATH_WAIT_WEEKS ?? 78);
+const SOON_WEEKS = 45;
+const LATE = process.env.GOLDEN_PATH_LATE === "1";
+const WAIT_WEEKS = LATE ? 78 : SOON_WEEKS;
 /** How many places are drawn, at most, to find one: each passed over costs only its opening. */
 const DRAWS = 30;
 
@@ -184,10 +186,10 @@ let player!: BenchPlayer;
 let me!: string;
 
 /** Start a life in a place: the world built and its new player at the first scene. */
-function startLife(placeKey: string | undefined) {
+function startLife(placeKey: string) {
   w = buildBenchWorld(seed, gameStartDate(), {
     twoLevel: true,
-    ...(placeKey ? { placeKey } : {}),
+    placeKey,
   });
   player = new BenchPlayer(w.core, w.director);
   me = w.playerId!;
@@ -303,13 +305,16 @@ function shares(
  * a time until one opens, as a player waits for it.
  */
 function waitForRace(): Enterable | undefined {
+  // The path starts at 18: the player is the resident who turns 18 soonest, so
+  // the check lives to the day after their birthday before it walks in to file.
+  const born = w.core.people.get(me)!.birthDate;
+  const eighteenth = `${Number(born.slice(0, 4)) + 18}${born.slice(4)}`;
   const enterableNow = () =>
     chooseRace(
       governmentView(w.core, me).contests.filter((c) =>
         c.checks.every((k) => k.met),
       ),
     );
-  let choice = enterableNow();
   const from = w.core.date;
   // Whether any race here is one this player can enter in time is on the
   // elections calendar from the first day, by the clerk's own rules: a place
@@ -322,22 +327,35 @@ function waitForRace(): Enterable | undefined {
       (c.filingOpens ?? from) <= last &&
       playerRaceReachable(api, c.id),
   );
-  // Met today, or by the calendar alone: the window opens, the birthday comes.
-  const mine = ahead.filter((c) =>
-    checkEligibility(api, me, c.id).every(
-      (k) =>
-        k.met ||
-        k.window === "before-open" ||
-        (k.metOn !== undefined && k.metOn <= c.filingDeadline),
-    ),
-  );
+  // What no wait inside the window changes: not the window opening, not the birthday.
+  const barred = (c: ContestRow) =>
+    checkEligibility(api, me, c.id)
+      .filter(
+        (k) =>
+          !k.met &&
+          k.window !== "before-open" &&
+          !(k.metOn !== undefined && k.metOn <= c.filingDeadline),
+      )
+      .map((k) => k.rule);
+  const mine = ahead.filter((c) => !barred(c).length);
   if (!mine.length) {
     tell(
-      `no race on the calendar by ${last} that the player can enter (${ahead.length} open to residents)`,
+      ahead.length
+        ? `races open to residents by ${last}, none to this player: ${ahead
+            .map((c) => `${c.title} (${barred(c).join(", ")})`)
+            .join("; ")}`
+        : `no race here takes filings by ${last}`,
     );
     return undefined;
   }
-  for (let week = 0; week < WAIT_WEEKS && !choice.race; week++) {
+  const soon = addDays(makeIsoDate(from), SOON_WEEKS * 7);
+  if (LATE && mine.some((c) => (c.filingOpens ?? from) <= soon)) {
+    tell(`a race opens by ${soon}: a pull request plays this place`);
+    return undefined;
+  }
+  if (w.core.date <= eighteenth) liveUntil(addDays(makeIsoDate(eighteenth), 1));
+  let choice = enterableNow();
+  while (w.core.date < last && !choice.race) {
     liveUntil(addDays(makeIsoDate(w.core.date), 7));
     choice = enterableNow();
   }
@@ -426,9 +444,14 @@ function stand(enterable: Enterable): {
     donorMeetings: 0,
     weeks: 0,
   };
+  // An outing the game would not let the player take, by kind and how often.
+  const refused = new Map<string, number>();
   const go = (kind: string) => {
     const out = outing(filing.id, kind);
-    if (!out) return false;
+    if (!out) {
+      refused.set(kind, (refused.get(kind) ?? 0) + 1);
+      return false;
+    }
     week.doors += out.doorsKnocked;
     week.reached += out.reached;
     week.raised += out.raisedMinor;
@@ -522,8 +545,14 @@ function stand(enterable: Enterable): {
   tell(
     `campaign ${week.weeks} weeks: doors ${week.doors}, reached ${week.reached}, raised $${Math.round(week.raised / 100)}, events ${week.events}, forums ${week.forums}, donor meetings ${week.donorMeetings}, door yes ${yesVoters.size}`,
   );
-  const campaign = campaignFor(api, filing.id);
-  if ((campaign.doorsKnockedCount ?? 0) > 0) proof.set("campaigned", filing.id);
+  if (refused.size)
+    tell(
+      `outings the game refused: ${[...refused].map(([kind, n]) => `${kind} ${n}`).join(", ")}`,
+    );
+  // The player's own doors, not the campaign's count: volunteers' doors are in
+  // that one, and it grows for a candidate who never leaves home.
+  if (week.doors > 0)
+    proof.set("campaigned", `${filing.id}, ${week.doors} doors of their own`);
   // Step 5: live to the election day, then read election night.
   // A primary that ended the player's race is their election, and the wait
   // for the general is somebody else's.
@@ -677,7 +706,11 @@ function legislate(holder: string, own: boolean) {
   // A body can carry a bill over to a later meeting: live on up to half a year for its vote.
   for (let week = 0; week < 26 && !vote(); week++)
     liveUntil(addDays(makeIsoDate(w.core.date), 7));
-  if (vote()) proof.set("bill voted on", bill.id);
+  if (vote())
+    proof.set(
+      "bill voted on",
+      `${bill.id}${votesNow().length ? "" : " (a committee's vote, not the whole body's)"}`,
+    );
   // A law it made takes effect on its own date: live until then (step 9).
   const lawEffective = () =>
     (
@@ -801,13 +834,8 @@ for (let draw = 0; draw < DRAWS && !race; draw++) {
   startLife(
     draw
       ? drawPlace(seed, `draw ${draw + 1}`).key
-      : process.env.GOLDEN_PATH_PLACE_KEY,
+      : (process.env.GOLDEN_PATH_PLACE_KEY ?? drawPlace(seed, "draw 1").key),
   );
-  // The path starts at 18: the player is the resident who turns 18 soonest, so
-  // the check lives to the day after their birthday before it walks in to file.
-  const born = w.core.people.get(me)!.birthDate;
-  const eighteenth = `${Number(born.slice(0, 4)) + 18}${born.slice(4)}`;
-  if (w.core.date <= eighteenth) liveUntil(addDays(makeIsoDate(eighteenth), 1));
   race = waitForRace();
   if (!race) tell(`passed over ${w.place.displayName ?? w.place.key}`);
 }

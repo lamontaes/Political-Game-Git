@@ -434,11 +434,6 @@ jobs:
         run: npm ci
 
       - name: Play the path to a counted election and a voted bill
-        env:
-          # A pull request plays a place whose race opens within the year, which keeps
-          # the job near ten minutes. Main's hourly run also waits for the places that
-          # first elect in November 2026, whose lives take up to twenty.
-          GOLDEN_PATH_WAIT_WEEKS: ${{ github.event_name == 'pull_request' && '45' || '78' }}
         run: node --import tsx tests/golden-path/runner.mjs --job played-path --output "$RUNNER_TEMP/played-path.json"
 
       - name: Upload how far it got
