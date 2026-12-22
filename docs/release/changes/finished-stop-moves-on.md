@@ -1,6 +1,8 @@
 ---
 id: finished-stop-moves-on
-impact: none
+impact: patch
+section: Fixed
+title: A committee chair's day no longer freezes before a floor vote
 ---
 
-A lawmaker who chairs a committee no longer gets stuck on a day that holds both hearings and a floor vote. Once the hearings are answered, the vote comes up; before, the screen blinked forever and the day never moved on.
+On a day with both hearings and a floor vote, a lawmaker who chairs a committee could finish the hearings and then be stuck there for good. Now the floor vote comes up next, and the day goes on once you answer it.
