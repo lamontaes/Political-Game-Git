@@ -439,7 +439,7 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
   const federal = federalSeatOf(api, personId);
   const state = stateOfficeOf(api, personId)?.role;
   const heads = executive || federal?.kind === "president";
-  const local = officeHost.officesOf(api, personId).length > 0;
+  const local = officeHost.localOfficesOf(api, personId).length > 0;
   const has: Record<(typeof STOP_SWITCHES)[number]["key"], boolean> = {
     // A seat in a body that meets, whether or not a meeting is on the calendar this week: a mayor's
     // office has a body record (kind "mayor") but no meetings, so no switch for nothing. A state
@@ -464,10 +464,14 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
     hearing: state === "legislator",
     committee: state === "legislator",
     caucus: state === "legislator",
-    cases: local,
+    cases: local || state === "legislator",
     "town-hall": local,
     heads: local,
-    colleagues: local,
+    // Anyone who can sponsor a bill has colleagues to see about it.
+    colleagues:
+      local ||
+      state === "legislator" ||
+      (federal !== null && votesOnPassage(federal.kind)),
     interview: local,
     ribbon: local,
   };

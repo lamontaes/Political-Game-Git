@@ -4,7 +4,7 @@
  * acts and the let-go records the office day keeps; the words are the labels
  * in controls.json, and nothing here is stored.
  */
-import { capitalized } from "../english/plain-words.mjs";
+import { capitalized, dateWords } from "../english/plain-words.mjs";
 import { appointmentsIn } from "../core2/modules/executive";
 import { interviewsFor, outletsHere } from "../core2/modules/press";
 import { lawChain } from "../core2/modules/laws";
@@ -13,11 +13,16 @@ import {
   officeActsOf,
   officeHost,
   petitionerOf,
+  budgetSeason,
   type OfficeActRow,
 } from "../core2/modules/office-day";
-import type { PutOffRow } from "../core2/office-day-duties";
+import {
+  addressSeason,
+  dutiesAhead,
+  type PutOffRow,
+} from "../core2/office-day-duties";
 import { coreAPI } from "../core2/state";
-import type { CoreState } from "../core2/types";
+import type { CoreAPI, CoreState } from "../core2/types";
 import controls from "./data/controls.json" with { type: "json" };
 import { personName } from "./legislature";
 import { outletSaid } from "./office-duties";
@@ -29,7 +34,7 @@ export interface ToldLine {
   readonly line: string;
 }
 
-const { lines: LINES, row: ROW } = controls.officeTold;
+const { lines: LINES, row: ROW, again: AGAIN } = controls.officeTold;
 
 /** The label with its facts put in; a missing label or fact is a fault, never a blank on the screen. */
 function say(key: string, facts: Record<string, string | undefined> = {}) {
@@ -107,9 +112,28 @@ function actLine(core: CoreState, act: OfficeActRow): string | null {
     case "joint-address":
       return say(act.kind);
     default:
-      return null;
+      if (SEEN.has(act.kind)) return null;
+      throw new Error(`What came of ${act.kind} has no words`);
   }
 }
+
+/** The acts the player saw for themselves, or that "What you have done" tells: the votes, the desk, the floor and the president's own days. */
+const SEEN: ReadonlySet<string> = new Set([
+  "vote",
+  "attend",
+  "speak",
+  "sign",
+  "veto",
+  "item-veto",
+  "case",
+  "floor-session",
+  "nominate",
+  "daily-brief",
+  "whip-ask",
+  "filing",
+  "trip",
+  "vice-president-trip",
+]);
 
 /** Who was named to a job, or that nobody was. */
 function namedLine(core: CoreState, government: string, id: string): string {
@@ -121,14 +145,43 @@ function namedLine(core: CoreState, government: string, id: string): string {
     : say("name-department-head:none");
 }
 
-/** A duty let go by on its day. */
-const passedLine = (core: CoreState, { kind, targetId }: PutOffRow): string =>
-  say(`${kind}:passed`, {
+/** The last day of the season a duty let go by belonged to, where it has one. */
+function seasonEnd(api: CoreAPI, row: PutOffRow): string | undefined {
+  const { personId, kind, date } = row;
+  if (kind === "propose-budget")
+    return budgetSeason(api, officeHost, personId, date)?.closes;
+  if (kind === "state-of-the-city")
+    return addressSeason(api, officeHost, personId, date)?.by;
+  return undefined;
+}
+
+/**
+ * A duty let go by on its day, and what becomes of it: the day it comes up
+ * again, or, with its season over, that it is gone for the year. A budget
+ * nobody sent is still voted on: the engine takes the executive's own rule.
+ */
+function passedLine(core: CoreState, row: PutOffRow): string {
+  const api = coreAPI(core);
+  const { personId, kind, targetId } = row;
+  const line = say(`${kind}:passed`, {
     name:
       kind === "meet-department-head" || kind === "talk-to-colleague"
         ? personName(core, targetId)
         : undefined,
   });
+  const next = dutiesAhead(api, officeHost, personId).find(
+    (duty) => duty.kind === kind && duty.targetId === targetId,
+  )?.date;
+  const last = seasonEnd(api, row);
+  if (last !== undefined && (next === undefined || next > last))
+    return say(`${kind}:missed`);
+  return next === undefined
+    ? line
+    : AGAIN.replace("{line}", line).replace(
+        "{date}",
+        dateWords(next, { year: false }),
+      );
+}
 
 /** Everything the office came to from a day on, oldest first. */
 export function officeTold(

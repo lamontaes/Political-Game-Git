@@ -77,6 +77,7 @@ import {
   voteBudgetAtMeeting,
   playerSitsOnCommittee,
   vetoReasons,
+  bodyRow,
   type BillRow,
   type DeskAction,
   type VetoReason,
@@ -109,7 +110,7 @@ import {
 import { snapshotExplicitControlV1 } from "../player-control-state-v1";
 import { fieldsOf } from "../module-fields";
 import { addDays, makeIsoDate } from "../kernel/dates";
-import { headsLocalExecutive } from "../offices-executives";
+import { executiveRow, headsLocalExecutive } from "../offices-executives";
 import { allBills, memberChoiceOn } from "./bodies-reads";
 import {
   dutiesAhead,
@@ -273,6 +274,21 @@ const OFFICE_DAY_HISTORY: HistorySource = {
 };
 
 /**
+ * Whether an office is a town's, a township's or a county's. The kind says so
+ * where it has a row: the District of Columbia's mayor sits at the state level
+ * and is a mayor all the same.
+ */
+const isLocalOffice = (
+  office: NonNullable<ReturnType<typeof officeById>>,
+): boolean => {
+  const level =
+    executiveRow(office.kind)?.level ??
+    bodyRow(office.kind)?.level ??
+    office.level;
+  return level !== "state" && level !== "federal";
+};
+
+/**
  * What a level's kit may use from the engine: the offices a person holds,
  * keeping an act on the record, what the player prepared, and whether an
  * act was already taken this year.
@@ -280,6 +296,10 @@ const OFFICE_DAY_HISTORY: HistorySource = {
 export const officeHost: OfficeActHost = {
   officesOf: (api, personId) =>
     servingTermsOf(api, personId).map((term) => term.officeId),
+  localOfficesOf: (api, personId) =>
+    servingTermsOf(api, personId)
+      .map((term) => term.officeId)
+      .filter((id) => isLocalOffice(officeById(api, id)!)),
   keep: (api, row) => keepAct(api, row),
   prepared: (api, personId, actId) => preparedFor(api, personId, actId),
   prepare: (api, personId, actId, prepared) =>
@@ -500,7 +520,7 @@ export function openingActs(api: CoreAPI): void {
     if (known === undefined || from < known) since.set(term.personId, from);
   }
   const holders = [...since.keys()]
-    .filter((id) => officeHost.officesOf(api, id).length > 0)
+    .filter((id) => officeHost.localOfficesOf(api, id).length > 0)
     .sort();
   const n = holders.length;
   for (const [kind, parameter] of OPENING_KINDS) {

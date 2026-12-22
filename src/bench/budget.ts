@@ -290,7 +290,7 @@ export function setPriority(
   const gov = view.governments.find((row) => row.id === governmentId);
   if (!gov?.youAreExecutive)
     throw new Error("Only the executive sets budget priorities.");
-  if (!gov.budgets[0]?.spending.some((row) => row.line === line))
+  if (!gov.latest?.spending.some((row) => row.line === line))
     throw new Error("That line is not in this budget.");
   const api = coreAPI(core);
   const { [line]: _was, ...others } =

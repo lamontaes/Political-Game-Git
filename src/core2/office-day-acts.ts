@@ -317,7 +317,7 @@ export function localOfficeFields(
     ) as unknown as CoreModule["effectHandlers"],
     onMonth: worldAddresses(host),
     duty: (api, personId) => {
-      if (host.officesOf(api, personId).length === 0) return null;
+      if (host.localOfficesOf(api, personId).length === 0) return null;
       const kinds = DUTY_KINDS;
       return (
         kinds.reduce((sum, kind) => sum + dueOf(host, api, personId, kind), 0) /
@@ -350,8 +350,10 @@ const controlled = (api: CoreAPI) =>
   (api.state as CoreState).playerId;
 
 export interface OfficeActHost {
-  /** The local offices the actor holds now. */
+  /** The offices the actor holds now, at every level. */
   officesOf(api: CoreAPI, personId: string): readonly string[];
+  /** Those of a town, a township or a county: the ones the local duties belong to. */
+  localOfficesOf(api: CoreAPI, personId: string): readonly string[];
   /** Keep the act on the record, done by the player or the character. */
   keep(
     api: CoreAPI,

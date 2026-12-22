@@ -116,6 +116,7 @@ it(`a finished public work is offered as a ribbon, cut once, and recorded, seed 
     // The office day offers it, citing the record.
     const fields = localOfficeFields({
       officesOf: () => ["office:test"],
+      localOfficesOf: () => ["office:test"],
       keep: () => undefined,
       prepared: () => null,
       clearPrepared: () => undefined,

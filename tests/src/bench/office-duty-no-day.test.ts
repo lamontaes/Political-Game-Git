@@ -71,7 +71,7 @@ function draftsABill({ core, personId }: OfficePlay): boolean {
 function letGoOn(play: OfficePlay, kind: DutyKind, date: string): void {
   const { core, personId } = play;
   const api = coreAPI(core);
-  const targetId = officeHost.officesOf(api, personId)[0]!;
+  const targetId = officeHost.localOfficesOf(api, personId)[0]!;
   officeHost.keepPutOff(api, {
     id: `put-off:${personId}:${kind}:${targetId}`,
     personId,

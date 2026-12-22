@@ -34,6 +34,7 @@ import {
   playToTownDisaster,
   type DrawnTown,
 } from "../../support/town-disasters";
+import { leaving } from "../../support/office-play";
 import {
   purposeScene,
   replyInScene,

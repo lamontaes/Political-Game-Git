@@ -267,11 +267,12 @@ function comingDue(
   personId: string,
   from: string,
 ): Due[] {
-  const offices = host.officesOf(api, personId);
+  const offices = host.localOfficesOf(api, personId);
   const office = offices[0];
   if (!office) return [];
   const notice = officeDayParameter("agendaNoticeDays");
   const served = servingTermsOf(api, personId)
+    .filter((term) => offices.includes(term.officeId))
     .map((term) => term.serviceStart ?? term.startDate)
     .sort()[0]!;
   const out: Due[] = [];

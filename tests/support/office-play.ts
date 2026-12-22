@@ -92,11 +92,11 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
   throw new Error(`No ${role} in ${passed.join("; ")}`);
 }
 
-/** Everything holding the player's clock, left to the character. */
 /** The answer that leaves a duty: let it pass where that is offered, else set it aside. */
 export const leaving = (answers: readonly { readonly how: string }[]) =>
   answers.some((row) => row.how === "pass") ? "pass" : "decline";
 
+/** Everything holding the player's clock, left to the character. */
 export function leaveAll({ core, personId }: OfficePlay): void {
   leaveHoldsToCharacter(core, personId);
   for (const post of nominationsView(core))

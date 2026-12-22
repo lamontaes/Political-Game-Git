@@ -13,6 +13,7 @@ import { coreAPI } from "../../../src/core2/state";
 import { DevMode } from "../../../src/bench/dev-mode";
 import { ordersDecide, ordersView } from "../../../src/bench/office";
 import { BenchPlayer } from "../../../src/bench/player";
+import { leaving } from "../../support/office-play";
 
 // Dev mode's introduce, asked to schedule, puts the bill on its body's next sitting; a state
 // legislator in that chamber is held the evening before for their own floor vote.

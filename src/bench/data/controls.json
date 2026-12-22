@@ -834,6 +834,7 @@
   },
   "officeTold": {
     "label": "Your office",
+    "again": "{line}, now on {date}",
     "row": "{line} · {how}",
     "lines": {
       "office-hours": "office hours held",
@@ -855,8 +856,10 @@
       "name-department-head:passed": "a job to fill let go by",
       "state-of-the-city": "yearly address given",
       "state-of-the-city:passed": "yearly address let go by",
+      "state-of-the-city:missed": "yearly address let go by for this year",
       "propose-budget": "budget sent",
       "propose-budget:passed": "budget let go by",
+      "propose-budget:missed": "budget let go by, the one your staff wrote goes to a vote",
       "clemency:yes": "clemency granted to {name}",
       "clemency:no": "clemency turned down for {name}",
       "attend:yes:committee": "went to the committee",
