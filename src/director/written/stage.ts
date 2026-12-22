@@ -7,9 +7,10 @@ import { makeIsoDate } from "../../core2/kernel/dates";
 import { registerModuleStopV1 } from "../../core2/player-stops-v1";
 import { applyCoreEvent } from "../../core2/state";
 import type { CoreState, PersonId } from "../../core2/types";
+import { capitalized } from "../../english/plain-words.mjs";
 import type { Director } from "../ledger";
 import type { ScheduleEntry } from "../scheduling";
-import { writtenScene } from "./bank";
+import { writtenScene } from "../../english/written-pieces";
 import { writtenSpeechOf } from "./speech";
 import staging from "./staging.json" with { type: "json" };
 import { castScene, recordsAt, writtenTalk, type WrittenTalk } from "./talk";
@@ -104,7 +105,7 @@ export function partName(sceneId: string, partId: string): string {
     (row) => row.id === partId,
   )!.role;
   const name = role.split(",")[0]!;
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  return capitalized(name);
 }
 
 /**

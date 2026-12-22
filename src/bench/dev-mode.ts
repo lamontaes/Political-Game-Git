@@ -16,10 +16,14 @@ import { ownUpkeep, reserveHours } from "../core2/day-hours";
 import { homeUpkeep } from "../core2/closeness";
 import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
 import { bookkeeping } from "../core2/bookkeeping";
-import { WRITTEN_SCENES } from "../director/written/bank";
-import { speechWhyNot } from "../director/written/speech";
-import { castHere, castScene } from "../director/written/talk";
-import { speechGiven, stageWritten } from "../director/written/stage";
+import { WRITTEN_SCENES } from "../english/written-pieces";
+import {
+  castHere,
+  castScene,
+  speechGiven,
+  speechWhyNot,
+  stageWritten,
+} from "../director/written-scenes";
 import { journalCheckCounts } from "../core2/journal";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { parameter } from "../core2/parameters";

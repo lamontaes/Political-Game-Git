@@ -29,7 +29,7 @@ import {
 import {
   WRITTEN_SCENES,
   WRITTEN_SPEECHES,
-} from "../../src/director/written/bank";
+} from "../../src/english/written-pieces";
 
 export const ROOT = path.resolve(import.meta.dirname, "../..");
 const PARTS_DIR = path.join(ROOT, "data/english/parts");

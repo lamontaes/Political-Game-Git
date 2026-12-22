@@ -8,7 +8,7 @@ import {
 } from "../director/scene-talk";
 import { shipped, wordPiece, type Fact } from "../english/scene-talk-words";
 import { bodyPicture } from "./legislature";
-import { officeWords } from "../english/said-as";
+import { fullName, officeWords } from "../english/said-as";
 import { scenePicture } from "./scene-picture";
 import {
   addressMontage,
@@ -25,7 +25,7 @@ import {
   replyInWritten,
   stagingOf,
   talkOf,
-} from "../director/written/stage";
+} from "../director/written-scenes";
 
 /**
  * Dev mode's "why this reply": the scene's facts with the records each cites,
@@ -144,7 +144,7 @@ function writtenStory(
   }));
   const you = {
     id: personId,
-    name: `${player.givenName} ${player.familyName}`,
+    name: fullName(player),
     reason: "you" as StageReason,
   };
   return {

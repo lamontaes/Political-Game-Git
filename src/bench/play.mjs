@@ -7257,7 +7257,7 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     let life;
     try {
       life = await post(
-        `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}) })}`,
+        `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}), ...(devModeOn() ? { dev: "1" } : {}) })}`,
       );
     } finally {
       progress.stop();

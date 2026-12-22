@@ -3,9 +3,11 @@
  * said from the world, and its boxes as the page walks them. Nothing here
  * writes a word; every line is Story's.
  */
-import { parentsOf } from "../../core2/family-origin";
+import { familyRelation } from "../../core2/closeness";
 import { ageOnDate, makeIsoDate } from "../../core2/kernel/dates";
 import type { CoreState, PersonId, PersonState } from "../../core2/types";
+import { capitalized } from "../../english/plain-words.mjs";
+import { fullName } from "../../english/said-as";
 import { pronounSetOfGender, pronounWords } from "../../english/pronoun-words";
 import {
   filled,
@@ -15,7 +17,7 @@ import {
   type WrittenReply,
   type WrittenScene,
   type WrittenSpeech,
-} from "./bank";
+} from "../../english/written-pieces";
 import { asks, firstFailing, presidentOf } from "./conditions";
 
 /** Who plays each part, by the part's id in Story's file. */
@@ -51,6 +53,8 @@ const ageOf = (core: CoreState, person: { birthDate: string }): number =>
 
 /** The narrator says he's nine or ten, so that is what he is. */
 const NINE_OR_TEN = [9, 10];
+/** How a child's own records name a parent. */
+const PARENT = new Set(["parent", "other-parent"]);
 
 /**
  * A boy of the player's town, nine or ten, living with the woman his records
@@ -73,14 +77,12 @@ function boyAndMother(core: CoreState, playerId: PersonId): Cast | null {
     )
     .sort((a, b) => a.id.localeCompare(b.id));
   for (const boy of boys) {
-    const mother = parentsOf(core, boy.id)
+    const home = core.households.get(boy.householdId)?.memberIds ?? [];
+    const mother = home
+      .filter((id) => PARENT.has(familyRelation(core, boy.id, id) ?? ""))
       .map((id) => core.people.get(id))
       .find(
-        (row) =>
-          row?.alive &&
-          row.householdId === boy.householdId &&
-          row.looks?.gender === "female" &&
-          stranger(row),
+        (row) => row?.alive && row.looks?.gender === "female" && stranger(row),
       );
     if (mother) return { boy: boy.id, mother: mother.id };
   }
@@ -148,8 +150,6 @@ export function castHere(
   return cast ? { cast } : { why: CASTING[sceneId]!.none };
 }
 
-const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
-
 function pronounsOf(core: CoreState, personId: PersonId) {
   const looks = core.people.get(personId)?.looks;
   return pronounWords(looks?.pronouns ?? pronounSetOfGender(looks?.gender));
@@ -168,8 +168,8 @@ function slotsOf(
     He: said.subject,
     him: said.object,
     his: said.possessive,
-    His: capital(said.possessive),
-    player: `${player.givenName} ${player.familyName}`,
+    His: capitalized(said.possessive),
+    player: fullName(player),
     // The family name, letter by letter, as somebody writing it down hears it.
     spelled: [...player.familyName]
       .filter((letter) => /\p{L}/u.test(letter))

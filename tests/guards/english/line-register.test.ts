@@ -14,7 +14,7 @@ import {
 import {
   WRITTEN_SCENES,
   WRITTEN_SPEECHES,
-} from "../../../src/director/written/bank";
+} from "../../../src/english/written-pieces";
 import { hasCheck } from "../../../src/director/written/conditions";
 
 /**

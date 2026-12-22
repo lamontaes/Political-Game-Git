@@ -5,7 +5,11 @@
  */
 import type { CoreState } from "../../core2/types";
 import type { OpeningSentence } from "../opening-story";
-import { boxKey, speechOfKey, writtenSpeech } from "./bank";
+import {
+  boxKey,
+  speechOfKey,
+  writtenSpeech,
+} from "../../english/written-pieces";
 import { asks, firstFailing, presidentOf } from "./conditions";
 
 /** Why a speech can't be given in this world today; null when it can. */

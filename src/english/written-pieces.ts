@@ -3,11 +3,12 @@
  * ships them (data/english/written). Whole pieces, said as written: a line
  * may hold a `{slot}` the world fills, and nothing else in it changes.
  */
-import sixInTheMorning from "../../../data/english/written/speeches/crisis-democrat-six-in-the-morning.json" with { type: "json" };
-import fiveSentences from "../../../data/english/written/scenes/after-speech-five-sentences.json" with { type: "json" };
-import source from "../../../data/english/written/source.json" with { type: "json" };
-import type { AddressKind } from "../address-kind";
-import type { OpeningLevel } from "../speech-outline";
+import sixInTheMorning from "../../data/english/written/speeches/crisis-democrat-six-in-the-morning.json" with { type: "json" };
+import fiveSentences from "../../data/english/written/scenes/after-speech-five-sentences.json" with { type: "json" };
+import source from "../../data/english/written/source.json" with { type: "json" };
+import conditions from "../../data/english/written/conditions.json" with { type: "json" };
+import type { AddressKind } from "../director/address-kind";
+import type { OpeningLevel } from "../director/speech-outline";
 
 /** Words that stand in place of others where a condition holds. */
 interface Swap {
@@ -78,6 +79,8 @@ export const WRITTEN_SPEECHES = [
 export const WRITTEN_SCENES = [
   fiveSentences,
 ] as unknown as readonly WrittenScene[];
+/** Each condition in Story's own words, with the name of the check that answers it. */
+export const WRITTEN_CONDITIONS = conditions;
 /** The commit of Story's files these came from. */
 export const WRITTEN_COMMIT = source.commit;
 

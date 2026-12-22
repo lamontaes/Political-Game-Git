@@ -9,7 +9,7 @@ import {
   WRITTEN_SPEECHES,
   type WrittenScene,
   type WrittenSpeech,
-} from "../../../src/director/written/bank";
+} from "../../../src/english/written-pieces";
 import {
   hasCheck,
   unaskedChecks,

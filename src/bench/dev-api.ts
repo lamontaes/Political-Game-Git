@@ -11,7 +11,7 @@ import { DevMode, type RunEvent, type LawLevel } from "./dev-mode";
 import { traceReport } from "./dev-trace";
 import { devViewList, devViewRoute, loadDevViews } from "./dev-views";
 import { compareProofs, recordProof, type RecordProof } from "./dev-proof";
-import { WRITTEN_SPEECHES } from "../director/written/bank";
+import { WRITTEN_SPEECHES } from "../english/written-pieces";
 import type { CoreState } from "../core2/types";
 import type { Director } from "../director/ledger";
 import type { BenchPlayer } from "./player";

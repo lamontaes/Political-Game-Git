@@ -40,7 +40,7 @@ import {
 } from "./world";
 import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
-import { speechGiven } from "../director/written/stage";
+import { speechGiven } from "../director/written-scenes";
 import { openingArrivalMinute, openingFrames } from "./opening";
 import { loadingStory } from "./loading";
 import { faceOf, scenePlace } from "./scene";
@@ -58,6 +58,7 @@ import {
 import { newGameFaces } from "./appearance";
 import { pollingScene } from "./polling";
 import type { CoreState, PersonId } from "../core2/types";
+import type { WorldSettings } from "../core2/world-settings";
 import { benchProgress } from "./progress";
 import { handleDev } from "./dev-api";
 import { loadingStepLines } from "../english/loading-step-words";
@@ -128,6 +129,12 @@ const ROUTES: readonly Route[] = [
     run: async ({ url, send }) => {
       if (state.building)
         throw new Error("Opening generation is already running.");
+      const settings = url.searchParams.get("settings")
+        ? (JSON.parse(url.searchParams.get("settings")!) as WorldSettings)
+        : undefined;
+      // Story's speeches open a game in dev mode only, which the page says.
+      if (settings?.writtenSpeech && url.searchParams.get("dev") !== "1")
+        throw new Error("A written speech opens a game only in dev mode.");
       state.building = true;
       try {
         // The whole town, two-level (OPUS-CORE): full people for the
@@ -172,9 +179,7 @@ const ROUTES: readonly Route[] = [
                   playerGender: chosen.gender,
                 }
               : {}),
-            ...(url.searchParams.get("settings")
-              ? { settings: JSON.parse(url.searchParams.get("settings")!) }
-              : {}),
+            ...(settings ? { settings } : {}),
             ...(url.searchParams.get("placeKey")
               ? { placeKey: url.searchParams.get("placeKey")! }
               : {}),

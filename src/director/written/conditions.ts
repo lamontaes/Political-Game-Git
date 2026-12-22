@@ -8,17 +8,18 @@
 import { ownerOfBusiness } from "../../core2/business-reads";
 import { addDays, makeIsoDate } from "../../core2/kernel/dates";
 import { placeStateKey } from "../../core2/place-map";
-import { minimumHourlyAt } from "../../core2/wage-floor";
 import { currentJobs, staffCount } from "../../core2/modules/jobs";
-import { lawInForce } from "../../core2/modules/laws";
+import { lawInForce, minimumHourlyAt } from "../../core2/modules/laws";
 import { officialsIn, type OfficialRow } from "../../core2/modules/officials";
-import { isSchoolDay } from "../../core2/modules/school";
+import { isSchoolDay } from "../../core2/modules/people";
 import { workHeld } from "../../core2/person-work";
 import { coreAPI } from "../../core2/state";
 import type { CoreState, PersonId } from "../../core2/types";
 import { countryFacts, standsAt } from "../speech-outline";
-import type { WrittenSpeech } from "./bank";
-import sentences from "../../../data/english/written/conditions.json" with { type: "json" };
+import {
+  WRITTEN_CONDITIONS as sentences,
+  type WrittenSpeech,
+} from "../../english/written-pieces";
 
 /** What a condition may be asked about. */
 export interface Asked {

@@ -17,7 +17,7 @@ import type { PartTie } from "../english/bank-parts";
 import { OUTLINE_BANK_PARTS } from "../english/outline-planner";
 import { ADDRESS_FACT } from "./opening-facts";
 import { P } from "../core2/parameters";
-import { writtenBox, writtenQuote } from "./written/bank";
+import { writtenBox, writtenQuote } from "../english/written-pieces";
 
 /** One sentence of an address, as its record keeps it. */
 export interface SaidSentence {

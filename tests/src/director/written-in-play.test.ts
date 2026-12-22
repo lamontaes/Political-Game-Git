@@ -12,7 +12,7 @@ import {
 import {
   WRITTEN_SCENES,
   WRITTEN_SPEECHES,
-} from "../../../src/director/written/bank";
+} from "../../../src/english/written-pieces";
 import {
   speechWhyNot,
   writtenSpeechOf,
@@ -25,12 +25,12 @@ import {
 } from "../../../src/director/written/stage";
 
 // Story's speech and talk, played in built worlds from one random count of
-// forty (run 5b60489b). Manchester, New Hampshire (world 27) has a President who
+// forty (run 5b60489b). Gray, Louisiana (world 28) has a President who
 // fits the speech and a boy whose mother is on record; Donahue, Iowa (world 3)
 // has a President who doesn't.
 const FITS = {
-  seed: "ffc418c1e021bf57685427f45c60347b67d0db6c58f7a34d74e8e01ab1fe306f",
-  placeKey: "3345140",
+  seed: "52cee374de8dd13cc0b6b5c3d5c8c9eaf7b753d3e2bedbaa76577257cea10949",
+  placeKey: "2231180",
 };
 const speech = WRITTEN_SPEECHES[0]!;
 const scene = WRITTEN_SCENES[0]!;
