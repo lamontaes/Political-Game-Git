@@ -2165,8 +2165,7 @@
       "tag": {
         "move": "press",
         "key": "routine"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "scene-talk.follow-press.people-will-want-to-hear-it-from-you-not-from-me",
@@ -117270,32 +117269,6 @@
         "key": "routine"
       },
       "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.state-ask.can-you-tell-me-how-you-ll-vote-on-bill",
-      "move": "state-ask",
-      "kind": "spoken",
-      "text": "Can you tell me how you'll vote on {bill}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "press-comment",
-          "key": "routine",
-          "excludesFacts": ["acted", "vote-held"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "Words session",
-      "date": "2026-10-15",
-      "tag": {
-        "move": "ask",
-        "key": "routine"
-      },
-      "restoredOn": "2026-12-22"
     }
   ]
 }
