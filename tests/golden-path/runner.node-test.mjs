@@ -5,8 +5,13 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { jobOf, runSuite, specBudget, validateFeatures } from "./runner.mjs";
-import policies from "../../scripts/core2-guard/policies.json" with { type: "json" };
+import {
+  jobOf,
+  runSuite,
+  specBudget,
+  summary,
+  validateFeatures,
+} from "./runner.mjs";
 import { drawPlace } from "./place.ts";
 import { runCommand } from "../../scripts/core2-guard/process.mjs";
 const fixturePlace = () => ({
@@ -310,13 +315,34 @@ test("an accepted spec is still cut off at its own budget, and an accepted row w
     50,
   );
 });
-test("every accepted spec's own budget, added up, fits its job's time limit less setup", () => {
+/** The minutes each workflow job that runs the golden path is given, by the runner's job name. */
+function jobMinutes() {
+  const minutes = new Map();
+  for (const file of ["m0-guard.yml", "validate.yml"]) {
+    const text = readFileSync(resolve(".github/workflows", file), "utf8");
+    // One part for each job: its name is the only thing indented by two spaces.
+    for (const job of text.split(/^ {2}(?=[\w-]+:$)/m)) {
+      if (!job.includes("tests/golden-path/runner.mjs")) continue;
+      const name = job.includes("--only-long")
+        ? "long"
+        : job.includes("--skip-long")
+          ? "quick"
+          : job.match(/runner\.mjs --job (\S+)/)?.[1];
+      assert.ok(name && !minutes.has(name), `${file}: which job is this?`);
+      minutes.set(name, Number(job.match(/^ {4}timeout-minutes: (\d+)/m)?.[1]));
+    }
+  }
+  return minutes;
+}
+test("every accepted spec's own budget, added up, fits its own job's time limit less setup", () => {
   const rows = validateFeatures(
     JSON.parse(readFileSync(resolve("docs/roadmap/features.json"), "utf8")),
   ).filter((row) => row.passes && row.command);
-  // goldenJobMinutes includes five minutes of dependency setup.
-  const limit = (policies.goldenJobMinutes - 5) * 60000;
+  const minutes = jobMinutes();
   for (const job of new Set(rows.map(jobOf))) {
+    assert.ok(minutes.get(job) > 5, `${job} job: no time limit in a workflow`);
+    // A job's limit includes five minutes of dependency setup.
+    const limit = (minutes.get(job) - 5) * 60000;
     const total = rows
       .filter((row) => jobOf(row) === job)
       .reduce((sum, row) => sum + specBudget(row), 0);
@@ -325,4 +351,21 @@ test("every accepted spec's own budget, added up, fits its job's time limit less
       `${job} job: ${total} ms of budgets against ${limit} ms`,
     );
   }
+});
+test("a stopped spec's row names the place it was playing, not the first drawn", async () => {
+  const receipt = await suite([
+    spec(
+      "stopped",
+      true,
+      [
+        process.execPath,
+        "-e",
+        "console.log('golden-path place: 1 First, Ohio');console.log('golden-path place: 2 Second, Iowa');setInterval(()=>{},1000)",
+      ],
+      500,
+    ),
+  ]);
+  assert.equal(receipt.results[0].status, "timeout");
+  assert.equal(receipt.results[0].place.name, "Second, Iowa");
+  assert.match(summary(receipt), /Second, Iowa/);
 });

@@ -6,8 +6,8 @@
 // the bill; otherwise a second life does, a sitting member picked the way
 // Advanced's "Play as" picks one, and the output says so.
 //
-// It exits 0 only when all four of `asked` (below) hold a record, and names
-// what was not reached. Usage: node --import tsx tests/golden-path/path-check.ts
+// It exits 0 only when all four of `asked` (below) hold a record and every
+// count of the player's race kept its votes, and names what was not reached. Usage: node --import tsx tests/golden-path/path-check.ts
 import { createHash } from "node:crypto";
 import { coreAPI, personOrFillIn } from "../../src/core2/state";
 import { LAWS_MODULE_ID } from "../../src/core2/modules/laws";
@@ -16,6 +16,7 @@ import {
   resultOf,
   VOTING_MODULE_ID,
   type BallotRow,
+  type ResultRow,
 } from "../../src/core2/modules/voting";
 import { committeeRecords } from "../../src/core2/modules/legislature";
 import { billTally } from "../support/bill-tally";
@@ -197,6 +198,10 @@ function startLife(placeKey: string) {
   player.select(me);
   benchScene(w.core, me, player.packet);
   tell(`a new life in ${w.place.displayName ?? w.place.key} (${w.place.key})`);
+  // The runner's result table names this place, not the first one drawn.
+  console.log(
+    `golden-path place: ${w.place.key} ${w.place.displayName ?? w.place.key}`,
+  );
 }
 
 /**
@@ -280,21 +285,45 @@ function outing(filingId: string, kind: string) {
   return out;
 }
 
-/** Each candidate's share of the race's votes, the player's marked: how close the race was. */
-function shares(
-  result:
-    { readonly totals: Readonly<Record<string, number>> } | null | undefined,
-): string {
-  const totals = Object.entries(result?.totals ?? {});
-  const all = totals.reduce((n, [, v]) => n + v, 0);
-  if (!all) return "";
-  return ` (${totals
-    .sort((a, b) => b[1] - a[1])
+/** A race's votes in all, then each candidate's and their share, the player's marked. */
+function votesSaid(votes: Readonly<Record<string, number>>): string {
+  const rows = Object.entries(votes).sort((a, b) => b[1] - a[1]);
+  const all = sum(votes);
+  return `${all} votes${rows
     .map(
-      ([id, v]) =>
-        `${id === me ? "player" : id} ${((100 * v) / all).toFixed(1)}%`,
+      ([id, v], i) =>
+        `${i ? ", " : ": "}${id === me ? "player" : id} ${v}${all ? ` (${((100 * v) / all).toFixed(1)}%)` : ""}`,
     )
-    .join(", ")})`;
+    .join("")}`;
+}
+
+const sum = (votes: Readonly<Record<string, number>>) =>
+  Object.values(votes).reduce((n, v) => n + v, 0);
+
+/** Counts whose record breaks the count's own rule: any one fails the check. */
+const miscounted: string[] = [];
+
+/**
+ * An election's record against the rule its writer keeps (`countTotals` in
+ * voting.ts): every candidate's total is their named voters' ballots, the
+ * counted residents' and the outlying places' votes added together. Ballots
+ * cast are never compared with votes one for one: a voter may leave the race
+ * blank, and marks several names where a body elects several at large. But a
+ * race somebody voted in and nobody got a vote from has lost its votes, and one
+ * nobody voted in was not counted either.
+ */
+function countFault(result: ResultRow): string | undefined {
+  for (const [id, total] of Object.entries(result.totals)) {
+    const parts =
+      (result.namedVotes[id] ?? 0) +
+      (result.countedVotes[id] ?? 0) +
+      (result.placeVotes[id] ?? 0);
+    if (total !== parts)
+      return `${id === me ? "the player" : id} has ${total} votes, and the parts of the count add up to ${parts}`;
+  }
+  if (!(sum(result.totals) > 0))
+    return `no candidate got a vote, of ${Math.round(result.electorate)} ballots cast`;
+  return undefined;
 }
 
 /**
@@ -590,17 +619,24 @@ function stand(enterable: Enterable): {
   // Step 5: live to the election day, then read election night.
   // A primary that ended the player's race is their election, and the wait
   // for the general is somebody else's.
+  const primaryId = `primary-result:${enterable.contest.id}`;
   const primary = (
-    w.core.durableLog.get(
-      `primary-result:${enterable.contest.id}` as never,
-    ) as unknown as { facts?: { votes?: string } } | undefined
-  )?.facts?.votes;
-  const primaryVotes = primary
-    ? (JSON.parse(primary) as Record<string, number>)
-    : undefined;
-  if (primaryVotes && me in primaryVotes) {
-    proof.set("votes counted", `primary-result:${enterable.contest.id}`);
-    tell(`the primary${shares({ totals: primaryVotes })}`);
+    w.core.durableLog.get(primaryId as never) as unknown as
+      | { facts: { votes: string; namedVotes: string; method: string } }
+      | undefined
+  )?.facts;
+  // A party's primary holds its own candidates; a top-two or top-four one holds everybody.
+  if (primary && (filingNow().party || primary.method.startsWith("top-"))) {
+    const votes = JSON.parse(primary.votes) as Record<string, number>;
+    tell(`the primary: ${votesSaid({ [me]: 0, ...votes })}`);
+    // The record keeps the named voters' part of the votes (`countPrimary` in
+    // voting.ts), so the votes in all are never fewer than those, or none.
+    const named = Number(primary.namedVotes);
+    if (!(sum(votes) > 0 && sum(votes) >= named))
+      miscounted.push(
+        `${primaryId}: ${sum(votes)} votes in all, ${named} of them the named voters'`,
+      );
+    else if (me in votes) proof.set("votes counted", primaryId);
   }
   if (filingNow().status !== "on-ballot")
     return { held: false, takesOffice: null };
@@ -618,10 +654,14 @@ function stand(enterable: Enterable): {
   const seated = race.find((row) => row?.winnerId === me);
   const result = seated ?? resultOf(night, enterable.contest.id);
   const won = !!seated;
-  if (result && me in result.totals) proof.set("votes counted", result.id);
   tell(
-    `election night ${day}: ${races.length} races, ${won ? "the player won" : "the player did not win"}${shares(result)}`,
+    `election night ${day}: ${races.length} races, ${won ? "the player won" : "the player did not win"}; ${result ? votesSaid(result.totals) : "no result on record"}`,
   );
+  if (result && me in result.totals) {
+    const fault = countFault(result);
+    if (fault) miscounted.push(`${result.id}: ${fault}`);
+    else proof.set("votes counted", result.id);
+  }
   // Whether the door yeses voted more than their neighbors, read from the race's own ballots.
   if (yesVoters.size) {
     const ballots = (
@@ -930,4 +970,11 @@ console.log(
 );
 for (const step of asked)
   console.log(`path-check: ${step}: ${proof.get(step) ?? "NOT REACHED"}`);
-if (asked.some((step) => !proof.has(step)) || lives.size !== 1) process.exit(1);
+for (const fault of miscounted)
+  console.log(`path-check: A COUNT LOST ITS VOTES: ${fault}`);
+if (
+  asked.some((step) => !proof.has(step)) ||
+  miscounted.length ||
+  lives.size !== 1
+)
+  process.exit(1);

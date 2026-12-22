@@ -91,6 +91,15 @@ export function specBudget(row, policy = policies) {
 export function jobOf(row) {
   return row.job ?? (row.longRunning === true ? "long" : "quick");
 }
+/**
+ * The place a spec was playing when it ended: one that passes over places says
+ * each as it starts it (`golden-path place: <key> <name>`), so its last such
+ * line is the place, and the draw's own place is where it began.
+ */
+export function placePlayed(place, output) {
+  const last = [...output.matchAll(/^golden-path place: (\S+) (.+)$/gm)].at(-1);
+  return last ? { ...place, key: last[1], name: last[2] } : place;
+}
 async function runBatch(rows, { cwd, milliseconds, env, execute }) {
   const directory = mkdtempSync(join(tmpdir(), "golden-vitest-")),
     outputFile = join(directory, "report.json");
@@ -216,7 +225,7 @@ export async function runSuite({
       id: row.id,
       accepted: row.passes,
       command: row.command,
-      place,
+      place: placePlayed(place, receipt.output ?? ""),
       status,
       ...(row.passes && row.command
         ? { budgetMilliseconds: specBudget(row, policy) }
