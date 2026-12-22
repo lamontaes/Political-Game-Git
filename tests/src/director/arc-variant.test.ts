@@ -492,7 +492,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: pick.row.id,
         officialId: me,
         stakeMinor: pick.stake,
-        subjectId: `contract:arc-variant-${index}`,
+        subjectId: `contract:arc-variant-${index}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (record?.pending) crimes.push({ id: record.id, offerer: pick.row.id });
@@ -549,7 +549,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: offerer.id,
         officialId: me,
         stakeMinor: 3_000_000,
-        subjectId: `contract:first-${offerer.id}`,
+        subjectId: `contract:first-${offerer.id}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (!first?.pending) continue;
@@ -587,7 +587,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: offerer.id,
         officialId: me,
         stakeMinor: 3_000_000,
-        subjectId: `contract:second-${offerer.id}`,
+        subjectId: `contract:second-${offerer.id}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (!second?.pending) {
@@ -641,7 +641,7 @@ describe(`variants in a played year (seed ${seed})`, () => {
         offererId: offerer.id,
         officialId: me,
         stakeMinor: 600_000_000,
-        subjectId: `contract:pressed-${offerer.id}`,
+        subjectId: `contract:pressed-${offerer.id}:highways:2025-01-01`,
         pick: { offer: true },
       });
       if (!offer?.pending) continue;
@@ -674,6 +674,27 @@ describe(`variants in a played year (seed ${seed})`, () => {
         scene.variant!.scores.map((row) => row.variant).sort(),
         where,
       ).toEqual(Object.keys(FAMILIES["bribe-pressed"]!.variants).sort());
+      // Saying "I'm reporting it" and then refusing again is still saying it:
+      // every way through that says so ends in the report, unless the last
+      // words take it back kindly (comfort, "I won't tell anyone you came").
+      const unheard: string[] = [];
+      let saidIt = 0;
+      const walk = (node: TreeNode, said: readonly string[]): void => {
+        if (
+          node.end &&
+          said.includes("confront") &&
+          said.at(-1) !== "comfort"
+        ) {
+          saidIt += 1;
+          if (node.end.ending?.id !== "said-you-would-report")
+            unheard.push(`${said.join(" > ")}: ${node.end.ending?.id}`);
+        }
+        for (const reply of node.replies)
+          if (reply.next) walk(reply.next, [...said, reply.line.move]);
+      };
+      walk(scene.talk.tree, []);
+      expect(saidIt, `${where}: ways to say it`).toBeGreaterThan(0);
+      expect(unheard, `${where}: said it, and not kept`).toEqual([]);
       const path = pathTo(scene.talk.tree, "said-you-would-report");
       expect(path, `${where}: a reply that reports`).toBeTruthy();
       const before = played.logByKind.get("scandal.reported")?.size ?? 0;

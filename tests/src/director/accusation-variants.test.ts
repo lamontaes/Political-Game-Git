@@ -111,7 +111,7 @@ it.fails(
             offererId: me,
             officialId: official.id,
             stakeMinor: 20_000_000,
-            subjectId: `contract:accusation-${attempt}-${index}`,
+            subjectId: `contract:accusation-${attempt}-${index}:highways:2025-01-01`,
             pick: { offer: true, take: false },
           });
           if (record?.offered) offered.push(record.id);

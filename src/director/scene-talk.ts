@@ -535,6 +535,8 @@ export interface SceneTalkOptions {
    * it is said whenever one fits, so every page reads new.
    */
   shown?: ReadonlySet<string>;
+  /** Pieces the player read on earlier days, with the last day (`SceneWordingOptions.lastRead`). */
+  lastRead?: ReadonlyMap<string, string>;
   /** With `shown`, a seen piece is never said: a review page is all new. */
   freshOnly?: boolean;
   /**
