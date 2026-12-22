@@ -385,16 +385,17 @@ export function dutiesAhead(
   const daysPerWeek = api.parameter("daysPerWeek");
   const roomOn = roomAfterWork(api, personId);
   const book = (row: Due, first: string, last?: string): void => {
-    // A weekday their own job leaves time on; someone whose shifts fill every
-    // weekday to its end keeps their office on their days off.
-    const week = Array.from({ length: daysPerWeek }, (_, at) => day(first, at));
-    const open = (date: string) => roomOn(date, row.kind);
-    const weekdays = week.some((date) => workingDay(date) && open(date));
-    // No day of the week has the time: no day is promised.
-    if (!weekdays && !week.some(open)) return;
-    let date = first;
-    while (taken.has(date) || !open(date) || (weekdays && !workingDay(date)))
-      date = day(date, 1);
+    // A weekday their own job leaves time on; in a week whose weekdays it
+    // fills to the end, a day off. A week with no time at all promises no day.
+    let date: string | undefined;
+    for (let week = first; date === undefined; week = day(week, daysPerWeek)) {
+      const open = Array.from({ length: daysPerWeek }, (_, at) =>
+        day(week, at),
+      ).filter((on) => roomOn(on, row.kind));
+      if (!open.length) return;
+      const weekdays = open.filter(workingDay);
+      date = (weekdays.length ? weekdays : open).find((on) => !taken.has(on));
+    }
     if (last !== undefined && date > last) return;
     taken.add(date);
     out.push({

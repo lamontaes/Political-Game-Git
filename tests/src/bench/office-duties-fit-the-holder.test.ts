@@ -26,8 +26,8 @@ const works = ({ core, personId }: OfficePlay, date: string) =>
     date,
   }).totalPlannedMinutes > 0;
 
-/** A drawn council member whose job fills the five weekdays and leaves a day off. */
-function memberWithAWeekdayJob(): OfficePlay {
+/** A drawn council member whose job takes some weekdays and leaves a day off. */
+function memberWithAJob(): OfficePlay {
   const passed: string[] = [];
   for (let draw = 0; draw < 5; draw += 1) {
     const play = playAs("council", `${seed}:job:${draw}`);
@@ -35,15 +35,19 @@ function memberWithAWeekdayJob(): OfficePlay {
       addDaysText(play.core.date, at + 1),
     );
     const weekday = (date: string) => ![0, 6].includes(weekdayOf(date));
-    if (week.every((date) => works(play, date) === weekday(date))) return play;
+    if (
+      week.some((date) => weekday(date) && works(play, date)) &&
+      !week.every((date) => works(play, date))
+    )
+      return play;
     passed.push(play.where);
   }
-  throw new Error(`Nobody worked just the weekdays: ${passed.join("; ")}`);
+  throw new Error(`Nobody had a job with a day off: ${passed.join("; ")}`);
 }
 
 describe("the duties of an officeholder", () => {
   it(`fall on days their own job leaves them time (draw ${seed})`, () => {
-    const play = memberWithAWeekdayJob();
+    const play = memberWithAJob();
     const { core, personId, where } = play;
     // The same days and hours of work, with each shift ending at midnight.
     for (const id of core.work.commitmentsByPerson.get(personId)!) {
