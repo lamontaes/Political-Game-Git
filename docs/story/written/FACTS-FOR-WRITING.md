@@ -76,3 +76,23 @@ World `a4d025df501c8bab`, Upton, Wyoming (5679125). President Deborah Hardy, Dem
 ### What the game would need first
 
 For her to say "we did this, and we did this", the four years need things she did in them. The Congress votes above are the nearest thing. If a bill that passed both chambers went to the President who held office then, the game would have a signature or a veto to name. That is a change to `src/core2/past-laws.ts`, and I haven't made it.
+
+## 2 to 4. Unfinished
+
+**Paused December 22, 2026.** These are notes, not checked findings.
+
+**The campaign, step by step.** Pulaski, Iowa (1965055), seed `157a1d2ebb6d2ec801901704d4f90d34ed144f1c44d6c0ed70c387b4bce3bdd3`, mayor's race on November 4, 2025. Played from January 20 to August 5 so far.
+
+- Announcing: no scene. The race page records it.
+- Doors, filing at the counter, an offer to manage the campaign, an interview invitation and word from a rival's campaign: a scene plays (`door-first`, `door-petition`, `candidate-filed`, `volunteer-offered`, `interview-invited`, `rival-word`).
+- Donor calls, asking for volunteers, a campaign event and a forum: a result on a screen so far. No scene played.
+- Not reached yet: a debate, a rally speech, election day, election night and the days after.
+
+**The four things.**
+
+- Nobody comes to a mayor before a vote: looks true. The asks before a vote go only to members of the body. The executive's visit comes after the bill has passed.
+- A promise to veto isn't remembered: looks true, with one exception. The word a candidate gives to win a running mate is settled by a later signature or veto.
+- No way to put a vote off: looks true. No motion or button for it was found.
+- No way to add a piece to a bill: true for the player only. The player can raise or lower an amount in a section. The game does add a section when a member trades a vote for it. The player can say "Carry my amendment", and nothing found so far acts on it.
+
+**One moment, ten people.** No script does this. A throwaway count of ten drawn players was under way and isn't finished.
