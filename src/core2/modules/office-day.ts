@@ -2304,6 +2304,7 @@ export {
   appointGovernor,
   doEntry,
   dropFallen,
+  OFFICE_DAY_STATE_MODULE_ID,
   legislativeLeaders,
   ownPriorities,
   seatCoveringTown,
