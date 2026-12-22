@@ -1,0 +1,444 @@
+{
+  "id": "silent-reporter-the-girl-at-the-window",
+  "title": "I had the window",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Silent moment 1: a reporter asks about something you did in office",
+  "place": "The airport back home, where the bags come out",
+  "people": [
+    {
+      "id": "imani",
+      "role": "a college student who sat by the window the day you met Ruben, and writes for the paper at her college",
+      "example": "Imani Brooks",
+      "age": 19,
+      "knows_you": "Sat two seats from you and knew who you were",
+      "wants": "For somebody else to say it, so it isn't her",
+      "knows": "What Ruben paid for the ticket with. She heard him",
+      "has_wrong": "",
+      "label": "The girl next to you"
+    },
+    {
+      "id": "ruben",
+      "offstage": true,
+      "role": "the man who had the middle seat, on his way to see you",
+      "example": "Ruben Salcedo",
+      "age": 33,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "yesenia",
+      "offstage": true,
+      "role": "Ruben's wife",
+      "example": "Yesenia Salcedo",
+      "age": 31,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "You didn't tell Ruben Salcedo who you were",
+    "Ruben Salcedo told you his plane ticket was the rent, and his wife doesn't know",
+    "Congress has voted on the bill to help every family that qualifies with the rent, and your vote is on record (legislative-vote)",
+    "Not: Yesenia Salcedo knows what the ticket was bought with",
+    "Imani Brooks writes for the paper at her college (no record of it yet)"
+  ],
+  "fills": [
+    "Which way you voted comes from the roll call",
+    "'She' and 'her' for Imani and for Ruben's wife, and 'he' and 'him' for Ruben, come from their records",
+    "What Ruben told Imani is what she says he told her",
+    "The lady in your office is your aide, from your staff's record",
+    "'They' for you can be 'he' or 'she'",
+    "'Casey' is the player's own first name"
+  ],
+  "sources": [
+    "Pattern B6-08, 'Stopped in the aisle, asked at the door' (docs/story/scene-patterns.json). Shape taken: a reporter with one question who has already talked to somebody else.",
+    "'Seat Buddy' (airplanereading.org), read through a summary. A passenger knows who the man in the next seat is, and says nothing. Shape taken: what it's like to be the one who knew."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The bags haven't come out yet. The belt's going around with nothing on it but a car seat. Somebody has come up next to you, a little closer than people usually stand.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "imani",
+      "text": "Hi. I had the window.",
+      "replies": [
+        {
+          "text": "I'm sorry. What window?",
+          "next": "a3"
+        },
+        {
+          "text": "You clapped. When we landed.",
+          "next": "a4"
+        },
+        {
+          "text": "Do you want me to sign something?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "imani",
+      "text": "On the plane. With the man with the cards. He was in the middle, and you were on the aisle, being nobody.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "imani",
+      "text": "He was the only one doing it! I felt bad for him.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "imani",
+      "text": "No. Oh, no, I'm just the window. From the plane? With the man with the cards?",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "imani",
+      "text": "I'm Imani Brooks. I write for the paper at school. It isn't a real paper. It is, it comes out on Thursdays. I'm doing one on Ruben, and I was going to call you, and then you were on my plane again. Can I ask you some things? You can't leave till your bag comes.",
+      "replies": [
+        {
+          "text": "Until my bag comes.",
+          "next": "c1"
+        },
+        {
+          "text": "What did Ruben say about me?",
+          "next": "b2"
+        },
+        {
+          "text": "You'd have to call my office.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "imani",
+      "text": "He says you're nice. He says he talked your ear off, the whole way.",
+      "swaps": [
+        {
+          "when": "You met with Ruben Salcedo",
+          "text": "He says you're nice. He says you've got two chairs that are going to go."
+        },
+        {
+          "when": "Ruben Salcedo came to see you, and you didn't come out",
+          "text": "He says you were on a call. He goes, \"No, that's okay, they're busy.\" He said if I ever saw you, to tell you hi. So, hi."
+        }
+      ],
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "imani",
+      "text": "I did. A kid said he'd pass it along. And I went, \"What'd I say?\" Ruben told me to do that.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "She's got a notebook, and she's got her phone going, too, and she looks at it twice to make sure.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "imani",
+      "text": "So, the rent bill. You voted on it. Was that because of him?",
+      "swaps": [
+        {
+          "when": "You voted for the rent bill",
+          "text": "So, the rent bill. You voted for it. Was that because of him?"
+        },
+        {
+          "when": "You voted against the rent bill",
+          "text": "So, the rent bill. You voted no. After all that. Did he have anything to do with it?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "He had something to do with it.",
+          "next": "c3"
+        },
+        {
+          "text": "I'd have voted that way anyhow.",
+          "next": "c4"
+        },
+        {
+          "text": "Is that what you came over here to ask me?",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "imani",
+      "text": "Can I put that? That's good. He'd like that.",
+      "next": "c5"
+    },
+    {
+      "id": "c4",
+      "who": "imani",
+      "text": "Does he know that? Sorry. I'm not supposed to say things back. I'm just supposed to write it down.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "imani",
+      "text": "Okay. This is the real one. He says there's a program that flew him out there. What's it called? Because I can't find it. I looked it up, and I called the state, and I asked the lady in your office, and she went, \"Hm.\"",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "narrator",
+      "text": "The bags have started coming. One of them must be hers, because you see her look at it. She lets it go by.",
+      "replies": [
+        {
+          "text": "It wasn't a program. It was his rent.",
+          "next": "d1",
+          "records": [
+            "You told Imani Brooks that Ruben Salcedo's ticket was his rent"
+          ]
+        },
+        {
+          "text": "It's called Fly-In. It's pretty new.",
+          "next": "d2",
+          "lie": "There isn't any program.",
+          "records": ["You told Imani Brooks the name of a program there isn't"]
+        },
+        {
+          "text": "Leave that part out.",
+          "next": "d3"
+        },
+        {
+          "text": "Ask Ruben.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "imani",
+      "text": "I did. He said, \"It's a program,\" and then he had to go, and he didn't hang up right. I could hear him doing the dishes.",
+      "replies": [
+        {
+          "text": "Then leave it out, Imani.",
+          "next": "d3"
+        },
+        {
+          "text": "It was his rent.",
+          "next": "d1",
+          "records": [
+            "You told Imani Brooks that Ruben Salcedo's ticket was his rent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "She turns off her phone. She does it fast, like something was about to spill on it.",
+      "next": "k1"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "She writes it down. She gets as far as the F and the L and the Y, and then she just keeps going over them with the pen.",
+      "next": "k1"
+    },
+    {
+      "id": "d3",
+      "who": "imani",
+      "text": "So there's something.",
+      "replies": [
+        {
+          "text": "There's something. It's his.",
+          "next": "k1"
+        },
+        {
+          "text": "I didn't say that.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "imani",
+      "text": "No, I know. You said \"leave it out,\" and I don't know what that means if there isn't an \"it.\"",
+      "next": "k1"
+    },
+    {
+      "id": "k1",
+      "who": "imani",
+      "text": "I heard him, you know. I had the headphones on, but there wasn't anything playing. I do that so people won't talk to me. He said it was the rent. And I thought, if I ask Casey, and Casey says it, then I'm not the one who said it.",
+      "swaps": [
+        {
+          "when": "chose:d2",
+          "text": "I heard him, you know. I had the headphones on, but there wasn't anything playing. I do that so people won't talk to me. He said it was the rent. So that was really good, what you did just now. I'd have believed it."
+        },
+        {
+          "when": "chose:d1",
+          "text": "I know. I heard him. I had the headphones on, but there wasn't anything playing. I do that so people won't talk to me. I've known it the whole time, and I couldn't think how to put it in. And now it was you that said it."
+        }
+      ],
+      "replies": [
+        {
+          "text": "What are you going to write?",
+          "next": "k3"
+        },
+        {
+          "text": "That's your bag, isn't it? With the pink tape.",
+          "next": "k2"
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "who": "imani",
+      "text": "It can go around. What would you write, if it was you?",
+      "next": "k3"
+    },
+    {
+      "id": "k3",
+      "who": "imani",
+      "text": "I don't know! If I put the program in, it's a lie. And if I leave it out, everybody's going to go, \"So how'd he pay for it?\" And his wife reads things. I've got a whole story about a man who goes to Washington, and I can't say how he got there.",
+      "swaps": [
+        {
+          "when": "chose:k2",
+          "text": "Because if I put the program in, it's a lie. And if I leave it out, everybody's going to go, \"So how'd he pay for it?\" And his wife reads things. I've got a whole story about a man who goes to Washington, and I can't say how he got there."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Say that he flew. That's true.",
+          "next": "e1"
+        },
+        {
+          "text": "Call him up and ask him what he wants.",
+          "next": "e2"
+        },
+        {
+          "text": "Then write about me. I sat there and didn't tell him.",
+          "next": "e3"
+        },
+        {
+          "text": "Print it. That's what it costs a person to come and see me.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "imani",
+      "text": "\"He flew.\" Okay. That's two words.",
+      "end": "She gets her bag the fourth time around. You hear her try it out loud while she's pulling up the handle. \"He flew. He flew.\"",
+      "records": [
+        {
+          "when": "chose:d2",
+          "text": "Imani Brooks knows you made up a program"
+        },
+        "You told Imani Brooks to say only that Ruben Salcedo flew"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "imani",
+      "text": "Like, now?",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "narrator",
+      "text": "She's got it ringing before you can say no. She holds it out flat between the two of you, and a woman picks up.",
+      "end": "\"Hi,\" Imani says. \"It's the girl from the plane. Is Ruben there?\" She's looking right at you. The woman says, \"Hold on, honey. What plane?\"",
+      "records": [
+        {
+          "when": "chose:d2",
+          "text": "Imani Brooks knows you made up a program"
+        },
+        "You told Imani Brooks to ask Ruben Salcedo what he wants",
+        "Yesenia Salcedo talked to the girl from the plane"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "imani",
+      "text": "I've got you. You're the whole first part. I'm in it, too. I knew, and I ate my pretzels. My editor wants me to take that out.",
+      "replies": [
+        {
+          "text": "Why didn't you tell him?",
+          "next": "e3b"
+        },
+        {
+          "text": "Leave it in.",
+          "next": "e3c"
+        }
+      ]
+    },
+    {
+      "id": "e3b",
+      "who": "imani",
+      "text": "Because you didn't.",
+      "end": "Your bag's standing by itself at the end of the belt. Somebody got tired of watching it go by.",
+      "records": [
+        {
+          "when": "chose:d2",
+          "text": "Imani Brooks knows you made up a program"
+        },
+        "Imani Brooks is writing that you and she both knew, and nobody told Ruben Salcedo"
+      ]
+    },
+    {
+      "id": "e3c",
+      "who": "imani",
+      "text": "Then I have to put in that he gave me his. His pretzels. He said he was too nervous to eat them.",
+      "end": "She writes it down, and she looks at it. \"I said thank you,\" she says. \"That's the only thing I said to him.\"",
+      "records": [
+        {
+          "when": "chose:d2",
+          "text": "Imani Brooks knows you made up a program"
+        },
+        "Imani Brooks is writing that you and she both knew, and nobody told Ruben Salcedo"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "imani",
+      "text": "And his wife finds out in the student paper?",
+      "replies": [
+        {
+          "text": "She ought to know.",
+          "next": "e4b"
+        },
+        {
+          "text": "No. You're right. Leave it out.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e4b",
+      "who": "imani",
+      "text": "Yeah, but I don't think that's yours.",
+      "end": "She shuts the notebook. She gets her bag, and it's heavier than she is, and she won't let you help her with it.",
+      "records": [
+        {
+          "when": "chose:d2",
+          "text": "Imani Brooks knows you made up a program"
+        },
+        "You told Imani Brooks to print that the ticket was his rent"
+      ]
+    }
+  ]
+}

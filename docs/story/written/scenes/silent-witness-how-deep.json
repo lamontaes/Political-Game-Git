@@ -1,0 +1,357 @@
+{
+  "id": "silent-witness-how-deep",
+  "title": "Ask him how deep",
+  "stage": "in-office",
+  "tone": "tense",
+  "pattern": "Silent moment 4: somebody who testified catches you after the hearing",
+  "place": "The machine where you pay for parking, under the statehouse",
+  "people": [
+    {
+      "id": "dwight",
+      "role": "a farmhand who spoke against a bill to limit how much water gets pumped",
+      "example": "Dwight Embry",
+      "age": 49,
+      "knows_you": "You were up there with your chin on your hand",
+      "wants": "For somebody to ask, and for it not to be him",
+      "knows": "His own well's dry",
+      "has_wrong": "Thinks there's only the one well",
+      "label": "The man behind you"
+    },
+    {
+      "id": "cates",
+      "role": "the man who owns the farm where Dwight works",
+      "example": "Warren Cates",
+      "age": 63,
+      "knows_you": "You're a vote",
+      "wants": "To go home",
+      "knows": "How deep they go",
+      "has_wrong": "",
+      "label": "The man by the elevator"
+    }
+  ],
+  "needs": [
+    "You're in a legislature and sit on the committee",
+    "The committee heard a bill to limit how much water gets pumped, and somebody who works for a farm that pumps spoke against it (committee-hearing, works where it binds)",
+    "The man who owns the farm came along with him (the farm's record has its owner; nothing says he came)",
+    "The well at his own house has gone dry (no record keeps wells yet)"
+  ],
+  "fills": [
+    "The bill is any one that would bind the place where the witness works; in the lines it limits how much water gets pumped",
+    "Where he works and who owns it come from his job; in the lines it's Mr. Cates's farm",
+    "That his boss wrote what he read, that his own well went dry, and where he gets his water are what he says",
+    "'He' and 'him' for both of them come from their records"
+  ],
+  "sources": [
+    "Pattern B7-07, 'The witness in the hall' (docs/story/scene-patterns.json). Shape taken: the witness has something left to say once the hearing's over."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The machine where you pay for parking doesn't want your dollar. You've smoothed it out twice. The man behind you has on a clean white shirt, and it's still got the creases from the package. He was up in front of your committee a little while ago, number nine, against the water bill.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "dwight",
+      "text": "You've got to turn it around. The face goes in first.",
+      "replies": [
+        {
+          "text": "Thanks. You're number nine.",
+          "next": "a3"
+        },
+        {
+          "text": "I've tried it that way.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "dwight",
+      "text": "Try it slower. Dwight Embry. I was number nine.",
+      "next": "a5"
+    },
+    {
+      "id": "a3",
+      "who": "dwight",
+      "text": "Dwight Embry. That's right.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "Then he looks over at the elevator. There's a man there in a good hat, holding two briefcases, and he lifts one of them at the two of you. Dwight's voice gets a lot bigger.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "dwight",
+      "text": "I meant what I said in there! You'd shut us down! There's a lot of people work out there!",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "narrator",
+      "text": "He bends down to look at the slot, as if he could help it along. When he talks again, you have to bend down, too.",
+      "next": "a8"
+    },
+    {
+      "id": "a8",
+      "who": "dwight",
+      "text": "He wrote it. I read it all right, though, didn't I?",
+      "replies": [
+        {
+          "text": "You did. Is any of it true?",
+          "next": "b1"
+        },
+        {
+          "text": "(Loud.) You made your point, sir!",
+          "next": "b2"
+        },
+        {
+          "text": "Why are we whispering?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "dwight",
+      "text": "It's all true. He'd have to cut back. He told me who'd go first. Have you got another dollar? Put another one in. Take your time.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "The man in the hat laughs, and he gives you a thumbs-up. Dwight lets his breath out.",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "dwight",
+      "text": "That was good. Do it again if he looks over here.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "dwight",
+      "text": "You are. I'm looking at this machine.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "dwight",
+      "text": "My well's dry. At my house. He put his new one in, and it's a deep one, and then mine quit. I'm turning the handle, and it's just air.",
+      "replies": [
+        {
+          "text": "Did you tell him?",
+          "next": "c2"
+        },
+        {
+          "text": "What are you doing for water?",
+          "next": "c3"
+        },
+        {
+          "text": "Why didn't you say that up there?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "dwight",
+      "text": "Sure I did. He felt terrible about it. He said, \"You come fill up at mine, any time you want.\" I've got a tank on the truck. He won't take a dime for it.",
+      "next": "c5"
+    },
+    {
+      "id": "c3",
+      "who": "dwight",
+      "text": "I fill up at his. I've got a tank on the truck. He's real good about it. He won't take a dime.",
+      "next": "c5"
+    },
+    {
+      "id": "c4",
+      "who": "dwight",
+      "text": "Because then where do I fill up? I get it from him. I've got a tank on the truck, and he won't take a dime for it. He's been real good about it.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "The dollar comes back out. He takes it, and folds it the long way, and gives it to you again.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "dwight",
+      "text": "Don't say it was me. But if it was to come up. Somebody ought to ask him how deep he went. That's all. \"How deep did you go, Mr. Cates?\" You could just ask it. You ask people things all day.",
+      "replies": [
+        {
+          "text": "I'll ask him. It won't have your name on it.",
+          "next": "d1",
+          "records": [
+            "You told Dwight Embry you'd ask how deep the farm's new well is"
+          ]
+        },
+        {
+          "text": "He'd know it came from you.",
+          "next": "d2"
+        },
+        {
+          "text": "You're the one who ought to say it.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "dwight",
+      "text": "There's eleven of us with our own wells out there. He'd have to guess.",
+      "next": "d1"
+    },
+    {
+      "id": "d3",
+      "who": "dwight",
+      "text": "I know I am.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "narrator",
+      "text": "He doesn't say it as if you'd told him anything. He's still looking at the machine.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "cates",
+      "text": "Is this thing eating your money?",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "He's come up behind you both without making a sound. He's got a nice face. He sets down the briefcases, and he takes out his card, and he reaches between you and pays for your parking.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "cates",
+      "text": "There you go. Now you can say I bought you something. Warren Cates. Dwight here isn't bending your ear, is he?",
+      "replies": [
+        {
+          "text": "Not at all. Thank you.",
+          "next": "e1"
+        },
+        {
+          "text": "I'd rather pay for my own.",
+          "next": "e2"
+        },
+        {
+          "text": "How deep's your well, Mr. Cates?",
+          "next": "e3"
+        },
+        {
+          "text": "He was telling me how good you've been to him.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "cates",
+      "text": "It's only six dollars.",
+      "end": "They walk off together. Dwight's carrying both of the briefcases. He's got that loud voice going again, about the traffic.",
+      "records": ["Warren Cates paid for your parking"]
+    },
+    {
+      "id": "e2",
+      "who": "cates",
+      "text": "Suit yourself. It's done, though. I don't know how you'd get it to take it back.",
+      "end": "You hold out six dollars. He looks at it, and he says, \"Give it to Dwight.\" So you do, and Dwight has to stand there and hold it.",
+      "records": ["You wouldn't let Warren Cates pay for your parking"]
+    },
+    {
+      "id": "e3",
+      "who": "cates",
+      "text": "Which one?",
+      "next": "e3b"
+    },
+    {
+      "id": "e3b",
+      "who": "narrator",
+      "text": "Dwight's head comes around. He hadn't known there was more than one. You can see that, and so can Cates.",
+      "replies": [
+        {
+          "text": "The new one.",
+          "next": "e3c"
+        },
+        {
+          "text": "All of them.",
+          "next": "e3d"
+        }
+      ]
+    },
+    {
+      "id": "e3c",
+      "who": "cates",
+      "text": "Deep enough. Why? Is Dwight's giving him trouble again?",
+      "end": "He puts his hand on the back of Dwight's neck, like you would with a kid. \"You need some for the ride home, bud?\" he says. \"I've got a case in the trunk.\"",
+      "records": [
+        "You asked Warren Cates how deep his well is, with Dwight Embry standing there"
+      ]
+    },
+    {
+      "id": "e3d",
+      "who": "cates",
+      "text": "You'd have to ask my well man. I just write the checks.",
+      "end": "Nobody has anything after that. The gate goes up all by itself, and there isn't a car there.",
+      "records": [
+        "You asked Warren Cates how deep his wells are, with Dwight Embry standing there"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "It's a nice thing to say. It takes Cates a second, and he looks at Dwight, and Dwight looks at his shoes.",
+      "next": "e4b"
+    },
+    {
+      "id": "e4b",
+      "who": "cates",
+      "text": "What'd he say I did?",
+      "replies": [
+        {
+          "text": "He says he couldn't ask for a better boss.",
+          "next": "e4c",
+          "lie": "That isn't what he told you.",
+          "records": [
+            "You told Warren Cates that Dwight Embry was only praising him"
+          ]
+        },
+        {
+          "text": "The water. He says you let him fill up.",
+          "next": "e4d",
+          "records": [
+            "You told Warren Cates that Dwight Embry told you about the water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e4c",
+      "who": "cates",
+      "text": "Did he? Huh. He never says it to me.",
+      "end": "Dwight says it to him then, in the loud voice, with the elevator dinging. \"Best boss I ever had, Mr. Cates!\"",
+      "records": ["Warren Cates paid for your parking"]
+    },
+    {
+      "id": "e4d",
+      "who": "cates",
+      "text": "Well, sure I do. A man's got to have water.",
+      "end": "The three of you stand there. Then he picks up one of the briefcases, only one, and he waits for Dwight to get the other.",
+      "records": ["Warren Cates paid for your parking"]
+    }
+  ]
+}

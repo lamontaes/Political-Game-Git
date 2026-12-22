@@ -1,0 +1,460 @@
+{
+  "id": "silent-floor-will-the-member-yield",
+  "title": "Will the member yield?",
+  "stage": "in-office",
+  "tone": "tense",
+  "pattern": "Silent moment 3: the floor before the vote",
+  "place": "Your desk on the floor of the statehouse",
+  "people": [
+    {
+      "id": "faye",
+      "role": "the member speaking for the raise",
+      "example": "Faye Lockridge",
+      "age": 55,
+      "knows_you": "You voted against her bill the last time",
+      "wants": "You to say it where it gets written down",
+      "knows": "What you told the teachers. One of them told her",
+      "has_wrong": "",
+      "label": "The member with the microphone"
+    },
+    {
+      "id": "speaker",
+      "role": "the Speaker, who runs the floor",
+      "example": "",
+      "age": 70,
+      "knows_you": "You're the one in the back who doesn't know the rules yet",
+      "wants": "For nobody to talk to anybody but him",
+      "knows": "All the rules",
+      "has_wrong": "",
+      "label": "The Speaker"
+    },
+    {
+      "id": "kiersten",
+      "offstage": true,
+      "role": "an eighth-grade teacher up in the balcony",
+      "example": "Kiersten Lau",
+      "age": 24,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You voted against raising what teachers make",
+    "The bill to raise what teachers make is up again, right now, and Faye Lockridge is the one speaking for it (floor-debate)",
+    "You and Kiersten Lau have met",
+    "You told a line of teachers at the school fair how you'd vote, or you wouldn't say"
+  ],
+  "fills": [
+    "What you told the teachers is whichever of the four is on your record",
+    "Which page says where the money comes from is in the bill; in the lines it's page nine",
+    "'She' for Faye Lockridge and for Kiersten, and 'he' for the Speaker, come from their records",
+    "'Representative' is 'Senator' if that's the seat you hold",
+    "Where your name comes in the roll comes from the roll; in the lines it's nineteenth",
+    "The Speaker says 'the member' for you, and 'they'"
+  ],
+  "sources": [
+    "Pattern B7-06, 'Before the roll is called' (docs/story/scene-patterns.json). Shape taken: a question put to a member in front of everybody, before the vote.",
+    "Seven Days, Vermont, on the one vote that sank an override (sevendaysvt.com), read through a summary. A leader said a member had promised, and the member said she never had. Shape taken: what you told somebody somewhere else, brought up on the floor."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "faye",
+      "text": "Mr. Speaker, will the member yield for a question?",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You look around to see who she means, and everybody's looking at you. She's Faye Lockridge, and it's her bill, and it's the raise for the teachers. She's three desks over. She's talking to the Speaker, way up front, because out here you're not allowed to talk to each other.",
+      "replies": [
+        {
+          "text": "I'll yield.",
+          "next": "b1"
+        },
+        {
+          "text": "I'd rather not, Mr. Speaker.",
+          "next": "a3"
+        },
+        {
+          "text": "You can just ask me, Faye. I'm right here.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "faye",
+      "text": "Then I'll say it to you, Mr. Speaker, and if somebody hears it, they hear it.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "speaker",
+      "text": "The member will address the chair.",
+      "replies": [
+        {
+          "text": "What chair?",
+          "next": "a5"
+        },
+        {
+          "text": "I'm sorry, Mr. Speaker. I'll yield.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "speaker",
+      "text": "Me. I'm the chair.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "Up in the balcony there's a whole row of teachers. They're not allowed to make any noise up there. Kiersten Lau's on the end, and every one of them has brought a ball.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "faye",
+      "text": "Mr. Speaker, would you ask the member if it's true that they were sitting over a tank of water at a school fair, and a line of teachers asked how they'd vote on this, and they wouldn't say?",
+      "swaps": [
+        {
+          "when": "You told a line of teachers you'd vote for the raise",
+          "text": "Mr. Speaker, would you ask the member if it's true that they were sitting over a tank of water at a school fair, and a line of teachers asked how they'd vote on this, and they said yes?"
+        },
+        {
+          "when": "You told a line of teachers you'd vote against the raise",
+          "text": "Mr. Speaker, would you ask the member if it's true that they were sitting over a tank of water at a school fair, and a line of teachers asked how they'd vote on this, and they said no, right to their faces?"
+        },
+        {
+          "when": "You told a line of teachers you'd want to know where the money's coming from",
+          "text": "Mr. Speaker, would you ask the member if it's true that they were sitting over a tank of water at a school fair, and a line of teachers asked how they'd vote on this, and they said, \"Where's the money coming from?\""
+        }
+      ],
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "speaker",
+      "text": "Was there water in it?",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "faye",
+      "text": "Yes, Mr. Speaker. It's a dunk tank.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "speaker",
+      "text": "Does the member want to answer that?",
+      "replies": [
+        {
+          "text": "It's true.",
+          "next": "c1"
+        },
+        {
+          "text": "It was cold, Mr. Speaker. A person will say anything.",
+          "next": "c2"
+        },
+        {
+          "text": "I don't remember what I said.",
+          "next": "c3",
+          "lie": "You remember.",
+          "records": [
+            "You said on the floor that you didn't remember what you'd told the teachers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "faye",
+      "text": "Thank you. I mean, thank the member for me, Mr. Speaker.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "You get a laugh for it. You don't get one from upstairs. They aren't allowed to laugh, either, but you can tell.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "Kiersten holds up her ball. She doesn't do anything with it. She holds it up, so you can see it, and she puts it back in her lap.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "speaker",
+      "text": "There's no displays in the balcony. Whatever that is.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "faye",
+      "text": "Then I've only got one more. Would you ask the member how they're going to vote in about five minutes, when we call the roll?",
+      "replies": [
+        {
+          "text": "I'm voting for it.",
+          "next": "f1",
+          "records": ["You said on the floor that you'd vote for the raise"]
+        },
+        {
+          "text": "I'm voting against it.",
+          "next": "f2",
+          "records": ["You said on the floor that you'd vote against the raise"]
+        },
+        {
+          "text": "I'd like to ask her something first. Where's the money coming from?",
+          "next": "f3"
+        },
+        {
+          "text": "She can watch the board and find out.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "faye",
+      "text": "Did the member say \"for\"?",
+      "swaps": [
+        {
+          "when": "You told a line of teachers you'd vote against the raise",
+          "text": "Did the member say \"for\"? Mr. Speaker, the member told them no!"
+        }
+      ],
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "speaker",
+      "text": "I heard \"for.\"",
+      "replies": [
+        {
+          "text": "For.",
+          "next": "g1"
+        },
+        {
+          "text": "I said it to them wet, and I'll say it dry.",
+          "next": "g1",
+          "when": "You told a line of teachers you'd vote for the raise"
+        },
+        {
+          "text": "I've changed my mind. I'm allowed to do that.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "You can't hear anything from up there. But all along the row they've got their hands in the air, wiggling their fingers.",
+      "end": "One of them forgets about her ball. It comes down the balcony steps, one at a time, and nobody says a word until it gets to the bottom.",
+      "records": ["The teachers heard you say it from the balcony"]
+    },
+    {
+      "id": "g2",
+      "who": "speaker",
+      "text": "The member's allowed. The member's just not allowed to tell her. Tell me.",
+      "end": "So you tell him. He writes something down. It might be a grocery list. Up in the balcony, Kiersten's got both hands over her mouth.",
+      "records": ["The teachers heard you say it from the balcony"]
+    },
+    {
+      "id": "f2",
+      "who": "faye",
+      "text": "Then would you ask the member to look up?",
+      "swaps": [
+        {
+          "when": "You told a line of teachers you'd vote for the raise",
+          "text": "Mr. Speaker, that isn't what they said on the tank. Would you ask the member to look up?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "(Look up.)",
+          "next": "g3"
+        },
+        {
+          "text": "(Look at the Speaker.)",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "There are more of them than you thought. The gym teacher's there, in a necktie. Kiersten isn't mad. She's leaned over to hear what comes next, as if there might be some more to it.",
+      "replies": [
+        {
+          "text": "I'm sorry. I think it's more than we've got.",
+          "next": "g3b"
+        },
+        {
+          "text": "(Sit down.)",
+          "next": "g3c"
+        }
+      ]
+    },
+    {
+      "id": "g3b",
+      "who": "speaker",
+      "text": "You can't say that to them, either.",
+      "end": "He lets it go in the record, though. When they call the roll, your name's nineteenth. It takes a long time to get to nineteen.",
+      "records": ["You told the teachers you were sorry, from the floor"]
+    },
+    {
+      "id": "g3c",
+      "who": "narrator",
+      "text": "Somebody puts a hand on your back when you sit.",
+      "end": "You turn around to see who it was, and everybody back there is looking at page nine.",
+      "records": ["The teachers heard you say it from the balcony"]
+    },
+    {
+      "id": "g4",
+      "who": "speaker",
+      "text": "You don't have to look anywhere.",
+      "end": "He says it kindly. Then he drops his pen, and he's down under there a long time, and it's just you and Faye.",
+      "records": ["You wouldn't look up at the teachers"]
+    },
+    {
+      "id": "f3",
+      "who": "faye",
+      "text": "Page nine.",
+      "swaps": [
+        {
+          "when": "You told a line of teachers you'd want to know where the money's coming from",
+          "text": "Page nine! It was page nine when they were on the tank!"
+        }
+      ],
+      "next": "f3b"
+    },
+    {
+      "id": "f3b",
+      "who": "speaker",
+      "text": "Through the chair, please.",
+      "next": "f3c"
+    },
+    {
+      "id": "f3c",
+      "who": "faye",
+      "text": "Mr. Speaker, would you tell the member it's on page nine?",
+      "replies": [
+        {
+          "text": "(Turn to page nine.)",
+          "next": "g5"
+        },
+        {
+          "text": "I've read page nine. I don't believe page nine.",
+          "next": "g6"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "narrator",
+      "text": "Everybody waits. There's a sound that a lot of people make when they're looking for the same page. It's there. It's been there all along.",
+      "replies": [
+        {
+          "text": "Then I'm voting for it.",
+          "next": "g1",
+          "records": ["You said on the floor that you'd vote for the raise"]
+        },
+        {
+          "text": "I still can't do it, Mr. Speaker.",
+          "next": "f2",
+          "records": ["You said on the floor that you'd vote against the raise"]
+        },
+        {
+          "text": "Could I have a minute to read it?",
+          "next": "g7"
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "who": "speaker",
+      "text": "You've had one since it was printed.",
+      "end": "He gives you the minute. It's a hard page. You're on the second line when they start the roll.",
+      "records": [
+        "You found out on the floor that the bill says where the money's coming from"
+      ]
+    },
+    {
+      "id": "g6",
+      "who": "faye",
+      "text": "Which part?",
+      "next": "g6b"
+    },
+    {
+      "id": "g6b",
+      "who": "narrator",
+      "text": "She asked you that. She didn't ask him. The Speaker lets it go by.",
+      "replies": [
+        {
+          "text": "The part where it works.",
+          "next": "g6c"
+        },
+        {
+          "text": "I'll have to get back to you.",
+          "next": "g6d"
+        }
+      ]
+    },
+    {
+      "id": "g6c",
+      "who": "faye",
+      "text": "That's the whole page!",
+      "end": "The Speaker hits the gavel. \"Me,\" he says. \"You say it to me.\" Then he starts the roll.",
+      "records": [
+        "You said on the floor that you didn't believe where the money's coming from"
+      ]
+    },
+    {
+      "id": "g6d",
+      "who": "faye",
+      "text": "When? It's in five minutes!",
+      "end": "She's right about that. They start with the A's.",
+      "records": [
+        "You said on the floor that you didn't believe where the money's coming from"
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "faye",
+      "text": "Mr. Speaker, they came on a bus. They'd like to know if they can go home.",
+      "replies": [
+        {
+          "text": "They can stay and watch.",
+          "next": "g8"
+        },
+        {
+          "text": "I'm voting for it.",
+          "next": "f1",
+          "records": ["You said on the floor that you'd vote for the raise"]
+        },
+        {
+          "text": "I'm voting against it.",
+          "next": "f2",
+          "records": ["You said on the floor that you'd vote against the raise"]
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "who": "speaker",
+      "text": "The member doesn't have to say. Anything else? No? Call the roll.",
+      "end": "Nobody up there moves. Then Kiersten gets out a list of names, and she puts her finger on one of them, and she leaves it there.",
+      "records": ["You wouldn't say on the floor how you'd vote on the raise"]
+    }
+  ]
+}

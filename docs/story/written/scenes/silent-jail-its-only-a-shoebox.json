@@ -1,0 +1,344 @@
+{
+  "id": "silent-jail-its-only-a-shoebox",
+  "title": "It's only a shoebox",
+  "stage": "on-ramp",
+  "tone": "tense",
+  "pattern": "Silent moment 11: you visit somebody in jail",
+  "place": "The visiting room at the county jail, with the glass and the phones",
+  "people": [
+    {
+      "id": "teddy",
+      "role": "a friend of yours who can't make his bail",
+      "example": "Teddy Kimbrough",
+      "age": 47,
+      "knows_you": "You're the first one who's come",
+      "wants": "For you to go by his house and get something",
+      "knows": "What's in it",
+      "has_wrong": "Thinks nobody listens to these",
+      "label": "Teddy"
+    }
+  ],
+  "needs": [
+    "Somebody you know is being held because nobody's paid his bail, and he's charged with offering a bribe (justice.held-before-trial)"
+  ],
+  "fills": [
+    "Who he is comes from the record; in the lines it's Teddy Kimbrough",
+    "How much the bail is comes from the record; in the lines it's nine thousand dollars",
+    "What's in the shoebox is never said",
+    "That they record the phones is on a sign in the room",
+    "'He' and 'him' come from his record"
+  ],
+  "sources": [
+    "KQED on a prison visit, read through a summary. Shape taken: what people talk about first, and how much gets said to a pane of glass."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "teddy",
+      "text": "Pick it up. No, pick it up. I can't hear you.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You pick it up. It's warm from whoever had it last. Teddy Kimbrough's on the other side of the glass, in an orange shirt with somebody else's name on the pocket. There's a sign over his head. It says, THESE CALLS ARE RECORDED.",
+      "replies": [
+        {
+          "text": "How are you doing, Teddy?",
+          "next": "a3"
+        },
+        {
+          "text": "What happened?",
+          "next": "a4"
+        },
+        {
+          "text": "Has anybody been in to see you?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "teddy",
+      "text": "There's a guy who snores. I mean, I snore, but he snores.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "teddy",
+      "text": "They say I offered a man some money. I don't want to talk about it on the thing.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "teddy",
+      "text": "You're it. It's okay. People work.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "teddy",
+      "text": "Nine thousand dollars. That's what it is to get out. I've got about four hundred, and a truck.",
+      "replies": [
+        {
+          "text": "I haven't got nine thousand dollars, Teddy.",
+          "next": "b2"
+        },
+        {
+          "text": "Let me see what I can do.",
+          "next": "b3",
+          "records": [
+            "You told Teddy Kimbrough you'd see what you could do about his bail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "teddy",
+      "text": "I know you don't! I'm not asking! Did I ask?",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "teddy",
+      "text": "No. Don't you do that. I'm not asking you for that.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "He looks over his shoulder. There's a man in a chair by the door, and he's got a magazine. Teddy comes up close to the glass, as if that would make the phone any quieter.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "teddy",
+      "text": "I need you to go by the house. You know where the key is. I've got a cat.",
+      "replies": [
+        {
+          "text": "Sure. I'll feed him.",
+          "next": "c2"
+        },
+        {
+          "text": "You don't have a cat.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "teddy",
+      "text": "Good. Good. He eats in the closet. In the bedroom, up on the shelf. There's a shoebox.",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "teddy",
+      "text": "I've got a cat now. He's in the bedroom. He's in the closet, up on the shelf. There's a shoebox.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "teddy",
+      "text": "Just take it over to your place. That's all. It's only a shoebox. It's his toys.",
+      "replies": [
+        {
+          "text": "What's in it?",
+          "next": "d1"
+        },
+        {
+          "text": "Teddy, look up. Read the sign.",
+          "next": "d2"
+        },
+        {
+          "text": "All right. I'll go by tonight.",
+          "next": "e1",
+          "records": ["You told Teddy Kimbrough you'd move the shoebox"]
+        },
+        {
+          "text": "I can't do that.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "teddy",
+      "text": "Toys.",
+      "replies": [
+        {
+          "text": "Is that what they're going to say, when they find it at my place?",
+          "next": "d4"
+        },
+        {
+          "text": "All right. I'll go by tonight.",
+          "next": "e1",
+          "records": ["You told Teddy Kimbrough you'd move the shoebox"]
+        },
+        {
+          "text": "I can't do it, Teddy.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "He looks up. He has to bend over backward to see it. He reads it, and you can tell he's reading it for the first time. He sits back down, very slowly.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "teddy",
+      "text": "I've been talking on this thing since they brought me in.",
+      "next": "d2c"
+    },
+    {
+      "id": "d2c",
+      "who": "teddy",
+      "text": "I called my cousin on it. I told her everything.",
+      "replies": [
+        {
+          "text": "Stop talking, then. Get a lawyer, and tell him about the cat.",
+          "next": "e2"
+        },
+        {
+          "text": "Then they already know about the closet.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "teddy",
+      "text": "It's a box! You'd carry a couch for me! You did carry a couch for me!",
+      "replies": [
+        {
+          "text": "It isn't a couch.",
+          "next": "d5"
+        },
+        {
+          "text": "Look up at the sign.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "teddy",
+      "text": "Nobody's going to find it! Why would anybody look at your place? You never did anything.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "The man by the door turns a page. He's been on the same two pages the whole time you've been here, and now he's on a new one.",
+      "replies": [
+        {
+          "text": "Get a lawyer, Teddy, and tell him about the cat.",
+          "next": "e2"
+        },
+        {
+          "text": "All right. Tonight.",
+          "next": "e1",
+          "records": ["You told Teddy Kimbrough you'd move the shoebox"]
+        },
+        {
+          "text": "I'm going to go now.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "teddy",
+      "text": "You're a good friend. I mean that. You're the only one who came.",
+      "end": "He puts his hand up flat on the glass, and you put yours up, too. When you get out to the front, the woman at the desk gives you your keys back. She looks at them for a second before she lets you have them.",
+      "records": [
+        "You said on the jail's phone that you'd get Teddy Kimbrough's shoebox"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "teddy",
+      "text": "With what? With the truck?",
+      "replies": [
+        {
+          "text": "They have to give you one.",
+          "next": "e2b"
+        },
+        {
+          "text": "I'll pay for the first hour.",
+          "next": "e2c",
+          "records": [
+            "You told Teddy Kimbrough you'd pay for a lawyer's first hour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e2b",
+      "who": "teddy",
+      "text": "They gave me one. He's twelve. He called me Freddy.",
+      "end": "He hangs up before you do. He sits there with his hand on it. Then he picks it up again, and you do, too, and he says, \"Thanks for coming,\" and hangs it up again.",
+      "records": ["Teddy Kimbrough asked you to do something, and you wouldn't"]
+    },
+    {
+      "id": "e2c",
+      "who": "teddy",
+      "text": "What if it takes two?",
+      "end": "\"Then we'll see,\" you tell him, and he nods. He's looking up at the sign. He says it's funny, he'd thought it was about parking.",
+      "records": ["Teddy Kimbrough asked you to do something, and you wouldn't"]
+    },
+    {
+      "id": "e3",
+      "who": "teddy",
+      "text": "She wouldn't tell anybody. She didn't say anything. She just got real quiet.",
+      "next": "e3b"
+    },
+    {
+      "id": "e3b",
+      "who": "narrator",
+      "text": "He thinks about that. You can see him go back over it, the whole call, one thing at a time.",
+      "end": "\"Go home,\" he says. \"Don't go by there. Don't go by my house.\" He's crying a little, and he wipes it off on somebody else's shirt.",
+      "records": ["Teddy Kimbrough told you not to go by his house"]
+    },
+    {
+      "id": "e4",
+      "who": "teddy",
+      "text": "Okay. Yeah. You go. You've got things to do.",
+      "next": "e4b"
+    },
+    {
+      "id": "e4b",
+      "who": "narrator",
+      "text": "You're nearly to the door when you hear him knocking on the glass. He's got the phone in his hand, and he's pointing at yours. It's swinging.",
+      "replies": [
+        {
+          "text": "(Go back and pick it up.)",
+          "next": "e4c"
+        },
+        {
+          "text": "(Go on out.)",
+          "next": "e4d"
+        }
+      ]
+    },
+    {
+      "id": "e4c",
+      "who": "teddy",
+      "text": "I don't really have a cat. I just didn't want you worrying about a cat.",
+      "end": "He hangs up. He gives you a big thumbs-up through the glass, and he keeps it up there until somebody comes and gets him.",
+      "records": ["Teddy Kimbrough asked you to do something, and you wouldn't"]
+    },
+    {
+      "id": "e4d",
+      "who": "narrator",
+      "text": "You don't hear the rest of it. It's thick glass.",
+      "end": "The man by the door's got to sign you out. \"He have a cat?\" he says. He doesn't look up when he says it.",
+      "records": ["You walked out on Teddy Kimbrough"]
+    }
+  ]
+}

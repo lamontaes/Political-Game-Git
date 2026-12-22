@@ -1,0 +1,451 @@
+{
+  "id": "silent-ask-the-chair-zimmer",
+  "title": "Zimmer",
+  "stage": "in-office",
+  "tone": "tense",
+  "pattern": "Silent moment 7: you ask the chair to hear your bill",
+  "place": "The bleachers at a high school graduation",
+  "people": [
+    {
+      "id": "delphine",
+      "role": "the chair of the committee your bill's stuck in",
+      "example": "Delphine Archer",
+      "age": 59,
+      "knows_you": "You've left her nine messages",
+      "wants": "To hear one name called",
+      "knows": "Why she's holding it",
+      "has_wrong": "Thinks she's got all afternoon",
+      "label": "The chair"
+    },
+    {
+      "id": "reader",
+      "role": "the man reading out the names",
+      "example": "",
+      "age": 50,
+      "knows_you": "Not at all",
+      "wants": "To say them right",
+      "knows": "How many there are",
+      "has_wrong": "",
+      "label": "The loudspeaker"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You introduced a bill to get people a lawyer when they're being put out of their homes (office.introduced)",
+    "The committee hasn't given it a hearing, Delphine Archer runs the committee, and what held it is that she's against it herself (bill-held-in-committee, with the chair's own reasons)"
+  ],
+  "fills": [
+    "The bill is any one of yours that's being held; in the lines it gets people a lawyer when they're being evicted",
+    "That she's against it comes from the committee's record of why it was held; what she says about why is what she says",
+    "The boy is her neighbor's; the game doesn't keep neighbors, so he's the scene's own",
+    "'She' for Delphine Archer comes from her record",
+    "Nothing here gets the bill heard; that's up to the committee"
+  ],
+  "sources": [
+    "Pattern B7-05, 'Held in committee' (docs/story/scene-patterns.json). Shape taken: the chair has a reason, and it isn't the one she's been giving."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "reader",
+      "text": "Benjamin Abbott. Olivia Acosta. Tyrell Adams.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "It's hot, and there are three hundred of them, in blue, sitting on the football field. Representative Delphine Archer is up near the top, with a program for a fan. She sees you coming all the way up the steps. There isn't anywhere for her to go.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "delphine",
+      "text": "Oh, for heaven's sake. Sit down. You're blocking somebody's grandmother.",
+      "replies": [
+        {
+          "text": "You don't call me back.",
+          "next": "a4"
+        },
+        {
+          "text": "Who are you here for?",
+          "next": "a5"
+        },
+        {
+          "text": "It's about my bill.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "delphine",
+      "text": "I know what it's about. It's full up. I've told you, it's the calendar.",
+      "next": "a6"
+    },
+    {
+      "id": "a5",
+      "who": "delphine",
+      "text": "My neighbor's boy. Zack Zimmer. I taught him to drive. So I'm going to be here a while, and I guess you are, too.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "reader",
+      "text": "Marcus Bell. Hannah Berg. Kaylee Bostwick.",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "narrator",
+      "text": "Somebody down in front has an air horn. She jumps, and you jump. After that there's nothing to look at but the field.",
+      "swaps": [
+        {
+          "when": "chose:a4",
+          "text": "Somebody down in front has an air horn. She jumps, and you jump. She's got one name circled on her program, and it's on the last page. It's Zimmer."
+        }
+      ],
+      "replies": [
+        {
+          "text": "It isn't the calendar. I looked at the calendar.",
+          "next": "b1"
+        },
+        {
+          "text": "What would it take to get on there?",
+          "next": "b2"
+        },
+        {
+          "text": "I'll just sit here with you.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "delphine",
+      "text": "You went and looked at it?",
+      "replies": [
+        {
+          "text": "There's nothing on it Tuesday. There's nothing on it Wednesday.",
+          "next": "b1b"
+        },
+        {
+          "text": "No. But you just told me.",
+          "next": "b1b"
+        }
+      ]
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "She fans herself. They've gotten to the D's.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "delphine",
+      "text": "A bigger calendar.",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "narrator",
+      "text": "She hears how that sounds. She fans herself for a while. They've gotten to the D's.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "So you do. You clap for people you don't know. You clap for a Dalton, and a Delgado, and two Diazes. She keeps looking over to see if you're about to start.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "delphine",
+      "text": "All right. It's me. I don't like it. I'm not going to hear it, and it's not the calendar, and I've been hiding from you behind a plant.",
+      "replies": [
+        {
+          "text": "Why don't you like it?",
+          "next": "c2"
+        },
+        {
+          "text": "Thank you for telling me.",
+          "next": "c3"
+        },
+        {
+          "text": "I'd like you to say that out loud. Not to me.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "delphine",
+      "text": "Because I had a house I rented out, one time, and it took me fourteen months to get a man out of it, and he'd filled up the tub with cement. And you want to give him a lawyer.",
+      "replies": [
+        {
+          "text": "Most of them haven't got any cement, Delphine.",
+          "next": "c5"
+        },
+        {
+          "text": "What did he do it for?",
+          "next": "c6"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "delphine",
+      "text": "You're welcome. I feel terrible.",
+      "replies": [
+        {
+          "text": "Will you tell everybody else what you told me?",
+          "next": "c4"
+        },
+        {
+          "text": "(Leave it there, and watch the graduation.)",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "delphine",
+      "text": "Say what? \"It's me\"? Nobody says that. You say it's the calendar. That's what the calendar's for.",
+      "replies": [
+        {
+          "text": "Then I'll say it for you.",
+          "next": "d1",
+          "records": ["You told Delphine Archer you'd tell people it was her"]
+        },
+        {
+          "text": "I've got people being put out Monday, and they think it's a scheduling thing.",
+          "next": "d2"
+        },
+        {
+          "text": "(Leave it there, and watch the graduation.)",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "delphine",
+      "text": "I know they haven't. I know it. I said that to myself in the car. And then I see that tub.",
+      "next": "c7"
+    },
+    {
+      "id": "c6",
+      "who": "delphine",
+      "text": "You know, I never asked him.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "reader",
+      "text": "Jada Holloway. Christopher Hsu. Peter Ingram.",
+      "replies": [
+        {
+          "text": "Come and see a morning in that court with me. One morning.",
+          "next": "d3",
+          "records": [
+            "You asked Delphine Archer to spend a morning in eviction court with you"
+          ]
+        },
+        {
+          "text": "So one man with a tub gets to decide it for everybody.",
+          "next": "d4"
+        },
+        {
+          "text": "(Leave it there, and watch the graduation.)",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "delphine",
+      "text": "Don't you threaten me at a graduation.",
+      "replies": [
+        {
+          "text": "I'm not threatening you. I'm telling you what I'm going to do.",
+          "next": "d5"
+        },
+        {
+          "text": "You're right. I'm sorry.",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "She stops fanning. They're in the M's. There are a great many M's.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "delphine",
+      "text": "What kind of people?",
+      "replies": [
+        {
+          "text": "A woman with a cat and two jobs.",
+          "next": "d6"
+        },
+        {
+          "text": "Does it matter what kind?",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "delphine",
+      "text": "What would I see?",
+      "replies": [
+        {
+          "text": "People saying, \"Yes, sir,\" and signing something. It takes about a minute each.",
+          "next": "d6"
+        },
+        {
+          "text": "You'd have to come.",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "That lands. You can tell, because she turns all the way around on the bleacher to face you, with her back to the field.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "delphine",
+      "text": "Now, you listen to me. I've been in that building for eleven years, and I've heard every bill I could stand to, and some I couldn't. I heard one about ferrets! Everybody I turn down thinks I'm the devil. You're the first one who's walked up forty steps to tell me so.",
+      "swaps": [
+        {
+          "when": "chose:d2b",
+          "text": "No. It doesn't. You got me there. But you listen to me. I've heard every bill I could stand to, and some I couldn't. I heard one about ferrets! Everybody I turn down thinks I'm the devil. You're the first one who's walked up forty steps to tell me so."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Then hear one more.",
+          "next": "y1"
+        },
+        {
+          "text": "I don't think you're the devil. I think you got a bad tenant.",
+          "next": "y1"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "delphine",
+      "text": "And they haven't got anybody?",
+      "replies": [
+        {
+          "text": "No. The landlord's got one. He's got the same one for all of them.",
+          "next": "y1"
+        },
+        {
+          "text": "That's what the bill's for.",
+          "next": "y1"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "narrator",
+      "text": "She's got her mouth open to answer you. Then she shuts it. It's gotten quiet. They aren't reading anymore. All of a sudden there are three hundred hats in the air.",
+      "next": "y2"
+    },
+    {
+      "id": "y2",
+      "who": "delphine",
+      "text": "Did they do the Z's?",
+      "replies": [
+        {
+          "text": "They must have.",
+          "next": "y3"
+        },
+        {
+          "text": "I'm sorry. I didn't hear it, either.",
+          "next": "y3"
+        }
+      ]
+    },
+    {
+      "id": "y3",
+      "who": "narrator",
+      "text": "She stands up. She's looking for him. They're all in blue, and they've all lost their hats. She's got a sign rolled up in her purse, and you can see it says ZACK. She'd made it with glitter.",
+      "replies": [
+        {
+          "text": "Delphine, I'm so sorry.",
+          "next": "y4"
+        },
+        {
+          "text": "He'll never know.",
+          "next": "y5"
+        },
+        {
+          "text": "Go on down there. I'll hold your purse.",
+          "next": "y6"
+        }
+      ]
+    },
+    {
+      "id": "y4",
+      "who": "delphine",
+      "text": "I had one thing to do today.",
+      "end": "She goes down the steps with one hand on the rail. She doesn't tell you no, and she doesn't tell you yes. She doesn't tell you anything.",
+      "records": [
+        "You made Delphine Archer miss her neighbor's boy at his graduation",
+        "Delphine Archer told you it's her, and not the calendar"
+      ]
+    },
+    {
+      "id": "y5",
+      "who": "delphine",
+      "text": "He looked up here. I know he did. I told him right where I'd be.",
+      "end": "She unrolls the sign, all by itself, with nobody to hold it up for. Then she holds it up anyway. You get the other end.",
+      "records": [
+        "You made Delphine Archer miss her neighbor's boy at his graduation",
+        "Delphine Archer told you it's her, and not the calendar"
+      ]
+    },
+    {
+      "id": "y6",
+      "who": "narrator",
+      "text": "She goes, faster than you'd have thought. You see the sign go bobbing off through all that blue. It stops, and it goes up.",
+      "end": "When she comes back for the purse, she's got glitter all over her. She takes it from you. \"You've got a nerve,\" she says. \"Call me Monday. I'm not going to pick up. But call me.\"",
+      "records": [
+        "You made Delphine Archer miss her neighbor's boy at his graduation",
+        "Delphine Archer told you it's her, and not the calendar"
+      ]
+    },
+    {
+      "id": "z1",
+      "who": "narrator",
+      "text": "So you sit there. You get through the L's, and the M's, and a boy whose name the man gets wrong twice. Somewhere in the S's she reaches in her purse, and she gives you half of a stick of gum.",
+      "next": "z2"
+    },
+    {
+      "id": "z2",
+      "who": "reader",
+      "text": "Zachary Zimmer.",
+      "next": "z3"
+    },
+    {
+      "id": "z3",
+      "who": "delphine",
+      "text": "ZACK! ZACKY! THAT'S MY BOY! THAT'S MY NEIGHBOR!",
+      "end": "She's got a sign, with glitter on it, and you hold up one end. He sees it. When she sits down, she has to wipe her eyes. \"It's still no,\" she says. \"I want you to know I feel worse about it.\"",
+      "records": [
+        "Delphine Archer told you it's her, and not the calendar",
+        "You sat with Delphine Archer until they called the last name"
+      ]
+    }
+  ]
+}

@@ -122,11 +122,13 @@ A short one. He never wanted it as much as you did, and he's better at some of i
 
 He spent the rent on a plane ticket to ask you for help with the rent, and he sat next to you the whole way. He only wants to say it right. His wife only wants to know what the program was called.
 
-| Order | Scene                                    | Opened by                                                           | Which comes from |
-| ----- | ---------------------------------------- | ------------------------------------------------------------------- | ---------------- |
-| 1     | You be them (`thread-ruben-you-be-them`) |                                                                     |                  |
-| 2     | Ten o'clock (`thread-ruben-ten-oclock`)  | You didn't tell Ruben Salcedo who you were                          | You be them      |
-| 3     | Which rent (`thread-ruben-which-rent`)   | You told Lindsay Tran to put Ruben Salcedo's rent money in a speech | Ten o'clock      |
+| Order | Scene                                                                 | Opened by                                                                       | Which comes from |
+| ----- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------- |
+| 1     | You be them (`thread-ruben-you-be-them`)                              |                                                                                 |                  |
+| 2     | Ten o'clock (`thread-ruben-ten-oclock`)                               | You didn't tell Ruben Salcedo who you were                                      | You be them      |
+| 3     | Which rent (`thread-ruben-which-rent`)                                | You told Lindsay Tran to put Ruben Salcedo's rent money in a speech             | Ten o'clock      |
+| 4     | In case it isn't the kind with food (`silent-office-three-suitcases`) | Three people from the hotel are waiting to hear from you about the program      | Which rent       |
+| 5     | I had the window (`silent-reporter-the-girl-at-the-window`)           | Ruben Salcedo told you his plane ticket was the rent, and his wife doesn't know | You be them      |
 
 ## Shay Burdette, the sixth person
 
@@ -137,6 +139,8 @@ She stood up for a raise that could cost one job, and it's hers. What she wants 
 | 1     | The back of a feed bag (`thread-shay-the-feed-bag`) |                                                     |                        |
 | 2     | Lack of work (`thread-shay-lack-of-work`)           | You told Shay Burdette nothing was the matter       | The back of a feed bag |
 | 3     | Wednesdays (`thread-shay-wednesdays`)               | You told Shay Burdette the truth before the signing | The back of a feed bag |
+| 4     | Keep waving (`thread-shay-keep-waving`)             | Shay Burdette doesn't know what Trish told you      | The back of a feed bag |
+| 5     | The end part (`thread-shay-the-end-part`)           | You told Shay Burdette the truth before the signing | The back of a feed bag |
 
 ## The Freemans' couch
 
@@ -152,10 +156,11 @@ They're selling everything and moving for work. One thing you say on the radio d
 
 Your partner teaches, and you voted against the raise. Drew's never told them it was you.
 
-| Order | Scene                                                | Opened by                     | Which comes from  |
-| ----- | ---------------------------------------------------- | ----------------------------- | ----------------- |
-| 1     | In with the coats (`thread-drew-with-the-coats`)     |                               |                   |
-| 2     | Three balls for a dollar (`thread-drew-three-balls`) | You and Kiersten Lau have met | In with the coats |
+| Order | Scene                                                         | Opened by                     | Which comes from  |
+| ----- | ------------------------------------------------------------- | ----------------------------- | ----------------- |
+| 1     | In with the coats (`thread-drew-with-the-coats`)              |                               |                   |
+| 2     | Three balls for a dollar (`thread-drew-three-balls`)          | You and Kiersten Lau have met | In with the coats |
+| 3     | Will the member yield? (`silent-floor-will-the-member-yield`) | You and Kiersten Lau have met | In with the coats |
 
 ## The pool
 

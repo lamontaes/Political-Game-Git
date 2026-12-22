@@ -1,0 +1,337 @@
+{
+  "id": "thread-shay-the-end-part",
+  "title": "The end part",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: Shay, and the raise",
+  "place": "A bench across the street from the statehouse, at lunchtime",
+  "people": [
+    {
+      "id": "shay",
+      "role": "the woman who spoke for the raise, and got let go because of it",
+      "example": "Shay Burdette",
+      "age": 27,
+      "knows_you": "You told her the truth in a coat room",
+      "wants": "To know whether to say how it came out",
+      "knows": "How it came out",
+      "has_wrong": "",
+      "label": "Somebody with a lot of dogs"
+    },
+    {
+      "id": "trish",
+      "offstage": true,
+      "role": "her old boss at the kennel",
+      "example": "Trish Overby",
+      "age": 41,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "denny",
+      "offstage": true,
+      "role": "somebody who still works at the kennel",
+      "example": "Denny",
+      "age": 45,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "You signed the raise in the minimum wage",
+    "You told Shay Burdette the truth before the signing",
+    "Not: You told Shay Burdette you wouldn't sign the raise that day",
+    "Trish Overby let Shay Burdette go from the kennel",
+    "Shay Burdette hasn't found another job"
+  ],
+  "fills": [
+    "Why she was let go comes from the kennel's record",
+    "Shay's mother comes from her family's record",
+    "That she walks dogs at lunch for people who work in the statehouse, and that somebody in another state has asked her to come and speak, are what she says",
+    "'She' and 'her' for Shay, for Trish and for the woman who called her come from their records",
+    "Denny is somebody who still works at the kennel and has children; his name and how many he has come from his record"
+  ],
+  "sources": [
+    "Connecticut Public on what a higher minimum wage did at small places, read through a summary. Shape taken: the person who got the raise and the person who didn't get kept can be the same person.",
+    "Clean Water Action, on somebody's first time speaking to lawmakers (cleanwater.org), read through a summary. Shape taken: practicing it out loud on whoever's there."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You came across the street to eat your lunch on a bench, and now there's a leash around your ankles, and another one around the bench. There are five dogs. There's somebody at the other end of all of them, walking backward.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "shay",
+      "text": "Don't move! He'll think it's a game! If you just stand there, he'll unwind himself. Oh. Hi!",
+      "replies": [
+        {
+          "text": "Shay?",
+          "next": "a3"
+        },
+        {
+          "text": "I'm not moving.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "shay",
+      "text": "That one's the majority leader's. He bit a page. I do them at lunch, for people in the building. It's not a job. It's five dogs.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "shay",
+      "text": "Trish had to let me go. So you were right. I mean, she was right. Somebody was right.",
+      "replies": [
+        {
+          "text": "I'm sorry, Shay.",
+          "next": "b1"
+        },
+        {
+          "text": "How are you doing?",
+          "next": "b2"
+        },
+        {
+          "text": "I hoped she'd find a way to do it.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "shay",
+      "text": "You told me, though! You told me right there with the coats. Trish cried, and I said, \"I know, Trish, I was there.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "shay",
+      "text": "I'm okay. My mom keeps giving me soup. I'm not sick! I told her, \"Mom, I'm not sick, I'm just home.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "shay",
+      "text": "She did it about nine different ways. She showed me all of them. It was a lot of feed bags.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "shay",
+      "text": "Can I ask you something? You don't have to get up. You can't get up. There's a lady in another state, and they're trying to do the same thing there, the raise, and she saw the picture. She wants me to come and do my two minutes.",
+      "replies": [
+        {
+          "text": "That's great. You were good at it.",
+          "next": "c2"
+        },
+        {
+          "text": "Do they know you lost your job?",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "shay",
+      "text": "I know! I've still got it, it's still in my purse. Only she goes, \"And how did it all turn out?\"",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "shay",
+      "text": "So I told her. And it got quiet, and then she said, \"Maybe we'll leave off the end part.\" And I thought, well, who do I know who'd tell me? You told me. Nobody else in there was going to.",
+      "replies": [
+        {
+          "text": "Do it for me. The two minutes.",
+          "next": "d2"
+        },
+        {
+          "text": "What do you want to say?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "She hands you three of the leashes. She gets out a piece of paper that's been folded so much it's gone soft, and then she doesn't look at it.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "shay",
+      "text": "\"My name is Shay Burdette, and I wash dogs. I am good at it. I had a big dog in a small tub this morning, and I thought about what I would do with two more dollars. I would get my own tub.\" And then it goes on like that. And then I say, \"Thank you.\" It used to be, \"Thank you.\"",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "shay",
+      "text": "All of it. But if I say all of it, that's the only thing they'll hear. \"She got fired.\" And Denny's kids got shoes. That's true, too. They light up. I hate them.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "The majority leader's dog has got your sandwich. Neither one of you saw him do it.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "shay",
+      "text": "So do I say it?",
+      "replies": [
+        {
+          "text": "Say all of it. They ought to know.",
+          "next": "e1",
+          "records": ["You told Shay Burdette to say how it came out"]
+        },
+        {
+          "text": "Leave it off. They'll use it to sink the whole thing.",
+          "next": "e2",
+          "records": ["You told Shay Burdette to leave off how it came out"]
+        },
+        {
+          "text": "Would you do it over?",
+          "next": "e3"
+        },
+        {
+          "text": "I don't think I ought to be the one who tells you.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "shay",
+      "text": "What if it doesn't pass because of me?",
+      "replies": [
+        {
+          "text": "Then it wasn't going to.",
+          "next": "e1b",
+          "lie": "You don't know that.",
+          "records": ["You told Shay Burdette it wouldn't be because of her"]
+        },
+        {
+          "text": "It might not.",
+          "next": "e1c"
+        }
+      ]
+    },
+    {
+      "id": "e1b",
+      "who": "shay",
+      "text": "You don't know that. You just did your voice. That's the one you do on TV.",
+      "next": "f1"
+    },
+    {
+      "id": "e1c",
+      "who": "shay",
+      "text": "Okay. See, that's why I asked you.",
+      "next": "f1"
+    },
+    {
+      "id": "e2",
+      "who": "shay",
+      "text": "That's what the lady said.",
+      "replies": [
+        {
+          "text": "She's probably right.",
+          "next": "e2b"
+        },
+        {
+          "text": "I didn't leave it off with you.",
+          "next": "e2c"
+        }
+      ]
+    },
+    {
+      "id": "e2b",
+      "who": "shay",
+      "text": "I bet she is. She had a really nice voice. I'd just know it, though, the whole time. I'd be up there going, \"Thank you,\" and I'd know it.",
+      "next": "f1"
+    },
+    {
+      "id": "e2c",
+      "who": "shay",
+      "text": "No. You didn't. I went out there and stood next to you, and everybody was clapping. My mom's got the picture up. I'm the only one in it who knows what's going on.",
+      "next": "f1"
+    },
+    {
+      "id": "e3",
+      "who": "shay",
+      "text": "Get up and talk for it? Yeah. I think so. I'd wear different shoes.",
+      "replies": [
+        {
+          "text": "Then say that. Say the end, and then say that.",
+          "next": "f2",
+          "records": ["You told Shay Burdette to say how it came out"]
+        },
+        {
+          "text": "Even the part where you lost your job?",
+          "next": "e3b"
+        }
+      ]
+    },
+    {
+      "id": "e3b",
+      "who": "shay",
+      "text": "I didn't lose it. I know right where it is. It's just Trish is doing it.",
+      "next": "f1"
+    },
+    {
+      "id": "e4",
+      "who": "shay",
+      "text": "Oh, come on! You're the governor! Who does tell people?",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "All five of them see the same squirrel. You're holding three, and she's holding two, and for a minute nobody's talking about anything.",
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "shay",
+      "text": "I'd better take them back. He's got a vote at one. Not him. His dad.",
+      "end": "She gets about halfway across the street. \"I'm going to say it,\" she yells. \"I'm going to say it, and then I'm going to say thank you.\"",
+      "records": [
+        "Shay Burdette is going to tell people in another state how the raise came out for her"
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "shay",
+      "text": "\"And I would do it again.\" Is that too much? It sounds like a movie.",
+      "replies": [
+        {
+          "text": "Try it with the shoes.",
+          "next": "f3"
+        },
+        {
+          "text": "Leave it plain.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "shay",
+      "text": "\"I lost my job over it. And I would do it again, but in different shoes.\"",
+      "end": "She likes that. She says it to all five of them, one at a time.",
+      "records": [
+        "Shay Burdette is going to tell people in another state how the raise came out for her"
+      ]
+    }
+  ]
+}

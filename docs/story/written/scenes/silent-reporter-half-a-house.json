@@ -1,0 +1,511 @@
+{
+  "id": "silent-reporter-half-a-house",
+  "title": "Half a house",
+  "stage": "in-office",
+  "tone": "tense",
+  "pattern": "Silent moment 1: a reporter asks about something you did in office",
+  "place": "The elevator at the statehouse",
+  "people": [
+    {
+      "id": "corinne",
+      "role": "a reporter who has asked everybody the same question",
+      "example": "Corinne Haas",
+      "age": 34,
+      "knows_you": "Your name, your seat and how you voted",
+      "wants": "One person who can tell her what happens to a house that's already started",
+      "knows": "That the bill doesn't say. She's read it four times",
+      "has_wrong": "",
+      "label": "The woman with the notebook"
+    },
+    {
+      "id": "wendell",
+      "role": "a man building his own house on his uncle's field",
+      "example": "Wendell Gaines",
+      "age": 44,
+      "knows_you": "Not at all",
+      "wants": "To know whether to take the roof",
+      "knows": "What a roof costs",
+      "has_wrong": "Thinks somebody up there must have thought of him"
+    },
+    {
+      "id": "jugs",
+      "role": "the man who brings the water for the offices",
+      "example": "",
+      "age": 57,
+      "knows_you": "You're in his way",
+      "wants": "To get off on one",
+      "knows": "Everything that gets said in an elevator",
+      "has_wrong": "",
+      "label": "The man with the water"
+    },
+    {
+      "id": "hutchins",
+      "offstage": true,
+      "role": "the member whose bill it is",
+      "example": "Lamar Hutchins",
+      "age": 60,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You voted for a bill that stops people from building on farmland, and it passed (legislative-vote)",
+    "Somebody around there has a house half built on a farm field (no record of it yet)"
+  ],
+  "fills": [
+    "The bill is any one you voted for that leaves something out; what it doesn't say comes from its own sections; in the lines it stops houses on farmland, and it doesn't say what happens to one that's already started",
+    "Whose bill it is comes from the bill; in the lines it's Hutchins",
+    "What Hutchins and the committee's lawyer told her is what she says they told her",
+    "'She' for the reporter, and 'he' for the builder and the man with the water, come from their records",
+    "'He' and 'his' for Hutchins come from his record"
+  ],
+  "sources": [
+    "Pattern B6-08, 'Stopped in the aisle, asked at the door' (docs/story/scene-patterns.json). Shape taken: a reporter who has the roll call with her, and a person your vote landed on.",
+    "KQED on California lawmakers changing their votes after the count (kqed.org), read through a summary. Shape taken: members who voted for something and can't say what's in it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a man in the elevator with six jugs of water on a hand truck, so when a woman with a notebook gets on, she has to stand practically on your shoes. She reaches around you to push the button for one. It's already lit up.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "corinne",
+      "text": "You voted for the farmland bill. I'm Corinne Haas, I'm with the paper. I've got one question, and I've asked it nine times today. What happens to a house that's already half up?",
+      "replies": [
+        {
+          "text": "You can finish it.",
+          "next": "b1",
+          "lie": "The bill doesn't say.",
+          "records": [
+            "You told Corinne Haas that a half-built house could be finished"
+          ]
+        },
+        {
+          "text": "You'd have to stop.",
+          "next": "b2",
+          "lie": "The bill doesn't say.",
+          "records": [
+            "You told Corinne Haas that a half-built house would have to stop"
+          ]
+        },
+        {
+          "text": "What house?",
+          "next": "b3"
+        },
+        {
+          "text": "I don't know.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "corinne",
+      "text": "You can finish it. Okay. Where does it say that?",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "He can finish it. Okay. Where does it say that?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "It's in there.",
+          "next": "b1b"
+        },
+        {
+          "text": "I'd have to look.",
+          "next": "c1"
+        },
+        {
+          "text": "It doesn't have to say it. It's only common sense.",
+          "next": "b1c"
+        }
+      ]
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "She's got the bill with her. It's folded the long way, in the back of the notebook, and it's been folded a lot. She holds it out to you, and she holds her pen out, too.",
+      "replies": [
+        {
+          "text": "(Look for it.)",
+          "next": "b1d"
+        },
+        {
+          "text": "All right. I don't know that it's in there.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b1d",
+      "who": "narrator",
+      "text": "You go through all of it. You're a slow reader when somebody's watching. The doors open on three, and a woman looks at the water, and looks at you, and says she'll take the stairs.",
+      "next": "b1e"
+    },
+    {
+      "id": "b1e",
+      "who": "corinne",
+      "text": "It isn't in there. I've read it four times.",
+      "next": "c1"
+    },
+    {
+      "id": "b1c",
+      "who": "corinne",
+      "text": "I could put that. \"It's only common sense.\" Do you want me to put that?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "c1"
+        },
+        {
+          "text": "Go ahead.",
+          "next": "c1b"
+        }
+      ]
+    },
+    {
+      "id": "c1b",
+      "who": "narrator",
+      "text": "She writes it down. She writes your name next to it, and she asks you how you spell it.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "corinne",
+      "text": "Stop and do what with it?",
+      "replies": [
+        {
+          "text": "Take it down, I guess.",
+          "next": "b2b"
+        },
+        {
+          "text": "Ask somebody for permission.",
+          "next": "b2c"
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "who": "corinne",
+      "text": "It's a house, though. It's got a front door.",
+      "next": "c1"
+    },
+    {
+      "id": "b2c",
+      "who": "corinne",
+      "text": "Who? I'm not trying to be smart. If it's somebody, I'll go and ask them. I've got till five.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "corinne",
+      "text": "It's Wendell Gaines's. He's putting it up himself, in the corner of his uncle's bean field. He's got two floors and a front door and no roof. The roof comes tomorrow at seven, on a truck, and once it's off the truck, he owes for it.",
+      "next": "b3b"
+    },
+    {
+      "id": "b3b",
+      "who": "corinne",
+      "text": "He asked me if he ought to send it back. I said I'd find out. I thought it'd take me ten minutes.",
+      "replies": [
+        {
+          "text": "He can finish it.",
+          "next": "b1",
+          "lie": "The bill doesn't say.",
+          "records": [
+            "You told Corinne Haas that a half-built house could be finished"
+          ]
+        },
+        {
+          "text": "What did everybody else say?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "corinne",
+      "text": "You're the first one who's said that.",
+      "next": "b4b"
+    },
+    {
+      "id": "b4b",
+      "who": "narrator",
+      "text": "She doesn't write it down. She looks like she was hoping for something else.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "corinne",
+      "text": "Hutchins says he can finish it, and it's Hutchins's bill. The committee's lawyer says if it was his house, he'd stop. Two people told me there isn't any house. And it doesn't say. That's all I've got. It doesn't say.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "jugs",
+      "text": "There's a house. I've seen it. It's got a blue door.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "corinne",
+      "text": "It's Wendell Gaines's. He's putting it up himself, in the corner of his uncle's bean field. He's got two floors and a front door, and the roof comes tomorrow at seven, on a truck. He wants to know if he should send it back.",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "And there's a roof, and it's still coming at seven."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Then we left something out.",
+          "next": "d1"
+        },
+        {
+          "text": "If it doesn't say he can't, then he can.",
+          "next": "d2"
+        },
+        {
+          "text": "Could you hold this until tomorrow?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "corinne",
+      "text": "Can I put that?",
+      "replies": [
+        {
+          "text": "Put it.",
+          "next": "d4",
+          "records": [
+            "You told Corinne Haas that the farmland bill left something out"
+          ]
+        },
+        {
+          "text": "I'd rather you didn't.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "corinne",
+      "text": "Would you say that if it was your roof?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "d4"
+        },
+        {
+          "text": "No.",
+          "next": "d4b"
+        }
+      ]
+    },
+    {
+      "id": "d4b",
+      "who": "corinne",
+      "text": "No. Me neither.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "corinne",
+      "text": "The paper could. The truck can't.",
+      "next": "d4"
+    },
+    {
+      "id": "d5",
+      "who": "corinne",
+      "text": "You said it, though. I had my notebook out. That's kind of how it works.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "The doors open on one. There's a bench by the metal detector, and a man gets up off it. He's in his work boots, and he's got his hat in his hand. She must have told him to come down here and wait.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "corinne",
+      "text": "Wendell, this is one of the ones who voted for it.",
+      "next": "d7"
+    },
+    {
+      "id": "d7",
+      "who": "wendell",
+      "text": "Oh, good. Okay. So do I take it or not? It's my roof I'm asking about.",
+      "replies": [
+        {
+          "text": "Take it. You can finish your house.",
+          "next": "e1",
+          "lie": "You don't know that he can.",
+          "records": ["You told Wendell Gaines he could finish his house"]
+        },
+        {
+          "text": "Don't take it. Not yet.",
+          "next": "e2",
+          "records": ["You told Wendell Gaines not to take the roof"]
+        },
+        {
+          "text": "Nobody thought about you. I'm sorry. It doesn't say.",
+          "next": "e3"
+        },
+        {
+          "text": "(Let the doors close.)",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "wendell",
+      "text": "That's what I said! I said, they wouldn't do that to a man with a house half up. Could I get that on something?",
+      "replies": [
+        {
+          "text": "(Write it down for him, and sign it.)",
+          "next": "f1"
+        },
+        {
+          "text": "You've got my word.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "All you've got is the back of your parking ticket. You put that he can finish his house, and you put your name. He reads it twice, and he folds it up in his hat.",
+      "end": "Corinne asks him if she can get a picture of it first. He unfolds it for her, and holds it up next to his face.",
+      "records": [
+        "You signed a paper telling Wendell Gaines he could finish his house"
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "wendell",
+      "text": "Okay. Okay, that's good enough for me.",
+      "end": "\"It isn't good enough for me,\" Corinne says. But he's already got his phone out, and he's telling somebody to go ahead.",
+      "records": [
+        "You gave Wendell Gaines your word that he could finish his house"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "wendell",
+      "text": "For how long? It can't just sit there open. It's got a staircase in it.",
+      "replies": [
+        {
+          "text": "Until I can get it fixed. I'll put in a bill.",
+          "next": "f3",
+          "records": [
+            "You told Wendell Gaines you'd put in a bill about his house"
+          ]
+        },
+        {
+          "text": "I don't know how long.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "wendell",
+      "text": "How long's that take?",
+      "end": "Corinne answers him, because you don't. \"Weeks,\" she says. \"If they like it.\" He asks her where a person would buy that much plastic.",
+      "records": ["Corinne Haas heard you tell Wendell Gaines to wait"]
+    },
+    {
+      "id": "f4",
+      "who": "wendell",
+      "text": "See, she told me that. I could've stayed home.",
+      "end": "He looks at his hat. Then he thanks you, and he means it, and he goes to find his truck.",
+      "records": ["Corinne Haas heard you tell Wendell Gaines to wait"]
+    },
+    {
+      "id": "e3",
+      "who": "wendell",
+      "text": "How many of you are there?",
+      "swaps": [
+        {
+          "when": "chose:c1b",
+          "text": "How many of you are there? She said somebody up there told her it was common sense."
+        }
+      ],
+      "replies": [
+        {
+          "text": "A lot of us.",
+          "next": "e3b"
+        },
+        {
+          "text": "Enough to pass it.",
+          "next": "e3c"
+        }
+      ]
+    },
+    {
+      "id": "e3c",
+      "who": "wendell",
+      "text": "I know it passed. That's why I'm down here with my hat off.",
+      "next": "e3b"
+    },
+    {
+      "id": "e3b",
+      "who": "wendell",
+      "text": "And nobody went, \"What if a guy already started?\"",
+      "replies": [
+        {
+          "text": "No. Nobody did.",
+          "next": "f5"
+        },
+        {
+          "text": "You ought to have been in there.",
+          "next": "f6"
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "who": "wendell",
+      "text": "I was putting up a staircase!",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "narrator",
+      "text": "Nobody says anything. The doors try to close, and they hit the hand truck, and they open up again.",
+      "next": "f7"
+    },
+    {
+      "id": "f7",
+      "who": "jugs",
+      "text": "I'd take the roof. You can always take a roof back off.",
+      "end": "All three of you look at him. \"Well, you can,\" he says. \"Can I get out? This is me.\"",
+      "records": ["You told Wendell Gaines that nobody had thought about him"]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "The last thing you see is Corinne putting her hand out to stop them, and not getting there in time. Then you're going back up.",
+      "next": "f8"
+    },
+    {
+      "id": "f8",
+      "who": "jugs",
+      "text": "That was my floor.",
+      "end": "You ride up to four with him, and all the way back down again. When the doors open, the bench is empty.",
+      "records": ["You left Wendell Gaines standing there without an answer"]
+    }
+  ]
+}

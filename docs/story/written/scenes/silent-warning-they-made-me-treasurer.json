@@ -1,0 +1,386 @@
+{
+  "id": "silent-warning-they-made-me-treasurer",
+  "title": "They made me treasurer",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 15: a warning about organizing",
+  "place": "On the phone, late in the evening",
+  "people": [
+    {
+      "id": "aide",
+      "role": "your aide, who only went to listen",
+      "example": "Paige Underhill",
+      "age": 26,
+      "knows_you": "Works for you",
+      "wants": "To be told whether to go back in there",
+      "knows": "What they're planning, and where the cash box is",
+      "has_wrong": "Thinks nobody's worked out who she is",
+      "label": "Your aide"
+    },
+    {
+      "id": "organizer",
+      "role": "the one who called the meeting",
+      "example": "Marlene Duffy",
+      "age": 55,
+      "knows_you": "You're who the meeting's about",
+      "wants": "Forty people on your steps",
+      "knows": "Exactly who your aide is",
+      "has_wrong": "",
+      "label": "Somebody at the door"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "You have an aide",
+    "Somebody in town has started getting people together over the rent (initiative.organizing-started)"
+  ],
+  "fills": [
+    "What they're getting together about comes from the record; in the lines it's the rent",
+    "Who started it comes from the record; in the lines it's Marlene Duffy",
+    "That her rent went up comes from her lease; if it didn't, she says a friend's did",
+    "What they're planning is what the two of them say; it hasn't happened",
+    "'She' for your aide and for the one who called the meeting come from their records"
+  ],
+  "sources": [
+    "Pattern B7-12, 'Is the job worth it' (docs/story/scene-patterns.json). Shape taken: somebody close to you has been in the room with the people who are mad at you."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "aide",
+      "text": "It's Paige. I can't talk very loud. I'm in the bathroom.",
+      "replies": [
+        {
+          "text": "Are you all right?",
+          "next": "a2"
+        },
+        {
+          "text": "Why are you calling me from a bathroom?",
+          "next": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "aide",
+      "text": "I'm at the meeting. The rent one. You said go and see how big it is, so I went, and it's big, and I sat in the back. And then somebody said, \"Who here is good with numbers?\" And nobody said anything. And it went on for so long.",
+      "replies": [
+        {
+          "text": "Paige, no.",
+          "next": "a3"
+        },
+        {
+          "text": "And?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "aide",
+      "text": "They made me treasurer.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "You can hear a fan going, and people through a wall. There are a lot of them. Somebody's saying something, and then all of them say something back.",
+      "replies": [
+        {
+          "text": "How many are there?",
+          "next": "b1"
+        },
+        {
+          "text": "What are they planning?",
+          "next": "b2"
+        },
+        {
+          "text": "Do they know who you work for?",
+          "next": "b3"
+        },
+        {
+          "text": "Treasurer of what?",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "aide",
+      "text": "Sixty? They ran out of chairs. There's a man sitting on a cooler. He's very nice. He's the one who nominated me.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "aide",
+      "text": "They're coming to your office. All of them. They're going to sit on the steps until you come out and say something about the rent. There's a sign-up sheet for soup.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "aide",
+      "text": "Nobody asked! If somebody'd asked, I'd have said! They asked what I do, and I said, \"I answer the phone.\" Which I do!",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "aide",
+      "text": "There's a cash box. It's got two hundred and eleven dollars in it. I counted it. I'm holding it.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "aide",
+      "text": "I thought you'd want to know before it happens. That's the thing. I'm warning you. What do you want me to do?",
+      "replies": [
+        {
+          "text": "Get out of there. Leave the box, and go home.",
+          "next": "d1",
+          "records": ["You told Paige Underhill to leave the meeting"]
+        },
+        {
+          "text": "Stay, and find out what day it is.",
+          "next": "d2",
+          "records": [
+            "You told Paige Underhill to stay at the meeting and find out what day they're coming"
+          ]
+        },
+        {
+          "text": "Go back in there and tell them who you work for.",
+          "next": "d3",
+          "records": ["You told Paige Underhill to tell them who she works for"]
+        },
+        {
+          "text": "What do you want to do?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "aide",
+      "text": "There isn't a window.",
+      "replies": [
+        {
+          "text": "Use the door, Paige.",
+          "next": "d1b"
+        },
+        {
+          "text": "Tell them you don't feel well.",
+          "next": "d1b"
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "aide",
+      "text": "The door goes through the meeting. I'd have to walk past the soup lady.",
+      "next": "e1"
+    },
+    {
+      "id": "d2",
+      "who": "aide",
+      "text": "Like a spy?",
+      "replies": [
+        {
+          "text": "Like somebody who's listening.",
+          "next": "d2b"
+        },
+        {
+          "text": "Yes. Like a spy.",
+          "next": "d2c"
+        }
+      ]
+    },
+    {
+      "id": "d2b",
+      "who": "aide",
+      "text": "I don't think I'm good at it. I raised my hand at a meeting. I'm bad at just listening.",
+      "next": "e1"
+    },
+    {
+      "id": "d2c",
+      "who": "aide",
+      "text": "I don't love that. I'm going to be honest. I made up a last name.",
+      "next": "e1"
+    },
+    {
+      "id": "d3",
+      "who": "aide",
+      "text": "Now? They just clapped for me.",
+      "next": "e1"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "The fan goes around. She doesn't say anything for long enough that you look to see if you've lost her.",
+      "next": "d4b"
+    },
+    {
+      "id": "d4b",
+      "who": "aide",
+      "text": "My rent went up, too. I never told you that. I was sitting there going, \"Don't put your hand up, you're at work.\" And then I had it up.",
+      "replies": [
+        {
+          "text": "You should have told me.",
+          "next": "d4c"
+        },
+        {
+          "text": "Then you'd better decide who you're there for.",
+          "next": "d4d",
+          "records": ["You told Paige Underhill she'd have to pick a side"]
+        }
+      ]
+    },
+    {
+      "id": "d4c",
+      "who": "aide",
+      "text": "When? You ask me how I am while you're walking away.",
+      "next": "e1"
+    },
+    {
+      "id": "d4d",
+      "who": "aide",
+      "text": "Yeah. That's what I'm doing in the bathroom.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "organizer",
+      "text": "Paige? You all right in there, honey? We've been knocking.",
+      "next": "e2"
+    },
+    {
+      "id": "e2",
+      "who": "aide",
+      "text": "That's Marlene. It's her meeting. What do I say?",
+      "replies": [
+        {
+          "text": "Give her the phone.",
+          "next": "f1"
+        },
+        {
+          "text": "Say you're coming.",
+          "next": "f2"
+        },
+        {
+          "text": "(Hang up.)",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "There's some fumbling. The fan gets louder, and then it stops.",
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "organizer",
+      "text": "Well, hello there. I wondered when you'd call. Everybody knows who she is. She had your picture on her bag.",
+      "replies": [
+        {
+          "text": "Then why'd you make her treasurer?",
+          "next": "g1"
+        },
+        {
+          "text": "I want to come and talk to you. All of you.",
+          "next": "g2",
+          "records": [
+            "You told Marlene Duffy you'd come and talk to them about the rent"
+          ]
+        },
+        {
+          "text": "I'd like her back, please.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "organizer",
+      "text": "Because she'd be careful. She thought she was getting away with something. You never saw anybody count so careful in your life.",
+      "end": "\"Thursday, at noon,\" she says. \"You can tell people you found out some other way.\" Then she gives the phone back, and there's nobody on it.",
+      "records": ["Marlene Duffy told you what day they're coming"]
+    },
+    {
+      "id": "g2",
+      "who": "organizer",
+      "text": "You could have come tonight. It was on the poles. It was on the pole right in front of your office.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "organizer",
+      "text": "Now you'll have to come out on the steps like everybody else.",
+      "end": "She says it's nothing personal. She says to bring a coat. Behind her they've started up again, and one of the voices is higher than the others, and you're pretty sure you know it.",
+      "records": ["Marlene Duffy knows you sent somebody to her meeting"]
+    },
+    {
+      "id": "g3",
+      "who": "organizer",
+      "text": "I'm not keeping her. The door's right there. Paige, you want to go home, honey?",
+      "next": "g3b"
+    },
+    {
+      "id": "g3b",
+      "who": "narrator",
+      "text": "You wait. You can hear her thinking about it. You can hear the cash box, too. It rattles a little.",
+      "end": "\"Tell them I'll be in tomorrow,\" you hear her say. \"I'm just going to do the count.\"",
+      "records": ["Paige Underhill stayed at the meeting about the rent"]
+    },
+    {
+      "id": "f2",
+      "who": "aide",
+      "text": "I'm coming!",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "aide",
+      "text": "I've got to go. If I'm on the steps on the day, and I'm holding the box, just don't look at me, okay? Look at somebody else.",
+      "replies": [
+        {
+          "text": "Which day, Paige?",
+          "next": "f2c"
+        },
+        {
+          "text": "If you're on the steps, don't come in to work after.",
+          "next": "f2d",
+          "records": [
+            "You told Paige Underhill not to come back to work if she's on the steps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f2c",
+      "who": "aide",
+      "text": "I can't tell you that. I'm the treasurer.",
+      "end": "She sounds as if she surprised herself. Then the water runs, for show, and she's gone.",
+      "records": ["Paige Underhill wouldn't tell you what day they're coming"]
+    },
+    {
+      "id": "f2d",
+      "who": "narrator",
+      "text": "There isn't anything for a second but the fan.",
+      "next": "f2e"
+    },
+    {
+      "id": "f2e",
+      "who": "aide",
+      "text": "Okay. Do you want the key back, or do I just leave it?",
+      "end": "She doesn't say it mean. She really wants to know. Then the door opens, and it's very loud, and they're clapping for something.",
+      "records": ["Paige Underhill thinks you've let her go"]
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "You put the phone down. You didn't do it because you were mad. You did it so there wouldn't be a voice on it when the door opened.",
+      "end": "She calls back in the morning, from her own desk, about something else. She doesn't bring it up. There's a cash box under her chair.",
+      "records": ["You hung up on Paige Underhill"]
+    }
+  ]
+}

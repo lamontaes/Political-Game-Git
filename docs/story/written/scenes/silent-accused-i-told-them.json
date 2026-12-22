@@ -1,0 +1,325 @@
+{
+  "id": "silent-accused-i-told-them",
+  "title": "The long light",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Silent moment 14: somebody is accused",
+  "place": "Her car, on the way home from a council meeting",
+  "people": [
+    {
+      "id": "helen",
+      "role": "a councilwoman who gives you a ride home, and who's told the prosecutor on you",
+      "example": "Helen Sturgis",
+      "age": 64,
+      "knows_you": "She sits next to you, and she likes you",
+      "wants": "To have said it to you herself",
+      "knows": "That you took the money, and who told her",
+      "has_wrong": "Thinks you'll understand",
+      "label": "Helen"
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "You took money for your vote (the record of the bribe)",
+    "Helen Sturgis has told the prosecutor about it (justice.accused, you're the one accused and she's the one who told)"
+  ],
+  "fills": [
+    "Who told on you comes from the complaint; in the lines it's Helen Sturgis, and she sits on the council with you",
+    "How she found out comes from the complaint; in the lines somebody told her",
+    "'He' is whoever told her, and comes from the complaint",
+    "How much it was, and what the vote was on, are on the record, and nobody says them out loud",
+    "Whether it would have come out the same without your vote comes from the roll call",
+    "That she gives you a ride home is the scene's own",
+    "It isn't public yet, and nothing here makes it public",
+    "'She' for Helen comes from her record"
+  ],
+  "sources": [
+    "Pattern B7-04, 'One section for one vote' (docs/story/scene-patterns.json), for what a vote is worth to somebody. The rest of it isn't taken from anywhere."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "helen",
+      "text": "Is that too much heat? I can turn it down. Your side's always hotter.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "It's Helen Sturgis's car. It smells like peppermint, and she drives it with both hands. She's been giving you a ride home from council meetings ever since yours started making that noise. She hasn't put the radio on tonight.",
+      "replies": [
+        {
+          "text": "It's fine. That was a long one.",
+          "next": "a3"
+        },
+        {
+          "text": "You've been quiet, Helen.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "helen",
+      "text": "It was. I couldn't tell you a thing anybody said.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "helen",
+      "text": "I know I have. I've been trying to say something since the bank.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "She gets over into the left lane, and the light goes red. It's the long one, by the cemetery. There's nobody coming from any direction. She stops for it anyhow, all the way behind the line.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "helen",
+      "text": "I went over to see the county prosecutor. I told them about the money. I told them it was you.",
+      "replies": [
+        {
+          "text": "What money?",
+          "next": "c1",
+          "lie": "You know what money.",
+          "records": [
+            "You told Helen Sturgis you didn't know what money she meant"
+          ]
+        },
+        {
+          "text": "Why would you do that?",
+          "next": "c2"
+        },
+        {
+          "text": "Who told you?",
+          "next": "c3"
+        },
+        {
+          "text": "(Don't say anything.)",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "helen",
+      "text": "Oh, don't. Don't do that. I've been so sick over this, and I'd made up my mind you wouldn't do that.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "helen",
+      "text": "Because I knew it. And then I was a person who knew it. I'd sit there next to you, and you'd pass me the mints.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "helen",
+      "text": "Somebody who was proud of it. He thought it was a good story.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "helen",
+      "text": "You don't have to say anything. I think you're not supposed to. I think I'm not supposed to be telling you. I looked it up, and then I thought, well, I'm driving you home, though.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "The light turns green. She doesn't go. She's looking at you, with the green on one side of her face.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "helen",
+      "text": "I wanted you to hear it from me. I didn't want somebody to come to the door, and you'd think, \"Who?\" and you'd be looking at everybody.",
+      "replies": [
+        {
+          "text": "It's green, Helen.",
+          "next": "e1"
+        },
+        {
+          "text": "I was going to give it back.",
+          "next": "e2",
+          "lie": "You weren't.",
+          "records": [
+            "You told Helen Sturgis you'd been going to give the money back"
+          ]
+        },
+        {
+          "text": "You could take it back. You could say you got it wrong.",
+          "next": "e3",
+          "records": [
+            "You asked Helen Sturgis to take back what she told the prosecutor"
+          ]
+        },
+        {
+          "text": "I did it. I don't know why I did it.",
+          "next": "e4",
+          "records": ["You told Helen Sturgis that you took the money"]
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "helen",
+      "text": "Oh!",
+      "next": "e1b"
+    },
+    {
+      "id": "e1b",
+      "who": "narrator",
+      "text": "She goes. She puts on her blinker, and she turns where she always turns, by the school. She's sitting up very close to the wheel.",
+      "next": "f1"
+    },
+    {
+      "id": "e2",
+      "who": "helen",
+      "text": "When?",
+      "replies": [
+        {
+          "text": "Soon.",
+          "next": "e2b"
+        },
+        {
+          "text": "I don't know.",
+          "next": "e2b"
+        }
+      ]
+    },
+    {
+      "id": "e2b",
+      "who": "helen",
+      "text": "I wish you had. I wish you'd done it before I went. I sat out in front of that building for an hour. I'd have turned around.",
+      "next": "f1"
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "It goes back to red. She's still got her foot on the brake.",
+      "next": "e3b"
+    },
+    {
+      "id": "e3b",
+      "who": "helen",
+      "text": "I didn't get it wrong. I wanted to have. I asked him twice, and I asked him what day it was, and I went home and I looked it up, and that was the week we voted.",
+      "replies": [
+        {
+          "text": "Then say you're not sure. For me.",
+          "next": "e3c"
+        },
+        {
+          "text": "I know. I shouldn't have asked you that.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "e3c",
+      "who": "helen",
+      "text": "For you? I'd do about anything for you. I'd sell you this car. I can't do that one.",
+      "next": "f1"
+    },
+    {
+      "id": "e4",
+      "who": "helen",
+      "text": "Well, don't tell me! I'd have to tell them that, too!",
+      "next": "e4b"
+    },
+    {
+      "id": "e4b",
+      "who": "narrator",
+      "text": "She's got her hand over her mouth. Then she takes it down, and pats around on the seat until she finds yours, and she holds on to it. It goes back to red.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "helen",
+      "text": "Do you want me to come in with you? I could make some coffee. You shouldn't be by yourself.",
+      "swaps": [
+        {
+          "when": "You live with a partner",
+          "text": "Is there somebody home? You shouldn't be by yourself."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Let me out here. I'll walk.",
+          "next": "g1"
+        },
+        {
+          "text": "Just take me home, Helen.",
+          "next": "g2"
+        },
+        {
+          "text": "You've done enough.",
+          "next": "g3"
+        },
+        {
+          "text": "Who's going to drive me next week?",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "helen",
+      "text": "It's two miles! It's freezing!",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "narrator",
+      "text": "You get out. It isn't freezing, but it's cold enough. You walk along by the fence, and she drives along next to you, for two blocks, with her window down, and then she doesn't.",
+      "end": "She's put your folder out on the curb for you, up by the corner. You'd left it on the seat. She's set a mitten on it so it won't blow away.",
+      "records": ["You wouldn't let Helen Sturgis drive you home"]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "So she does. Neither one of you says anything else until she's in your driveway. She turns off the car, and it ticks.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "helen",
+      "text": "I sat right there next to you when you voted. You had your hand up before I did. I thought, oh, good, we agree on something.",
+      "swaps": [
+        {
+          "when": "The vote would have come out the same without yours",
+          "text": "I counted it up, you know. It would have gone the same way. We didn't even need you."
+        }
+      ],
+      "end": "You go in. You can see her from the kitchen, sitting out there with her lights on. She stays a long time. Then she backs out, very slowly, looking both ways.",
+      "records": ["Helen Sturgis told you to your face that she'd told on you"]
+    },
+    {
+      "id": "g3",
+      "who": "helen",
+      "text": "I know it. I know I have.",
+      "end": "She pulls up in front of your house. She's crying, but she gets out, and comes all the way around, and opens your door, because it sticks from the inside. It always has.",
+      "records": [
+        "Helen Sturgis told you to your face that she'd told on you",
+        "You won't be riding home with Helen Sturgis"
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "helen",
+      "text": "I will. If you want me to. I hadn't thought that you would.",
+      "next": "g4b"
+    },
+    {
+      "id": "g4b",
+      "who": "narrator",
+      "text": "You hadn't, either. You don't know why you said it. She gets out a tissue, and she does her nose, and she waits until the light's been green for a while, to be sure.",
+      "end": "\"I'll just honk,\" she says. \"If you don't come out, I'll know.\"",
+      "records": ["Helen Sturgis told you to your face that she'd told on you"]
+    }
+  ]
+}

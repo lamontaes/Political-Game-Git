@@ -1,0 +1,461 @@
+{
+  "id": "silent-trade-you-first",
+  "title": "You first",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Silent moment 5: a member wants a change to a bill in trade for a vote",
+  "place": "A chairlift that's stopped halfway up",
+  "people": [
+    {
+      "id": "walt",
+      "role": "a member of your council with a bill of his own",
+      "example": "Walt Sorensen",
+      "age": 58,
+      "knows_you": "You've sat across from him for a good many meetings",
+      "wants": "Your vote on his, ahead of his on yours",
+      "knows": "He's already told somebody else no",
+      "has_wrong": "",
+      "label": "Walt"
+    },
+    {
+      "id": "boy",
+      "role": "a boy in the ski school who got put on the chair between you",
+      "example": "Bennett",
+      "age": 8,
+      "knows_you": "You smell like coffee",
+      "wants": "To see somebody fall off",
+      "knows": "What a trade is",
+      "has_wrong": "",
+      "label": "The boy in the middle"
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "You introduced a bill to make the bus free (office.introduced)",
+    "Walt Sorensen has a bill of his own waiting, to cut what the town spends on parks, and it's your vote on his that would bring him around on yours (the price the game keeps for a member you've asked)"
+  ],
+  "fills": [
+    "Your bill and his come from the record; in the lines yours makes the bus free, and his cuts the parks",
+    "Whose comes up first comes from the calendar; in the lines it's his",
+    "How close your bill is comes from the count; in the lines it's one vote short",
+    "Who else he's told about his vote is what he says",
+    "'He' and 'him' for Walt and for the boy come from their records",
+    "The votes aren't here; what's here is what the two of you said you'd do"
+  ],
+  "sources": [
+    "Pattern B7-04, 'One section for one vote' (docs/story/scene-patterns.json). Shape taken: a vote for a vote, and nobody wants to go first."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "boy",
+      "text": "We stopped.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "walt",
+      "text": "They'll start it up again. Somebody fell getting on. Somebody always falls getting on.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "boy",
+      "text": "Somebody fell off one time. Off the chair. My teacher said.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "Councilman Walt Sorensen is on your left. On your right there's nothing. Between you there's a boy with a number on his helmet, because the ski school was short a seat, and he's kicking his skis together. It's a long way down, and it's very pretty.",
+      "replies": [
+        {
+          "text": "Hold still, buddy.",
+          "next": "a5"
+        },
+        {
+          "text": "So, Walt. The bus.",
+          "next": "b1"
+        },
+        {
+          "text": "Nice day for it.",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "boy",
+      "text": "I am still. This is still.",
+      "next": "b0"
+    },
+    {
+      "id": "a6",
+      "who": "walt",
+      "text": "It is. You didn't ride all the way up here with me to tell me it's a nice day.",
+      "next": "b0"
+    },
+    {
+      "id": "b0",
+      "who": "walt",
+      "text": "You're going to ask me about the bus. You've had it on your face since the parking lot.",
+      "replies": [
+        {
+          "text": "I'm going to ask you about the bus.",
+          "next": "b1"
+        },
+        {
+          "text": "I was going to wait for the top.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "walt",
+      "text": "Well, I don't like it. It's free to get on, but it isn't free. Somebody pays for the tires.",
+      "replies": [
+        {
+          "text": "People can't get to work, Walt.",
+          "next": "b2"
+        },
+        {
+          "text": "What would it take?",
+          "next": "b3"
+        },
+        {
+          "text": "(Don't say anything.)",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "walt",
+      "text": "I know they can't. I hired one of them. He comes in at ten, soaking wet.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "walt",
+      "text": "Now, I didn't say it'd take anything.",
+      "next": "b3b"
+    },
+    {
+      "id": "b3b",
+      "who": "boy",
+      "text": "He wants something. When my brother says that, he wants something.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "The wind comes up. The chair moves a little, not forward. All three of you put a hand on the bar.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "walt",
+      "text": "I've got mine coming up, too. The parks. You know the one.",
+      "replies": [
+        {
+          "text": "The one I told you was a bad idea.",
+          "next": "c2"
+        },
+        {
+          "text": "I know the one.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "walt",
+      "text": "You said \"short-sighted.\" I wrote it down.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "walt",
+      "text": "I'd just hate to see the both of them go down. Yours and mine. On the same night.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "boy",
+      "text": "Is it a trade?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "c5"
+        },
+        {
+          "text": "Yes.",
+          "next": "c6"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "boy",
+      "text": "It sounds like a trade. I traded a pudding for a pudding, one time. They were different ones.",
+      "next": "d1"
+    },
+    {
+      "id": "c6",
+      "who": "walt",
+      "text": "It's a conversation.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "boy",
+      "text": "Do you like his thing?",
+      "replies": [
+        {
+          "text": "I don't. I think it's a mistake.",
+          "next": "d2"
+        },
+        {
+          "text": "It's all right.",
+          "next": "d3",
+          "lie": "You told him it was a bad idea.",
+          "records": ["You told Walt Sorensen his parks bill was all right"]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "boy",
+      "text": "But you'd say you like it?",
+      "replies": [
+        {
+          "text": "I'd vote for it. It isn't the same thing.",
+          "next": "d4"
+        },
+        {
+          "text": "No. I guess I wouldn't.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "walt",
+      "text": "Look at that. It took you all of two minutes, and there's nobody up here but us.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "walt",
+      "text": "Mine's first. It's on top of the page. So you'd go first, and then I'd go.",
+      "replies": [
+        {
+          "text": "Why don't you tell me now, out loud, that you'll do it?",
+          "next": "e1"
+        },
+        {
+          "text": "And if I go first, and then you don't go?",
+          "next": "e2"
+        },
+        {
+          "text": "All right. I'll vote for yours.",
+          "next": "f1",
+          "records": [
+            "You told Walt Sorensen you'd vote for his parks bill if he votes for your bus bill"
+          ]
+        },
+        {
+          "text": "No. You go first, or I don't go.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "walt",
+      "text": "In front of a witness?",
+      "next": "e1b"
+    },
+    {
+      "id": "e1b",
+      "who": "boy",
+      "text": "Is that me?",
+      "next": "e3"
+    },
+    {
+      "id": "e2",
+      "who": "boy",
+      "text": "Then you'd get no pudding.",
+      "next": "e3"
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "Walt pulls his goggles down, and then he pushes them back up. He looks out over his side for a while.",
+      "next": "e4"
+    },
+    {
+      "id": "e4",
+      "who": "walt",
+      "text": "I told Glenda at the bus company I was a no. I told her twice. She brought me a ham.",
+      "replies": [
+        {
+          "text": "So you were going to let me go first.",
+          "next": "e5"
+        },
+        {
+          "text": "Were you going to tell me that?",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "walt",
+      "text": "I was going to see how I felt.",
+      "replies": [
+        {
+          "text": "Forget it, Walt.",
+          "next": "g1"
+        },
+        {
+          "text": "Give her back the ham.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "walt",
+      "text": "I'm telling you now. I've got a kid sitting here looking at me.",
+      "replies": [
+        {
+          "text": "Thanks for that. Forget it, Walt.",
+          "next": "g1"
+        },
+        {
+          "text": "Then tell her you changed your mind.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "boy",
+      "text": "You have to shake.",
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "narrator",
+      "text": "You shake on it, across him, in your big gloves. It's like two bears. He puts his own mitten on top.",
+      "next": "f1c"
+    },
+    {
+      "id": "f1c",
+      "who": "walt",
+      "text": "There. That's that.",
+      "end": "The chair starts up with a jerk. Walt's very cheerful, all the rest of the way to the top. He's a good deal more cheerful than you'd expect.",
+      "records": [
+        "You shook hands with Walt Sorensen on it",
+        "Walt Sorensen didn't tell you he's already told somebody no"
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "walt",
+      "text": "We ate it.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "narrator",
+      "text": "The chair starts up. Nobody says anything for three towers. The boy's counting them.",
+      "next": "f2c"
+    },
+    {
+      "id": "f2c",
+      "who": "walt",
+      "text": "I'll call her. I'm not saying I'll call her and say yes. I'll call her.",
+      "end": "The boy gets off first, and he does it perfectly. You and Walt go down in a pile. \"Told you,\" he says, going by.",
+      "records": [
+        "Walt Sorensen told you he'd call the bus company back",
+        "Walt Sorensen told you he'd already said no to somebody else"
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "walt",
+      "text": "Well. All right. I thought I'd ask.",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "boy",
+      "text": "So nobody gets anything?",
+      "replies": [
+        {
+          "text": "Nobody gets anything.",
+          "next": "g1c"
+        },
+        {
+          "text": "That's how it goes sometimes.",
+          "next": "g1c"
+        }
+      ]
+    },
+    {
+      "id": "g1c",
+      "who": "walt",
+      "text": "You could have had it, too. That's what gets me. You were one off.",
+      "end": "When it starts again, he moves his poles to the other side, away from you. He gets off at the top, and he goes left. You'd said you'd both go right.",
+      "records": ["You turned down Walt Sorensen's trade on the parks bill"]
+    },
+    {
+      "id": "g2",
+      "who": "walt",
+      "text": "Mine's first. I can't go first. It's the order they're in. I don't make the order.",
+      "replies": [
+        {
+          "text": "Then trade me the order. Ask them to move mine up.",
+          "next": "g3"
+        },
+        {
+          "text": "Then I guess we're stuck.",
+          "next": "g2b"
+        }
+      ]
+    },
+    {
+      "id": "g2b",
+      "who": "boy",
+      "text": "We are stuck.",
+      "end": "He says it very kindly. He's got half of a granola bar, and he breaks it, and he gives you each a piece. You eat it. Nobody's going anywhere.",
+      "records": ["You told Walt Sorensen you wouldn't go first"]
+    },
+    {
+      "id": "g3",
+      "who": "walt",
+      "text": "You'd want me to go to the clerk, and tell her why?",
+      "replies": [
+        {
+          "text": "You don't have to tell her why.",
+          "next": "g3b"
+        },
+        {
+          "text": "Yes.",
+          "next": "g3b"
+        }
+      ]
+    },
+    {
+      "id": "g3b",
+      "who": "walt",
+      "text": "She'd know why. She'd know before I got my hat off. No. I'm not doing that.",
+      "end": "The chair starts. The boy says it was a pretty good idea, though. Walt says it was. He says it to the boy.",
+      "records": ["You told Walt Sorensen you wouldn't go first"]
+    }
+  ]
+}

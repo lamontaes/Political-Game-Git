@@ -1,0 +1,372 @@
+{
+  "id": "thread-shay-keep-waving",
+  "title": "Keep waving",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: Shay, and the raise",
+  "place": "A parade that's stopped moving",
+  "people": [
+    {
+      "id": "shay",
+      "role": "the woman who spoke for the raise, and still washes dogs at the kennel",
+      "example": "Shay Burdette",
+      "age": 27,
+      "knows_you": "You signed it, and you gave her the first pen",
+      "wants": "To know what's the matter with Trish",
+      "knows": "Something is",
+      "has_wrong": "Thinks you'd have told her",
+      "label": "The one with the beagle"
+    },
+    {
+      "id": "boy",
+      "role": "a boy on the curb with a bag for candy",
+      "example": "",
+      "age": 7,
+      "knows_you": "You're the one in the car",
+      "wants": "Candy",
+      "knows": "The parade isn't moving",
+      "has_wrong": "",
+      "label": "A boy on the curb"
+    },
+    {
+      "id": "trish",
+      "role": "her boss, driving the van that's pulling the float",
+      "example": "Trish Overby",
+      "age": 41,
+      "knows_you": "She told you something once, in a room full of coats",
+      "wants": "For the van to start",
+      "knows": "What she did to keep six people",
+      "has_wrong": "",
+      "label": "The woman driving the van"
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "You signed the raise in the minimum wage",
+    "Shay Burdette doesn't know what Trish told you",
+    "Shay Burdette still works at the kennel",
+    "Trish Overby has quit taking any money out of the kennel for herself",
+    "The town's having a parade (the Fourth of July and holiday parades are in community-events.json)"
+  ],
+  "fills": [
+    "How many people the kennel has comes from its own record; in the lines it's six",
+    "'She' and 'her' for Shay and Trish come from their records",
+    "'They' for you can be 'he' or 'she'"
+  ],
+  "sources": [
+    "ABC15 on small businesses after a minimum wage raise, read through a summary. Shape taken: the owner who makes up the difference out of her own pay, and doesn't say so."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're sitting up on the back of a convertible, and it hasn't moved in ten minutes. Up ahead there's a tractor, and up ahead of that there's smoke. The float behind you is a bathtub with dogs in it. Somebody climbs down off it and comes around to your side of the car, with a beagle under her arm in a bow tie.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "shay",
+      "text": "Hi! Keep waving! They said if you stop waving, they all think it's over.",
+      "replies": [
+        {
+          "text": "(Keep waving.) Hi, Shay.",
+          "next": "a3"
+        },
+        {
+          "text": "Who's this?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "shay",
+      "text": "This is the one who wouldn't do the paw print. He does it now. You can't get him to quit.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "shay",
+      "text": "He's the one who wouldn't do the paw print. On the sign? He does it now. You can't get him to quit.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "boy",
+      "text": "Do you guys have any more candy?",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "shay",
+      "text": "We've got dog biscuits. They're okay. People can have them. Trish does.",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "narrator",
+      "text": "She keeps waving with the beagle's foot. She doesn't stop smiling, and she isn't looking at you.",
+      "next": "a8"
+    },
+    {
+      "id": "a8",
+      "who": "shay",
+      "text": "I've got to ask you something while we're stopped. What's the matter with Trish?",
+      "replies": [
+        {
+          "text": "What do you mean?",
+          "next": "b1"
+        },
+        {
+          "text": "She looks fine to me.",
+          "next": "b2"
+        },
+        {
+          "text": "(Keep waving.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "shay",
+      "text": "She eats the biscuits. For lunch. I thought it was a joke, and I don't think it's a joke. And she had a nice car, and now she drives the van home.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "shay",
+      "text": "She's got on a dog costume from the waist down. She's not fine. She eats the biscuits for lunch. She had a nice car, and now she drives the van home.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "shay",
+      "text": "I know you can hear me. She eats the biscuits for lunch. She had a nice car, and now she drives the van home.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "shay",
+      "text": "I asked her. She goes, \"Nothing's the matter.\" And I thought, okay, well, that's what you said, that time, and nothing was. So maybe it's just me.",
+      "replies": [
+        {
+          "text": "I wouldn't worry about it. Maybe she likes the biscuits.",
+          "next": "d1",
+          "lie": "You know what it is.",
+          "records": ["You told Shay Burdette not to worry about Trish"]
+        },
+        {
+          "text": "Something was. That day. I should have told you.",
+          "next": "e1",
+          "records": [
+            "You told Shay Burdette you'd known that day that something was the matter"
+          ]
+        },
+        {
+          "text": "You ought to ask her again.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "shay",
+      "text": "That's what everybody at work says. \"Maybe she likes them.\" Okay. Good. You'd have said something.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "boy",
+      "text": "You stopped waving.",
+      "replies": [
+        {
+          "text": "(Start waving.)",
+          "next": "d3"
+        },
+        {
+          "text": "Shay, wait. Something was the matter that day.",
+          "next": "e1",
+          "records": [
+            "You told Shay Burdette you'd known that day that something was the matter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "The tractor coughs and gets going. Shay runs back, and somebody pulls her up onto the tub by her elbow, dog and all.",
+      "end": "The van goes by you at the next corner. Trish is driving it with the window down, and she sees you, and she doesn't wave.",
+      "records": ["Shay Burdette still doesn't know what Trish told you"]
+    },
+    {
+      "id": "d2",
+      "who": "shay",
+      "text": "Why? What would she say?",
+      "replies": [
+        {
+          "text": "Ask her what she pays herself.",
+          "next": "d2b",
+          "records": [
+            "You told Shay Burdette to ask Trish what she pays herself"
+          ]
+        },
+        {
+          "text": "I don't know. Just ask her.",
+          "next": "d2c",
+          "lie": "You do know.",
+          "records": [
+            "You told Shay Burdette you didn't know what was the matter with Trish"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2b",
+      "who": "shay",
+      "text": "You can't ask people that!",
+      "next": "d2d"
+    },
+    {
+      "id": "d2d",
+      "who": "narrator",
+      "text": "She's quit waving. She stands there with the beagle, and you can see her lips going. She's counting something up.",
+      "end": "\"Is it nothing?\" she says. \"Is that what she pays herself? Is it nothing?\" And then the tractor starts, and she has to run.",
+      "records": ["Shay Burdette has guessed that Trish isn't paying herself"]
+    },
+    {
+      "id": "d2c",
+      "who": "shay",
+      "text": "You did a thing with your face just now. She does that.",
+      "end": "The tractor starts. She has to run for it, and she looks back at you twice, and she's nearly hit by a clown.",
+      "records": ["Shay Burdette thinks you know something about Trish"]
+    },
+    {
+      "id": "e1",
+      "who": "shay",
+      "text": "What day?",
+      "next": "e1b"
+    },
+    {
+      "id": "e1b",
+      "who": "shay",
+      "text": "Wait. Keep waving. What day? When I went to the bathroom?",
+      "replies": [
+        {
+          "text": "She told me she could only keep five of you.",
+          "next": "e2"
+        },
+        {
+          "text": "She thought she was going to have to let somebody go.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "shay",
+      "text": "Five out of... Who was it going to be?",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "narrator",
+      "text": "Somebody on the curb takes a picture of the two of you. You both smile for it. You can't help it.",
+      "replies": [
+        {
+          "text": "It was you.",
+          "next": "e3"
+        },
+        {
+          "text": "She didn't say.",
+          "next": "e4",
+          "lie": "She said.",
+          "records": ["You told Shay Burdette that Trish didn't say who"]
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "shay",
+      "text": "She always goes by who came last. That's me. I came last.",
+      "next": "e3"
+    },
+    {
+      "id": "e3",
+      "who": "shay",
+      "text": "But she didn't. I'm still there. We're all still there. So how'd she...",
+      "next": "e3b"
+    },
+    {
+      "id": "e3b",
+      "who": "narrator",
+      "text": "She turns around and looks at the van. Trish is leaning on the wheel with half a biscuit in her mouth. She gives the two of you a thumbs-up.",
+      "next": "e3c"
+    },
+    {
+      "id": "e3c",
+      "who": "shay",
+      "text": "Oh, no. Oh, Trish. And I asked her for a Friday off! Why didn't you tell me?",
+      "replies": [
+        {
+          "text": "You looked so happy.",
+          "next": "f1"
+        },
+        {
+          "text": "I thought she would.",
+          "next": "f2"
+        },
+        {
+          "text": "I was wrong not to.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "shay",
+      "text": "Well, quit doing that! Quit looking at me and deciding!",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "shay",
+      "text": "She thought you would! I bet you anything! I bet she's been waiting this whole time for one of you to do it!",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "shay",
+      "text": "Yeah. You were. Here. Hold him.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "The tractor starts up. Shay goes back along the side of the float, past the ladder, and she gets in the front of the van. She's left you with the beagle.",
+      "swaps": [
+        {
+          "when": "chose:f1",
+          "text": "The tractor starts up. She shoves the beagle at you, because she needs both hands. She goes back along the side of the float, past the ladder, and gets in the front of the van."
+        },
+        {
+          "when": "chose:f2",
+          "text": "The tractor starts up. She shoves the beagle at you, because she needs both hands. She goes back along the side of the float, past the ladder, and gets in the front of the van."
+        }
+      ],
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "trish",
+      "text": "What? What'd I do?",
+      "end": "That's all you can hear. You do the whole rest of the parade with a dog. He waves better than you do.",
+      "records": [
+        "Shay Burdette knows what Trish did to keep her",
+        "Shay Burdette knows you knew"
+      ]
+    }
+  ]
+}

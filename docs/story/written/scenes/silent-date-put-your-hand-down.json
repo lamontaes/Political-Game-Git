@@ -1,0 +1,313 @@
+{
+  "id": "silent-date-put-your-hand-down",
+  "title": "Put your hand down",
+  "stage": "on-ramp",
+  "tone": "light",
+  "pattern": "Silent moment 12: a first date",
+  "place": "An auction in somebody's front yard",
+  "people": [
+    {
+      "id": "julian",
+      "role": "the one who asked you out",
+      "example": "Julian Marsden",
+      "age": 41,
+      "knows_you": "You laughed at something, and he asked you out",
+      "wants": "Not to be here by himself",
+      "knows": "Whose yard it is",
+      "has_wrong": "Thinks he can get through it without saying",
+      "label": "Your date"
+    },
+    {
+      "id": "auctioneer",
+      "role": "the man selling everything in the house",
+      "example": "Mr. Tuttle",
+      "age": 68,
+      "knows_you": "You're number forty-four",
+      "wants": "Another dollar",
+      "knows": "What things go for",
+      "has_wrong": "",
+      "label": "The auctioneer"
+    }
+  ],
+  "needs": ["You've just started seeing somebody (family.partnered, dating)"],
+  "fills": [
+    "Who it is comes from the record; in the lines it's Julian, and he's forty-one",
+    "The house was his aunt's; the game doesn't keep aunts, so that's the scene's own, and nobody says when she died",
+    "'He' and 'him' for Julian come from his record; if it's a woman, the words change with it"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC001 (University of California, Santa Barbara), read through a summary. Shape taken: people talking about one thing while their hands do another."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "auctioneer",
+      "text": "Two dollars, two dollars, who'll give me three? Three! Forty-four!",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "julian",
+      "text": "Put your hand down.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "You were only fixing your hair. You're number forty-four. It's on a paper plate, on a stick. There's a fish on the table up front, a real one, stuffed, on a board, with its mouth open. It's yours now if nobody says four.",
+      "replies": [
+        {
+          "text": "What do I do with a fish?",
+          "next": "a4"
+        },
+        {
+          "text": "Is this what you do on a first date?",
+          "next": "a5"
+        },
+        {
+          "text": "(Put your hand up again.)",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "julian",
+      "text": "You could hang it up. It looks like it's about to tell you something.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "julian",
+      "text": "I didn't know what to do. I thought, a movie, you can't talk. And here, you can't not talk.",
+      "next": "b1"
+    },
+    {
+      "id": "a6",
+      "who": "auctioneer",
+      "text": "Four! Forty-four, you're bidding against yourself.",
+      "next": "a6b"
+    },
+    {
+      "id": "a6b",
+      "who": "julian",
+      "text": "You're going to pay four dollars for a three-dollar fish.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "Everything in the house is out on the grass. There's a bed, made up. There's a kitchen table with a whole kitchen on top of it. People are walking around with their coffee, picking things up and looking at the bottoms.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "auctioneer",
+      "text": "Next up, we've got a lamp. It's a lady. She's holding up the bulb. She works!",
+      "replies": [
+        {
+          "text": "Who would have that in their house?",
+          "next": "c1",
+          "records": ["You laughed at the lamp before you knew whose it was"]
+        },
+        {
+          "text": "I kind of like her.",
+          "next": "c2"
+        },
+        {
+          "text": "Somebody loved that lamp.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "You say it a little loud. Somebody behind you laughs. Julian laughs, too, and it takes him a second.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "julian",
+      "text": "You do?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "auctioneer",
+      "text": "Five dollars! Who'll give me five for the lady?",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "Julian's got his plate halfway up. He puts it down. Then he puts it up. He gets her for five, and then a woman in a visor says ten, and he says fifteen before anybody's asked him to.",
+      "replies": [
+        {
+          "text": "You really want that lamp.",
+          "next": "d1"
+        },
+        {
+          "text": "Do you know whose house this is?",
+          "next": "d2"
+        },
+        {
+          "text": "(Put your own hand up, and bid against him.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "julian",
+      "text": "No. I don't know. I haven't got anywhere to put it.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "He doesn't answer you right away. He's watching the woman in the visor.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "auctioneer",
+      "text": "Twenty! Forty-four!",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "julian",
+      "text": "Don't. Please. I'm not kidding.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "julian",
+      "text": "It's my aunt's. This is all my aunt's. That's her bed. I should have said. I was going to say it in the car, and then you were telling me about your dentist, and it was going so well.",
+      "swaps": [
+        {
+          "when": "chose:c1",
+          "text": "My aunt would. It's my aunt's. This is all my aunt's. That's her bed. I should have said. I was going to say it in the car, and then you were telling me about your dentist, and it was going so well."
+        }
+      ],
+      "replies": [
+        {
+          "text": "You brought me to your aunt's funeral?",
+          "next": "e1"
+        },
+        {
+          "text": "I'm so sorry. I made fun of it.",
+          "next": "e2"
+        },
+        {
+          "text": "Do you want me to get the lamp?",
+          "next": "e3"
+        },
+        {
+          "text": "I think I'd like to go home, Julian.",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "julian",
+      "text": "No, that was a different day. That was just sad. This one's got a food truck.",
+      "next": "f1"
+    },
+    {
+      "id": "e2",
+      "who": "julian",
+      "text": "Everybody made fun of it. She made fun of it. She'd turn it on and go, \"Poor thing, her arm must be killing her.\"",
+      "next": "f1"
+    },
+    {
+      "id": "e3",
+      "who": "julian",
+      "text": "You already bought a fish. I can't let you buy a fish and a lady.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "auctioneer",
+      "text": "Twenty-five, to the lady in the visor. Twenty-five once.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "julian",
+      "text": "I can't get all of it. I thought I'd just pick one thing. And I've been standing here since we came, and I keep thinking, well, not that one.",
+      "replies": [
+        {
+          "text": "Then pick that one. Go on. Thirty.",
+          "next": "g1"
+        },
+        {
+          "text": "What would she have wanted you to have?",
+          "next": "g2"
+        },
+        {
+          "text": "You could let it go.",
+          "next": "g3",
+          "records": ["You told Julian Marsden to let his aunt's lamp go"]
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "julian",
+      "text": "THIRTY!",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "auctioneer",
+      "text": "You don't have to yell, son. I'm right here. Thirty! Sold!",
+      "end": "He carries her to the car himself, with the shade on crooked. You've got the fish. At your house he says he had a really good time, and then he says, \"Is that awful?\"",
+      "records": ["Julian Marsden told you whose things they were"]
+    },
+    {
+      "id": "g2",
+      "who": "julian",
+      "text": "She'd want me to have somebody. She'd want me to have a sandwich.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "auctioneer",
+      "text": "Twenty-five twice. Sold!",
+      "end": "The woman in the visor takes the lamp by the neck. Julian watches it go all the way across the grass. You get him the sandwich. He eats about half of it, on the end of the bed, until somebody buys the bed.",
+      "records": ["Julian Marsden told you whose things they were"]
+    },
+    {
+      "id": "g3",
+      "who": "julian",
+      "text": "Yeah.",
+      "next": "g3b"
+    },
+    {
+      "id": "g3b",
+      "who": "auctioneer",
+      "text": "Twenty-five twice. Sold!",
+      "end": "He's nice about it. He's nice the whole way home, and he asks you all about your week. When he drops you off, he doesn't say anything about next time. He says to take care of the fish.",
+      "records": ["Julian Marsden let the lamp go because you said to"]
+    },
+    {
+      "id": "x1",
+      "who": "julian",
+      "text": "Sure. No, sure. I'll get the car.",
+      "next": "x1b"
+    },
+    {
+      "id": "x1b",
+      "who": "narrator",
+      "text": "He goes about ten steps, and he stops at the kitchen table, and he picks up a potato masher. He puts it down exactly where it was.",
+      "end": "You leave without the fish. You've paid for it, so somebody has to come running after you with it, all the way down the street.",
+      "records": [
+        "You asked Julian Marsden to take you home from your first date"
+      ]
+    }
+  ]
+}

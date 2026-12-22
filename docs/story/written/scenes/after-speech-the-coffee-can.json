@@ -1,0 +1,278 @@
+{
+  "id": "after-speech-the-coffee-can",
+  "title": "The coffee can",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "The counter of a doughnut shop, the morning after the speech",
+  "people": [
+    {
+      "id": "dad",
+      "role": "the owner of a doughnut shop where you get your coffee; he was nine when his family first came to town",
+      "example": "Sovann Keo",
+      "age": 52,
+      "knows_you": "You come in most mornings",
+      "wants": "That can off his counter",
+      "knows": "What it's like when the can is for you",
+      "has_wrong": "Thinks his daughter ought to be able to tell without being told"
+    },
+    {
+      "id": "lina",
+      "role": "his daughter, who works the register before her classes",
+      "example": "Lina Keo",
+      "age": 19,
+      "knows_you": "By your order",
+      "wants": "To do something for those people today",
+      "knows": "What a can brings in by closing time",
+      "has_wrong": "Thinks he doesn't want to give"
+    }
+  ],
+  "needs": [
+    "A deadly disaster somewhere else in the country in the last two months",
+    "The speech was about it",
+    "You know somebody in town who isn't family or a coworker"
+  ],
+  "suits": {
+    "speech": ["mourning"]
+  },
+  "fills": [
+    "What's in the can, and what it would bring in by closing, are guesses the two of them make out loud",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A47: the first thing people say about the address is about their own money and their own week.",
+    "Santa Barbara Corpus of Spoken American English, SBC019, a family in a kitchen. Shape taken: a parent and a grown kid argue about something small, and the story behind it only comes out because somebody else is standing there."
+  ],
+  "start": "s1",
+  "nodes": [
+    {
+      "id": "s1",
+      "who": "narrator",
+      "text": "You stop at the doughnut shop for a coffee. Sovann Keo owns it, and his daughter Lina rings you up. There's a coffee can by the register that wasn't there yesterday. It has a piece of paper taped to it that says FOR THE FAMILIES.",
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "who": "narrator",
+      "text": "Sovann comes out of the back with a tray of doughnuts. He looks at the can, and he puts it under the counter. Lina gets it out again.",
+      "next": "s3"
+    },
+    {
+      "id": "s3",
+      "who": "dad",
+      "text": "I told you no. They came in here for a doughnut.",
+      "next": "s4"
+    },
+    {
+      "id": "s4",
+      "who": "lina",
+      "text": "Dad, the President talked about those people last night, in front of the whole country.",
+      "next": "s5"
+    },
+    {
+      "id": "s5",
+      "who": "lina",
+      "text": "He wasn't selling anything. I liked that.",
+      "next": "s6",
+      "heard": "liked"
+    },
+    {
+      "id": "s6",
+      "who": "dad",
+      "text": "It was a nice funeral. You don't go around with a can at a funeral.",
+      "next": "s7"
+    },
+    {
+      "id": "s7",
+      "who": "lina",
+      "text": "This isn't a funeral! It's a doughnut shop!",
+      "next": "s7b"
+    },
+    {
+      "id": "s7b",
+      "who": "dad",
+      "text": "That's right. It's a doughnut shop.",
+      "next": "s8"
+    },
+    {
+      "id": "s8",
+      "who": "lina",
+      "text": "Okay, then we'll ask a customer. Does it bother you?",
+      "replies": [
+        {
+          "text": "No. Leave it out.",
+          "next": "t1"
+        },
+        {
+          "text": "A little. I only came in for a coffee.",
+          "next": "u1"
+        },
+        {
+          "text": "Why don't you want it there, Sovann?",
+          "next": "v1"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "dad",
+      "text": "What else are you going to say? She's standing right there, looking at you.",
+      "replies": [
+        {
+          "text": "(Put your change in the can.)",
+          "next": "e1"
+        },
+        {
+          "text": "That's true. It's hard to say no.",
+          "next": "u1"
+        },
+        {
+          "text": "Why does it bother you so much?",
+          "next": "v1"
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "who": "lina",
+      "text": "You don't have to put anything in it! But if I leave it out all day, that's two hundred dollars. If I don't, it's nothing.",
+      "next": "u2"
+    },
+    {
+      "id": "u2",
+      "who": "dad",
+      "text": "It isn't nothing. I'll send them something.",
+      "next": "u3"
+    },
+    {
+      "id": "u3",
+      "who": "lina",
+      "text": "How much?",
+      "next": "u4"
+    },
+    {
+      "id": "u4",
+      "who": "dad",
+      "text": "Something.",
+      "replies": [
+        {
+          "text": "Then I'd leave the can out.",
+          "next": "e5"
+        },
+        {
+          "text": "Then let him send it, and put the can away.",
+          "next": "e2"
+        },
+        {
+          "text": "What have you got against the can, Sovann?",
+          "next": "v1"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "who": "dad",
+      "text": "When we first came here, there was a can like that for us, at the supermarket. It had our picture on it. My mother made me go and stand next to it on Saturdays. I was nine. Every time it made a noise, I had to say thank you.",
+      "next": "v2"
+    },
+    {
+      "id": "v2",
+      "who": "lina",
+      "text": "You never told me that.",
+      "next": "v3"
+    },
+    {
+      "id": "v3",
+      "who": "dad",
+      "text": "You never put out a can.",
+      "next": "v4"
+    },
+    {
+      "id": "v4",
+      "who": "lina",
+      "text": "Did you get anything, though?",
+      "next": "v5"
+    },
+    {
+      "id": "v5",
+      "who": "dad",
+      "text": "We got a month's rent. Some of those people still come in here. I know which ones.",
+      "next": "v6"
+    },
+    {
+      "id": "v6",
+      "who": "narrator",
+      "text": "Lina has her hand on top of the can. She looks at you like you're the one who's supposed to know.",
+      "replies": [
+        {
+          "text": "Leave it out. It paid your rent.",
+          "next": "e3"
+        },
+        {
+          "text": "Put it away, and send them what you can.",
+          "next": "e2"
+        },
+        {
+          "text": "Put that on the paper, what you just said. People would give a lot more.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dad",
+      "text": "All right. It's her can.",
+      "end": "He takes the empty tray in the back, and he doesn't come out again while you're there.",
+      "records": [
+        "You put money in Lina Keo's can for the families, and her father didn't want it there"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "lina",
+      "text": "Thank you!",
+      "end": "Sovann rings up the next customer himself. He moves the can way down to the end of the counter first.",
+      "records": [
+        "You told Lina Keo to leave the can out, and her father didn't want it there"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "Sovann opens the register and takes out two twenties. He puts them in the can, and he puts the lid on, and he hands it to her.",
+      "end": "Lina peels off the paper. \"It would've been two hundred,\" she says.",
+      "endSwaps": [
+        {
+          "when": "chose:v1",
+          "text": "Lina peels off the paper. She asks him what they were wearing in the picture."
+        }
+      ],
+      "records": [
+        "You told Lina Keo to put the can away",
+        "Sovann Keo put in forty dollars himself",
+        {
+          "when": "chose:v1",
+          "text": "Sovann Keo told you about the can that was for his family"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "dad",
+      "text": "Okay. Then nobody stands next to it.",
+      "end": "Lina goes and wipes off the tables. The man behind you drops in his change, and nobody says thank you.",
+      "records": [
+        "You told Sovann Keo to leave the can out, after he told you about the one that was for his family"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "dad",
+      "text": "No. I told her. I didn't tell the customers.",
+      "end": "He puts the can back under the counter, and this time Lina leaves it there.",
+      "records": [
+        "You told Sovann Keo to put his own story on the can, and he said no"
+      ]
+    }
+  ]
+}

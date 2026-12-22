@@ -1,0 +1,313 @@
+{
+  "id": "election-night-nothing-yet",
+  "title": "Nothing yet",
+  "stage": "election-night",
+  "tone": "serious",
+  "pattern": "B34 The concession call, in the same room, between two friends",
+  "place": "Your friend's living room floor",
+  "people": [
+    {
+      "id": "monique",
+      "role": "a friend who ran for the school board the same year you ran",
+      "example": "Monique Barnes",
+      "age": 38,
+      "knows_you": "You talked each other into it",
+      "wants": "To find out with you there",
+      "knows": "What she'd do first, if she got in",
+      "has_wrong": "Thinks it hasn't come in yet"
+    },
+    {
+      "id": "jonah",
+      "role": "her son, who should be asleep",
+      "example": "Jonah Barnes",
+      "age": 9,
+      "knows_you": "You come over a lot",
+      "wants": "For his mother to know",
+      "knows": "It's been up for a while. He's been watching it in bed.",
+      "has_wrong": ""
+    },
+    {
+      "id": "omar",
+      "offstage": true,
+      "role": "your campaign manager",
+      "example": "Omar Said",
+      "age": 33,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "It's election night, and you've won",
+    "A close friend of yours ran for something else the same night, and lost",
+    "That friend has a young child at home",
+    "You had a campaign manager"
+  ],
+  "fills": [
+    "What each of you ran for comes from the two races; in the lines it's the town council and the school board",
+    "She and her follow the friend's own record",
+    "How bad it was is on the phone, and nobody says the numbers"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B34, The concession call: what gets said by two people who both know.",
+    "Santa Barbara Corpus of Spoken American English, SBC028, a couple on the phone, for how people ask for the bad news and help the other one say it."
+  ],
+  "start": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "who": "narrator",
+      "text": "You and your friend Monique both ran this year. You ran for the town council, and she ran for the school board. You said you'd find out together, so you're on her living room floor with a bowl of popcorn. She's gone down the hall to put her son back to bed.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "who": "narrator",
+      "text": "Your phone lights up. It's the county's page, and both of you are on it. You won. Monique lost.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "who": "monique",
+      "text": "He's down. Is there anything yet?",
+      "replies": [
+        {
+          "text": "I won. You didn't.",
+          "next": "a1"
+        },
+        {
+          "text": "Come here and sit down.",
+          "next": "c1"
+        },
+        {
+          "text": "Nothing yet.",
+          "next": "b1",
+          "lie": "It just came in.",
+          "records": [
+            "You told Monique Barnes there was nothing yet, and you knew she'd lost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "monique",
+      "text": "Oh, no. Which one of us is it?",
+      "replies": [
+        {
+          "text": "It's you. I'm so sorry.",
+          "next": "c2"
+        },
+        {
+          "text": "It's you. I got in.",
+          "next": "a1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "monique",
+      "text": "And you got in.",
+      "next": "a1"
+    },
+    {
+      "id": "a1",
+      "who": "monique",
+      "text": "Okay. Let me see it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You give her the phone. She reads it for a long time, and it's only two lines.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "monique",
+      "text": "I'm going to be really happy for you. I am. I just need about a minute.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "The phone rings in her hand. It's Omar, your campaign manager. He's got a hall full of people across town, and they're all waiting for you.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "monique",
+      "text": "Go. You have to go. They're your people.",
+      "replies": [
+        {
+          "text": "They can wait. I'm staying here.",
+          "next": "d1"
+        },
+        {
+          "text": "Come with me.",
+          "next": "d2"
+        },
+        {
+          "text": "Okay. I'll call you tomorrow.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "monique",
+      "text": "And do what? Watch me wash the popcorn bowl?",
+      "replies": [
+        {
+          "text": "I'll dry.",
+          "next": "e1"
+        },
+        {
+          "text": "I could tell them all to come here.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "monique",
+      "text": "I can't. I've got Jonah. And I don't want to stand up there next to you with my face like this.",
+      "replies": [
+        {
+          "text": "Then I'll stay here and do the dishes with you.",
+          "next": "e1"
+        },
+        {
+          "text": "Then I'll tell them all to come here.",
+          "next": "e4"
+        },
+        {
+          "text": "Okay. I'll call you tomorrow.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "monique",
+      "text": "This is killing me. Do you want to know what I'm going to do first? I'm going to get them a nurse. They share one with two other schools. She comes on Thursdays. Jonah threw up on a Monday, and they sat him in the copy room with a trash can until I got there.",
+      "replies": [
+        {
+          "text": "Monique, it came in. You lost.",
+          "next": "b6"
+        },
+        {
+          "text": "That's a good thing to do first.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "Jonah's standing in the hall in his pajamas. He's got a tablet in his hand.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "jonah",
+      "text": "Mom, you didn't win.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "jonah",
+      "text": "It's been on here since before you came back out. It's got both of you.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "monique",
+      "text": "You had your phone. You said there wasn't anything.",
+      "replies": [
+        {
+          "text": "I couldn't do it. I'm sorry.",
+          "next": "e5"
+        },
+        {
+          "text": "Mine didn't have it yet.",
+          "next": "e6",
+          "lie": "It did.",
+          "records": [
+            "You told Monique Barnes your phone didn't have it yet, and it did"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "who": "monique",
+      "text": "When?",
+      "replies": [
+        {
+          "text": "Before you came back in.",
+          "next": "b7"
+        },
+        {
+          "text": "Just now.",
+          "next": "a1",
+          "lie": "It came in before she sat down.",
+          "records": [
+            "You told Monique Barnes that it had just come in, and it hadn't"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "who": "monique",
+      "text": "And you let me go on about the nurse. Okay. No. I'd have done the same thing. I think I would.",
+      "next": "a1"
+    },
+    {
+      "id": "e1",
+      "who": "monique",
+      "text": "All right. You can dry.",
+      "end": "Omar calls four more times. By the time you get over there, it's only him and the man who locks up.",
+      "records": [
+        "You stayed with Monique Barnes the night she lost, and missed your own party"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "monique",
+      "text": "I'm fine. Go on. Be nice to everybody.",
+      "end": "You're not even down the front walk when she turns the lights off.",
+      "records": [
+        "You left Monique Barnes the night she lost, and went to your own party"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "monique",
+      "text": "Here? In my house? Tonight?",
+      "end": "They come. She makes coffee for every one of them, and she smiles until they've all gone home.",
+      "records": [
+        "You had your victory party in Monique Barnes's living room the night she lost"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "monique",
+      "text": "I'd have told you.",
+      "end": "She takes Jonah back down the hall, and she doesn't come out again. After a while you let yourself out.",
+      "records": ["Monique Barnes knows you kept it from her that she'd lost"]
+    },
+    {
+      "id": "e6",
+      "who": "jonah",
+      "text": "Yes, it does. I can see it from here.",
+      "end": "Monique picks up the popcorn bowl. She says you'd better go, they'll be waiting for you.",
+      "records": [
+        "Monique Barnes knows you kept it from her that she'd lost",
+        "Monique Barnes caught you lying to her twice in one night"
+      ]
+    }
+  ]
+}

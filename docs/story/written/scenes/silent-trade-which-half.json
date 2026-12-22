@@ -1,0 +1,422 @@
+{
+  "id": "silent-trade-which-half",
+  "title": "Which half",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Silent moment 5: a member wants a change to a bill in trade for a vote",
+  "place": "The room at a funeral home where the coffins are",
+  "people": [
+    {
+      "id": "ida",
+      "role": "a member of your chamber who owns a funeral home",
+      "example": "Ida Moorhead",
+      "age": 61,
+      "knows_you": "You sit two rows up from her",
+      "wants": "For you to say what the money's for without looking at your notes",
+      "knows": "What everything costs",
+      "has_wrong": "",
+      "label": "The woman in the gray suit"
+    },
+    {
+      "id": "son",
+      "role": "a man who's come in to pick out a coffin for his uncle",
+      "example": "",
+      "age": 44,
+      "knows_you": "Not at all",
+      "wants": "For somebody to tell him which one",
+      "knows": "His uncle was cheap",
+      "has_wrong": "Thinks you work here",
+      "label": "The man in the doorway"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You introduced a bill to put more money into clinics (office.introduced)",
+    "Ida Moorhead is in your chamber, she hasn't said she'll vote for it, and what would bring her around is half the money (the price the game keeps for a member you've asked)",
+    "Ida Moorhead owns a funeral home, or works at one"
+  ],
+  "fills": [
+    "The bill is any one of yours with an amount in it; in the lines it's eight million dollars for clinics, and it comes from the bill",
+    "What Ida does for a living comes from her record",
+    "What's in the eight million, line by line, is what the two of you say about it",
+    "'She' for Ida and 'he' for the man come from their records",
+    "The vote isn't here; what's here is what you told her"
+  ],
+  "sources": [
+    "Pattern B7-04, 'One section for one vote' (docs/story/scene-patterns.json). Shape taken: the member names one change, and you find out what you'd give up for it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "ida",
+      "text": "Don't lean on that one. It's on wheels.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You take your hand off it. There are about twenty of them in here, with their lids up, under very good light. Representative Ida Moorhead goes down the row ahead of you with a cloth, wiping off fingerprints. People touch them, she says. You would, too.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "ida",
+      "text": "I've got a family at three. So go on. Clinics.",
+      "replies": [
+        {
+          "text": "We've got people driving two hours to see a nurse, Ida.",
+          "next": "a4"
+        },
+        {
+          "text": "I need your vote.",
+          "next": "a5"
+        },
+        {
+          "text": "How do you stand it in here?",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "ida",
+      "text": "I know it. I'm who they see after that.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "ida",
+      "text": "I know you do. I can count, too.",
+      "next": "b1"
+    },
+    {
+      "id": "a6",
+      "who": "ida",
+      "text": "It's quiet. Nobody in here wants anything from me. I'm talking about them, not you.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "ida",
+      "text": "Eight million dollars. I sell things to people on the worst day of their lives, and I've never once sold anybody something they didn't need, and do you know how I do it? I ask them what it's for. What's yours for?",
+      "replies": [
+        {
+          "text": "Nurses, mostly.",
+          "next": "b2"
+        },
+        {
+          "text": "Three buildings, and the people to put in them.",
+          "next": "b3"
+        },
+        {
+          "text": "I'd have to look at the sheet.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "ida",
+      "text": "How many?",
+      "replies": [
+        {
+          "text": "Forty.",
+          "next": "b2b",
+          "lie": "The bill pays for twenty-six.",
+          "records": [
+            "You told Ida Moorhead the clinic bill pays for forty nurses"
+          ]
+        },
+        {
+          "text": "Twenty-six.",
+          "next": "b2c"
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "who": "narrator",
+      "text": "She folds her cloth in half, and then she folds it again. She doesn't say anything about forty.",
+      "next": "c1"
+    },
+    {
+      "id": "b2c",
+      "who": "ida",
+      "text": "All right. That's a number somebody counted.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "ida",
+      "text": "Buildings. Everybody wants to buy the box.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "You get it out. She waits, and she goes on wiping, and she lets you read it to her all the way to the bottom.",
+      "next": "b4b"
+    },
+    {
+      "id": "b4b",
+      "who": "ida",
+      "text": "See, I could have read that. I did read that.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "son",
+      "text": "Excuse me. Is this where I look?",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "He's early. He's got his good shoes on and his work jacket. Ida puts the cloth in her pocket, and she's a different person, and she's halfway to him before he's done asking.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "ida",
+      "text": "It is. You take all the time you want. Who is it for?",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "son",
+      "text": "My uncle. He'd hate all of these.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "He's gone right past her, and he's come to you. He puts his hand flat on the one with the wheels, and it rolls.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "son",
+      "text": "What would you get?",
+      "replies": [
+        {
+          "text": "I don't work here. I'm sorry about your uncle.",
+          "next": "c7"
+        },
+        {
+          "text": "What was he like?",
+          "next": "c8"
+        },
+        {
+          "text": "The plain one.",
+          "next": "c9"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "who": "son",
+      "text": "Oh. You looked like you did. You've got the folder.",
+      "next": "c10"
+    },
+    {
+      "id": "c8",
+      "who": "son",
+      "text": "Cheap! He washed foil.",
+      "next": "c10"
+    },
+    {
+      "id": "c9",
+      "who": "son",
+      "text": "That's what he'd say. He'd say, \"What's wrong with the plain one?\"",
+      "next": "c10"
+    },
+    {
+      "id": "c10",
+      "who": "ida",
+      "text": "Then you want that one there, at the end. It's pine. It's the least I've got, and it's as good as any of them. Go and look at it, and don't let me talk you out of it.",
+      "next": "c11"
+    },
+    {
+      "id": "c11",
+      "who": "narrator",
+      "text": "He goes. She watches him go. When she talks to you again, she's got her voice way down.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "ida",
+      "text": "You've got air in it. I can hear air. Take it down to four, and you can have me.",
+      "swaps": [
+        {
+          "when": "chose:b2b",
+          "text": "There's no forty nurses in that bill. I called over there. It's twenty-six. I was going to say take a third off, and I'd have gone with you. Now I don't know what else is in there. Take it down to four."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Half? Ida, that's half.",
+          "next": "d2"
+        },
+        {
+          "text": "All right. Four.",
+          "next": "e1",
+          "records": [
+            "You told Ida Moorhead you'd cut the clinic money in half"
+          ]
+        },
+        {
+          "text": "No. It's eight.",
+          "next": "f1",
+          "records": ["You told Ida Moorhead you wouldn't cut the clinic money"]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "ida",
+      "text": "I know what it is.",
+      "replies": [
+        {
+          "text": "Then you tell me who doesn't get a nurse.",
+          "next": "d3"
+        },
+        {
+          "text": "All right. Four.",
+          "next": "e1",
+          "records": [
+            "You told Ida Moorhead you'd cut the clinic money in half"
+          ]
+        },
+        {
+          "text": "I can't do it.",
+          "next": "f1",
+          "records": ["You told Ida Moorhead you wouldn't cut the clinic money"]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "ida",
+      "text": "No. I'm not going to pick for you. That's how you get a person to buy the big one. You ask them who they'd leave out.",
+      "replies": [
+        {
+          "text": "All right. Four.",
+          "next": "e1",
+          "records": [
+            "You told Ida Moorhead you'd cut the clinic money in half"
+          ]
+        },
+        {
+          "text": "Then it's eight.",
+          "next": "f1",
+          "records": ["You told Ida Moorhead you wouldn't cut the clinic money"]
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "ida",
+      "text": "Which half?",
+      "replies": [
+        {
+          "text": "The buildings. They can work out of the old ones.",
+          "next": "e2",
+          "records": ["You told Ida Moorhead you'd take the buildings out"]
+        },
+        {
+          "text": "The nurses. We'll hire them when there's money.",
+          "next": "e3",
+          "records": ["You told Ida Moorhead you'd take the nurses out"]
+        },
+        {
+          "text": "I don't know yet.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "ida",
+      "text": "You know what the old one in my district is? It's half of a tire store.",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "narrator",
+      "text": "She gets her cloth out again. She doesn't take it back, though, and neither do you.",
+      "end": "\"It doesn't smell as bad as it did,\" she says.",
+      "records": ["Ida Moorhead heard you give up the buildings"]
+    },
+    {
+      "id": "e3",
+      "who": "ida",
+      "text": "So you'll have three nice new buildings, and nobody in them.",
+      "next": "e3b"
+    },
+    {
+      "id": "e3b",
+      "who": "son",
+      "text": "I'll take the pine one. Is that all right?",
+      "end": "\"It's a good one,\" she tells him. She doesn't look at you when she says it. She's shaking her head, just a little, the way people do when they don't know they're doing it.",
+      "records": ["Ida Moorhead heard you give up the nurses"]
+    },
+    {
+      "id": "e4",
+      "who": "ida",
+      "text": "Well, you just sold me four million dollars of something, and you don't know what it was.",
+      "end": "She walks you to the door. She does it very nicely. It's how she'd walk anybody.",
+      "records": [
+        "Ida Moorhead knows you gave up half without knowing which half"
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "ida",
+      "text": "Then I can't help you. I don't come down. People think I'll come down.",
+      "replies": [
+        {
+          "text": "Come see one with me. One afternoon.",
+          "next": "f2",
+          "records": ["You asked Ida Moorhead to go and see a clinic with you"]
+        },
+        {
+          "text": "Neither do I.",
+          "next": "f3"
+        },
+        {
+          "text": "You bury them, Ida.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "ida",
+      "text": "I've seen one. I've picked up at one.",
+      "end": "She says she'll look at her book. There's a book right there on the stand, and she doesn't look at it."
+    },
+    {
+      "id": "f3",
+      "who": "ida",
+      "text": "No. I see that.",
+      "end": "She shakes your hand. Hers is cold, and it smells like lemon. Then she goes over to the man at the end, and she stands next to him, and she doesn't say a thing until he does.",
+      "records": ["You and Ida Moorhead didn't get anywhere on the clinic bill"]
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "She puts one hand on the lid next to her, and she lets it down so slowly that you never hear it close.",
+      "next": "f4b"
+    },
+    {
+      "id": "f4b",
+      "who": "ida",
+      "text": "Don't you use them on me. Not in here.",
+      "end": "The man at the end has turned around. She goes to him. You find your own way out, and it takes you a while, because it's all doors.",
+      "records": [
+        "Ida Moorhead is angry with you over what you said about the people she buries"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "id": "silent-ask-the-chair-hes-in-the-bathtub",
+  "title": "He's in the bathtub",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 7: you ask the chair to hear your bill",
+  "place": "On the phone, to the chair's house",
+  "people": [
+    {
+      "id": "maisie",
+      "role": "the chair's daughter, who got to the phone first",
+      "example": "Maisie Blaine",
+      "age": 5,
+      "knows_you": "Not at all",
+      "wants": "To stay on the phone",
+      "knows": "Everything he says at supper",
+      "has_wrong": "",
+      "label": "A very small voice"
+    },
+    {
+      "id": "carter",
+      "role": "the chair of the committee your bill's stuck in",
+      "example": "Carter Blaine",
+      "age": 38,
+      "knows_you": "You've got a bill in his committee",
+      "wants": "His bath",
+      "knows": "What he thinks of your bill",
+      "has_wrong": "Thinks it's his mother on the phone",
+      "label": "The chair"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You introduced a bill to let every four-year-old go to school (office.introduced)",
+    "The committee hasn't given it a hearing, and Carter Blaine runs the committee (bill-held-in-committee, you're the sponsor, first chamber)",
+    "Carter Blaine has a child of four to seven living with him"
+  ],
+  "fills": [
+    "The bill is any one of yours that's being held; in the lines it lets four-year-olds go to school, and if it's something else, she asks what that is",
+    "The child's name and age come from his family's record; in the lines it's Maisie, who's five",
+    "Whether he'd hear it if you asked comes from the committee's own record of why it was held; the last lines change with it",
+    "What he says about it at supper is what she says he says",
+    "'Casey' is the player's own first name",
+    "Her mother is in it only if his record has a wife at home",
+    "'He' for the chair and 'she' for the child come from their records"
+  ],
+  "sources": [
+    "Pattern B7-05, 'Held in committee' (docs/story/scene-patterns.json). Shape taken: the sponsor has to ask the one person who can say yes, and can't get to them."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "maisie",
+      "text": "Hello, this is Maisie, who is it?",
+      "replies": [
+        {
+          "text": "Hi, Maisie. Is your dad there?",
+          "next": "a2"
+        },
+        {
+          "text": "It's somebody your dad works with.",
+          "next": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "maisie",
+      "text": "He's in the bathtub.",
+      "replies": [
+        {
+          "text": "Can you ask him to call me when he gets out?",
+          "next": "a3"
+        },
+        {
+          "text": "I'll wait.",
+          "next": "a4"
+        },
+        {
+          "text": "Can you tell him something for me?",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "maisie",
+      "text": "He stays in till it's cold. I can tell him. I'm good at telling.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "maisie",
+      "text": "Okay. I'll wait, too.",
+      "next": "a4b"
+    },
+    {
+      "id": "a4b",
+      "who": "narrator",
+      "text": "You listen to her breathe. There's a cartoon on, somewhere behind her. After a while she asks you if you're still waiting.",
+      "replies": [
+        {
+          "text": "I'm still waiting. Could you tell him something for me?",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "maisie",
+      "text": "What do I tell him?",
+      "replies": [
+        {
+          "text": "Tell him it's about my bill. I'd like him to hear it.",
+          "next": "b2"
+        },
+        {
+          "text": "Tell him Casey says please.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "The phone goes down on something hard. You can hear her feet, and a door, and then you can hear her very well, all the way down a hall.",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "maisie",
+      "text": "DADDY! SOMEBODY WANTS YOU TO HEAR THEIR BILL!",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "The phone goes down on something hard. You can hear her feet, and a door, and then you can hear her very well, all the way down a hall.",
+      "next": "b3b"
+    },
+    {
+      "id": "b3b",
+      "who": "maisie",
+      "text": "DADDY! CASEY SAYS PLEASE!",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "There's some splashing. There's a voice, but you can't get any words. Then the feet come back.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "maisie",
+      "text": "He says, \"Which one is it?\"",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "He says, \"Please what?\""
+        }
+      ],
+      "replies": [
+        {
+          "text": "It's the one about school. For four-year-olds.",
+          "next": "c1"
+        },
+        {
+          "text": "He knows which one it is.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "maisie",
+      "text": "I'm five.",
+      "replies": [
+        {
+          "text": "Then it's too late for you.",
+          "next": "c1b"
+        },
+        {
+          "text": "It'd be for the kids after you.",
+          "next": "c1b"
+        }
+      ]
+    },
+    {
+      "id": "c1b",
+      "who": "maisie",
+      "text": "I went when I was four. We paid. I made a turkey.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "maisie",
+      "text": "Is it the four-year-old one? He talks about that one.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "maisie",
+      "text": "Are you the one with the four-year-olds? He does you. He does your voice.",
+      "replies": [
+        {
+          "text": "He does my voice?",
+          "next": "d2"
+        },
+        {
+          "text": "What does he say about it?",
+          "next": "d3"
+        },
+        {
+          "text": "Maisie, just ask him if he'll hear it. Yes or no.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "maisie",
+      "text": "He goes like this. \"It's about the CHILDREN.\" And Mommy goes, \"Carter.\" And he goes, \"I know, but it's every single time.\"",
+      "next": "d5"
+    },
+    {
+      "id": "d3",
+      "who": "maisie",
+      "text": "He says it's a big fat zoo, and nobody's going to pay for the zoo. Is there a zoo?",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "She's still talking. She wants to know what kinds of animals. You could find out a good deal, if you kept her on.",
+      "replies": [
+        {
+          "text": "What else does he say about it?",
+          "next": "e1",
+          "records": [
+            "You asked Carter Blaine's little girl what he says at home about your bill"
+          ]
+        },
+        {
+          "text": "There isn't any zoo, Maisie. Could you ask him if he'll hear it?",
+          "next": "d4"
+        },
+        {
+          "text": "Tell him I said good night.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "Down goes the phone. This time she's gone a good long while. You hear her say it, and you hear him, and you hear her say, \"I DON'T KNOW, THEY SOUND NICE.\"",
+      "next": "f1"
+    },
+    {
+      "id": "e1",
+      "who": "maisie",
+      "text": "He says you never even counted what it costs. He says you ought to come to him with a number, and then he'd have to do something about it, so he hopes you don't. And he says you've got a...",
+      "next": "e1b"
+    },
+    {
+      "id": "e1b",
+      "who": "carter",
+      "text": "Mom, I'm soaking wet, can I call you back?",
+      "replies": [
+        {
+          "text": "It isn't your mother, Carter.",
+          "next": "e1c"
+        },
+        {
+          "text": "(Hang up.)",
+          "next": "e1x"
+        }
+      ]
+    },
+    {
+      "id": "e1x",
+      "who": "narrator",
+      "text": "You put the phone down very gently, as if that would help.",
+      "end": "It rings about a minute later. You let it. It's his number, and it rings eleven times.",
+      "records": ["You hung up on Carter Blaine"]
+    },
+    {
+      "id": "e1c",
+      "who": "carter",
+      "text": "Who is this? Casey? How long have you been on the phone with my daughter?",
+      "replies": [
+        {
+          "text": "Not long.",
+          "next": "e1d",
+          "lie": "It's been a while.",
+          "records": [
+            "You told Carter Blaine you hadn't been on the phone long with his daughter"
+          ]
+        },
+        {
+          "text": "Long enough. I'll get you a number.",
+          "next": "e1e",
+          "records": [
+            "You told Carter Blaine you'd bring him what your bill costs"
+          ]
+        },
+        {
+          "text": "She does a good impression of you doing me.",
+          "next": "e1f"
+        }
+      ]
+    },
+    {
+      "id": "e1d",
+      "who": "maisie",
+      "text": "We've been on a long time! We did the zoo!",
+      "end": "\"Go get your pajamas on,\" he says. He isn't talking to you, and then he is. \"You don't do that,\" he says. \"You call me at work.\" And then there's nobody there.",
+      "records": ["Carter Blaine is angry that you got it out of his daughter"]
+    },
+    {
+      "id": "e1e",
+      "who": "carter",
+      "text": "She told you that?",
+      "next": "e1g"
+    },
+    {
+      "id": "e1g",
+      "who": "narrator",
+      "text": "You can hear him dripping. He's deciding who to be mad at.",
+      "end": "\"Bring it Monday,\" he says. \"Don't call here again.\" And you can hear her, getting smaller, going down the hall. \"Did I do it right?\" she says. \"Did I tell it right?\"",
+      "records": ["Carter Blaine is angry that you got it out of his daughter"]
+    },
+    {
+      "id": "e1f",
+      "who": "narrator",
+      "text": "There's a long quiet. Then he laughs, once, and it isn't much of a laugh.",
+      "next": "e1h"
+    },
+    {
+      "id": "e1h",
+      "who": "carter",
+      "text": "Well. Now you know. I wasn't ever going to say it to your face.",
+      "end": "He says he has to go and put some pants on. He says he'll see you Monday, and he sounds like he'd just as soon not.",
+      "records": ["You know what Carter Blaine says at home about your bill"]
+    },
+    {
+      "id": "e2",
+      "who": "maisie",
+      "text": "It isn't night. We didn't have supper.",
+      "end": "She hangs up first. You can hear her start to tell him, before it clicks. \"They don't want anything,\" she's yelling. \"They only wanted to talk to me!\"",
+      "records": [
+        "You called Carter Blaine about your bill, and never got to him"
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "maisie",
+      "text": "He says to say he's not home.",
+      "replies": [
+        {
+          "text": "But he's in the bathtub.",
+          "next": "f2"
+        },
+        {
+          "text": "Okay. Did he say anything else?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "maisie",
+      "text": "I told him you know that.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "maisie",
+      "text": "He says send him a letter. He says he likes letters. He doesn't. He puts them in the car.",
+      "swaps": [
+        {
+          "when": "The committee's record says he'd hear it if you asked",
+          "text": "He says fine. He says, \"Fine, fine, fine, tell them fine, shut the door, it's freezing.\" So, fine!"
+        }
+      ],
+      "replies": [
+        {
+          "text": "Thank you, Maisie. You're good at telling.",
+          "next": "f4"
+        },
+        {
+          "text": "Tell him I'll be at his office at eight.",
+          "next": "f5",
+          "records": [
+            "You told Carter Blaine's daughter you'd be at his office at eight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "maisie",
+      "text": "I know. Do you want me to tell him anything else?",
+      "end": "You say no. She waits, in case you think of something. \"You can call tomorrow,\" she says. \"He takes one tomorrow, too.\"",
+      "records": [
+        "You asked Carter Blaine to hear your bill, and he wouldn't come to the phone"
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "maisie",
+      "text": "Eight what?",
+      "end": "\"EIGHT!\" she yells, without waiting for you. \"THEY SAID EIGHT!\" There's one more splash. Then somebody hangs up the phone, and it isn't her.",
+      "records": [
+        "You asked Carter Blaine to hear your bill, and he wouldn't come to the phone"
+      ]
+    }
+  ]
+}

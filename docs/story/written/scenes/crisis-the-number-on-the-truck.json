@@ -1,0 +1,252 @@
+{
+  "id": "crisis-the-number-on-the-truck",
+  "title": "The one across the street",
+  "stage": "crisis",
+  "tone": "tense",
+  "pattern": "The check came, and it doesn't cover it",
+  "place": "A friend's kitchen, with the walls cut out four feet up",
+  "people": [
+    {
+      "id": "paulette",
+      "role": "a friend whose house was damaged",
+      "example": "Paulette Simms",
+      "age": 61,
+      "knows_you": "Twenty years",
+      "wants": "Walls, and for somebody to say yes",
+      "knows": "She's called eleven people, and he's the only one who'd do it",
+      "has_wrong": "Thinks this is as good as it gets"
+    },
+    {
+      "id": "randy",
+      "role": "a man who says he does houses",
+      "example": "Randy Coyle",
+      "age": 43,
+      "knows_you": "Not at all",
+      "wants": "Half of it today",
+      "knows": "He's never been inside the house across the street",
+      "has_wrong": "",
+      "label": "The man at the table"
+    }
+  ],
+  "needs": [
+    "You're not the mayor",
+    "A flood damaged homes in your town",
+    "A friend's home is one of them, their aid check came, and the repairs cost more than the check"
+  ],
+  "fills": [
+    "Eighty-four hundred and twenty-six thousand are the friend's own aid and repair costs, off the record",
+    "The scene stops before anybody signs, and nobody finds out if he'd have done the work",
+    "She and her for the friend follow the friend's own record"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A39, Be there that night, for the household; this is weeks later.",
+    "Santa Barbara Corpus of Spoken American English, SBC019 and SBC034. Shape taken: the one with the most to lose does the talking for the one who ought to be explaining."
+  ],
+  "start": "c1",
+  "nodes": [
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "The water got four feet up in your friend Paulette's house, and the walls have been cut out that high all the way around. She's asked you over to read something for her. There's a man at the kitchen table with a pen in his hand.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "paulette",
+      "text": "This is Randy. He's going to do my walls. The check came, and it's eighty-four hundred dollars. Everybody else says it's twenty-six thousand to put it all back, and Randy says he'll do it for eighty-four hundred.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "randy",
+      "text": "That's walls, floors and paint. I've got a crew free on Monday. I only need half of it today, for the materials.",
+      "replies": [
+        {
+          "text": "How did you come up with eighty-four hundred?",
+          "next": "d1"
+        },
+        {
+          "text": "Can I see the contract?",
+          "next": "d2"
+        },
+        {
+          "text": "Have you done any others around here?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "randy",
+      "text": "That's what she's got. I'm trying to work with her. I did the same thing for the people across the street.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "It's one page. It has her name, and the amount, and a line for her to sign on. Somebody's written in a phone number by hand.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "randy",
+      "text": "It's the same one I did for the people across the street.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "randy",
+      "text": "I did the one right across the street.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "You can see it out the window. There's a tarp on the roof, and the front door's nailed shut.",
+      "replies": [
+        {
+          "text": "That one?",
+          "next": "f1"
+        },
+        {
+          "text": "Paulette, who lives over there?",
+          "next": "f3"
+        },
+        {
+          "text": "(Don't say anything.)",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "randy",
+      "text": "That's the roof. I did the inside.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "paulette",
+      "text": "The Dunns? They've been at her mother's ever since it happened. I go over there and get their mail. There aren't any walls in there at all.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "randy",
+      "text": "Then it was the next one over. I do a lot of houses, ma'am.",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "paulette",
+      "text": "Don't say it. I know what you're going to say. I've called eleven people, and he's the only one who said yes.",
+      "replies": [
+        {
+          "text": "Don't give him anything today.",
+          "next": "h1"
+        },
+        {
+          "text": "Let him pick out what he needs, and you pay the store yourself.",
+          "next": "h2"
+        },
+        {
+          "text": "It's your check. It's up to you.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "paulette",
+      "text": "So does it look all right to you?",
+      "replies": [
+        {
+          "text": "The house he says he did has a tarp on it, and the door's nailed shut.",
+          "next": "f3"
+        },
+        {
+          "text": "It looks fine.",
+          "next": "e4",
+          "lie": "The house across the street hasn't been touched.",
+          "records": [
+            "You told Paulette Simms the contract looked fine, and you'd seen the house across the street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "paulette",
+      "text": "And then who's going to do it?",
+      "replies": [
+        {
+          "text": "I will. You and me, on Saturday. We'll start with this wall.",
+          "next": "e1"
+        },
+        {
+          "text": "I don't know. But not him.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "randy",
+      "text": "I don't do it like that. I've got my own place I buy from.",
+      "replies": [
+        {
+          "text": "Then they can send her the bill.",
+          "next": "e3"
+        },
+        {
+          "text": "Then don't give him anything, Paulette.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "paulette",
+      "text": "Do you know how?",
+      "end": "Randy gets up, and he tells her to call him when it falls down.",
+      "records": [
+        "You promised Paulette Simms you'd start on her walls with her on Saturday",
+        "You told Paulette Simms not to pay Randy Coyle"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "paulette",
+      "text": "That's what everybody says. \"Not him.\" Nobody ever tells me who.",
+      "end": "Randy leaves his number on the table. When you go home, it's still there.",
+      "records": ["You told Paulette Simms not to pay Randy Coyle"]
+    },
+    {
+      "id": "e3",
+      "who": "randy",
+      "text": "Lady, do you want your walls, or don't you?",
+      "end": "Paulette holds out her hand. That's her pen he's got.",
+      "records": [
+        "You told Paulette Simms to pay the store herself, and Randy Coyle wouldn't do it that way"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "paulette",
+      "text": "Okay. If you say so.",
+      "end": "She goes upstairs to get the check.",
+      "records": [
+        "Paulette Simms went to get her check because you told her it was fine"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "paulette",
+      "text": "I know it's up to me. That isn't why I asked you over here.",
+      "end": "Randy turns the paper around so it's facing her.",
+      "records": [
+        "Paulette Simms asked you what to do about her walls, and you told her it was up to her"
+      ]
+    }
+  ]
+}

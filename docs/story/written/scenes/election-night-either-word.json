@@ -1,0 +1,274 @@
+{
+  "id": "election-night-either-word",
+  "title": "Either word",
+  "stage": "election-night",
+  "tone": "serious",
+  "pattern": "B32 The long count, at the dinner table",
+  "place": "Your aunt's dining room, on a Sunday",
+  "people": [
+    {
+      "id": "dot",
+      "role": "your aunt",
+      "example": "Aunt Dot",
+      "age": 70,
+      "knows_you": "All your life",
+      "wants": "Everybody to eat while it's hot",
+      "knows": "",
+      "has_wrong": "Thinks if she doesn't bring it up, nobody will"
+    },
+    {
+      "id": "stan",
+      "role": "your uncle, her husband",
+      "example": "Uncle Stan",
+      "age": 72,
+      "knows_you": "All your life",
+      "wants": "To do something about it",
+      "knows": "What he heard at the gas station",
+      "has_wrong": "Thinks it's taking so long because somebody's cheating"
+    },
+    {
+      "id": "phoebe",
+      "role": "your cousin's wife, who works for the county clerk",
+      "example": "Phoebe",
+      "age": 31,
+      "knows_you": "Since the wedding",
+      "wants": "To eat dinner without talking about it",
+      "knows": "She's one of the people counting",
+      "has_wrong": ""
+    }
+  ],
+  "needs": ["There's a recount in your race, and it isn't over"],
+  "fills": [
+    "How long it's been comes from the record",
+    "Where the recount is held and who watches it follow that state's law",
+    "Nobody at the table knows how it's coming out, and nobody hints"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B32, The long count, and C39, for the ones who urge you on.",
+    "Santa Barbara Corpus of Spoken American English, SBC019, a family around a kitchen table. Shape taken: the loud one talks, and the one who really knows something waits."
+  ],
+  "start": "r1",
+  "nodes": [
+    {
+      "id": "r1",
+      "who": "narrator",
+      "text": "They're still recounting your race. It's been days. You've come to Sunday dinner at your aunt Dot's, and nobody's said a word about it. Your uncle Stan shook your hand at the door and said, \"Well!\" Then he went and looked at the roast.",
+      "next": "r2"
+    },
+    {
+      "id": "r2",
+      "who": "dot",
+      "text": "Congratu... Would you like some potatoes?",
+      "replies": [
+        {
+          "text": "Yes, please.",
+          "next": "r3"
+        },
+        {
+          "text": "You can say it, Aunt Dot.",
+          "next": "r4"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "who": "narrator",
+      "text": "She gives you three helpings. Your cousin's wife, Phoebe, moves her chair over to make room for you, and then everybody listens to you eat.",
+      "next": "r5"
+    },
+    {
+      "id": "r4",
+      "who": "dot",
+      "text": "Say what? I don't know which one it is!",
+      "next": "r4b"
+    },
+    {
+      "id": "r4b",
+      "who": "narrator",
+      "text": "Your cousin's wife, Phoebe, moves her chair over to make room for you. She hasn't said anything, either.",
+      "next": "r5"
+    },
+    {
+      "id": "r5",
+      "who": "stan",
+      "text": "I'll say it. They're stealing it. How long does it take to count? They've got it all in some back room, and they're going to keep on counting until it comes out the way they want.",
+      "next": "r6"
+    },
+    {
+      "id": "r6",
+      "who": "dot",
+      "text": "Stan. Not at the table.",
+      "next": "r7"
+    },
+    {
+      "id": "r7",
+      "who": "stan",
+      "text": "I can have twenty people standing outside that door tomorrow morning, with signs. All you've got to do is say so.",
+      "replies": [
+        {
+          "text": "Where did you hear that?",
+          "next": "s1"
+        },
+        {
+          "text": "Nobody's stealing it, Stan.",
+          "next": "s2"
+        },
+        {
+          "text": "Do it.",
+          "next": "y1"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "who": "stan",
+      "text": "Everybody's saying it. They were saying it at the gas station.",
+      "next": "p1"
+    },
+    {
+      "id": "s2",
+      "who": "stan",
+      "text": "How do you know? Have you been in there?",
+      "next": "p1"
+    },
+    {
+      "id": "y1",
+      "who": "stan",
+      "text": "That's what I like to hear! I'll call them tonight. Somebody ought to see what goes on in there.",
+      "next": "p1"
+    },
+    {
+      "id": "p1",
+      "who": "phoebe",
+      "text": "I've been in there.",
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "who": "stan",
+      "text": "You have? What for?",
+      "next": "p3"
+    },
+    {
+      "id": "p3",
+      "who": "phoebe",
+      "text": "I'm counting. I work for the clerk, Stan. You came in there in the spring, and I got you a dog license.",
+      "next": "p4"
+    },
+    {
+      "id": "p4",
+      "who": "phoebe",
+      "text": "There are ten of us. There's somebody from each side standing behind my chair, watching my hands. I can't have a purse. I can't have a pen. I have to ask if I can go to the bathroom.",
+      "next": "p5"
+    },
+    {
+      "id": "p5",
+      "who": "stan",
+      "text": "Well, I didn't mean you.",
+      "next": "p6"
+    },
+    {
+      "id": "p6",
+      "who": "phoebe",
+      "text": "Who did you mean?",
+      "next": "p7"
+    },
+    {
+      "id": "p7",
+      "who": "narrator",
+      "text": "Stan doesn't say. She turns around to you.",
+      "next": "p8"
+    },
+    {
+      "id": "p8",
+      "who": "phoebe",
+      "text": "Do you think we're stealing it?",
+      "swaps": [
+        {
+          "when": "chose:s2",
+          "text": "And you? You really don't think we're stealing it?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "No. I think you're counting it.",
+          "next": "t1"
+        },
+        {
+          "text": "Not you. But somebody could be.",
+          "next": "e4"
+        },
+        {
+          "text": "How does it look in there?",
+          "next": "q1"
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "who": "phoebe",
+      "text": "Don't ask me that. I can't tell you that.",
+      "replies": [
+        {
+          "text": "You're right. I shouldn't have.",
+          "next": "t1"
+        },
+        {
+          "text": "Just tell me if I ought to be worried.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "stan",
+      "text": "So do I call them or not?",
+      "replies": [
+        {
+          "text": "No. Don't call anybody.",
+          "next": "e1"
+        },
+        {
+          "text": "Call them. It can't hurt to have people out there.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "stan",
+      "text": "Fine. Then let them take it.",
+      "end": "He doesn't say anything else to you all through dinner. Phoebe passes you the rolls.",
+      "records": ["You told your uncle Stan not to send anybody to the recount"]
+    },
+    {
+      "id": "e2",
+      "who": "phoebe",
+      "text": "I go in at seven. I guess I'll see them.",
+      "end": "She gets her coat. Your cousin goes out after her, and he doesn't look at you.",
+      "records": [
+        "You told your uncle Stan to send twenty people with signs to the recount",
+        "Your cousin's wife is counting the votes, and she heard you say it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "phoebe",
+      "text": "Now I have to tell them you asked me.",
+      "end": "She goes and calls somebody from the front hall. You can hear her spell your name.",
+      "records": [
+        "You asked one of the people counting your race how it looked, and she reported it"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "phoebe",
+      "text": "There are ten of us. I know all their names. Which one?",
+      "end": "Stan's already got his phone out. Phoebe puts her napkin on her plate.",
+      "records": [
+        "You told your family that somebody could be stealing the count",
+        "Your cousin's wife is counting the votes, and she heard you say it"
+      ]
+    }
+  ]
+}

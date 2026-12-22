@@ -1,0 +1,203 @@
+{
+  "id": "crisis-one-seat",
+  "title": "One seat",
+  "stage": "crisis",
+  "tone": "tense",
+  "pattern": "A39 The night itself, from the street: who goes in the car",
+  "place": "Your car, packed, with the engine running",
+  "people": [
+    {
+      "id": "nora",
+      "role": "your neighbor",
+      "example": "Nora Tilden",
+      "age": 52,
+      "knows_you": "You wave",
+      "wants": "Her father out of here before it gets any worse",
+      "knows": "Her husband's got their car, and he isn't home yet",
+      "has_wrong": ""
+    },
+    {
+      "id": "russ",
+      "role": "her father, who lives with her",
+      "example": "Russ Tilden",
+      "age": 84,
+      "knows_you": "He watches you back out every morning",
+      "wants": "To stay with his dog",
+      "knows": "He's not going without him",
+      "has_wrong": "Thinks nobody'd really leave him"
+    }
+  ],
+  "needs": [
+    "You hold no office",
+    "An emergency's been declared where you live, and it's for a flood, a storm or a fire",
+    "You have a car"
+  ],
+  "fills": [
+    "Who told everybody to get out follows the declaration",
+    "Nobody finds out here what happens to the street, or to anybody on it",
+    "She and her for Nora, and he and him for her father, follow each person's own record"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A39, Be there that night, from the street instead of the office.",
+    "Santa Barbara Corpus of Spoken American English, SBC028, for how people in a hurry leave out most of what they mean."
+  ],
+  "start": "o1",
+  "nodes": [
+    {
+      "id": "o1",
+      "who": "narrator",
+      "text": "The county's told everybody on your street to get out tonight. Your car's packed and running, and there's one seat left. Your neighbor Nora Tilden is coming across the grass, pulling her father, Russ, along by the arm. He's eighty-four, and he's got his good hat on.",
+      "next": "o2"
+    },
+    {
+      "id": "o2",
+      "who": "nora",
+      "text": "Can you take my dad? My husband's got our car, and he's not home yet. I'm going to wait for him, but I don't want Dad here.",
+      "replies": [
+        {
+          "text": "Of course. Get in, Russ.",
+          "next": "o3"
+        },
+        {
+          "text": "I'm leaving right this minute, Nora.",
+          "next": "o2b"
+        },
+        {
+          "text": "What if your husband can't get here?",
+          "next": "o2c"
+        }
+      ]
+    },
+    {
+      "id": "o2b",
+      "who": "nora",
+      "text": "He's right here! He's got his hat on!",
+      "next": "o3"
+    },
+    {
+      "id": "o2c",
+      "who": "nora",
+      "text": "Then I'll walk out. I can walk. He can't.",
+      "next": "o3"
+    },
+    {
+      "id": "o3",
+      "who": "russ",
+      "text": "I'm not going without Duke.",
+      "next": "o4"
+    },
+    {
+      "id": "o4",
+      "who": "narrator",
+      "text": "There's a dog behind him on the grass. He's about as big as your back seat.",
+      "next": "o5"
+    },
+    {
+      "id": "o5",
+      "who": "nora",
+      "text": "Dad, he won't fit! There's one seat!",
+      "next": "o6"
+    },
+    {
+      "id": "o6",
+      "who": "russ",
+      "text": "Then give it to somebody else.",
+      "next": "o7"
+    },
+    {
+      "id": "o7",
+      "who": "narrator",
+      "text": "There are three boxes in the back. It's pictures, mostly, and papers, and some dishes you wouldn't let anybody use.",
+      "replies": [
+        {
+          "text": "(Take the boxes out.)",
+          "next": "p1"
+        },
+        {
+          "text": "The dog can't come, Russ. You have to.",
+          "next": "q1"
+        },
+        {
+          "text": "I can't do this. I'm sorry. I've got to go.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "who": "narrator",
+      "text": "You put them down on the driveway. The dog's in the car before the last one's out.",
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "who": "russ",
+      "text": "What's in those?",
+      "replies": [
+        {
+          "text": "Nothing. Get in.",
+          "next": "e1",
+          "lie": "It's all your pictures.",
+          "records": ["You told Russ Tilden there was nothing in the boxes"]
+        },
+        {
+          "text": "My pictures.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "who": "russ",
+      "text": "I've had him for eleven years. Would you leave him?",
+      "replies": [
+        {
+          "text": "Yes. If I had to, I would.",
+          "next": "e3"
+        },
+        {
+          "text": "No. Hang on. Let me get these boxes out.",
+          "next": "p1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "russ",
+      "text": "All right, then.",
+      "end": "Nora does up his seat belt for him. You can see the boxes in the mirror until you turn the corner.",
+      "records": [
+        "You took Russ Tilden and his dog with you",
+        "You left your own pictures on the driveway to make room"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "russ",
+      "text": "Well, get one of them. I can hold one.",
+      "end": "You have to pick. He rides with it on his lap, and the other two are still on the driveway when you pull out.",
+      "records": [
+        "You took Russ Tilden and his dog with you",
+        "You left two boxes of your own things on the driveway to make room"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "russ",
+      "text": "Then you go ahead.",
+      "end": "He walks back across the grass with the dog. Nora stands there with her hand on your car door, and then she lets go of it.",
+      "records": [
+        "You wouldn't take Russ Tilden's dog, and he wouldn't go without him"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "nora",
+      "text": "There's a seat! You've got a seat right there!",
+      "end": "She walks along next to the car as far as the street.",
+      "records": [
+        "You left with an empty seat, and Nora Tilden had asked you to take her father"
+      ]
+    }
+  ]
+}

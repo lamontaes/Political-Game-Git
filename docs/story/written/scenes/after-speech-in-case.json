@@ -1,0 +1,366 @@
+{
+  "id": "after-speech-in-case",
+  "title": "In case",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "Your kid's room, at bedtime, the night of January 20",
+  "people": [
+    {
+      "id": "nell",
+      "role": "your daughter, who's in second grade",
+      "example": "Nell Marsh",
+      "age": 7,
+      "knows_you": "You're the one who comes when she calls",
+      "wants": "To sleep in her shoes, and to know how long it would take you to get to her",
+      "knows": "What they do in the drill at school",
+      "has_wrong": "Thinks it only comes at night"
+    },
+    {
+      "id": "teacher",
+      "offstage": true,
+      "role": "Nell's teacher",
+      "example": "Mr. Abbott",
+      "age": 41,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "A deadly disaster somewhere else in the country in the last two months",
+    "The speech was about it",
+    "You have a child between six and nine who lives with you",
+    "Nothing like it has hit your own town in the last year"
+  ],
+  "suits": {
+    "speech": ["mourning"]
+  },
+  "fills": [
+    "The child's name and age come from the record, and a boy works the same way",
+    "The drill is the one the schools there really hold; the swaps cover earthquakes, and a town with only fire drills",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
+  ],
+  "sources": [
+    "Kyle D. Pruett, M.D., Psychology Today, October 23, 2018, \"Helping Young Children Cope with Natural Disasters.\" Shape taken: they ask the same thing over and over, and \"it isn't near here\" doesn't settle it.",
+    "docs/story/scene-patterns.json, A47: what people do with the address after it gets home with them."
+  ],
+  "start": "k1",
+  "nodes": [
+    {
+      "id": "k1",
+      "who": "narrator",
+      "text": "You go in to turn off the light. Nell's in bed, with the covers pulled up to her chin. She's seven. She should have been asleep an hour ago, but the President was on TV, and she was out in the hall listening to him.",
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "narrator",
+      "text": "It was about the people who died, and the ones who lost their houses.",
+      "next": "k3",
+      "heard": "gist"
+    },
+    {
+      "id": "k3",
+      "who": "nell",
+      "text": "Don't look under the covers.",
+      "replies": [
+        {
+          "text": "What's under the covers?",
+          "next": "k4"
+        },
+        {
+          "text": "(Look under the covers.)",
+          "next": "k5"
+        }
+      ]
+    },
+    {
+      "id": "k4",
+      "who": "nell",
+      "text": "My shoes. I'm in them.",
+      "next": "k6"
+    },
+    {
+      "id": "k5",
+      "who": "narrator",
+      "text": "She's got her shoes on. She's tied them herself, with about six knots.",
+      "next": "k6"
+    },
+    {
+      "id": "k6",
+      "who": "nell",
+      "text": "It's in case. It comes in the night, and you have to go right away, and then you can't find your shoes.",
+      "next": "k7"
+    },
+    {
+      "id": "k7",
+      "who": "nell",
+      "text": "Can it come here?",
+      "replies": [
+        {
+          "text": "No. It can't come here.",
+          "next": "l1"
+        },
+        {
+          "text": "It could. It probably won't.",
+          "next": "m1"
+        },
+        {
+          "text": "It's late. Take your shoes off.",
+          "next": "k8"
+        }
+      ]
+    },
+    {
+      "id": "k8",
+      "who": "nell",
+      "text": "You didn't say if it can.",
+      "replies": [
+        {
+          "text": "No. It can't.",
+          "next": "l1"
+        },
+        {
+          "text": "It could. It probably won't.",
+          "next": "m1"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "who": "nell",
+      "text": "Then why do we have the drill? We go out in the hall and put our heads down. I asked Mr. Abbott what it's for, and he said it's in case.",
+      "replies": [
+        {
+          "text": "Okay. You're right. It could. It probably won't.",
+          "next": "m1"
+        },
+        {
+          "text": "That's just something schools do. Shoes off.",
+          "next": "e1"
+        }
+      ],
+      "swaps": [
+        {
+          "when": "The schools there drill for earthquakes",
+          "text": "Then why do we have the drill? We get under our desks and hold on to the leg. I asked Mr. Abbott what it's for, and he said it's in case."
+        },
+        {
+          "when": "The schools there only have fire drills",
+          "text": "Then why do we have the drill? We go out and stand by the fence. I asked Mr. Abbott what it's for, and he said it's in case."
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "who": "nell",
+      "text": "What if it comes when I'm at school? Who gets me?",
+      "replies": [
+        {
+          "text": "I do.",
+          "next": "m2"
+        },
+        {
+          "text": "You stay with your teacher until I get there.",
+          "next": "m3"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "who": "nell",
+      "text": "From work? How long does that take?",
+      "replies": [
+        {
+          "text": "It depends on the traffic.",
+          "next": "m4"
+        },
+        {
+          "text": "I'll leave right that minute.",
+          "next": "m5"
+        }
+      ],
+      "swaps": [
+        {
+          "when": "You don't have a job",
+          "text": "From here? How long does that take?"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "who": "nell",
+      "text": "What if you're last? Sometimes you're last.",
+      "replies": [
+        {
+          "text": "Then I'm last. But I'm coming.",
+          "next": "m6"
+        },
+        {
+          "text": "I won't be last.",
+          "next": "m5b"
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "who": "nell",
+      "text": "What if there's a lot of cars?",
+      "next": "m6"
+    },
+    {
+      "id": "m5",
+      "who": "nell",
+      "text": "But how long is that?",
+      "next": "m6"
+    },
+    {
+      "id": "m5b",
+      "who": "nell",
+      "text": "You don't know that.",
+      "next": "m6"
+    },
+    {
+      "id": "m6",
+      "who": "nell",
+      "text": "Can I keep my shoes on?",
+      "replies": [
+        {
+          "text": "Yes. You can keep them on.",
+          "next": "p1"
+        },
+        {
+          "text": "No. But they can go right here by the bed.",
+          "next": "e3"
+        },
+        {
+          "text": "Get up. Let's go pick a place where we'd meet.",
+          "next": "q1"
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "who": "nell",
+      "text": "Are you going to wear yours?",
+      "replies": [
+        {
+          "text": "(Go and put your shoes on.)",
+          "next": "e4"
+        },
+        {
+          "text": "No. But I'll put them by my bed.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "who": "narrator",
+      "text": "You put her coat on her, over her pajamas, and you go out on the front step. She looks up and down the street.",
+      "next": "q2",
+      "swaps": [
+        {
+          "when": "It's warm out that night",
+          "text": "You go out on the front step with her. She looks up and down the street, in her pajamas and her shoes."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "who": "nell",
+      "text": "The mailbox. What if I get there, and you're not there?",
+      "replies": [
+        {
+          "text": "Then you wait right there. I'm coming.",
+          "next": "q4"
+        },
+        {
+          "text": "I'll be there. I'm faster than you.",
+          "next": "q3"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "who": "nell",
+      "text": "No, you're not.",
+      "next": "q4"
+    },
+    {
+      "id": "q4",
+      "who": "nell",
+      "text": "What if you get there, and I'm not there?",
+      "replies": [
+        {
+          "text": "Then I'll wait for you.",
+          "next": "e6"
+        },
+        {
+          "text": "Then I'll go back in and get you.",
+          "next": "e7"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "nell",
+      "text": "Okay.",
+      "end": "You get the shoes off her and turn out the light. When you look in later, they're back on.",
+      "records": [
+        "You told Nell it can't come here, and she doesn't believe you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "nell",
+      "text": "Put them where I can reach.",
+      "end": "It takes you a while to get the knots out. She hangs one arm over the side of the bed to make sure.",
+      "records": [
+        "You told Nell it could come here, and it probably won't",
+        "Nell sleeps with her shoes by the bed"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "nell",
+      "text": "Now tie them.",
+      "end": "She watches you do it. Then she says you can turn off the light.",
+      "records": [
+        "You told Nell it could come here, and it probably won't",
+        "You put your shoes on at bedtime because Nell asked you to"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "nell",
+      "text": "Which side?",
+      "end": "You tell her. After you've gone to bed, she comes in and checks.",
+      "records": [
+        "You told Nell it could come here, and it probably won't",
+        "You let Nell sleep in her shoes"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "nell",
+      "text": "Okay.",
+      "end": "She makes you go back inside and do the whole thing over, and this time she counts.",
+      "records": [
+        "You and Nell picked a place to meet if you ever have to get out of the house"
+      ]
+    },
+    {
+      "id": "e7",
+      "who": "nell",
+      "text": "You can't! They tell us that at school. You never, ever go back in.",
+      "end": "She makes you promise you won't. She makes you say it twice.",
+      "records": [
+        "You and Nell picked a place to meet if you ever have to get out of the house",
+        "You promised Nell you'd never go back in for her"
+      ]
+    }
+  ]
+}

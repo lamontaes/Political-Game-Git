@@ -1,0 +1,416 @@
+{
+  "id": "silent-hold-it-isnt-on-the-calendar",
+  "title": "It isn't on the calendar",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 6: the sponsor of a bill you're holding wants a hearing",
+  "place": "The hall outside your committee's room",
+  "people": [
+    {
+      "id": "sponsor",
+      "role": "the member whose bill you're holding",
+      "example": "Beulah Nance",
+      "age": 73,
+      "knows_you": "You run the committee her bill's sitting in",
+      "wants": "To have it heard, by anybody",
+      "knows": "Where they keep the folding chairs",
+      "has_wrong": "",
+      "label": "The woman with the folding chairs"
+    },
+    {
+      "id": "witness",
+      "role": "a man she asked to come and speak for it",
+      "example": "Roland Ames",
+      "age": 52,
+      "knows_you": "You just stepped over his feet",
+      "wants": "To say it once, and go home",
+      "knows": "What he was fined for",
+      "has_wrong": "Thinks this is the hearing",
+      "label": "The man in the front row"
+    },
+    {
+      "id": "guard",
+      "role": "the man who watches the door",
+      "example": "Mr. Ives",
+      "age": 60,
+      "knows_you": "Says good morning to you",
+      "wants": "Nobody to trip",
+      "knows": "The rule about chairs",
+      "has_wrong": "",
+      "label": "The man on the door"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature, and you run a committee",
+    "Beulah Nance has a bill in your committee, to let people who've finished their sentence vote, and it hasn't had a hearing (bill-held-in-committee, you're the chair)",
+    "Somebody who'd get to vote again if it passed lives near here"
+  ],
+  "fills": [
+    "The bill is any one you're holding; in the lines it lets people vote once they've finished their sentence",
+    "Why it didn't get a hearing comes from the committee's record, and nobody in the scene says it for you",
+    "What Roland Ames was sentenced for comes from his record, and he doesn't say",
+    "'She' for Beulah Nance, and 'he' for the other two, come from their records",
+    "If you say you'll hear it, that's the yes the committee already knows how to take"
+  ],
+  "sources": [
+    "Pattern B7-05, 'Held in committee' (docs/story/scene-patterns.json). Shape taken: the sponsor of a stuck bill goes around the chair.",
+    "A Texas Tribune story carried by click2houston.com (May 2025), about farmers who waited most of a day to speak to a committee, read through a summary."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "guard",
+      "text": "You can't have chairs in the hall.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "sponsor",
+      "text": "They aren't in the hall. They're along the hall.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "There are five of them, in a row, facing your committee's door. The door's shut. Representative Beulah Nance is setting up a sixth one. She's got a card table with a water pitcher on it, and a little brass bell, the kind they have at a motel.",
+      "replies": [
+        {
+          "text": "What's all this, Beulah?",
+          "next": "a4"
+        },
+        {
+          "text": "(Step over the feet, and go in.)",
+          "next": "a5"
+        },
+        {
+          "text": "Those are nice chairs.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "sponsor",
+      "text": "It's a hearing. You weren't having one, so I'm having it.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "witness",
+      "text": "Excuse me. Are you the committee?",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "sponsor",
+      "text": "That's the chair of it, Roland. The other kind of chair. We'll do it without them.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "sponsor",
+      "text": "You don't have to stay. It isn't on the calendar. I asked, and the girl said, \"It isn't on the calendar,\" and I said, \"Honey, I know that. I can read a calendar with nothing on it.\"",
+      "replies": [
+        {
+          "text": "You can't hold a hearing without the committee.",
+          "next": "b2"
+        },
+        {
+          "text": "I've got six bills ahead of yours.",
+          "next": "b3",
+          "lie": "Yours to hear or not. Nothing's ahead of it.",
+          "records": [
+            "You told Beulah Nance there were six bills ahead of hers"
+          ]
+        },
+        {
+          "text": "Who's he?",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "guard",
+      "text": "That's what I told her.",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "sponsor",
+      "text": "And I said, \"Then what would you call it?\" And he said he'd have to go and look it up. That was at nine o'clock.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "sponsor",
+      "text": "Which six?",
+      "replies": [
+        {
+          "text": "I'd have to look.",
+          "next": "b3b"
+        },
+        {
+          "text": "I just don't want to hear it, Beulah.",
+          "next": "b3c"
+        }
+      ]
+    },
+    {
+      "id": "b3b",
+      "who": "sponsor",
+      "text": "I'll wait. I've got a pitcher.",
+      "next": "b4"
+    },
+    {
+      "id": "b3c",
+      "who": "narrator",
+      "text": "She stops with the chair half open.",
+      "next": "b3d"
+    },
+    {
+      "id": "b3d",
+      "who": "sponsor",
+      "text": "Well, thank you. That's the first thing anybody in this building's told me about it.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "The man in the front row has stood up. He's the only one who came. He's got a tie on, and one sheet of paper, and he looks at the bell as if he's supposed to wait for it.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "sponsor",
+      "text": "This is Roland Ames. He took a day off. Go on, Roland. (She hits the bell.)",
+      "next": "b6"
+    },
+    {
+      "id": "b6",
+      "who": "witness",
+      "text": "Do I say it to you, or to them, or to the door?",
+      "replies": [
+        {
+          "text": "Say it to me.",
+          "next": "c1"
+        },
+        {
+          "text": "I'm sorry. I can't do this in a hallway.",
+          "next": "x1"
+        },
+        {
+          "text": "Say it to her. I'm not here.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "sponsor",
+      "text": "Say it to the door. The door's been the most help.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "witness",
+      "text": "My name's Roland Ames. I did my time, and I paid my fine, and I've got the receipt. I've got it on me. I take my neighbor every time there's a vote. She can't drive. She goes in, and I sit in the car.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "He looks down at the paper. You can see there's more on it, and you can see him skip it.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "witness",
+      "text": "She brings me out the sticker. That's all. Thank you for letting me come.",
+      "replies": [
+        {
+          "text": "Is there more on there?",
+          "next": "c5"
+        },
+        {
+          "text": "Thank you, Mr. Ames.",
+          "next": "d1"
+        },
+        {
+          "text": "How long ago was all this?",
+          "next": "c6"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "witness",
+      "text": "It's just what I did. She said I didn't have to say. Do I have to say?",
+      "replies": [
+        {
+          "text": "No. You don't have to say.",
+          "next": "d1"
+        },
+        {
+          "text": "I'd want to know.",
+          "next": "c7"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "who": "witness",
+      "text": "It's on the receipt.",
+      "next": "c6b"
+    },
+    {
+      "id": "c6b",
+      "who": "narrator",
+      "text": "It's been folded up so long that it's coming apart at the folds. He holds it out by the edges, so you can see that it says PAID. He doesn't let go of it.",
+      "next": "d1"
+    },
+    {
+      "id": "c7",
+      "who": "sponsor",
+      "text": "No, he doesn't have to say! He's not on trial! He's in a hallway!",
+      "next": "c7b"
+    },
+    {
+      "id": "c7b",
+      "who": "narrator",
+      "text": "Roland sits back down. He folds up the paper with the writing on the inside.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "sponsor",
+      "text": "Any questions from the committee?",
+      "replies": [
+        {
+          "text": "I'll put it on the calendar. A real one, with the door open.",
+          "next": "e1",
+          "records": ["You told Beulah Nance you'd hear her bill"]
+        },
+        {
+          "text": "It isn't going to pass, Beulah. If I put it on, it loses.",
+          "next": "d2"
+        },
+        {
+          "text": "No questions. I'm not going to hear it.",
+          "next": "e2",
+          "records": ["You told Beulah Nance you wouldn't hear her bill"]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "sponsor",
+      "text": "I know how to count. I've lost before. I've lost sitting down, and I've lost standing up. I'd just like to lose in the room.",
+      "replies": [
+        {
+          "text": "Then I'll put it on.",
+          "next": "e1",
+          "records": ["You told Beulah Nance you'd hear her bill"]
+        },
+        {
+          "text": "I'm not going to put him through that.",
+          "next": "d3"
+        },
+        {
+          "text": "No.",
+          "next": "e2",
+          "records": ["You told Beulah Nance you wouldn't hear her bill"]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "witness",
+      "text": "I wouldn't mind.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "narrator",
+      "text": "He says it right to you. It doesn't leave you very many places to look.",
+      "replies": [
+        {
+          "text": "All right. I'll put it on.",
+          "next": "e1",
+          "records": ["You told Beulah Nance you'd hear her bill"]
+        },
+        {
+          "text": "I'm sorry. No.",
+          "next": "e2",
+          "records": ["You told Beulah Nance you wouldn't hear her bill"]
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "sponsor",
+      "text": "When?",
+      "replies": [
+        {
+          "text": "Give me a week.",
+          "next": "e1b"
+        },
+        {
+          "text": "When I can.",
+          "next": "e1c"
+        }
+      ]
+    },
+    {
+      "id": "e1b",
+      "who": "witness",
+      "text": "Do I have to come back? I had to trade a guy for today.",
+      "next": "e1d"
+    },
+    {
+      "id": "e1c",
+      "who": "sponsor",
+      "text": "I'll leave the chairs, then. Till you can.",
+      "end": "\"You can't leave the chairs,\" the man on the door says. She pours him a glass of water.",
+      "records": [
+        "Roland Ames spoke for the bill in the hall, and you heard him"
+      ]
+    },
+    {
+      "id": "e1d",
+      "who": "narrator",
+      "text": "You tell him he does. He wouldn't have to say anything different. But it doesn't count if it's in the hall.",
+      "end": "He nods, and he puts the paper away. \"It felt like it counted,\" he says.",
+      "records": [
+        "Roland Ames spoke for the bill in the hall, and you heard him"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She doesn't argue. She picks up the bell, and holds the little button down so that it can't ring, and she puts it in her purse. Roland starts folding up chairs, and he does all of them, even yours.",
+      "end": "\"I told the lady she'd have somebody to go in with, next time,\" he says to Beulah. He isn't saying it to you. \"I'll just tell her it got put off.\"",
+      "records": [
+        "Roland Ames spoke for the bill in the hall, and you heard him",
+        "Beulah Nance is angry with you for not hearing her bill"
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "witness",
+      "text": "Oh. Okay. Where do you do it?",
+      "next": "x1b"
+    },
+    {
+      "id": "x1b",
+      "who": "sponsor",
+      "text": "They don't, Roland. That's what I've been trying to tell you.",
+      "end": "You go on in. It's a big room, with nobody in it, and nice chairs. You can hear him through the door. He's reading it to her.",
+      "records": [
+        "You wouldn't listen to Roland Ames",
+        "Beulah Nance is angry with you for not hearing her bill"
+      ]
+    }
+  ]
+}

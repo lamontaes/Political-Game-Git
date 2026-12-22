@@ -1,0 +1,386 @@
+{
+  "id": "election-night-the-meatballs",
+  "title": "Are you using those meatballs?",
+  "stage": "election-night",
+  "tone": "comic",
+  "pattern": "B36 The night you lose, with nobody in the room",
+  "place": "A banquet hall, in the room you rented for a hundred and fifty people",
+  "people": [
+    {
+      "id": "gloria",
+      "role": "a volunteer who made phone calls for you all summer",
+      "example": "Gloria Sandoval",
+      "age": 71,
+      "knows_you": "Three nights a week, on the next phone",
+      "wants": "For it to be a party",
+      "knows": "There's no trouble with the parking",
+      "has_wrong": "Thinks people are on their way"
+    },
+    {
+      "id": "dj",
+      "role": "the DJ, who gets paid until midnight",
+      "example": "Trey Hollins",
+      "age": 19,
+      "knows_you": "You hired him over the phone",
+      "wants": "To play something",
+      "knows": "You only gave him one list, and it's all songs about winning",
+      "has_wrong": "",
+      "label": "The DJ"
+    },
+    {
+      "id": "barb",
+      "role": "a woman retiring from the phone company, with her party across the hall",
+      "example": "Barb Novotny",
+      "age": 63,
+      "knows_you": "Not at all",
+      "wants": "Your meatballs",
+      "knows": "There are eighty people over there and forty chicken wings",
+      "has_wrong": "",
+      "label": "The woman in the paper crown"
+    }
+  ],
+  "needs": [
+    "It's election night, and you lost by a lot",
+    "You've already called the winner to concede",
+    "You had a campaign with at least one volunteer"
+  ],
+  "fills": [
+    "The office you ran for comes from the race; in the lines it's the town council",
+    "The volunteer is one who really worked for you",
+    "The DJ, Barb and the phone company are nobody on record",
+    "He and she follow each person's own record"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B36, The night you lose the first round, and who comes to the room.",
+    "Santa Barbara Corpus of Spoken American English, SBC002, people talking over each other at a party, for how fast strangers get let in on things."
+  ],
+  "start": "m1",
+  "nodes": [
+    {
+      "id": "m1",
+      "who": "narrator",
+      "text": "You lost the election by a lot. You've already called the winner. You rented a room at the banquet hall for a hundred and fifty people, and there are three of you in it, counting the DJ.",
+      "next": "m2"
+    },
+    {
+      "id": "m2",
+      "who": "narrator",
+      "text": "Gloria Sandoval made phone calls for you all summer. She's sitting at a table by the door, with a hundred and fifty name tags lined up in front of her.",
+      "next": "m3"
+    },
+    {
+      "id": "m3",
+      "who": "gloria",
+      "text": "I think people are having trouble parking.",
+      "next": "m4"
+    },
+    {
+      "id": "m4",
+      "who": "narrator",
+      "text": "A whole crowd of people cheers. It's the room across the hall.",
+      "next": "m5"
+    },
+    {
+      "id": "m5",
+      "who": "dj",
+      "text": "Do you want me to play something? You only gave me the one list, and it's all songs about winning.",
+      "replies": [
+        {
+          "text": "Isn't there anything slow?",
+          "next": "m6"
+        },
+        {
+          "text": "Go ahead. I paid for it.",
+          "next": "m7"
+        },
+        {
+          "text": "Let's leave it off.",
+          "next": "m8"
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "who": "dj",
+      "text": "There's one where he wins, but it's slow.",
+      "next": "m9"
+    },
+    {
+      "id": "m7",
+      "who": "dj",
+      "text": "Okay. It says I'm supposed to start with, \"Who's ready to win?\"",
+      "next": "m7b"
+    },
+    {
+      "id": "m7b",
+      "who": "narrator",
+      "text": "Gloria puts her hand up.",
+      "next": "m9"
+    },
+    {
+      "id": "m8",
+      "who": "dj",
+      "text": "I still get paid, though, right?",
+      "next": "m9"
+    },
+    {
+      "id": "m9",
+      "who": "narrator",
+      "text": "A woman in a paper crown comes in from the hall. She walks all the way around the food table with her hands behind her back.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "barb",
+      "text": "Are you using those meatballs?",
+      "replies": [
+        {
+          "text": "Who are you?",
+          "next": "b3"
+        },
+        {
+          "text": "They're for the people who worked on my campaign.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "barb",
+      "text": "Are they coming?",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "gloria",
+      "text": "They're parking.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "barb",
+      "text": "I'm Barb! I'm retiring! Thirty-one years at the phone company, and I've got eighty people over there, and they gave me forty chicken wings. What would you take for the meatballs?",
+      "replies": [
+        {
+          "text": "You can have them.",
+          "next": "g1"
+        },
+        {
+          "text": "I'll trade you. I've got a speech to give and nobody to give it to. Send them all over here.",
+          "next": "t1"
+        },
+        {
+          "text": "I'm keeping them. I paid for a hundred and fifty people.",
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "barb",
+      "text": "What's the speech about?",
+      "replies": [
+        {
+          "text": "It's about losing.",
+          "next": "t2"
+        },
+        {
+          "text": "It's about five minutes.",
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "who": "barb",
+      "text": "They work for the phone company. They'll love it.",
+      "next": "t4"
+    },
+    {
+      "id": "t3",
+      "who": "barb",
+      "text": "They'll stand there for five minutes for a meatball.",
+      "next": "t4"
+    },
+    {
+      "id": "t4",
+      "who": "narrator",
+      "text": "She goes out in the hall and yells, \"Meatballs!\" They all come in at once. A man you've never seen before shakes your hand and tells you he's going to miss you.",
+      "next": "t5"
+    },
+    {
+      "id": "t5",
+      "who": "dj",
+      "text": "All right! Everybody put your hands together for the winner!",
+      "next": "t6"
+    },
+    {
+      "id": "t6",
+      "who": "narrator",
+      "text": "They do. Then they all look at you, with their plates.",
+      "replies": [
+        {
+          "text": "Thank you all for coming. I lost.",
+          "next": "t7"
+        },
+        {
+          "text": "Thirty-one years, and they gave Barb forty chicken wings.",
+          "next": "t9"
+        }
+      ]
+    },
+    {
+      "id": "t7",
+      "who": "narrator",
+      "text": "They cheer.",
+      "replies": [
+        {
+          "text": "No, I lost. I lost by a lot.",
+          "next": "t8"
+        },
+        {
+          "text": "Thank you. That's very nice of you.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "t8",
+      "who": "narrator",
+      "text": "They cheer even louder. Somebody in the back yells, \"Me, too!\"",
+      "next": "e1"
+    },
+    {
+      "id": "t9",
+      "who": "narrator",
+      "text": "They go crazy. They stamp on the floor. It goes on for so long that Barb has to sit down.",
+      "next": "e2"
+    },
+    {
+      "id": "g1",
+      "who": "barb",
+      "text": "You are an angel! Well, come on. You can't sit in here.",
+      "replies": [
+        {
+          "text": "Somebody might still come.",
+          "next": "e3"
+        },
+        {
+          "text": "(Go with her.)",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "It's packed over there. Somebody puts a paper crown on you, and somebody else hands you a plate of your own meatballs.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "barb",
+      "text": "This is the one with the meatballs! What was it you were doing over there, hon?",
+      "replies": [
+        {
+          "text": "I ran for the town council, and I lost.",
+          "next": "e4"
+        },
+        {
+          "text": "I'm from Billing.",
+          "next": "e5",
+          "lie": "You don't work for the phone company.",
+          "records": [
+            "You told a room full of people from the phone company that you're from Billing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "barb",
+      "text": "All of them?",
+      "replies": [
+        {
+          "text": "All of them.",
+          "next": "e6"
+        },
+        {
+          "text": "You can have one pan.",
+          "next": "n2"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "who": "barb",
+      "text": "One pan. For eighty people. Okay. I'll cut them up.",
+      "next": "e7"
+    },
+    {
+      "id": "e1",
+      "who": "gloria",
+      "text": "That was a wonderful speech.",
+      "end": "By the time they go home, she's put name tags on sixty-two of them, and she's got their phone numbers.",
+      "records": [
+        "You gave your speech to Barb Novotny's retirement party",
+        "Gloria Sandoval has the phone numbers of sixty-two people who work for the phone company"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "barb",
+      "text": "You know what you ought to do? You ought to run for something!",
+      "end": "\"That's what I said!\" Gloria tells her.",
+      "records": [
+        "You gave your speech to Barb Novotny's retirement party, and it was all about Barb"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "gloria",
+      "text": "That's right. Somebody has to be here.",
+      "end": "The DJ plays the whole list. It takes until midnight.",
+      "records": [
+        "You gave Barb Novotny your food on election night",
+        "You stayed in the room you rented until midnight, and nobody came"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "barb",
+      "text": "Oh, no! That was you? I voted for the other one!",
+      "end": "She feels so bad about it that she gives you the corner piece.",
+      "records": [
+        "You gave Barb Novotny your food on election night",
+        "Barb Novotny told you she voted against you"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "barb",
+      "text": "Everybody! This one's from Billing!",
+      "end": "The whole room boos you. It's a lot more people than you've had all night.",
+      "records": ["You gave Barb Novotny your food on election night"]
+    },
+    {
+      "id": "e6",
+      "who": "barb",
+      "text": "Well, all right. Happy whatever this is.",
+      "end": "There are nine pans. Gloria takes one home, and the DJ takes one, and that leaves you with seven.",
+      "records": [
+        "You wouldn't give Barb Novotny any of your food on election night",
+        "You have seven pans of meatballs"
+      ]
+    },
+    {
+      "id": "e7",
+      "who": "gloria",
+      "text": "That was nice of you.",
+      "end": "Ten minutes later, Barb's back. She wants to know if you're using the forks.",
+      "records": [
+        "You gave Barb Novotny one pan of meatballs for eighty people"
+      ]
+    }
+  ]
+}
