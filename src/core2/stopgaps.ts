@@ -31,6 +31,29 @@ export function recordStopgapsIn(hits: Set<string>): void {
   running = hits;
 }
 
+// Every marker that ran and how many times, whatever its row says: a row
+// marked resolved whose marker still runs is a guess nobody sees otherwise.
+// Kept only while dev mode or a test watches; ordinary play keeps nothing.
+let ran: Map<string, number> | undefined;
+
+/** Starts a fresh watch of the markers that run, or stops watching. */
+export function watchStopgaps(on: boolean): void {
+  ran = on ? new Map() : undefined;
+}
+
+/** The markers that ran since the watch began, most often first, by whether their row is still open. */
+export function stopgapsRan(): Readonly<
+  Record<StopgapEntry["status"], readonly (StopgapEntry & { times: number })[]>
+> {
+  const rows = [...(ran ?? [])]
+    .map(([id, times]) => ({ ...byId.get(id)!, times }))
+    .sort((a, b) => b.times - a.times || a.id.localeCompare(b.id));
+  return {
+    open: rows.filter((row) => row.status === "open"),
+    resolved: rows.filter((row) => row.status === "resolved"),
+  };
+}
+
 /** Explicit marker. Developer diagnostics collect hits in their own world. */
 export function stopgap(
   id: string,
@@ -38,6 +61,7 @@ export function stopgap(
 ): StopgapEntry {
   const row = byId.get(id);
   if (!row) throw new Error(`Unregistered stopgap: ${id}`);
+  if (ran) ran.set(id, (ran.get(id) ?? 0) + 1);
   if (row.status === "open") (context?.stopgapHits ?? running)?.add(id);
   return row;
 }

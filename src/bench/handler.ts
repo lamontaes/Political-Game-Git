@@ -39,6 +39,7 @@ import {
   OPENING_WARMUP_DAYS,
 } from "./world";
 import { gameStartDate } from "../core2/game-start";
+import { watchStopgaps } from "../core2/stopgaps";
 import { personCard } from "./card";
 import { openingArrivalMinute, openingFrames } from "./opening";
 import { loadingStory } from "./loading";
@@ -704,6 +705,7 @@ async function answerRequest(
     }
     if (method === "POST" && url.pathname === "/api/devmode") {
       devPermission = url.searchParams.get("on") === "1";
+      watchStopgaps(devPermission);
       send(200, { on: devPermission });
       return reply;
     }
