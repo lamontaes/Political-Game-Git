@@ -34,7 +34,6 @@ import {
   OFFICE_DAY_MODULE_ID,
   officeHost,
   pendingBillsOf,
-  petitionerOf,
   stateDaysAhead,
   stateOfficeOf,
   type Duty,
@@ -44,6 +43,7 @@ import {
   type StateDayEntry,
 } from "../core2/modules/office-day";
 import { officeById } from "../core2/modules/offices";
+import { custodyPersonOf } from "../core2/modules/justice";
 import { lawChain } from "../core2/modules/laws";
 import { ribbonsToCut } from "../core2/budgets-treasury";
 import { outletTelling } from "../core2/modules/press";
@@ -266,7 +266,7 @@ export function stateDutyLine(
       });
     }
     case "clemency": {
-      const petitioner = petitionerOf(api, entry.subject);
+      const petitioner = custodyPersonOf(api, entry.subject);
       return say(entry.kind, {
         name: petitioner && personName(core, petitioner),
       });

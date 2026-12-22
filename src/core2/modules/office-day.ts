@@ -2304,7 +2304,6 @@ export {
   doEntry,
   legislativeLeaders,
   ownPriorities,
-  petitionerOf,
   seatCoveringTown,
   seatPlayerInStateOffice,
   stateDaysAhead,
@@ -2314,7 +2313,9 @@ export {
 } from "../office-day-state";
 export { budgetProposalDue } from "../office-day-acts";
 export {
+  addressSeason,
   budgetSeason,
+  dutiesAhead,
   dutyPlan,
   firstOpenDay,
   interviewOutlet,
@@ -2323,6 +2324,7 @@ export {
   type Duty,
   type DutyKind,
   type NoDay,
+  type PutOffRow,
 } from "../office-day-duties";
 export { jointAddress } from "../office-day-federal-calendar";
 export type { FederalDuty } from "../office-day-federal-parts";

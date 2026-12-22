@@ -7,20 +7,18 @@
 import { capitalized, dateWords } from "../english/plain-words.mjs";
 import { appointmentsIn } from "../core2/modules/executive";
 import { interviewsFor, outletsHere } from "../core2/modules/press";
+import { custodyPersonOf } from "../core2/modules/justice";
 import { lawChain } from "../core2/modules/laws";
 import { townHallById } from "../core2/modules/bodies-reads";
 import {
-  officeActsOf,
-  officeHost,
-  petitionerOf,
-  budgetSeason,
-  type OfficeActRow,
-} from "../core2/modules/office-day";
-import {
   addressSeason,
   dutiesAhead,
+  officeActsOf,
+  officeHost,
+  budgetSeason,
+  type OfficeActRow,
   type PutOffRow,
-} from "../core2/office-day-duties";
+} from "../core2/modules/office-day";
 import { coreAPI } from "../core2/state";
 import type { CoreAPI, CoreState } from "../core2/types";
 import controls from "./data/controls.json" with { type: "json" };
@@ -85,7 +83,7 @@ function actLine(core: CoreState, act: OfficeActRow): string | null {
           ? say("appointment:no")
           : namedLine(core, lawChain(api).stateKey, act.recordId);
     case "clemency": {
-      const petitioner = petitionerOf(
+      const petitioner = custodyPersonOf(
         api,
         act.recordId.slice(`${act.personId}:${act.date}:${act.kind}:`.length),
       );

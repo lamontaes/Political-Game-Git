@@ -11,6 +11,7 @@ import {
 import { resultsOf } from "../../../src/core2/office-day-state";
 import { dutiesAhead } from "../../../src/core2/office-day-duties";
 import { workSpansOnDateV1 } from "../../../src/core2/work-spans-v1";
+import { availableActs } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import { ordersDecide, ordersView } from "../../../src/bench/office";
 import { officeTold } from "../../../src/bench/office-told";
@@ -203,6 +204,10 @@ describe("a duty that needs the player", () => {
           Object.fromEntries(STATE.map((kind) => [kind, true])),
         );
         playDays(play, 10, () => {
+          // What waits on the player is not among what the character could take up.
+          const own = availableActs(core, personId).map((act) => act.targetId);
+          for (const { entryId, title } of ordersView(core))
+            expect(own, `${where}: ${title}`).not.toContain(entryId);
           for (const { entryId, answers } of ordersView(core))
             ordersDecide(
               core,
