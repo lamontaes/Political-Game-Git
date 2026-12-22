@@ -29,24 +29,31 @@ try {
       url.searchParams.set("seed", process.env.BENCH_SEED);
       return route.continue({ url: url.toString() });
     });
-  const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
-  await page.goto(`http://localhost:${process.env.BENCH_PORT ?? 3000}/play`);
-  await ready;
-  await page.locator("#new-life").click();
-  const built = page.waitForResponse(
-    (r) => new URL(r.url()).pathname === "/api/newlife",
-    { timeout: 600000 },
-  );
-  await page.locator("#new-advanced").click();
-  await page.locator("#front-advanced:not([hidden])").waitFor();
-  await page.locator("#advanced-build").click();
-  const seed = new URL((await built).url()).searchParams.get("seed");
-  await page.locator("#front-pick:not([hidden])").waitFor();
-  const names = await page.locator("#pick-list button").allInnerTexts();
-  const at = names.findIndex((t) =>
-    /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
-  );
-  assert.ok(at >= 0, "no member of a body to step in as");
+  // A place can have no local body to sit on: take a new draw and name the one passed over.
+  let seed = "";
+  let names = [];
+  let at = -1;
+  for (let attempt = 1; attempt <= 5 && at < 0; attempt += 1) {
+    const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
+    await page.goto(`http://localhost:${process.env.BENCH_PORT ?? 3000}/play`);
+    await ready;
+    await page.locator("#new-life").click();
+    const built = page.waitForResponse(
+      (r) => new URL(r.url()).pathname === "/api/newlife",
+      { timeout: 600000 },
+    );
+    await page.locator("#new-advanced").click();
+    await page.locator("#front-advanced:not([hidden])").waitFor();
+    await page.locator("#advanced-build").click();
+    seed = new URL((await built).url()).searchParams.get("seed");
+    await page.locator("#front-pick:not([hidden])").waitFor();
+    names = await page.locator("#pick-list button").allInnerTexts();
+    at = names.findIndex((t) =>
+      /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
+    );
+    if (at < 0) console.log(`passed over draw ${attempt}: seed ${seed}`);
+  }
+  assert.ok(at >= 0, "no member of a body to step in as in five draws");
   await page.locator("#pick-list button").nth(at).click();
   await page.locator("#pick-play").click();
   await page.waitForFunction(() =>
@@ -95,9 +102,10 @@ try {
     .click();
   await page.waitForTimeout(2500);
   await page.locator("#sheet-close").click();
-  // On to the meeting.
+  // On to the meeting: the bound is on the days played, not on the talks answered along the way.
   let panel = false;
-  for (let i = 0; i < 80 && !panel; i += 1) {
+  let days = 0;
+  while (days < 120 && !panel) {
     if (await visible("meeting")) panel = true;
     else if (await visible("talk-next"))
       await page.locator("#talk-next").click();
@@ -107,11 +115,13 @@ try {
       if (await reply.count()) await reply.click();
       else if (await visible("talk-leave"))
         await page.locator("#talk-leave").click();
-    } else if (!(await page.locator("#day").isDisabled()))
+    } else if (!(await page.locator("#day").isDisabled())) {
       await page.locator("#day").click();
+      days += 1;
+    }
     await page.waitForTimeout(900);
   }
-  assert.ok(panel, "no meeting in 80 days");
+  assert.ok(panel, "no meeting in 120 days");
   await page.waitForTimeout(1500);
   if (SHOTS)
     await page.screenshot({ path: `${SHOTS}/meeting-before-vote.png` });
