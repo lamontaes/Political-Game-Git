@@ -27,18 +27,23 @@ function openTown(seed: string, key: string, countScale?: number) {
 /**
  * What the town's counted records hold: the people still counted, and the
  * people of the households filled in since the opening (a record the player's
- * world named: an official, a candidate, a key person).
+ * world named: an official, a candidate, a key person). `drawn` are the people
+ * drawn into a building since, for those its last counted room stood for: they
+ * never opened at the scale.
  */
 function townRecords(core: ReturnType<typeof openTown>, town: string) {
   const store = residentsRuntime(core)!.store;
   let counted = 0,
-    filledIn = 0;
+    filledIn = 0,
+    drawn = 0;
   for (const h of store.households) {
     if (h.placeId !== town) continue;
-    if (h.gone) filledIn += h.members.length;
+    if (h.source.estimatedFrom?.startsWith("Like the counted room "))
+      drawn += h.members.length;
+    else if (h.gone) filledIn += h.members.length;
     else counted += store.countedCount(h);
   }
-  return { store, counted, filledIn };
+  return { store, counted, filledIn, drawn };
 }
 
 /**
@@ -77,6 +82,15 @@ function sameTownAtTwoSizes(seed: string) {
       continue;
     }
     nobodyMissing(scaled, where);
+    // Only the bigger town's buildings have anyone left behind to draw for.
+    const { drawn } = townRecords(
+      scaled,
+      lawChain(coreAPI(scaled)).townPlaceId,
+    );
+    if (drawn) {
+      passedOver.push(`${where}: ${drawn} people drawn into a building`);
+      continue;
+    }
     const onlyIn = (a: typeof base, b: typeof base) =>
       [...a.people.keys()].filter((id) => !b.people.has(id));
     const differ = [...onlyIn(scaled, base), ...onlyIn(base, scaled)];

@@ -21,6 +21,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
+import { electorateSample } from "../../../src/core2/modules/voting";
 import { lawChain } from "../../../src/core2/modules/laws";
 import {
   countedPartDeath,
@@ -247,8 +248,20 @@ it("meeting every resident of a town's group homes leaves the rest counted in th
       [...store.liveHouseholds()]
         .filter((h) => h.placeId === placeId && h.quarters === quarters)
         .reduce((n, h) => n + store.weightedCount(h), 0);
+    // Who stands for the rest of the district, and for how many, is as it was
+    // before anyone was met: a drawn resident is nobody more. Asking at
+    // another cost of voting first makes the reading a fresh one.
+    const api = coreAPI(core);
+    const standing = () => {
+      electorateSample(api, core.date, 1);
+      return new Map(
+        electorateSample(api, core.date, 0).map((v) => [v.id, v.weight]),
+      );
+    };
+    const sample = standing();
     const opened = store.householdOf.size;
     let deaths = 0;
+    const bereaved = new Set<string>();
     // Down to the last of each kind, whose neighbors of its kind are all met.
     for (const h of residents) {
       // One of two roommates dies in part of a building's last record: the
@@ -259,6 +272,7 @@ it("meeting every resident of a town's group homes leaves the rest counted in th
       if (alone && store.countedCount(h) === 2) {
         const all = store.weightedPeople(placeId);
         const there = living(h.quarters!);
+        for (const id of store.memberIdsOf(h)) bereaved.add(id);
         countedPartDeath(core, store.memberIdsOf(h)[0]!, 1);
         expect(
           all - store.weightedPeople(placeId),
@@ -289,6 +303,19 @@ it("meeting every resident of a town's group homes leaves the rest counted in th
         expect(drawn.group, `${where}: ${drawn.id}'s money`).toBe(group);
     }
     const drawn = store.householdOf.size - opened;
+    const now = standing();
+    for (const id of bereaved) {
+      now.delete(id);
+      sample.delete(id);
+    }
+    expect(new Set(now.keys()), `${where}: who stands in`).toEqual(
+      new Set(sample.keys()),
+    );
+    for (const [id, weight] of now)
+      expect(weight, `${where}: ${id} stands for`).toBeCloseTo(
+        sample.get(id)!,
+        6,
+      );
     expect(drawn, `${where}: buildings left with no record`).toBe(
       new Set(residents.map((h) => h.quarters)).size,
     );
