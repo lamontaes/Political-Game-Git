@@ -20,6 +20,7 @@ import type { Fact } from "../english/scene-words";
 import { billName, lawName, lawTopic } from "./law-names";
 import { organizationName } from "./words";
 import { titleInSentence } from "./filing-visit";
+import { partySaid } from "./meeting-facts";
 
 interface OfficeRow {
   readonly title: string;
@@ -168,7 +169,8 @@ export function causeRecordFacts(
     const outlet = orgSaid(core, facts.outletId);
     if (outlet) put("outlet", outlet.text, [outlet.id]);
     if (typeof facts.title === "string") put("title", jobSaid(facts.title), []);
-    if (typeof facts.party === "string") put("party", facts.party, []);
+    if (typeof facts.party === "string")
+      put("party", partySaid(facts.party), []);
     if (typeof facts.offense === "string") put("offense", facts.offense, []);
     // A prison term, as people say it: "two years".
     const months = Number(facts.custodyMonths);
