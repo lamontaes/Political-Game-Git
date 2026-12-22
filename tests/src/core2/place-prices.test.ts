@@ -17,7 +17,7 @@ import {
   dollarsOfPriceUnits,
   worldOpeningScale,
 } from "../../../src/core2/world-opening-scale";
-import { parameter } from "../../../src/core2/parameters";
+import { worldMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
 import { coreAPI } from "../../../src/core2/state";
 import { collapseToTwoLevels } from "../../../src/core2/residents";
 import type { CoreInput, Source } from "../../../src/core2/types";
@@ -317,25 +317,33 @@ describe("what households use comes from the world's own pay and prices", () => 
   });
 });
 
-describe("a price in points of the price index costs hours of the world's own pay", () => {
-  it("a unit costs its points times the survey month's hours of pay per point, in any world", () => {
-    // The world's own price index runs from 100 in 1925, so a point of the
-    // published index is not a point of the world's: a unit's price is the
-    // hours of work it cost when it was measured, at this world's own pay.
-    const perPoint = parameter("payHoursPerPricePoint");
+describe("an hour of pay buys on a world's first day what it bought when prices were measured", () => {
+  it("a fare and a month of broadband cost the hours of work they did in the survey month", () => {
+    // July 2024: a price index of 313.569 over average hourly earnings of $35.07.
+    const surveyHoursPerPoint = 313.569 / 35.07;
     for (const seed of ["goods-use-a", "goods-use-b"]) {
       const pay = worldOpeningScale(seed, start).hourlyEarnings;
       const w = worldGoods(seed, start).goods;
       const g = goods.goods;
       const hours = (minor: number) => minor / 100 / pay;
       expect(hours(w["transit-fare"].farePerTripMinor), seed).toBeCloseTo(
-        g["transit-fare"].farePerTripPriceUnits * perPoint,
+        g["transit-fare"].farePerTripPriceUnits * surveyHoursPerPoint,
         2,
       );
       expect(hours(w.broadband.monthlyPriceMinor), seed).toBeCloseTo(
-        g.broadband.monthlyPricePriceUnits * perPoint,
+        g.broadband.monthlyPricePriceUnits * surveyHoursPerPoint,
         2,
       );
+    }
+  });
+
+  it("a family of four's everyday month is less than one worker's average pay", () => {
+    for (const seed of ["goods-use-a", "goods-use-b"]) {
+      const scale = worldOpeningScale(seed, start);
+      expect(
+        worldMonthlyHouseholdLivingCosts(seed, start, 4).monthlyMinor / 100,
+        seed,
+      ).toBeLessThan((scale.hourlyEarnings * scale.hoursPerYear) / 12);
     }
   });
 });
