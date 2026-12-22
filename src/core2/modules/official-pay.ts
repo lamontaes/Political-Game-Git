@@ -45,7 +45,7 @@ import type { CoreAPI, CoreModule, CoreState, Source } from "../types";
 import { giveLivingCost, spendLivingCost } from "../official-living";
 import payFacts from "../../../data/source/official-office-pay/facts.json" with { type: "json" };
 import { OFFICES_MODULE_ID, officeById, termById } from "../offices-reads";
-import { cabinetTitle, congressTitle } from "../offices-state";
+import { cabinetSeatTitle, congressTitle } from "../offices-state";
 import { outsideGovernment } from "../outside-governments";
 import { placeStateKey } from "../place-map";
 import { keepsWhy } from "../why-kept";
@@ -331,7 +331,7 @@ function officeTitleOf(api: CoreAPI, row: OfficialRow): string {
             isFederal(row) ? "US" : row.stateKey,
           ]) as unknown as { kind: string; title: string }[]
       ).find((held) => held.kind === row.officeKind);
-  const title = office?.title ?? cabinetTitle(row.seatId);
+  const title = office?.title ?? cabinetSeatTitle(row.seatId);
   if (title) return title;
   if (row.bodyKind === "us-senate" || row.bodyKind === "us-house")
     return congressTitle(row.stateKey, row.bodyKind);

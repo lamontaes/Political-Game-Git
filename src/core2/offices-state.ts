@@ -457,7 +457,7 @@ export const congressTitle = (
     : (REPRESENTATION[stateKey]?.houseMember ?? "U.S. Representative");
 
 /** The title of the President's cabinet post a seat is ("seat:cabinet:US:state:0": "Secretary of State"), by the law that lists them. */
-export const cabinetTitle = (seatId: string): string | undefined => {
+export const cabinetSeatTitle = (seatId: string): string | undefined => {
   const key = /^seat:cabinet:US:([^:]+):/.exec(seatId)?.[1];
   return succession.line.find(
     (row) => row.kind === "cabinet" && row.key === key,

@@ -15,7 +15,7 @@ import {
   officeById,
   servingTermsOf,
 } from "./modules/offices";
-import { cabinetTitle } from "./offices-state";
+import { cabinetSeatTitle } from "./offices-state";
 import { coreAPI } from "./state";
 import type { CoreState } from "./types";
 
@@ -58,7 +58,7 @@ export interface PersonWork {
  * words reader, Nov 14). A title that does not begin with "City", or one at an
  * employer whose name carries no kind, is as stored.
  */
-function jobTitleByKind(
+export function jobTitleByKind(
   title: string,
   employer: string | null | undefined,
 ): string {
@@ -110,7 +110,7 @@ export function jobPositionSaid(
   );
   const alone = seat
     ? seat.seats === 1
-    : cabinetTitle(job.id.replace(/^job:office:/, "")) !== undefined;
+    : cabinetSeatTitle(job.id.replace(/^job:office:/, "")) !== undefined;
   return alone ? `the ${said}` : said;
 }
 
