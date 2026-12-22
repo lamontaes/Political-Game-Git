@@ -372,15 +372,19 @@ describe("a door yes is near-binding", () => {
       const countedPledges = allPledges(theirs.personId).filter(
         (p) => p.causeId === null,
       );
-      // One word a seat: in a race for one, no resident holds a yes to both,
-      // and each yes to the rival went to one they would vote for.
-      const toMine = new Set(allPledges(mine.personId).map((p) => p.voterId));
+      // One word a seat: no resident holds more yeses in the race than it
+      // fills seats, and each yes to the rival went to one they would vote for.
+      const raceIds = raceContestIds(api, contest.id);
+      for (const p of [
+        ...allPledges(theirs.personId),
+        ...allPledges(mine.personId),
+      ])
+        expect(
+          pledgesOf(api, p.voterId).filter((w) => raceIds.includes(w.contestId))
+            .length,
+          `${place}: ${p.voterId}'s yeses in a race for ${raceIds.length}`,
+        ).toBeLessThanOrEqual(raceIds.length);
       for (const p of allPledges(theirs.personId)) {
-        if (raceContestIds(api, contest.id).length === 1)
-          expect(
-            toMine.has(p.voterId),
-            `${place}: ${p.voterId} pledged twice`,
-          ).toBe(false);
         expect(doorChoicesOf(api, p.voterId, contest.id)).toContain(
           theirs.personId,
         );

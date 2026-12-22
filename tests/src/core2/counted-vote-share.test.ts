@@ -137,6 +137,7 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
       10,
       () => appeal,
       countedShareRule(field),
+      1,
     );
     expect(division.votes.leader).toBeCloseTo(10 * exact, 9);
     expect(division.votes.other).toBeCloseTo(10 * (1 - exact), 9);
@@ -177,13 +178,14 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
       10,
       () => appeal,
       shares,
+      1,
     );
     expect(division.pledged).toEqual(["other"]);
     expect(division.wholePledged).toBe(false);
     expect(division.votes.other).toBeCloseTo(1 + 9 * (1 - exact), 9);
     expect(division.votes.leader).toBeCloseTo(9 * exact, 9);
     // A record that is the one household: its whole vote on its word.
-    const one = countedDivision(pledged, pledges, 1, () => appeal, shares);
+    const one = countedDivision(pledged, pledges, 1, () => appeal, shares, 1);
     expect(one.wholePledged).toBe(true);
     expect(one.votes).toEqual({ other: 1 });
     // A word wholly undone (nothing of it holds) binds no one: that
@@ -197,6 +199,7 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
         weight,
         () => appeal,
         shares,
+        1,
       );
       expect(free.pledged).toEqual([]);
       expect(free.wholePledged).toBe(false);
@@ -250,7 +253,14 @@ describe("a counted record splits its unpledged votes by a share of the appeal g
     expect(split.leader!).toBeLessThan(1);
     expect(split.leader! + split.other!).toBeCloseTo(1, 12);
     expect(rule({ a: { total: 0.2 }, b: { total: 0.2 } })).toEqual({});
-    const division = countedDivision(party, undefined, 10, () => party, rule);
+    const division = countedDivision(
+      party,
+      undefined,
+      10,
+      () => party,
+      rule,
+      1,
+    );
     expect(division.votes).toEqual({ leader: 10 });
     // The place tally gives each sample voter's people whole to the first.
     const counted = countPlaces(

@@ -130,14 +130,14 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
         ).toBeGreaterThanOrEqual(row.raceRunners - 1e-9);
       }
     }
-    // Each yes, in whichever seat's contest it was given, reached the count
-    // (the seats after the first used to have theirs dropped), and a counted
-    // resident who gave one casts a vote for each seat, not that one alone.
     const kept = api
       .moduleState(VOTING_MODULE_ID)
       .table("countedBallots")
       .get(`counted:${race[0]!.id}`) as unknown as {
-      readonly field: readonly { readonly id: string }[];
+      readonly field: readonly {
+        readonly id: string;
+        readonly scandal?: number;
+      }[];
       readonly voterIds: readonly string[];
       readonly weight: readonly number[];
       readonly pledges: readonly (Readonly<Record<string, number>> | null)[];
@@ -145,6 +145,35 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
     };
     const at = new Map(kept.voterIds.map((id, i) => [id, i]));
     const ballots = countedBallotsOf(api, race[0]!.id);
+    // No resident holds more yeses in the race than they have votes.
+    const heldBy = new Map<string, number>();
+    for (const yes of yeses)
+      heldBy.set(yes.voterId, (heldBy.get(yes.voterId) ?? 0) + 1);
+    for (const [id, held] of heldBy)
+      expect(
+        held,
+        `${where}: ${id} holds ${held} yeses in a race for ${race.length} seats`,
+      ).toBeLessThanOrEqual(race.length);
+    // A counted resident whose yes holds in full (only a scandal about the
+    // candidate can undo a counted resident's) votes for the candidate they
+    // said yes to, whichever of the seats that candidate filed for.
+    let inFull = 0;
+    const several = new Map<string, number>();
+    for (const yes of yeses) {
+      const i = at.get(yes.voterId);
+      const j = kept.field.findIndex((f) => f.id === yes.candidateId);
+      if (i === undefined || j < 0 || kept.field[j]!.scandal) continue;
+      expect(
+        kept.split[i]![j],
+        `${where}: ${yes.voterId} said yes to ${yes.candidateId} for ${yes.contestId}, and their household's vote did not go to them`,
+      ).toBeGreaterThanOrEqual(Math.min(1, kept.weight[i]!) - 1e-9);
+      inFull += 1;
+      several.set(yes.voterId, (several.get(yes.voterId) ?? 0) + 1);
+    }
+    const twoOrMore = [...several.values()].filter((n) => n > 1).length;
+    // Each yes, in whichever seat's contest it was given, reached the count
+    // (the seats after the first used to have theirs dropped), and a counted
+    // resident who gave one casts a vote for each seat, not that one alone.
     let otherSeats = 0;
     let whole = 0;
     for (const yes of yeses) {
@@ -165,9 +194,9 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
       if (choices.length === race.length) whole += 1;
       if (yes.contestId !== race[0]!.id) otherSeats += 1;
     }
-    if (!whole || !otherSeats) {
+    if (!whole || !otherSeats || !twoOrMore) {
       tried.push(
-        `${where}: ${yeses.length} yeses on the eve, ${whole} from counted residents who marked every seat, ${otherSeats} for a seat after the first`,
+        `${where}: ${yeses.length} yeses on the eve, ${whole} from counted residents who marked every seat, ${otherSeats} for a seat after the first, ${twoOrMore} residents with two or more`,
       );
       continue;
     }
@@ -195,7 +224,7 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
         `${where}: ${id} seated from place ${ranked.indexOf(id) + 1}`,
       ).toBeLessThan(race.length);
     process.stdout.write(
-      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; counted yeses ${whole} on full ballots, ${otherSeats} for a seat after the first; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
+      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; counted yeses ${whole} on full ballots, ${otherSeats} for a seat after the first; ${inFull} yeses held in full, each with its vote, ${twoOrMore} residents with two or more; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
     );
     return;
   }

@@ -1394,7 +1394,8 @@ export function countedDivision(
   shares: (
     appeal: Readonly<Record<string, { readonly total: number }>>,
   ) => Readonly<Record<string, number>>,
-  seats = 1,
+  /** How many seats the race fills: a ballot has one vote for each. */
+  seats: number,
 ): CountedDivision {
   const held =
     pledges && Object.values(pledges).some((still) => still > 0)
@@ -2836,6 +2837,8 @@ function countPrimary(
         voter.weight,
         () => countedAppeal(leanOf.get(voter.id) ?? 0, entries, where),
         shares,
+        // A primary that picks nominees for several seats still counts one vote a voter.
+        1,
       );
       for (const [backed, weight] of Object.entries(division.votes))
         votes[backed] = (votes[backed] ?? 0) + t.propensity * weight;
