@@ -141,6 +141,32 @@ function applyShifts(
     } as unknown as ModuleRow);
 }
 
+/**
+ * Every full person whose traits have moved, with the level each moved trait
+ * opened at: their traits as their record opened, read back from the changes
+ * written since. A counted resident's sit at the opening until they are met,
+ * so whoever compares the two reads a met person here (`electorateSample`).
+ */
+export function openingTraitLevels(
+  api: CoreAPI,
+): ReadonlyMap<string, Readonly<Record<string, number>>> {
+  const out = new Map<string, Record<string, number>>();
+  if (!api.state.modules.has(TRAIT_CHANGE_MODULE_ID)) return out;
+  for (const row of api
+    .moduleState(TRAIT_CHANGE_MODULE_ID)
+    .table(TRAIT_CHANGES_TABLE)
+    .rows() as unknown as readonly {
+    personId: string;
+    moved: readonly { traitId: string; from: number }[];
+  }[]) {
+    let own = out.get(row.personId);
+    if (!own) out.set(row.personId, (own = {}));
+    // Written in the order they happened: the first is where it opened.
+    for (const { traitId, from } of row.moved) own[traitId] ??= from;
+  }
+  return out;
+}
+
 /** The yearly shift of every dimension and the traits anchored to it, at an age. */
 function agingDeltas(age: number): Map<string, number> {
   const deltas = new Map<string, number>();

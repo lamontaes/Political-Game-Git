@@ -37,6 +37,7 @@ import contingentData from "../data/elections/contingent-election.json" with { t
 import electorsData from "../data/elections/electoral-votes.json" with { type: "json" };
 import { contingentElection } from "../contingent-election";
 import { lawChain } from "./laws";
+import { openingTraitLevels } from "./trait-change";
 import {
   NATIONAL_ENGAGEMENT,
   townEngagementCenter,
@@ -4988,6 +4989,7 @@ export function electorateSample(
   const { townPlaceId } = town(api);
   const adultAge = api.parameter("votingAge");
   const today = api.state.date;
+  const opened = openingTraitLevels(api);
   const voters: readonly {
     id: string;
     traits: Readonly<Record<string, number>>;
@@ -5014,7 +5016,17 @@ export function electorateSample(
         workWeek: workWeekOf(v),
         weight: v.weight,
       })),
-    ...townAdults(api),
+    // Traits move with the years once someone is met; for others they stand
+    // as their record opened, as the counted do.
+    ...townAdults(api).map((p) => ({
+      id: p.id,
+      traits: opened.has(p.id)
+        ? { ...p.traits, ...opened.get(p.id) }
+        : p.traits,
+      birthDate: p.birthDate,
+      placeId: p.placeId,
+      householdId: p.householdId,
+    })),
   ];
   const lean0 = townLean(api);
   const rows = voters
