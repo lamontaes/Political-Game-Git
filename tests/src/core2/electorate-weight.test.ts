@@ -70,6 +70,12 @@ function sameTownAtTwoSizes(seed: string) {
     const where = `${draw.name} ${at}`;
     const base = openTown(draw.seed, draw.key);
     const scaled = openTown(draw.seed, draw.key, SCALE);
+    // A village whose every home is known by name has no counted record left
+    // to stand for anyone; the game samples only towns far bigger.
+    if (!townRecords(scaled, lawChain(coreAPI(scaled)).townPlaceId).counted) {
+      passedOver.push(`${where}: nobody left who is only counted`);
+      continue;
+    }
     nobodyMissing(scaled, where);
     const onlyIn = (a: typeof base, b: typeof base) =>
       [...a.people.keys()].filter((id) => !b.people.has(id));
@@ -78,7 +84,7 @@ function sameTownAtTwoSizes(seed: string) {
     passedOver.push(`${where}: ${differ.length} people named in one only`);
   }
   throw new Error(
-    `no drawn town names the same people at both sizes: ${passedOver.join("; ")}`,
+    `no drawn town has counted people and names the same ones at both sizes: ${passedOver.join("; ")}`,
   );
 }
 
