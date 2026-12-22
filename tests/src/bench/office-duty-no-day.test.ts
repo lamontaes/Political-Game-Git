@@ -13,7 +13,11 @@ import {
   prepareAct,
   type DutyKind,
 } from "../../../src/core2/modules/office-day";
-import { draftBill } from "../../../src/core2/modules/legislature";
+import {
+  draftBill,
+  memberKey,
+  members,
+} from "../../../src/core2/modules/legislature";
 import { servingTerms } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import { townNameOf } from "../../../src/core2/place-lookup";
@@ -151,33 +155,50 @@ describe("a duty that finds no day", () => {
     ).toMatch(/^Yearly address to .+: no day for it before the season ends$/);
   }, 240_000);
 
-  it(`says a full week leaves colleagues out, and sees the ones with a deal first (draw ${seed})`, () => {
-    const full = ({ core, personId }: OfficePlay) =>
-      dutyPlan(coreAPI(core), officeHost, personId).noDay.filter(
-        (row) => row.why === "full",
-      );
+  it(`says a full week leaves out a colleague with a deal, and nobody else (draw ${seed})`, () => {
+    const plan = ({ core, personId }: OfficePlay) =>
+      dutyPlan(coreAPI(core), officeHost, personId);
+    const colleagues = ({ core, personId }: OfficePlay) => {
+      const { bodies } = seatView(core, personId);
+      return members(coreAPI(core), bodies[0]!.officeId)
+        .map(memberKey)
+        .filter((id) => id !== personId)
+        .sort();
+    };
     const play = drawn(
       "legislator",
       "had more colleagues to see than days",
-      (row) => draftsABill(row) && full(row).length > 0,
+      (row) => draftsABill(row) && colleagues(row).length > 7,
     );
     const { core, personId, where } = play;
     const api = coreAPI(core);
+    const booked = plan(play).booked.map((row) => row.targetId);
+    // Colleagues nobody was promised a talk with wait for a later week, unsaid.
+    const unsaid = colleagues(play).filter((id) => !booked.includes(id));
+    expect(unsaid.length, where).toBeGreaterThan(0);
+    expect(noDays(play), where).toEqual([]);
+    // The last of them, once a deal is set for them, is seen this week.
+    const last = unsaid.at(-1)!;
+    const deal = (ids: readonly string[]) =>
+      prepareAct(api, personId, "talk-to-colleague", {
+        deals: Object.fromEntries(ids.map((id) => [id, "favor"])),
+      });
+    deal([last]);
+    expect(
+      plan(play).booked.map((row) => row.targetId),
+      `${where}: ${personName(core, last)}`,
+    ).toContain(last);
+    expect(noDays(play), where).toEqual([]);
+    // More deals than the week has days: the ones left out are told.
+    deal(colleagues(play));
+    const left = plan(play).noDay;
+    expect(left.length, where).toBeGreaterThan(0);
     const lines = noDays(play).map((item) => item.line);
     expect(lines.length, where).toBeGreaterThan(0);
     for (const line of lines)
       expect(line, where).toMatch(
         /^Talk with .+ about .+: no day for it this week, your days are full$/,
       );
-    // The last of them, once a deal is set for them, is seen this week.
-    const last = full(play).at(-1)!.targetId;
-    prepareAct(api, personId, "talk-to-colleague", {
-      deals: { [last]: "favor" },
-    });
-    expect(
-      dutyPlan(api, officeHost, personId).booked.map((row) => row.targetId),
-      `${where}: ${personName(core, last)}`,
-    ).toContain(last);
   }, 240_000);
 
   it(`is never a meeting with leaders a legislature has yet to choose (draw ${seed})`, () => {
