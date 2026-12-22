@@ -10,7 +10,7 @@ description: >
 
 # Scenes, talk, speeches, the Journal and the news
 
-Read this before changing anything a player reads. His current rulings are in `docs/coordination/CURRENT-RULINGS.md`; whether scenes may be written whole in advance is still open there, so build as if it were not settled.
+Read this before changing anything a player reads. His current rulings are in `docs/coordination/CURRENT-RULINGS.md`. Scenes may be written whole ahead of time, as long as they vary (Dec 21); single stock lines may not, except the ones he liked.
 
 ## What good lines are
 
