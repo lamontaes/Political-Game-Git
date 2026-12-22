@@ -2,6 +2,17 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 22, 2026, morning: the calendar is a week in rows, and department head meetings leave the game (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **The calendar he picked** (9:46 a.m., from three drawings): "Week in rows". And: "But There needs to be some kind of delineation. Right now it looks like a bunch of stuff placed in a block. I don't just want lines everywhere, but you get what I mean."
+  - CTO's reading, not his words: seven rows, one for each day, each its own soft band with a gap between, and no lines.
+- **Everybody who is part of an event shows, or nobody does** (9:56 a.m., on the next drawing): "Better, but why is there only one face on there? Yeah, exactly. Why is the clerk's portrait there? Why not everybody else's who's relevant?"
+- **A face opens that person's profile** (10:09 a.m.): "Okay, so I assume hovering or clicking on those people would open their profile or whatever."
+  - CTO's reading, not his words: a click opens it and closing it returns to the same day. Hovering shows the name and role only.
+- **No meetings with department heads until there is something to do in one** (10:18 a.m., when Duet said the calendar still waited on his yes): "Yeah, so remove fire, chief clerk, and other department heads. Don't put them in until there's something actually to do."
+  - CTO's reading, not his words: the "Yeah" is the go-ahead to build the calendar. The routine meeting leaves the game for every mayor and county executive, not only the picture. Filling an open department job stays, because the player chooses somebody.
+  - This makes a mayor's days emptier, and on Dec 21 he asked for a full day's feel ("it's got to give that vibe"). The newer ruling wins: a day fills up with things to do, never with filler.
+
 ## Dec 22, 2026, morning: the opening speech is an inaugural (owner, verbatim, in the CTO's thread; recorded by the CTO)
 
 - **The opening speech is a presidential inaugural address, and this is settled** (between 9:44 and 9:50 a.m., while the CTO had a picture open of a written speech about the minimum wage playing in the game; the CTO takes him to mean that one): "That speech is terrible." And: "Oh my God, here we go again. This debate. So is it an inaugural? Is it a presidential talk, fireside chat? What is it? I keep deciding on this."
