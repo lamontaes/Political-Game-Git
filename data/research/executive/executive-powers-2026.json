@@ -13,13 +13,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -49,13 +49,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -67,13 +67,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -140,13 +140,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -176,13 +176,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -194,13 +194,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -212,7 +212,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -283,13 +283,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -319,13 +319,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -337,13 +337,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -355,7 +355,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           }
@@ -429,13 +429,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -465,13 +465,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -483,13 +483,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -501,7 +501,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -561,13 +561,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -597,13 +597,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -615,13 +615,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -633,7 +633,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           }
@@ -704,13 +704,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -740,13 +740,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -758,13 +758,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -776,7 +776,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -844,13 +844,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -880,13 +880,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -898,13 +898,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -916,7 +916,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -985,13 +985,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1021,13 +1021,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1039,13 +1039,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1057,7 +1057,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1132,13 +1132,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1168,13 +1168,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1186,13 +1186,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1262,13 +1262,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -1298,13 +1298,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -1316,13 +1316,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -1400,13 +1400,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1436,13 +1436,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1454,13 +1454,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1472,7 +1472,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1558,13 +1558,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1594,13 +1594,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1612,13 +1612,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1630,7 +1630,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           }
@@ -1684,13 +1684,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1720,13 +1720,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1738,13 +1738,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1756,7 +1756,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -1830,13 +1830,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -1866,13 +1866,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -1884,13 +1884,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -1902,7 +1902,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -1976,13 +1976,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2012,13 +2012,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2030,13 +2030,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2110,13 +2110,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2146,13 +2146,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2164,13 +2164,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2182,7 +2182,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2251,13 +2251,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -2287,13 +2287,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -2305,13 +2305,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -2395,13 +2395,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2431,13 +2431,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2449,13 +2449,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2526,13 +2526,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislative-committee-then-senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislative-committee-then-senate"
           },
@@ -2562,13 +2562,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislative-committee-then-senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislative-committee-then-senate"
           },
@@ -2580,13 +2580,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislative-committee-then-senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislative-committee-then-senate"
           },
@@ -2598,7 +2598,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislative-committee-then-senate"
           },
@@ -2666,13 +2666,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2702,13 +2702,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2720,13 +2720,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2738,7 +2738,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2817,13 +2817,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -2853,13 +2853,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -2871,13 +2871,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -2889,7 +2889,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -2958,13 +2958,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -2994,13 +2994,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3012,13 +3012,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3030,7 +3030,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3113,13 +3113,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3149,13 +3149,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3167,13 +3167,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3185,7 +3185,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3264,13 +3264,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3300,13 +3300,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3318,13 +3318,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3391,13 +3391,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3427,13 +3427,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3445,13 +3445,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3463,7 +3463,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3532,13 +3532,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3568,13 +3568,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3586,13 +3586,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3604,7 +3604,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -3663,13 +3663,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -3699,13 +3699,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -3717,13 +3717,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -3735,7 +3735,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -3794,13 +3794,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -3830,13 +3830,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -3848,13 +3848,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -3866,7 +3866,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -3935,13 +3935,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "executive-council"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "executive-council"
           },
@@ -3971,13 +3971,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "executive-council"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "executive-council"
           },
@@ -3989,13 +3989,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "executive-council"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "executive-council"
           },
@@ -4007,7 +4007,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "executive-council"
           },
@@ -4066,13 +4066,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4102,13 +4102,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4120,13 +4120,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4138,7 +4138,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4224,13 +4224,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4260,13 +4260,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4278,13 +4278,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4296,7 +4296,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4371,13 +4371,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4407,13 +4407,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4425,13 +4425,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4443,7 +4443,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4527,13 +4527,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4563,13 +4563,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4581,13 +4581,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4665,13 +4665,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -4701,13 +4701,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -4719,13 +4719,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -4794,13 +4794,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4830,13 +4830,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4848,13 +4848,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4866,7 +4866,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4935,13 +4935,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4971,13 +4971,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -4989,13 +4989,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5007,7 +5007,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5074,13 +5074,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5110,13 +5110,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5128,13 +5128,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5146,7 +5146,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5214,13 +5214,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5250,13 +5250,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5268,13 +5268,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5286,7 +5286,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5370,13 +5370,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5406,13 +5406,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5424,13 +5424,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5442,7 +5442,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5510,13 +5510,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5546,13 +5546,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5564,13 +5564,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5631,13 +5631,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5667,13 +5667,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5685,13 +5685,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5703,7 +5703,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5764,13 +5764,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -5800,13 +5800,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -5818,13 +5818,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -5836,7 +5836,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "none"
           },
@@ -5904,13 +5904,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5940,13 +5940,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -5958,13 +5958,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6047,13 +6047,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6083,13 +6083,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6101,13 +6101,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6119,7 +6119,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6188,13 +6188,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6224,13 +6224,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6242,13 +6242,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6260,7 +6260,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6329,13 +6329,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -6365,13 +6365,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -6383,13 +6383,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -6401,7 +6401,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -6493,13 +6493,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6529,13 +6529,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6547,13 +6547,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6565,7 +6565,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           }
@@ -6631,13 +6631,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6667,13 +6667,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6685,13 +6685,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6756,13 +6756,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6792,13 +6792,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6810,13 +6810,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6828,7 +6828,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           }
@@ -6901,13 +6901,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6937,13 +6937,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6955,13 +6955,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -6973,7 +6973,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7031,13 +7031,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "council"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "council"
           },
@@ -7067,13 +7067,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "council"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "council"
           },
@@ -7085,13 +7085,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "council"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "council"
           },
@@ -7103,7 +7103,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "council"
           },
@@ -7172,13 +7172,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7208,13 +7208,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7226,13 +7226,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7244,7 +7244,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7315,13 +7315,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7351,13 +7351,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7369,13 +7369,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7387,7 +7387,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7452,13 +7452,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7488,13 +7488,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7506,13 +7506,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7524,7 +7524,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "legislature"
           },
@@ -7595,13 +7595,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7631,13 +7631,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7649,13 +7649,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7667,7 +7667,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7738,13 +7738,13 @@
         "positions": [
           {
             "key": "budget",
-            "title": "Budget Director / Finance Secretary",
+            "title": "Finance Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "revenue",
-            "title": "Revenue / Tax Commissioner",
+            "title": "Revenue Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7774,13 +7774,13 @@
           },
           {
             "key": "labor",
-            "title": "Labor / Workforce Commissioner",
+            "title": "Labor Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "environment",
-            "title": "Environment / Natural Resources Secretary",
+            "title": "Environment Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7792,13 +7792,13 @@
           },
           {
             "key": "commerce",
-            "title": "Commerce / Economic Development Secretary",
+            "title": "Commerce Secretary",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
           {
             "key": "general-services",
-            "title": "Administration / General Services Director",
+            "title": "Administration Director",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -7810,7 +7810,7 @@
           },
           {
             "key": "agriculture",
-            "title": "Agriculture Commissioner/Director",
+            "title": "Agriculture Commissioner",
             "appointedBy": "governor",
             "confirmedBy": "senate"
           },
@@ -8207,7 +8207,7 @@
         },
         {
           "key": "clerk-recorder",
-          "title": "Clerk / Recorder",
+          "title": "Clerk",
           "appointedBy": "voters (elected)",
           "confirmedBy": "none"
         },
@@ -8231,7 +8231,7 @@
         },
         {
           "key": "public-works-road",
-          "title": "Road / Public Works Director",
+          "title": "Public Works Director",
           "appointedBy": "commission or elected",
           "confirmedBy": "none"
         },
