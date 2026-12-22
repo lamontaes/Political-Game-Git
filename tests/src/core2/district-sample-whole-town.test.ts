@@ -9,8 +9,12 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import { countPlaces } from "../../../src/core2/electorate";
+import {
+  countPlaces,
+  townEngagementCenter,
+} from "../../../src/core2/electorate";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { campaignParameter } from "../../../src/core2/campaign-data";
 import { closenessBetween } from "../../../src/core2/closeness";
 import {
   CAMPAIGNS_MODULE_ID,
@@ -22,10 +26,14 @@ import {
   openContests,
 } from "../../../src/core2/modules/elections";
 import {
+  countedHabit,
   countedVoters,
   electorateSample,
+  turnoutReasons,
   weeklyWorkOf,
 } from "../../../src/core2/modules/voting";
+import { countedEngagement } from "../../../src/core2/modules/views";
+import { readinessOf } from "../../../src/core2/turnout";
 import { coreAPI } from "../../../src/core2/state";
 import { advanceToFilingOpen } from "../../support/gov-test-clock";
 
@@ -81,6 +89,48 @@ it.each([
         return electorateSample(api, core.date, 0);
       };
       const before = read();
+      // Each stands at the interest in politics their own record opened with. Read
+      // at their group's average instead, they are all lukewarm, and far fewer
+      // votes are cast outside the town than people like them cast in it.
+      const unread = new Map(
+        countedVoters(api).map((v) => [
+          v.id,
+          {
+            interest: countedEngagement(api, v),
+            without: turnoutReasons(
+              api,
+              v,
+              v.weeklyMinutes + (v.awayMinutes ?? 0),
+              0,
+              false,
+              null,
+            ),
+            habit: countedHabit(api, v, core.date),
+          },
+        ]),
+      );
+      const own = before.filter((v) => unread.has(v.id));
+      expect(
+        new Set(own.map((v) => unread.get(v.id)!.interest)).size,
+        `${where}: how closely they follow politics`,
+      ).toBeGreaterThan(own.length / 2);
+      for (const v of own) {
+        const { interest, without, habit } = unread.get(v.id)!;
+        expect(
+          v.readiness -
+            readinessOf({
+              duty: without.duty,
+              reach: 0,
+              habit,
+              cost: without.cost,
+            }),
+          `${where}: what ${v.id}'s interest adds`,
+        ).toBeCloseTo(
+          campaignParameter("turnoutEngagementWeight") *
+            (interest - townEngagementCenter(core)),
+          9,
+        );
+      }
       const awayBefore = new Map(
         countedVoters(api).map((v) => [v.id, v.awayMinutes ?? 0]),
       );

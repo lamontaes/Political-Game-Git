@@ -278,20 +278,6 @@ export function engagementOf(
   if (!core.modules.has(VIEWS_MODULE_ID)) return null;
   if (core.people.has(voter.id))
     return viewOf(coreAPI(core), voter.id)?.engagement ?? null;
-  return groupEngagement(core, voter);
-}
-
-/**
- * How closely people of a voter's age and place follow politics: what a
- * counted resident is read at, and what a met one is read at where they
- * stand for people elsewhere, so meeting someone never changes how a
- * district away from town is counted.
- */
-export function groupEngagement(
-  core: CoreState,
-  voter: { readonly birthDate?: string; readonly placeId?: string },
-): number | null {
-  if (!core.modules.has(VIEWS_MODULE_ID)) return null;
   if (!voter.birthDate || !voter.placeId) return null;
   const cell = surveyCell(
     voter.placeId,

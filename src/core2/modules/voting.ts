@@ -51,7 +51,6 @@ import {
   liftHeldPledges,
   partyStrength,
   engagementOf,
-  groupEngagement,
   leanForOthers,
   type CountedAppeal,
   countedEndorsed,
@@ -254,6 +253,7 @@ import {
 } from "./candidacy";
 import {
   agreementWith,
+  countedEngagement,
   countedStanceProfile,
   VIEWS_DATA,
   VIEWS_MODULE_ID,
@@ -2277,10 +2277,11 @@ export function turnoutReasons(
    */
   registrationIsRecord = false,
   /**
-   * Whether the voter stands for people elsewhere (`electorateSample`): their
-   * interest is then their group's, never their own.
+   * How closely the voter follows politics, where the caller has read it
+   * (`electorateSample`, for someone who stands for people elsewhere); their
+   * own reading today otherwise.
    */
-  standsForOthers = false,
+  engagement = engagementOf(api.state as CoreState, voter),
 ): {
   readonly duty: number;
   readonly cost: number;
@@ -2288,10 +2289,6 @@ export function turnoutReasons(
   readonly trait: number;
   readonly lean: number;
 } {
-  const engagement = (standsForOthers ? groupEngagement : engagementOf)(
-    api.state as CoreState,
-    voter,
-  );
   const lean = decisionLean(
     api.state,
     voter,
@@ -5049,7 +5046,13 @@ export function electorateSample(
         voter.workWeek,
         extraCost,
         false,
-        true,
+        // The interest in politics their record opened with, the same number
+        // met or not. Reading each at their group's average would drop the
+        // keen ones, and a mix of keen and bored people turns out more than
+        // as many people who are all average.
+        api.state.modules.has(VIEWS_MODULE_ID)
+          ? countedEngagement(api, voter)
+          : null,
       );
       return {
         id: voter.id,
