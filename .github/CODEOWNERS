@@ -218,6 +218,7 @@
 /tests/src/core2/contest-positions.test.ts @lamontaes
 /tests/src/core2/council-method.test.ts @lamontaes
 /tests/src/core2/county-race-county-votes.test.ts @lamontaes
+/tests/src/core2/district-sample-whole-town.test.ts @lamontaes
 /tests/src/core2/century-county-electorate.test.ts @lamontaes
 /tests/src/core2/played-world-reads-no-real-records.test.ts @lamontaes
 /tests/src/core2/county-seat-residency.test.ts @lamontaes
@@ -313,6 +314,7 @@
 /tests/src/core2/vacancy-offered-to-player.test.ts @lamontaes
 /tests/src/core2/views-lean.test.ts @lamontaes
 /tests/src/core2/voter-groups.test.ts @lamontaes
+/tests/src/core2/voter-week-ended-jobs.test.ts @lamontaes
 /tests/src/core2/voting-winner-person.test.ts @lamontaes
 /tests/src/core2/voting.test.ts @lamontaes
 /tests/src/core2/who-runs-played-world.test.ts @lamontaes
