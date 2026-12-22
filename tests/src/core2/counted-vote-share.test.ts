@@ -429,8 +429,10 @@ it(`(d) a played local contested race's tally is the records' shares times their
             !ids.includes(b.voterId) &&
             Object.keys(b.appeal ?? {}).length === ids.length
           ) {
+            // Two candidates level at the top each have a vote where the race
+            // fills several seats; with one seat the voter leaves it blank.
             expect(b.choice, `${where}: named ${b.voterId}`).toBe(
-              countedChoice(b.appeal),
+              countedChoices(b.appeal, seats)[0] ?? null,
             );
             firstPlaceChecked += 1;
           }
