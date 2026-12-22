@@ -2036,6 +2036,15 @@ function drawHousehold(
     }
     return 0;
   };
+  // They are to each other what the people they are drawn like are.
+  const position = new Map(members.map((m, i) => [store.ids[m]!, ids[i]!]));
+  const ties = store.tiesOf(template).flatMap((row) => {
+    const personId = position.get(row.personId);
+    const otherId = position.get(row.otherId);
+    return personId && otherId
+      ? [{ personId, otherId, relation: row.relation }]
+      : [];
+  });
   const familySource = pickName(`${householdId}:family`, undefined);
   const traits = openingTemperaments(
     members.map((m, i) => ({
@@ -2080,6 +2089,7 @@ function drawHousehold(
       source,
     },
     people,
+    ties,
     jobs: [],
     workCommitments: [],
     contracts: [],

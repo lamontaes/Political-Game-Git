@@ -68,6 +68,7 @@ import { lawApplied } from "./law-reach/applied";
 import { LAWS_MODULE_ID, lawChain, lawInForce } from "./modules/laws";
 import type { ModuleRow } from "./module-data";
 import type { CoreAPI, PersonId, PersonInput, PlaceId, Source } from "./types";
+import { heldAs } from "./home-family";
 import { fullRelativesOf } from "./residents-reads";
 export { fullRelativesOf } from "./residents-reads";
 
@@ -196,31 +197,13 @@ const ageOf = (person: Pick<PersonInput, "birthDate">, date: string) =>
 
 const fractionOf = (value: number) => value - Math.floor(value);
 
-/** Whether a relative in a woman's counted household is her partner: an adult within one generation of her age. */
-export function partnerByAge(
-  woman: Pick<PersonInput, "birthDate">,
-  other: Pick<PersonInput, "birthDate">,
-  date: string,
-): boolean {
-  const age = ageOf(woman, date);
-  return (
-    ageOf(other, date) >= YOUNGEST_PARENT_AGE &&
-    Math.abs(ageOf(other, date) - age) < YOUNGEST_PARENT_AGE
-  );
-}
-
-/** A woman's partner in her counted household: a relative within one generation. */
+/** A woman's partner in her counted household, as its record names them. */
 function partnerOf(
   record: ResidentHouseholdRecord,
   woman: PersonInput,
-  date: string,
 ): PersonInput | undefined {
-  return record.people.find(
-    (row) =>
-      row.id !== woman.id &&
-      woman.familyIds.includes(row.id) &&
-      partnerByAge(woman, row, date),
-  );
+  const [partnerId] = heldAs(record.ties, woman.id, "partner");
+  return record.people.find((row) => row.id === partnerId);
 }
 
 /** The numbers a birth standing reads every time, read once per place in the order it reads them. */
@@ -281,7 +264,7 @@ function birthTerms(
   ).length;
   const wages = record.jobs.reduce((n, job) => n + job.wageDailyMinor, 0);
   const ratio = (wages * p.daysPerMeanYear) / median;
-  const partner = partnerOf(record, woman, date);
+  const partner = partnerOf(record, woman);
   const employed = [woman, partner].filter(
     (row) => row && record.jobs.some((job) => job.personId === row.id),
   ).length;
@@ -1082,7 +1065,7 @@ function applyCountedPlaceBirths(
         .put({ ...pregnancy, status: "left" } as unknown as ModuleRow);
       continue;
     }
-    const partner = partnerOf(found, mother, date);
+    const partner = partnerOf(found, mother);
     carry.births -= Number(pregnancy.stands);
     carry.born += Number(pregnancy.stands);
     const baby = countedNewborn(api, found, mother, date);
@@ -1231,7 +1214,7 @@ function applyCountedPlaceExposure(
       const age = ageOf(woman, date);
       if (age < YOUNGEST_PARENT_AGE || age >= p("renewalLastBirthAge"))
         continue;
-      if (!partnerOf(record, woman, date)) continue;
+      if (!partnerOf(record, woman)) continue;
       const recent = members.some(
         (kid) =>
           woman.familyIds.includes(kid.id) &&
@@ -1523,8 +1506,8 @@ function recordAbortionRestriction(
 /**
  * A counted baby: who they are comes from the world's seed, and their
  * temperament from their parents' kept traits by the family rule every
- * child is drawn by. The mother's partner is the household's relative
- * within one generation (partnerOf). Exported for the births test.
+ * child is drawn by. The mother's partner is the one the
+ * household's record names (partnerOf). Exported for the births test.
  */
 export function countedNewborn(
   api: CoreAPI,
@@ -1532,7 +1515,7 @@ export function countedNewborn(
   mother: PersonInput,
   date: string,
 ): PersonInput {
-  const partner = partnerOf(record, mother, date);
+  const partner = partnerOf(record, mother);
   const id = createStableId(
     "person",
     `${api.state.seed}:counted-birth:${mother.id}:${date}`,

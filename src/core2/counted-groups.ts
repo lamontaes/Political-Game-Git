@@ -20,6 +20,7 @@ import {
   awardYearMinor,
   jobYearMinor,
 } from "./household-income";
+import { inverseOf, type HomeRelation, type HomeTie } from "./home-family";
 import type { ResidentHouseholdRecord } from "./residents";
 import type {
   GroupQuartersType,
@@ -122,6 +123,8 @@ export interface CountedHousehold {
   members: number[];
   /** Pairs of member indices who are family to each other, flattened. */
   kin: number[];
+  /** What the second of each kin pair is to the first (home-family.ts); undefined for a relative of another kind. */
+  kinAs: (HomeRelation | undefined)[];
   jobs: JobInput[];
   workCommitments: WorkCommitmentInput[];
   /** Retirement awards paid to a member (the rest of its spending is in the flows). */
@@ -794,6 +797,48 @@ export class CountedStore {
     return person;
   }
 
+  /** The kin pairs of people packed as `members`, and what each pair is. */
+  kinOf(
+    people: readonly PersonInput[],
+    ties: readonly HomeTie[],
+    members: readonly number[],
+  ): Pick<CountedHousehold, "kin" | "kinAs"> {
+    const position = new Map(people.map((p, i) => [p.id, members[i]!]));
+    const kin: number[] = [];
+    const kinAs: (HomeRelation | undefined)[] = [];
+    for (const person of people)
+      for (const other of person.familyIds) {
+        const a = position.get(person.id)!,
+          b = position.get(other);
+        if (b === undefined || a >= b) continue;
+        kin.push(a, b);
+        const tie = ties.find(
+          (row) =>
+            (row.personId === person.id && row.otherId === other) ||
+            (row.personId === other && row.otherId === person.id),
+        );
+        kinAs.push(
+          tie &&
+            (tie.personId === person.id
+              ? tie.relation
+              : inverseOf(tie.relation)),
+        );
+      }
+    return { kin, kinAs };
+  }
+
+  /** What a household's counted people are to each other. */
+  tiesOf(h: CountedHousehold): HomeTie[] {
+    const here = new Set(this.countedMembers(h));
+    return h.kinAs.flatMap((relation, pair) => {
+      const a = h.kin[pair * 2]!,
+        b = h.kin[pair * 2 + 1]!;
+      return relation && here.has(a) && here.has(b)
+        ? [{ personId: this.ids[a]!, otherId: this.ids[b]!, relation }]
+        : [];
+    });
+  }
+
   /** A household as the record readers of the old per-person counts expect. */
   householdView(h: CountedHousehold): ResidentHouseholdRecord {
     return new HouseholdView(this, h);
@@ -822,14 +867,7 @@ export class CountedStore {
     const members = record.people.map((person) =>
       this.addMember(person, index),
     );
-    const position = new Map(record.people.map((p, i) => [p.id, members[i]!]));
-    const kin: number[] = [];
-    for (const person of record.people)
-      for (const other of person.familyIds) {
-        const a = position.get(person.id)!,
-          b = position.get(other);
-        if (b !== undefined && a < b) kin.push(a, b);
-      }
+    const { kin, kinAs } = this.kinOf(record.people, record.ties, members);
     const wages = record.jobs
       .filter((job) => job.endsAt === undefined)
       .reduce((n, job) => n + jobYearMinor(job), 0);
@@ -847,6 +885,7 @@ export class CountedStore {
       group: -1,
       members,
       kin,
+      kinAs,
       jobs: [...record.jobs],
       workCommitments: [...record.workCommitments],
       incomeContracts,
@@ -917,6 +956,9 @@ class HouseholdView implements ResidentHouseholdRecord {
   }
   get people(): readonly PersonInput[] {
     return this.store.peopleOf(this.h);
+  }
+  get ties(): readonly HomeTie[] {
+    return this.store.tiesOf(this.h);
   }
   get jobs(): readonly JobInput[] {
     return this.h.jobs;

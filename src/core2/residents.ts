@@ -42,6 +42,7 @@ import {
   outsideLaborForce,
   placeNoninstitutionalQuartersShare,
 } from "./gov-rules/place-population";
+import { homeTiesOf, type HomeTie } from "./home-family";
 import { huskOf } from "./person-husk";
 import { DAYS_PER_YEAR } from "./household-income";
 import { corePlaceByKey } from "./place-lookup";
@@ -118,6 +119,8 @@ export function unplacedPoolOf(placeId: PlaceId, quarters: boolean): string {
 export interface ResidentHouseholdRecord {
   household: HouseholdInput;
   people: readonly PersonInput[];
+  /** What its people are to each other (home-family.ts). */
+  ties: readonly HomeTie[];
   jobs: readonly JobInput[];
   workCommitments: readonly WorkCommitmentInput[];
   contracts: readonly FinanceContractInput[];
@@ -1027,6 +1030,7 @@ function collapseToTwoLevelsAssemble(
       void _sources;
       return row;
     }),
+    ties: homeTiesOf(home.memberIds.map((id) => peopleById.get(id)!)),
     jobs: home.memberIds.flatMap((id) => jobsByPerson.get(id) ?? []),
     workCommitments: home.memberIds.flatMap(
       (id) => commitmentsByPerson.get(id) ?? [],

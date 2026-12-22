@@ -480,7 +480,7 @@ function peopleHistory(
 export const FAMILY_PARTNERED = "family.partnered";
 
 /**
- * The day each couple of the opening set up home together, from their own
+ * The day each couple set up home together, from their own
  * records (no draw): the later of the days each was grown and working (their
  * first job after school in the working-life run, and never before the adult
  * age), and no later than the birth of their first child together. Written
@@ -490,6 +490,7 @@ export const FAMILY_PARTNERED = "family.partnered";
 function partneredRecords(
   api: CoreAPI,
   window: PreStartWindow,
+  among: Iterable<PersonState> = (api.state as CoreState).people.values(),
 ): Omit<HistoryRecord, "moduleId">[] {
   const core = api.state as CoreState;
   const adultYears = api.parameter("votingAge");
@@ -515,7 +516,7 @@ function partneredRecords(
     );
   const rows: Omit<HistoryRecord, "moduleId">[] = [];
   const told = new Set<string>();
-  for (const a of core.people.values()) {
+  for (const a of among) {
     if (a.tier === "husk" || !a.alive) continue;
     for (const fact of a.pastFacts ?? []) {
       if (fact.kind !== "family:partner") continue;
@@ -562,15 +563,8 @@ function partneredRecords(
   return rows;
 }
 
-/**
- * The couples among people filled in from the counts, written as the run writes
- * the opening's couples (`partneredRecords`): the counted columns record who shares a
- * home but not who is partnered, so two grown members of one household who are
- * both kin to the same child under the adult age at home are told as a couple
- * (SG-HIST-counted-couples-from-household). Dated by the same rule: the later of the
- * days each was grown and working, no later than the child's birth. No dice.
- */
-export function partneredForFilledIn(
+/** The couples among people filled in from the counts, told as the opening's are. */
+function partneredForFilledIn(
   api: CoreAPI,
   people: readonly PersonState[],
   moduleId: string,
@@ -578,88 +572,14 @@ export function partneredForFilledIn(
   const core = api.state as CoreState;
   const window = preStartWindowOf(core);
   if (!window || !people.length) return;
-  api.stopgap("SG-HIST-counted-couples-from-household");
-  const adultYears = api.parameter("votingAge");
-  const daysPerYear = api.parameter("daysPerMeanYear");
-  const grown = (person: Readonly<PersonState>) =>
-    addDays(
-      makeIsoDate(person.birthDate),
-      Math.round(adultYears * daysPerYear),
-    );
-  const grownOn = (person: Readonly<PersonState>) => {
-    const first = pastWorkOf(core, person.id).find(
-      (row) => row.kind === PAST_WORK_SPELL && row.facts.how === "first-job",
-    );
-    const working = first ? String(first.facts.startedAt) : grown(person);
-    return working > grown(person) ? working : grown(person);
-  };
   const told = new Set(
     preStartHistory(core, { kind: FAMILY_PARTNERED }).map((row) => row.id),
   );
-  const rows: Omit<HistoryRecord, "moduleId">[] = [];
-  for (const a of people) {
-    if (!a.alive || !a.householdId) continue;
-    const home = core.households.get(a.householdId);
-    if (!home) continue;
-    const members = [...home.memberIds]
-      .map((id) => core.people.get(id as PersonId))
-      .filter((row): row is PersonState => !!row && row.alive);
-    if (grown(a) > core.date) continue;
-    // A child at home is born once the person was grown: a younger sibling of a
-    // grown child is nobody's child here.
-    const kids = members.filter(
-      (row) =>
-        grown(row) > core.date &&
-        row.familyIds.has(a.id) &&
-        a.familyIds.has(row.id) &&
-        row.birthDate >= grown(a),
-    );
-    // The one other grown member who is kin to every one of their children.
-    const mates = members.filter(
-      (row) =>
-        row.id !== a.id &&
-        grown(row) <= core.date &&
-        kids.length > 0 &&
-        kids.every(
-          (kid) => kid.familyIds.has(row.id) && kid.birthDate >= grown(row),
-        ),
-    );
-    if (mates.length !== 1) continue;
-    const b = mates[0]!;
-    const key = pairKey(a.id, b.id);
-    const id = `${FAMILY_PARTNERED}:${key}`;
-    if (told.has(id)) continue;
-    told.add(id);
-    const firstChild = kids.map((kid) => kid.birthDate).sort()[0];
-    const both = [grownOn(a), grownOn(b)].sort()[1]!;
-    const date = makeIsoDate(
-      firstChild && firstChild < both ? firstChild : both,
-    );
-    if (date < window.from || date > window.through) continue;
-    const where = residenceOn(core, a, date);
-    rows.push({
-      id,
-      date,
-      kind: FAMILY_PARTNERED,
-      placeId: where.placeId,
-      personIds: [a.id, b.id].sort() as PersonId[],
-      facts: {
-        householdId: a.householdId,
-        residenceRecordId: where.recordId,
-        ...(firstChild ? { firstChildBorn: firstChild } : {}),
-      },
-      publicRecord: false,
-      source: {
-        tag: "ESTIMATED",
-        asOf: core.date,
-        citation:
-          "The household's own records: two grown members, each kin to the same child at home, and their first jobs in the working-life run (src/core2/past-work.ts).",
-        estimatedFrom:
-          "Who is partnered is read from who shares a home and a child; when, by the later of the days each was grown and working, no later than that child's birth.",
-      },
-    });
-  }
-  recordPreStartLater(core, moduleId, rows);
+  recordPreStartLater(
+    core,
+    moduleId,
+    partneredRecords(api, window, people).filter((row) => !told.has(row.id)),
+  );
 }
 
 /**

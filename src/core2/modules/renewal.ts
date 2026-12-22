@@ -17,7 +17,8 @@ import {
 } from "../births-unplanned";
 import { transferCash } from "../budgets-treasury";
 import { lawApplied } from "../law-reach/applied";
-import { applyCountedFlows, partnerByAge } from "../births-counted";
+import { applyCountedFlows } from "../births-counted";
+import { familyFactsOf } from "../closeness";
 import { nextMonthDay } from "../residents";
 import type { CoreAPI, CoreModule, CoreState, Source } from "../types";
 import type { ModuleRow } from "../module-data";
@@ -380,10 +381,7 @@ function fillInCounted(api: CoreAPI, memberIds: readonly string[]): void {
     ).find((row) => row.status === "pregnant");
     if (!exposure && !pregnant) continue;
     const partner = people.find(
-      (other) =>
-        other!.id !== mother!.id &&
-        mother!.familyIds.has(other!.id) &&
-        partnerByAge(mother!, other!, date),
+      (other) => familyFactsOf(mother).get(other!.id)?.relation === "partner",
     );
     if (!partner) {
       if (pregnant)

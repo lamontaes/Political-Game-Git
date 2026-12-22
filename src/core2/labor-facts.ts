@@ -5,11 +5,10 @@
  * nothing that imports the web or the jobs engine back, so both can read it
  * without closing an import ring.
  */
+import { inverseOf } from "./home-family";
 import { ageOn, MemberState, type CountedStore } from "./counted-groups";
 import type { HouseholdKind } from "./counted-groups";
-import { parameter } from "./parameters";
 import { residentsRuntime } from "./residents-reads";
-import { stopgap } from "./stopgaps";
 import type { CoreAPI, CoreState } from "./types";
 
 export const JOBS_MODULE_ID = "jobs";
@@ -31,11 +30,11 @@ export interface LaborFacts {
 
 interface Relative {
   readonly age: number;
-  readonly partner?: boolean;
-  readonly child?: boolean;
+  readonly partner: boolean;
+  readonly child: boolean;
 }
 
-/** The groups a person's records put them in, from their relatives' ages and links. */
+/** The groups a person's records put them in, from their relatives. */
 export function factsOf(
   age: number,
   sex: "female" | "male" | undefined,
@@ -44,22 +43,13 @@ export function factsOf(
   householdKind?: HouseholdKind,
   incomeFifth?: number,
 ): LaborFacts {
-  const gap = parameter("minimumParentAgeAtBirth");
   const mother =
     sex === "female" &&
-    relatives.some(
-      (r) =>
-        r.age < p("jobsMotherYoungChildYears") &&
-        (r.child ?? age - r.age >= gap),
-    );
+    relatives.some((r) => r.child && r.age < p("jobsMotherYoungChildYears"));
   const partnered =
     sex === "female" &&
     age >= p("jobsAdultAge") &&
-    relatives.some(
-      (r) =>
-        r.partner ??
-        (r.age >= p("jobsAdultAge") && Math.abs(age - r.age) < gap),
-    );
+    relatives.some((r) => r.partner);
   return { age, sex, householdKind, incomeFifth, mother, partnered };
 }
 
@@ -146,9 +136,7 @@ export function fullFacts(
 }
 
 /**
- * A counted member's groups. The counts keep family pairs without their kind
- * and no marital status, so a partner is an adult relative close in age and a
- * child a relative at least the youngest parent age younger.
+ * A counted member's groups, from the kin the counts keep and what each is to them.
  */
 export function countedFacts(
   api: CoreAPI,
@@ -156,18 +144,23 @@ export function countedFacts(
   member: number,
   p: (key: string) => number,
 ): LaborFacts {
-  stopgap("SG-LABOR-counted-partner-proxy");
   const date = api.state.date;
   const h = store.households[store.household[member]!]!;
   const relatives: Relative[] = [];
   const kin = h.kin;
   for (let i = 0; i < kin.length; i += 2) {
-    const other =
-      kin[i] === member ? kin[i + 1]! : kin[i + 1] === member ? kin[i]! : -1;
-    if (other < 0) continue;
+    const first = kin[i] === member;
+    if (!first && kin[i + 1] !== member) continue;
+    const other = first ? kin[i + 1]! : kin[i]!;
     const state = store.state[other]!;
     if (state === MemberState.Dead || state === MemberState.Moved) continue;
-    relatives.push({ age: ageOn(store.born[other]!, date) });
+    const second = h.kinAs[i / 2];
+    const relation = first ? second : second && inverseOf(second);
+    relatives.push({
+      age: ageOn(store.born[other]!, date),
+      child: relation === "child",
+      partner: relation === "partner",
+    });
   }
   const gender = store.strings[store.genderIx[member]!];
   const group = store.groups[h.group];

@@ -11,7 +11,9 @@ import {
   sharedHoursBetween,
   temperedHours,
   tieAfter,
+  familyFactsOf,
 } from "./closeness";
+import { homeFamilyRecords } from "./home-family";
 import { validateCompactChoice } from "./compact-choice";
 import { bookkeeping } from "./bookkeeping";
 import { index, queueRelationshipDetail, retainLog } from "./decision-detail";
@@ -2437,6 +2439,7 @@ export function fillInPerson(core: CoreState, personId: PersonId): PersonState {
     });
   };
   const admitted: PersonState[] = [];
+  const family = homeFamilyRecords(record);
   for (const row of record.people) {
     core.husks.delete(row.id);
     if (returning && core.people.has(row.id)) {
@@ -2454,7 +2457,15 @@ export function fillInPerson(core: CoreState, personId: PersonId): PersonState {
         api.updatePerson(row.id, { jobId: job.id });
         refreshOfficeStaff(core, job.organizationId);
       }
-      admitted.push(core.people.get(row.id)!);
+      // A baby born while they were counted is theirs on their own record too.
+      const back = core.people.get(row.id)!;
+      const held = familyFactsOf(back);
+      const born = (family.facts.get(row.id) ?? []).filter(
+        (fact) => !held.has(fact.facts!.otherPersonId as PersonId),
+      );
+      if (born.length) back.pastFacts = [...(back.pastFacts ?? []), ...born];
+      for (const id of row.familyIds) back.familyIds.add(id);
+      admitted.push(back);
       continue;
     }
     const recorded = row.jobId ? jobs.get(row.jobId) : undefined;
@@ -2470,6 +2481,10 @@ export function fillInPerson(core: CoreState, personId: PersonId): PersonState {
     admitted.push(
       admitPerson(core, {
         ...row,
+        pastFacts: [
+          ...(row.pastFacts ?? []),
+          ...(family.facts.get(row.id) ?? []),
+        ],
         liquidMinor: 0,
         ...(ties.length
           ? { knownIds: [...new Set([...row.knownIds, ...ties])] }
@@ -2490,6 +2505,14 @@ export function fillInPerson(core: CoreState, personId: PersonId): PersonState {
       refreshOfficeStaff(core, job.organizationId);
     }
   }
+  const linked = new Set(
+    returning
+      ? [...core.familyLinks.values()].map((row) => pairKey(...row.personIds))
+      : [],
+  );
+  for (const link of family.links)
+    if (!linked.has(pairKey(...link.personIds)))
+      core.familyLinks.set(link.id, link);
   // Their economic life moves from the merged flows to their own records.
   const released = releaseResidentHousehold(core, record);
   if (released.accountId) {
