@@ -99,6 +99,7 @@ import {
 import {
   budgetSeason,
   dutiesWaiting,
+  officeYearFrom,
   holdDuties,
   ownPriorities,
   prioritiesSetBy,
@@ -116,7 +117,6 @@ import {
   stateDutyLine,
 } from "./office-duties";
 import { letGoBy, oneForEachTalk } from "./office-told";
-import { addMonths } from "../core2/kernel/dates";
 import { headsExecutive } from "../core2/offices-executives";
 import { allBills } from "../core2/modules/bodies-reads";
 
@@ -638,7 +638,7 @@ export function officeView(core: CoreState, personId: string) {
  * duty let go by in the words the note told it in.
  */
 function doneLately(core: CoreState, personId: string) {
-  const since = addMonths(core.date, -12);
+  const since = officeYearFrom(core.date);
   return [
     ...letGoBy(core, personId, since),
     ...oneForEachTalk(officeActsOf(coreAPI(core), personId), true)

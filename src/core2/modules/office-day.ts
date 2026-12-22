@@ -109,7 +109,7 @@ import {
 } from "../player-stops-v1";
 import { snapshotExplicitControlV1 } from "../player-control-state-v1";
 import { fieldsOf } from "../module-fields";
-import { addDays, makeIsoDate } from "../kernel/dates";
+import { addDays, addMonths, makeIsoDate } from "../kernel/dates";
 import { executiveRow, headsLocalExecutive } from "../offices-executives";
 import { allBills, memberChoiceOn } from "./bodies-reads";
 import {
@@ -310,8 +310,14 @@ export const officeHost: OfficeActHost = {
     table(api, "putOff").query("byPerson", [
       personId,
     ]) as unknown as PutOffRow[],
-  keepPutOff: (api, row) =>
-    table(api, "putOff").put(row as unknown as ModuleRow),
+  keepPutOff: (api, row) => {
+    table(api, "putOff").put(row as unknown as ModuleRow);
+    // Nothing looks further back than Your office does: a duty comes due again within a week, and
+    // whether a yearly one was missed is read from its own season and the days after it.
+    for (const old of officeHost.putOffs(api, row.personId))
+      if (old.date < officeYearFrom(row.date))
+        table(api, "putOff").remove(old.id);
+  },
   held: (api, duty) => !!tokens.get(api.state)?.has(dutyStopId(duty)),
   settled: (api, personId) =>
     table(api, "settled").get(personId) as unknown as SettledRow | undefined,
@@ -331,6 +337,11 @@ export const officeHost: OfficeActHost = {
       .sort()
       .at(-1),
 };
+
+/** The first day of the year that Your office tells, up to a date. */
+export function officeYearFrom(date: string): string {
+  return addMonths(makeIsoDate(date), -12);
+}
 
 export const OFFICE_DAY_MODULE: CoreModule = {
   id: OFFICE_DAY_MODULE_ID,

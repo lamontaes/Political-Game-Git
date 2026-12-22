@@ -2731,9 +2731,11 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   overflow: hidden;
 }
-/* The desk is as tall as what waits on it: one question is never a panel of empty space. */
+/* The desk is as tall and as wide as what waits on it: one question is never a panel of empty space. */
 #desk:not(:has(.bill-board)) {
   bottom: auto;
+  width: max-content;
+  max-width: min(560px, calc(var(--vw) - 2 * var(--gutter)));
   max-height: calc(var(--vh) - var(--gutter) - calc(var(--vh) * 0.09) - 18px);
 }
 /* A bill read from the meeting or the desk takes a menu's frame: its three
@@ -2885,8 +2887,7 @@ body:not(.dev) .dev-only {
 }
 /* A day with more duties than the panel is tall (a chair of nine committees): each is one row, its
    name and its answers, and the panel is as wide as the longest. */
-#desk:has(#desk-items > .plate:nth-child(8)) {
-  width: max-content;
+#desk:not(:has(.bill-board)):has(#desk-items > .plate:nth-child(8)) {
   max-width: calc(var(--vw) - 2 * var(--gutter));
 }
 #desk-items:has(> .plate:nth-child(8)) > .plate {
