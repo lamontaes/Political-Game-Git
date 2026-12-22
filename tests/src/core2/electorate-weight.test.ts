@@ -41,12 +41,50 @@ function townRecords(core: ReturnType<typeof openTown>, town: string) {
   return { store, counted, filledIn };
 }
 
+/**
+ * What the scaled town's records stand for, held to its own opening: every
+ * record opened at the scale, and a household filled in since hands over all
+ * but itself, so nobody goes missing from the town's people.
+ */
+function nobodyMissing(scaled: ReturnType<typeof openTown>, where: string) {
+  const town = lawChain(coreAPI(scaled)).townPlaceId;
+  const s = townRecords(scaled, town);
+  expect(s.store.weightedPeople(town), where).toBeCloseTo(
+    SCALE * s.counted + (SCALE - 1) * s.filledIn,
+    6,
+  );
+}
+
+/**
+ * A drawn town opened at one size and at three, with the same people known by
+ * name in both. A town three times the size can hold more than its records do
+ * (Lockwood, Missouri gets a second radio station, whose owner and staff are
+ * people of the town): it is a different town, so another is drawn, after its
+ * own people have been counted.
+ */
+function sameTownAtTwoSizes(seed: string) {
+  const passedOver: string[] = [];
+  for (let n = 0; n < 6; n += 1) {
+    const at = n ? `${seed}:${n}` : seed;
+    const draw = drawPlace(at, "electorate-weight");
+    const where = `${draw.name} ${at}`;
+    const base = openTown(draw.seed, draw.key);
+    const scaled = openTown(draw.seed, draw.key, SCALE);
+    nobodyMissing(scaled, where);
+    const onlyIn = (a: typeof base, b: typeof base) =>
+      [...a.people.keys()].filter((id) => !b.people.has(id));
+    const differ = [...onlyIn(scaled, base), ...onlyIn(base, scaled)];
+    if (!differ.length) return { base, scaled, where };
+    passedOver.push(`${where}: ${differ.length} people named in one only`);
+  }
+  throw new Error(
+    `no drawn town names the same people at both sizes: ${passedOver.join("; ")}`,
+  );
+}
+
 it("counts each counted voter as many times as its household stands for, and a town without weights is unchanged", () => {
   const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(32).toString("hex");
-  const draw = drawPlace(seed, "electorate-weight");
-  const where = `${draw.name} ${seed}`;
-  const base = openTown(draw.seed, draw.key);
-  const scaled = openTown(draw.seed, draw.key, SCALE);
+  const { base, scaled, where } = sameTownAtTwoSizes(seed);
 
   // Records are the same people; each one carries its household's weight.
   const plain = countedResidents(base);

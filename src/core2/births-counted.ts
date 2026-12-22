@@ -620,7 +620,7 @@ function applyCountedPlaceDeaths(
   fromRecord: ReturnType<typeof applyCountedPlaceRecord>,
 ) {
   const { counted, people, weightOf, fifthOf, date, carry, core } = fromSetup;
-  const { weightOfPerson } = fromPeople;
+  const { weightOfPerson, cohortKey } = fromPeople;
   const { row } = fromRecord;
 
   // Deaths follow a serious illness, as a full person's do. The ill whose
@@ -662,7 +662,15 @@ function applyCountedPlaceDeaths(
     // for that many fewer households (the people who lived with them stay
     // in the counts, in the group's other households).
     const whole = weightOfPerson(person);
-    if (found.share !== undefined && found.share < whole) {
+    const inPart = found.share !== undefined && whole - found.share >= 1;
+    // Another death in the household since this illness began left too few
+    // households to spare its share: the whole record dies, and its cohort
+    // pays for the people that adds.
+    if (found.share !== undefined && !inPart) {
+      const key = cohortKey(person);
+      carry.deaths[key] = (carry.deaths[key] ?? 0) - (whole - found.share);
+    }
+    if (found.share !== undefined && inPart) {
       const died = assignDeathCause(api, {
         placeId,
         age: ageOf(person, date),
@@ -866,11 +874,10 @@ function applyCountedPlaceFall(
       // The cohort pays what it owes, rounded up to a person: never the
       // whole month's pool in one record, which put every death on the
       // oldest cohort and left the younger ones owed for a year.
-      // A record that has lost most of its households to earlier deaths
-      // stands for less than a person: it falls ill whole, and pays that
-      // much of the debt; only when no whole person is owed does the month
-      // stop. (Reading its weight under one as "nothing owed" ended the
-      // whole month's illnesses, so the town's deaths stalled.)
+      // A record that would be left standing for less than one household
+      // falls ill whole, and its cohort pays for all of it: nobody in town
+      // is a part of a person. Only when no whole person is owed does the
+      // month stop.
       const payable = Math.min(
         Math.ceil(debts[pick]! - 1e-9),
         Math.floor(owedNow + 1e-9),
@@ -878,7 +885,7 @@ function applyCountedPlaceFall(
       if (payable < 1) break;
       const take = Math.min(whole, payable);
       let share: number | undefined;
-      if (take < whole) share = take;
+      if (whole - take >= 1) share = take;
       const person = members.shift()!;
       debts[pick]! -= share ?? whole;
       const due = addDays(makeIsoDate(on), lead(person, on));

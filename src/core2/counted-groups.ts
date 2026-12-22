@@ -723,6 +723,12 @@ export class CountedStore {
           (x) => x.placeId === h.placeId && x.quarters === h.quarters,
         ),
       );
+    // The only record of its kind here (a town's one group home): they join the
+    // place's other homes, so meeting its one resident takes nobody off the counts.
+    if (!found.size)
+      found = near(
+        [...this.liveHouseholds()].filter((x) => x.placeId === h.placeId),
+      );
     if (!found.size) return people;
     const added = people / found.size;
     this.version++;
