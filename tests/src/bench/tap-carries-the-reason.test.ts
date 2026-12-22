@@ -78,6 +78,23 @@ function callsTown(draw: number): DrawnPlace {
 
 const HANDED_OVER = ":handed-over";
 
+/** Why a day of calls showed no donor to talk to: what each person called answered, and whether a gift named a bill to ask about. */
+function noDonor(calls: Json[]): string {
+  const core = benchWorld().core!;
+  const answers = calls.map((call) => String(call.why));
+  const about = [...core.durableLog.values()].filter(
+    (event) =>
+      event.kind === "campaign-gift" &&
+      event.date === core.date &&
+      !event.id.endsWith(HANDED_OVER) &&
+      event.facts?.billId,
+  ).length;
+  return `${[...new Set(answers)]
+    .sort()
+    .map((why) => `${answers.filter((row) => row === why).length} ${why}`)
+    .join(", ")}; ${about} of the gifts named a bill`;
+}
+
 /** People the player knows each hand over $15 today, away from the phone (as at a supporter's house party). */
 function giftsHandedOver(filingId: string): readonly string[] {
   const core = benchWorld().core!;
@@ -166,12 +183,11 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
         donors = ((day?.scene?.people ?? []) as Json[]).filter(
           (row) => row.talkable,
         );
-        tried.add(
-          day?.error ?? (gave.length ? "no line for their ask" : "no one gave"),
-        );
+        if (!donors.length)
+          tried.add(day?.error ?? noDonor((day?.calls ?? []) as Json[]));
       }
       if (!donors.length) {
-        passed.push(`${where}: ${[...tried].join(", ")}`);
+        passed.push(`${where}: ${[...tried].join(" / ")}`);
         continue;
       }
       const said: string[] = [];
