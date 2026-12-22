@@ -155,17 +155,30 @@ describe("a department head gone overnight", () => {
   }, 240_000);
 });
 
-describe.each(ROLES)("a %s's month", (role) => {
+describe.each(ROLES)("a %s's days", (role) => {
   it(`puts every duty on the calendar before its day, with who and what (draw ${seed})`, () => {
     const passed: string[] = [];
     for (let draw = 0; draw < 4; draw += 1) {
       const play = playAs(role, draw ? `${seed}:${draw}` : seed);
       const { core, personId, where } = play;
       const opened = core.date;
-      const mornings = playDays(play, 31);
-      const acts = officeActsOf(coreAPI(core), personId).filter(
-        (act) => act.date > opened && !NOT_BOOKED.has(act.kind),
-      );
+      const mornings = new Map(playDays(play, 31));
+      const booked = () =>
+        officeActsOf(coreAPI(core), personId).filter(
+          (act) => act.date > opened && !NOT_BOOKED.has(act.kind),
+        );
+      // A council's or county board's member has about two duties a month, so
+      // their weeks go on until the three acts are there.
+      for (
+        let more = 0;
+        more < 7 &&
+        booked().length <= 2 &&
+        core.people.get(personId as never)?.alive;
+        more += 1
+      )
+        for (const [date, items] of playDays(play, 10))
+          mornings.set(date, items);
+      const acts = booked();
       onAnEarlierCalendar(mornings, acts, where);
       // And back: a state office's day that was on the calendar came.
       if (role === "legislator" || role === "governor")
@@ -190,7 +203,7 @@ describe.each(ROLES)("a %s's month", (role) => {
           if (item.kind === "duty")
             expect(item.line, where).not.toMatch(/[_{}/]|\w:\w|\d{4}-\d{2}/);
       if (acts.length > 2) return;
-      // A quiet month shows too little: another holder is drawn. It is the holder's own doing, by
+      // Quiet weeks show too little: another holder is drawn. It is the holder's own doing, by
       // their death or by a duty they weighed on its day and left for something else.
       expect(
         !core.people.get(personId as never)?.alive ||
@@ -200,7 +213,7 @@ describe.each(ROLES)("a %s's month", (role) => {
       passed.push(`${where}: ${acts.length} acts`);
     }
     throw new Error(
-      `No ${role} did three acts of the office in a month: ${passed.join("; ")}`,
+      `No ${role} did three acts of the office in a hundred days: ${passed.join("; ")}`,
     );
   }, 240_000);
 });

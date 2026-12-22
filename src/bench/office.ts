@@ -71,6 +71,7 @@ import {
   meetingInProgress,
   meetingOf,
   officeActsOf,
+  OPENING_ACT,
   officeHost,
   officeJobsOf,
   prepareAct,
@@ -641,7 +642,7 @@ function doneLately(core: CoreState, personId: string) {
   return [
     ...letGoBy(core, personId, since),
     ...oneForEachTalk(officeActsOf(coreAPI(core), personId), true)
-      .filter((act) => act.date >= since)
+      .filter((act) => act.date >= since && act.detail !== OPENING_ACT)
       .map((act) =>
         act.kind === "committee" || act.kind === "interim-committee"
           ? { ...act, heading: committeeHeading(act.recordId) }

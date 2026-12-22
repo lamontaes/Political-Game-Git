@@ -11,6 +11,7 @@ import {
   stopsOf,
   type OfficeActRow,
 } from "../../../src/core2/modules/office-day";
+import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import { leaveAll, playAs, playDays } from "../../support/office-play";
 
@@ -68,7 +69,7 @@ describe("the note of what the office came to", () => {
     expect(oneForEachTalk(acts, true).map((act) => act.id)).toEqual(["a", "c"]);
   });
 
-  it(`leaves nothing out of Your office after sixty days with every switch off and ten pressed through (draw ${seed})`, () => {
+  it(`leaves nothing out of Your office after two months or more with every switch off and ten pressed through (draw ${seed})`, () => {
     const play = playAs("mayor", seed);
     const { core, personId, where } = play;
     const api = coreAPI(core);
@@ -85,25 +86,45 @@ describe("the note of what the office came to", () => {
     expect(Object.values(stopsOf(api, personId)).some(Boolean), where).toBe(
       false,
     );
+    // What the opening wrote as done before play is not the player's doing (Craig, Alaska: a town hall five months before the first day).
+    const holders = [
+      ...new Set(townSeats(api).flatMap((row) => row.holder?.personId ?? [])),
+    ];
+    expect(
+      holders.some((id) => officeActsOf(api, id).length > 0),
+      where,
+    ).toBe(true);
+    for (const id of holders)
+      expect(officeView(core, id).acts, `${where}: ${id}`).toEqual([]);
     playDays(play, 60);
-    const told = officeTold(core, personId, from);
+    let told = officeTold(core, personId, from);
+    // A small town's mayor has a duty or so a week: on until the note is full.
+    for (
+      let more = 0;
+      more < 12 && noteLines(told).lines.length < SHOWN;
+      more += 1
+    ) {
+      playDays(play, 10);
+      told = officeTold(core, personId, from);
+    }
     const { lines, more } = noteLines(told);
     process.stdout.write(
-      `${where}: ${told.length} lines in sixty days; the note says ${JSON.stringify(lines)} and ${more} more\n`,
+      `${where}: ${told.length} lines by ${core.date}; the note says ${JSON.stringify(lines)} and ${more} more\n`,
     );
     expect(told.length, where).toBeGreaterThan(SHOWN);
     expect(lines, where).toHaveLength(SHOWN);
     expect(new Set(lines).size, where).toBe(SHOWN);
-    // Ten days more, stopped for everything and answering nothing: what was asked goes by.
+    // Ten days more, stopped for everything and answering nothing: what was asked goes by. On until something was asked.
     stopFor(true);
-    playDays(play, 10, (stops) => {
-      if (!stops.includes("office-day.duty")) leaveAll(play);
-    });
+    const goneBy = () =>
+      officeHost.putOffs(api, personId).filter((r) => r.date >= from);
+    for (let more = 0; more < 9 && (!more || !goneBy().length); more += 1)
+      playDays(play, 10, (stops) => {
+        if (!stops.includes("office-day.duty")) leaveAll(play);
+      });
     const since = officeTold(core, personId, from);
     // Every day a duty went by is kept, in the words the note tells it in.
-    const letGo = officeHost
-      .putOffs(api, personId)
-      .filter((r) => r.date >= from);
+    const letGo = goneBy();
     const kept = officeView(core, personId).acts as {
       id?: string;
       key?: string;

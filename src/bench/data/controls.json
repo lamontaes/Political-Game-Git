@@ -622,15 +622,6 @@
       },
       "item-veto": {
         "item-veto:yes": "struck items from the bill"
-      },
-      "office-hours": {
-        "before-start": "before taking office"
-      },
-      "town-hall": {
-        "before-start": "before taking office"
-      },
-      "state-of-the-city": {
-        "before-start": "before taking office"
       }
     },
     "aYear": "a year",

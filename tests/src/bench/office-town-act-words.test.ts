@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { TOWN_ACT_DETAILS } from "../../../src/core2/modules/office-day";
+import {
+  OPENING_ACT,
+  TOWN_ACT_DETAILS,
+} from "../../../src/core2/modules/office-day";
 import { townSeats } from "../../../src/core2/modules/offices";
 import {
   bodyOf,
@@ -20,7 +23,7 @@ import { actionNames } from "../../../src/bench/words";
 import { actHeading, actValue } from "../../../src/bench/ui/office-screen.mjs";
 
 // A town official's acts on "What you have done" keep a short engine key in `detail` (Offices' O7:
-// `TOWN_ACT_DETAILS`): `sign:yes`, `for`, `attend:items`, `before-start`. The screen printed the key
+// `TOWN_ACT_DETAILS`): `sign:yes`, `for`, `attend:items`. The screen printed the key
 // as it stood. Each is now said from controls.json (`officeStops.townActDetail`), looked up by the
 // act's kind and its key together. Places are drawn on a seed nobody chose; TOWN_ACT_SEED replays a run.
 const seed = process.env.TOWN_ACT_SEED ?? randomBytes(10).toString("hex");
@@ -38,6 +41,8 @@ describe("a town act's detail key reads as words", () => {
       Object.values(townDetail).flatMap((byKey) => Object.keys(byKey)),
     );
     for (const key of TOWN_ACT_DETAILS) {
+      // Never on a screen: done before play began (office-note.test.ts).
+      if (key === OPENING_ACT) continue;
       const already = key in words.votes || key in words.absent;
       expect(already || worded.has(key), key).toBe(true);
     }
@@ -52,9 +57,6 @@ describe("a town act's detail key reads as words", () => {
       ["sign", "sign:yes"],
       ["veto", "veto:yes"],
       ["item-veto", "item-veto:yes"],
-      ["office-hours", "before-start"],
-      ["town-hall", "before-start"],
-      ["state-of-the-city", "before-start"],
     ];
     for (const [kind, detail] of pairs) {
       const said = actValue({ kind, detail }, words);

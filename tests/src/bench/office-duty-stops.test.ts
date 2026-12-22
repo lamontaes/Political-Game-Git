@@ -80,6 +80,14 @@ function answering(play: OfficePlay, days: number, how: "issue" | "pass") {
   return offered;
 }
 
+/** Four duties answered `how`, or half a year's worth: a quiet town's mayor is asked two or three times in eight weeks. */
+function untilFour(play: OfficePlay, how: "issue" | "pass") {
+  const offered = answering(play, 14, how);
+  for (let more = 0; more < 24 && offered.length <= 3; more += 1)
+    offered.push(...answering(play, 7, how));
+  return offered;
+}
+
 describe("a duty that needs the player", () => {
   it(
     `stops them on its day, after any shift, and is theirs when they do it (draw ${seed})`,
@@ -88,7 +96,7 @@ describe("a duty that needs the player", () => {
       const { core, where } = play;
       const from = core.date;
       stopFor(play, true);
-      const offered = answering(play, 14, "issue");
+      const offered = untilFour(play, "issue");
       expect(offered.length, where).toBeGreaterThan(3);
       // The first day of play stops for its duty like any other day.
       expect(offered[0]!.date, where).toBe(
@@ -129,7 +137,7 @@ describe("a duty that needs the player", () => {
       const { core, personId, where } = play;
       const from = core.date;
       stopFor(play, true);
-      const offered = answering(play, 14, "pass");
+      const offered = untilFour(play, "pass");
       expect(offered.length, where).toBeGreaterThan(3);
       const letGo = officeHost.putOffs(coreAPI(core), personId);
       const lines = officeTold(core, personId, from);

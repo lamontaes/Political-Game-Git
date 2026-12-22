@@ -196,13 +196,16 @@ export interface OfficeActRow {
   readonly cooled?: number;
 }
 
+/** The opening's own acts, which keep the custom's clock: done before play began, so no screen tells them as the player's. */
+export const OPENING_ACT = "before-start";
+
 /**
  * Short keys written into `OfficeActRow.detail` by the town office day:
  * never JSON and never free English. Screens words these keys alongside
  * the state act keys.
  */
 export const TOWN_ACT_DETAILS = [
-  "before-start",
+  OPENING_ACT,
   "0",
   "attend:items",
   "yes",
@@ -553,9 +556,9 @@ export function openingActs(api: CoreAPI): void {
           personId,
           kind,
           how: "own-choice",
-          recordId: `${kind}:before-start`,
+          recordId: `${kind}:${OPENING_ACT}`,
           position: null,
-          detail: "before-start",
+          detail: OPENING_ACT,
         },
         date,
       );
@@ -584,7 +587,7 @@ export function openingActs(api: CoreAPI): void {
         how: "own-choice",
         recordId: `state-of-the-city:${year - 1}`,
         position: null,
-        detail: "before-start",
+        detail: OPENING_ACT,
       },
       date,
     );
