@@ -2396,21 +2396,34 @@ type NonVotersRegistered = (voter: AskedVoter, date: string) => number;
  * share S of it is registered, those at home are registered at
  * (S - V) / (1 - V). V is what the voters the count asks would do between
  * them, so it is read from all of them before any one is decided.
+ *
+ * S is the survey's, from an election where a share T of the group voted.
+ * Where more of a group votes than did then, more of it is registered too, so
+ * its people at home stay as registered as the survey's were,
+ * (S - T) / (1 - T): V is read no higher than T. The two are the same share at
+ * V = T, and every survey row holds more registered people than voters, so
+ * the share is always above nothing.
  */
 function nonVotersRegistered(
   asked: Iterable<PollDayReasons>,
 ): NonVotersRegistered {
   const groups = new Map<
     string,
-    { people: number; voting: number; registered: number }
+    { people: number; voting: number; registered: number; voted: number }
   >();
   for (const row of asked) {
     const key = ageGroupOf(row.voter, row.input.date);
     const weight = row.named ? 1 : (row.voter.weight ?? 1);
-    const group = groups.get(key) ?? { people: 0, voting: 0, registered: 0 };
+    const group = groups.get(key) ?? {
+      people: 0,
+      voting: 0,
+      registered: 0,
+      voted: 0,
+    };
     group.people += weight;
     group.voting += weight * row.base;
     group.registered += weight * row.registration.surveyShare;
+    group.voted += weight * row.registration.surveyVoted;
     groups.set(key, group);
   }
   return (voter, date) => {
@@ -2420,13 +2433,8 @@ function nonVotersRegistered(
       throw new Error(
         `turnout: ${voter.id} (${key}) was not among the voters asked on ${date}`,
       );
-    const share =
-      (group.registered - group.voting) / (group.people - group.voting);
-    if (!(share > 0))
-      throw new Error(
-        `turnout: on ${date} more of the ${group.people} people aged ${key} would vote (${group.voting}) than are registered (${group.registered})`,
-      );
-    return share;
+    const voting = Math.min(group.voting, group.voted);
+    return (group.registered - voting) / (group.people - voting);
   };
 }
 
@@ -3874,6 +3882,8 @@ interface RegistrationReading {
   readonly why: "on" | "old-address" | "not-registered" | "after-deadline";
   /** The survey's registered share of citizens like them (the turnout calibration's), 0 to 1. */
   readonly surveyShare: number;
+  /** The share of those same citizens who voted in the survey's election, 0 to 1. */
+  readonly surveyVoted: number;
   readonly sameDay: boolean;
 }
 
@@ -3894,12 +3904,18 @@ function registrationReading(
     (voter as { birthDate?: string }).birthDate ?? person?.birthDate;
   const age = birthDate ? ageOn({ birthDate }, date) : 40;
   const usps = deps.usps;
-  const rate =
-    cpsRegistered(usps, cpsAgeBand(age)) ?? cpsRegistered(usps) ?? 0.7;
+  // Both shares come from one row of the survey.
+  const surveyShare = cpsRegistered(usps, cpsAgeBand(age));
+  const surveyVoted = cpsTurnout(usps, cpsAgeBand(age))?.turnout;
+  if (surveyShare === null || surveyVoted === undefined)
+    throw new Error(
+      `registration: the survey has no row for ${usps} at age ${age}`,
+    );
+  const survey = { surveyShare, surveyVoted, sameDay };
   if (person) {
     const deadline = sameDay ? null : addDays(makeIsoDate(date), -deadlineDays);
     const why = onTheList(deps, person, deadline);
-    return { share: why === "on" ? 1 : 0, why, surveyShare: rate, sameDay };
+    return { share: why === "on" ? 1 : 0, why, ...survey };
   }
   const counted = voter as {
     readonly weight?: number;
@@ -3918,7 +3934,7 @@ function registrationReading(
     deadlineDays,
   });
   const share = Math.min(1, Math.max(0, (1 - keptOffOf(deps, age)) * a + b));
-  return { share, why: "on", surveyShare: rate, sameDay };
+  return { share, why: "on", ...survey };
 }
 
 /**

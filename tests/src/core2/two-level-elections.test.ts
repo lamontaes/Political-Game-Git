@@ -51,11 +51,11 @@ const START = "2026-10-20";
 // 10.0 s and 10.4 s; tl-d 9.8 s and 9.8 s.
 // tl-a and tl-d again on Dec 22, twice the slower rounded: on GitHub 28.4 s
 // and 27.5 s, most of it opening the town and its legislature's past; alone
-// 21.6 s for tl-a.
+// 21.6 s for tl-a. tl-b the same day: 33.9 s on GitHub, 25.6 s alone.
 const CASES = [
   { seed: "tl-c", state: "US-VT", key: "5005725", limit: 45_000 },
   { seed: "tl-a", state: "US-NM", key: "3546100", limit: 60_000 },
-  { seed: "tl-b", state: "US-KS", key: "2061875", limit: 20_000 },
+  { seed: "tl-b", state: "US-KS", key: "2061875", limit: 70_000 },
   { seed: "tl-d", state: "US-WY", key: "5684852", limit: 60_000 },
 ] as const;
 
