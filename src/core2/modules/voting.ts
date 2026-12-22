@@ -8123,7 +8123,7 @@ function ticketRace(api: CoreAPI, race: Race, year: number): RaceRow | null {
  * (a state legislator who files for Congress is not also up for their own
  * seat), whether they went on to win, lose the primary or withdraw.
  */
-function filedForAnotherSeat(
+function leftOwnSeatToRun(
   api: CoreAPI,
   personId: string,
   seatId: string,
@@ -8224,7 +8224,7 @@ function seatRaceWinner(api: CoreAPI, raceId: string): void {
     serving[0] &&
     !(
       serving[0].personId &&
-      filedForAnotherSeat(api, serving[0].personId, race.seatId, race.date)
+      leftOwnSeatToRun(api, serving[0].personId, race.seatId, race.date)
     ) &&
     (race.nonpartisan
       ? lastRace?.winnerParty === race.winnerParty

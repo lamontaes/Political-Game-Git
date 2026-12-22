@@ -1442,12 +1442,14 @@ export function playerFilingBar(
     return api.state.date < filingWindowOpens(contest)
       ? "window-not-open"
       : "window-closed";
-  if (!office || !LOCAL_LEVELS.has(office.level ?? "")) return null;
-  // The body's other races on the same day: its seats up together.
-  const sameDay = seatsUpTogether(api, contest);
+  // One seat of a body at a time, at every level: a state house district's
+  // two seats and a town council's alike.
   const playerId = (api.state as CoreState).playerId;
   if (playerId && filedForAnotherSeat(api, contest, playerId))
     return "filed-elsewhere";
+  if (!office || !LOCAL_LEVELS.has(office.level ?? "")) return null;
+  // The body's other races on the same day: its seats up together.
+  const sameDay = seatsUpTogether(api, contest);
   // A district seat: only the home's own district.
   if (seat?.district)
     return seat.district === homeDistrict(api, contest.officeId, office)
@@ -1662,9 +1664,9 @@ function seatsUpTogether(api: CoreAPI, contest: ContestRow): ContestRow[] {
 
 /**
  * Whether a person already stands for another of the body's seats up that day.
- * One person seeks one seat on a body, whoever they are: the player is not
- * offered the second race (`playerFilingBar`), and nobody's papers for it are
- * taken (`checkEligibility`).
+ * One person seeks one seat on a body, whoever they are and at every level:
+ * the second race is not offered (`playerFilingBar`, `racesOpenTo`), and
+ * nobody's papers for it are taken (`checkEligibility`).
  */
 export function filedForAnotherSeat(
   api: CoreAPI,
@@ -1685,7 +1687,8 @@ export function filedForAnotherSeat(
  * less any race the person already stands in (a filing petitioning or on the
  * ballot, so a race filed in is never offered again). With `filedWith`, only
  * the races whose filings that office takes. A sitting member is not offered
- * another seat of their own body (`holdsAnotherSeatOnBody`). The other
+ * another seat of their own body (`holdsAnotherSeatOnBody`), nor a candidate
+ * a second of a body's seats up that day (`filedForAnotherSeat`). The other
  * eligibility checks are not made here; `checkEligibility` answers them for
  * each race.
  */
@@ -1703,6 +1706,7 @@ export function racesOpenTo(
     (row) =>
       !standingIn.has(row.id) &&
       !holdsAnotherSeatOnBody(api, row, personId) &&
+      !filedForAnotherSeat(api, row, personId) &&
       // Where the place's law bars standing for two offices, the second is not offered.
       !otherRaceOnBallot(api, personId, row) &&
       (filedWith === undefined ||
@@ -1937,8 +1941,7 @@ export function checkEligibility(
       met: false,
       required: "one race for a body on one day",
       actual: "stands for another seat on this body",
-      source:
-        '"I should only be able to run for one council seat." (owner, Nov 1); the same for every candidate (CTO\'s rule)',
+      source: "One person seeks one seat on a body (CTO's rule)",
     });
   // One office on a ballot where the place's law says so (E6, Dec 3): a
   // person already standing in another race on the same election day is

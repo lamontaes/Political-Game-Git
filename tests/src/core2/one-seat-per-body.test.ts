@@ -23,6 +23,12 @@ import { candidateChoices } from "../../../src/core2/modules/officials";
 import { allTerms, seatById } from "../../../src/core2/modules/offices";
 import { placeStateKey } from "../../../src/core2/place-map";
 import { oneOfficeRule } from "../../../src/core2/elections-reads";
+import {
+  partisanBallot,
+  stateOffices,
+  type OfficeWithSeats,
+  type SeatInput,
+} from "../../../src/core2/offices-state";
 import { partySide } from "../../../src/core2/party-sides";
 import { partyFieldsNominee } from "../../../src/core2/modules/candidacy";
 import { partiesHere } from "../../../src/core2/modules/parties";
@@ -31,6 +37,7 @@ import {
   fileStandingCandidates,
 } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
+import type { PersonId } from "../../../src/core2/types";
 
 // A person never holds two seats on one body (the CTO's rule): a sitting
 // member may file only for their own seat, for re-election; in an at-large
@@ -41,6 +48,17 @@ import { coreAPI } from "../../../src/core2/state";
 // when none has one.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const ATTEMPTS = 12;
+
+/** Whether an office elects two of these seats together, from the same voters. */
+const twoTogether = (
+  { seats }: OfficeWithSeats,
+  counts: (seat: SeatInput) => boolean,
+) => {
+  const races = seats
+    .filter(counts)
+    .map((s) => `${s.district}|${s.electionYear}`);
+  return new Set(races).size < races.length;
+};
 
 it(`a sitting member is not offered, and cannot file for, another seat of their body (seed ${seed})`, () => {
   setBookkeeping(false);
@@ -233,14 +251,120 @@ it(`nobody stands for two seats of one body on one day (seed ${seed})`, () => {
   );
 }, 1_200_000);
 
+// The same at a state's counter: a district that elects two members to one
+// chamber. A person who has filed for the first seat is offered neither the
+// second nor, by asking for it, its papers. Drawn only from places whose own
+// district elects two together and whose law lets one person stand for two
+// offices on a ballot, so this rule alone leaves the second race out.
+it(`whoever files for one of their state district's seats is not offered the other (seed ${seed})`, () => {
+  setBookkeeping(false);
+  const passedOver: string[] = [];
+  for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+    const place = drawPlace(seed, `one-seat-district:${attempt}`, (key) => {
+      const stateKey = placeStateKey(key);
+      return (
+        !!stateKey &&
+        oneOfficeRule(stateKey).rule === "allowed" &&
+        stateOffices(stateKey, key, gameStartDate()).some(
+          (row) =>
+            row.office.kind.startsWith("legislature") &&
+            twoTogether(row, (seat) => seat.coversTown),
+        )
+      );
+    });
+    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const api = coreAPI(core);
+    const race = allContests(api)
+      .filter(
+        (c) =>
+          c.level === "state" &&
+          c.district &&
+          c.filingOpens !== null &&
+          c.filingOpens > core.date &&
+          (seatById(api, c.seatId) as { coversTown?: boolean } | undefined)
+            ?.coversTown === true,
+      )
+      .map((c) => atLargeGroup(api, c))
+      .find((seats) => seats.length > 1);
+    if (!race) {
+      passedOver.push(`${where} (no district race for two seats to come)`);
+      continue;
+    }
+    const [first, second] = race as [ContestRow, ContestRow];
+    advanceCore(core, makeIsoDate(first.filingOpens!));
+    const offered = (personId: string) =>
+      racesOpenTo(api, personId).map((c) => c.id);
+    const person = [...core.people.values()].find(
+      (p) =>
+        p.alive &&
+        !filingsOfPerson(api, p.id).length &&
+        offered(p.id).includes(second.id) &&
+        [first, second].every((c) =>
+          checkEligibility(api, p.id, c.id, null).every((row) => row.met),
+        ),
+    );
+    if (!person) {
+      passedOver.push(`${where} (nobody free to file for either seat)`);
+      continue;
+    }
+    expect(
+      fileCandidacy(api, {
+        personId: person.id,
+        contestId: first.id,
+        platform: [],
+      }).status,
+      where,
+    ).not.toBe("refused");
+    expect(
+      checkEligibility(api, person.id, second.id, null)
+        .filter((c) => !c.met)
+        .map((c) => c.rule),
+      `${where}: the clerk's answer for ${second.id}`,
+    ).toEqual(["one-race-per-body"]);
+    expect(
+      offered(person.id),
+      `${where}: ${second.id} is offered though its papers would be refused`,
+    ).not.toContain(second.id);
+    // The player's own screens read one bar, and it gives the same answer.
+    const playerId = core.playerId;
+    core.playerId = person.id;
+    expect(playerFilingBar(api, second.id), where).toBe("filed-elsewhere");
+    core.playerId = playerId;
+    process.stdout.write(
+      `one seat of a district: ${where}, ${first.title} ${first.district}, ${race.length} seats; passed over ${passedOver.join("; ") || "none"}\n`,
+    );
+    return;
+  }
+  throw new Error(
+    `no drawn place has a state district with two seats to file for (seed ${seed}); passed over ${passedOver.join("; ")}`,
+  );
+}, 400_000);
+
 // A party with nobody filed puts someone up when filing closes. If the person
 // it would choose first already stands for another of the body's seats, it
-// chooses someone else: the seat is never left without its candidate.
+// chooses someone else: the seat is never left without its candidate. Drawn
+// only from places whose state elects two seats of one partisan body together.
 it(`a party whose first choice stands for another seat of the body puts someone else up (seed ${seed})`, () => {
   setBookkeeping(false);
   const passedOver: string[] = [];
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
-    const place = drawPlace(seed, `one-seat-nominee:${attempt}`);
+    const place = drawPlace(seed, `one-seat-nominee:${attempt}`, (key) => {
+      const stateKey = placeStateKey(key);
+      return (
+        !!stateKey &&
+        stateOffices(stateKey, key, gameStartDate()).some(
+          (row) =>
+            !row.office.districted &&
+            !row.office.kind.startsWith("legislature") &&
+            partisanBallot(stateKey, row.office.kind) &&
+            twoTogether(row, () => true),
+        )
+      );
+    });
     const where = `${place.name} (${place.key}), seed ${place.seed}`;
     const { core } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
@@ -253,44 +377,60 @@ it(`a party whose first choice stands for another seat of the body puts someone 
         !c.district &&
         c.filingDeadline > core.date,
     );
-    const seats = statewide
-      .map((c) =>
-        statewide.filter(
-          (o) => o.officeId === c.officeId && o.electionDate === c.electionDate,
-        ),
-      )
-      .find((group) => group.length > 1);
-    if (!seats) {
+    // Every pair of a body's seats up together, and whoever each party would
+    // choose first for the second of them, where it would put someone up at
+    // all and nobody of its side has filed. An officeholder: someone new is
+    // made for the one seat, and can stand for no other.
+    const pairs = statewide.flatMap((second) =>
+      statewide
+        .filter(
+          (o) =>
+            o.id !== second.id &&
+            o.officeId === second.officeId &&
+            o.electionDate === second.electionDate,
+        )
+        .slice(0, 1)
+        .map((first) => ({ first, second })),
+    );
+    if (!pairs.length) {
       passedOver.push(
         `${where} (no statewide body with two seats up together)`,
       );
       continue;
     }
-    const [first, second] = seats as [ContestRow, ContestRow];
-    // Whoever each party would choose first for the second seat, where it
-    // would put someone up at all and nobody of its side has filed.
-    const right = contestRightShare(api, second);
-    const pick = partiesHere(api)
-      .filter(
-        (party) =>
-          party.side !== 0 &&
-          partyFieldsNominee(api, party.side, right) &&
-          !filingsInContest(api, second.id).some(
+    let found: {
+      first: ContestRow;
+      second: ContestRow;
+      pick: { party: string; side: number; personId: string };
+    } | null = null;
+    for (const { first, second } of pairs) {
+      const right = contestRightShare(api, second);
+      for (const party of partiesHere(api)) {
+        if (
+          found ||
+          party.side === 0 ||
+          !partyFieldsNominee(api, party.side, right) ||
+          filingsInContest(api, second.id).some(
             (f) => partySide(f.party ?? null) === party.side,
-          ),
-      )
-      .map((party) => ({
-        party: party.name,
-        side: party.side,
-        personId: candidateChoices(api, second, party.name, 1)[0]?.id,
-      }))
-      .find((row) => row.personId && core.people.has(row.personId));
-    if (!pick) {
+          )
+        )
+          continue;
+        const id = candidateChoices(api, second, party.name, 1)[0]?.id;
+        if (id && core.people.has(id as PersonId))
+          found = {
+            first,
+            second,
+            pick: { party: party.name, side: party.side, personId: id },
+          };
+      }
+    }
+    if (!found) {
       passedOver.push(
-        `${where} (no party would choose an officeholder for ${second.id})`,
+        `${where} (no party's first choice for any of ${pairs.length} seats holds an office)`,
       );
       continue;
     }
+    const { first, second, pick } = found;
     api
       .moduleState(ELECTIONS_MODULE_ID)
       .table("filings")
