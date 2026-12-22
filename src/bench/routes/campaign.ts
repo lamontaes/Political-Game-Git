@@ -29,6 +29,7 @@ import { parameter } from "../../core2/parameters";
 import { joinPartyAs, announceForOffice, fileForOffice } from "../government";
 import type { Route } from "../session-state";
 import {
+  goOutWith,
   namesFor,
   requireCore,
   shownMinute,
@@ -202,19 +203,28 @@ export const campaignRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/campaign/day",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
-      const day = campaignDay(requireCore(), state.player.personId, {
-        filingId: url.searchParams.get("filingId") ?? "",
-        kind: url.searchParams.get("kind") ?? "",
-        outletId: url.searchParams.get("outletId") ?? undefined,
-      });
-      // A doors outing stages its porch scene now, while the player is out
-      // (the director stages it at the day's close otherwise).
-      if (url.searchParams.get("kind") === "canvass")
-        state.director?.stageDoors(requireCore(), state.player.personId);
+      const { met, ...day } = campaignDay(
+        requireCore(),
+        state.player.personId,
+        {
+          filingId: url.searchParams.get("filingId") ?? "",
+          kind: url.searchParams.get("kind") ?? "",
+          outletId: url.searchParams.get("outletId") ?? undefined,
+        },
+      );
+      // The doors that opened and the donors on the phone have their scenes
+      // now, while the player is out with them.
+      const id = state.player.personId as PersonId;
+      if (day.kind === "canvass") state.director?.stageDoors(requireCore(), id);
+      if (day.kind === "raise-money")
+        state.director?.stageCalls(requireCore(), id, met);
       // The outing's hours come off the same clock the packet reports.
       const spent = state.player.spend(day.hours);
       send(200, {
         ...day,
+        ...(met.length
+          ? { scene: goOutWith(requireCore(), id, { kind: day.kind, met }) }
+          : {}),
         ...(spent
           ? { packet: spent.packet, names: namesFor(spent.packet) }
           : {}),
