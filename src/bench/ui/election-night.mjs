@@ -1,13 +1,13 @@
 // Election night (owner, Oct 26: "its own pop-up menu kind of thing"; mock pl-night): the
 // title, then strips: the count as the places report (names and votes), what the narrator
-// says of it, and the way on. A step is { lines: [{ text }], totals: [{ name, votes }] } or,
+// says of it, and the way on. A step is { lines: [{ text }], totals: [{ name, votes, elected }] } or,
 // last, { nation: { lines, races } }.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { stripSection, introText, dotRows } from "./strips.mjs";
 
 /**
- * `step`; `title`; `labels`: { count, nation, vote, votes, marginBy, points, next, close };
+ * `step`; `title`; `labels`: { count, nation, vote, votes, elected, marginBy, points, next, close };
  * `last`: whether Next ends the night; `onNext()`.
  */
 export function electionNight({ title, step, labels, last, onNext }) {
@@ -18,7 +18,7 @@ export function electionNight({ title, step, labels, last, onNext }) {
       }))
     : step.totals.map((entry) => ({
         label: entry.name,
-        value: `${entry.votes.toLocaleString("en-US")} ${entry.votes === 1 ? labels.vote : labels.votes}`,
+        value: `${entry.votes.toLocaleString("en-US")} ${entry.votes === 1 ? labels.vote : labels.votes}${entry.elected ? ` · ${labels.elected}` : ""}`,
       }));
   const lines = (step.nation ?? step).lines.map((line) => introText(line.text));
   const next = makeButton({
@@ -39,7 +39,7 @@ export function electionNight({ title, step, labels, last, onNext }) {
         step.nation ? labels.nation : labels.count,
         dotRows(rows),
       ),
-      stripSection(2, labels.call, ...lines),
+      ...(lines.length ? [stripSection(2, labels.call, ...lines)] : []),
     ),
     next,
   );

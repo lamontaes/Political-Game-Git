@@ -295,8 +295,10 @@ export function electionNight(core: CoreState, personId: string) {
   const place = townName(api);
   const office = fact(race.title, race.contestId);
   const names = new Map(race.candidates.map((row) => [row.id, row.name]));
-  const steps: { lines: Line[]; totals: { name: string; votes: number }[] }[] =
-    [];
+  const steps: {
+    lines: Line[];
+    totals: { name: string; votes: number; elected?: boolean }[];
+  }[] = [];
   const open = electionDayLine(
     "returns-open",
     { office, ...(place ? { place: fact(place) } : {}) },
@@ -358,29 +360,29 @@ export function electionNight(core: CoreState, personId: string) {
       steps.push({ lines, totals: board(row.running) });
     });
   // The call: the count's own totals, every ballot in the race.
-  const winnerName = result.winnerId ? nameOf(api, result.winnerId) : null;
   const callLines: Line[] = [];
-  const winner = winnerName ? fact(winnerName, recordId) : null;
-  // More than one seat in the race: the bank's pieces for it read how many and who (S50).
+  // A race for several seats has several winners, and no line may name one of them as the winner:
+  // its pieces read `winners` and `seats` instead (S50).
   const seatedNames = race.winners.map((row) => fact(row.name, row.id));
   const several = seatedNames.length > 1;
-  const call = winner
+  const winnerName =
+    result.winnerId && !several ? nameOf(api, result.winnerId) : null;
+  const won: Record<string, DayFact> | null = several
+    ? {
+        seats: fact(count(seatedNames.length), recordId),
+        winners: fact(nameList(seatedNames.map((row) => row.text)), recordId),
+        several: fact("yes", recordId),
+      }
+    : winnerName
+      ? { winner: fact(winnerName, recordId) }
+      : null;
+  const call = won
     ? electionDayLine(
         race.unopposed ? "returns-unopposed" : "returns-call",
         {
-          winner,
+          ...won,
           office,
           cast: fact(count(race.electorate), recordId),
-          ...(several
-            ? {
-                seats: fact(count(seatedNames.length), recordId),
-                winners: fact(
-                  nameList(seatedNames.map((row) => row.text)),
-                  recordId,
-                ),
-                several: fact("yes", recordId),
-              }
-            : {}),
         },
         moment("call"),
       )
@@ -391,7 +393,7 @@ export function electionNight(core: CoreState, personId: string) {
       "returns-mine",
       {
         [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
-        ...(winner ? { winner } : {}),
+        ...(won ?? {}),
       },
       moment("mine"),
     );
@@ -413,9 +415,11 @@ export function electionNight(core: CoreState, personId: string) {
     : null;
   steps.push({
     lines: callLines,
+    // Every seat the count filled, marked on the board beside its winner's votes.
     totals: race.candidates.map((row) => ({
       name: row.name,
       votes: row.votes,
+      elected: race.winners.some((winner) => winner.id === row.id),
     })),
   });
   return {
