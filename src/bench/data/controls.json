@@ -1280,9 +1280,6 @@
   "here": {
     "more": "and {count} more"
   },
-  "tv": {
-    "live": "Live"
-  },
   "talkBox": {
     "noLie": "There is nothing false you could say here.",
     "continue": "Continue",

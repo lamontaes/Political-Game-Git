@@ -1030,7 +1030,12 @@ export function momentStagedPanel(
       gap: "This moment has no schedule row: the director scored it but staged nothing for it.",
     };
   const rows: WhyRow[] = [
-    { label: "outcome", value: OUTCOME_SAID[entry.outcome] ?? entry.outcome },
+    {
+      label: "outcome",
+      value: entry.opensTheGame
+        ? "staged, and the game opens on it"
+        : (OUTCOME_SAID[entry.outcome] ?? entry.outcome),
+    },
     ...entry.bindings.map((row) => ({
       label: `scene ${row.typeKey}`,
       value: `set at ${row.setting.kind}`,
