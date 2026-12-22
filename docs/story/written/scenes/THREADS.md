@@ -118,6 +118,45 @@ A short one. He never wanted it as much as you did, and he's better at some of i
 | 2     | Whose quarter is it? (`thread-lyle-heads`) | You and Lyle Fenster watched the recount together        | You go first         |
 | 3     | Third base (`thread-lyle-the-shirts`)      | You and Lyle Fenster settled it with his wedding quarter | Whose quarter is it? |
 
+## Ruben Salcedo and the ticket
+
+He spent the rent on a plane ticket to ask you for help with the rent, and he sat next to you the whole way. He only wants to say it right. His wife only wants to know what the program was called.
+
+| Order | Scene                                    | Opened by                                                           | Which comes from |
+| ----- | ---------------------------------------- | ------------------------------------------------------------------- | ---------------- |
+| 1     | You be them (`thread-ruben-you-be-them`) |                                                                     |                  |
+| 2     | Ten o'clock (`thread-ruben-ten-oclock`)  | You didn't tell Ruben Salcedo who you were                          | You be them      |
+| 3     | Which rent (`thread-ruben-which-rent`)   | You told Lindsay Tran to put Ruben Salcedo's rent money in a speech | Ten o'clock      |
+
+## Shay Burdette, the sixth person
+
+She stood up for a raise that could cost one job, and it's hers. What she wants from you afterward depends on whether you told her.
+
+| Order | Scene                                               | Opened by                                           | Which comes from       |
+| ----- | --------------------------------------------------- | --------------------------------------------------- | ---------------------- |
+| 1     | The back of a feed bag (`thread-shay-the-feed-bag`) |                                                     |                        |
+| 2     | Lack of work (`thread-shay-lack-of-work`)           | You told Shay Burdette nothing was the matter       | The back of a feed bag |
+| 3     | Wednesdays (`thread-shay-wednesdays`)               | You told Shay Burdette the truth before the signing | The back of a feed bag |
+
+## The Freemans' couch
+
+They're selling everything and moving for work. One thing you say on the radio decides whether they stay, and other people in town were listening.
+
+| Order | Scene                                                 | Opened by                                                       | Which comes from  |
+| ----- | ----------------------------------------------------- | --------------------------------------------------------------- | ----------------- |
+| 1     | The couch is gray (`thread-odette-the-couch-is-gray`) |                                                                 |                   |
+| 2     | Any word (`thread-odette-any-word`)                   | You told Odette Freeman on the radio that something was coming  | The couch is gray |
+| 3     | Don't nod (`thread-odette-dont-nod`)                  | You said on the radio that if there was work in Tulsa, you'd go | The couch is gray |
+
+## Drew's friends from school
+
+Your partner teaches, and you voted against the raise. Drew's never told them it was you.
+
+| Order | Scene                                                | Opened by                     | Which comes from  |
+| ----- | ---------------------------------------------------- | ----------------------------- | ----------------- |
+| 1     | In with the coats (`thread-drew-with-the-coats`)     |                               |                   |
+| 2     | Three balls for a dollar (`thread-drew-three-balls`) | You and Kiersten Lau have met | In with the coats |
+
 ## The pool
 
 A girl teaches swimming on dry cement, and you tell her there'll be water. The money for it is already gone, and nobody knows it yet.
