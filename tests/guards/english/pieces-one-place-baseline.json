@@ -70,9 +70,6 @@
     "src/bench/montage.ts": {
       "name": 1
     },
-    "src/bench/office-cases.ts": {
-      "name": 1
-    },
     "src/bench/officeholders.ts": {
       "name": 1
     },
