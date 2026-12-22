@@ -1,0 +1,41 @@
+name: Played path draws (throwaway)
+on:
+  push:
+    branches: [claude/b1-played-path-draws]
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        word: [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22.13.0, cache: npm }
+      - run: npm ci
+      - run: |
+          eval $(node --import tsx tests/golden-path/zz-draw.mjs ${{ matrix.word }})
+          s=$(date +%s%3N); c=0
+          node --import tsx tests/golden-path/path-check.ts || c=$?
+          echo "RESULT ${{ matrix.word }} exit $c $(( $(date +%s%3N) - s )) ms"
+          exit $c
+  break:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        name: [votes-zeroed, votes-gone, counted-lost, places-lost, primary-zeroed, primary-emptied, primary-party-lost, filing, count, vote, sign, outings-refused]
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22.13.0, cache: npm }
+      - run: npm ci
+      - run: bash tests/golden-path/zz-break.sh ${{ matrix.name }}
