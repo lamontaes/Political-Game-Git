@@ -2,7 +2,7 @@ import { execFileSync } from "child_process";
 import { readFileSync } from "fs";
 import path from "path";
 
-/** The scanner behind tests/guards/no-steering.test.ts (and the script that writes its baseline). */
+/** The scanner behind tests/guards/no-steering.test.ts. */
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 

@@ -6,6 +6,7 @@
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { dropPlate } from "./choice-menu.mjs";
+import { MONTH_NAMES } from "../../english/plain-words.mjs";
 
 /** Days in a month, the creator's way: February keeps 28 (a leap day is never offered). */
 const daysIn = (month) => new Date(Date.UTC(2001, month, 0)).getUTCDate();
@@ -159,3 +160,16 @@ export function datePicker({ labels, monthNames, yearsFor, onChange, empty }) {
     });
   return root;
 }
+
+/** Dev mode's picker: any day of a run, from the first year the game simulates, empty until picked. */
+export const anyDayPicker = (dateWords) =>
+  datePicker({
+    labels: dateWords,
+    monthNames: MONTH_NAMES,
+    empty: dateWords.pick,
+    yearsFor: async () =>
+      Array.from({ length: 201 }, (_, i) => ({
+        year: 1925 + i,
+        label: String(1925 + i),
+      })),
+  });

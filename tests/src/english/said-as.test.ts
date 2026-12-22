@@ -290,6 +290,27 @@ describe("the employer said again by a worker", () => {
   });
 });
 
+describe("an employer's name inside a job's title", () => {
+  it("stays, while the same words on their own become 'there' or 'work'", () => {
+    const said = nameOnceThen(
+      [
+        "I'm with the state.",
+        "Mostly I'm the state auditor.",
+        "The state is a big place.",
+      ],
+      "the state",
+      "worker",
+      false,
+      ["the state auditor"],
+    );
+    expect(said.texts).toEqual([
+      "I'm with the state.",
+      "Mostly I'm the state auditor.",
+      "Work is a big place.",
+    ]);
+  });
+});
+
 describe("a state's own government said in talk", () => {
   const said = (level: string, key: string) =>
     ownGovernmentSaid({ kind: "state", level, key });
