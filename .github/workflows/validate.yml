@@ -490,7 +490,10 @@ jobs:
     needs: scope
     if: needs.scope.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # The slowest place on the slowest machine measured: 47 minutes of play and 5.4 of
+    # setup (scripts/core2-guard/policies.json, jobSpecBudgetReason). The runner stops
+    # first, so it can say how far the path got.
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -581,7 +584,7 @@ jobs:
           echo "played-path=$played_path"
           docs_only='${{ needs.scope.outputs.docs_only }}'
           if [[ "$played_path" != "success" && ! ( "$docs_only" == "true" && "$played_path" == "skipped" ) ]]; then
-            echo "The played path stopped before a counted election or a voted bill: read the played-path job."
+            echo "The played path stopped before a counted election or a voted bill, or ran out of time: the played-path job says which."
             exit 1
           fi
           screen_checks='${{ needs.screen-checks.result }}'
