@@ -1,0 +1,347 @@
+{
+  "id": "silent-appointed-repeat-after-me",
+  "title": "Repeat after me",
+  "stage": "on-ramp",
+  "tone": "light",
+  "pattern": "Silent moment 9: somebody is appointed",
+  "place": "The front hall of the town hall, for the swearing-in",
+  "people": [
+    {
+      "id": "mayor",
+      "role": "the mayor, who picked you",
+      "example": "Mayor Bonnie Krall",
+      "age": 62,
+      "knows_you": "She's just given you the parks",
+      "wants": "To get through it before the photographer has to leave",
+      "knows": "Who else was on her list",
+      "has_wrong": "Thinks he took it well",
+      "label": "The mayor"
+    },
+    {
+      "id": "emmett",
+      "role": "the one who was next on her list, and who got handed the Bible to hold",
+      "example": "Emmett Rand",
+      "age": 54,
+      "knows_you": "You got it, and he didn't",
+      "wants": "For you to know about the boiler",
+      "knows": "Where everything's buried",
+      "has_wrong": "",
+      "label": "The man holding the Bible"
+    }
+  ],
+  "needs": [
+    "Mayor Bonnie Krall has just appointed you to run the town's parks (official-appointed, you're the one appointed)",
+    "Emmett Rand was next on her list (the people she weighed, in order, are on the record)"
+  ],
+  "fills": [
+    "What you were appointed to comes from the record; in the lines it's the parks",
+    "Who came next on the list comes from the record; in the lines it's Emmett Rand, and what he says he knows fits what he does for a living",
+    "What's left to spend on the parks comes from the town's budget; if there is some, the last line of that ending changes",
+    "What the oath says is the scene's own; it's plain, and it's short",
+    "'She' for the mayor, and 'he' for Emmett, come from their records"
+  ],
+  "sources": [
+    "Pattern A18, 'The appointment with a string on it' (docs/story/scene-patterns.json). Shape taken: what comes along with the post that nobody mentions when they give it to you."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "mayor",
+      "text": "Put your hand on it, and say it after me. \"I will do this job faithfully.\"",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "The Bible's a big one, and somebody has to hold it, so somebody handed it to Emmett Rand. He's got it out flat on both arms, like a tray. He's got on a new suit, and the tag's still on the sleeve. He was next on her list.",
+      "replies": [
+        {
+          "text": "\"I will do this job faithfully.\"",
+          "next": "a3"
+        },
+        {
+          "text": "(To him, low.) I didn't know you were up for it, too.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "emmett",
+      "text": "There's a boiler under the bandstand.",
+      "replies": [
+        {
+          "text": "(Low.) What?",
+          "next": "a5"
+        },
+        {
+          "text": "(Keep looking at the mayor.)",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "emmett",
+      "text": "Say the words. She's waiting on you.",
+      "replies": [
+        {
+          "text": "\"I will do this job faithfully.\"",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "emmett",
+      "text": "It's not on any of the maps. Don't let them dig there.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "mayor",
+      "text": "\"I will look after what belongs to the town.\"",
+      "replies": [
+        {
+          "text": "\"I will look after what belongs to the town.\"",
+          "next": "b2"
+        },
+        {
+          "text": "(Low.) How do you know about the boiler?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "emmett",
+      "text": "It's yours now. The boiler.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "emmett",
+      "text": "I put it out. It caught fire, and I put it out, and I never told anybody. She's waiting.",
+      "replies": [
+        {
+          "text": "\"I will look after what belongs to the town.\"",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "Somebody's baby starts up in the back. The mayor holds up one finger, and she smiles, and she waits for it to stop. So there's a minute. Emmett shifts the Bible. It's heavy, and his arms have started to shake.",
+      "replies": [
+        {
+          "text": "You ought to have gotten it.",
+          "next": "c1"
+        },
+        {
+          "text": "Did she tell you why?",
+          "next": "c2"
+        },
+        {
+          "text": "Would you help me? I don't know where anything is.",
+          "next": "c3"
+        },
+        {
+          "text": "Do you want me to take that for a second?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "emmett",
+      "text": "Don't say that with your hand on this.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "emmett",
+      "text": "She said it was close. It wasn't close. I saw the paper. It was on her desk, and I can read upside down.",
+      "replies": [
+        {
+          "text": "What did it say?",
+          "next": "c5"
+        },
+        {
+          "text": "I'm sorry.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "emmett",
+      "text": "It said, \"Knows everything. Nobody likes to call him.\"",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "emmett",
+      "text": "I don't know yet. Ask me when I'm not holding something.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "emmett",
+      "text": "You can't hold it and swear on it. You'd look like you were stealing it.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "mayor",
+      "text": "There we go. Last one. \"And I will ask for help when I need it.\"",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "She looks at you, and then her eyes go to Emmett, just for a second. She wrote that one herself. She's pleased with it.",
+      "replies": [
+        {
+          "text": "\"And I will ask for help when I need it.\"",
+          "next": "d3"
+        },
+        {
+          "text": "(Say it to him, and not to her.) \"And I will ask for help when I need it.\"",
+          "next": "d4"
+        },
+        {
+          "text": "Does it have to say that?",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "mayor",
+      "text": "That's it! You're it! Congratulations!",
+      "next": "e1"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "It gets a nice little sound out of the crowd. Emmett's ears turn red. He looks down at the Bible as if it had said something to him.",
+      "next": "d4b"
+    },
+    {
+      "id": "d4b",
+      "who": "emmett",
+      "text": "Don't make a show out of me.",
+      "next": "e1"
+    },
+    {
+      "id": "d5",
+      "who": "mayor",
+      "text": "It's what it says, dear. I typed it.",
+      "next": "d5b"
+    },
+    {
+      "id": "d5b",
+      "who": "emmett",
+      "text": "Just say it. It's getting heavy.",
+      "replies": [
+        {
+          "text": "\"And I will ask for help when I need it.\"",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "Everybody claps. The photographer wants you, and the mayor, and the Bible. He waves at Emmett to step to the left, out of it, and Emmett can't put the Bible down anywhere, so he goes, and it goes with him.",
+      "replies": [
+        {
+          "text": "Get in here, Emmett.",
+          "next": "e2"
+        },
+        {
+          "text": "(Take the picture.)",
+          "next": "e3"
+        },
+        {
+          "text": "I want you to run it with me, Emmett. I'll find the money.",
+          "next": "e4",
+          "lie": "You don't know that there's any money.",
+          "records": ["You told Emmett Rand you'd find the money to hire him"]
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "mayor",
+      "text": "Oh, yes, Emmett, get in!",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "emmett",
+      "text": "That's all right.",
+      "next": "e2c"
+    },
+    {
+      "id": "e2c",
+      "who": "mayor",
+      "text": "Get in!",
+      "end": "So there's a picture. You're laughing, and the mayor's laughing, and there's a man on the end in a very good suit. He's looking at the bandstand, out the window.",
+      "records": ["You had Emmett Rand get into the picture"]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "By the time you can see again from the flash, the Bible's on a folding chair, with a piece of paper sticking out of it. It's a map of the park, done in pencil. It's got the boiler on it, and nine other things.",
+      "end": "You go out to the front steps, and he's already pulling out. You wave at him. He sees you do it.",
+      "records": [
+        "Emmett Rand left you a map of what's under the park",
+        "Emmett Rand drove off without speaking to you"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "emmett",
+      "text": "How much?",
+      "replies": [
+        {
+          "text": "I don't know yet.",
+          "next": "e5"
+        },
+        {
+          "text": "Enough.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "emmett",
+      "text": "Then don't say it till you do. I already told everybody at the barbershop about this one.",
+      "end": "He gives you the Bible. He just puts it in your arms, and lets go, and it's a good deal heavier than it looked.",
+      "records": ["Emmett Rand doesn't believe you'll find the money"]
+    },
+    {
+      "id": "e6",
+      "who": "mayor",
+      "text": "Enough what?",
+      "next": "e6b"
+    },
+    {
+      "id": "e6b",
+      "who": "emmett",
+      "text": "They're going to hire me. With what's left in the parks.",
+      "next": "e6c"
+    },
+    {
+      "id": "e6c",
+      "who": "mayor",
+      "text": "There isn't anything left in the parks.",
+      "end": "She's still smiling, for the camera. So are you. \"I know there isn't,\" Emmett says. \"I did the books on it for her. For nothing.\"",
+      "records": ["Emmett Rand knows you promised him money that isn't there"]
+    }
+  ]
+}

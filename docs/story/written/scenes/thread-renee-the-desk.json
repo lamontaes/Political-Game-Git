@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "renee",
-      "role": "your best friend, divorced, with a daughter in school",
+      "role": "your best friend, divorced, with a son in high school",
       "example": "Renee Castillo",
       "age": 38,
       "knows_you": "Since high school. She has a key to your place.",
@@ -74,7 +74,7 @@
     {
       "id": "a2",
       "who": "renee",
-      "text": "That's for Theo. They won't let me give it to him. They got him in a car, it wasn't his car. It wasn't the other kid's, either. They were just driving it around. They drove it to the reservoir and looked at it.",
+      "text": "That's for Theo. They won't let me give it to him. They got him in a car, it wasn't his car. It wasn't DeShawn's, either. They were just driving it around. They drove it to the reservoir and looked at it.",
       "replies": [
         {
           "text": "Is he hurt?",
@@ -85,7 +85,7 @@
           "next": "a4"
         },
         {
-          "text": "What other kid?",
+          "text": "Who's DeShawn?",
           "next": "a5"
         }
       ]
@@ -105,7 +105,7 @@
     {
       "id": "a5",
       "who": "renee",
-      "text": "DeShawn. DeShawn Pratt. You've met him, he ate all the ribs. His mom's at work, she doesn't even know yet.",
+      "text": "DeShawn Pratt. You've met him, he ate all the ribs. His mom's at work, she doesn't even know yet.",
       "next": "b1"
     },
     {

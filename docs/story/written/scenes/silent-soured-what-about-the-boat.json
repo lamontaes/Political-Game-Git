@@ -1,0 +1,407 @@
+{
+  "id": "silent-soured-what-about-the-boat",
+  "title": "What about the boat?",
+  "stage": "on-ramp",
+  "tone": "comic",
+  "pattern": "Silent moment 13: a falling-out with somebody you know",
+  "place": "The town dump, next to the pile for metal",
+  "people": [
+    {
+      "id": "duncan",
+      "role": "a friend of yours who's gone cold on you",
+      "example": "Duncan Frye",
+      "age": 49,
+      "knows_you": "You were best friends, or he'd have said so",
+      "wants": "For you to know what you did without him having to say it",
+      "knows": "What you did",
+      "has_wrong": "",
+      "label": "Duncan"
+    }
+  ],
+  "needs": [
+    "You and a friend were close, and now you aren't (a tie that's soured; the record doesn't always say why, and this is for when it doesn't)"
+  ],
+  "fills": [
+    "Who it is comes from the record; in the lines it's Duncan Frye",
+    "What you guess at is only what you say; none of it goes on any record as having happened",
+    "The call in the night is what he says it was over; if the record does say why the tie went bad, that goes in its place",
+    "'He' and 'him' come from his record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC052 (University of California, Santa Barbara), read through a summary. Shape taken: two people who know what they're not talking about, and one of them won't say it first."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "duncan",
+      "text": "That goes in the other pile.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You've got a box fan in your arms. Duncan Frye's in the back of his truck, throwing off pieces of a fence. He's got his sunglasses on, and it's cloudy. He hasn't called you back, and the last time you saw him at the store, he got very interested in the soup.",
+      "replies": [
+        {
+          "text": "Hey, Duncan.",
+          "next": "a3"
+        },
+        {
+          "text": "It's metal.",
+          "next": "a4"
+        },
+        {
+          "text": "Are you mad at me?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "duncan",
+      "text": "Hey.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "duncan",
+      "text": "It's got a cord. Cords go over there.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "duncan",
+      "text": "No.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "He throws a board. It goes a lot farther than it has to.",
+      "replies": [
+        {
+          "text": "What did I do?",
+          "next": "b2"
+        },
+        {
+          "text": "Need a hand with that?",
+          "next": "b3"
+        },
+        {
+          "text": "Well. See you.",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "duncan",
+      "text": "Nothing. You didn't do anything.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "duncan",
+      "text": "I've got it.",
+      "next": "b3b"
+    },
+    {
+      "id": "b3b",
+      "who": "narrator",
+      "text": "You get up there and take the other end anyway. He lets you. You do three boards that way, without a word, and it's the nicest it's been in a while.",
+      "next": "c1"
+    },
+    {
+      "id": "x1",
+      "who": "duncan",
+      "text": "See you.",
+      "end": "You put the fan in with the fans. When you drive out, he's sitting on his tailgate with his glasses off. There's still half a fence in the truck.",
+      "records": ["You and Duncan Frye still aren't talking"]
+    },
+    {
+      "id": "c1",
+      "who": "duncan",
+      "text": "If you don't know, I'm not going to be the one to tell you.",
+      "replies": [
+        {
+          "text": "Is it about the wedding?",
+          "next": "d1"
+        },
+        {
+          "text": "Is it about the money?",
+          "next": "d2"
+        },
+        {
+          "text": "Is it what I said about your singing?",
+          "next": "d3"
+        },
+        {
+          "text": "I don't know, Duncan. I honestly don't.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "duncan",
+      "text": "What about the wedding?",
+      "replies": [
+        {
+          "text": "Nothing.",
+          "next": "d1b"
+        },
+        {
+          "text": "I told people you cried.",
+          "next": "d1c"
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "duncan",
+      "text": "What about the wedding?",
+      "replies": [
+        {
+          "text": "I told people you cried.",
+          "next": "d1c"
+        }
+      ]
+    },
+    {
+      "id": "d1c",
+      "who": "duncan",
+      "text": "You told people?",
+      "next": "d1d"
+    },
+    {
+      "id": "d1d",
+      "who": "narrator",
+      "text": "He's taken off the sunglasses. That wasn't it. You can see that it wasn't it, and you can see it going in next to whatever it is.",
+      "next": "e1"
+    },
+    {
+      "id": "d2",
+      "who": "duncan",
+      "text": "What money?",
+      "replies": [
+        {
+          "text": "The twenty. From the ball game.",
+          "next": "d2b"
+        },
+        {
+          "text": "Never mind.",
+          "next": "d2b"
+        }
+      ]
+    },
+    {
+      "id": "d2b",
+      "who": "duncan",
+      "text": "I thought I lost that! I looked in the couch! I took the couch apart!",
+      "next": "e1"
+    },
+    {
+      "id": "d3",
+      "who": "duncan",
+      "text": "What'd you say about my singing?",
+      "replies": [
+        {
+          "text": "I didn't say it to you?",
+          "next": "d3b"
+        },
+        {
+          "text": "That you're loud.",
+          "next": "d3c"
+        }
+      ]
+    },
+    {
+      "id": "d3b",
+      "who": "duncan",
+      "text": "No! Who'd you say it to?",
+      "next": "e1"
+    },
+    {
+      "id": "d3c",
+      "who": "duncan",
+      "text": "I'm supposed to be loud. I'm the back row.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "duncan",
+      "text": "That's not it. But keep going. This is great.",
+      "replies": [
+        {
+          "text": "Was it the boat?",
+          "next": "e2"
+        },
+        {
+          "text": "I'm going to stop guessing.",
+          "next": "f1"
+        },
+        {
+          "text": "Was it your birthday?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "duncan",
+      "text": "What about the boat?",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "narrator",
+      "text": "You don't say anything. He gets down out of the truck. He's got a piece of fence in his hand, and he's forgotten about it.",
+      "next": "e2c"
+    },
+    {
+      "id": "e2c",
+      "who": "duncan",
+      "text": "You told me it was like that when you got it.",
+      "replies": [
+        {
+          "text": "It was mostly like that.",
+          "next": "e2d"
+        },
+        {
+          "text": "It was fine when I got it. I hit the dock.",
+          "next": "e2e",
+          "records": ["You told Duncan Frye you were the one who hit the dock"]
+        }
+      ]
+    },
+    {
+      "id": "e2d",
+      "who": "duncan",
+      "text": "Mostly.",
+      "next": "f1"
+    },
+    {
+      "id": "e2e",
+      "who": "duncan",
+      "text": "I yelled at the kid at the marina over that. I called him up at home, and I said things.",
+      "next": "f1"
+    },
+    {
+      "id": "e3",
+      "who": "duncan",
+      "text": "You came to my birthday. You were the only one who stayed and did the dishes. Why would I be mad about my birthday?",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "A front loader comes by, beeping, and you both have to stand back against the truck and wait. It takes its time. It scoops up the whole pile of fence and drives away with it.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "duncan",
+      "text": "I called you. In the middle of the night. You picked up, and you said, \"Can it wait till morning?\" And I said, \"Sure.\"",
+      "replies": [
+        {
+          "text": "What was it?",
+          "next": "g1"
+        },
+        {
+          "text": "I don't remember that.",
+          "next": "g2"
+        },
+        {
+          "text": "You said it could wait.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "duncan",
+      "text": "It waited.",
+      "replies": [
+        {
+          "text": "Duncan. What was it?",
+          "next": "g1b"
+        },
+        {
+          "text": "I'm sorry. I should have asked you.",
+          "next": "g4",
+          "records": ["You told Duncan Frye you were sorry you didn't ask"]
+        }
+      ]
+    },
+    {
+      "id": "g1b",
+      "who": "duncan",
+      "text": "It doesn't matter now. It was a bad night, and I had one, and it's over with.",
+      "end": "He shuts the tailgate, and he holds out his hand for the fan. He takes it over to the right pile himself. He never does say what it was.",
+      "records": [
+        "Duncan Frye told you he'd called, and he wouldn't tell you why"
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "duncan",
+      "text": "No. You were asleep. You were very polite.",
+      "replies": [
+        {
+          "text": "Tell me now. It's morning.",
+          "next": "g5"
+        },
+        {
+          "text": "Then how was I supposed to know?",
+          "next": "g3b"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "duncan",
+      "text": "I know I did.",
+      "next": "g3b"
+    },
+    {
+      "id": "g3b",
+      "who": "duncan",
+      "text": "That's the thing. You couldn't. I know that. I've been over it, and you couldn't have, and I'm still mad.",
+      "end": "He gets in his truck. He runs the window down, and he looks like he's going to say something, and what he says is, \"Get rid of that fan. It's a fire waiting to happen.\"",
+      "endSwaps": [
+        {
+          "when": "chose:d2b",
+          "text": "He gets in his truck. He runs the window down, and he looks like he's going to say something, and what he says is, \"Twenty dollars.\" He's nearly smiling. It isn't quite one."
+        }
+      ],
+      "records": ["Duncan Frye told you he'd called, and that he's still mad"]
+    },
+    {
+      "id": "g4",
+      "who": "duncan",
+      "text": "Yeah.",
+      "next": "g4b"
+    },
+    {
+      "id": "g4b",
+      "who": "narrator",
+      "text": "He nods for a while. He looks over at where the fence was.",
+      "end": "\"It could've waited,\" he says. \"That's what gets me.\" He asks if you want the rest of his coffee. It's cold, and you drink it.",
+      "records": ["You and Duncan Frye are talking again"]
+    },
+    {
+      "id": "g5",
+      "who": "duncan",
+      "text": "Now I'd feel stupid.",
+      "next": "g5b"
+    },
+    {
+      "id": "g5b",
+      "who": "narrator",
+      "text": "He laughs, and then he rubs his face, and it takes him a while to get done rubbing it.",
+      "end": "\"Pick up next time,\" he says. \"Just say 'What.' Say 'What, Duncan.'\" You tell him you will.",
+      "records": ["You told Duncan Frye you'd pick up next time"]
+    }
+  ]
+}

@@ -147,7 +147,7 @@
           "swaps": [
             {
               "when": "you asked the council to pay the shops' rent on Grand Avenue",
-              "text": "The rent wasn't enough. -> d3"
+              "text": "The rent wasn't enough."
             }
           ]
         }

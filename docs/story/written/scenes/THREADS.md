@@ -211,4 +211,48 @@ Your brother asked you to supper, and you took it with you in a dish. She comes 
 | 1     | It's your plane (`in-office-pot-roast`)               |                                          |                  |
 | 2     | There were paper clips in it (`thread-luke-the-dish`) | You've got Luke Marsh's wife's good dish | It's your plane  |
 
-Records written by all scenes: 650. Records a later scene uses: 94.
+## Ruben Salcedo and the ticket
+
+He spent the rent on a plane ticket to ask you for help with the rent, and he sat next to you the whole way. He only wants to say it right. His wife only wants to know what the program was called.
+
+| Order | Scene                                                                 | Opened by                                                                                                                     | Which comes from |
+| ----- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 1     | You be them (`thread-ruben-you-be-them`)                              |                                                                                                                               |                  |
+| 2     | Ten o'clock (`thread-ruben-ten-oclock`)                               | You didn't tell Ruben Salcedo who you were                                                                                    | You be them      |
+| 3     | Which rent (`thread-ruben-which-rent`)                                | You told Lindsay Tran to put Ruben Salcedo's rent money in a speech                                                           | Ten o'clock      |
+| 4     | In case it isn't the kind with food (`silent-office-three-suitcases`) | Three people from the hotel are waiting to hear from you about the program                                                    | Which rent       |
+| 5     | I had the window (`silent-reporter-the-girl-at-the-window`)           | You didn't tell Ruben Salcedo who you were<br>Ruben Salcedo told you his plane ticket was the rent, and his wife doesn't know | You be them      |
+
+## Shay Burdette, the sixth person
+
+She stood up for a raise that could cost one job, and it's hers. What she wants from you afterward depends on whether you told her.
+
+| Order | Scene                                               | Opened by                                           | Which comes from       |
+| ----- | --------------------------------------------------- | --------------------------------------------------- | ---------------------- |
+| 1     | The back of a feed bag (`thread-shay-the-feed-bag`) |                                                     |                        |
+| 2     | Lack of work (`thread-shay-lack-of-work`)           | You told Shay Burdette nothing was the matter       | The back of a feed bag |
+| 3     | Wednesdays (`thread-shay-wednesdays`)               | You told Shay Burdette the truth before the signing | The back of a feed bag |
+| 4     | Keep waving (`thread-shay-keep-waving`)             | Shay Burdette doesn't know what Trish told you      | The back of a feed bag |
+| 5     | The end part (`thread-shay-the-end-part`)           | You told Shay Burdette the truth before the signing | The back of a feed bag |
+
+## The Freemans' couch
+
+They're selling everything and moving for work. One thing you say on the radio decides whether they stay, and other people in town were listening.
+
+| Order | Scene                                                 | Opened by                                                       | Which comes from  |
+| ----- | ----------------------------------------------------- | --------------------------------------------------------------- | ----------------- |
+| 1     | The couch is gray (`thread-odette-the-couch-is-gray`) |                                                                 |                   |
+| 2     | Any word (`thread-odette-any-word`)                   | You told Odette Freeman on the radio that something was coming  | The couch is gray |
+| 3     | Don't nod (`thread-odette-dont-nod`)                  | You said on the radio that if there was work in Tulsa, you'd go | The couch is gray |
+
+## Drew's friends from school
+
+Your partner teaches, and you voted against the raise. Drew's never told them it was you.
+
+| Order | Scene                                                         | Opened by                     | Which comes from  |
+| ----- | ------------------------------------------------------------- | ----------------------------- | ----------------- |
+| 1     | In with the coats (`thread-drew-with-the-coats`)              |                               |                   |
+| 2     | Three balls for a dollar (`thread-drew-three-balls`)          | You and Kiersten Lau have met | In with the coats |
+| 3     | Will the member yield? (`silent-floor-will-the-member-yield`) | You and Kiersten Lau have met | In with the coats |
+
+Records written by all scenes: 1084. Records a later scene uses: 119.

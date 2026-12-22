@@ -128,7 +128,7 @@
           "swaps": [
             {
               "when": "the bill went down",
-              "text": "Yes. It went down. -> c4"
+              "text": "Yes. It went down."
             }
           ]
         },

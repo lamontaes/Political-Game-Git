@@ -1,0 +1,315 @@
+{
+  "id": "silent-rally-what-do-we-want",
+  "title": "What do we want?",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 10: a rally asks you to say a few words",
+  "place": "The side of a road that's just been fixed",
+  "people": [
+    {
+      "id": "wanda",
+      "role": "the woman with the bullhorn",
+      "example": "Wanda Keech",
+      "age": 48,
+      "knows_you": "You're on the council",
+      "wants": "For somebody to come and see how smooth it is",
+      "knows": "How you do a protest. She's done four",
+      "has_wrong": "Doesn't know how you do this",
+      "label": "The woman with the bullhorn"
+    },
+    {
+      "id": "cyrus",
+      "role": "a man who lives one street over",
+      "example": "Cyrus Bohn",
+      "age": 70,
+      "knows_you": "From the paper",
+      "wants": "His street",
+      "knows": "Where the truck stopped",
+      "has_wrong": "",
+      "label": "The man at the back"
+    },
+    {
+      "id": "girl",
+      "role": "a girl with a sign",
+      "example": "",
+      "age": 9,
+      "knows_you": "Not at all",
+      "wants": "To hold up her sign",
+      "knows": "What it says",
+      "has_wrong": "",
+      "label": "A girl with a sign"
+    }
+  ],
+  "needs": [
+    "You're on the council, or you're the mayor",
+    "A few people have come out to say the roads are better (civic.rally, roads, a few people)",
+    "One road's been fixed and the next street over hasn't (no record keeps which)"
+  ],
+  "fills": [
+    "Which road it is comes from the town",
+    "How many came is what the record says; in the lines it's eleven, and a dog",
+    "If you voted against the money for the road, Wanda knows it",
+    "What's wrong with the next street over is what Cyrus says",
+    "'She' for Wanda and the girl, and 'he' for Cyrus, come from their records"
+  ],
+  "sources": [
+    "Pattern B7-12, 'Is the job worth it' (docs/story/scene-patterns.json), turned around: people came out, and for once they aren't mad. Shape taken: a small crowd, and somebody in it who wants to hear from you."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "wanda",
+      "text": "WHAT DO WE WANT?",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "Nobody answers her. There are eleven of them, and a dog, in the weeds next to a very nice road. A couple of them brought lawn chairs. They look at each other.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "girl",
+      "text": "We got it already.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "wanda",
+      "text": "I know we got it, honey, I'm trying to do the thing. WHAT DO WE WANT?",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "cyrus",
+      "text": "Mine!",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "wanda",
+      "text": "You. You're on the council! Come here. Say a few words. I've only ever done the mad kind, and it's got a rhythm to it, and this one doesn't go anywhere.",
+      "swaps": [
+        {
+          "when": "You're the mayor",
+          "text": "You're the mayor! Come here. Say a few words. I've only ever done the mad kind, and it's got a rhythm to it, and this one doesn't go anywhere."
+        }
+      ],
+      "replies": [
+        {
+          "text": "(Take the bullhorn.)",
+          "next": "b1"
+        },
+        {
+          "text": "What do you want me to say?",
+          "next": "a7"
+        },
+        {
+          "text": "I voted against this road.",
+          "next": "a8",
+          "when": "You voted against the money for the road"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "who": "wanda",
+      "text": "I don't know! What do you say when it's good? Nobody's ever asked me that.",
+      "next": "b1"
+    },
+    {
+      "id": "a8",
+      "who": "wanda",
+      "text": "I know you did. I looked it up. I thought you ought to come and stand on it.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "It weighs about as much as a cat. A car comes along. It doesn't bump, and it doesn't rattle, and you can hardly hear it. All eleven of them turn their heads and watch it go by, all the way around the bend.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "wanda",
+      "text": "See that? He had a coffee on the roof.",
+      "replies": [
+        {
+          "text": "IT'S A NICE ROAD!",
+          "next": "c1"
+        },
+        {
+          "text": "THANK YOU FOR COMING OUT!",
+          "next": "c2"
+        },
+        {
+          "text": "WE DID THIS TOGETHER!",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "girl",
+      "text": "That's what my sign says!",
+      "next": "c1b"
+    },
+    {
+      "id": "c1b",
+      "who": "narrator",
+      "text": "It does. It says, NICE ROAD. She turns it around so you can see the back, and it says it there, too.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "wanda",
+      "text": "They live here. They just walked down.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "cyrus",
+      "text": "Who did?",
+      "swaps": [
+        {
+          "when": "You voted against the money for the road",
+          "text": "Who did? You voted no!"
+        }
+      ],
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "cyrus",
+      "text": "I want to know about mine. I'm one over. I'm on Tyler. The truck came up to the corner with the hot stuff still in it, and it stopped, and it went home.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "wanda",
+      "text": "Cyrus, this is the happy one.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "cyrus",
+      "text": "I'm happy! I'm happy for you! I've got a hole you could wash a dog in!",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "The dog looks at him. Everybody else is looking at you, and you've still got the bullhorn up. You could say it into the bullhorn, or you could put it down.",
+      "replies": [
+        {
+          "text": "(Into the bullhorn.) TYLER'S NEXT!",
+          "next": "e1",
+          "lie": "You don't know what's next.",
+          "records": [
+            "You told people on the side of the road that Tyler Street was next"
+          ]
+        },
+        {
+          "text": "(Put it down.) I don't know when they'll get to yours.",
+          "next": "e2"
+        },
+        {
+          "text": "Show me the hole.",
+          "next": "e3"
+        },
+        {
+          "text": "Today's about this one, sir.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "wanda",
+      "text": "TYLER'S NEXT!",
+      "next": "e1b"
+    },
+    {
+      "id": "e1b",
+      "who": "girl",
+      "text": "WHEN DO WE WANT IT?",
+      "next": "e1c"
+    },
+    {
+      "id": "e1c",
+      "who": "narrator",
+      "text": "Now they've got it. Now it's got a rhythm. They're loud, for eleven. Cyrus isn't yelling. He's getting out his phone, and he's holding it up, and there's a little red light on it.",
+      "end": "\"Say it one more time?\" he asks you. \"With the name of the street?\"",
+      "records": ["Cyrus Bohn has you on his phone saying Tyler Street is next"]
+    },
+    {
+      "id": "e2",
+      "who": "cyrus",
+      "text": "Well, who does know?",
+      "replies": [
+        {
+          "text": "There's a list. I'll find out where you are on it.",
+          "next": "e2b",
+          "records": [
+            "You told Cyrus Bohn you'd find out where Tyler Street is on the list"
+          ]
+        },
+        {
+          "text": "Nobody, probably.",
+          "next": "e2c"
+        }
+      ]
+    },
+    {
+      "id": "e2b",
+      "who": "cyrus",
+      "text": "There's a list? There's a list, and I'm on it?",
+      "end": "He shakes your hand. He tells the woman next to him that he's on a list. You don't actually know that he is.",
+      "records": ["Cyrus Bohn thinks Tyler Street is on the list"]
+    },
+    {
+      "id": "e2c",
+      "who": "wanda",
+      "text": "Give me that back.",
+      "end": "She takes the bullhorn. She isn't rude about it. \"They came to see the road,\" she says, and she lifts it up, and she lets it down again. After that people start to go home, one at a time, on both sides, down the middle of it.",
+      "records": ["Wanda Keech wishes she hadn't asked you to speak"]
+    },
+    {
+      "id": "e3",
+      "who": "cyrus",
+      "text": "Now?",
+      "next": "e3b"
+    },
+    {
+      "id": "e3b",
+      "who": "narrator",
+      "text": "So all of you go. It's two minutes, over on Tyler. It's a real hole. It's got a lawn chair standing in it, and a flowerpot on the chair, so nobody will drive in.",
+      "next": "e3c"
+    },
+    {
+      "id": "e3c",
+      "who": "wanda",
+      "text": "WHAT DO WE WANT?",
+      "end": "This time, everybody knows. They yell it right at you, all eleven of them, and they aren't kidding, and it goes on for a good long time.",
+      "records": [
+        "You went and looked at the hole on Tyler Street",
+        "The people who came to say thank you want Tyler Street fixed now"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "cyrus",
+      "text": "\"This one.\" You people come out for this one.",
+      "next": "e4b"
+    },
+    {
+      "id": "e4b",
+      "who": "narrator",
+      "text": "He folds up his lawn chair. The woman next to him folds up hers. She lives on Tyler, too, it turns out.",
+      "end": "Wanda gets her bullhorn back, and she tries it one more time, and it's nine of them now. The girl's still got her sign up. She changes arms.",
+      "records": ["Cyrus Bohn left the rally angry with you"]
+    }
+  ]
+}

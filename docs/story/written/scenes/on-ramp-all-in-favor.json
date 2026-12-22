@@ -207,10 +207,10 @@
     {
       "id": "f2",
       "who": "mrsk",
-      "text": "Keys. The landlord's home number. Not the one he gives you. The one where his mother picks up.",
+      "text": "Keys. The landlord's home number. Not the one he gives you. The one where his aunt picks up.",
       "replies": [
         {
-          "text": "His mother?",
+          "text": "His aunt?",
           "next": "f4"
         },
         {
@@ -222,7 +222,7 @@
     {
       "id": "f4",
       "who": "mrsk",
-      "text": "She's ninety. She grew up on the second floor of a building with no heat. You tell her how cold it is and let her do the rest.",
+      "text": "She's ninety. She grew up in a building with no heat. You tell her how cold it is and let her do the rest.",
       "replies": [
         {
           "text": "I'll call her right now.",
@@ -258,7 +258,7 @@
     {
       "id": "e0b",
       "who": "mrsk",
-      "text": "Come here. Look. This is the good number. His mother picks up.",
+      "text": "Come here. Look. This is the good number. His aunt picks up.",
       "replies": [
         {
           "text": "You call. I'll stand here and learn.",
@@ -274,27 +274,27 @@
       "id": "e1",
       "who": "narrator",
       "text": "\"Sylvia?\" she says. \"It's Estelle. We've got babies in here in their snowsuits.\" Then she doesn't say anything else for a long time. She just nods, and holds the phone out so everybody can hear the yelling on the other end. It isn't at her.",
-      "end": "There's a man at the boiler in an hour and ten minutes. You're the president of the tenants' association. Mrs. Kaplan tells people that she's the one who's training you.",
+      "end": "He says there'll be a man here tonight. Mrs. Kaplan tells everybody that she's the one who's training you.",
       "records": [
         "You're president of your building's tenants, and Mrs. Kaplan is teaching you",
-        "The heat came back on the night you were elected"
+        "The landlord said he'd send somebody about the heat"
       ]
     },
     {
       "id": "e2",
       "who": "narrator",
       "text": "A very old woman picks up. You tell her who you are, and that it's forty-eight degrees. \"Forty-eight,\" she says. You hear her put down the phone and holler, \"Leonard!\"",
-      "end": "There's a man at the boiler in an hour and ten minutes. You're the president of the tenants' association.",
+      "end": "When Leonard gets on the phone, he says there'll be a man here tonight.",
       "records": [
         "You're president of your building's tenants",
-        "The landlord's mother knows your name"
+        "The landlord's aunt knows your name"
       ]
     },
     {
       "id": "e3",
       "who": "fitz",
       "text": "I'd need letterhead.",
-      "end": "He writes fourteen letters that week. The landlord's lawyer calls you and asks if there's any way to make him stop. The heat's on by Thursday.",
+      "end": "He writes fourteen letters that week. The landlord's lawyer calls you and asks if there's any way to make him stop.",
       "records": [
         "You're president of your building's tenants, and Gerald Fitch is the secretary",
         "The landlord's lawyer has your number"

@@ -99,7 +99,7 @@
         {
           "text": "We're good.",
           "next": "b3",
-          "lie": "You've marked a yes vote on closing the street.",
+          "lie": "You've marked a vote to close the street.",
           "records": [
             "You told Andre Whitaker you were with him, and you weren't sure"
           ]

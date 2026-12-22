@@ -1,0 +1,381 @@
+{
+  "id": "silent-floor-thats-two",
+  "title": "That's two",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 3: the floor before the vote",
+  "place": "The council's meeting room, and you've got the gavel",
+  "people": [
+    {
+      "id": "drew",
+      "role": "your partner, in the second row",
+      "example": "Drew",
+      "age": 42,
+      "knows_you": "Lives with you",
+      "wants": "The park",
+      "knows": "What you said about it this morning",
+      "has_wrong": "",
+      "label": "Your partner"
+    },
+    {
+      "id": "maxine",
+      "role": "a councilwoman who's against the bill",
+      "example": "Maxine Albrecht",
+      "age": 68,
+      "knows_you": "You've got the gavel, and she thinks you're soft with it",
+      "wants": "To get to the end of a sentence",
+      "knows": "The rules, better than you do",
+      "has_wrong": "",
+      "label": "The councilwoman"
+    },
+    {
+      "id": "clerk",
+      "role": "the clerk, who sits by you and keeps the minutes",
+      "example": "",
+      "age": 50,
+      "knows_you": "Tells you what comes next",
+      "wants": "To get it all down",
+      "knows": "What you're supposed to do",
+      "has_wrong": "",
+      "label": "The clerk"
+    }
+  ],
+  "needs": [
+    "You're the council president",
+    "You live with a partner",
+    "The council's about to vote on setting money aside for the parks, and Maxine Albrecht is the one speaking against it (floor-debate)"
+  ],
+  "fills": [
+    "Your partner's name comes from the record; in the lines it's Drew, and nobody says 'he' or 'she' for them",
+    "How many parks there are comes from the town; in the lines it's two",
+    "What you said at breakfast is the scene's own",
+    "The rule about booing is the council's own rule in the scene",
+    "'She' for Maxine and for the clerk come from their records"
+  ],
+  "sources": [
+    "Pattern B7-06, 'Before the roll is called' (docs/story/scene-patterns.json). Shape taken: the one with the gavel, the one with the floor, and somebody in the room who hasn't got either."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "maxine",
+      "text": "Now, I like a park. I've got nothing against a park. We have a park.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You're the council president, so you've got the gavel, and Councilwoman Maxine Albrecht's got the floor. She's against setting money aside for the parks. She's got a lot of index cards.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "drew",
+      "text": "Boo.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "It isn't a big one. It's about what you'd do at a ball game. You don't have to look to know it's Drew.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "maxine",
+      "text": "We have two, if you count the one with the swing.",
+      "replies": [
+        {
+          "text": "Let's have it quiet, please, for the councilwoman.",
+          "next": "b1"
+        },
+        {
+          "text": "Who was that?",
+          "next": "b2",
+          "lie": "You know who it was.",
+          "records": [
+            "You asked a room full of people who'd booed, and it was Drew"
+          ]
+        },
+        {
+          "text": "Drew.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "maxine",
+      "text": "Thank you. I think we all know who I'm waiting on.",
+      "next": "b4"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "Nobody says anything. About eleven people turn around and look at Drew.",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "drew",
+      "text": "It was me. You know it was me.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "drew",
+      "text": "What? I live here.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "clerk",
+      "text": "First time, you warn them. The second time, they have to go out. That's all it says.",
+      "replies": [
+        {
+          "text": "I'm warning you, Drew.",
+          "next": "b5"
+        },
+        {
+          "text": "(Tap the gavel.) Go ahead, Councilwoman.",
+          "next": "b6"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "who": "drew",
+      "text": "Okay. I'm warned.",
+      "next": "c1"
+    },
+    {
+      "id": "b6",
+      "who": "clerk",
+      "text": "Was that a warning? I have to put down if it was a warning.",
+      "replies": [
+        {
+          "text": "It was a warning.",
+          "next": "c1"
+        },
+        {
+          "text": "Put down that I tapped it.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "maxine",
+      "text": "Now, what's a swing cost? I looked it up. It's a board and two chains.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "drew",
+      "text": "Boo!",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "maxine",
+      "text": "Is the president going to do something about that? Or is this a family matter?",
+      "replies": [
+        {
+          "text": "That's two, Drew. You've got to go out.",
+          "next": "d1"
+        },
+        {
+          "text": "I'm not putting anybody out for booing.",
+          "next": "d2"
+        },
+        {
+          "text": "Drew, what are you doing?",
+          "next": "d3"
+        },
+        {
+          "text": "It's up to you, Councilwoman. What do you want to do about it?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "drew",
+      "text": "You said it, too! You said it at breakfast. You said, \"She'll go on about that swing for an hour.\"",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "narrator",
+      "text": "The clerk's pen has stopped. It's very quiet. Maxine takes off her glasses to look at you.",
+      "next": "d3c"
+    },
+    {
+      "id": "d3c",
+      "who": "maxine",
+      "text": "Did you say that?",
+      "replies": [
+        {
+          "text": "I said it. I'm sorry.",
+          "next": "d5"
+        },
+        {
+          "text": "I said you'd be thorough.",
+          "next": "d6",
+          "lie": "You said she'd go on about the swing for an hour.",
+          "records": [
+            "You told Maxine Albrecht you hadn't said it, in front of Drew"
+          ]
+        },
+        {
+          "text": "That's two, Drew. Out.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "maxine",
+      "text": "Well, I've got it down to twelve minutes.",
+      "next": "d5b"
+    },
+    {
+      "id": "d5b",
+      "who": "maxine",
+      "text": "Let them stay. I'd sooner have it from the second row than hear about it later.",
+      "end": "She does all twelve. Drew doesn't boo again. Drew's keeping time.",
+      "records": [
+        "You told Maxine Albrecht what you'd said about her at breakfast"
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "drew",
+      "text": "That's not even close.",
+      "next": "d6b"
+    },
+    {
+      "id": "d6b",
+      "who": "clerk",
+      "text": "Do I put that in?",
+      "replies": [
+        {
+          "text": "Put it in.",
+          "next": "d6c"
+        },
+        {
+          "text": "That's two, Drew. You've got to go out.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d6c",
+      "who": "maxine",
+      "text": "Put it in. Put it all in. I want to read it.",
+      "end": "It's in the minutes now, \"thorough\" and all. Somebody's going to have to vote to approve them.",
+      "records": ["What you said at breakfast is in the council's minutes"]
+    },
+    {
+      "id": "d1",
+      "who": "drew",
+      "text": "You're kicking me out? Me?",
+      "replies": [
+        {
+          "text": "It's the rule.",
+          "next": "e1"
+        },
+        {
+          "text": "You could say you're sorry.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "Drew gets up. Drew's got both coats, because it was going to be a short meeting, and Drew starts to leave yours on the chair, and then doesn't.",
+      "next": "e1b"
+    },
+    {
+      "id": "e1b",
+      "who": "maxine",
+      "text": "Now, where was I? The chains.",
+      "end": "You finish the meeting. You go out to where the car was.",
+      "records": ["You put Drew out of a council meeting"]
+    },
+    {
+      "id": "e2",
+      "who": "drew",
+      "text": "I'm sorry I did it twice.",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "clerk",
+      "text": "Is that a \"sorry\"? What do I put?",
+      "next": "e2c"
+    },
+    {
+      "id": "e2c",
+      "who": "maxine",
+      "text": "Put down that I've heard worse. Sit down, honey. I'm nearly at the slide.",
+      "end": "Drew sits. You can see how hard it is. When she gets to the slide, Drew has to look at the ceiling.",
+      "records": ["Drew booed Maxine Albrecht twice, and you let Drew stay"]
+    },
+    {
+      "id": "d2",
+      "who": "maxine",
+      "text": "Then I'll wait.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "narrator",
+      "text": "She sits down with her cards in her lap. She isn't being rude about it. She just isn't going on.",
+      "next": "d2c"
+    },
+    {
+      "id": "d2c",
+      "who": "clerk",
+      "text": "It does say you have to.",
+      "replies": [
+        {
+          "text": "All right. That's two, Drew.",
+          "next": "d1"
+        },
+        {
+          "text": "It says a lot of things. We'll take a break.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "Everybody gets up. When you look over, Drew's at the water fountain, and Maxine is, too, and Drew's holding the button down for her.",
+      "end": "They're still over there when you call them back. You have to hit it three times.",
+      "records": ["Drew booed Maxine Albrecht twice, and you let Drew stay"]
+    },
+    {
+      "id": "d4",
+      "who": "maxine",
+      "text": "Me? I'll tell you what I want. Come up here and sit by me. There's a chair.",
+      "next": "d4b"
+    },
+    {
+      "id": "d4b",
+      "who": "drew",
+      "text": "Up there?",
+      "next": "d4c"
+    },
+    {
+      "id": "d4c",
+      "who": "maxine",
+      "text": "If you're going to do that, I want it in my good ear.",
+      "end": "Drew goes up and sits by her. She gives Drew half of her cards to hold. There isn't another sound out of either of them that isn't about the swing.",
+      "records": ["Maxine Albrecht had Drew come up and sit by her"]
+    }
+  ]
+}

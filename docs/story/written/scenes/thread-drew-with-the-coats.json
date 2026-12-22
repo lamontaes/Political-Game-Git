@@ -1,0 +1,554 @@
+{
+  "id": "thread-drew-with-the-coats",
+  "title": "In with the coats",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Thread: Drew, and the teachers",
+  "place": "Your bedroom, during a party",
+  "people": [
+    {
+      "id": "drew",
+      "role": "your partner, who teaches",
+      "example": "Drew",
+      "age": 38,
+      "knows_you": "Lives with you",
+      "wants": "One hour with nobody bringing it up",
+      "knows": "What everybody at school thinks you do",
+      "has_wrong": "Thinks nobody will come in there",
+      "label": "Your partner"
+    },
+    {
+      "id": "kiersten",
+      "role": "a teacher at the same school, who might not come back next year",
+      "example": "Kiersten Lau",
+      "age": 24,
+      "knows_you": "Wrote you two pages. Doesn't know your face",
+      "wants": "Her mother to tell her what to do",
+      "knows": "What she makes, and what she spends",
+      "has_wrong": "Thinks Drew's partner is in sales",
+      "label": "The young woman with the phone"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You live with a partner",
+    "Your partner teaches",
+    "You voted against raising what teachers make",
+    "The bill to raise what teachers make didn't pass"
+  ],
+  "fills": [
+    "Your partner's name comes from the record; in the lines it's Drew, and nobody says 'he' or 'she' for them",
+    "If your partner doesn't teach, this scene waits",
+    "What Kiersten makes comes from her job's record",
+    "Her mother comes from her family's record; if she's died, it's whoever Kiersten would call",
+    "'She' and 'her' for Kiersten come from her record",
+    "'They' for you can be 'he' or 'she'"
+  ],
+  "sources": [
+    "Repo pattern B7-12, Is the job worth it (docs/story/scene-patterns.json). Shape taken: somebody you live with paying for your vote where they work.",
+    "Santa Barbara Corpus of Spoken American English, SBC052 (University of California, Santa Barbara), read through a summary. A long family phone call. Shape taken: one side of a call that wanders off and comes back, with something going on in the room."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "drew",
+      "text": "Okay. They're parking. It's an hour, maybe an hour and a half. I'm going to tell everybody the coats go in here, so just sort of stay down at that end.",
+      "replies": [
+        {
+          "text": "I live here.",
+          "next": "a2"
+        },
+        {
+          "text": "What did you tell them?",
+          "next": "a3"
+        },
+        {
+          "text": "What kind of dip is it?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "drew",
+      "text": "I know you do. You can't be standing by the dip right after you voted. Somebody'll say something, and then I have to eat lunch with them.",
+      "next": "a5"
+    },
+    {
+      "id": "a3",
+      "who": "drew",
+      "text": "That you're working. You're always working. It's not even a lie.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "drew",
+      "text": "It's crab. I'll bring you some. Stay.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "So Drew goes off to get the door, and you're on the bedroom floor, on the far side of the bed, because that's where the outlet is. The bed's piled up with coats. You voted against raising what teachers make, and you've got a houseful of them out there, and they're having a good time.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "narrator",
+      "text": "The door opens, and it isn't Drew. It's a young woman with a phone. She shuts the door behind her and leans on it. She can't see you from there.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "kiersten",
+      "text": "Mom? No, I'm okay. It's a party. I'm in somebody's bedroom. I just wanted to call you for a second.",
+      "replies": [
+        {
+          "text": "(Stand up.)",
+          "next": "r1"
+        },
+        {
+          "text": "(Cough.)",
+          "next": "r2"
+        },
+        {
+          "text": "(Stay down.)",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "kiersten",
+      "text": "They want me to sign for next year. And they're being so nice, somebody made me a plate. But I did what you said, I wrote it all down, what I make and what everything costs. And I can teach, Mom, or I can have a car.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "kiersten",
+      "text": "No, I did! I wrote to the one from here. The one who voted no. I wrote two whole pages. And I got a letter back that said, \"Thank you for your interest in the environment.\"",
+      "replies": [
+        {
+          "text": "(Stand up.) That was supposed to be the other letter.",
+          "next": "r3"
+        },
+        {
+          "text": "(Stay down.)",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "kiersten",
+      "text": "No, Drew's great. I love Drew. Drew has somebody, I think they're in sales? They're never here. We all feel kind of bad about it.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "She starts pulling at the coats, with the phone held against her shoulder. One of them slides off on your side, and lands on your head.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "kiersten",
+      "text": "I can't find my... It's green. Hang on.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "narrator",
+      "text": "She comes around the end of the bed.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "kiersten",
+      "text": "Mom, I have to go.",
+      "next": "q1"
+    },
+    {
+      "id": "r1",
+      "who": "kiersten",
+      "text": "Oh, my God! No. No, Mom, there's a person. There was a person on the floor.",
+      "next": "r1b"
+    },
+    {
+      "id": "r1b",
+      "who": "kiersten",
+      "text": "I'm fine. I'll call you back. I'll call you back!",
+      "next": "q1"
+    },
+    {
+      "id": "r2",
+      "who": "kiersten",
+      "text": "Hello? Mom, hang on. There's somebody in here.",
+      "next": "r2b"
+    },
+    {
+      "id": "r2b",
+      "who": "narrator",
+      "text": "You put your hand up over the edge of the bed, so she'll know it's only a person.",
+      "next": "r2c"
+    },
+    {
+      "id": "r2c",
+      "who": "kiersten",
+      "text": "There's a hand. I'll call you back.",
+      "next": "q1"
+    },
+    {
+      "id": "r3",
+      "who": "narrator",
+      "text": "She screams. It's a short one. Somebody out there yells, \"You okay?\" and she yells, \"I'm fine!\"",
+      "next": "r3b"
+    },
+    {
+      "id": "r3b",
+      "who": "kiersten",
+      "text": "What do you mean, the other letter? How do you know what letter?",
+      "replies": [
+        {
+          "text": "You wrote it to me.",
+          "next": "t1",
+          "records": ["You told Kiersten Lau who you are"]
+        },
+        {
+          "text": "I hear that happens.",
+          "next": "r3c"
+        }
+      ]
+    },
+    {
+      "id": "r3c",
+      "who": "kiersten",
+      "text": "What are you doing on the floor?",
+      "next": "q1"
+    },
+    {
+      "id": "q1",
+      "who": "kiersten",
+      "text": "Hi. I'm Kiersten. I teach with Drew. Are you the one in sales?",
+      "replies": [
+        {
+          "text": "Yes. Sales.",
+          "next": "s1",
+          "lie": "You're in the state legislature.",
+          "records": ["You told Kiersten Lau you were in sales"]
+        },
+        {
+          "text": "No. I'm in the legislature.",
+          "next": "t1",
+          "records": ["You told Kiersten Lau who you are"]
+        },
+        {
+          "text": "Is that what Drew said?",
+          "next": "q2"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "who": "kiersten",
+      "text": "Yeah? Why, is it not sales?",
+      "replies": [
+        {
+          "text": "It's kind of like sales.",
+          "next": "s1",
+          "lie": "You're in the state legislature.",
+          "records": ["You told Kiersten Lau you were in sales"]
+        },
+        {
+          "text": "It's the legislature.",
+          "next": "t1",
+          "records": ["You told Kiersten Lau who you are"]
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "who": "kiersten",
+      "text": "Oh, cool. What do you sell?",
+      "replies": [
+        {
+          "text": "Flooring.",
+          "next": "s2"
+        },
+        {
+          "text": "A little of everything.",
+          "next": "s3"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "who": "kiersten",
+      "text": "My uncle does flooring! He hates it. He says it's his knees.",
+      "next": "s4"
+    },
+    {
+      "id": "s3",
+      "who": "kiersten",
+      "text": "That's what my uncle says, and he sells knives.",
+      "next": "s4"
+    },
+    {
+      "id": "s4",
+      "who": "narrator",
+      "text": "The door opens again. It's Drew, with a plate.",
+      "next": "s5"
+    },
+    {
+      "id": "s5",
+      "who": "drew",
+      "text": "I brought you some of the... Oh.",
+      "next": "s6"
+    },
+    {
+      "id": "s6",
+      "who": "kiersten",
+      "text": "We met! I was only getting my coat. Some of us thought you made this up, Drew.",
+      "next": "s7"
+    },
+    {
+      "id": "s7",
+      "who": "narrator",
+      "text": "She gets it out from under the others, and three more come with it, and she puts those back. Then she goes out, and Drew shuts the door and leans on it, right where she did.",
+      "next": "s8"
+    },
+    {
+      "id": "s8",
+      "who": "drew",
+      "text": "So you're in sales.",
+      "swaps": [
+        {
+          "when": "chose:s2",
+          "text": "What did you tell her you sell? Because she'll ask me."
+        }
+      ],
+      "replies": [
+        {
+          "text": "You started it.",
+          "next": "s9"
+        },
+        {
+          "text": "She's not coming back next year, Drew.",
+          "next": "s10",
+          "when": "chose:c1",
+          "records": ["You told Drew that Kiersten Lau might not come back"]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "who": "drew",
+      "text": "I know I did! It was in the copy room, somebody just asked me, and I looked at the copier, and I said, \"Sales.\"",
+      "end": "Drew's been eating your crab dip the whole time. There's one cracker left, and Drew gives it to you.",
+      "records": ["You and Kiersten Lau have met"]
+    },
+    {
+      "id": "s10",
+      "who": "drew",
+      "text": "Kiersten isn't? Did she say that? She's the good one. She's the one the kids go and find.",
+      "replies": [
+        {
+          "text": "She said she can teach, or she can have a car.",
+          "next": "s11"
+        },
+        {
+          "text": "She wrote me a letter about it.",
+          "next": "s12",
+          "when": "chose:c2"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "who": "drew",
+      "text": "Yeah. That's about right.",
+      "end": "Drew sits down on the coats with the plate, and doesn't eat any of it.",
+      "records": ["You and Kiersten Lau have met"]
+    },
+    {
+      "id": "s12",
+      "who": "drew",
+      "text": "What did you say back?",
+      "replies": [
+        {
+          "text": "I thanked her for her interest in the environment.",
+          "next": "s13"
+        },
+        {
+          "text": "I didn't. I think a machine did.",
+          "next": "s14"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "who": "drew",
+      "text": "You what?",
+      "end": "Drew laughs. It gets away from both of you for a minute, and you have to be quiet, and that makes it worse. Then Drew quits.",
+      "records": ["You and Kiersten Lau have met"]
+    },
+    {
+      "id": "s14",
+      "who": "drew",
+      "text": "Well, don't tell her that.",
+      "end": "Drew goes back out. You can hear them all say, \"There you are!\"",
+      "records": ["You and Kiersten Lau have met"]
+    },
+    {
+      "id": "t1",
+      "who": "kiersten",
+      "text": "Wait. You're the one who voted no? This is your house? Drew said sales! I ate your dip!",
+      "next": "t2"
+    },
+    {
+      "id": "t2",
+      "who": "narrator",
+      "text": "She's got one arm in a coat that isn't hers. She takes it out again.",
+      "next": "t3"
+    },
+    {
+      "id": "t3",
+      "who": "kiersten",
+      "text": "No. You know what? I'm glad. Why did you vote no? I wrote you a letter, I asked you right in it, and I got a thing back about the environment.",
+      "swaps": [
+        {
+          "when": "chose:c2",
+          "text": "No. You know what? I'm glad. Why did you vote no? I asked you right in the letter."
+        }
+      ],
+      "replies": [
+        {
+          "text": "They never said where the money was coming from.",
+          "next": "w1"
+        },
+        {
+          "text": "The people who run things up there asked me to.",
+          "next": "w2"
+        },
+        {
+          "text": "I've been down here trying to remember.",
+          "next": "w3"
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "who": "kiersten",
+      "text": "Okay. See, that's an answer. You could've put that in the letter.",
+      "next": "x1"
+    },
+    {
+      "id": "w2",
+      "who": "kiersten",
+      "text": "So somebody told you to. I teach eighth grade! I hear that all day!",
+      "next": "x1"
+    },
+    {
+      "id": "w3",
+      "who": "kiersten",
+      "text": "Are you kidding?",
+      "next": "x1"
+    },
+    {
+      "id": "x1",
+      "who": "narrator",
+      "text": "The door opens again. It's Drew, with a plate.",
+      "next": "x2"
+    },
+    {
+      "id": "x2",
+      "who": "drew",
+      "text": "I brought you some of the... Oh, no.",
+      "next": "x3"
+    },
+    {
+      "id": "x3",
+      "who": "kiersten",
+      "text": "Sales, Drew?",
+      "next": "x4"
+    },
+    {
+      "id": "x4",
+      "who": "drew",
+      "text": "I know. I know. Somebody asked me in the copy room, and it just came out, and then that's what I'd said.",
+      "next": "x5"
+    },
+    {
+      "id": "x5",
+      "who": "narrator",
+      "text": "Kiersten finds the green one, down at the bottom, and she goes out with it over her arm. She leaves the door open. You can hear one person out there quit laughing, and then the next one.",
+      "next": "x6"
+    },
+    {
+      "id": "x6",
+      "who": "drew",
+      "text": "Couldn't you just be in sales? For an hour?",
+      "replies": [
+        {
+          "text": "Not if somebody asks me.",
+          "next": "y1"
+        },
+        {
+          "text": "Do you want me to go out there?",
+          "next": "y2"
+        },
+        {
+          "text": "You could have told them, Drew.",
+          "next": "y3"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "drew",
+      "text": "I asked you.",
+      "end": "Drew hands you the plate, and goes out there without you.",
+      "records": ["You and Kiersten Lau have met"]
+    },
+    {
+      "id": "y2",
+      "who": "drew",
+      "text": "And do what?",
+      "replies": [
+        {
+          "text": "Eat some dip.",
+          "next": "y4"
+        },
+        {
+          "text": "Whatever they want.",
+          "next": "y5"
+        }
+      ]
+    },
+    {
+      "id": "y3",
+      "who": "drew",
+      "text": "When? You didn't tell me how you were going to vote. I read it on my phone in the teachers' bathroom.",
+      "end": "Out there, somebody says, \"Well, we should probably get going,\" and then they're all coming in for their coats.",
+      "records": ["You and Kiersten Lau have met"]
+    },
+    {
+      "id": "y4",
+      "who": "drew",
+      "text": "Okay. God. Okay. Put some shoes on.",
+      "end": "They're under the coats, so you go out in your socks. Everybody gets very interested in the dip. Then a man with a gray ponytail hands you a cracker.",
+      "records": [
+        "You and Kiersten Lau have met",
+        "You came out and stood in the room with the teachers"
+      ]
+    },
+    {
+      "id": "y5",
+      "who": "drew",
+      "text": "They want you to have voted yes.",
+      "end": "Drew goes back out. After a minute you hear the front door, and then you hear it again, and nobody's come in for a coat.",
+      "records": ["You and Kiersten Lau have met"]
+    }
+  ]
+}

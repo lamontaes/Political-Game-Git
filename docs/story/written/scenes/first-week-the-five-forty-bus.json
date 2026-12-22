@@ -46,7 +46,7 @@
     {
       "id": "r1",
       "who": "narrator",
-      "text": "Marcus is parked across from the bus station with the heater on. He called you last night and asked if you'd ride along. He didn't say what for until you were in the car.",
+      "text": "Your friend Marcus is parked across from the bus station with the heater on. He called you last night and asked if you'd ride along. He didn't say what for until you were in the car.",
       "next": "r2"
     },
     {

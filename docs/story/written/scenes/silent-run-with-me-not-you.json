@@ -1,0 +1,371 @@
+{
+  "id": "silent-run-with-me-not-you",
+  "title": "Not you",
+  "stage": "campaign",
+  "tone": "comic",
+  "pattern": "Silent moment 8: you ask somebody to run with you",
+  "place": "The curling rink, during a game",
+  "people": [
+    {
+      "id": "ingrid",
+      "role": "a county commissioner you want for your running mate",
+      "example": "Ingrid Sather",
+      "age": 57,
+      "knows_you": "You've been on the same side of things, and you owe her a lunch",
+      "wants": "To win this one",
+      "knows": "What she'd be giving up",
+      "has_wrong": "",
+      "label": "Ingrid"
+    },
+    {
+      "id": "dot",
+      "role": "the one with the broom",
+      "example": "Dot Lindgren",
+      "age": 66,
+      "knows_you": "From the paper",
+      "wants": "To know when to sweep",
+      "knows": "How long Ingrid's wanted to be asked",
+      "has_wrong": "",
+      "label": "The woman with the broom"
+    }
+  ],
+  "needs": [
+    "You're running for governor, you haven't got a running mate, and you're here to ask Ingrid Sather (serve-asked, you're the one asking)",
+    "Ingrid Sather holds a seat of her own, and it's on the same ballot, and that's what weighs most with her (the answer the game keeps for her)",
+    "You're behind in the race",
+    "You haven't asked anybody else to run with you"
+  ],
+  "fills": [
+    "What seat she holds comes from her record; in the lines she's a county commissioner",
+    "How the race looks comes from the race; in the lines you're behind",
+    "Whether she says yes in the end is the answer the game keeps; the lines here stop at what you offered, and what she says about it",
+    "That she curls, and that Dot sweeps for her, are the scene's own",
+    "'She' for both of them comes from their records"
+  ],
+  "sources": [
+    "Pattern A43, 'Be my running mate' (docs/story/scene-patterns.json), turned around so that you're the one who asks. Shape taken: the one who's asked weighs how safe her own seat is."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "ingrid",
+      "text": "NO! NO! OFF! GET OFF!",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "She doesn't mean you. She means two women with brooms, who are running down the ice in front of a big gray stone. You've been standing behind the glass for twenty minutes in the wrong shoes. Now Ingrid Sather waves you out onto the end of the rug, and she doesn't take her eyes off the stone.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "ingrid",
+      "text": "You can talk. I can hear you. I just can't look at you.",
+      "replies": [
+        {
+          "text": "I'd rather wait till you're done.",
+          "next": "a4"
+        },
+        {
+          "text": "I want you to run with me.",
+          "next": "b1"
+        },
+        {
+          "text": "How's it going?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "ingrid",
+      "text": "We're never done. It's ten of these. Go on.",
+      "replies": [
+        {
+          "text": "I want you to run with me.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "ingrid",
+      "text": "We're down two. Go on, what is it?",
+      "replies": [
+        {
+          "text": "I want you to run with me.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "ingrid",
+      "text": "HARD! HARD! HARD!",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "The brooms go like crazy. The stone comes all the way down, and it slows up, and it stops about where a stone ought to, as far as you can tell. She finally looks at you.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "ingrid",
+      "text": "Run where?",
+      "replies": [
+        {
+          "text": "For lieutenant governor. On the ticket. With me.",
+          "next": "b3"
+        },
+        {
+          "text": "Didn't you hear me?",
+          "next": "b2b"
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "who": "ingrid",
+      "text": "I heard \"run with me.\" I thought you meant out to the car.",
+      "replies": [
+        {
+          "text": "For lieutenant governor, Ingrid.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "dot",
+      "text": "Is she going to do it?",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "ingrid",
+      "text": "Dot, go stand over there.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "dot",
+      "text": "She's got her speech in a drawer. For if somebody asked. She read it to me.",
+      "next": "b6"
+    },
+    {
+      "id": "b6",
+      "who": "ingrid",
+      "text": "DOT!",
+      "next": "b7"
+    },
+    {
+      "id": "b7",
+      "who": "narrator",
+      "text": "Dot goes and stands over there. Ingrid gets down with one knee on the ice to look at the far end. It means she doesn't have to look at you.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "ingrid",
+      "text": "Why me?",
+      "replies": [
+        {
+          "text": "You'd be good at it.",
+          "next": "c2"
+        },
+        {
+          "text": "I'm getting killed up north, and they like you up there.",
+          "next": "c3"
+        },
+        {
+          "text": "You're the only one I'd want in the room when it's bad.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "ingrid",
+      "text": "That's what you say to somebody's kid.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "ingrid",
+      "text": "Okay. I like that one. That's the truth, at least. You're getting killed up there. I've seen the signs. I haven't seen yours.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "She doesn't answer that one. She wipes off the bottom of the stone with her glove. She does it for a lot longer than it needs.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "ingrid",
+      "text": "My seat's up. It's the same day. I can't be on there twice. So I'd be giving it up, and if you lose, I'm just a woman who curls.",
+      "replies": [
+        {
+          "text": "We're not going to lose.",
+          "next": "d2",
+          "lie": "You're behind.",
+          "records": ["You told Ingrid Sather you weren't going to lose"]
+        },
+        {
+          "text": "We might lose.",
+          "next": "d3"
+        },
+        {
+          "text": "What would it take?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "ingrid",
+      "text": "You're behind. I read. SWEEP! NOT YOU!",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "narrator",
+      "text": "You'd started to back up. You stop. Somebody on the next sheet over is laughing.",
+      "next": "e1"
+    },
+    {
+      "id": "d3",
+      "who": "ingrid",
+      "text": "You might. And you'd go back to whatever you did. And I'd have to go into that building and get my plants.",
+      "next": "e1"
+    },
+    {
+      "id": "d4",
+      "who": "ingrid",
+      "text": "Don't do that. Don't ask me what I cost. I'd have to think of something.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "dot",
+      "text": "It's your shot, Ing.",
+      "next": "e2"
+    },
+    {
+      "id": "e2",
+      "who": "ingrid",
+      "text": "I know whose shot it is.",
+      "replies": [
+        {
+          "text": "Think about it. Call me tomorrow.",
+          "next": "f1"
+        },
+        {
+          "text": "If we lose, I'll knock on every door in the county for you, whatever you run for next.",
+          "next": "f2",
+          "records": [
+            "You told Ingrid Sather that if you lose, you'd knock on doors for her next time"
+          ]
+        },
+        {
+          "text": "Keep your seat. I shouldn't have asked you to give it up.",
+          "next": "f3",
+          "records": ["You told Ingrid Sather to keep her seat"]
+        },
+        {
+          "text": "I need to know tonight, Ingrid. There's somebody else.",
+          "next": "f4",
+          "lie": "There isn't anybody else.",
+          "records": [
+            "You told Ingrid Sather there was somebody else you could ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "ingrid",
+      "text": "I'm going to think about it whether you want me to or not. I won't sleep. Thanks a lot.",
+      "end": "She takes her shot. She yells at it the whole way, and it goes right where she tells it to. She's got one arm up in the air, and then she sees you standing there, and she puts it down.",
+      "records": ["Ingrid Sather is thinking about running with you"]
+    },
+    {
+      "id": "f2",
+      "who": "ingrid",
+      "text": "You would not.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "dot",
+      "text": "In those shoes?",
+      "next": "f2c"
+    },
+    {
+      "id": "f2c",
+      "who": "ingrid",
+      "text": "I'd hold you to it. You know I would. I've got a map.",
+      "end": "She makes you shake on it, and then she makes Dot come over and look at you shaking on it. She still hasn't said yes. She hasn't said no, either. She misses the shot by a mile.",
+      "records": ["Ingrid Sather is thinking about running with you"]
+    },
+    {
+      "id": "f3",
+      "who": "ingrid",
+      "text": "Oh.",
+      "next": "f3b"
+    },
+    {
+      "id": "f3b",
+      "who": "narrator",
+      "text": "You thought that would help. She gets up off her knee, and she brushes the ice off, and there isn't any on there.",
+      "next": "f3c"
+    },
+    {
+      "id": "f3c",
+      "who": "ingrid",
+      "text": "Well, no, that's right. That's good sense. I'd have told you the same.",
+      "end": "\"What'd she say?\" Dot calls. \"Nothing,\" Ingrid says. \"They took it back.\" She's lining up her shot. \"It was a good speech, too,\" Dot says.",
+      "records": ["Ingrid Sather thinks you took it back"]
+    },
+    {
+      "id": "f4",
+      "who": "ingrid",
+      "text": "Who?",
+      "replies": [
+        {
+          "text": "I can't say.",
+          "next": "f5"
+        },
+        {
+          "text": "Nobody. There isn't anybody.",
+          "next": "f6"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "ingrid",
+      "text": "Then go and ask them. Go on. I don't run anywhere because somebody's looking at a watch.",
+      "end": "She goes back to her stone. You've got to get all the way back to the glass, and it's ice, and everybody can see you do it.",
+      "records": ["Ingrid Sather told you to go and ask somebody else"]
+    },
+    {
+      "id": "f6",
+      "who": "ingrid",
+      "text": "Then what'd you say it for?",
+      "next": "f6b"
+    },
+    {
+      "id": "f6b",
+      "who": "narrator",
+      "text": "You haven't got a good answer. You're cold, and you've got the wrong shoes on. She looks at the shoes.",
+      "end": "\"Call me,\" she says. \"Don't call me tonight.\" Then she's yelling again, and this time you're pretty sure some of it's for you.",
+      "records": ["Ingrid Sather caught you making up somebody else"]
+    }
+  ]
+}

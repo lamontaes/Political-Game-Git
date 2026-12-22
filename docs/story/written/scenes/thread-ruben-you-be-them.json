@@ -1,0 +1,724 @@
+{
+  "id": "thread-ruben-you-be-them",
+  "title": "You be them",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Thread: Ruben, and the ticket",
+  "place": "A plane to Washington",
+  "people": [
+    {
+      "id": "ruben",
+      "role": "a man from your district, married, who lost a job setting up rooms at a hotel and is behind on the rent, on his way to see you",
+      "example": "Ruben Salcedo",
+      "age": 33,
+      "knows_you": "He's seen one picture of you, and it was mostly a bridge",
+      "wants": "Somebody to practice on",
+      "knows": "What he paid for the ticket with, and that his wife doesn't know",
+      "has_wrong": "Thinks you're anybody but who you are",
+      "label": "The man in the middle"
+    },
+    {
+      "id": "imani",
+      "role": "a college student in the window seat",
+      "example": "Imani Brooks",
+      "age": 19,
+      "knows_you": "Knew your face as soon as you sat down",
+      "wants": "For you to tell him",
+      "knows": "Who you are",
+      "has_wrong": "",
+      "label": "The girl at the window"
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "Somebody in your district is out of work, and their household has a notice to pay the rent or leave",
+    "A bill to help every family that qualifies with the rent is in Congress, and it hasn't come to a vote"
+  ],
+  "fills": [
+    "He's anybody in your district who has lost a job, lives with a wife or a husband, and has a rent notice; his name, his age and what he used to do come from his own record; in the lines it's eleven years at a hotel, and he's lived there all his life",
+    "That he bought a ticket and has a ten o'clock with you is the scene's own",
+    "'He' and 'his' for him, and 'she,' 'her' and 'this woman' for his wife, come from their records",
+    "The bill is the one that helps every family that qualifies with the rent; what he says it does comes from the bill",
+    "'Casey' is the player's own first name",
+    "He and the girl say 'they' and 'them' for you; the game can put in 'he' or 'she'"
+  ],
+  "sources": [
+    "'Seat Buddy' (airplanereading.org), read through a summary. A passenger works out that the man in the next seat is a member of Congress, thinks of everything they ought to say to him, and says none of it. Shape taken: one row, one person who knows, and nobody saying so.",
+    "Santa Barbara Corpus of Spoken American English, SBC001 (University of California, Santa Barbara), read through a summary. A young woman explains her work to somebody she hardly knows. Shape taken: piling on detail, stopping and starting over, and doubting herself out loud."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're on the aisle. The man in the middle seat has a new suit on, with the fold lines still in it. He grabbed hold of the armrest before the plane even moved, and your hand was on it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "ruben",
+      "text": "Is that normal? That noise. Is that a normal one?",
+      "replies": [
+        {
+          "text": "That's just the wheels coming up.",
+          "next": "a3"
+        },
+        {
+          "text": "Huh. I've never heard that one.",
+          "next": "a4"
+        },
+        {
+          "text": "That's my hand.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "ruben",
+      "text": "Okay. See, they could say that. They stood up there and did ten minutes on the seat belt. I know how a seat belt works.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "ruben",
+      "text": "Don't. Don't do that. Oh, my God, are you serious?",
+      "next": "a4b"
+    },
+    {
+      "id": "a4b",
+      "who": "narrator",
+      "text": "The girl at the window laughs. She's got headphones on, so she wasn't supposed to have heard it.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "ruben",
+      "text": "Oh! I'm so sorry. I thought it was part of the chair.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "ruben",
+      "text": "It's my first one. I'm thirty-three years old. My wife's been on two, her cousin got married in Reno. I'm Ruben, by the way. Ruben Salcedo. I'm going to Washington. Well. I guess everybody in here is.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "He gets a stack of index cards out of his jacket. He puts a rubber band around them, and then he takes it off again. They're numbered. The top one says HELLO.",
+      "replies": [
+        {
+          "text": "What's in Washington?",
+          "next": "b4"
+        },
+        {
+          "text": "You had to write down \"hello\"?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "ruben",
+      "text": "In case I go blank! I go blank. The man at my wedding said, \"Do you take this woman,\" and I said, \"Yes, please.\"",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "ruben",
+      "text": "I've got a meeting. With Congress. With the one from my district. Ten o'clock tomorrow morning, and it's real, a lady called me back and spelled her name for me.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "The one from his district is you. He's looking right at you, and he has no idea. The girl at the window has pulled one side of her headphones off. She knows.",
+      "replies": [
+        {
+          "text": "What's the meeting about?",
+          "next": "c1"
+        },
+        {
+          "text": "What are they like, this person?",
+          "next": "c2"
+        },
+        {
+          "text": "Ruben, that's me. I'm your ten o'clock.",
+          "next": "t1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "ruben",
+      "text": "It's the rent bill. If you can't make your rent, and you qualify, they help you with it. That's practically the whole bill. I want them to vote for it. I'm supposed to say, \"I urge you.\" That's card three.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "ruben",
+      "text": "I looked. There's a picture, but it's about this big, and they're standing in front of a bridge. I mostly got the bridge. Anyway, it's the rent bill. If you can't make your rent, they help you with it. I'm supposed to say, \"I urge you.\" That's card three.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "ruben",
+      "text": "I'm talking too much. My wife says I do it when I'm scared. What do you do?",
+      "replies": [
+        {
+          "text": "I work for the government.",
+          "next": "d1",
+          "records": [
+            "You told Ruben Salcedo you worked for the government, and left it there"
+          ]
+        },
+        {
+          "text": "I sell insurance.",
+          "next": "d2",
+          "lie": "You're in Congress.",
+          "records": ["You told Ruben Salcedo you sold insurance"]
+        },
+        {
+          "text": "I'm in Congress. I'm who you're going to see.",
+          "next": "t1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "ruben",
+      "text": "Okay! So you know what they're like. That's perfect.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "ruben",
+      "text": "Oh, that's good, though. That's steady. People always need that.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "narrator",
+      "text": "The girl has quit pretending about the headphones. They're around her neck.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "ruben",
+      "text": "Can I ask you a favor? You can say no. Would you be them? You just sit there and be Congress, and I'll do my cards. I tried it in the bathroom mirror, but that's just me in a suit.",
+      "replies": [
+        {
+          "text": "Okay. I'm Congress.",
+          "next": "e1"
+        },
+        {
+          "text": "I don't think I'd be any good at it.",
+          "next": "d4"
+        },
+        {
+          "text": "I can't, Ruben. I really am them.",
+          "next": "t1"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "ruben",
+      "text": "You don't have to be good! You just sit there like you've got someplace to be.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "ruben",
+      "text": "Okay. \"Hello. My name is Ruben Salcedo, and I have lived in the district all my life.\" Now you say something.",
+      "replies": [
+        {
+          "text": "Nice to meet you, Ruben. What can I do for you?",
+          "next": "e2"
+        },
+        {
+          "text": "Is this going to take long?",
+          "next": "e3"
+        },
+        {
+          "text": "Which part of the district?",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "ruben",
+      "text": "See, no. They wouldn't say that. That's too nice. I'd think something was wrong.",
+      "next": "f1"
+    },
+    {
+      "id": "e3",
+      "who": "ruben",
+      "text": "That's good! That's really good, that's exactly how they'd be. Okay. Keep doing that.",
+      "next": "f1"
+    },
+    {
+      "id": "e4",
+      "who": "ruben",
+      "text": "Uh. Behind the water tower? Is that a part? I didn't make a card for that.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "ruben",
+      "text": "Card two. \"For eleven years I set up rooms at a big hotel.\" That's chairs and tables. I can do four hundred chairs in an hour, but that's not on the card. \"They have let us go, and I have been looking for work since that time.\" Then card three is, \"I urge you,\" and then it's, \"Thank you for your time.\" It's fifty seconds. I timed it.",
+      "replies": [
+        {
+          "text": "So why should I vote for it?",
+          "next": "f2"
+        },
+        {
+          "text": "Who wrote the cards?",
+          "next": "f3"
+        },
+        {
+          "text": "What's the part that isn't on there?",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "ruben",
+      "text": "Because I urge you.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "narrator",
+      "text": "He looks at card three. Then he turns it over and looks at the back.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "ruben",
+      "text": "Me and the internet. There's a website. You put in what you're for, and it does the urging.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "ruben",
+      "text": "It's bad, isn't it? You can tell me.",
+      "replies": [
+        {
+          "text": "It's good. I'd leave it just like that.",
+          "next": "f5"
+        },
+        {
+          "text": "It sounds like a card. What would you say if you lost them?",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "ruben",
+      "text": "Okay. Okay, good. Then I'm leaving it.",
+      "next": "i1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "He looks over at the girl. She's got both headphones back on, and she's staring hard at the wing. He leans in close, and he holds the cards up in front of his mouth like a pitcher.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "ruben",
+      "text": "This ticket's the rent. It isn't all of it. It's what we had toward it. There was a paper from the landlord taped on the door, and I took it down before my wife got home. She thinks there's a program. I told her there's a program where they fly you out.",
+      "replies": [
+        {
+          "text": "You have to tell her, Ruben.",
+          "next": "h1"
+        },
+        {
+          "text": "Why would you spend it on this?",
+          "next": "h2"
+        },
+        {
+          "text": "You could have called the office.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "ruben",
+      "text": "I'm going to! When I've got something to go with it. What do I say now? \"We're losing the apartment, but I made cards\"?",
+      "next": "i1"
+    },
+    {
+      "id": "h2",
+      "who": "ruben",
+      "text": "Because I called everybody else. I called the landlord. I called the city, and I was on hold so long that I know the song now. And I thought, well, who can't put you on hold? Somebody you're sitting in front of.",
+      "next": "i1"
+    },
+    {
+      "id": "h3",
+      "who": "ruben",
+      "text": "I did! A kid picked up. He goes, \"Thank you, I'll pass that along.\" And I said, \"What'd I say?\" And he goes, \"You're... for it?\"",
+      "next": "i1"
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "The plane drops a little, and comes back up. He's got hold of your arm again. This time he doesn't say he's sorry.",
+      "next": "i2"
+    },
+    {
+      "id": "i2",
+      "who": "ruben",
+      "text": "Okay. Be Congress again. So I do all that, and I stop, and what do they say? What do they really say?",
+      "replies": [
+        {
+          "text": "They say, \"I'll look into it.\"",
+          "next": "j1"
+        },
+        {
+          "text": "They say they don't know yet how they're voting.",
+          "next": "j2",
+          "records": [
+            "You told Ruben Salcedo that Congress would say it didn't know yet"
+          ]
+        },
+        {
+          "text": "It's me, Ruben. I'm them. You're my ten o'clock.",
+          "next": "t2"
+        }
+      ]
+    },
+    {
+      "id": "j1",
+      "who": "ruben",
+      "text": "Yeah. That's what I figured. And then what do I say?",
+      "replies": [
+        {
+          "text": "You say, \"Look into it how?\"",
+          "next": "j1b",
+          "records": ["You told Ruben Salcedo to ask, \"Look into it how?\""]
+        },
+        {
+          "text": "You say thank you, and you go home.",
+          "next": "j1c"
+        }
+      ]
+    },
+    {
+      "id": "j1b",
+      "who": "narrator",
+      "text": "He gets out a blank card and writes it down. LOOK INTO IT HOW. He puts a 4 in the corner.",
+      "next": "m1"
+    },
+    {
+      "id": "j1c",
+      "who": "ruben",
+      "text": "That's it? I could've done that on the phone.",
+      "next": "m1"
+    },
+    {
+      "id": "j2",
+      "who": "ruben",
+      "text": "They don't know? What are they waiting for?",
+      "replies": [
+        {
+          "text": "For somebody to give them a reason.",
+          "next": "j2b"
+        },
+        {
+          "text": "It costs a lot of money.",
+          "next": "j2c"
+        }
+      ]
+    },
+    {
+      "id": "j2b",
+      "who": "ruben",
+      "text": "Oh. Then that's me. I'm the reason. I should've gotten a haircut.",
+      "next": "m1"
+    },
+    {
+      "id": "j2c",
+      "who": "ruben",
+      "text": "I know it does. That's what my wife said. She goes, \"Who's paying for it?\" I said, \"Everybody.\" She goes, \"So, me.\"",
+      "next": "m1"
+    },
+    {
+      "id": "m1",
+      "who": "narrator",
+      "text": "When the wheels hit the ground, he claps. Nobody else does, and then the girl at the window does it with him. Everybody stands up and waits with their heads bent under the bins.",
+      "next": "m2"
+    },
+    {
+      "id": "m2",
+      "who": "ruben",
+      "text": "I never got your name! I told you my whole life.",
+      "replies": [
+        {
+          "text": "It's Casey. Good luck tomorrow, Ruben.",
+          "next": "n1"
+        },
+        {
+          "text": "I'll see you at ten.",
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "ruben",
+      "text": "Casey. Okay. I'm going to tell them Casey says hi.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "who": "narrator",
+      "text": "He goes up the aisle, touching the top of every seat. The girl hasn't moved. She's got her backpack in her lap.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "who": "imani",
+      "text": "Are you going to call him or something? Or does he just walk in there tomorrow?",
+      "end": "She climbs out past your knees before you've got an answer.",
+      "records": [
+        "You didn't tell Ruben Salcedo who you were",
+        {
+          "when": "chose:g2",
+          "text": "Ruben Salcedo told you his plane ticket was the rent, and his wife doesn't know"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "ruben",
+      "text": "No, you're not.",
+      "next": "t1b"
+    },
+    {
+      "id": "t1b",
+      "who": "imani",
+      "text": "No, it's them. I've been sitting here dying.",
+      "next": "t1c"
+    },
+    {
+      "id": "t1c",
+      "who": "narrator",
+      "text": "He puts both hands down flat on top of the cards.",
+      "next": "t1d"
+    },
+    {
+      "id": "t1d",
+      "who": "ruben",
+      "text": "Did you see these? Don't look at these. Could we not talk? I'm sorry. I'm not ready. I've got you tomorrow at ten.",
+      "replies": [
+        {
+          "text": "Okay. Tomorrow at ten.",
+          "next": "t4"
+        },
+        {
+          "text": "You could do it now. I'm right here.",
+          "next": "t5"
+        },
+        {
+          "text": "Do you want me to change seats with somebody?",
+          "next": "t6"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "who": "narrator",
+      "text": "He doesn't say another word to you the whole flight. When the drinks come, he passes yours over and says, \"Here you go,\" and then he looks like he wishes he hadn't.",
+      "end": "At the gate, he lets you go ahead of him. \"I'll see you,\" he says.",
+      "records": ["You told Ruben Salcedo on the plane who you were"]
+    },
+    {
+      "id": "t5",
+      "who": "ruben",
+      "text": "No. A lady put it on the calendar. I don't want to do it by the bathroom. Can I ask you one thing, though? Are you going to be nice? You can say no. I just need to know which way to practice.",
+      "replies": [
+        {
+          "text": "I'll be nice.",
+          "next": "t5b"
+        },
+        {
+          "text": "I'll listen. I might still vote no.",
+          "next": "t5c"
+        }
+      ]
+    },
+    {
+      "id": "t5b",
+      "who": "ruben",
+      "text": "Oh. I've been practicing for mean.",
+      "end": "He goes back to card one, and moves his lips.",
+      "records": ["You told Ruben Salcedo on the plane who you were"]
+    },
+    {
+      "id": "t5c",
+      "who": "ruben",
+      "text": "Okay. That's all right. I can work with that.",
+      "end": "He borrows a pen from the girl at the window, and he changes something on card three. He holds it so you can't see.",
+      "records": ["You told Ruben Salcedo on the plane who you were"]
+    },
+    {
+      "id": "t6",
+      "who": "imani",
+      "text": "I'll do it. I'll go in the middle.",
+      "end": "So she's between you, all the way to Washington. He whispers the whole thing to her, over and over. Every so often you can hear her say, \"No, they wouldn't say that.\"",
+      "records": ["You told Ruben Salcedo on the plane who you were"]
+    },
+    {
+      "id": "t2",
+      "who": "ruben",
+      "text": "Would they say that? That's kind of weird.",
+      "next": "t2b"
+    },
+    {
+      "id": "t2b",
+      "who": "narrator",
+      "text": "Then he looks at the girl, and she's nodding. She looks sorry about it.",
+      "next": "t2c"
+    },
+    {
+      "id": "t2c",
+      "who": "ruben",
+      "text": "You let me do the whole thing with the chairs.",
+      "swaps": [
+        {
+          "when": "chose:g2",
+          "text": "I told you about my wife."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I should have told you when you asked.",
+          "next": "t2d"
+        },
+        {
+          "text": "Go ahead and do the rest of it. I'm listening.",
+          "next": "t2e"
+        },
+        {
+          "text": "I won't tell anybody.",
+          "next": "t2f",
+          "when": "chose:g2"
+        },
+        {
+          "text": "It was better without the cards.",
+          "next": "t2g",
+          "when": "chose:g2"
+        }
+      ]
+    },
+    {
+      "id": "t2d",
+      "who": "ruben",
+      "text": "Yeah, you should've. I said, \"What do you do,\" and you said, \"The government.\" And I said, \"That's perfect!\"",
+      "swaps": [
+        {
+          "when": "chose:d2",
+          "text": "Yeah, you should've. I said, \"What do you do,\" and you said, \"Insurance.\" And I said, \"That's steady!\""
+        }
+      ],
+      "next": "t2h"
+    },
+    {
+      "id": "t2e",
+      "who": "ruben",
+      "text": "That was it. That was the fifty seconds.",
+      "next": "t2h"
+    },
+    {
+      "id": "t2f",
+      "who": "ruben",
+      "text": "Who would you tell? You're who I was going to tell.",
+      "next": "t2h"
+    },
+    {
+      "id": "t2g",
+      "who": "ruben",
+      "text": "That part wasn't for the meeting.",
+      "next": "t2h"
+    },
+    {
+      "id": "t2h",
+      "who": "narrator",
+      "text": "He puts the rubber band on the cards, and slides them into the seat pocket, behind the bag you're supposed to be sick in.",
+      "end": "He gets off without them. You're the one who sees that they're still there.",
+      "records": [
+        "You told Ruben Salcedo on the plane who you were",
+        {
+          "when": "chose:g2",
+          "text": "Ruben Salcedo told you his plane ticket was the rent, and his wife doesn't know"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "who": "ruben",
+      "text": "At ten what?",
+      "next": "t3b"
+    },
+    {
+      "id": "t3b",
+      "who": "narrator",
+      "text": "You watch him get there. It takes him a while, because he's going back over all of it.",
+      "next": "t3c"
+    },
+    {
+      "id": "t3c",
+      "who": "ruben",
+      "text": "So, \"I'll look into it.\" That was you saying that.",
+      "swaps": [
+        {
+          "when": "chose:j2",
+          "text": "So you don't know yet. That was you saying that."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Yes. That was me.",
+          "next": "t3d"
+        },
+        {
+          "text": "No. That was me being Congress. Come at ten.",
+          "next": "t3e"
+        }
+      ]
+    },
+    {
+      "id": "t3d",
+      "who": "ruben",
+      "text": "Excuse me.",
+      "end": "He has to say it, because you're on the aisle, and he can't get out until you move.",
+      "records": [
+        "You told Ruben Salcedo on the plane who you were",
+        {
+          "when": "chose:g2",
+          "text": "Ruben Salcedo told you his plane ticket was the rent, and his wife doesn't know"
+        }
+      ]
+    },
+    {
+      "id": "t3e",
+      "who": "ruben",
+      "text": "So which one's going to be there?",
+      "end": "He really wants to know. Then a woman behind you can't reach her suitcase, and he turns around and gets it down for her.",
+      "records": [
+        "You told Ruben Salcedo on the plane who you were",
+        {
+          "when": "chose:g2",
+          "text": "Ruben Salcedo told you his plane ticket was the rent, and his wife doesn't know"
+        }
+      ]
+    }
+  ]
+}

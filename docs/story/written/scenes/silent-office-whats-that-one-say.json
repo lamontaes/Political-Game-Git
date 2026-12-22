@@ -1,0 +1,517 @@
+{
+  "id": "silent-office-whats-that-one-say",
+  "title": "I figured it's about the truck",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Silent moment 2: somebody comes to your office for help",
+  "place": "A card table in the lobby of the post office",
+  "people": [
+    {
+      "id": "lester",
+      "role": "a man who lives alone and has a notice to pay the rent or leave",
+      "example": "Lester Combs",
+      "age": 58,
+      "knows_you": "You're who sits at the table",
+      "wants": "Somebody to tell him what it says without him having to ask",
+      "knows": "Every word anybody has ever said to him",
+      "has_wrong": "Thinks the paper is about his truck",
+      "label": "The man in the cap"
+    },
+    {
+      "id": "lady",
+      "role": "a woman mailing a package",
+      "example": "",
+      "age": 49,
+      "knows_you": "Not at all",
+      "wants": "Tape",
+      "knows": "",
+      "has_wrong": "",
+      "label": "A woman with a package"
+    }
+  ],
+  "needs": [
+    "You're the mayor, or you're on the council",
+    "Somebody who lives alone comes to your office hours with a notice to pay the rent or leave (office.approached, rent-notice)",
+    "He never finished school"
+  ],
+  "fills": [
+    "What day he has to pay by comes from the notice; in the lines it's Friday",
+    "How far he got in school comes from his record; that he has trouble reading is the scene's own, and nobody in it says so",
+    "That you keep your office hours in the post office is the scene's own",
+    "'He' and 'his' for him, and 'she' for the woman with the package, come from their records"
+  ],
+  "sources": [
+    "A casework story on a member of Congress's own site about a woman in Canton who called after an eviction notice came (stevens.house.gov), read through a summary. Shape taken: the paper comes first, and the call comes late.",
+    "Santa Barbara Corpus of Spoken American English, SBC052 (University of California, Santa Barbara), read through a summary. Shape taken: going all the way around a thing before getting to it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've got a card table in the lobby of the post office, and a sign with your name on it. A man in a feed cap has been standing at the wanted posters ever since you sat down. When there's nobody left in line, he comes over.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "lester",
+      "text": "Is this where you tell people things?",
+      "replies": [
+        {
+          "text": "It's where people tell me things.",
+          "next": "a3"
+        },
+        {
+          "text": "I can try. Have a seat.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "lester",
+      "text": "Oh. Well, I haven't got anything to tell. I've got some mail.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "lester",
+      "text": "I'm Lester Combs. I was going to open it over there, and then I thought, well, there's somebody sitting right there.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "He sets it down in front of you. It's got a rubber band around it that's about to go. He's put it all in order by size.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "lester",
+      "text": "That's the dentist. See, it's got a tooth on it. That's tires. And that's that one.",
+      "replies": [
+        {
+          "text": "What's that one?",
+          "next": "b1"
+        },
+        {
+          "text": "When's your dentist appointment?",
+          "next": "a7"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "who": "lester",
+      "text": "They'll call. They always call. That one, though.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "The last one's folded in thirds, and it's still got tape on the corners.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "lester",
+      "text": "That was on my door. I figure it's about the truck. I've got a truck that's not supposed to be where it is. What do you make of it?",
+      "replies": [
+        {
+          "text": "Did you read it?",
+          "next": "c1"
+        },
+        {
+          "text": "(Read it.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "lester",
+      "text": "I looked at it. I haven't got my glasses.",
+      "next": "c1b"
+    },
+    {
+      "id": "c1b",
+      "who": "narrator",
+      "text": "They're in his shirt pocket.",
+      "replies": [
+        {
+          "text": "They're in your pocket, Lester.",
+          "next": "c3"
+        },
+        {
+          "text": "(Read it for him.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "lester",
+      "text": "Those are for far away.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "It isn't about the truck. It's from his landlord. It says what he owes, and it says he pays it by Friday, or he's out. The FRIDAY's in capital letters, with a line under it.",
+      "replies": [
+        {
+          "text": "It's not about the truck. It's your rent.",
+          "next": "d1"
+        },
+        {
+          "text": "Pay this by Friday, or they'll put you out. It says so right here.",
+          "next": "d2"
+        },
+        {
+          "text": "You need the rent office, not me. I'll write it down for you.",
+          "next": "d3"
+        },
+        {
+          "text": "(Read it to him, all of it, from the top.)",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "lester",
+      "text": "My rent? They could have knocked. They were right there at the door.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "lester",
+      "text": "How long have I got?",
+      "replies": [
+        {
+          "text": "Until Friday.",
+          "next": "f1"
+        },
+        {
+          "text": "It's on there. It's pretty plain.",
+          "next": "d1c"
+        }
+      ]
+    },
+    {
+      "id": "d1c",
+      "who": "lester",
+      "text": "All right.",
+      "next": "d1d"
+    },
+    {
+      "id": "d1d",
+      "who": "narrator",
+      "text": "He looks down at it for about as long as it'd take. Then he nods.",
+      "replies": [
+        {
+          "text": "It's Friday, Lester.",
+          "next": "f1"
+        },
+        {
+          "text": "So you know what to do.",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "lester",
+      "text": "Where does it say that?",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "narrator",
+      "text": "You turn it around so he can see, and you put your finger on it. He looks at your finger.",
+      "replies": [
+        {
+          "text": "That says Friday. Right there.",
+          "next": "f1"
+        },
+        {
+          "text": "You can't just let these sit. You've got to open your mail.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "lester",
+      "text": "I did open it. It was only folded.",
+      "replies": [
+        {
+          "text": "I'm sorry. It says Friday.",
+          "next": "f1"
+        },
+        {
+          "text": "Well, there it is.",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "You write it on the back of one of your cards. The rent office, up over the bank, ask for the woman at the front, and take this with you, and don't wait. You put FRIDAY, and you go over it twice. He watches the pen the whole time.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "lester",
+      "text": "You've got nice writing.",
+      "replies": [
+        {
+          "text": "Can you read that all right?",
+          "next": "d6"
+        },
+        {
+          "text": "That's everything you need.",
+          "next": "x2"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "lester",
+      "text": "Oh, sure. That's real nice.",
+      "next": "d6b"
+    },
+    {
+      "id": "d6b",
+      "who": "narrator",
+      "text": "He's got it upside down.",
+      "replies": [
+        {
+          "text": "Tell you what. I'll say it, and you say it back.",
+          "next": "f2"
+        },
+        {
+          "text": "Lester, that's upside down.",
+          "next": "d7"
+        },
+        {
+          "text": "Good. Friday, now.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "who": "lester",
+      "text": "I know it is.",
+      "next": "d7b"
+    },
+    {
+      "id": "d7b",
+      "who": "narrator",
+      "text": "He turns it over, and then he turns it around. A woman's come in with a package, and he waits until she's gone by.",
+      "replies": [
+        {
+          "text": "I'll just say it, and you say it back.",
+          "next": "f2"
+        },
+        {
+          "text": "Do you want me to call them for you?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "You start at the top, with his name and the street. You've got a voice you use for reading, and it carries. A woman at the counter quits looking for the end of the tape.",
+      "next": "d4b"
+    },
+    {
+      "id": "d4b",
+      "who": "lester",
+      "text": "Could you do it a little lower?",
+      "replies": [
+        {
+          "text": "(Read the rest of it to him quietly.)",
+          "next": "f1"
+        },
+        {
+          "text": "There's nothing to be ashamed of. A lot of people get these.",
+          "next": "d4c"
+        }
+      ]
+    },
+    {
+      "id": "d4c",
+      "who": "lady",
+      "text": "I had one. I had two.",
+      "next": "d4d"
+    },
+    {
+      "id": "d4d",
+      "who": "lester",
+      "text": "Thank you. I've got it now.",
+      "replies": [
+        {
+          "text": "You haven't heard what day.",
+          "next": "d8"
+        },
+        {
+          "text": "(Let him take it.)",
+          "next": "x3"
+        }
+      ]
+    },
+    {
+      "id": "d8",
+      "who": "lester",
+      "text": "What day?",
+      "replies": [
+        {
+          "text": "Friday.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "lester",
+      "text": "Friday. This Friday?",
+      "next": "f1c"
+    },
+    {
+      "id": "f1c",
+      "who": "narrator",
+      "text": "He sits there. He's got his hand on the pile, with the dentist on top.",
+      "replies": [
+        {
+          "text": "I'll call the rent office for you. Right now, if you want.",
+          "next": "f3"
+        },
+        {
+          "text": "There's an office that helps with this. I'll tell you where, and you tell it back to me.",
+          "next": "f2"
+        },
+        {
+          "text": "I'll go with you. I'll meet you there.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "You say it once. The rent office, up over the bank. Go in the side door. Ask for the woman at the front, and tell her you've got until Friday. Take the paper.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "lester",
+      "text": "The rent office, up over the bank, go in the side door. Ask for the woman at the front, and tell her I've got until Friday, take the paper. And the dentist's going to call, and that one's tires.",
+      "replies": [
+        {
+          "text": "That's better than I said it.",
+          "next": "g1"
+        },
+        {
+          "text": "Do you want to say it again?",
+          "next": "f2c"
+        }
+      ]
+    },
+    {
+      "id": "f2c",
+      "who": "lester",
+      "text": "No. I've got it. You have to have a good memory.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "You call from the table. They ask you how to spell his last name, and you look at him, and he spells it for you, fast, like a phone number.",
+      "replies": [
+        {
+          "text": "They want you to come in, and bring that paper.",
+          "next": "g1b"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "lester",
+      "text": "You don't have to do that. What would you do that for?",
+      "replies": [
+        {
+          "text": "So I know you got there.",
+          "next": "g1c"
+        },
+        {
+          "text": "I've got to go that way anyhow.",
+          "next": "g1c"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "lester",
+      "text": "Can I ask you one more? That one up there. With the ears. What'd he do?",
+      "end": "You go over and read it for him. He robbed two banks. \"Huh,\" Lester says. \"I thought he was lost.\"",
+      "records": [
+        "You told Lester Combs that he has until Friday, and he said it back to you"
+      ]
+    },
+    {
+      "id": "g1b",
+      "who": "lester",
+      "text": "I can do that. Which one's the paper? I don't want to take them the tires.",
+      "end": "You take his rubber band, and you put it around just the one. He tries it in his shirt pocket, in front of the glasses, and it fits.",
+      "records": ["You called the rent office for Lester Combs"]
+    },
+    {
+      "id": "g1c",
+      "who": "lester",
+      "text": "Well. All right. What do I wear?",
+      "end": "You tell him that what he's got on is fine. He thinks about it. \"Not the hat, though,\" he says, and he takes it off right then.",
+      "records": [
+        "You told Lester Combs you'd go to the rent office with him before Friday"
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "lester",
+      "text": "Yep. I'll get right on it.",
+      "end": "He puts the rubber band back on. He stops at the wanted posters again on his way out, and he gives each one the same amount of time.",
+      "records": [
+        {
+          "when": "chose:d1c",
+          "text": "Lester Combs left without hearing you say what day he has"
+        },
+        {
+          "when": "chose:d2",
+          "text": "You told Lester Combs that he ought to open his mail"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "who": "lester",
+      "text": "I appreciate it.",
+      "end": "He puts your card in with the rest of it. It goes between the tires and the dentist, because of the size.",
+      "records": [
+        "You wrote down for Lester Combs what day he has, and he didn't read it"
+      ]
+    },
+    {
+      "id": "x3",
+      "who": "narrator",
+      "text": "He folds it up, and he puts it inside his shirt, and he goes out the wrong door. You can see him through the glass, going around.",
+      "end": "He's left the dentist on the table. It's for tomorrow.",
+      "records": [
+        "You read Lester Combs's notice out loud in the post office",
+        "Lester Combs left without hearing you say what day he has"
+      ]
+    }
+  ]
+}

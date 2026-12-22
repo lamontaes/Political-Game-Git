@@ -19,7 +19,7 @@
   ],
   "needs": [
     "You have a child of fourteen or fifteen at home",
-    "You're behind on the rent, or missed a payment this year"
+    "You've missed a payment this year"
   ],
   "fills": [
     "What a school or a state asks before a fifteen-year-old can work follows the law where you live",
@@ -33,7 +33,7 @@
     {
       "id": "t1",
       "who": "narrator",
-      "text": "Tess puts a paper on the counter next to you, and a pen on top of the paper. She already has her coat on.",
+      "text": "Your daughter Tess puts a paper on the counter next to you, and a pen on top of the paper. She already has her coat on.",
       "next": "t2"
     },
     {

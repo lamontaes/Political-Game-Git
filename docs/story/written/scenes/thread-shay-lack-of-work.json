@@ -1,0 +1,272 @@
+{
+  "id": "thread-shay-lack-of-work",
+  "title": "Lack of work",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Shay, and the sixth person",
+  "place": "A state job office",
+  "people": [
+    {
+      "id": "shay",
+      "role": "the dog washer who stood next to you when you signed the raise",
+      "example": "Shay Burdette",
+      "age": 27,
+      "knows_you": "You told her nothing was the matter",
+      "wants": "To know if you knew",
+      "knows": "What Trish says she told you",
+      "has_wrong": "Thinks Trish made it up",
+      "label": "The woman with the pen"
+    },
+    {
+      "id": "man",
+      "role": "a man filling out the same form",
+      "example": "",
+      "age": 50,
+      "knows_you": "Not at all",
+      "wants": "To get done with page two",
+      "knows": "",
+      "has_wrong": "",
+      "label": "The man on the end"
+    },
+    {
+      "id": "trish",
+      "offstage": true,
+      "role": "the owner of the kennel",
+      "example": "Trish Overby",
+      "age": 41,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "You signed the raise in the minimum wage",
+    "You told Shay Burdette nothing was the matter",
+    "Not: You told Shay Burdette the truth before the signing",
+    "Trish Overby let Shay Burdette go from the kennel"
+  ],
+  "fills": [
+    "Why she was let go comes from the kennel's record",
+    "'She' and 'her' for Shay and Trish come from their records",
+    "Shay's mother comes from her family's record",
+    "'They' for you can be 'he' or 'she'"
+  ],
+  "sources": [
+    "Repo pattern C02, The law you signed, and the backlash (docs/story/scene-patterns.json). Shape taken: the job that goes, and the one who signed the law running into it.",
+    "Remarks of the First Lady and Mrs. Lilly Ledbetter after a bill signing (White House archives). Shape taken: the one who's thanked is the one who won't get anything from it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're here to look at the new computers and shake some hands, and there's a row of chairs to get down first. The man on the end is filling out a form, and his pen quits. The woman next to him digs in her purse and gives him hers. It has the state seal on it, and your name.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "shay",
+      "text": "You have to shake it. It skips.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "It's Shay Burdette.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "shay",
+      "text": "Oh! Hi. They said somebody was coming. They put out cookies and everything.",
+      "replies": [
+        {
+          "text": "Shay. What happened?",
+          "next": "b1"
+        },
+        {
+          "text": "I'm so sorry.",
+          "next": "b2"
+        },
+        {
+          "text": "How's Trish?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "shay",
+      "text": "Trish let me go. I was last. She cried so hard that I had to go and find her a chair.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "shay",
+      "text": "What for? It was Trish. She cried so hard that I had to go and find her a chair.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "shay",
+      "text": "She's washing all of them herself. She's got a thing on her wrist now. She cried so hard when she told me that I had to go and find her a chair.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "shay",
+      "text": "She said you knew, though. She said she told you, that day, when I was in the bathroom. And I said, \"No, Trish, you've got that mixed up, because I came back in and asked what was the matter, and they said nothing was.\"",
+      "replies": [
+        {
+          "text": "She told me. I knew.",
+          "next": "d1",
+          "records": ["You told Shay Burdette you'd known"]
+        },
+        {
+          "text": "I didn't really understand what she was saying.",
+          "next": "d2",
+          "lie": "Trish told you who it would be.",
+          "records": [
+            "You told Shay Burdette you hadn't understood what Trish said"
+          ]
+        },
+        {
+          "text": "She must have it mixed up.",
+          "next": "d3",
+          "lie": "She doesn't.",
+          "records": ["You told Shay Burdette that Trish had it mixed up"]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "man",
+      "text": "What did you put for \"reason for leaving\"?",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "shay",
+      "text": "\"Lack of work.\" You put, \"Lack of work.\"",
+      "next": "d1c"
+    },
+    {
+      "id": "d1c",
+      "who": "narrator",
+      "text": "He writes it down. He says it to himself while he does it.",
+      "next": "d1d"
+    },
+    {
+      "id": "d1d",
+      "who": "shay",
+      "text": "I was so happy in there. Did you see me? I was looking at that paper like it was a baby. My mom has the picture on her refrigerator. Why didn't you just say?",
+      "replies": [
+        {
+          "text": "You looked so happy.",
+          "next": "e1"
+        },
+        {
+          "text": "I was afraid you'd ask me not to sign it.",
+          "next": "e2"
+        },
+        {
+          "text": "I don't have a good reason.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "shay",
+      "text": "I know I did! I just told you that!",
+      "end": "The man tries to give her back the pen. \"You can keep it,\" she says."
+    },
+    {
+      "id": "e2",
+      "who": "shay",
+      "text": "I wouldn't have. I don't think I would have. See, now I don't even know.",
+      "end": "A woman with a camera asks if she can get one of the two of you together. \"Do I look at the paper?\" Shay says."
+    },
+    {
+      "id": "e3",
+      "who": "shay",
+      "text": "Okay. Well. Do you know anybody who has a lot of dogs?",
+      "replies": [
+        {
+          "text": "I'll ask around.",
+          "next": "e4",
+          "records": ["You told Shay Burdette you'd ask around about a job"]
+        },
+        {
+          "text": "Put my name down. Say I'll talk to anybody.",
+          "next": "e5",
+          "records": ["You told Shay Burdette she could use your name"]
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "shay",
+      "text": "Big ones are fine. I'm good with the ones that bite.",
+      "end": "She takes a cookie for later, and wraps it in a napkin, and somebody asks you to come and look at the computers."
+    },
+    {
+      "id": "e5",
+      "who": "shay",
+      "text": "What do I put for how I know you?",
+      "end": "She thinks about it. Then she asks the man if she can have her pen back."
+    },
+    {
+      "id": "d2",
+      "who": "shay",
+      "text": "What did you think she was saying?",
+      "replies": [
+        {
+          "text": "I thought she was only worried.",
+          "next": "d2b"
+        },
+        {
+          "text": "I was trying to get us in there on time.",
+          "next": "d2c"
+        }
+      ]
+    },
+    {
+      "id": "d2b",
+      "who": "shay",
+      "text": "She said she told you, \"She came last.\" That isn't somebody being worried. That's just who it is.",
+      "end": "She goes back to page two. You're still standing there, and the man on the end moves his feet so you can get by.",
+      "records": ["Shay Burdette knows you knew"]
+    },
+    {
+      "id": "d2c",
+      "who": "shay",
+      "text": "Yeah. You said I was right on time.",
+      "end": "She holds her hand out to the man for her pen, and puts the cap on it."
+    },
+    {
+      "id": "d3",
+      "who": "shay",
+      "text": "That's what I said! I told her, \"They would have said something.\" We're not even talking now, me and Trish. That's what it was over.",
+      "replies": [
+        {
+          "text": "Shay. She doesn't have it mixed up.",
+          "next": "d1",
+          "records": ["You told Shay Burdette you'd known"]
+        },
+        {
+          "text": "Well. People get upset.",
+          "next": "d3b"
+        }
+      ]
+    },
+    {
+      "id": "d3b",
+      "who": "narrator",
+      "text": "She nods. She gets to the line that asks who she worked for last, and how to reach them.",
+      "end": "She leaves it blank, and goes on to the next one."
+    }
+  ]
+}

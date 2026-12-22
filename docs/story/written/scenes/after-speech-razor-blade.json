@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "hana",
-      "role": "your upstairs neighbor, who voted for the one who lost, who has a sister and lives by herself",
+      "role": "your upstairs neighbor, who lives by herself, has a sister, and voted for the one who lost",
       "example": "Hana Brandt",
       "age": 44,
       "knows_you": "You carry each other's packages up; you've never talked about this",
@@ -137,6 +137,11 @@
       "text": "She works another corner loose, and it tears. Now it's half a flag.",
       "replies": [
         {
+          "text": "Did you ever ask anybody about the grapefruit?",
+          "next": "f1",
+          "when": "chose:c1"
+        },
+        {
           "text": "Leave it on. You've got a right to it.",
           "next": "f2"
         },
@@ -149,10 +154,6 @@
           "text": "I voted the same as you.",
           "next": "f4",
           "lie": "You didn't vote for the one who lost"
-        },
-        {
-          "text": "Give me the blade. I'll do it.",
-          "next": "f5"
         }
       ]
     },
@@ -180,12 +181,14 @@
     {
       "id": "f2",
       "who": "hana",
-      "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with a grapefruit.",
-      "replies": [
+      "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with that on my car.",
+      "swaps": [
         {
-          "text": "Did you ever ask anybody about it?",
-          "next": "f1"
-        },
+          "when": "chose:c1",
+          "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with a grapefruit."
+        }
+      ],
+      "replies": [
         {
           "text": "I'll drive you tomorrow.",
           "next": "z2"
@@ -193,6 +196,10 @@
         {
           "text": "Then take it off. I'll hold the light.",
           "next": "z3"
+        },
+        {
+          "text": "Give me the blade. I'll do it.",
+          "next": "f5"
         }
       ]
     },

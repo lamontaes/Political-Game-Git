@@ -44,7 +44,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You find Terrence Boone's room, and when you get there, somebody's in it already. Andre's behind the bed with his clippers going. There's a sheet pinned around the man's neck, and a bandage on the end of his left arm that's shorter than it ought to be.",
+      "text": "You've come to see Terrence Boone, from the road crew on Grand Avenue. When you find his room, somebody's in it already. Andre's behind the bed with his clippers going. There's a sheet pinned around Terrence's neck, and a bandage on the end of his left arm that's shorter than it ought to be.",
       "next": "a2"
     },
     {

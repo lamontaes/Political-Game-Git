@@ -2,7 +2,7 @@
   "id": "after-speech-mattress",
   "title": "The mattress",
   "stage": "first-talk",
-  "tone": "comic",
+  "tone": "warm",
   "pattern": "A47 The first word on the address",
   "place": "The stairs of your new apartment building, the weekend after the speech",
   "people": [
@@ -12,9 +12,9 @@
       "example": "Frank Marsh",
       "age": 56,
       "knows_you": "All your life",
-      "wants": "To get the mattress up the stairs without letting on that his back hurts",
-      "knows": "His candidate won, and it hasn't happened to him before",
-      "has_wrong": "Thinks the turn at the landing is wide enough",
+      "wants": "To get you moved in without letting on that his back hurts, and to have somebody to be happy with about the election",
+      "knows": "His candidate won, and it hasn't happened to him before. He hurt his back getting your dresser into the car.",
+      "has_wrong": "Thinks you can't tell about his back",
       "label": "Your father"
     }
   ],
@@ -38,149 +38,412 @@
     {
       "id": "m1",
       "who": "narrator",
-      "text": "You've got the bottom end of a mattress. Your father has the top end, and he's going up the stairs backward.",
+      "text": "You're carrying a mattress up the stairs to your new apartment. Your father has the top end, and he's going up backward.",
       "next": "m2"
     },
     {
       "id": "m2",
       "who": "dad",
-      "text": "You know he's the first one I ever got right? The President. Lift. My whole life, every one I voted for, he lost.",
+      "text": "Step. Step. Okay. You know he's the first one I ever got right? The President. I've been voting since I was eighteen, and every time I picked somebody, they lost. Step.",
       "replies": [
         {
           "text": "So how does it feel?",
           "next": "m3a"
         },
         {
-          "text": "Dad, turn it. It's not going to go.",
-          "next": "m3c"
+          "text": "Dad, do you want to stop for a minute?",
+          "next": "m3b"
         }
       ]
     },
     {
       "id": "m3a",
       "who": "dad",
-      "text": "Terrible. I watched the whole speech waiting for him to say something I could holler about, and there wasn't anything. I didn't know what to do with my hands.",
+      "text": "Strange. I sat down for the speech all ready to yell at the TV, because that's what I do. And then it was over, and I hadn't yelled at anything. I didn't know what to do with myself.",
       "next": "m4"
     },
     {
-      "id": "m3c",
+      "id": "m3b",
       "who": "dad",
-      "text": "It'll go. It's a mattress, it bends. I watched the whole speech, too, and I didn't holler once. Your mother came in to see if I was sick.",
-      "next": "m4",
-      "swaps": [
-        {
-          "when": "your mother has died, or your parents aren't together",
-          "text": "It'll go. It's a mattress, it bends. I watched the whole speech, too, and I didn't holler at it once. The dog came in to see if I was sick."
-        }
-      ]
+      "text": "What for? I'm fine. If we stop now, we'll never get it going again. Turn it your way. No, the other way.",
+      "next": "m4"
     },
     {
       "id": "m4",
       "who": "narrator",
-      "text": "It doesn't go. It's stuck at the landing, with him on one side of it and you on the other. You can hear him breathing.",
+      "text": "The stairs turn at the landing, and the mattress doesn't. It's jammed against the wall, with him above it and you below. All you can see of him is his fingers. You can hear him breathing hard.",
       "next": "m5"
     },
     {
       "id": "m5",
       "who": "dad",
-      "text": "Hold it there a minute. I've got a hat for you in the truck. It's got his name on it. They were two for one.",
+      "text": "Hold it there a second. I've got something for you in the car. It's a hat. It's got his name on it. They were two for one, so I got you one, too. I thought we'd wear them out to breakfast tomorrow.",
       "replies": [
         {
-          "text": "I'll wear it.",
-          "next": "m6a"
+          "text": "Okay. I'll wear it.",
+          "next": "y1"
         },
         {
           "text": "I'm not wearing that, Dad.",
-          "next": "m6b"
+          "next": "n1"
         },
         {
-          "text": "Is it your back?",
-          "next": "m6c"
+          "text": "I didn't vote for him.",
+          "next": "v1",
+          "lie": "their record says they voted for the President",
+          "records": [
+            {
+              "when": "the player's record says they voted for the President",
+              "text": "You told your father you didn't vote for the President, and you did"
+            }
+          ]
+        },
+        {
+          "text": "You sound terrible. Is it your back?",
+          "next": "b1"
         }
       ]
     },
     {
-      "id": "m6a",
-      "who": "dad",
-      "text": "You will? Well, I'll be. I don't think we ever agreed on one before.",
-      "replies": [
-        {
-          "text": "On three. One, two, three.",
-          "next": "e1"
-        },
-        {
-          "text": "Do you want to sit down a minute?",
-          "next": "m7"
-        }
-      ]
-    },
-    {
-      "id": "m6b",
-      "who": "dad",
-      "text": "Well, I'd have said the same thing last year. I don't know how to be on this side of it.",
-      "replies": [
-        {
-          "text": "You'll get used to it.",
-          "next": "m7"
-        },
-        {
-          "text": "Give it six months. You'll be hollering again.",
-          "next": "m7"
-        }
-      ]
-    },
-    {
-      "id": "m6c",
+      "id": "b1",
       "who": "dad",
       "text": "It's not my back. Do you want the hat or don't you?",
       "replies": [
         {
           "text": "Sure. I'll wear it.",
-          "next": "m6a"
+          "next": "y1"
         },
         {
-          "text": "No, Dad.",
-          "next": "m6b"
+          "text": "No, Dad. I don't want it.",
+          "next": "n1"
         },
         {
-          "text": "It's your back. Sit down on the step.",
-          "next": "e3"
+          "text": "It is your back. Let go of that and sit down.",
+          "next": "s1"
         }
       ]
     },
     {
-      "id": "m7",
+      "id": "y1",
       "who": "dad",
-      "text": "I might sit down. Just for a minute.",
+      "text": "You will? I figured you'd say no. I was all ready for you to say no.",
       "replies": [
         {
-          "text": "Then sit down. I'll get somebody from downstairs.",
-          "next": "e3"
+          "text": "Why do you want me to wear it so bad?",
+          "next": "y2"
         },
         {
-          "text": "One more push, and then you're done.",
-          "next": "e1"
+          "text": "Come on, let's get this thing in. On three.",
+          "next": "p1"
         }
       ]
+    },
+    {
+      "id": "y2",
+      "who": "dad",
+      "text": "I've got a closet full of hats for people who lost. You don't wear those out of the house. I'd like to walk into a place with one on, just once. And I didn't want to do it by myself.",
+      "replies": [
+        {
+          "text": "Then we'll both walk in. Ready? On three.",
+          "next": "p1"
+        },
+        {
+          "text": "We will. But put your end down first. You can't catch your breath.",
+          "next": "s1"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "dad",
+      "text": "Why not? What's wrong with it?",
+      "replies": [
+        {
+          "text": "People are going to think I'm for him.",
+          "next": "n2"
+        },
+        {
+          "text": "You wear yours. I'll still come to breakfast.",
+          "next": "n3"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "who": "dad",
+      "text": "And you're not?",
+      "replies": [
+        {
+          "text": "I don't know yet. It's been one speech.",
+          "next": "n4"
+        },
+        {
+          "text": "No. I didn't vote for him.",
+          "next": "v1",
+          "lie": "their record says they voted for the President",
+          "records": [
+            {
+              "when": "the player's record says they voted for the President",
+              "text": "You told your father you didn't vote for the President, and you did"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "who": "dad",
+      "text": "It isn't the same with just me. That's all right. Forget I said anything.",
+      "next": "d1"
+    },
+    {
+      "id": "n4",
+      "who": "dad",
+      "text": "All right. That's fair. I'll hang on to it, and you tell me when you know.",
+      "next": "d1"
+    },
+    {
+      "id": "v1",
+      "who": "dad",
+      "text": "Oh. Well, why didn't you say so? I've been going on about him since we loaded the car.",
+      "replies": [
+        {
+          "text": "You were having a good time.",
+          "next": "v2"
+        },
+        {
+          "text": "I thought you'd be mad.",
+          "next": "v3"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "who": "dad",
+      "text": "I was. You still could have told me. Now I feel stupid.",
+      "next": "d1"
+    },
+    {
+      "id": "v3",
+      "who": "dad",
+      "text": "I'm not mad. I lost every time until this one, so I know how it is. I just thought there'd be two of us for once.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "He gets a new grip, and you hear him suck in his breath. The mattress hasn't moved.",
+      "replies": [
+        {
+          "text": "One more push. On three.",
+          "next": "p1"
+        },
+        {
+          "text": "Dad, let go of it. Sit down a minute.",
+          "next": "s1"
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "who": "narrator",
+      "text": "Something rips, and it all comes loose at once. You hear him go down. When you get to the top, the mattress is halfway through your door, and your father is lying on it, looking up at your ceiling.",
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "who": "dad",
+      "text": "There. It's in. Don't help me up yet.",
+      "replies": [
+        {
+          "text": "Is it your back?",
+          "next": "p3",
+          "swaps": [
+            {
+              "when": "chose:b1",
+              "text": "So it is your back."
+            }
+          ]
+        },
+        {
+          "text": "I should have made you stop.",
+          "next": "p4"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "who": "dad",
+      "text": "I did it getting your dresser into the car. I didn't want to say anything, because you'd have gone and paid somebody.",
+      "next": "e1"
+    },
+    {
+      "id": "p4",
+      "who": "dad",
+      "text": "I wouldn't have stopped. I'm the one who said two people could do it.",
+      "next": "e1"
     },
     {
       "id": "e1",
-      "who": "narrator",
-      "text": "Something rips, and then the mattress lets go all at once. You hear your father land on it.",
-      "end": "The mattress is in. There's a tear down one side of it.",
+      "who": "dad",
+      "text": "You're still coming to breakfast, right? I'll leave the hats at home.",
+      "swaps": [
+        {
+          "when": "chose:y1",
+          "text": "So what time do you want to go to breakfast? Give me a minute here first."
+        },
+        {
+          "when": "chose:v1",
+          "text": "Let's not talk about him anymore today, all right? See if you can find me a pillow."
+        }
+      ],
+      "end": "He stays on the mattress while you carry up the rest of your things.",
       "records": [
         "Your father helped you move",
-        "Your father has a hat for you with the President's name on it, and he knows if you'd wear it"
+        "You kept going when you could hear that your father was hurting",
+        {
+          "when": "chose:y1",
+          "text": "You told your father you'd wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:n1",
+          "text": "You told your father you wouldn't wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:v1",
+          "text": "You told your father you didn't vote for the President"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "who": "narrator",
+      "text": "He lets go. The mattress stays right where it is. He squeezes past it to your side, slowly, and sits down on the stairs.",
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "who": "dad",
+      "text": "It's my back. I did it getting your dresser into the car. I wasn't going to say anything.",
+      "replies": [
+        {
+          "text": "Why not?",
+          "next": "s3"
+        },
+        {
+          "text": "Stay there. I'll go knock on some doors.",
+          "next": "e2"
+        },
+        {
+          "text": "Then we're done for today. It can stay where it is.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "who": "dad",
+      "text": "Because you'd have gone and paid somebody. I wanted to be the one who helped you.",
+      "replies": [
+        {
+          "text": "You did. Stay there. I'll go find somebody to take your end.",
+          "next": "e2"
+        },
+        {
+          "text": "You did. The mattress can wait until you feel better.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "dad",
+      "text": "Get somebody big. And don't tell them it's my back.",
+      "swaps": [
+        {
+          "when": "chose:y1",
+          "text": "Get somebody big. I'll be all right by breakfast."
+        },
+        {
+          "when": "chose:v1",
+          "text": "Get somebody big. I won't say one word about him while they're here."
+        }
+      ],
+      "end": "You go downstairs and start knocking on doors.",
+      "records": [
+        "Your father helped you move",
+        "You asked your new neighbors for help with a mattress",
+        {
+          "when": "chose:y1",
+          "text": "You told your father you'd wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:n1",
+          "text": "You told your father you wouldn't wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:v1",
+          "text": "You told your father you didn't vote for the President"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "dad",
+      "text": "You can't sleep on the floor your first night. Come home with me.",
+      "replies": [
+        {
+          "text": "I'll be fine. Go home and lie down.",
+          "next": "e3"
+        },
+        {
+          "text": "Okay. Let me get my toothbrush.",
+          "next": "e4"
+        }
       ]
     },
     {
       "id": "e3",
       "who": "dad",
-      "text": "What's his name, this fella downstairs? You ought to know that. You live here.",
-      "end": "You go down and knock. That's how you meet the man in 1B.",
+      "text": "All right. Lock your door.",
+      "end": "You climb over the mattress and go up, and you sleep on the floor with your coat over you.",
       "records": [
-        "Your father helped you move, and hurt his back",
-        "You met a neighbor in your building"
+        "Your father helped you move",
+        "You left your mattress on the stairs so your father wouldn't have to lift it",
+        {
+          "when": "chose:y1",
+          "text": "You told your father you'd wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:n1",
+          "text": "You told your father you wouldn't wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:v1",
+          "text": "You told your father you didn't vote for the President"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "dad",
+      "text": "Get my coat, too. It's in there on the counter.",
+      "end": "The mattress spends the night on the stairs, and you spend it at his house.",
+      "records": [
+        "Your father helped you move",
+        "You spent the night at your father's house instead of on your new floor",
+        {
+          "when": "chose:y1",
+          "text": "You told your father you'd wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:n1",
+          "text": "You told your father you wouldn't wear a hat with the President's name on it"
+        },
+        {
+          "when": "chose:v1",
+          "text": "You told your father you didn't vote for the President"
+        }
       ]
     }
   ]

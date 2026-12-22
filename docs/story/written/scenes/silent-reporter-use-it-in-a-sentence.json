@@ -1,0 +1,462 @@
+{
+  "id": "silent-reporter-use-it-in-a-sentence",
+  "title": "Use it in a sentence",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 1: a reporter asks about something you did in office",
+  "place": "The stage at a school spelling bee",
+  "people": [
+    {
+      "id": "adele",
+      "role": "a reporter whose paper pays for the trophy, so she's a judge",
+      "example": "Adele Kirchner",
+      "age": 52,
+      "knows_you": "Sits through your meetings",
+      "wants": "The name of whoever asked you to stop the bill",
+      "knows": "What Gil has to say about it, all of it",
+      "has_wrong": "Thinks there has to have been somebody"
+    },
+    {
+      "id": "gil",
+      "role": "the councilman whose bill you vetoed, reading out the words",
+      "example": "Gil Rasmussen",
+      "age": 59,
+      "knows_you": "You just threw out a year of his work",
+      "wants": "To say so",
+      "knows": "He hasn't got the votes to do it without you",
+      "has_wrong": "",
+      "label": "The man at the microphone"
+    },
+    {
+      "id": "ten",
+      "role": "a girl in the spelling bee",
+      "example": "",
+      "age": 12,
+      "knows_you": "You've got the bell",
+      "wants": "To sit down",
+      "knows": "That one",
+      "has_wrong": "",
+      "label": "Number ten"
+    },
+    {
+      "id": "jonah",
+      "role": "a boy in the spelling bee",
+      "example": "",
+      "age": 11,
+      "knows_you": "You've got the bell",
+      "wants": "A different sentence",
+      "knows": "How to spell nearly everything",
+      "has_wrong": "",
+      "label": "Number eleven"
+    },
+    {
+      "id": "bitsy",
+      "role": "the littlest one in the spelling bee",
+      "example": "",
+      "age": 8,
+      "knows_you": "You're the mayor",
+      "wants": "To know what it means",
+      "knows": "She can only spell a word if somebody tells her what it's for",
+      "has_wrong": "",
+      "label": "Number twenty-two"
+    },
+    {
+      "id": "garage",
+      "offstage": true,
+      "role": "the man who owns the parking garage downtown",
+      "example": "",
+      "age": 66,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "You vetoed a bill the council passed, and the member who wrote it is still on the council (executive-action, vetoed)",
+    "There's a paper in town, and it pays for the spelling bee (the town's bee is in the school honors; who pays for it isn't kept)"
+  ],
+  "fills": [
+    "What the bill did comes from the bill; in the lines it would have made the bus free",
+    "Whose bill it was comes from the bill; in the lines it's Gil Rasmussen",
+    "Whether he has the votes to pass it over you comes from the count; in the lines he doesn't",
+    "Who came to see you about it comes from the meetings on record; in the lines it's the man who owns the parking garage, and that reply only shows if somebody did",
+    "'He' for the councilman and the boy, and 'she' for the reporter and the two girls, come from their records"
+  ],
+  "sources": [
+    "Pattern B6-08, 'Stopped in the aisle, asked at the door' (docs/story/scene-patterns.json). Shape taken: the rival who wrote the bill is close enough to hear what you tell the reporter."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "gil",
+      "text": "Your word is \"obstinate.\"",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "ten",
+      "text": "Can you use it in a sentence?",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "gil",
+      "text": "\"The mayor was obstinate.\"",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "You're up on the stage at a long table, with two other judges and a bell. When a kid misses one, you hit the bell. Councilman Gil Rasmussen's at the microphone, reading out the words. You vetoed his bill. It would have made the bus free.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "ten",
+      "text": "O, B, S, T, I, N, A, T, E.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "narrator",
+      "text": "She got it. Adele Kirchner has the chair next to yours. She's from the paper, and the paper pays for the trophy. She leans over and puts her hand around her mouth.",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "adele",
+      "text": "That's the third one. He did \"arrogant\" and he did \"regret.\" Listen, I've got Gil's side of it, I've got about forty minutes of Gil's side of it. Who asked you to stop it?",
+      "replies": [
+        {
+          "text": "Nobody asked me. It cost too much.",
+          "next": "b1"
+        },
+        {
+          "text": "There's a kid up there, Adele.",
+          "next": "b2"
+        },
+        {
+          "text": "The man who owns the parking garage came to see me.",
+          "next": "b3",
+          "when": "Somebody came to see you about the bus bill before you vetoed it",
+          "records": [
+            "You told Adele Kirchner who came to see you about the bus bill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "adele",
+      "text": "Somebody always asks. Nobody wakes up in the morning and goes, \"I know, I'll be against the bus.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "adele",
+      "text": "There's sixty kids up there. I'm on deadline.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "She stops with her pen on the paper. She looks at the table in front of you, and you look, too. There's a little microphone there for each judge. Yours has a green light on it.",
+      "next": "b3b"
+    },
+    {
+      "id": "b3b",
+      "who": "gil",
+      "text": "I'm sorry, could you say that again? I didn't get the last part.",
+      "replies": [
+        {
+          "text": "I said the man who owns the parking garage came to see me.",
+          "next": "b3c"
+        },
+        {
+          "text": "I was talking to Adele.",
+          "next": "b3d"
+        }
+      ]
+    },
+    {
+      "id": "b3c",
+      "who": "narrator",
+      "text": "That one comes out of both speakers. In the third row a woman turns around to see who that would be, and then a lot of people do.",
+      "next": "b4"
+    },
+    {
+      "id": "b3d",
+      "who": "gil",
+      "text": "I think you were talking to everybody.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "jonah",
+      "text": "Is it still the spelling bee?",
+      "end": "Everybody says yes. Gil gives him \"garage.\" He spells it right.",
+      "records": [
+        "Everybody at the spelling bee heard who came to see you about the bus"
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "gil",
+      "text": "Your word is \"negligent.\"",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "jonah",
+      "text": "Can you use it in a sentence?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "gil",
+      "text": "\"The mayor was negligent about people who take the bus.\"",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "jonah",
+      "text": "Can I have a different one?",
+      "replies": [
+        {
+          "text": "\"The boy was negligent, and the dog got out.\"",
+          "next": "d1"
+        },
+        {
+          "text": "\"The councilman was negligent about how he was going to pay for it.\"",
+          "next": "d2"
+        },
+        {
+          "text": "(Don't say anything.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "jonah",
+      "text": "Did he get him back?",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "narrator",
+      "text": "People laugh, and Gil does too, a little, before he remembers. The boy isn't laughing.",
+      "replies": [
+        {
+          "text": "He got him back.",
+          "next": "d1c"
+        },
+        {
+          "text": "We don't know yet.",
+          "next": "d1d"
+        }
+      ]
+    },
+    {
+      "id": "d1c",
+      "who": "jonah",
+      "text": "Okay. N, E, G, L, I, G, E, N, T.",
+      "next": "f1"
+    },
+    {
+      "id": "d1d",
+      "who": "narrator",
+      "text": "That's the one he goes out on. He puts an A in it. You have to hit the bell, and he looks at you as if it was your dog.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "gil",
+      "text": "I said how I was going to pay for it! It's on page two! I had a chart!",
+      "replies": [
+        {
+          "text": "I saw the chart, Gil. The chart was a drawing of a bus.",
+          "next": "d2b"
+        },
+        {
+          "text": "We're not going to do this here.",
+          "next": "d2c"
+        }
+      ]
+    },
+    {
+      "id": "d2b",
+      "who": "gil",
+      "text": "It was a bar graph! It was in the shape of a bus!",
+      "next": "d2d"
+    },
+    {
+      "id": "d2c",
+      "who": "gil",
+      "text": "You did it here. I only did a sentence.",
+      "next": "d2d"
+    },
+    {
+      "id": "d2d",
+      "who": "jonah",
+      "text": "What was my word?",
+      "next": "d2e"
+    },
+    {
+      "id": "d2e",
+      "who": "narrator",
+      "text": "Nobody can think of it. Gil goes back through his cards, and Adele's writing as fast as she can, and she isn't writing down the word.",
+      "end": "They let him have it over. He wants a new judge.",
+      "records": [
+        "You and Gil Rasmussen had it out in the middle of the spelling bee",
+        "Adele Kirchner wrote down what you and Gil Rasmussen said"
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "jonah",
+      "text": "Never mind. N, E, G, L, I, G, E, N, T.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Now it's the littlest one. She's number twenty-two, and the number's nearly as big as she is. Somebody has to come out and turn the microphone down.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "gil",
+      "text": "Your word is \"veto.\"",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "bitsy",
+      "text": "What's it mean?",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "gil",
+      "text": "Why don't we ask the mayor?",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "narrator",
+      "text": "It gets a big laugh. She turns all the way around to look at you. Adele has turned to a clean page.",
+      "replies": [
+        {
+          "text": "It means you say no, and everybody has to stop.",
+          "next": "g1"
+        },
+        {
+          "text": "It means they all want to do something, and you think it's a mistake, and you're the last one who can say so.",
+          "next": "g2"
+        },
+        {
+          "text": "It means the councilman worked very hard on something, and I threw it out.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "bitsy",
+      "text": "Like my mom?",
+      "replies": [
+        {
+          "text": "Just like that.",
+          "next": "g1b"
+        },
+        {
+          "text": "Not as good. People can get around me.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g1b",
+      "who": "bitsy",
+      "text": "V, E, T, O.",
+      "end": "You don't have to hit anything. Adele leans over. \"Was that the word,\" she says, \"or was that you?\"",
+      "records": [
+        "You told the whole spelling bee what a veto was, and Adele Kirchner wrote it down"
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "bitsy",
+      "text": "What if you're the one who's wrong?",
+      "replies": [
+        {
+          "text": "Then they can vote again, and do it without me.",
+          "next": "g4"
+        },
+        {
+          "text": "Then a lot of people have to pay to ride the bus.",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "bitsy",
+      "text": "So why don't they?",
+      "next": "g4b"
+    },
+    {
+      "id": "g4b",
+      "who": "gil",
+      "text": "Because I haven't got enough votes.",
+      "next": "g4c"
+    },
+    {
+      "id": "g4c",
+      "who": "narrator",
+      "text": "He says it to her, and not to you. Then he looks down at his card as if there might be something else on it.",
+      "next": "g4d"
+    },
+    {
+      "id": "g4d",
+      "who": "bitsy",
+      "text": "Oh. V, E, T, O. You should ask some more people.",
+      "end": "Adele writes that down, too. She shows it to you afterward. It's the last line.",
+      "records": [
+        "Gil Rasmussen told the whole spelling bee that he hasn't got the votes"
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "bitsy",
+      "text": "I ride the bus.",
+      "end": "She spells it right. She gives you a look all the way back to her chair.",
+      "records": ["You told a girl who rides the bus what your veto did"]
+    },
+    {
+      "id": "g3",
+      "who": "gil",
+      "text": "Well. It wasn't only me.",
+      "next": "g3b"
+    },
+    {
+      "id": "g3b",
+      "who": "narrator",
+      "text": "He doesn't have anything after that. He takes his glasses off, and he puts them back on. The girl's waiting for one of you to be done.",
+      "next": "g3c"
+    },
+    {
+      "id": "g3c",
+      "who": "bitsy",
+      "text": "That's sad. V, E, E, T, O.",
+      "end": "You look at Gil, and he looks at you. Neither one of you wants to be the one who hits the bell.",
+      "records": [
+        "You said in front of everybody that you'd thrown out Gil Rasmussen's work"
+      ]
+    }
+  ]
+}

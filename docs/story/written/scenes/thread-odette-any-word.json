@@ -1,0 +1,308 @@
+{
+  "id": "thread-odette-any-word",
+  "title": "Any word",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Odette, and the couch",
+  "place": "A school concert",
+  "people": [
+    {
+      "id": "isaac",
+      "role": "Odette Freeman's husband, who's out of work",
+      "example": "Isaac Freeman",
+      "age": 34,
+      "knows_you": "You're the reason he's still here",
+      "wants": "To know if there's any word",
+      "knows": "Who else is waiting on it",
+      "has_wrong": "Thinks something's coming",
+      "label": "The man behind you"
+    },
+    {
+      "id": "odette",
+      "role": "the woman who had the couch",
+      "example": "Odette Freeman",
+      "age": 31,
+      "knows_you": "From the radio",
+      "wants": "A straight answer, before he gives you that list",
+      "knows": "Better, by now",
+      "has_wrong": ""
+    },
+    {
+      "id": "micah",
+      "offstage": true,
+      "role": "the Freemans' son, up on the risers",
+      "example": "Micah",
+      "age": 7,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "You told Odette Freeman on the radio that something was coming",
+    "Not: You took it back on the radio the same hour",
+    "The Freemans are still in town, and Isaac Freeman's still out of work",
+    "No new employer is on its way to town"
+  ],
+  "fills": [
+    "Where the work was comes from the record; in the lines it's Tulsa",
+    "Their son, and 'he' for him, come from their family's record; in the lines he's Micah",
+    "What Isaac used to do comes from his record; in the lines he drives a forklift",
+    "Who else in town is out of work comes from the record"
+  ],
+  "sources": [
+    "Flatwater Free Press, 'Lexington in limbo' (Nebraska), read through a summary. People who stay after the plant closes, and a boy who stays behind with his sister so he can finish the season. Shape taken: a whole town listening for one piece of news.",
+    "Repo pattern B6-08, Stopped in the aisle, asked at the door (docs/story/scene-patterns.json). Shape taken: somebody your words reached, somewhere you can't make a speech."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "isaac",
+      "text": "Mayor. Hey, Mayor. Don't turn around, they're starting. It's Isaac Freeman. My wife called in about the couch.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You're on a folding chair in the second row. Up on the risers, about half of the kids have ukuleles, and none of them started at the same time. Odette Freeman's next to him, with her phone up, filming it. She doesn't look at you.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "isaac",
+      "text": "I just want to know if there's any word.",
+      "replies": [
+        {
+          "text": "Not yet.",
+          "next": "b1",
+          "lie": "There's no word to wait for.",
+          "records": ["You told Isaac Freeman there was no word yet"]
+        },
+        {
+          "text": "Can we do this after?",
+          "next": "b2"
+        },
+        {
+          "text": "There isn't going to be, Isaac.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "isaac",
+      "text": "That's all right! That's fine. It takes a while. I've got something for you, though.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "isaac",
+      "text": "Sure. No, sure. It's just that I've got something for you, and I don't want to fold it.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "A sheet of paper comes over your shoulder. It's names, in pencil, and it goes down one side and up the other.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "isaac",
+      "text": "That's everybody who's waiting on it. The stars have their own tools. That's my neighbor, he was coming to Tulsa with us, I told him to hold off. That one can weld, she's really good.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "A woman down the row goes, \"Shh!\"",
+      "replies": [
+        {
+          "text": "Isaac, there's nothing coming.",
+          "next": "c1"
+        },
+        {
+          "text": "I'll make sure they see it.",
+          "next": "d1",
+          "lie": "There's nobody to show it to.",
+          "records": ["You told Isaac Freeman you'd show them his list"]
+        },
+        {
+          "text": "(Fold it up, and put it in your pocket.)",
+          "next": "d2",
+          "records": [
+            "You took Isaac Freeman's list of everybody who's waiting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "isaac",
+      "text": "You don't have to put me on top. I don't care where I am on it.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "isaac",
+      "text": "Good. Okay. Good.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "odette",
+      "text": "What is it?",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "It's the first thing she's said. She's still filming.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "odette",
+      "text": "What's coming? You don't have to say who. Just what kind of a thing is it.",
+      "replies": [
+        {
+          "text": "I can't say, Odette.",
+          "next": "d6"
+        },
+        {
+          "text": "It's a warehouse.",
+          "next": "d7",
+          "lie": "It isn't anything.",
+          "records": ["You told the Freemans it was a warehouse"]
+        },
+        {
+          "text": "It isn't anything.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "odette",
+      "text": "Okay.",
+      "end": "She holds the phone up through two more songs. It's pointed at the ceiling.",
+      "records": ["You wouldn't tell Odette Freeman what was coming"]
+    },
+    {
+      "id": "d7",
+      "who": "isaac",
+      "text": "I drive a forklift! Did you hear that? I drive a forklift!",
+      "end": "He tells the man next to him. Then you can hear it go down the row, and into the next one, all through a song about a frog."
+    },
+    {
+      "id": "c1",
+      "who": "isaac",
+      "text": "What do you mean? It's late?",
+      "replies": [
+        {
+          "text": "There never was anything. I couldn't stand to hear her sell the crib.",
+          "next": "c2",
+          "records": ["You told Isaac Freeman that nothing was ever coming"]
+        },
+        {
+          "text": "It fell through.",
+          "next": "c3",
+          "lie": "There was nothing to fall through.",
+          "records": ["You told Isaac Freeman that it fell through"]
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "The song's over. Everybody claps, and he's clapping, too. You can hear him, right behind your head.",
+      "next": "c2b"
+    },
+    {
+      "id": "c2b",
+      "who": "isaac",
+      "text": "I called them. In Tulsa. I told them no. I was really polite about it.",
+      "replies": [
+        {
+          "text": "Call them back. Tonight.",
+          "next": "c4"
+        },
+        {
+          "text": "I'll call them, and tell them it was my fault.",
+          "next": "c5",
+          "records": ["You told Isaac Freeman you'd call Tulsa for him"]
+        },
+        {
+          "text": "I'm sorry.",
+          "next": "c6"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "isaac",
+      "text": "Oh. Well, that happens. That happens. So maybe the next one.",
+      "next": "c3b"
+    },
+    {
+      "id": "c3b",
+      "who": "odette",
+      "text": "Isaac.",
+      "next": "c3c"
+    },
+    {
+      "id": "c3c",
+      "who": "isaac",
+      "text": "What? They said it fell through.",
+      "end": "She puts her phone away. The kids aren't done yet."
+    },
+    {
+      "id": "c4",
+      "who": "isaac",
+      "text": "And say what?",
+      "next": "c4b"
+    },
+    {
+      "id": "c4b",
+      "who": "odette",
+      "text": "Say your wife's crazy! I don't care. Say I had a fever. Go out in the hall and call them.",
+      "end": "He gets up, and everybody has to stand up to let him out. You can see him through the little window in the door, walking up and down."
+    },
+    {
+      "id": "c5",
+      "who": "isaac",
+      "text": "You'd tell them you made it up? You'd say that to somebody?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "c5b"
+        },
+        {
+          "text": "I'd tell them you're a good worker.",
+          "next": "c5c"
+        }
+      ]
+    },
+    {
+      "id": "c5b",
+      "who": "odette",
+      "text": "Give them the number, Isaac.",
+      "end": "He writes it on the back of the program, and he uses your shoulder to write on. You can feel every number."
+    },
+    {
+      "id": "c5c",
+      "who": "isaac",
+      "text": "You don't know if I am.",
+      "end": "You don't. He takes his list back, and he smooths it out on his knee."
+    },
+    {
+      "id": "c6",
+      "who": "odette",
+      "text": "That's him. That's Micah, he's got a part. Could you move your head?",
+      "end": "You move your head."
+    }
+  ]
+}

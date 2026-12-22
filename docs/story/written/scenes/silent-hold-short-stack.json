@@ -1,0 +1,390 @@
+{
+  "id": "silent-hold-short-stack",
+  "title": "One more",
+  "stage": "in-office",
+  "tone": "tense",
+  "pattern": "Silent moment 6: the sponsor of a bill you're holding wants a hearing",
+  "place": "A pancake breakfast at the firehouse",
+  "people": [
+    {
+      "id": "nell",
+      "role": "the member whose bill you're holding",
+      "example": "Nell Sabine",
+      "age": 45,
+      "knows_you": "You run the committee, and you've been ducking her",
+      "wants": "For you to say who asked you to sit on it",
+      "knows": "Who gave you money, and when",
+      "has_wrong": "Whether anybody had to ask",
+      "label": "The woman with the paper plate"
+    },
+    {
+      "id": "floyd",
+      "role": "an old man in line behind her",
+      "example": "Floyd Hatch",
+      "age": 77,
+      "knows_you": "You're the one doing the pancakes",
+      "wants": "Blueberry",
+      "knows": "What he paid back, and what he borrowed",
+      "has_wrong": "",
+      "label": "The old man behind her"
+    },
+    {
+      "id": "donor",
+      "offstage": true,
+      "role": "the owner of the loan stores, who gave to your campaign",
+      "example": "Harmon Quill",
+      "age": 59,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in the state legislature, and you run a committee",
+    "Nell Sabine has a bill in your committee, to hold down what loan stores can charge, and it hasn't had a hearing (bill-held-in-committee, you're the chair)",
+    "Somebody who'd lose money if it passed gave to your campaign after it went in (the campaign's list of who gave)"
+  ],
+  "fills": [
+    "The bill is any one you're holding that would cost somebody who gave to you; in the lines it holds down what loan stores can charge",
+    "Who gave, how much and when come from your campaign's report; in the lines it's Harmon Quill, a thousand dollars, twice",
+    "Whether he ever talked to you about the bill isn't something the scene says; it's between you and the reply you pick",
+    "What Floyd borrowed and what he paid are what he says",
+    "'She' for Nell, and 'he' for Floyd and for Harmon Quill, come from their records"
+  ],
+  "sources": [
+    "Pattern B7-05, 'Held in committee' (docs/story/scene-patterns.json). Shape taken: the sponsor finds out why the chair won't hear it, and says so where people are."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "nell",
+      "text": "Two, please. No butter. You're a hard person to get on the phone.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You're the one with the spatula. It's a fundraiser for the hose truck, and there are forty people in line, and Representative Nell Sabine is at the front of it. She holds out her plate so nicely that anybody'd think she'd come for the pancakes.",
+      "replies": [
+        {
+          "text": "I've been meaning to call you, Nell.",
+          "next": "a3"
+        },
+        {
+          "text": "Two, no butter. Next!",
+          "next": "a4"
+        },
+        {
+          "text": "Is this about the loan bill?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "nell",
+      "text": "You've been meaning to since I put it in.",
+      "next": "a5b"
+    },
+    {
+      "id": "a4",
+      "who": "nell",
+      "text": "I'll be back.",
+      "next": "b0"
+    },
+    {
+      "id": "a5",
+      "who": "nell",
+      "text": "It's about pancakes. I'm in a pancake line.",
+      "next": "a5b"
+    },
+    {
+      "id": "a5b",
+      "who": "nell",
+      "text": "I'll be back for another one, though. I eat slow. Think about why you won't hear it, and I'll come around again.",
+      "next": "b0"
+    },
+    {
+      "id": "b0",
+      "who": "narrator",
+      "text": "You do about a dozen more. A man in suspenders wants blueberry, and there isn't any blueberry, and he says he'll stand there and hope. Then she's in front of you again. She's got a piece of paper folded up under her plate.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "nell",
+      "text": "One more, please. Who asked you to sit on my bill?",
+      "replies": [
+        {
+          "text": "Nobody asked me. I don't think it's a good bill.",
+          "next": "b2"
+        },
+        {
+          "text": "There are people in line, Nell.",
+          "next": "b3"
+        },
+        {
+          "text": "What's on the paper?",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "nell",
+      "text": "Okay. That could be. What don't you like about it?",
+      "replies": [
+        {
+          "text": "It'd close the stores, and then where do people go?",
+          "next": "b2b"
+        },
+        {
+          "text": "I'd have to read it again.",
+          "next": "b2c"
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "who": "nell",
+      "text": "That's a real reason. I've got an answer to it. I'd love to give it to you in a room with a microphone.",
+      "next": "b4"
+    },
+    {
+      "id": "b2c",
+      "who": "floyd",
+      "text": "She asked you what you didn't like about it.",
+      "next": "b2d"
+    },
+    {
+      "id": "b2d",
+      "who": "nell",
+      "text": "Thank you, sir.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "floyd",
+      "text": "I'm not in any hurry. They're looking for blueberry.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "nell",
+      "text": "Harmon Quill has nine loan stores. He gave you a thousand dollars in the spring, and he gave you a thousand more after my bill went in. It's got the days on it. I used to be a bookkeeper. I like it when things have the day on them.",
+      "replies": [
+        {
+          "text": "He gives to everybody.",
+          "next": "c1"
+        },
+        {
+          "text": "I didn't know he'd given me anything.",
+          "next": "c2",
+          "lie": "Your name's at the bottom of the report.",
+          "records": [
+            "You told Nell Sabine you didn't know Harmon Quill had given you money"
+          ]
+        },
+        {
+          "text": "It doesn't have anything to do with it.",
+          "next": "c3"
+        },
+        {
+          "text": "(Give her the pancake.)",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "nell",
+      "text": "He didn't give to me.",
+      "next": "c5"
+    },
+    {
+      "id": "c2",
+      "who": "nell",
+      "text": "You signed it. It's your report. That's your name at the bottom, with the loop.",
+      "next": "c5"
+    },
+    {
+      "id": "c3",
+      "who": "nell",
+      "text": "Then it was a funny time to send it.",
+      "next": "c5"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "She takes it. It's a little burnt. She doesn't move along.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "floyd",
+      "text": "Is that the Quill with the yellow sign? By the bus station?",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "nell",
+      "text": "That's him.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "floyd",
+      "text": "I had one of those. I borrowed three hundred dollars for a transmission, and I paid them eleven. Hundred. I don't know what became of the truck.",
+      "next": "c8"
+    },
+    {
+      "id": "c8",
+      "who": "narrator",
+      "text": "He isn't mad about it. He says it the way he'd tell you what he had for supper. The people behind him have quit talking, and somebody's little girl says, \"Is he done?\"",
+      "replies": [
+        {
+          "text": "I'll hear the bill, Nell.",
+          "next": "d1",
+          "records": ["You told Nell Sabine you'd hear her bill"]
+        },
+        {
+          "text": "I'll give the money back.",
+          "next": "d2",
+          "records": [
+            "You told Nell Sabine you'd give Harmon Quill his money back"
+          ]
+        },
+        {
+          "text": "I'm not going to hear it. And it isn't about the money.",
+          "next": "d3",
+          "records": ["You told Nell Sabine you wouldn't hear her bill"]
+        },
+        {
+          "text": "Did they ever find any blueberry?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "nell",
+      "text": "Would you have, if I'd come alone? If it was just you and me, and nobody back there?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "d1b"
+        },
+        {
+          "text": "No.",
+          "next": "d1c"
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "nell",
+      "text": "I did come alone. I sat in your office with a magazine until they turned the lights off.",
+      "end": "She takes her plate and sits down with Floyd. She gives him the paper to look at. He holds it way out in front of him, and he whistles.",
+      "records": [
+        "Nell Sabine thinks you only said yes because people were listening"
+      ]
+    },
+    {
+      "id": "d1c",
+      "who": "nell",
+      "text": "Well, that's honest. I wish I liked it better.",
+      "end": "\"I'll take that one,\" Floyd says. It's the burnt one. \"I don't mind them like that.\"",
+      "records": [
+        "Nell Sabine thinks you only said yes because people were listening"
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "nell",
+      "text": "I don't want you to give it back. I want you to have my hearing.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "floyd",
+      "text": "Could you give it to me?",
+      "next": "d2c"
+    },
+    {
+      "id": "d2c",
+      "who": "narrator",
+      "text": "Everybody laughs, and you do, too, and then he's still standing there. He's got his plate out. He wasn't kidding, or he was only partly kidding.",
+      "replies": [
+        {
+          "text": "I'll hear the bill, Nell. You can bring him.",
+          "next": "d5",
+          "records": ["You told Nell Sabine you'd hear her bill"]
+        },
+        {
+          "text": "It doesn't work that way, sir.",
+          "next": "d6"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "floyd",
+      "text": "Bring me where?",
+      "end": "She writes it down for him on the back of the paper, under your name and the thousand dollars. He folds it up and puts it in his suspenders.",
+      "records": ["Floyd Hatch is going to speak for Nell Sabine's bill"]
+    },
+    {
+      "id": "d6",
+      "who": "floyd",
+      "text": "No. I didn't think it did.",
+      "end": "He goes and sits down without any. Nell stays a minute longer. She lays the paper down next to the syrup, open, where the next person's going to need to reach.",
+      "records": [
+        "The list of what Harmon Quill gave you is on the table at the firehouse"
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "nell",
+      "text": "You just said that in front of forty people. I want to be sure you know you did.",
+      "replies": [
+        {
+          "text": "I know I did.",
+          "next": "d3b"
+        },
+        {
+          "text": "Next!",
+          "next": "d3c"
+        }
+      ]
+    },
+    {
+      "id": "d3b",
+      "who": "nell",
+      "text": "All right. Then I'll quit asking you, and I'll start asking them.",
+      "end": "She turns around, with her plate and her paper. She starts with Floyd. She's still going down the line when you run out of batter.",
+      "records": ["Nell Sabine is telling people who gave you money"]
+    },
+    {
+      "id": "d3c",
+      "who": "floyd",
+      "text": "I'm next. I'll just have what she had.",
+      "end": "He never does say anything about it. He thanks you, and he puts his dollar in the boot, and he goes and sits with her.",
+      "records": ["Floyd Hatch heard you say you wouldn't hear the loan bill"]
+    },
+    {
+      "id": "d4",
+      "who": "floyd",
+      "text": "No.",
+      "next": "d4b"
+    },
+    {
+      "id": "d4b",
+      "who": "nell",
+      "text": "I'm going to come around one more time. I can eat a lot of these.",
+      "end": "She does, too. She comes around with the plate held out, and she doesn't say one word. She just looks at you until you give her one.",
+      "records": ["You wouldn't say anything to Nell Sabine about her bill"]
+    }
+  ]
+}

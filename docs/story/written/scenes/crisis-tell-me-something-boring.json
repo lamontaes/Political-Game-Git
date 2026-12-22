@@ -1,0 +1,239 @@
+{
+  "id": "crisis-tell-me-something-boring",
+  "title": "Tell me something boring",
+  "stage": "crisis",
+  "tone": "warm",
+  "pattern": "B6-01 The one who is far away",
+  "place": "On the phone, with your hands in the dishwater",
+  "people": [
+    {
+      "id": "marnie",
+      "role": "a friend who lives where it hit",
+      "example": "Marnie Hobbs",
+      "age": 36,
+      "knows_you": "Since you were kids",
+      "wants": "To hear about anything else",
+      "knows": "She's in the car in her own driveway, and she's told everybody they're at a hotel",
+      "has_wrong": "Thinks if she says it, she'll come apart"
+    }
+  ],
+  "needs": [
+    "You're not the mayor",
+    "A disaster somewhere else in the country in the last two weeks damaged homes"
+  ],
+  "fills": [
+    "[the storm] takes the disaster's own name",
+    "Nobody says how many homes were lost or who died"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B6-01, The one who is far away.",
+    "Santa Barbara Corpus of Spoken American English, SBC028, a couple on the phone at the end of a day apart. Shape taken: they talk about supper, and that is the call."
+  ],
+  "start": "g1",
+  "nodes": [
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "You're doing the dishes when the phone rings. It's your friend Marnie, who lives where [the storm] hit. You've been trying to get hold of her for two days.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "marnie",
+      "text": "We're okay. We're all okay. Don't ask me about it. Everybody asks me about it. Just tell me something boring. What did you have for supper?",
+      "replies": [
+        {
+          "text": "Chicken.",
+          "next": "h1"
+        },
+        {
+          "text": "Marnie, is your house all right?",
+          "next": "k1"
+        },
+        {
+          "text": "Let me send you some money.",
+          "next": "m1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "marnie",
+      "text": "What kind of chicken?",
+      "replies": [
+        {
+          "text": "The kind in the bag, with the rice.",
+          "next": "h2"
+        },
+        {
+          "text": "The kind where you forget it's in there.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "marnie",
+      "text": "I love the kind in the bag. Keep going. What are you doing right now?",
+      "replies": [
+        {
+          "text": "The dishes. There's a sock in the sink.",
+          "next": "h4"
+        },
+        {
+          "text": "Standing here. I've got soap up to my elbows.",
+          "next": "h5"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "marnie",
+      "text": "You burned it! That's so good. Keep going. What are you doing right now?",
+      "replies": [
+        {
+          "text": "Trying to get it off the pan.",
+          "next": "h5"
+        },
+        {
+          "text": "The dishes. There's a sock in the sink.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "marnie",
+      "text": "Why is there a sock in the sink? No, don't tell me. I want to think about it.",
+      "next": "h6"
+    },
+    {
+      "id": "h5",
+      "who": "marnie",
+      "text": "That's perfect. I'd give anything to be doing that.",
+      "next": "h6"
+    },
+    {
+      "id": "h6",
+      "who": "narrator",
+      "text": "There's a sound on her end that you've been hearing the whole time. It's the little bell a car makes when somebody's left the door open.",
+      "replies": [
+        {
+          "text": "Marnie, where are you?",
+          "next": "h8"
+        },
+        {
+          "text": "(Keep telling her about the chicken.)",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "who": "marnie",
+      "text": "It's fine. The house is fine. We're at a hotel, it's nice, it's got a pool.",
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "narrator",
+      "text": "There's a sound on her end. It's the little bell a car makes when somebody's left the door open.",
+      "replies": [
+        {
+          "text": "Then why are you in the car?",
+          "next": "h8"
+        },
+        {
+          "text": "Oh, good. I was worried.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "who": "marnie",
+      "text": "No. Don't do that. Everybody says that, and then they feel better, and they hang up.",
+      "replies": [
+        {
+          "text": "Okay. I had chicken.",
+          "next": "h1"
+        },
+        {
+          "text": "I'm sending it anyway.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "h8",
+      "who": "marnie",
+      "text": "I'm in the driveway. We've been sleeping in the car, all four of us. I told my mom we're at a hotel. I told everybody that. You can't tell her.",
+      "replies": [
+        {
+          "text": "Come here. All four of you.",
+          "next": "e2"
+        },
+        {
+          "text": "You've got to tell your mother, Marnie.",
+          "next": "e3"
+        },
+        {
+          "text": "I won't. What do you need?",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "You tell her about the chicken. You tell her about the pan. You tell her what's on the shelf over the sink, from one end to the other.",
+      "end": "After a while she's not saying anything, and it takes you a minute to figure out that she's asleep. You leave it on.",
+      "records": [
+        "You talked to Marnie Hobbs until she fell asleep",
+        "You could hear that Marnie Hobbs was in a car, and you didn't ask her about it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "marnie",
+      "text": "Don't say that if you don't mean it. That's four people and a turtle.",
+      "end": "It's quiet for a while, except for the car. \"What time do you go to bed?\" she says.",
+      "records": ["You told Marnie Hobbs to bring her family and stay with you"]
+    },
+    {
+      "id": "e3",
+      "who": "marnie",
+      "text": "She's seventy-eight! She'll get in her car and drive down here! I shouldn't have told you.",
+      "end": "She hangs up. When you call back, it goes to her voice mail.",
+      "records": [
+        "You told Marnie Hobbs to tell her mother the truth, and she hung up on you"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "marnie",
+      "text": "Socks. And call me tomorrow, and tell me what you had for supper.",
+      "end": "You mail the socks in the morning. For supper, you have soup.",
+      "records": [
+        "You know Marnie Hobbs is sleeping in her car, and you promised not to tell her mother",
+        "You promised Marnie Hobbs you'd call her the next night"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "marnie",
+      "text": "Yeah. So that's that. I'd better get off, I'm almost out of battery.",
+      "end": "You finish the dishes. She doesn't call again that week.",
+      "records": [
+        "Marnie Hobbs told you she was at a hotel, and you didn't ask her anything else"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "marnie",
+      "text": "Okay. Well, thank you. That's really nice of you.",
+      "end": "She sounds like she's talking to the bank. A few days later you get a thank-you card.",
+      "records": ["You sent Marnie Hobbs money, and she'd asked you not to"]
+    }
+  ]
+}

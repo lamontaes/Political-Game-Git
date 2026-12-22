@@ -56,7 +56,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You're holding the rope for the piñata. It's Pearl's birthday, and she's seven. Her dad's inside looking for a bigger stick. Denise has come over to stand next to you, with a stack of paper plates against her chest.",
+      "text": "You're holding the rope for the piñata. Rick's inside looking for a bigger stick. Denise has come over to stand next to you, with a stack of paper plates against her chest.",
       "next": "a2"
     },
     {
@@ -115,7 +115,7 @@
     {
       "id": "b4",
       "who": "narrator",
-      "text": "Pearl swings and gets the fence. Eight or nine other kids are screaming at her which way to go.",
+      "text": "Your niece Pearl, who's seven today, swings and gets the fence. Eight or nine other kids are screaming at her which way to go.",
       "next": "c1"
     },
     {
@@ -242,7 +242,7 @@
           "swaps": [
             {
               "when": "your mother has died",
-              "text": "Pretty much. -> e3"
+              "text": "Pretty much."
             }
           ]
         },

@@ -28,7 +28,7 @@
     },
     {
       "id": "dee",
-      "role": "a school crossing guard who works for the town, with two young daughters",
+      "role": "a school crossing guard who works for the town",
       "example": "Dee Salazar",
       "age": 51,
       "knows_you": "Never seen you before",
@@ -54,7 +54,7 @@
     "You're not in office"
   ],
   "fills": [
-    "What Craig Hollis wants comes from his record; if he hasn't said anything about the crossing, box d2 has a swap",
+    "Craig Hollis is against putting a light at the highway crossing, and that comes from his own record",
     "How long is left to file is the record's",
     "How long there is left to file comes from the real calendar"
   ],

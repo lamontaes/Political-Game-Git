@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "driver",
-      "role": "the man delivering your refrigerator, whose father farmed, and has died; he has an older sister",
+      "role": "the man delivering your refrigerator; his father farmed and has died, and he has an older sister",
       "example": "Dean Ostrander",
       "age": 48,
       "knows_you": "You signed his clipboard two minutes ago",
@@ -160,7 +160,7 @@
     {
       "id": "d4",
       "who": "driver",
-      "text": "Okay. Two more, and then there's the turn. Left side down. I'm Dean Ostrander, by the way.",
+      "text": "Okay. Two more, and then there's the turn. Left side down.",
       "replies": [
         {
           "text": "(Left side down.)",
@@ -208,7 +208,7 @@
     {
       "id": "e2b",
       "who": "driver",
-      "text": "My sister's going to say leave it alone. She was older. She remembers more of it than I do, and she never tells you until you've already gotten it wrong.",
+      "text": "My sister's going to say, \"Dean, leave it alone.\" She was older. She remembers more of it than I do, and she never tells you until you've already gotten it wrong.",
       "replies": [
         {
           "text": "Write to him. He'd want to know.",

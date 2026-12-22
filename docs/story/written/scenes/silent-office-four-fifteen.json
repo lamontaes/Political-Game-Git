@@ -1,0 +1,516 @@
+{
+  "id": "silent-office-four-fifteen",
+  "title": "He'll call at four-fifteen",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Silent moment 2: somebody comes to your office for help",
+  "place": "Your office at the statehouse",
+  "people": [
+    {
+      "id": "loretta",
+      "role": "a woman whose son is serving time in a state prison",
+      "example": "Loretta Finney",
+      "age": 66,
+      "knows_you": "She voted for you, she thinks",
+      "wants": "To get in on Saturday, and for you to hear him before you say no",
+      "knows": "What color she can't wear",
+      "has_wrong": "Thinks he'll be glad",
+      "label": "The woman across from you"
+    },
+    {
+      "id": "dwayne",
+      "role": "her son, on the phone from prison",
+      "example": "Dwayne Finney",
+      "age": 38,
+      "knows_you": "Not at all",
+      "wants": "For her to quit driving up there",
+      "knows": "Something he isn't going to say over the phone",
+      "has_wrong": "Thinks somebody's died",
+      "label": "The man on the phone"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "Somebody comes to your office whose son is serving time in a state prison (office.approached, family-in-custody)"
+  ],
+  "fills": [
+    "He's her son by her family's record; if it's a daughter, a husband or a brother, the words change with it",
+    "'Mrs.' comes from her family's record",
+    "What he did comes from his record, and nobody in the scene says it",
+    "How long he has left comes from his record; in the lines it's two months",
+    "How far it is comes from where they each are; in the lines it's five hours there and back",
+    "That they turned her away over a blouse, and the mailbox, are what she and he say",
+    "'She' and 'her' for her, and 'he' and 'him' for him, come from their records",
+    "'Representative' is 'Senator' if that's the seat you hold"
+  ],
+  "sources": [
+    "New York Focus, 'I Just Need to Hug Him' (May 2026), read through a summary. Families who get up at two in the morning, drive hours each way, and call and call. Shape taken: what the driving is like for the one who does it.",
+    "Metro Silicon Valley, September 2008, on a San Jose mother who went to two legislators' offices about her son in prison, read through a summary. Shape taken: a mother who's done everything else first."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "loretta",
+      "text": "He'll call at four-fifteen. I gave him your number. I hope that's all right. What time have you got?",
+      "replies": [
+        {
+          "text": "Twelve after. Who's calling?",
+          "next": "a2"
+        },
+        {
+          "text": "You gave who my number?",
+          "next": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "loretta",
+      "text": "My son. Dwayne. He's up at the prison. I figured if I only told you about him, you'd be nice to me, and I'd go home. So you can talk to him yourself.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "She's Loretta Finney. That's what it says on the sheet, and it says SON, and it says SATURDAY. She's put her purse on your desk, and she's pushed your phone around so it's facing her.",
+      "replies": [
+        {
+          "text": "What's Saturday?",
+          "next": "b1"
+        },
+        {
+          "text": "Mrs. Finney, I'm not sure I can take that call.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "loretta",
+      "text": "It's only fifteen minutes. They cut you off.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "loretta",
+      "text": "I went up there last time, and they wouldn't let me in, because of my blouse. It was tan. They wear tan. The man goes, \"Ma'am, we have to be able to tell you apart.\" I'm sixty-six years old! I had a purse!",
+      "replies": [
+        {
+          "text": "So you turned around and came home?",
+          "next": "b2"
+        },
+        {
+          "text": "What do you want me to do?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "loretta",
+      "text": "I sat in the car. I thought, maybe he can see the car.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "loretta",
+      "text": "I want you to call up there and say who you are, and tell them Loretta Finney's coming on Saturday, and she's going in.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "The phone rings. It isn't a person. It's a recording, and it says where the call's from, and it says to press one. She presses it before you can.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "dwayne",
+      "text": "Hello? Who's this? Is it my mom?",
+      "replies": [
+        {
+          "text": "She's all right. She's sitting right here.",
+          "next": "c3"
+        },
+        {
+          "text": "This is Representative Casey.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "dwayne",
+      "text": "Representative of what? What happened? Is she in the hospital?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "loretta",
+      "text": "I'm fine! I'm in a meeting!",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "dwayne",
+      "text": "Mama. You're in a what?",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "loretta",
+      "text": "With the government. They're going to get me in on Saturday.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "dwayne",
+      "text": "Don't get her in on Saturday.",
+      "replies": [
+        {
+          "text": "Why not?",
+          "next": "d1"
+        },
+        {
+          "text": "Dwayne, she came all the way down here.",
+          "next": "d2"
+        },
+        {
+          "text": "(Look at her.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "dwayne",
+      "text": "Ask her about the mailbox.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "dwayne",
+      "text": "I know she did. That's what she does. Ask her how she got home last time. Ask her about the mailbox.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "She's looking at the phone as if she could get it to take that back.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "dwayne",
+      "text": "Is she still there? Ask her about the mailbox.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "loretta",
+      "text": "That mailbox was practically in the road.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "dwayne",
+      "text": "It's five hours, there and back, and she does it by herself, and she comes home in the dark. She's going to get killed coming up here to look at me. I don't want it. You're the government. Tell her no.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "loretta",
+      "text": "He calls me on Sundays, and he says he's fine. He'd say he was fine if he was on fire. I can't see him on the phone! I can't tell anything!",
+      "replies": [
+        {
+          "text": "What do you want, Dwayne? Not for her. For you.",
+          "next": "f1"
+        },
+        {
+          "text": "I think he's right, Mrs. Finney.",
+          "next": "f2"
+        },
+        {
+          "text": "What if somebody drove her?",
+          "next": "f3"
+        },
+        {
+          "text": "I'll call up there about Saturday.",
+          "next": "f4",
+          "records": [
+            "You told Loretta Finney you'd call the prison about Saturday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "dwayne",
+      "text": "I want her to stay home and watch her programs. I've got two months. She can look at me all she wants.",
+      "swaps": [
+        {
+          "when": "He has more than a year left",
+          "text": "I want her to stay home and watch her programs. I'm not going anywhere. She can come in the spring, when it's light out."
+        }
+      ],
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "narrator",
+      "text": "A recording comes on over the top of him. You have one minute remaining.",
+      "replies": [
+        {
+          "text": "What's the real reason?",
+          "next": "g1"
+        },
+        {
+          "text": "Tell your mother goodbye.",
+          "next": "g2"
+        },
+        {
+          "text": "I'm going to call them about Saturday, Dwayne.",
+          "next": "f4",
+          "records": [
+            "You told Loretta Finney you'd call the prison about Saturday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "loretta",
+      "text": "Nobody asked you that. I asked you about the blouse.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "narrator",
+      "text": "On the phone, he laughs. It surprises all three of you. Then a recording comes on over the top of him. You have one minute remaining.",
+      "replies": [
+        {
+          "text": "What's the real reason, Dwayne?",
+          "next": "g1"
+        },
+        {
+          "text": "I still think you ought to stay home.",
+          "next": "g3",
+          "records": ["You told Loretta Finney to stay home"]
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "dwayne",
+      "text": "Who?",
+      "replies": [
+        {
+          "text": "I'll find somebody.",
+          "next": "f5",
+          "records": [
+            "You told Loretta Finney you'd find somebody to drive her"
+          ]
+        },
+        {
+          "text": "I will.",
+          "next": "f6",
+          "records": [
+            "You told Loretta Finney you'd drive her up to the prison yourself"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "loretta",
+      "text": "I don't want somebody. I'll have to talk to them the whole way.",
+      "next": "f7"
+    },
+    {
+      "id": "f6",
+      "who": "loretta",
+      "text": "You will? What kind of car is it?",
+      "next": "f7"
+    },
+    {
+      "id": "f7",
+      "who": "narrator",
+      "text": "A recording comes on over the top of everybody. You have one minute remaining.",
+      "next": "f7b"
+    },
+    {
+      "id": "f7b",
+      "who": "dwayne",
+      "text": "Not this Saturday. Okay? Any other one.",
+      "replies": [
+        {
+          "text": "Why not this one?",
+          "next": "g1"
+        },
+        {
+          "text": "All right. Another one.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "dwayne",
+      "text": "Not this one. Make it the one after. Please.",
+      "next": "f4b"
+    },
+    {
+      "id": "f4b",
+      "who": "narrator",
+      "text": "It's the \"please\" that she hears. She gets right down next to the phone.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "dwayne",
+      "text": "I just don't look too good right now, Mama.",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "loretta",
+      "text": "What do you mean, you don't look good? Dwayne? What's the matter with how you look?",
+      "next": "g1c"
+    },
+    {
+      "id": "g1c",
+      "who": "narrator",
+      "text": "It's already gone. It doesn't click or anything. She keeps on listening to it.",
+      "next": "g1d"
+    },
+    {
+      "id": "g1d",
+      "who": "loretta",
+      "text": "What did he mean?",
+      "replies": [
+        {
+          "text": "I'll find out.",
+          "next": "h1",
+          "records": [
+            "You told Loretta Finney you'd find out what's the matter with Dwayne"
+          ]
+        },
+        {
+          "text": "He's probably only tired.",
+          "next": "h2",
+          "lie": "You don't know that.",
+          "records": [
+            "You told Loretta Finney that Dwayne was probably only tired"
+          ]
+        },
+        {
+          "text": "I don't know.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "loretta",
+      "text": "Dwayne? Are you eating?",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "dwayne",
+      "text": "I'm eating, Mama. I'm f...",
+      "end": "It cuts him off right there. \"Fine,\" she tells you. \"He was going to say fine.\"",
+      "records": [
+        "Dwayne Finney asked you not to get his mother in on Saturday"
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "loretta",
+      "text": "Then I'll go without you. I went without you before.",
+      "end": "She talks to him for the rest of the minute, with her back to you. She tells him what she had for lunch. When it cuts off, she's in the middle of the pie.",
+      "records": [
+        "Dwayne Finney asked you not to get his mother in on Saturday"
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "loretta",
+      "text": "When?",
+      "replies": [
+        {
+          "text": "Today. Before you get home.",
+          "next": "h1b"
+        },
+        {
+          "text": "As soon as they'll talk to me.",
+          "next": "h1c"
+        }
+      ]
+    },
+    {
+      "id": "h1b",
+      "who": "loretta",
+      "text": "Well, I drive slow.",
+      "next": "k1"
+    },
+    {
+      "id": "h1c",
+      "who": "loretta",
+      "text": "They won't talk to you. You'll see. What color's your shirt?",
+      "next": "k1"
+    },
+    {
+      "id": "h2",
+      "who": "loretta",
+      "text": "He doesn't get tired. He gets quiet.",
+      "next": "k1"
+    },
+    {
+      "id": "h3",
+      "who": "loretta",
+      "text": "No. You wouldn't.",
+      "next": "k1"
+    },
+    {
+      "id": "k1",
+      "who": "narrator",
+      "text": "She sits there for a minute. Then she opens her purse and takes out three blouses, rolled up small, and she lays them out on your desk.",
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "loretta",
+      "text": "Which one of these isn't tan?",
+      "replies": [
+        {
+          "text": "That one's blue.",
+          "next": "k3"
+        },
+        {
+          "text": "They're all fine.",
+          "next": "k4"
+        }
+      ]
+    },
+    {
+      "id": "k3",
+      "who": "loretta",
+      "text": "Is it? It was green in the store.",
+      "end": "She holds it up to the window, and then she holds it up to you.",
+      "records": [
+        "Loretta Finney is going up there on Saturday, whatever anybody says"
+      ]
+    },
+    {
+      "id": "k4",
+      "who": "loretta",
+      "text": "That's what I thought about the other one.",
+      "end": "She leaves with all three of them over her arm.",
+      "records": [
+        "Loretta Finney is going up there on Saturday, whatever anybody says"
+      ]
+    }
+  ]
+}

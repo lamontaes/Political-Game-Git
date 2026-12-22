@@ -1,0 +1,226 @@
+{
+  "id": "morning-after-in-front-of-your-house",
+  "title": "In front of your house",
+  "stage": "morning-after",
+  "tone": "serious",
+  "pattern": "B39 Everyone wants the credit, turned around: the first one who wants the help",
+  "place": "The curb in front of your house, early, the morning after the election",
+  "people": [
+    {
+      "id": "lorna",
+      "role": "a woman who's living in her car",
+      "example": "Lorna Teague",
+      "age": 57,
+      "knows_you": "She heard your name on the radio last night",
+      "wants": "For him to leave her car alone",
+      "knows": "She parked it there on purpose",
+      "has_wrong": "Thinks winning means you're in charge today",
+      "label": "The woman in the blue coat"
+    },
+    {
+      "id": "driver",
+      "role": "a tow truck driver",
+      "example": "Benny Ocampo",
+      "age": 29,
+      "knows_you": "Not at all",
+      "wants": "To get through his list",
+      "knows": "He can't touch a car that isn't on the street",
+      "has_wrong": "",
+      "label": "The tow truck driver"
+    }
+  ],
+  "needs": [
+    "You won an election yesterday, and you haven't been sworn in yet",
+    "You hold no office now",
+    "You live in a house with a driveway"
+  ],
+  "fills": [
+    "The office comes from the race; in the lines it's the town council",
+    "What the tickets come to is the driver's own list",
+    "She and her for Lorna, and he and him for the driver, follow each person's own record"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B39, Everyone wants the credit, for who gets to you first the morning after.",
+    "Santa Barbara Corpus of Spoken American English, SBC034, for how somebody on a shift talks when he only wants to get done."
+  ],
+  "start": "h1",
+  "nodes": [
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "You won yesterday. It's early, and you've come outside in your bathrobe to see what all the noise is. There's a tow truck in front of your house. A woman in a blue coat is standing between the truck and an old station wagon, with her arms out. The back of the car is full of blankets.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "lorna",
+      "text": "There! That's who won! Tell him who you are!",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "lorna",
+      "text": "I'm Lorna Teague, and he's trying to take my car! I put it here on purpose. I figured nobody was going to tow a car from in front of your house.",
+      "next": "h4"
+    },
+    {
+      "id": "h4",
+      "who": "driver",
+      "text": "She's got six tickets on it. It's on my list. I don't pick them.",
+      "next": "h5"
+    },
+    {
+      "id": "h5",
+      "who": "lorna",
+      "text": "I sleep in it.",
+      "next": "h6"
+    },
+    {
+      "id": "h6",
+      "who": "narrator",
+      "text": "She doesn't yell that one. They're both looking at you.",
+      "replies": [
+        {
+          "text": "I can't do anything yet. I haven't been sworn in.",
+          "next": "i1"
+        },
+        {
+          "text": "I'm on the town council. Leave the car where it is.",
+          "next": "j1",
+          "lie": "You haven't been sworn in yet.",
+          "records": [
+            "You told a tow truck driver you were on the town council, and you hadn't been sworn in"
+          ]
+        },
+        {
+          "text": "What would it take for you to leave it?",
+          "next": "k1"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "lorna",
+      "text": "But you won. It was on the radio. I was sitting right here in the car, and I heard it.",
+      "next": "i2"
+    },
+    {
+      "id": "i2",
+      "who": "driver",
+      "text": "I've got four more of these to do.",
+      "replies": [
+        {
+          "text": "What would it take for you to leave this one?",
+          "next": "k1"
+        },
+        {
+          "text": "I'm sorry, Lorna. There's nothing I can do.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "j1",
+      "who": "driver",
+      "text": "Yeah? Can you write that down for me? My boss is going to ask.",
+      "replies": [
+        {
+          "text": "(Write it on the back of his list, and sign it.)",
+          "next": "e2"
+        },
+        {
+          "text": "No. I'm not on it yet. I get sworn in later on.",
+          "next": "j2"
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "who": "driver",
+      "text": "Okay, then.",
+      "next": "i2"
+    },
+    {
+      "id": "k1",
+      "who": "driver",
+      "text": "Pay the tickets. That's two hundred and ten dollars. Or get it off the street. If it's on the street, I've got to take it.",
+      "replies": [
+        {
+          "text": "I'll pay it.",
+          "next": "e3"
+        },
+        {
+          "text": "Pull it into my driveway, Lorna.",
+          "next": "k2"
+        },
+        {
+          "text": "I can't do that. I'm sorry.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "who": "lorna",
+      "text": "For how long?",
+      "replies": [
+        {
+          "text": "For today.",
+          "next": "e4"
+        },
+        {
+          "text": "Until you find somewhere to go.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "lorna",
+      "text": "Can I get my things out, at least?",
+      "end": "He lets her have five minutes. When the truck goes around the corner, she's standing on your grass with two bags and a pillow.",
+      "records": [
+        "You told Lorna Teague there was nothing you could do, and they towed the car she was living in"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "driver",
+      "text": "\"Town council.\" All right. That's good enough for me.",
+      "end": "He drives off without it. That afternoon somebody from the town calls you up, and reads your own note to you, and asks you what this is.",
+      "records": [
+        "You signed a note to stop a tow, and you had no right to",
+        "The town has the note",
+        "Lorna Teague kept her car"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "driver",
+      "text": "Cash or a card?",
+      "end": "\"When can they give me another one?\" Lorna asks him. He looks at his list. \"Tomorrow,\" he says.",
+      "records": [
+        "You paid Lorna Teague's parking tickets, two hundred and ten dollars",
+        "Lorna Teague kept her car"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "lorna",
+      "text": "Today. Okay. Today's good.",
+      "end": "She backs it in. The truck waits at the corner for a while, and then it goes.",
+      "records": [
+        "You let Lorna Teague park in your driveway for one day, in the car she lives in"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "lorna",
+      "text": "You mean that? You'd better mean that.",
+      "end": "She backs it all the way up to the house. By suppertime, two of your neighbors have called you about it.",
+      "records": [
+        "You told Lorna Teague she could stay in your driveway until she finds somewhere to go"
+      ]
+    }
+  ]
+}

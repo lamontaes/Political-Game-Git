@@ -29,7 +29,7 @@
     }
   ],
   "needs": [
-    "It's election night, the polls have closed, and there's no result yet",
+    "It's election night, the polls have closed and there's no result yet",
     "Gabe Linden is still working for you"
   ],
   "fills": [
@@ -226,7 +226,7 @@
       ],
       "replies": [
         {
-          "text": "(Let him answer.)",
+          "text": "(Let Mr. Hanley answer.)",
           "next": "f4"
         },
         {

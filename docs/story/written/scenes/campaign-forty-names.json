@@ -56,7 +56,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Theo has booked a study room with a window in the door. He's put your phone in the middle of the table, and he's got a sheet with forty names on it. He's sharpened four pencils.",
+      "text": "Theo, who signed up at your table this week, has booked a study room with a window in the door. He's put your phone in the middle of the table, and he's got a sheet with forty names on it. He's sharpened four pencils.",
       "next": "a2"
     },
     {

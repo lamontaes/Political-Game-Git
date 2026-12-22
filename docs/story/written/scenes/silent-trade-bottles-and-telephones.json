@@ -1,0 +1,430 @@
+{
+  "id": "silent-trade-bottles-and-telephones",
+  "title": "Bottles, and telephones",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 5: a member wants a change to a bill in trade for a vote",
+  "place": "The basement office where they type up the bills",
+  "people": [
+    {
+      "id": "lettie",
+      "role": "the woman who types up every bill",
+      "example": "Lettie Crowe",
+      "age": 67,
+      "knows_you": "You spell your own name wrong when you're in a hurry",
+      "wants": "A title that fits on one line",
+      "knows": "What's been put in, and by who",
+      "has_wrong": "",
+      "label": "The woman at the keyboard"
+    },
+    {
+      "id": "joanie",
+      "role": "the one whose bill it is",
+      "example": "Joanie Pell",
+      "age": 36,
+      "knows_you": "You were the first one to put your name on it",
+      "wants": "For you to leave your name on it",
+      "knows": "She's still short",
+      "has_wrong": "Thinks nobody reads the title",
+      "label": "The woman next to you"
+    },
+    {
+      "id": "otis",
+      "role": "the member who traded for the new part",
+      "example": "Otis Beal",
+      "age": 74,
+      "knows_you": "He's called you 'young person' since you got here",
+      "wants": "Kids off the telephone",
+      "knows": "What he saw at church",
+      "has_wrong": "How it would work"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "Your name is on Joanie Pell's bill to put a deposit on bottles (you said yes to carrying it with her)",
+    "Otis Beal got a section of his own put into it, for his vote (bill-amendment, trade-amendment, moved by somebody else)"
+  ],
+  "fills": [
+    "The bill and the section come from the record; in the lines the bill's a deposit on bottles, and the section makes websites check how old a kid is",
+    "How many votes she's short comes from the count; in the lines it's two",
+    "The title is what the typist reads; it's the scene's own",
+    "'She' for Lettie and Joanie and 'he' for Otis come from their records",
+    "Whether your name comes off the bill is up to the clerk, later; the scene keeps only what you said"
+  ],
+  "sources": [
+    "Pattern B7-04, 'One section for one vote' (docs/story/scene-patterns.json). Shape taken: a section that has nothing to do with the bill, put in for one vote."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "lettie",
+      "text": "\"An act relating to bottles, and to cans, and to telephones, and to children.\" Is that right? Somebody tell me that's right.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "joanie",
+      "text": "It's a working title, Lettie.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "lettie",
+      "text": "It's the title title. It goes on the front. Is there a comma after \"cans\"?",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "Your name's on the front, too, right under Joanie Pell's. It went on there when it was only bottles. You came down to the basement to check how they'd spelled it.",
+      "replies": [
+        {
+          "text": "Why are there telephones in it?",
+          "next": "b1"
+        },
+        {
+          "text": "Children?",
+          "next": "b1"
+        },
+        {
+          "text": "I think there's a comma.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "lettie",
+      "text": "Thank you. That's all I ever wanted out of anybody.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "joanie",
+      "text": "See? It's fine. It's a comma.",
+      "replies": [
+        {
+          "text": "Joanie, why are there telephones in it?",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "joanie",
+      "text": "It's Otis's part. He's a yes now. I was three short, and now I'm two short. It's only a page!",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "otis",
+      "text": "It's a page and a half.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "Representative Otis Beal has been sitting behind the copier the whole time, with his hat on his knee, waiting for his copy.",
+      "replies": [
+        {
+          "text": "What's it do, Otis?",
+          "next": "c1"
+        },
+        {
+          "text": "What's it got to do with bottles?",
+          "next": "c2"
+        },
+        {
+          "text": "Joanie, can I talk to you out in the hall?",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "otis",
+      "text": "It checks how old they are. The computer does. If you're a child, it says, \"No, sir.\"",
+      "replies": [
+        {
+          "text": "How does it know?",
+          "next": "c3"
+        },
+        {
+          "text": "And that's in the bottle bill?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "otis",
+      "text": "There's a girl at my church, she's eleven. She sat through a whole funeral looking at a thing about eyebrows. I put in a bill on it, and they lost it. I put in another one. Nobody ever lost a bottle bill! Everybody's got bottles!",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "otis",
+      "text": "It asks them.",
+      "next": "c3b"
+    },
+    {
+      "id": "c3b",
+      "who": "lettie",
+      "text": "That's what it says. I typed it. \"Shall ask.\"",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "joanie",
+      "text": "It doesn't hurt anything. It just rides along. You get a nickel for your can, and there's a thing about eyebrows.",
+      "replies": [
+        {
+          "text": "I put my name on bottles.",
+          "next": "e1"
+        },
+        {
+          "text": "What does he do for you if somebody sues over his page?",
+          "next": "e2"
+        },
+        {
+          "text": "Is he the last one, or is there somebody else with a page?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "The hall's about as wide as a closet, and it's got a boiler in it. Joanie shuts the door. You can still hear Lettie typing, and then you can hear her stop typing.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "joanie",
+      "text": "Don't make that face. I had forty-six people tell me it was a wonderful idea and they'd get back to me. He's the only one who said what he wanted.",
+      "replies": [
+        {
+          "text": "And if the next one wants a page?",
+          "next": "d5"
+        },
+        {
+          "text": "You could have told me before it went in.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "joanie",
+      "text": "I was going to. And then I thought, they'll make that face.",
+      "next": "d6"
+    },
+    {
+      "id": "d5",
+      "who": "joanie",
+      "text": "She only wants a sentence.",
+      "next": "d5b"
+    },
+    {
+      "id": "d5b",
+      "who": "narrator",
+      "text": "You hadn't known there was a next one. You can see her wish she hadn't said \"she.\"",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "Somebody knocks, from the inside. It's Lettie. The front page has come out of the machine, and she wants somebody to look at it before she makes ninety more. So you all go back in and look at it.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "joanie",
+      "text": "You're not going to take it off, are you? Your name? You were first. If you come off, people are going to go, \"Why'd they come off?\"",
+      "replies": [
+        {
+          "text": "I'm staying on.",
+          "next": "g1",
+          "records": ["You told Joanie Pell you'd leave your name on her bill"]
+        },
+        {
+          "text": "I'm sorry, Joanie. I want it off.",
+          "next": "h1",
+          "records": ["You told Joanie Pell you want your name off her bill"]
+        },
+        {
+          "text": "Take out his page, and I'll find you two votes.",
+          "next": "f1",
+          "records": [
+            "You told Joanie Pell you'd find her two votes if the new page comes out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "joanie",
+      "text": "Nobody's going to sue over a page.",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "lettie",
+      "text": "They'd sue over all of it. If they get one page, they get the whole thing. I've typed those up, too.",
+      "next": "e2c"
+    },
+    {
+      "id": "e2c",
+      "who": "joanie",
+      "text": "Lettie.",
+      "next": "e2d"
+    },
+    {
+      "id": "e2d",
+      "who": "lettie",
+      "text": "I'm just the typing.",
+      "next": "e1"
+    },
+    {
+      "id": "e3",
+      "who": "joanie",
+      "text": "There's one. She only wants a sentence.",
+      "replies": [
+        {
+          "text": "A sentence about what?",
+          "next": "e3b"
+        },
+        {
+          "text": "Joanie.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e3b",
+      "who": "joanie",
+      "text": "Fireworks.",
+      "next": "e1"
+    },
+    {
+      "id": "f1",
+      "who": "joanie",
+      "text": "You'll find me two. By Thursday?",
+      "replies": [
+        {
+          "text": "By Thursday.",
+          "next": "f2",
+          "lie": "You don't know where you'd get one.",
+          "records": [
+            "You told Joanie Pell you'd have two votes for her by Thursday"
+          ]
+        },
+        {
+          "text": "I'll try.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "otis",
+      "text": "I'm right here, you know. I'm right behind the copier.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "narrator",
+      "text": "He gets up, and he puts his hat on. He isn't loud about it. He asks Lettie what she'd charge him to type up one sheet that says he was here first.",
+      "end": "\"If he walks, I'm three short again,\" Joanie says. \"So that's two from you, and one from the moon.\"",
+      "records": ["Otis Beal heard you say you'd get his page taken out"]
+    },
+    {
+      "id": "f3",
+      "who": "joanie",
+      "text": "Everybody's going to try. I've got a whole building full of people trying. He did it.",
+      "end": "She goes back to Lettie's desk, and she tells her to leave it. Bottles, cans, telephones, children. \"With the comma,\" she says.",
+      "records": ["Joanie Pell kept Otis Beal's page in"]
+    },
+    {
+      "id": "g1",
+      "who": "joanie",
+      "text": "Thank you. Oh, thank you. I'll get it all back out later, I swear to you, once it's passed.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "otis",
+      "text": "You'll what?",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "lettie",
+      "text": "Do I type that?",
+      "replies": [
+        {
+          "text": "No, Lettie.",
+          "next": "g4"
+        },
+        {
+          "text": "Joanie, tell him you won't.",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "narrator",
+      "text": "Otis is looking at Joanie, and Joanie's looking at the copier. It's still going. There's a whole stack of them now, and every one of them has your name on it.",
+      "end": "\"I want one of those for my church,\" Otis says, finally. He takes two.",
+      "records": [
+        "Otis Beal heard Joanie Pell say she'd take his page out later"
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "joanie",
+      "text": "I won't, Otis. I was talking. I talk when I'm happy.",
+      "end": "He thinks about it. He asks Lettie if she's got anything that says \"shall not talk.\"",
+      "records": [
+        "You had Joanie Pell promise Otis Beal that his page stays in"
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "joanie",
+      "text": "Now? With it right there in the machine?",
+      "replies": [
+        {
+          "text": "Now. Before she makes any more.",
+          "next": "h2"
+        },
+        {
+          "text": "After. I'll do it quietly.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "Lettie doesn't touch anything. She says you've got to put that in writing, upstairs, and she holds out a pencil. So you're standing there with a pencil.",
+      "next": "h2b"
+    },
+    {
+      "id": "h2b",
+      "who": "joanie",
+      "text": "You know who else is going to come off? Everybody who came on because of you.",
+      "end": "She takes the paper as it is. She's gone up the stairs before you've thought of anything. \"It'd fix the line, though,\" says Lettie. \"It was running over.\"",
+      "records": ["Joanie Pell is angry with you for taking your name off"]
+    },
+    {
+      "id": "h3",
+      "who": "joanie",
+      "text": "There isn't a quietly. There's a list, and they print it.",
+      "end": "She doesn't say it as if she were mad. She asks you if you'd mind going out the other way, so she can stand there a minute.",
+      "records": ["Joanie Pell knows you're coming off her bill"]
+    }
+  ]
+}

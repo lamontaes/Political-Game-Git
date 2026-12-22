@@ -1,6 +1,6 @@
 {
   "id": "after-speech-next-in-line",
-  "title": "What number are you?",
+  "title": "Next in line",
   "stage": "first-talk",
   "tone": "serious",
   "pattern": "A47 The first word on the address",
@@ -8,20 +8,20 @@
   "people": [
     {
       "id": "andre",
-      "role": "a stranger waiting next to you, in their twenties",
+      "role": "a stranger waiting next to you, who grew up in the city",
       "example": "Andre Baptiste",
       "age": 28,
       "knows_you": "Never seen you before",
-      "wants": "Your number, because he's got to be at work",
+      "wants": "For somebody to tell him it won't happen, and then for somebody to tell him the truth",
       "knows": "Exactly what he'd lose",
-      "has_wrong": "Thinks the counter can tell him what's going to happen",
+      "has_wrong": "Thinks a President can do it by himself, by Monday",
       "label": "The man next to you"
     }
   ],
   "needs": [
     "The President came out for a change, and not against one",
     "The speech has a \"hurt\" line marked \"afraid\"",
-    "Somebody in town in their twenties has the record named in that line's \"when\""
+    "Somebody here in their twenties fits the `when` on that \"hurt\" line"
   ],
   "suits": {
     "speech": [
@@ -36,186 +36,349 @@
   "fills": [
     "If the speech said no to something, use another talk",
     "Andre is anyone here in their twenties whose record fits the line; the scene takes the marked line, whichever version it is",
+    "What a President can do alone and what needs a vote follow this world's law",
     "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
-    "Santa Barbara Corpus of Spoken American English, SBC008. Shape taken: a scared person asks the same question three ways."
+    "Santa Barbara Corpus of Spoken American English, SBC008, a lawyer and two frightened witnesses. Shape taken: a scared person asks the same question three ways, and hears only the part of the answer they were listening for.",
+    "NPR in Westport, New York, January 2021 (npr.org/transcripts/958905601), for how people bring in the one thing the change means to them."
   ],
-  "start": "a1",
+  "start": "t1",
   "nodes": [
     {
-      "id": "a1",
+      "id": "t1",
       "who": "narrator",
-      "text": "There are twenty chairs and one window. You've got number sixty-five. The man next to you has a folder on his lap, and he keeps leaning over to see your ticket.",
-      "next": "a2"
+      "text": "You've got number eighty-one. They're on sixty-four. The man next to you is in his twenties, with a folder on his lap, and his knee won't stop going. The tab on the folder says \"Andre Baptiste.\"",
+      "next": "t2"
+    },
+    {
+      "id": "t2",
+      "who": "andre",
+      "text": "Did you see the President's speech? Do you know how any of that works?",
+      "replies": [
+        {
+          "text": "I saw it. Why?",
+          "next": "t3"
+        },
+        {
+          "text": "A little.",
+          "next": "t3"
+        },
+        {
+          "text": "I'd rather not get into it here.",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "z1",
+      "who": "andre",
+      "text": "No, yeah. My bad.",
+      "next": "z2"
+    },
+    {
+      "id": "z2",
+      "who": "narrator",
+      "text": "He looks at his phone. He turns it over, and turns it back. They call sixty-five.",
+      "replies": [
+        {
+          "text": "What did you want to know?",
+          "next": "t3"
+        },
+        {
+          "text": "(Say nothing.)",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "who": "andre",
+      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
+      "heard": "stand",
+      "version": 2,
+      "next": "t4"
+    },
+    {
+      "id": "t4",
+      "who": "andre",
+      "text": "That's what he said, right? I didn't hear it wrong?",
+      "replies": [
+        {
+          "text": "You heard it right.",
+          "next": "t5"
+        },
+        {
+          "text": "That's what he said. It doesn't mean he'll do it.",
+          "next": "t5b"
+        }
+      ]
+    },
+    {
+      "id": "t5b",
+      "who": "andre",
+      "text": "That's what my girl said. She said they all say stuff. But he didn't have to say it.",
+      "next": "t5"
+    },
+    {
+      "id": "t5",
+      "who": "andre",
+      "text": "I work for one of those big companies, and they've been decent to me. If they get broken up, it won't be the men in the good suits who lose their jobs. It'll be me.",
+      "heard": "hurt",
+      "next": "t6"
+    },
+    {
+      "id": "t6",
+      "who": "andre",
+      "text": "So when does it start? Is it, like, now? Is it Monday?",
+      "replies": [
+        {
+          "text": "He can't do it alone. Congress has to vote on it.",
+          "next": "a1"
+        },
+        {
+          "text": "Nobody knows yet.",
+          "next": "b1"
+        },
+        {
+          "text": "I think he's right. Somebody has to do it.",
+          "next": "c1"
+        },
+        {
+          "text": "Don't worry about it. Nothing's going to happen.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "who": "andre",
+      "text": "All of it? Or he can do some and they do the rest?",
+      "replies": [
+        {
+          "text": "Some of it he can do himself. The big parts need a vote.",
+          "next": "a2"
+        },
+        {
+          "text": "I don't know which part. I know it takes a while.",
+          "next": "a3"
+        }
+      ]
     },
     {
       "id": "a2",
       "who": "andre",
-      "text": "I'm sorry. What number are you?",
+      "text": "Okay. So who votes? Like, do I have a guy? Is there a person who's mine?",
       "replies": [
         {
-          "text": "Sixty-five. What are you?",
-          "next": "a3"
+          "text": "You do. Everybody has one in the House, and two in the Senate.",
+          "next": "a4"
         },
         {
-          "text": "Why?",
-          "next": "a4"
+          "text": "You do, but I couldn't tell you his name.",
+          "next": "a4b"
         }
       ]
     },
     {
       "id": "a3",
       "who": "andre",
-      "text": "Eighty-one. I've been up to look at the machine. I thought maybe it was a seven.",
-      "next": "b1"
+      "text": "A while, like a month? Because I'm supposed to sign a lease on the first. I need to know if I sign it.",
+      "replies": [
+        {
+          "text": "I'd sign it. It'll be longer than a month.",
+          "next": "e1"
+        },
+        {
+          "text": "I'd ask for a few more weeks before I signed anything.",
+          "next": "e2"
+        }
+      ]
     },
     {
       "id": "a4",
       "who": "andre",
-      "text": "I'm eighty-one. I've got to be at work at one, and I was just seeing if there was anybody I could ask.",
-      "next": "b1"
+      "text": "And I just call him up. Me.",
+      "replies": [
+        {
+          "text": "You call, and you say what you just told me.",
+          "next": "e3"
+        },
+        {
+          "text": "You could. I don't know that it helps.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "a4b",
+      "who": "andre",
+      "text": "See, that's what I mean. Nobody knows. My whole life is, somebody's got my file, and nobody knows his name.",
+      "replies": [
+        {
+          "text": "We could look it up. We've got sixteen numbers to go.",
+          "next": "e3"
+        },
+        {
+          "text": "I know. It shouldn't be like that.",
+          "next": "e4"
+        }
+      ]
     },
     {
       "id": "b1",
       "who": "andre",
-      "text": "It's one question. That's all I've got. Did you see the President's speech?",
+      "text": "But what do you think? You. Do you want him to do it?",
       "replies": [
         {
-          "text": "I saw it.",
+          "text": "No. I think it's a mistake.",
           "next": "b2"
         },
         {
-          "text": "Some of it.",
-          "next": "b2"
+          "text": "Yes. I'm sorry. I do.",
+          "next": "c1"
+        },
+        {
+          "text": "I hadn't thought about somebody like you.",
+          "next": "b3"
         }
       ]
     },
     {
       "id": "b2",
       "who": "andre",
-      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
-      "heard": "stand",
-      "version": 2,
-      "next": "b3"
+      "text": "Okay. So what are you doing about it?",
+      "replies": [
+        {
+          "text": "Nothing. I only voted.",
+          "next": "e4"
+        },
+        {
+          "text": "I don't know. What can I do?",
+          "next": "a2b"
+        }
+      ]
+    },
+    {
+      "id": "a2b",
+      "who": "andre",
+      "text": "I'm asking you. I thought you'd know.",
+      "next": "e4"
     },
     {
       "id": "b3",
       "who": "andre",
-      "text": "I work for one of those big companies, and they've been decent to me. If they get broken up, it won't be the men in the good suits who lose their jobs. It'll be me.",
-      "heard": "hurt",
-      "next": "b4"
-    },
-    {
-      "id": "b4",
-      "who": "andre",
-      "text": "So I'm going to go up there and say, \"Is it still good?\" I've got it all in here. I've got the letter, and the other letter. I just want them to look at it and say it's still good.",
+      "text": "Yeah. I don't think he did either.",
       "replies": [
         {
-          "text": "I don't think they'll know yet.",
-          "next": "c1"
+          "text": "You should tell somebody that. Whoever you've got in Congress.",
+          "next": "e3"
         },
         {
-          "text": "That's a good question. Ask it just like that.",
-          "next": "c2"
-        },
-        {
-          "text": "You know, I'm for what he said.",
-          "next": "c3"
+          "text": "I'm sorry.",
+          "next": "e4"
         }
       ]
     },
     {
       "id": "c1",
+      "who": "narrator",
+      "text": "His knee stops. He turns all the way around in the chair to look at you.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
       "who": "andre",
-      "text": "But they'd have to know. It's their window.",
+      "text": "You heard what I just said, and you still want it.",
       "replies": [
         {
-          "text": "They heard it the same time you did.",
+          "text": "I heard you. I think it helps more people than it hurts.",
+          "next": "c3"
+        },
+        {
+          "text": "I want it done so it doesn't land on you.",
           "next": "c4"
         },
         {
-          "text": "You're right. Ask them.",
-          "next": "c2"
+          "text": "You're right. I wasn't listening.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "andre",
+      "text": "That's easy to say when it's not you. It's me. I'm the one it hurts.",
+      "replies": [
+        {
+          "text": "I know. I still think so.",
+          "next": "e6"
+        },
+        {
+          "text": "What would make it all right, for you?",
+          "next": "c5"
         }
       ]
     },
     {
       "id": "c4",
       "who": "andre",
-      "text": "See, don't tell me that. I took a morning off for this. I told my boss it was my tooth.",
-      "next": "d1"
-    },
-    {
-      "id": "c2",
-      "who": "narrator",
-      "text": "He says it over to himself with his lips moving. \"Is it still good. Is it still good.\" A little boy across the way starts doing it, too.",
-      "next": "d1"
-    },
-    {
-      "id": "c3",
-      "who": "andre",
-      "text": "Okay. You're for it, for it? Or you just voted for him?",
+      "text": "How? How do they do it so it doesn't land on me? Because it always lands on me.",
       "replies": [
         {
-          "text": "I'm for it. I think it's right.",
-          "next": "c5"
+          "text": "I don't know.",
+          "next": "e6"
         },
         {
-          "text": "I was. I hadn't met anybody it was about.",
-          "next": "c6"
+          "text": "They could give people time. And they could ask you first.",
+          "next": "c5"
         }
       ]
     },
     {
       "id": "c5",
       "who": "andre",
-      "text": "All right. I asked. I'm not going to fight with you, I need your number.",
-      "next": "d1"
-    },
-    {
-      "id": "c6",
-      "who": "andre",
-      "text": "Hi. I'm Andre.",
-      "next": "d1"
-    },
-    {
-      "id": "d1",
-      "who": "narrator",
-      "text": "\"Sixty-four,\" says the woman at the window. An old man gets up, and it takes him a while. He looks at the clock over her head, and then at his ticket.",
-      "next": "d2"
-    },
-    {
-      "id": "d2",
-      "who": "andre",
-      "text": "What are you here for? If you don't mind me asking.",
+      "text": "If they told me ahead of time. What day, and what am I supposed to do about it. Then I could plan. Right now I can't plan anything.",
       "replies": [
         {
-          "text": "It can wait. Take my number.",
-          "next": "e1"
+          "text": "Then that's what you ask for. You call them and say that.",
+          "next": "e3"
         },
         {
-          "text": "I've got to get back, too. I'm sorry.",
-          "next": "f1"
-        },
-        {
-          "text": "Come up with me. We'll do yours, and then mine.",
-          "next": "e2"
+          "text": "I'd be for that.",
+          "next": "e7"
         }
       ]
     },
     {
-      "id": "f1",
+      "id": "d1",
       "who": "andre",
-      "text": "No, that's fair. That's how come they've got numbers.",
+      "text": "You don't know that.",
       "replies": [
         {
-          "text": "I could ask it for you, while I'm up there.",
-          "next": "e3"
+          "text": "No. You're right. I don't.",
+          "next": "b1"
         },
         {
-          "text": "Go to work. Give me your phone number, and I'll save your place.",
-          "next": "e4"
+          "text": "I've seen a lot of Presidents. It'll be fine.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "andre",
+      "text": "Okay. Yeah. Okay.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "He nods for a while. He doesn't look any better. They call his number, and he gets up.",
+      "replies": [
+        {
+          "text": "Hey. He can't do it alone. Congress has to vote.",
+          "next": "e8"
         },
         {
           "text": "Good luck.",
@@ -226,37 +389,79 @@
     {
       "id": "e1",
       "who": "andre",
-      "text": "For real? You'll be here till three.",
-      "end": "You're there another hour and a half. He was at the window four minutes. On his way out he shrugged at you with the whole folder.",
-      "records": ["You gave Andre Baptiste your place in line"]
+      "text": "Okay. I'm going to sign it, then. I'm going to go home and tell her we're signing it. Thank you.",
+      "end": "They call his number. He signs the lease on what you told him.",
+      "records": [
+        "You told Andre the change would take a while, and he signed a lease",
+        "Andre may come back and find you if you were wrong"
+      ]
     },
     {
       "id": "e2",
-      "who": "narrator",
-      "text": "\"One at a time,\" the woman says. Then she reads his letter. She reads it again, and she turns it around and points to a phone number at the bottom, and writes a name next to it.",
-      "end": "He thanks her four times. He's out the door before you remember what you came for.",
-      "records": ["You went up to the window with Andre Baptiste"]
+      "who": "andre",
+      "text": "Then I lose the place. All right. I had to ask.",
+      "end": "They call his number, and he goes up to the window.",
+      "records": [
+        "You told Andre to wait",
+        "You heard what the President's plans could do to him"
+      ]
     },
     {
       "id": "e3",
-      "who": "andre",
-      "text": "You'd do that? Say, \"Is it still good?\" Don't say it's me.",
-      "end": "She says that as far as she knows it is, today. You tell him. \"Today,\" he says. He writes it on the folder.",
-      "records": ["You asked at the window for Andre Baptiste"]
+      "who": "narrator",
+      "text": "He looks it up on his phone. He says the name out loud a couple of times, like he's practicing. When they call his number, he's still writing down what he's going to say.",
+      "end": "He calls the office the next morning.",
+      "records": [
+        "You told Andre to call his representative, and he did",
+        "Andre knows who you are"
+      ]
     },
     {
       "id": "e4",
       "who": "andre",
-      "text": "You don't even know me.",
-      "end": "They get to eighty-one, finally. You call him, and he picks up on the first ring, and you hold the phone up to the glass.",
-      "records": ["You saved Andre Baptiste's place in line"]
+      "text": "Yeah. Well.",
+      "end": "They call his number, and he goes up to the window. He doesn't look back at you.",
+      "records": [
+        "You heard what the President's plans could do to Andre",
+        "You didn't have an answer for him"
+      ]
     },
     {
       "id": "e5",
+      "who": "narrator",
+      "text": "He goes up to the window with his folder.",
+      "end": "You don't find out how it came out.",
+      "records": [
+        "You didn't get into it with a worried man in the waiting room"
+      ]
+    },
+    {
+      "id": "e6",
       "who": "andre",
-      "text": "Yeah. You, too.",
-      "end": "They call you next. When you turn around his chair's empty, and the little boy has got his ticket.",
-      "records": ["You didn't give Andre Baptiste your place in line"]
+      "text": "Okay. At least you said it to my face.",
+      "end": "He moves down two seats to wait. They call his number before yours.",
+      "records": [
+        "You told Andre you're for what the President wants, after hearing what it could do to him"
+      ]
+    },
+    {
+      "id": "e7",
+      "who": "andre",
+      "text": "All right. Then tell somebody that, if they ask you. Nobody asks me.",
+      "end": "They call his number. He shakes your hand before he goes up.",
+      "records": [
+        "You told Andre you'd support it only if people got fair warning",
+        "Andre knows who you are"
+      ]
+    },
+    {
+      "id": "e8",
+      "who": "andre",
+      "text": "You could have said that first.",
+      "end": "He goes up to the window. He looks a little better than he did.",
+      "records": [
+        "You told Andre not to worry, and then you told him the truth"
+      ]
     }
   ]
 }

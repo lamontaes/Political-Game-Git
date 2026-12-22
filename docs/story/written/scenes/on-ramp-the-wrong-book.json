@@ -18,10 +18,10 @@
       "label": "The poll worker"
     },
     {
-      "id": "grandma",
+      "id": "mom",
       "role": "your mother, a widow",
       "example": "Lucille Marsh",
-      "age": 78,
+      "age": 84,
       "knows_you": "All your life",
       "wants": "To vote where she's voted since she got married",
       "knows": "She's never missed one",
@@ -42,13 +42,13 @@
   ],
   "needs": [
     "It's Election Day",
-    "Your mother is living and a widow, and her name isn't on the rolls where she votes",
+    "Your mother is living, a widow past seventy, and her name isn't on the rolls where she votes",
     "You're not in office"
   ],
   "fills": [
     "Why she isn't in the book comes from her record: a move, a dropped name, a rule about not voting",
     "What she can still do today, and until when, follows the law where she lives",
-    "If your mother has died, use your mother, father or another close relative past seventy",
+    "Eighty-four is her age, from her own record",
     "Waits until the game can turn a voter away at the polls"
   ],
   "sources": [
@@ -71,7 +71,7 @@
     },
     {
       "id": "a3",
-      "who": "grandma",
+      "who": "mom",
       "text": "I'm on Dover Street. I've stood right here since before they put this floor in.",
       "next": "a4"
     },
@@ -114,7 +114,7 @@
     },
     {
       "id": "c1",
-      "who": "grandma",
+      "who": "mom",
       "text": "I voted in the snow. I voted the day after I buried my husband, I had my black dress on. You ask anybody.",
       "next": "c2"
     },
@@ -126,7 +126,7 @@
     },
     {
       "id": "c3",
-      "who": "grandma",
+      "who": "mom",
       "text": "Then put me down!",
       "next": "c4"
     },
@@ -138,7 +138,7 @@
     },
     {
       "id": "c5",
-      "who": "grandma",
+      "who": "mom",
       "text": "Let's go. Take me home. I'm not going to stand here and be looked at.",
       "replies": [
         {
@@ -205,7 +205,7 @@
           "next": "f4"
         },
         {
-          "text": "Then get the ballot. She's seventy-eight, and she's sitting under a hoop.",
+          "text": "Then get the ballot. She's eighty-four, and she's sitting under a hoop.",
           "next": "k1"
         }
       ]
@@ -263,7 +263,7 @@
     },
     {
       "id": "e1",
-      "who": "grandma",
+      "who": "mom",
       "text": "Well, they can check. I'm not going anywhere.",
       "end": "The letter comes in the mail. It says her vote was counted.",
       "records": [
@@ -283,7 +283,7 @@
     },
     {
       "id": "e3",
-      "who": "grandma",
+      "who": "mom",
       "text": "It's on the refrigerator. It's under the rooster.",
       "end": "You get to the county with six minutes to spare, and the rooster, because she wouldn't let go of it. She votes there, standing up.",
       "records": ["You got your mother to the county office in time to vote"]

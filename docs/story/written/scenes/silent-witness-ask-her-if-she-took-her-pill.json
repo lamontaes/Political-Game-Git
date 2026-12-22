@@ -1,0 +1,470 @@
+{
+  "id": "silent-witness-ask-her-if-she-took-her-pill",
+  "title": "We said we wouldn't talk about it in the car",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Silent moment 4: somebody who testified catches you after the hearing",
+  "place": "The street in front of the statehouse",
+  "people": [
+    {
+      "id": "verna",
+      "role": "a woman who rents, and who spoke for holding rents down",
+      "example": "Verna Pickens",
+      "age": 72,
+      "knows_you": "You were the one on the end",
+      "wants": "A bus",
+      "knows": "What her rent's going to be, and she hasn't told him",
+      "has_wrong": "Thinks he meant her",
+      "label": "The woman with the pocketbook"
+    },
+    {
+      "id": "stanley",
+      "role": "the man who lives next door to her, and who spoke against it",
+      "example": "Stanley Kozak",
+      "age": 74,
+      "knows_you": "You were the one on the end",
+      "wants": "For her to get in the car",
+      "knows": "What a new roof runs",
+      "has_wrong": "Thinks she's only mad",
+      "label": "The man in the car"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature, and you sit on the committee",
+    "The committee heard a bill to hold rents down, and two people from the same street spoke, one for it who rents and one against it who owns (committee-hearing)",
+    "The one who rents has a lease that's nearly up",
+    "The committee sent it on, you didn't vote yes or no on it there, and the whole chamber hasn't voted yet"
+  ],
+  "fills": [
+    "Where they live comes from their records; in the lines it's the next house over, and ninety-two miles from the statehouse",
+    "What her rent is, and what it's going to, come from her lease; in the lines it's going up two hundred dollars",
+    "That they came in one car, that he does the driving and that she does his eye drops are the scene's own",
+    "'Mrs.' comes from her family's record",
+    "'She' and 'her' for Verna, and 'he' and 'him' for Stanley, come from their records"
+  ],
+  "sources": [
+    "Pattern B7-07, 'The witness in the hall' (docs/story/scene-patterns.json). Shape taken: two sides of a bill, each with a life behind it.",
+    "Santa Barbara Corpus of Spoken American English, SBC033 (University of California, Santa Barbara), read through a summary. Shape taken: people who like each other going around and around on who meant what."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Verna Pickens is coming down the sidewalk with her pocketbook held out in front of her. She was up in front of your committee an hour ago. There's an old green car right behind her, in the street, with the window down. It's going exactly as fast as she is.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "stanley",
+      "text": "Verna! Get in the car!",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "verna",
+      "text": "Is there a bus? You were up there. You're the one on the end. Is there a bus that goes to my house?",
+      "replies": [
+        {
+          "text": "Is he bothering you?",
+          "next": "a4"
+        },
+        {
+          "text": "I don't think so. How far is it?",
+          "next": "a5"
+        },
+        {
+          "text": "Weren't you both just in there?",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "verna",
+      "text": "He's my neighbor. He's always bothering me.",
+      "next": "a6"
+    },
+    {
+      "id": "a5",
+      "who": "stanley",
+      "text": "Ninety-two miles! Tell her it's ninety-two miles!",
+      "next": "a5b"
+    },
+    {
+      "id": "a5b",
+      "who": "verna",
+      "text": "Tell him I can count.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "verna",
+      "text": "That's Stanley. We came up here together. I talked for the rent bill, and he talked against it. We said we wouldn't talk about it in the car, and we didn't. We talked about his knee. And then he gets up there in front of everybody, and he says that people ought to live where they can pay for it. I'm people!",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "stanley",
+      "text": "I didn't mean her! Tell her I didn't mean her!",
+      "replies": [
+        {
+          "text": "(To her.) He says he didn't mean you.",
+          "next": "b1"
+        },
+        {
+          "text": "(To him.) Who did you mean?",
+          "next": "b2"
+        },
+        {
+          "text": "He might have a point, Mrs. Pickens.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "verna",
+      "text": "I heard him. Who did he mean, then?",
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "stanley",
+      "text": "I don't know! People! You know!",
+      "next": "b2c"
+    },
+    {
+      "id": "b2",
+      "who": "stanley",
+      "text": "I don't know. People. You know. I had two minutes!",
+      "next": "b2c"
+    },
+    {
+      "id": "b2c",
+      "who": "narrator",
+      "text": "The car's stopped. Somebody behind him blows the horn, and he waves them around without looking.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "verna",
+      "text": "Then you go sit with him.",
+      "next": "b3b"
+    },
+    {
+      "id": "b3b",
+      "who": "narrator",
+      "text": "She starts walking again. The car starts up, too. You've got to trot to keep up with the two of them.",
+      "replies": [
+        {
+          "text": "I'm sorry. Wait.",
+          "next": "c1"
+        },
+        {
+          "text": "(Let her go.)",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "stanley",
+      "text": "Oh, that was a big help. Thank you!",
+      "end": "You watch them all the way to the corner. She crosses with the light. He has to wait for it, and he puts his blinker on so she'll know which way he's coming.",
+      "records": [
+        "You told Verna Pickens that Stanley Kozak might have a point"
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "stanley",
+      "text": "Ask her if she took her pill.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "verna",
+      "text": "Tell him it's in the car.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "He holds it out the window, in one of those plastic boxes with the days on it. He's got half a bottle of water, too. He can't reach her from there, and she isn't coming any closer.",
+      "replies": [
+        {
+          "text": "(Take it over to her.)",
+          "next": "c4"
+        },
+        {
+          "text": "She's right there, Stanley. Get out and give it to her.",
+          "next": "c5"
+        },
+        {
+          "text": "I'll drive you home, Mrs. Pickens.",
+          "next": "d1",
+          "records": ["You told Verna Pickens you'd drive her home"]
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "stanley",
+      "text": "I can't get out! I'm in the street!",
+      "next": "c5b"
+    },
+    {
+      "id": "c5b",
+      "who": "narrator",
+      "text": "So you take it over to her.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "verna",
+      "text": "Thank you. He always remembers. It makes me so mad.",
+      "replies": [
+        {
+          "text": "What did he say that made you so mad today? You knew he was against it.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll drive you home, if you want.",
+          "next": "d1",
+          "records": ["You told Verna Pickens you'd drive her home"]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "verna",
+      "text": "You'd do that? What about your work?",
+      "replies": [
+        {
+          "text": "I'm done for the day.",
+          "next": "d1b"
+        },
+        {
+          "text": "They'll live without me for one afternoon.",
+          "next": "d1b"
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "stanley",
+      "text": "What'd they say? Verna? What did they say to you?",
+      "next": "d1c"
+    },
+    {
+      "id": "d1c",
+      "who": "verna",
+      "text": "They're taking me home!",
+      "end": "So you drive her. It's ninety-two miles. He's right behind you for every one of them, with his blinker on.",
+      "records": ["You drove Verna Pickens home"]
+    },
+    {
+      "id": "e1",
+      "who": "verna",
+      "text": "Because he didn't look at me. He always looks at me. He says something dumb, and he looks over to see.",
+      "next": "e1b"
+    },
+    {
+      "id": "e1b",
+      "who": "narrator",
+      "text": "She's still got the box in her hand. She shuts one of the little doors, and it doesn't want to stay shut.",
+      "next": "e2"
+    },
+    {
+      "id": "e2",
+      "who": "verna",
+      "text": "They're putting mine up two hundred dollars. When the lease is up. I got the letter, and I didn't tell him. I was going to tell him on the way home. After.",
+      "replies": [
+        {
+          "text": "You ought to tell him now.",
+          "next": "f1"
+        },
+        {
+          "text": "Do you want me to tell him?",
+          "next": "f2"
+        },
+        {
+          "text": "Where would you go?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "verna",
+      "text": "He's in the street.",
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "stanley",
+      "text": "What? What's she saying?",
+      "replies": [
+        {
+          "text": "Go on, Mrs. Pickens.",
+          "next": "g1"
+        },
+        {
+          "text": "She says her rent's going up two hundred dollars.",
+          "next": "g2",
+          "records": [
+            "You told Stanley Kozak what Verna Pickens hadn't told him"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "verna",
+      "text": "No. Yes. No. Don't you say how much.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "narrator",
+      "text": "You go around to his window. He's got the radio on low, and there's a bag on her seat with two apples in it.",
+      "replies": [
+        {
+          "text": "Her rent's going up, and she didn't know how to tell you.",
+          "next": "g3",
+          "records": [
+            "You told Stanley Kozak what Verna Pickens hadn't told him"
+          ]
+        },
+        {
+          "text": "She's got something to tell you. Pull over.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "verna",
+      "text": "My cousin has a couch. She's in Tucson. I don't know who'd do his eyes.",
+      "next": "f3b"
+    },
+    {
+      "id": "f3b",
+      "who": "verna",
+      "text": "He gets drops, morning and night. He can't do it himself, he blinks. So I go over there and do his eyes, and he drives. That's how we've got it worked out.",
+      "replies": [
+        {
+          "text": "Tell him what you just told me.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "verna",
+      "text": "They're putting me up two hundred dollars, Stanley!",
+      "next": "g5"
+    },
+    {
+      "id": "g2",
+      "who": "verna",
+      "text": "I said I was going to tell him!",
+      "next": "g5"
+    },
+    {
+      "id": "g3",
+      "who": "stanley",
+      "text": "How much?",
+      "replies": [
+        {
+          "text": "She said not to say.",
+          "next": "g3b"
+        },
+        {
+          "text": "Two hundred.",
+          "next": "g5",
+          "records": [
+            "You told Stanley Kozak how much, and she'd asked you not to"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3b",
+      "who": "stanley",
+      "text": "Then it's a lot.",
+      "next": "g5"
+    },
+    {
+      "id": "g4",
+      "who": "stanley",
+      "text": "Is she sick?",
+      "next": "g4b"
+    },
+    {
+      "id": "g4b",
+      "who": "narrator",
+      "text": "He's got the car up over the curb before you can answer him. She's come up to the window on the other side, to stop him, and they're looking at each other right across the two apples.",
+      "next": "g4c"
+    },
+    {
+      "id": "g4c",
+      "who": "verna",
+      "text": "I'm not sick. They're putting me up two hundred dollars.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
+      "who": "narrator",
+      "text": "He turns the car off. It takes a while for it to quit. He sits there with both hands on the wheel.",
+      "next": "g6"
+    },
+    {
+      "id": "g6",
+      "who": "stanley",
+      "text": "Well, who's going to do my eyes?",
+      "replies": [
+        {
+          "text": "Would you still say it? What you said in there?",
+          "next": "h1"
+        },
+        {
+          "text": "Get in the car, Mrs. Pickens. It's a long way home.",
+          "next": "h2"
+        },
+        {
+          "text": "(Leave them to it.)",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "stanley",
+      "text": "Yes! You hold it down, and nobody'll fix a thing, and I've seen what they don't fix over there! I put in her sink!",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "verna",
+      "text": "He did. He did put in my sink.",
+      "end": "\"So I don't know,\" Stanley says. He's asking you. You're the one on the end.",
+      "records": ["Stanley Kozak knows that Verna Pickens's rent is going up"]
+    },
+    {
+      "id": "h2",
+      "who": "verna",
+      "text": "I'll get in. I'm not getting in the front.",
+      "end": "She gets in the back, behind him, with her pocketbook on her lap. When they go by, he's got the mirror turned so he can see her.",
+      "records": ["Stanley Kozak knows that Verna Pickens's rent is going up"]
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "You're nearly to the steps when you hear the door. She's gotten in the back.",
+      "end": "\"How are you going to vote?\" she yells at you, out the window. And he yells it, too.",
+      "records": ["Stanley Kozak knows that Verna Pickens's rent is going up"]
+    }
+  ]
+}

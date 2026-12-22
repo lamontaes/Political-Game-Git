@@ -91,7 +91,7 @@
           "swaps": [
             {
               "when": "chose:a4",
-              "text": "And you still want the stakes? -> b2"
+              "text": "And you still want the stakes?"
             }
           ]
         }

@@ -1,0 +1,410 @@
+{
+  "id": "silent-witness-a-tuba-in-it",
+  "title": "A closet with a tuba in it",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Silent moment 4: somebody who testified catches you after the hearing",
+  "place": "A picnic table on the statehouse lawn",
+  "people": [
+    {
+      "id": "gina",
+      "role": "a mother who spoke for state money to send kids to private schools",
+      "example": "Gina Marchetti",
+      "age": 43,
+      "knows_you": "You were on the end, and you had a mint",
+      "wants": "For you to tell her daughter it's a good idea",
+      "knows": "Where her daughter eats lunch",
+      "has_wrong": "Why her daughter eats there",
+      "label": "The woman with the cooler"
+    },
+    {
+      "id": "allie",
+      "role": "her daughter, who had to sit there and hear it",
+      "example": "Allie Marchetti",
+      "age": 14,
+      "knows_you": "You wrote something down when her mom said it",
+      "wants": "To have it taken out",
+      "knows": "Why she eats in the band room",
+      "has_wrong": "Thinks somebody can take it out",
+      "label": "The girl"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature, and you sit on the committee",
+    "The committee heard a bill to let state money pay for private school, and a mother with a child at home spoke for it (committee-hearing, children at home)",
+    "The committee sent it on, you didn't vote yes or no on it there, and the whole chamber hasn't voted yet"
+  ],
+  "fills": [
+    "Her child comes from her family's record; in the lines it's a daughter of fourteen",
+    "What she told the committee about her daughter's lunch is what they both say she said",
+    "What the school she's got in mind has comes from its own record, if there is one; in the lines it's a chapel, lacrosse and a choir",
+    "'Mrs.' comes from her family's record",
+    "'She' and 'her' for the two of them come from their records"
+  ],
+  "sources": [
+    "Pattern B7-07, 'The witness in the hall' (docs/story/scene-patterns.json). Shape taken: what the bill would do to one house, said by the people who live in it.",
+    "A Texas Tribune story carried by click2houston.com (May 2025), about farmers who waited most of a day to speak to a committee, read through a summary. Shape taken: the snacks, and how long people wait for two minutes."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "gina",
+      "text": "You! Sit down! You didn't eat. I was watching you up there. You had a mint.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "There's one table on the statehouse lawn with any shade. The woman's got a cooler open on it, and she's already unwrapping something for you. At the far end there's a girl with her hood up and the string pulled.",
+      "replies": [
+        {
+          "text": "I can stay a minute.",
+          "next": "a3"
+        },
+        {
+          "text": "You were number thirty-one.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "gina",
+      "text": "I'm Gina Marchetti. I was number thirty-one, for the school bill. That's Allie. She's who I was talking about.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "gina",
+      "text": "Thirty-one! Three hours for two minutes! I'm Gina Marchetti. That's Allie. She's who I was talking about.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "allie",
+      "text": "They know, Mom. Everybody knows.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "gina",
+      "text": "I was proud of you! I said about the French horn!",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "allie",
+      "text": "You said I eat lunch in a closet.",
+      "next": "a8"
+    },
+    {
+      "id": "a8",
+      "who": "gina",
+      "text": "You do eat lunch in a closet!",
+      "next": "a9"
+    },
+    {
+      "id": "a9",
+      "who": "allie",
+      "text": "It's the band room!",
+      "next": "a10"
+    },
+    {
+      "id": "a10",
+      "who": "gina",
+      "text": "It's a closet with a tuba in it.",
+      "replies": [
+        {
+          "text": "Why do you eat in there, Allie?",
+          "next": "b1"
+        },
+        {
+          "text": "Your mother did a good job up there.",
+          "next": "b2"
+        },
+        {
+          "text": "(Eat the sandwich.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "allie",
+      "text": "Because I'm in band! It's where band eats!",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "gina",
+      "text": "You never told me there was other people.",
+      "next": "b1c"
+    },
+    {
+      "id": "b1c",
+      "who": "allie",
+      "text": "You never asked me! You asked me where, and I said, \"The band room,\" and you went and told the government!",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "allie",
+      "text": "She made me sound like I live in there.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "It's good. It's got peppers in it. Both of them watch you chew, and neither one of them says anything until you're done.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "gina",
+      "text": "Tell her it's a good bill. She won't hear it from me. Tell her she'd get to go someplace nice, and it wouldn't cost us.",
+      "replies": [
+        {
+          "text": "It'd be a good thing for you, Allie.",
+          "next": "d1",
+          "records": [
+            "You told Allie Marchetti the school bill would be good for her"
+          ]
+        },
+        {
+          "text": "I don't know yet if it's a good bill.",
+          "next": "d2"
+        },
+        {
+          "text": "Is that what you want, Allie?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "allie",
+      "text": "You don't know me. You know where I eat.",
+      "next": "e1"
+    },
+    {
+      "id": "d2",
+      "who": "gina",
+      "text": "What don't you know? I was up there for two minutes!",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "allie",
+      "text": "Mom. They're allowed to not know.",
+      "next": "e1"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "The string on her hood comes loose a little.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "allie",
+      "text": "I want you to take it out. What she said. She said my name, and she spelled it.",
+      "next": "e2"
+    },
+    {
+      "id": "e1",
+      "who": "allie",
+      "text": "Can I ask you something? Can you take it out? What she said? She said my name. She spelled it.",
+      "next": "e2"
+    },
+    {
+      "id": "e2",
+      "who": "gina",
+      "text": "They asked me to spell it!",
+      "replies": [
+        {
+          "text": "I can't take it out. Anybody can look it up.",
+          "next": "f1"
+        },
+        {
+          "text": "I'll ask the clerk to leave your name off.",
+          "next": "f2",
+          "records": [
+            "You told Allie Marchetti you'd ask the clerk to take her name out"
+          ]
+        },
+        {
+          "text": "Nobody reads those.",
+          "next": "f3"
+        },
+        {
+          "text": "Allie, do you want to go to that school?",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "allie",
+      "text": "Forever?",
+      "replies": [
+        {
+          "text": "Forever.",
+          "next": "f1b"
+        },
+        {
+          "text": "It's about ten thousand pages.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1b",
+      "who": "gina",
+      "text": "So people will know you play the French horn. Forever. I don't see what's so bad about that.",
+      "next": "f4"
+    },
+    {
+      "id": "f2",
+      "who": "allie",
+      "text": "You can do that?",
+      "replies": [
+        {
+          "text": "I can ask.",
+          "next": "f2b"
+        },
+        {
+          "text": "I'm on the committee. I'd better be able to do something.",
+          "next": "f2b"
+        }
+      ]
+    },
+    {
+      "id": "f2b",
+      "who": "gina",
+      "text": "Leave the horn in, though.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "allie",
+      "text": "Kids do. Kids look up everything. There's a boy who found his principal's divorce.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "She's got her hood down now. She's eating the crust off her mother's sandwich, and her mother's letting her.",
+      "replies": [
+        {
+          "text": "Allie, do you want to go to that school?",
+          "next": "g1"
+        },
+        {
+          "text": "What's the school like, Mrs. Marchetti?",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "allie",
+      "text": "Does it have a band?",
+      "next": "g3"
+    },
+    {
+      "id": "g2",
+      "who": "gina",
+      "text": "It's beautiful. It's all brick. They wear a little jacket.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "allie",
+      "text": "Does it have a band?",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "Gina opens her mouth. She's got the folder from the school right there in the cooler, next to the ice, and she gets it out and goes through it, and she turns it over.",
+      "next": "g4"
+    },
+    {
+      "id": "g4",
+      "who": "gina",
+      "text": "It's got a chapel. It's got lacrosse.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
+      "who": "allie",
+      "text": "You didn't ask them if it had a band?",
+      "replies": [
+        {
+          "text": "She was thinking about your lunch.",
+          "next": "h1"
+        },
+        {
+          "text": "You can call them. It's a free phone call.",
+          "next": "h2"
+        },
+        {
+          "text": "I'd want to know that, too.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "allie",
+      "text": "I know she was.",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "narrator",
+      "text": "She says it to the sandwich. Gina reaches down the table and pulls the hood string so the two ends come out even.",
+      "end": "\"I'll call them,\" Gina says. \"I'll ask them if they've got a closet.\"",
+      "records": [
+        "Gina and Allie Marchetti are finding out if the school has a band"
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "gina",
+      "text": "I'm calling them right now. What's it called? What you play? I want to say it right.",
+      "next": "h2b"
+    },
+    {
+      "id": "h2b",
+      "who": "allie",
+      "text": "Mom. You just told a hundred people what I play.",
+      "end": "Somebody answers. Gina puts her hand over the phone. \"She says there's a choir,\" she says. Allie puts her head down on the table.",
+      "records": [
+        "Gina and Allie Marchetti found out that the school has a choir"
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "gina",
+      "text": "All right. All right! I forgot one thing.",
+      "next": "h3b"
+    },
+    {
+      "id": "h3b",
+      "who": "narrator",
+      "text": "She goes to put the cooler in the car. As soon as she's far enough off, Allie slides down the bench to your end.",
+      "next": "h3c"
+    },
+    {
+      "id": "h3c",
+      "who": "allie",
+      "text": "If it's got a band, you can vote for it. If it doesn't, don't. Okay? Don't tell her I said.",
+      "end": "She shakes your hand on it. She's got mustard on hers.",
+      "records": [
+        "Allie Marchetti asked you to vote for the school bill if there's a band"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "id": "silent-floor-read-it-like-me",
+  "title": "Read it like me",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Silent moment 3: the floor before the vote",
+  "place": "The council table, with the microphones on",
+  "people": [
+    {
+      "id": "arthur",
+      "role": "the councilman in the seat next to yours, who has lost his voice",
+      "example": "Arthur Nyquist",
+      "age": 61,
+      "knows_you": "Sits next to you at every meeting",
+      "wants": "His speech said the way he'd say it",
+      "knows": "That he'd be the first one to do what the bill lets people do",
+      "has_wrong": "Thinks you've already told him yes"
+    },
+    {
+      "id": "pres",
+      "role": "the council president",
+      "example": "",
+      "age": 64,
+      "knows_you": "Calls on you",
+      "wants": "To be home by nine",
+      "knows": "The rules",
+      "has_wrong": "",
+      "label": "The council president"
+    },
+    {
+      "id": "loomis",
+      "role": "a councilwoman who's against the bill",
+      "example": "Bernadette Loomis",
+      "age": 55,
+      "knows_you": "Can hear when somebody skips something",
+      "wants": "To know what got skipped",
+      "knows": "Arthur's been having a contractor over",
+      "has_wrong": "",
+      "label": "The councilwoman across from you"
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "The council's about to vote on letting people put two families in one house, and Arthur Nyquist is the one speaking for it (floor-debate)",
+    "Arthur Nyquist lives alone in a house he owns",
+    "You haven't promised Arthur Nyquist your vote on it"
+  ],
+  "fills": [
+    "The bill is any one that would do the one who's speaking for it some good; in the lines it lets people put two families in one house",
+    "How many bedrooms he has comes from his house's record; in the lines it's four",
+    "That he's lost his voice, and that he'd like to rent out his own upstairs, are the scene's own",
+    "'He' for Arthur and 'she' for the council president and for Councilwoman Loomis come from their records",
+    "'Casey' is the player's own first name"
+  ],
+  "sources": [
+    "Pattern B7-06, 'Before the roll is called' (docs/story/scene-patterns.json). Shape taken: one speaker for, one against, and the speech changing what the room knows before the vote."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Councilman Arthur Nyquist has the seat next to yours. He's got a scarf on indoors, and he's been working on the same cough drop since you sat down. His bill's up next. It lets people put two families in one house.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "pres",
+      "text": "Councilman Nyquist, you've got five minutes.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "He stands up. He opens his mouth, and what comes out is like a drawer that sticks. He puts four sheets of paper in front of you. Then he writes on his pad, and he turns it so you can see. READ IT LIKE ME.",
+      "replies": [
+        {
+          "text": "(Stand up.) Arthur asked me to read this.",
+          "next": "b1"
+        },
+        {
+          "text": "What's it say, Arthur?",
+          "next": "a4"
+        },
+        {
+          "text": "I can't. I haven't made up my mind on it.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "He underlines READ.",
+      "replies": [
+        {
+          "text": "(Stand up.) Arthur asked me to read this.",
+          "next": "b1"
+        },
+        {
+          "text": "I haven't made up my mind on it, Arthur.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "He writes for a while. YOU DON'T HAVE TO MEAN IT. JUST HAVE TO SAY IT.",
+      "replies": [
+        {
+          "text": "All right. (Stand up.)",
+          "next": "b1"
+        },
+        {
+          "text": "Ask somebody else.",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "pres",
+      "text": "The clerk can read it.",
+      "end": "The clerk reads it the same way she reads the minutes. She reads, \"Pause for laugh.\" Arthur puts his head down on the table.",
+      "records": ["You wouldn't read Arthur Nyquist's speech for him"]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "It's all in capitals. The first page says, GOOD EVENING. I'LL BE BRIEF. I KNOW WHAT SOME OF YOU THINK OF THAT. PAUSE FOR LAUGH.",
+      "replies": [
+        {
+          "text": "\"Good evening. I'll be brief. I know what some of you think of that.\"",
+          "next": "b2"
+        },
+        {
+          "text": "\"Good evening. I'll be brief. I know what some of you think of that. Pause for laugh.\"",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "They laugh. Arthur looks as if he'd said it himself. He makes a little circle with his finger, for you to go on.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "That gets a much bigger one. Arthur hits the table, and he points at the page, and then he hears them, and he lets it go.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "Page two. I HAVE FOUR BEDROOMS. THERE IS ONE OF ME. I HEAT ALL FOUR.",
+      "replies": [
+        {
+          "text": "\"I have four bedrooms. There is one of me. I heat all four.\"",
+          "next": "b5"
+        },
+        {
+          "text": "\"Arthur's got four bedrooms, and he's by himself in there, and he heats them all.\"",
+          "next": "b6"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "It's quiet out there. Somebody's nodding. It's a good page, and you didn't write it.",
+      "next": "c1"
+    },
+    {
+      "id": "b6",
+      "who": "narrator",
+      "text": "He pulls on your sleeve. He writes, IT SOUNDS SAD WHEN YOU SAY IT.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Page three. Halfway down there's a part he's crossed out, but only with the one line, and you can read right through it. I SHOULD SAY I'D BE THE FIRST TO DO IT. I'VE HAD A MAN OUT TO LOOK AT MY UPSTAIRS. Next to it he's put, NOT THIS PART.",
+      "replies": [
+        {
+          "text": "(Read it.)",
+          "next": "d1",
+          "records": [
+            "You read out the part of his speech that Arthur Nyquist crossed out"
+          ]
+        },
+        {
+          "text": "(Skip it, and go on.)",
+          "next": "d2",
+          "records": [
+            "You knew that Arthur Nyquist wants to rent out his own upstairs, and you skipped over it"
+          ]
+        },
+        {
+          "text": "(Point to it, and look at him.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "He shakes his head. He writes it small, and he keeps his arm around it. IT'S NOT WRONG. IT'S JUST NOT THEIR BUSINESS.",
+      "replies": [
+        {
+          "text": "(Read it anyway.)",
+          "next": "d1",
+          "records": [
+            "You read out the part of his speech that Arthur Nyquist crossed out"
+          ]
+        },
+        {
+          "text": "(Skip it, and go on.)",
+          "next": "d2",
+          "records": [
+            "You knew that Arthur Nyquist wants to rent out his own upstairs, and you skipped over it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "loomis",
+      "text": "Would you read that part again?",
+      "replies": [
+        {
+          "text": "\"I should say I'd be the first to do it. I've had a man out to look at my upstairs.\"",
+          "next": "d3"
+        },
+        {
+          "text": "It's crossed out. I shouldn't have read it.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "loomis",
+      "text": "Well, now you have.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "Everybody's looking at Arthur, and he can't say a thing. He gets as far as \"It,\" and it goes up like a teakettle. So he nods. He nods to Councilwoman Loomis, and then to the people out front, one side at a time.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "loomis",
+      "text": "Then you'd have somebody living right over your head. Huh. You're the first one for this who's said he'd want it in his own house.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "loomis",
+      "text": "Is that all of that page? You stopped.",
+      "replies": [
+        {
+          "text": "That's all of it.",
+          "next": "d6",
+          "lie": "You skipped the part he crossed out.",
+          "records": [
+            "You told the council that was all of Arthur Nyquist's speech"
+          ]
+        },
+        {
+          "text": "There's a part he crossed out.",
+          "next": "d7"
+        },
+        {
+          "text": "I lost my place.",
+          "next": "d8"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "She looks at you a little longer, and then she looks at Arthur, who's gotten very interested in his cough drop.",
+      "next": "f1"
+    },
+    {
+      "id": "d8",
+      "who": "loomis",
+      "text": "Take your time.",
+      "next": "d6"
+    },
+    {
+      "id": "d7",
+      "who": "pres",
+      "text": "Then he crossed it out. Go on, please.",
+      "next": "d7b"
+    },
+    {
+      "id": "d7b",
+      "who": "loomis",
+      "text": "Is it about the contractor?",
+      "next": "d7c"
+    },
+    {
+      "id": "d7c",
+      "who": "narrator",
+      "text": "Arthur writes one word, and he turns the pad around so the whole table can see it. YES.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Page four. It's nearly all white. I'D ASK YOU FOR YOUR VOTE. CASEY'S ALREADY TOLD ME THEY'RE WITH ME. You never told him that.",
+      "replies": [
+        {
+          "text": "\"I'd ask you for your vote. Casey's already told me they're with me.\"",
+          "next": "e1",
+          "records": [
+            "You said in front of the council that you're with Arthur Nyquist on the two-family bill"
+          ]
+        },
+        {
+          "text": "\"I'd ask you for your vote.\" That's the end.",
+          "next": "e2"
+        },
+        {
+          "text": "\"I'd ask you for your vote.\" And he's got down here that I already told him yes. Arthur, I never told you that.",
+          "next": "e3",
+          "records": [
+            "You told Arthur Nyquist in front of everybody that you hadn't promised him your vote"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "pres",
+      "text": "Thank you, Councilman. Thank you, whichever one of you that was.",
+      "end": "Arthur pats you on the back, twice, hard. He writes, GOOD. A LITTLE FAST.",
+      "records": ["You read Arthur Nyquist's speech for him"]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You sit down. He takes page four back and looks at it, and he looks at you.",
+      "end": "He writes, YOU LEFT ONE OUT.",
+      "records": [
+        "You read Arthur Nyquist's speech for him",
+        "Arthur Nyquist thinks he has your vote"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "People like that better than anything else that's happened all night. Arthur waits for them to be done. He doesn't look mad. He turns to a clean page and takes his time over it.",
+      "end": "He holds it up over his head so that they can see it in the back. WELL?",
+      "records": ["You read Arthur Nyquist's speech for him"]
+    }
+  ]
+}

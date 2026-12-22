@@ -78,7 +78,7 @@
       "text": "Three minutes. Say your address for the record.",
       "replies": [
         {
-          "text": "(Tell them about Owen.)",
+          "text": "(Tell them about the boy who fell in.)",
           "next": "b1"
         },
         {
@@ -97,7 +97,7 @@
       "text": "It's on. You've used eight seconds.",
       "replies": [
         {
-          "text": "(Tell them about Owen.)",
+          "text": "(Tell them about the boy who fell in.)",
           "next": "b1"
         },
         {
@@ -240,7 +240,7 @@
     {
       "id": "g2",
       "who": "chair",
-      "text": "We don't go back and forth with speakers, Councilwoman.",
+      "text": "We don't go back and forth with speakers, Councilwoman Ruiz.",
       "next": "g3"
     },
     {

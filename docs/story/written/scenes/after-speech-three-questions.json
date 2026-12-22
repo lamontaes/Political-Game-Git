@@ -322,7 +322,7 @@
           "swaps": [
             {
               "when": "you live in a house",
-              "text": "He's right next door. I'll take him the phone. -> f2"
+              "text": "He's right next door. I'll take him the phone."
             }
           ]
         },

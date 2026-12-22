@@ -35,7 +35,6 @@
   ],
   "fills": [
     "The mayor, and the decision, come from the record",
-    "How many names a recall takes, and what grounds, follows the law where you live",
     "How many names a recall takes follows the law; nobody says the number"
   ],
   "sources": [
@@ -47,7 +46,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "There's a stump in front of Arlene's house, and a card table next to the stump, and Arlene is at the card table. She's put a black ribbon around the stump.",
+      "text": "There's a stump in front of your neighbor Arlene's house, and a card table next to the stump, and Arlene is at the card table. She's put a black ribbon around the stump.",
       "next": "a2"
     },
     {

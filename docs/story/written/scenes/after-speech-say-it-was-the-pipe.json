@@ -1,0 +1,342 @@
+{
+  "id": "after-speech-say-it-was-the-pipe",
+  "title": "Say it was the pipe",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "The empty upstairs of a neighbor's house, with the ceiling half painted",
+  "people": [
+    {
+      "id": "vic",
+      "role": "a neighbor who rents out his upstairs",
+      "example": "Vic Samaras",
+      "age": 61,
+      "knows_you": "From down the block",
+      "wants": "To do something good without anybody being mad at him",
+      "knows": "He's promised the same apartment to two families",
+      "has_wrong": "Thinks a pipe would be kinder than the truth"
+    },
+    {
+      "id": "keisha",
+      "role": "the woman he's rented it to; she and her little boy have been living in her sister's basement",
+      "example": "Keisha Rollins",
+      "age": 33,
+      "knows_you": "Not at all",
+      "wants": "To be out of that basement on Saturday",
+      "knows": "She has a receipt for the deposit",
+      "has_wrong": "",
+      "label": "The woman with the curtains"
+    }
+  ],
+  "needs": [
+    "A deadly disaster somewhere else in the country in the last two months",
+    "The speech was about it",
+    "You know somebody in town who isn't family or a coworker"
+  ],
+  "suits": {
+    "speech": ["mourning"]
+  },
+  "fills": [
+    "[the storm] takes the disaster's own name",
+    "The family from [the storm] is never seen and never named; nobody finds out here who gets the apartment",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
+  ],
+  "sources": [
+    "Nick Grube, Honolulu Civil Beat and ProPublica, August 14, 2024, on renters in Maui who were put out to make room for people who'd lost their homes in the fire. Shape taken: the landlord gives a reason that isn't the reason, and the renter finds out on her own. This one wants to be kind, and the money's no part of it.",
+    "Santa Barbara Corpus of Spoken American English, SBC019 and SBC034, for how people talk while one of them goes on working with his back turned."
+  ],
+  "start": "p1",
+  "nodes": [
+    {
+      "id": "p1",
+      "who": "narrator",
+      "text": "Vic Samaras lives down the block, and he rents out his upstairs. It's empty right now. You're up there holding the ladder for him while he paints the ceiling.",
+      "next": "p2"
+    },
+    {
+      "id": "p2",
+      "who": "vic",
+      "text": "I watched the President last night, and then I couldn't get to sleep.",
+      "next": "p3"
+    },
+    {
+      "id": "p3",
+      "who": "vic",
+      "text": "All those license plates in the church parking lot.",
+      "next": "p4",
+      "heard": "picture"
+    },
+    {
+      "id": "p4",
+      "who": "vic",
+      "text": "So I got up this morning and called my church. They've got a family there that lost their house in [the storm]. The mother grew up here, so this is where they came. There's five of them, and they're sleeping in the basement. I said I've got a whole upstairs, and they can have it Saturday.",
+      "replies": [
+        {
+          "text": "That's a good thing to do.",
+          "next": "p5"
+        },
+        {
+          "text": "Can you get five people in here?",
+          "next": "p4b"
+        }
+      ]
+    },
+    {
+      "id": "p4b",
+      "who": "vic",
+      "text": "They're in a basement now. They'll fit.",
+      "next": "p5"
+    },
+    {
+      "id": "p5",
+      "who": "vic",
+      "text": "Here's the trouble, though. I already rented it. There's a woman named Keisha, with a little boy. She gave me the deposit and everything, and she's coming over here to measure the windows.",
+      "next": "p6"
+    },
+    {
+      "id": "p6",
+      "who": "vic",
+      "text": "So I'm going to tell her a pipe broke. If she asks you, you saw it.",
+      "replies": [
+        {
+          "text": "Is there a pipe?",
+          "next": "p7"
+        },
+        {
+          "text": "Why don't you just tell her the truth?",
+          "next": "p8"
+        },
+        {
+          "text": "No. Leave me out of it.",
+          "next": "p9"
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "who": "vic",
+      "text": "There's a pipe. There's nothing wrong with it.",
+      "next": "p8"
+    },
+    {
+      "id": "p8",
+      "who": "vic",
+      "text": "If I tell her about the family, I'm the guy who gave her place away. If it's a pipe, it's nobody's fault.",
+      "next": "p10"
+    },
+    {
+      "id": "p9",
+      "who": "vic",
+      "text": "You don't have to say anything. Just hold the ladder.",
+      "next": "p10"
+    },
+    {
+      "id": "p10",
+      "who": "narrator",
+      "text": "There's somebody on the stairs. A woman comes in with a tape measure in her hand and a pair of curtains over her arm.",
+      "next": "k1"
+    },
+    {
+      "id": "k1",
+      "who": "keisha",
+      "text": "It's only me! Oh, you did the ceiling. I won't get in your way. I just need the two windows.",
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "vic",
+      "text": "Keisha, I've got bad news. A pipe broke under the sink. I can't let anybody in here for a couple of months.",
+      "next": "k3"
+    },
+    {
+      "id": "k3",
+      "who": "keisha",
+      "text": "No. Oh, no. How bad is it? Did you see it?",
+      "replies": [
+        {
+          "text": "It's bad. There was water all over.",
+          "next": "l1",
+          "lie": "No pipe broke.",
+          "records": [
+            "You told Keisha Rollins that a pipe broke, and it didn't"
+          ]
+        },
+        {
+          "text": "(Keep holding the ladder.)",
+          "next": "s1"
+        },
+        {
+          "text": "There isn't any broken pipe.",
+          "next": "t0"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "who": "narrator",
+      "text": "She goes over to the sink and gets down on her knees, and she puts her arm in as far as it'll go.",
+      "next": "l2"
+    },
+    {
+      "id": "l2",
+      "who": "keisha",
+      "text": "It's dry. There's dust in here.",
+      "replies": [
+        {
+          "text": "He cleaned it all up.",
+          "next": "l3",
+          "lie": "No pipe broke.",
+          "records": [
+            "You told Keisha Rollins that Vic Samaras cleaned up the water, and there wasn't any"
+          ]
+        },
+        {
+          "text": "There isn't any broken pipe. I'm sorry.",
+          "next": "t0"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "who": "keisha",
+      "text": "And then he put the dust back?",
+      "next": "l4"
+    },
+    {
+      "id": "l4",
+      "who": "vic",
+      "text": "Okay. Okay. It isn't the pipe.",
+      "next": "t1"
+    },
+    {
+      "id": "s1",
+      "who": "keisha",
+      "text": "A couple of months? I told my sister we'd be out of her basement on Saturday.",
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "who": "vic",
+      "text": "I know. I'm sick about it.",
+      "next": "s3"
+    },
+    {
+      "id": "s3",
+      "who": "keisha",
+      "text": "Can I still measure? In case you get it fixed early?",
+      "replies": [
+        {
+          "text": "There isn't any broken pipe, Keisha.",
+          "next": "t0"
+        },
+        {
+          "text": "(Hold the other end of the tape for her.)",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "t0",
+      "who": "vic",
+      "text": "Well, thanks a lot.",
+      "next": "t1"
+    },
+    {
+      "id": "t1",
+      "who": "vic",
+      "text": "There's a family that lost their house, Keisha. There's five of them, and they're sleeping in the basement of my church.",
+      "next": "m1"
+    },
+    {
+      "id": "m1",
+      "who": "keisha",
+      "text": "What do you think I'm sleeping in? I've been in my sister's basement since the fall! I gave you a deposit!",
+      "next": "m2",
+      "swaps": [
+        {
+          "when": "chose:l1",
+          "text": "What do you think I'm sleeping in? I've been in my sister's basement since the fall! And you. You told me there was water all over!"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "who": "vic",
+      "text": "I didn't know what to do. I told them Saturday, and I told you Saturday. What would you do?",
+      "replies": [
+        {
+          "text": "She was first, Vic. You took her money.",
+          "next": "e1"
+        },
+        {
+          "text": "There are five of them, Keisha, and you've got your sister.",
+          "next": "e2"
+        },
+        {
+          "text": "Give me until Saturday. I'll find the other family a place.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "vic",
+      "text": "Then I have to call them back. The mother was crying, she was so happy.",
+      "end": "He goes and sits on the stairs with his phone. He's still sitting there when Keisha's done with the windows.",
+      "records": [
+        "You told Vic Samaras that the apartment should go to Keisha Rollins",
+        {
+          "when": "chose:t0",
+          "text": "You told Keisha Rollins the truth about the pipe"
+        },
+        {
+          "when": "chose:l1",
+          "text": "Keisha Rollins caught you lying to her about the pipe"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "keisha",
+      "text": "My sister. Okay. Then I want my deposit back, and I want it right now.",
+      "end": "She holds out her hand for it. Vic's still got the brush in his.",
+      "records": [
+        "You told Keisha Rollins that the family in the church basement should have the apartment",
+        {
+          "when": "chose:t0",
+          "text": "You told Keisha Rollins the truth about the pipe"
+        },
+        {
+          "when": "chose:l1",
+          "text": "Keisha Rollins caught you lying to her about the pipe"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "keisha",
+      "text": "And what if you don't?",
+      "end": "Vic goes back to the ceiling. She measures the windows anyway.",
+      "records": [
+        "You promised Vic Samaras and Keisha Rollins you'd find the family in the church basement a place by Saturday",
+        {
+          "when": "chose:t0",
+          "text": "You told Keisha Rollins the truth about the pipe"
+        },
+        {
+          "when": "chose:l1",
+          "text": "Keisha Rollins caught you lying to her about the pipe"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "keisha",
+      "text": "I've got thirty-four. Is that what you've got?",
+      "end": "Vic's up on the ladder with his back to you, painting a place he's already done.",
+      "records": [
+        "You let Vic Samaras tell Keisha Rollins that a pipe broke, and you knew it didn't"
+      ]
+    }
+  ]
+}

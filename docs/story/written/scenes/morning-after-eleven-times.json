@@ -1,0 +1,266 @@
+{
+  "id": "morning-after-eleven-times",
+  "title": "Eleven times",
+  "stage": "morning-after",
+  "tone": "serious",
+  "pattern": "A35 and B40, the morning after a loss, with the one who worked the hardest",
+  "place": "The back of a rented van, the morning after the election",
+  "people": [
+    {
+      "id": "tish",
+      "role": "a volunteer who drove people to the polls for you all day",
+      "example": "Tish Calloway",
+      "age": 46,
+      "knows_you": "She was the first one to sign up",
+      "wants": "For you not to thank her in front of anybody",
+      "knows": "She drove past the polling place eleven times and never went in to vote",
+      "has_wrong": "Thinks everybody will know by looking at her"
+    },
+    {
+      "id": "avila",
+      "offstage": true,
+      "role": "a man she drove to the polls",
+      "example": "Mr. Avila",
+      "age": 83,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You lost the election yesterday, by more than one vote",
+    "You had a campaign with volunteers",
+    "One of the volunteers has a record that says they didn't vote"
+  ],
+  "fills": [
+    "How many people she drove is her own count",
+    "A loss by a single vote needs its own scene",
+    "She and her follow the volunteer's own record"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A35, The loss that makes friends, and B40, the next morning.",
+    "Santa Barbara Corpus of Spoken American English, SBC034, two tired people at the end of a long shift, cleaning up. Shape taken: the work goes on while one of them gets around to saying it."
+  ],
+  "start": "f1",
+  "nodes": [
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "You lost yesterday. Tish Calloway drove people to the polls for you all day, in a rented van, and it has to go back this morning. You're helping her clean it out. She's still got a sticker on her coat that says I VOTED.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "tish",
+      "text": "This is Mr. Avila's cane. How does a man go in to vote with a cane, and come out and get in my van without it?",
+      "replies": [
+        {
+          "text": "How many people did you drive?",
+          "next": "f3"
+        },
+        {
+          "text": "You sit down. Let me do that.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "tish",
+      "text": "Thirty-four. I wrote them all down.",
+      "next": "f5"
+    },
+    {
+      "id": "f4",
+      "who": "tish",
+      "text": "No, I want to do it. I had thirty-four people in here. It smells like cough drops.",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "narrator",
+      "text": "There's a lunch today for everybody who worked for you, and for all the people she drove. You've got to say something, and you were going to start with her.",
+      "replies": [
+        {
+          "text": "I'm going to tell them that at the lunch. Thirty-four people.",
+          "next": "t1"
+        },
+        {
+          "text": "You're coming to the lunch, aren't you?",
+          "next": "t2"
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "tish",
+      "text": "No. Don't. Please don't do that.",
+      "next": "t3"
+    },
+    {
+      "id": "t2",
+      "who": "tish",
+      "text": "I don't think I'd better.",
+      "next": "t3"
+    },
+    {
+      "id": "t3",
+      "who": "tish",
+      "text": "I didn't vote.",
+      "replies": [
+        {
+          "text": "What do you mean, you didn't vote?",
+          "next": "t5"
+        },
+        {
+          "text": "You've got the sticker on.",
+          "next": "t4"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "who": "tish",
+      "text": "It's Mr. Avila's. He stuck it on me. Then everybody saw it, and I just left it there.",
+      "next": "t5"
+    },
+    {
+      "id": "t5",
+      "who": "tish",
+      "text": "I kept thinking I'd go in with the next one. But there was always somebody in the back who had to get home. And the last lady wanted me to carry in her groceries, and I looked up at the clock on her stove, and it was over. I went past that place eleven times.",
+      "replies": [
+        {
+          "text": "It was one vote, Tish. It wouldn't have changed anything.",
+          "next": "u1"
+        },
+        {
+          "text": "Eleven times?",
+          "next": "v1"
+        },
+        {
+          "text": "Who else knows?",
+          "next": "w1"
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "who": "tish",
+      "text": "I know it wouldn't. I was up all night knowing that. Just don't stand up there and thank me in front of all those people.",
+      "replies": [
+        {
+          "text": "Okay. I won't say anything.",
+          "next": "e1"
+        },
+        {
+          "text": "You got thirty-four people there. I'm going to say it anyway.",
+          "next": "e2"
+        },
+        {
+          "text": "Then you stand up, and you tell them.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "who": "tish",
+      "text": "I know how many times it was! I'm the one who told you!",
+      "replies": [
+        {
+          "text": "I'm sorry. I didn't sleep, either.",
+          "next": "v2"
+        },
+        {
+          "text": "Everybody who worked for me, I thought that was one vote I could count on.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "who": "tish",
+      "text": "No, go ahead. I'd be mad at me, too. Just don't stand up there and thank me in front of all those people.",
+      "replies": [
+        {
+          "text": "Okay. I won't say anything.",
+          "next": "e1"
+        },
+        {
+          "text": "You got thirty-four people there. I'm going to say it anyway.",
+          "next": "e2"
+        },
+        {
+          "text": "Then you stand up, and you tell them.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "who": "tish",
+      "text": "Nobody. But they keep a list of who voted. Anybody can go down there and look.",
+      "replies": [
+        {
+          "text": "Nobody's going to look. Leave the sticker on.",
+          "next": "e5"
+        },
+        {
+          "text": "Then you'd better tell them first.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "tish",
+      "text": "Thank you. I'm still not going, though.",
+      "end": "You start with somebody else. Three people come up to you at the lunch and ask you where Tish is.",
+      "records": [
+        "Tish Calloway told you she didn't vote",
+        "You promised Tish Calloway you wouldn't thank her in front of everybody"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "tish",
+      "text": "I can't stop you.",
+      "end": "At the lunch, they all stand up and clap for her. She looks at her plate the whole time.",
+      "records": [
+        "Tish Calloway told you she didn't vote",
+        "You thanked Tish Calloway in front of everybody, and she'd asked you not to"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "tish",
+      "text": "In front of all of them?",
+      "end": "She does it before the food comes, all in one breath. Nobody knows what to say. Then Mr. Avila asks her if she's got his cane.",
+      "records": [
+        "Tish Calloway told you she didn't vote",
+        "Tish Calloway told everybody who worked for you that she didn't vote"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "tish",
+      "text": "Here. You can take it back yourself.",
+      "end": "She gives you the keys, and she walks home. You take the van back with the cane still in it.",
+      "records": [
+        "Tish Calloway told you she didn't vote",
+        "You told Tish Calloway you'd been counting on her vote, and she walked home"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "tish",
+      "text": "Yeah. Okay.",
+      "end": "She's still got it on at the lunch. Somebody asks her if there was a line.",
+      "records": [
+        "Tish Calloway told you she didn't vote",
+        "You told Tish Calloway to let people think she did"
+      ]
+    }
+  ]
+}

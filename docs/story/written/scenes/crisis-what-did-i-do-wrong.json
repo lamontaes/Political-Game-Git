@@ -1,0 +1,248 @@
+{
+  "id": "crisis-what-did-i-do-wrong",
+  "title": "What did I do wrong?",
+  "stage": "crisis",
+  "tone": "serious",
+  "pattern": "C17 The disaster bigger than your government, when all you have is one seat on the council",
+  "place": "A laundromat, with everything you own in four machines",
+  "people": [
+    {
+      "id": "ike",
+      "role": "a man waiting on his dryer",
+      "example": "Ike Lundy",
+      "age": 67,
+      "knows_you": "He's never voted for you, and he says so",
+      "wants": "For somebody to look at his letter",
+      "knows": "He got one, too",
+      "has_wrong": "Thinks if you were any good you'd be somewhere else",
+      "label": "The man by the dryers"
+    },
+    {
+      "id": "bern",
+      "role": "a woman who was turned down for aid",
+      "example": "Bernadette Cole",
+      "age": 58,
+      "knows_you": "By your picture",
+      "wants": "To know what she did wrong",
+      "knows": "She read the first page and sat down on the floor",
+      "has_wrong": "Thinks it was a no",
+      "label": "The woman with the letter"
+    }
+  ],
+  "needs": [
+    "You're on the town council, and you're not the mayor",
+    "A flood damaged homes in your town, and yours was one of them",
+    "A household in town was turned down for aid"
+  ],
+  "fills": [
+    "[the storm] takes the disaster's own name",
+    "Nobody says what aid you got",
+    "What the second page asks for is whatever paper her file is really missing"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, C17, The disaster bigger than your government.",
+    "Santa Barbara Corpus of Spoken American English, SBC011, for how somebody hands a stranger a hard thing in the middle of something else."
+  ],
+  "start": "w1",
+  "nodes": [
+    {
+      "id": "w1",
+      "who": "narrator",
+      "text": "Your house got hit by [the storm], too. You're at the laundromat, with everything you own in four machines. You're on the town council, and everybody in here knows it.",
+      "next": "w2"
+    },
+    {
+      "id": "w2",
+      "who": "ike",
+      "text": "Shouldn't you be doing something?",
+      "replies": [
+        {
+          "text": "I'm washing my sheets.",
+          "next": "w3"
+        },
+        {
+          "text": "Like what?",
+          "next": "w4"
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "who": "ike",
+      "text": "I can see that.",
+      "next": "w5"
+    },
+    {
+      "id": "w4",
+      "who": "ike",
+      "text": "How should I know? I didn't run for it.",
+      "next": "w5"
+    },
+    {
+      "id": "w5",
+      "who": "narrator",
+      "text": "A woman puts down her basket and gets a letter out from under the towels. It's been folded up very small.",
+      "next": "w6"
+    },
+    {
+      "id": "w6",
+      "who": "bern",
+      "text": "I'm Bernadette Cole. I had water up to my doorknobs, and I got this from the government. It says I'm not eligible. What did I do wrong?",
+      "replies": [
+        {
+          "text": "That comes from Washington. It isn't the town.",
+          "next": "x1"
+        },
+        {
+          "text": "Let me see it.",
+          "next": "y1"
+        },
+        {
+          "text": "That isn't right. I'll get it fixed.",
+          "next": "z1"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "bern",
+      "text": "I know it isn't the town. I called the number. I was on there for two hours, and then it hung up on me. You're the only one I could find.",
+      "replies": [
+        {
+          "text": "I'm sorry. I don't have any say in it.",
+          "next": "e1"
+        },
+        {
+          "text": "Let me see it.",
+          "next": "y1"
+        }
+      ]
+    },
+    {
+      "id": "z1",
+      "who": "ike",
+      "text": "How?",
+      "replies": [
+        {
+          "text": "I know people up there.",
+          "next": "e2",
+          "lie": "You don't know anybody there.",
+          "records": [
+            "You told Bernadette Cole you knew people who could fix it, and you don't"
+          ]
+        },
+        {
+          "text": "I don't know yet. Let me see the letter.",
+          "next": "y1"
+        }
+      ]
+    },
+    {
+      "id": "y1",
+      "who": "narrator",
+      "text": "It's two pages. The first one says NOT ELIGIBLE, in capital letters. The second one says they need a copy of the letter from her insurance company, and then they'll look at it again.",
+      "replies": [
+        {
+          "text": "Did you read the second page?",
+          "next": "y2"
+        },
+        {
+          "text": "They only want one more piece of paper from you.",
+          "next": "y3"
+        }
+      ]
+    },
+    {
+      "id": "y2",
+      "who": "bern",
+      "text": "No. I read the first one, and I sat down on the floor.",
+      "next": "y4"
+    },
+    {
+      "id": "y3",
+      "who": "bern",
+      "text": "That's all? I've been sick over this for a week, and that's all it is?",
+      "next": "y4"
+    },
+    {
+      "id": "y4",
+      "who": "narrator",
+      "text": "Nobody's talking anymore. A woman by the soap machine is getting an envelope out of her purse. So is somebody else. The man who told you that you ought to be doing something has one in his shirt pocket.",
+      "next": "y5"
+    },
+    {
+      "id": "y5",
+      "who": "ike",
+      "text": "Would you look at mine? I'm Ike Lundy.",
+      "next": "y6"
+    },
+    {
+      "id": "y6",
+      "who": "narrator",
+      "text": "There are seven or eight of them, and they're all coming over. Two of your machines have started to buzz.",
+      "replies": [
+        {
+          "text": "One at a time. Who's got a pen?",
+          "next": "e3"
+        },
+        {
+          "text": "I can do his, and then I have to go. That's my whole house in there.",
+          "next": "e4"
+        },
+        {
+          "text": "Everybody look at your second page.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "bern",
+      "text": "No. All right. I didn't think so.",
+      "end": "She puts it back under the towels. Your sheets take another forty minutes, and nobody says a word to you.",
+      "records": [
+        "You told Bernadette Cole that you didn't have any say in it, and you didn't look at her letter"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "bern",
+      "text": "Oh, thank God. Then I can quit thinking about it.",
+      "end": "She drops the letter in the trash on her way out. It lands face up. There's a second page, and it says she's got nine days to answer.",
+      "records": [
+        "Bernadette Cole threw out her letter because you said you'd fix it",
+        "You know Bernadette Cole has nine days to answer"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "ike",
+      "text": "I've got one.",
+      "end": "You're there until they close. Somebody needed the machines, so your sheets are in a pile on the floor, wet.",
+      "records": [
+        "You read everybody's letters at the laundromat until it closed",
+        "Bernadette Cole knows what they still need from her"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "ike",
+      "text": "What does it say?",
+      "end": "His only has the one page.",
+      "records": [
+        "You read Ike Lundy's letter, and it was a no",
+        "Bernadette Cole knows what they still need from her"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "ike",
+      "text": "I don't have my glasses.",
+      "end": "He folds it up and puts it back in his pocket. The rest of them are standing there, turning over the page.",
+      "records": [
+        "You told everybody at the laundromat to look at the second page",
+        "Ike Lundy didn't let you see what his letter said"
+      ]
+    }
+  ]
+}

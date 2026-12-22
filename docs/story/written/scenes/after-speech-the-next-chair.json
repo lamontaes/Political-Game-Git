@@ -1,0 +1,428 @@
+{
+  "id": "after-speech-the-next-chair",
+  "title": "The next chair",
+  "stage": "first-talk",
+  "tone": "serious",
+  "pattern": "A47 The first word on the address",
+  "place": "A blood drive, in a bus outside the supermarket, the day after the speech",
+  "people": [
+    {
+      "id": "toby",
+      "role": "a roofer giving blood in the next chair, a stranger; he sold his cousin a truck last summer",
+      "example": "Toby Reinhart",
+      "age": 26,
+      "knows_you": "Not at all",
+      "wants": "To find out if his cousin is alive without scaring anybody",
+      "knows": "The truck's transmission slipped, and he said it was a good truck",
+      "has_wrong": "Thinks if he waits long enough, his cousin will get over it",
+      "label": "The man in the next chair"
+    },
+    {
+      "id": "shane",
+      "role": "his cousin, who lives where it hit, on the phone",
+      "example": "Shane Reinhart",
+      "age": 28,
+      "knows_you": "",
+      "wants": "For Toby to know what that truck cost him",
+      "knows": "He had to walk out, because the truck was dead in the driveway",
+      "has_wrong": "",
+      "label": "The man on the phone"
+    },
+    {
+      "id": "nurse",
+      "role": "the nurse on the bus",
+      "example": "",
+      "age": 45,
+      "knows_you": "",
+      "wants": "For everybody to hold still",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "carol",
+      "offstage": true,
+      "role": "Toby's aunt, and Shane's mother",
+      "example": "Carol Reinhart",
+      "age": 57,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "A deadly disaster somewhere else in the country in the last two weeks",
+    "The speech was about it"
+  ],
+  "suits": {
+    "speech": ["mourning"]
+  },
+  "fills": [
+    "[the storm] takes the disaster's own name",
+    "Walking out fits a flood, a fire or a storm",
+    "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
+  ],
+  "sources": [
+    "Jeff Amy, Erik Verduzco and John Seewer, Associated Press, October 2, 2024, on western North Carolina with the phones out (pbs.org/newshour, \"North Carolina residents support each other in old-fashioned ways after Helene cuts power, phones\"). Shape taken: you find out about somebody through a third person who happens to be able to reach them.",
+    "Santa Barbara Corpus of Spoken American English, SBC028, a couple on the phone. Shape taken: how little gets said on a call that somebody waited all day to make."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're giving blood, in a bus parked outside the supermarket. The nurse has gone up front to get some juice. You've got a needle in one arm, and so does the man in the next chair. He's got his phone in his other hand, and he keeps looking at it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "toby",
+      "text": "Did you see the President last night?",
+      "replies": [
+        {
+          "text": "I saw it.",
+          "next": "a4"
+        },
+        {
+          "text": "I missed it. What did he say?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "toby",
+      "text": "It was mostly for the people who died. He hardly said a word about himself.",
+      "next": "a4",
+      "heard": "gist"
+    },
+    {
+      "id": "a4",
+      "who": "toby",
+      "text": "My cousin lives there, right where it hit. I've been calling him ever since the speech got over, and it goes to his voice mail.",
+      "replies": [
+        {
+          "text": "Maybe the phones are still out.",
+          "next": "a5"
+        },
+        {
+          "text": "When did you talk to him last?",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "toby",
+      "text": "I thought of that. I called the pizza place on his corner, and they picked right up. They wanted to know if it was for pickup.",
+      "next": "a7"
+    },
+    {
+      "id": "a6",
+      "who": "toby",
+      "text": "Last summer. We had a fight.",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "toby",
+      "text": "The thing is, it did that before [the storm], too. He quit picking up when it's me. So I can't tell if he's still mad at me or if he's dead. It sounds the same.",
+      "replies": [
+        {
+          "text": "What's he so mad about?",
+          "next": "a8"
+        },
+        {
+          "text": "There must be somebody else you can call.",
+          "next": "a9"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "who": "toby",
+      "text": "I sold him my truck, and the transmission went in two weeks.",
+      "next": "a10"
+    },
+    {
+      "id": "a9",
+      "who": "toby",
+      "text": "There's my aunt. That's his mom. But what if she hasn't heard from him, either, and she figures it's just the phones? Then I'm the one who scared her.",
+      "next": "a10"
+    },
+    {
+      "id": "a10",
+      "who": "toby",
+      "text": "He'd pick up if it was a number he didn't know. Could I use your phone?",
+      "replies": [
+        {
+          "text": "(Give him your phone.)",
+          "next": "c1"
+        },
+        {
+          "text": "I'll call him for you. What do you want me to say?",
+          "next": "d1"
+        },
+        {
+          "text": "I'd rather not. I don't know you.",
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "He has to do it with his thumb. It rings twice, and then you can hear a man's voice.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "shane",
+      "text": "Hello?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "toby",
+      "text": "Shane? It's Toby. Are you okay?",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "There's nothing for a second, and then the call's over. Toby looks at your phone.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "toby",
+      "text": "He hung up on me. Did you hear that? He hung up on me! That's him! He's fine!",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "nurse",
+      "text": "Sir, you've got to keep that arm still.",
+      "replies": [
+        {
+          "text": "Are you going to try him again?",
+          "next": "e1"
+        },
+        {
+          "text": "Send him a text. Say you're sorry about whatever it was.",
+          "next": "e2",
+          "swaps": [
+            {
+              "when": "chose:a8",
+              "text": "Send him a text. Say you're sorry about the truck."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "toby",
+      "text": "Say it's for Toby. No, don't say that first, he'll hang up. Ask him if he's okay, and then say it's for Toby. His name's Shane.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "He reads you the number. It rings twice, and a man says hello.",
+      "replies": [
+        {
+          "text": "Is this Shane? Are you okay? I'm calling for your cousin Toby.",
+          "next": "d3"
+        },
+        {
+          "text": "Are you okay? Somebody here is worried about you.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "shane",
+      "text": "Oh. Toby.",
+      "next": "d5"
+    },
+    {
+      "id": "d4",
+      "who": "shane",
+      "text": "Did Toby put you up to this?",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "shane",
+      "text": "Tell him I'm okay. And tell him I walked out of there, because I had a truck in my driveway that wouldn't go.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "He hangs up. Toby's leaning over as far as the needle will let him.",
+      "next": "d7"
+    },
+    {
+      "id": "d7",
+      "who": "toby",
+      "text": "That was him, wasn't it? What did he say?",
+      "replies": [
+        {
+          "text": "He's okay. He had to walk out, because the truck wouldn't go.",
+          "next": "f1"
+        },
+        {
+          "text": "He's okay. He said to tell you that.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "toby",
+      "text": "That's it? He was talking longer than that.",
+      "replies": [
+        {
+          "text": "That was all.",
+          "next": "e4",
+          "lie": "He said he had to walk out, because the truck wouldn't go.",
+          "records": [
+            "You told Toby Reinhart that was all his cousin said, and it wasn't"
+          ]
+        },
+        {
+          "text": "He said he had to walk out. The truck wouldn't go.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "toby",
+      "text": "He walked? I sold him that truck. The transmission went in two weeks, and that's what he's so mad about.",
+      "next": "f3",
+      "swaps": [
+        {
+          "when": "chose:a8",
+          "text": "He walked? Because of that truck?"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "toby",
+      "text": "I knew it slipped. He asked me if it was a good truck, and I said it was a good truck.",
+      "replies": [
+        {
+          "text": "Then pay him for it.",
+          "next": "e3"
+        },
+        {
+          "text": "Go there and tell him that.",
+          "next": "e5"
+        },
+        {
+          "text": "Everybody says that when they're selling a truck.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "toby",
+      "text": "No, I get it. Some guy on a bus.",
+      "replies": [
+        {
+          "text": "Call his mother. If she hasn't heard from him, she's scared already.",
+          "next": "e7"
+        },
+        {
+          "text": "He'll call you when he's ready.",
+          "next": "e8"
+        },
+        {
+          "text": "Okay. Here. Go ahead and use it.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "toby",
+      "text": "No, he'll only hang up on me again. That's okay. He can do it all he wants.",
+      "end": "He gives you your phone back. He's still grinning when the nurse comes to do his bandage.",
+      "records": [
+        "You let a man at a blood drive use your phone to call his cousin",
+        "Toby Reinhart's cousin hung up on him"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He types something, and takes it out, and types it again. What he sends is, \"I knew the transmission was bad when I sold it to you. I'll pay to get it fixed. Toby.\"",
+      "end": "Nobody's written back by the time the needle comes out. He gives you his number, in case.",
+      "records": [
+        "You let a man at a blood drive use your phone to call his cousin",
+        "Toby Reinhart told his cousin he knew the truck was bad",
+        "You have Toby Reinhart's number, in case his cousin writes back"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "toby",
+      "text": "I've got about half of it. Let me see that phone. I'll tell him I've got half.",
+      "end": "It rings and rings. Shane knows your number now, too.",
+      "records": [
+        "You told Toby Reinhart that his cousin had to walk out because of the truck",
+        "Toby Reinhart wants to pay his cousin back for the truck"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "toby",
+      "text": "Okay. Well, he's okay. That's all I wanted to know. I'll give him till summer, and then I'll try him again.",
+      "end": "He thanks you twice on his way off the bus.",
+      "records": ["You found out for Toby Reinhart that his cousin is okay"]
+    },
+    {
+      "id": "e5",
+      "who": "toby",
+      "text": "He'll shut the door in my face.",
+      "end": "He thinks about it until the nurse comes. Then he asks her how long he has to wait before he can drive.",
+      "records": [
+        "You told Toby Reinhart that his cousin had to walk out because of the truck",
+        "You told Toby Reinhart to go and see his cousin"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "toby",
+      "text": "Yeah. I guess they do.",
+      "end": "He looks like he'd been waiting for somebody to say that. He drinks his juice and goes back to work.",
+      "records": [
+        "You told Toby Reinhart that his cousin had to walk out because of the truck",
+        "You told Toby Reinhart that everybody does what he did"
+      ]
+    },
+    {
+      "id": "e7",
+      "who": "toby",
+      "text": "Aunt Carol? It's Toby. No. No, nothing's wrong. I just wanted to know if you've heard from Shane.",
+      "end": "He listens for a long time. The nurse lets you go, and you're off the bus before he hangs up.",
+      "records": [
+        "You wouldn't lend your phone to a man at a blood drive",
+        "You told a man at a blood drive to call his aunt"
+      ]
+    },
+    {
+      "id": "e8",
+      "who": "toby",
+      "text": "That's what I've been telling myself.",
+      "end": "They let you go first. When you walk past him, he's calling again.",
+      "records": ["You wouldn't lend your phone to a man at a blood drive"]
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "id": "silent-office-three-suitcases",
+  "title": "In case it isn't the kind with food",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Silent moment 2: somebody comes to your office for help",
+  "place": "The waiting room at your office back home",
+  "people": [
+    {
+      "id": "lindsay",
+      "role": "your aide",
+      "example": "Lindsay Tran",
+      "age": 25,
+      "knows_you": "Works for you",
+      "wants": "To know what they're talking about",
+      "knows": "There isn't any program that she's ever heard of",
+      "has_wrong": "Thinks it might be something you started and didn't tell her",
+      "label": "Your aide"
+    },
+    {
+      "id": "dolores",
+      "role": "a housekeeper the hotel let go, who lives across the hall from the Salcedos",
+      "example": "Dolores Quintero",
+      "age": 51,
+      "knows_you": "From what Yesenia says",
+      "wants": "To go and say it to somebody's face, like Ruben did",
+      "knows": "Everything that goes on in her building",
+      "has_wrong": "Thinks you fly people out",
+      "label": "A woman with a suitcase"
+    },
+    {
+      "id": "marvin",
+      "role": "a man who set up rooms at the hotel with Ruben",
+      "example": "Marvin Teel",
+      "age": 45,
+      "knows_you": "You're the one with the bad chairs",
+      "wants": "To do it right",
+      "knows": "Ruben told him the seats were small",
+      "has_wrong": "Thinks you fly people out",
+      "label": "A man with a cooler"
+    },
+    {
+      "id": "tony",
+      "role": "a dishwasher the hotel let go",
+      "example": "Tony Bassett",
+      "age": 24,
+      "knows_you": "Not at all",
+      "wants": "To ride on a plane",
+      "knows": "How many forks it takes to have a dinner",
+      "has_wrong": "Thinks you fly people out",
+      "label": "A young man with a trash bag"
+    },
+    {
+      "id": "ruben",
+      "offstage": true,
+      "role": "the man who went to Washington",
+      "example": "Ruben Salcedo",
+      "age": 33,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "yesenia",
+      "offstage": true,
+      "role": "Ruben's wife",
+      "example": "Yesenia Salcedo",
+      "age": 31,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "You have an aide",
+    "Three people from the hotel are waiting to hear from you about the program",
+    "Not: Yesenia Salcedo knows what the ticket was bought with"
+  ],
+  "fills": [
+    "They're any three people the same hotel let go; their names, their ages and what they did there come from their own records",
+    "That one of them lives in the same building as the Salcedos comes from where they live; if none does, the line about the trash goes, and she sees Yesenia at church",
+    "'He,' 'she' and 'him' for the three of them, for your aide and for Ruben and his wife come from their records",
+    "Ruben gave them his cards; card four only comes up if you told him to write it"
+  ],
+  "sources": [
+    "Flatwater Free Press, 'Lexington in limbo,' read through a summary. Shape taken: people from one closed workplace getting through it together, on what they've heard from each other.",
+    "Santa Barbara Corpus of Spoken American English, SBC033 (University of California, Santa Barbara), read through a summary. Shape taken: several people talking over one question, and each one answering a different one."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "lindsay",
+      "text": "There are three people out there with suitcases.",
+      "replies": [
+        {
+          "text": "Are they coming, or going?",
+          "next": "a2"
+        },
+        {
+          "text": "What do they want?",
+          "next": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "lindsay",
+      "text": "They want to know if we do window seats. They think we're flying them to Washington. Is that a thing? Did we do that and nobody told me?",
+      "replies": [
+        {
+          "text": "Let me talk to them.",
+          "next": "a3"
+        },
+        {
+          "text": "Who told them that?",
+          "next": "a2b"
+        }
+      ]
+    },
+    {
+      "id": "a2b",
+      "who": "lindsay",
+      "text": "Somebody named Yesenia? They all say it like I'd know her.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "Lindsay holds the door for you. They all stand up at once. There's a woman with a hard blue suitcase, and it's got a belt around it. There's a man with a cooler. There's a young man holding a trash bag, and it's tied very neatly.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "dolores",
+      "text": "We didn't know if it was today. You told Yesenia you'd look it up, and nobody called us, so we got a ride. I'm Dolores Quintero, I did the fourth floor. That's Marvin Teel, he did chairs with Ruben. That's Tony. He washed.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "marvin",
+      "text": "I made sandwiches, in case it isn't the kind with food.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "tony",
+      "text": "It's all clean. In the bag. It isn't trash.",
+      "replies": [
+        {
+          "text": "Sit down a minute, all of you.",
+          "next": "b1"
+        },
+        {
+          "text": "There isn't any program.",
+          "next": "c1",
+          "records": [
+            "You told three people from the hotel there wasn't any program"
+          ]
+        },
+        {
+          "text": "It's full right now.",
+          "next": "b2",
+          "lie": "There isn't any program.",
+          "records": [
+            "You told three people from the hotel that the program was full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "marvin",
+      "text": "Ruben said not to sit on the left.",
+      "next": "b1a"
+    },
+    {
+      "id": "b1a",
+      "who": "lindsay",
+      "text": "That's in Washington. These are all right.",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "tony",
+      "text": "Is it a window, or do you pick?",
+      "replies": [
+        {
+          "text": "Tony, there isn't any program.",
+          "next": "c1",
+          "records": [
+            "You told three people from the hotel there wasn't any program"
+          ]
+        },
+        {
+          "text": "It's full right now. I'm sorry.",
+          "next": "b2",
+          "lie": "There isn't any program.",
+          "records": [
+            "You told three people from the hotel that the program was full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "marvin",
+      "text": "Well, when's it open up?",
+      "replies": [
+        {
+          "text": "I don't know yet.",
+          "next": "b3"
+        },
+        {
+          "text": "Next month, I think.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "dolores",
+      "text": "That's all right. Put us on the list. Q, U, I, N, T, E, R, O.",
+      "next": "b5"
+    },
+    {
+      "id": "b4",
+      "who": "tony",
+      "text": "I can do next month. I told my landlord I might be out by the first anyhow.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "Lindsay's looking at you with her pen up. She'll write it down if you let her.",
+      "replies": [
+        {
+          "text": "(Let her write it down.)",
+          "next": "x1"
+        },
+        {
+          "text": "Don't tell him that, Tony. There isn't any list. There isn't any program.",
+          "next": "c1",
+          "when": "chose:b4",
+          "records": [
+            "You told three people from the hotel there wasn't any program"
+          ]
+        },
+        {
+          "text": "Wait. There isn't any list. There isn't a program.",
+          "next": "c1",
+          "records": [
+            "You told three people from the hotel there wasn't any program"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "lindsay",
+      "text": "Is it \"Marvin\" with an I, or a Y?",
+      "end": "They leave the sandwiches for her. By the time the door shuts, you've got a list for a program there isn't, and there are three names on it.",
+      "records": [
+        "There's a list at your office for a program that doesn't exist"
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Nobody says anything. Tony's looking at Marvin, and Marvin's looking at the cooler.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "dolores",
+      "text": "Then how'd Ruben get there?",
+      "replies": [
+        {
+          "text": "You'd have to ask Ruben.",
+          "next": "d1"
+        },
+        {
+          "text": "He paid for it himself.",
+          "next": "d2",
+          "records": [
+            "You told three people from the hotel that Ruben Salcedo paid his own way"
+          ]
+        },
+        {
+          "text": "Somebody helped him out.",
+          "next": "d3",
+          "lie": "Nobody did.",
+          "records": [
+            "You told three people from the hotel that somebody paid Ruben Salcedo's way"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "marvin",
+      "text": "I did ask him. He said the seats were small.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "dolores",
+      "text": "He told Yesenia it was free.",
+      "replies": [
+        {
+          "text": "Then ask him. It isn't mine to tell.",
+          "next": "d2b"
+        },
+        {
+          "text": "I can get you there. I'll buy the tickets.",
+          "next": "h1"
+        },
+        {
+          "text": "You're here, and I'm here. Say it to me now.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "tony",
+      "text": "Would they help somebody else?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "d3b"
+        },
+        {
+          "text": "I'd have to ask them.",
+          "next": "d3c",
+          "records": [
+            "Three people from the hotel think somebody might pay their way"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3b",
+      "who": "tony",
+      "text": "Okay. I only thought I'd ask.",
+      "next": "d4"
+    },
+    {
+      "id": "d3c",
+      "who": "dolores",
+      "text": "Who is it? I'll write them a thank-you.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "tony",
+      "text": "With what?",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "narrator",
+      "text": "Dolores sits down on her suitcase.",
+      "next": "d2c"
+    },
+    {
+      "id": "d2c",
+      "who": "dolores",
+      "text": "Oh, Ruben. Does she know?",
+      "replies": [
+        {
+          "text": "No. She doesn't.",
+          "next": "d2d"
+        },
+        {
+          "text": "I can't tell you that.",
+          "next": "d2d"
+        },
+        {
+          "text": "You're here now. Say to me what you were going to say there.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d2d",
+      "who": "dolores",
+      "text": "I see her every single morning. I take her trash down. What am I supposed to say to her?",
+      "replies": [
+        {
+          "text": "Don't say anything.",
+          "next": "x2"
+        },
+        {
+          "text": "That's between the two of them.",
+          "next": "x2"
+        },
+        {
+          "text": "That she should ask him.",
+          "next": "x3"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "who": "dolores",
+      "text": "I'm not going to say anything to her. I'm going to look at him, though.",
+      "end": "They take the suitcases back down the stairs. Marvin leaves the sandwiches. There's one in there with a D on it, and one with a T.",
+      "records": ["Dolores Quintero knows how Ruben Salcedo got to Washington"]
+    },
+    {
+      "id": "x3",
+      "who": "dolores",
+      "text": "She's asked him. That's how come we're all sitting here.",
+      "end": "They take the suitcases back down the stairs. \"I never got to do my card,\" Tony says, and Marvin tells him it was a good card.",
+      "records": ["Dolores Quintero knows how Ruben Salcedo got to Washington"]
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "They start picking things up. The suitcase, the cooler, the bag.",
+      "replies": [
+        {
+          "text": "Wait. You came all this way. Say it to me now.",
+          "next": "f1"
+        },
+        {
+          "text": "I'll buy the tickets. All three.",
+          "next": "h1"
+        },
+        {
+          "text": "(Get the door for them.)",
+          "next": "x4"
+        }
+      ]
+    },
+    {
+      "id": "x4",
+      "who": "marvin",
+      "text": "You sure you don't want these? They're ham.",
+      "end": "You've got three sandwiches, and all three of them went home.",
+      "records": ["You sent three people from the hotel home"]
+    },
+    {
+      "id": "h1",
+      "who": "lindsay",
+      "text": "You can't do that. I don't think you can do that. Let me go find out if you can do that.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "Tony's got a big smile coming, and he's trying to keep it down.",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "tony",
+      "text": "So there is a program. It's you.",
+      "end": "Lindsay comes back and shakes her head at you, and she's got a page with a lot of yellow on it. But they've already told the lady downstairs.",
+      "records": [
+        "You told three people from the hotel you'd buy their plane tickets"
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "dolores",
+      "text": "Now? Here?",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "marvin",
+      "text": "We've got Ruben's cards. We each took one.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "They line up. They put down everything they're carrying to do it. Dolores goes first, and she holds the card way out in front of her.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "dolores",
+      "text": "\"Hello. My name is Ruben Salcedo.\" No. That's his. I'm supposed to put mine.",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "marvin",
+      "text": "Mine's, \"I urge you.\" That's all it says. It doesn't say to do what.",
+      "replies": [
+        {
+          "text": "To do what, Marvin?",
+          "next": "f6"
+        },
+        {
+          "text": "What'd you get, Tony?",
+          "next": "f7"
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "who": "marvin",
+      "text": "Hire me, I guess. I mean, not you. Somebody.",
+      "next": "f7"
+    },
+    {
+      "id": "f7",
+      "who": "tony",
+      "text": "I've got the last one. \"Thank you for your time.\"",
+      "swaps": [
+        {
+          "when": "You told Ruben Salcedo to ask, \"Look into it how?\"",
+          "text": "I've got number four. It isn't typed. It says, \"Look into it how?\""
+        }
+      ],
+      "replies": [
+        {
+          "text": "I'll start calling around about work for you.",
+          "next": "g1"
+        },
+        {
+          "text": "I can't promise you anything.",
+          "next": "g2"
+        },
+        {
+          "text": "What would you say if you didn't have a card?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "dolores",
+      "text": "Who would you call?",
+      "swaps": [
+        {
+          "when": "You told Ruben Salcedo to ask, \"Look into it how?\"",
+          "text": "Look into it how? See, Tony? That's a good one."
+        }
+      ],
+      "end": "You give her your own number, the real one. Then nobody knows what comes next, so Marvin gets out the sandwiches.",
+      "records": [
+        "You told three people from the hotel you'd call around about work for them",
+        "You met with three people from the hotel"
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "marvin",
+      "text": "No. We didn't figure you could. We just wanted to do it once.",
+      "end": "He makes everybody take a sandwich. He made one for the pilot.",
+      "records": ["You met with three people from the hotel"]
+    },
+    {
+      "id": "g3",
+      "who": "tony",
+      "text": "I washed the dishes at your thing. The big dinner. I was in the back. You guys use a lot of forks.",
+      "end": "Nobody knows what to do after that. Then Dolores laughs, and she has to sit back down on her suitcase. She doesn't open it. She just sits there with you a while.",
+      "records": ["You met with three people from the hotel"]
+    }
+  ]
+}

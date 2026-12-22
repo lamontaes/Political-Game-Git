@@ -1,0 +1,370 @@
+{
+  "id": "silent-hold-the-bread-bill",
+  "title": "The bread bill",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Silent moment 6: the sponsor of a bill you're holding wants a hearing",
+  "place": "His office at the statehouse, half in boxes",
+  "people": [
+    {
+      "id": "burl",
+      "role": "a member who's lost his seat, and whose bill you're holding",
+      "example": "Burl Haskins",
+      "age": 70,
+      "knows_you": "You came in together, and he showed you where the bathroom was",
+      "wants": "Not to ask",
+      "knows": "What day it is",
+      "has_wrong": "",
+      "label": "Burl"
+    },
+    {
+      "id": "mover",
+      "role": "a young man with a hand truck",
+      "example": "",
+      "age": 22,
+      "knows_you": "Not at all",
+      "wants": "To know what goes",
+      "knows": "What's already gone",
+      "has_wrong": "",
+      "label": "The young man with the hand truck"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature, and you run a committee",
+    "Burl Haskins has a bill in your committee, to take the tax off groceries, and it hasn't had a hearing (bill-held-in-committee, you're the chair)",
+    "Burl Haskins lost his seat, and his term isn't over yet"
+  ],
+  "fills": [
+    "The bill is any one of his that you're holding; in the lines it takes the tax off groceries",
+    "That he lost, and who to, come from the election; nobody says by how much",
+    "Whether there's time left for a hearing comes from the calendar of the session",
+    "If you say you'll hear it, that's the yes the committee already knows how to take",
+    "'He' for Burl and for the mover come from their records"
+  ],
+  "sources": [
+    "Pattern B7-05, 'Held in committee' (docs/story/scene-patterns.json). Shape taken: a bill that dies when nobody will bring it up. Here it's the sponsor who won't bring it up."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "burl",
+      "text": "Do you want a stapler? I've got four. I don't know how a man gets four.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "Burl Haskins is on the floor of his office, with his back against the desk and his shoes off. There's a square on the wall where his picture was. You only came by to say you were sorry about the election. You'd thought there would be more people here doing it.",
+      "replies": [
+        {
+          "text": "I'll take a stapler.",
+          "next": "a3"
+        },
+        {
+          "text": "I'm sorry, Burl.",
+          "next": "a4"
+        },
+        {
+          "text": "Has anybody been by?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "burl",
+      "text": "Take two. Take one for home.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "burl",
+      "text": "Well. They were nice about it. The fellow called me up. He said he'd grown up with my name on the wall at the ball field.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "burl",
+      "text": "The Speaker sent a ham. She sent it to the wrong office, but it got here.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "mover",
+      "text": "Does the desk go?",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "burl",
+      "text": "The desk's theirs, son. I'm the only thing in here that goes.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "He's kidding. The young man doesn't know what to do about it, so he takes a lamp. Burl pulls at the bottom drawer. It sticks, and you get down there and pull on it with him, and it lets go all at once. There's one folder in it. It's about four inches thick, and it's got a grocery receipt stapled to the front.",
+      "replies": [
+        {
+          "text": "What's that?",
+          "next": "c1"
+        },
+        {
+          "text": "Is that the grocery bill?",
+          "next": "c2"
+        },
+        {
+          "text": "(Say nothing.)",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "burl",
+      "text": "That's nothing. That's the bread bill.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "burl",
+      "text": "I call it the bread bill. That's nothing. That can go in the box.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "He sees you see it. He puts it in a box, under a sweater, and then he folds the sweater over again.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "It's his bill, to take the tax off of groceries. It's been sitting in your committee, and you haven't put it on. He's never said a word to you about it. He isn't saying one now.",
+      "replies": [
+        {
+          "text": "You never asked me to hear it.",
+          "next": "d2"
+        },
+        {
+          "text": "Whose receipt is that?",
+          "next": "d3"
+        },
+        {
+          "text": "I'll put it on, Burl. This week.",
+          "next": "e1",
+          "records": ["You told Burl Haskins you'd hear the bread bill"]
+        },
+        {
+          "text": "Did you want help carrying these down?",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "burl",
+      "text": "You knew it was there. You've got a list. I figured if you wanted to, you would.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "burl",
+      "text": "A lady's. She came up to me at the store, and she'd put back the eggs. She handed me that, and she had her thumb on the tax. It came to about what the eggs were. I've had it on there since.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "burl",
+      "text": "I'm not asking you now, either. I want you to notice that.",
+      "replies": [
+        {
+          "text": "I noticed. Why not?",
+          "next": "d5"
+        },
+        {
+          "text": "I'll put it on.",
+          "next": "e1",
+          "records": ["You told Burl Haskins you'd hear the bread bill"]
+        },
+        {
+          "text": "I was never going to put it on, Burl. I think it costs too much.",
+          "next": "e2",
+          "records": [
+            "You told Burl Haskins why you never heard the bread bill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "burl",
+      "text": "Because I lost. People do things for you when you lost. I've got a ham.",
+      "replies": [
+        {
+          "text": "This isn't a ham. I'll hear it.",
+          "next": "e1",
+          "records": ["You told Burl Haskins you'd hear the bread bill"]
+        },
+        {
+          "text": "Then give me the folder. I'll carry it myself, after you're gone.",
+          "next": "e3",
+          "records": [
+            "You told Burl Haskins you'd carry the bread bill yourself"
+          ]
+        },
+        {
+          "text": "All right. I won't bring it up again.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "burl",
+      "text": "Would you have, if I'd won?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "e1b",
+          "lie": "You had all session, and you didn't.",
+          "records": ["You told Burl Haskins you'd have heard it anyway"]
+        },
+        {
+          "text": "No. I don't think I would have.",
+          "next": "e1c"
+        }
+      ]
+    },
+    {
+      "id": "e1b",
+      "who": "burl",
+      "text": "You had since January.",
+      "swaps": [
+        {
+          "when": "chose:d2",
+          "text": "You had a list."
+        }
+      ],
+      "next": "e1d"
+    },
+    {
+      "id": "e1d",
+      "who": "narrator",
+      "text": "He says it so gently that it takes you a second.",
+      "end": "He puts the lid on the box, and he writes KITCHEN on it. It isn't kitchen. \"You go ahead and put it on,\" he says. \"I'll watch it from the back, with the regular people.\"",
+      "records": ["Burl Haskins knows you're only doing it because he lost"]
+    },
+    {
+      "id": "e1c",
+      "who": "burl",
+      "text": "No.",
+      "next": "e1e"
+    },
+    {
+      "id": "e1e",
+      "who": "narrator",
+      "text": "He works his foot into one of his shoes. It takes some doing. You could help him, and you can see that he'd rather you didn't.",
+      "end": "\"Well, I'll take it,\" he says. \"I took the ham.\"",
+      "records": ["Burl Haskins knows you're only doing it because he lost"]
+    },
+    {
+      "id": "e2",
+      "who": "burl",
+      "text": "Is that all it was?",
+      "next": "e2b"
+    },
+    {
+      "id": "e2b",
+      "who": "burl",
+      "text": "I thought I'd done something to you. I went back over it. I thought it was the thing at the picnic.",
+      "replies": [
+        {
+          "text": "What thing at the picnic?",
+          "next": "e2c"
+        },
+        {
+          "text": "No. It was only the money.",
+          "next": "e2d"
+        }
+      ]
+    },
+    {
+      "id": "e2c",
+      "who": "burl",
+      "text": "Then I'm not going to tell you.",
+      "end": "He gives you the folder, and then he takes the receipt off the front, and keeps that. \"You could have told me it was the money,\" he says. \"I had an answer for the money. It's on page six.\"",
+      "records": [
+        "Burl Haskins gave you the bread bill's folder",
+        "Burl Haskins wishes you'd told him why"
+      ]
+    },
+    {
+      "id": "e2d",
+      "who": "burl",
+      "text": "I had an answer for the money.",
+      "end": "He looks for the page, and he finds it, and he starts to read it to you. He gets about two lines in. \"Oh, well,\" he says, and he shuts it. \"You'd have had to be there.\"",
+      "records": ["Burl Haskins wishes you'd told him why"]
+    },
+    {
+      "id": "e3",
+      "who": "burl",
+      "text": "You'd have to put your name on it.",
+      "replies": [
+        {
+          "text": "I know.",
+          "next": "e3b"
+        },
+        {
+          "text": "I'd leave yours on.",
+          "next": "e3c"
+        }
+      ]
+    },
+    {
+      "id": "e3b",
+      "who": "burl",
+      "text": "They'll tell you it costs too much. You'll see. You were one of them.",
+      "end": "He holds on to his end of the folder a little longer than he has to. Then you've got it, and it's heavy, and he doesn't know what to do with his hands.",
+      "records": ["Burl Haskins gave you the bread bill's folder"]
+    },
+    {
+      "id": "e3c",
+      "who": "burl",
+      "text": "They don't let you do that. You've got to be here.",
+      "end": "He gives it to you anyhow. He keeps the receipt. He puts it in his wallet, behind his license, where it's got a place already worn for it.",
+      "records": ["Burl Haskins gave you the bread bill's folder"]
+    },
+    {
+      "id": "e4",
+      "who": "burl",
+      "text": "All right.",
+      "next": "e4b"
+    },
+    {
+      "id": "e4b",
+      "who": "narrator",
+      "text": "He'd started to say something else, and you'd have heard it if you hadn't been getting up. You ask him what. He says, \"Nothing. Watch the cord.\"",
+      "end": "The young man comes back and takes the box, with the sweater on top. \"This one's heavy,\" he says. \"What's in it?\" And Burl says it's just some paper.",
+      "records": [
+        "Burl Haskins never asked you, and you noticed, and you let it go"
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "burl",
+      "text": "That's what I'm paying him for.",
+      "next": "x1b"
+    },
+    {
+      "id": "x1b",
+      "who": "narrator",
+      "text": "You carry one anyway. It's the one with the sweater in it. You know what's under there, and he knows that you know, and you ride down three floors with it between you.",
+      "end": "At the truck he thanks you for coming by. He says a lot of people didn't. He says it twice, and the second time he looks at the box.",
+      "records": [
+        "You carried the bread bill out to Burl Haskins's truck, and didn't say anything"
+      ]
+    }
+  ]
+}

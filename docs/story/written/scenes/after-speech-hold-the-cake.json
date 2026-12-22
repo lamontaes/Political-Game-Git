@@ -12,13 +12,13 @@
       "age": 62,
       "knows_you": "Never seen you before",
       "wants": "Her bus pass, and then somebody to tell her what to do about the cake",
-      "knows": "What was on the break room TV last night, with no sound",
-      "has_wrong": "Thinks somebody at work lost the remote. It's in her purse. She never heard a word of the speech and guesses what it was about."
+      "knows": "What the President looked like last night on the break room TV, with no sound",
+      "has_wrong": "Thinks somebody at work lost the remote. It's in her purse, and she helped them look for it."
     },
     {
       "id": "bernice",
       "offstage": true,
-      "role": "a coworker of hers who is retiring from the hospital laundry",
+      "role": "a coworker of hers who is retiring from the hospital laundry after thirty-one years",
       "example": "Bernice Tolliver",
       "age": 66,
       "knows_you": "",
@@ -36,8 +36,7 @@
     "speech": ["hopeful", "victory", "combative", "policy"]
   },
   "fills": [
-    "A speech that talks about a mother or a father has \"mentions\": [\"parent\"]; the swaps read that",
-    "Janice is the bakery's mistake and isn't anybody. The joke works with any two different first names.",
+    "Janice is the bakery's mistake and isn't anybody. It works with any two different first names.",
     "The news showed the speech again overnight",
     "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
@@ -56,7 +55,7 @@
     {
       "id": "w2",
       "who": "woman",
-      "text": "Hon, could you take this a minute? Keep it flat, it's a cake. My pass is way down at the bottom of this thing somewhere.",
+      "text": "Hon, could you take this a minute? Keep it flat, it's a cake. My bus pass is way down at the bottom of this thing somewhere.",
       "replies": [
         {
           "text": "Sure. I've got it.",
@@ -71,7 +70,7 @@
     {
       "id": "x1",
       "who": "woman",
-      "text": "Then hold my purse open. Both hands. Wide.",
+      "text": "No, that's all right. I can do it.",
       "next": "x2"
     },
     {
@@ -83,7 +82,7 @@
     {
       "id": "x3",
       "who": "woman",
-      "text": "Oh, don't tell me. Don't tell me. I'll look in a minute.",
+      "text": "Oh, don't tell me. I'll look in a minute.",
       "next": "w4b"
     },
     {
@@ -101,14 +100,14 @@
     {
       "id": "w5",
       "who": "woman",
-      "text": "Oh, no. Oh, they were looking for this all night. We had the President's speech on in the break room, they were showing it over again, and nobody could get the sound to come up. We had three people down on the floor looking under the couch.",
+      "text": "Oh, no. They were looking for this all night. We had the President's speech on in the break room, and nobody could get the sound to come up. We had three people down on the floor looking under the couch.",
       "replies": [
         {
           "text": "So nobody heard any of it?",
           "next": "w6"
         },
         {
-          "text": "You've got to put that back before anybody sees you.",
+          "text": "How did it get in your purse?",
           "next": "w7"
         }
       ]
@@ -116,44 +115,32 @@
     {
       "id": "w6",
       "who": "woman",
-      "text": "Not a word. I was folding sheets, so I'd look up now and then. I thought it was about somebody's mother.",
-      "next": "w8",
-      "swaps": [
-        {
-          "when": "the speech is marked parent",
-          "text": "Not a word. I was folding sheets, so I'd look up now and then. I thought it was about somebody's mother or father."
-        }
-      ]
+      "text": "Not a word. I was one of the ones on the floor! With no sound on, I thought somebody had died, the way he looked. What was it about?",
+      "next": "w8"
     },
     {
       "id": "w7",
       "who": "woman",
-      "text": "I'm on again tonight. I'll stick it down in the couch and let one of those boys find it. I'll tell you, though, with no sound on, I thought the whole speech was about somebody's mother.",
-      "next": "w8",
-      "swaps": [
-        {
-          "when": "the speech is marked parent",
-          "text": "I'm on again tonight. I'll stick it down in the couch and let one of those boys find it. I'll tell you, though, with no sound on, I thought the whole speech was about somebody's mother or father."
-        }
-      ]
+      "text": "I must have picked it up with my sandwich. And I was down there on the floor with them! So I never heard a word of it. With no sound on, I thought somebody had died, the way he looked. What was it about?",
+      "next": "w8"
     },
     {
       "id": "w8",
-      "who": "woman",
-      "text": "They get this look on their face when it's about family. Did you hear it? What was it about?",
+      "who": "narrator",
+      "text": "She's still holding the remote. She drops it back in the purse.",
       "replies": [
         {
-          "heard": "gist",
           "text": "It was about big companies pushing people around, and how farmers stood up to the railroads a long time ago.",
-          "next": "w9a"
+          "next": "w9a",
+          "heard": "gist"
         },
         {
-          "heard": "doubted",
           "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
-          "next": "w9c"
+          "next": "w9c",
+          "heard": "doubted"
         },
         {
-          "text": "Don't go by me. I'd be guessing, same as you.",
+          "text": "I had it on, but I wasn't really listening.",
           "next": "w9b"
         }
       ]
@@ -161,97 +148,185 @@
     {
       "id": "w9a",
       "who": "woman",
-      "text": "Is that right. I'd have bet you money on the mother.",
-      "next": "w10",
-      "swaps": [
-        {
-          "when": "the speech is marked parent",
-          "text": "Is that right. And I got the family part. I got that off of his face."
-        }
-      ]
+      "text": "Is that all? With that face?",
+      "next": "w10"
     },
     {
       "id": "w9b",
       "who": "woman",
-      "text": "Well, I'll get it from my sister. She'll have watched it twice.",
+      "text": "Well, then, that's two of us.",
       "next": "w10"
     },
     {
       "id": "w9c",
       "who": "woman",
-      "text": "Oh, you didn't care for him. I didn't vote for either one of them, if you want to know. I was on a double, and then I was asleep.",
+      "text": "Oh, you didn't care for him. I didn't vote for either one of them, if you want to know. I worked a double, and then I was asleep.",
       "next": "w10"
     },
     {
       "id": "w10",
       "who": "narrator",
-      "text": "She finds the pass and sticks it between her teeth. Then she lifts the lid of the box to check on the cake. She takes the pass out of her mouth.",
+      "text": "She finds the pass. Then she lifts the lid of the box to check on the cake.",
       "next": "w11"
     },
     {
       "id": "w11",
       "who": "woman",
       "text": "Who's Janice?",
+      "next": "w12",
       "swaps": [
         {
           "when": "chose:x3",
           "text": "Well, it's all down at one end. And who's Janice?"
         }
-      ],
-      "next": "w12"
+      ]
     },
     {
       "id": "w12",
       "who": "narrator",
       "text": "You look. In blue icing, it says HAPPY RETIREMENT JANICE.",
+      "next": "w13",
       "swaps": [
         {
           "when": "chose:x3",
           "text": "You look. The cake is mashed up against one side of the box. What's left of the blue icing says IREMENT JANICE."
         }
-      ],
-      "next": "w13"
+      ]
     },
     {
       "id": "w13",
       "who": "woman",
-      "text": "It's Bernice. Thirty-one years in that laundry, and it's Bernice. I wrote it down for the girl and everything. What am I going to do? The party's at noon, and I haven't even been to bed.",
+      "text": "It's Bernice. Thirty-one years in that laundry, and it's Bernice. I wrote it down for the girl and everything. The party's at noon, and I haven't even been to bed. What am I going to do?",
       "replies": [
         {
-          "text": "Bring it like that. She'll be telling people about it for years.",
-          "next": "e1"
+          "text": "Bring it like that. Maybe she'll laugh.",
+          "next": "a1"
         },
         {
-          "text": "Scrape her name off and say somebody dropped it. Say it was me. She doesn't know me.",
-          "next": "e2",
+          "text": "Scrape the name off.",
+          "next": "b1",
           "swaps": [
             {
               "when": "chose:x3",
-              "text": "Say somebody dropped it. Say it was me. She doesn't know me."
+              "text": "Half the writing's gone already. Scrape off the rest."
             }
           ]
         },
         {
-          "text": "Take it back and make them fix it. There's probably a Janice out there with yours.",
-          "next": "e3"
+          "text": "Take it back and make them fix it.",
+          "next": "c1"
         }
       ]
     },
     {
+      "id": "a1",
+      "who": "woman",
+      "text": "You don't know Bernice. She'll laugh, and then she'll go in the ladies' room, and she won't come out.",
+      "replies": [
+        {
+          "text": "Then tell her the truth before she sees it. It's the bakery's fault.",
+          "next": "e1"
+        },
+        {
+          "text": "Then smear it, and say somebody ran into you at the bus stop. Say it was me.",
+          "next": "d1",
+          "swaps": [
+            {
+              "when": "chose:x3",
+              "text": "Then say somebody ran into you at the bus stop. Say it was me."
+            }
+          ]
+        },
+        {
+          "text": "Then scrape the name off.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "woman",
+      "text": "You'd let me say that? She rides this bus, you know. She's going to be looking for you.",
+      "replies": [
+        {
+          "text": "That's okay. Go ahead and tell her.",
+          "next": "e2"
+        },
+        {
+          "text": "Then I'd rather you told her the truth.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "woman",
+      "text": "With what? My bus pass?",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You hold the box flat, and she scrapes with the edge of the bus pass. She gets as far as JAN, and the bus pulls up and opens its doors.",
+      "next": "b3",
+      "swaps": [
+        {
+          "when": "chose:x3",
+          "text": "You hold what's left of it flat, and she scrapes with the edge of the bus pass. She gets as far as JAN, and the bus pulls up and opens its doors."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "woman",
+      "text": "Oh, no. If I do it on there, it'll end up on the floor.",
+      "replies": [
+        {
+          "text": "Let it go. We'll get the next one.",
+          "next": "e3"
+        },
+        {
+          "text": "I can't miss this one. I'm sorry.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "woman",
+      "text": "I just came from there. It's eight blocks. I've been on my feet since last night.",
+      "replies": [
+        {
+          "text": "Come on. I'll carry it.",
+          "next": "e5"
+        },
+        {
+          "text": "I'd go with you, but I can't miss my bus.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "woman",
+      "text": "No, no. You go on. It isn't your cake.",
+      "next": "e6"
+    },
+    {
       "id": "e1",
       "who": "woman",
-      "text": "You think so? She does like to tell a story. Oh, here it comes. Watch the step with that. You can sit with me, somebody's got to hold it.",
+      "text": "I guess that's the only thing to do. Oh, here it comes. You can sit with me. Somebody's got to hold it.",
       "end": "You ride six stops with her cake on your lap.",
       "records": [
         "You rode the bus with a woman who works in the hospital laundry",
-        "She'd know you if she saw you again"
+        "A woman who works in the hospital laundry would know you if she saw you again"
       ]
     },
     {
       "id": "e2",
       "who": "woman",
-      "text": "You'd do that? What do I say, somebody at the bus stop? No, that's good, she'd believe that. Here's the bus. You keep hold of it, you're doing fine.",
-      "end": "You ride six stops with her cake on your lap.",
+      "text": "Well, aren't you nice. Here it comes. You keep hold of that, and I'll get your fare.",
+      "end": "She pays for you, and you ride six stops with her cake on your lap.",
       "records": [
         "You took the blame for the cake",
         "A woman who works in the hospital laundry thinks you're kind"
@@ -260,11 +335,41 @@
     {
       "id": "e3",
       "who": "narrator",
-      "text": "She takes the box back from you and looks up the street. The bus pulls in and the doors open. She waves it on, tells you thank you, and starts walking.",
-      "end": "She misses the bus to go back to the bakery. You get on.",
+      "text": "She waves the bus on. By the time she's done, there's a big blue smear, and it doesn't say Janice. She's got icing on her sleeve, and so do you.",
+      "end": "The next bus doesn't come for a long time. You're late.",
       "records": [
-        "You sent her back to the bakery",
-        "She'd know you if she saw you again"
+        "You missed your bus to help a woman fix a cake",
+        "A woman who works in the hospital laundry thinks you're kind"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "You put the box down on the bench for her and get on. When the bus pulls out, she's bent over it, still scraping.",
+      "end": "You've got blue icing on your sleeve.",
+      "records": [
+        "You left a woman at the bus stop with her cake half fixed",
+        "A woman who works in the hospital laundry would know you if she saw you again"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "text": "You walk back with her. She holds on to your arm at the corners. The girl at the bakery reads the cake, and then she reads the order, and she puts her hand over her mouth.",
+      "end": "It gets fixed. You're late.",
+      "records": [
+        "You missed your bus to help a woman fix a cake",
+        "A woman who works in the hospital laundry thinks you're kind"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "narrator",
+      "text": "The bus pulls in and the doors open. She thanks you anyway. Then she turns around and starts walking, with the box held out in front of her.",
+      "end": "You get on.",
+      "records": [
+        "You let a woman from the hospital laundry walk back to the bakery by herself",
+        "A woman who works in the hospital laundry would know you if she saw you again"
       ]
     }
   ]
