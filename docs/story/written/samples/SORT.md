@@ -21,6 +21,8 @@ The screen shows a painted place, one face and the words. The last column gives 
 
 I left out talk about places and things that aren't here, phone calls about the far end of the line, the narrator, and replies in parentheses, which are things the player does and not things anybody says. Where the narrator has already shown a thing, as with the shoes in `the-work-line-two-twelve`, I counted it anyway. Which lines count is my own reading.
 
+The game's own narrator has the same fault. `PLACE-LINES.md` goes through its place lines with the picture each one plays over.
+
 ## Scenes: everything in it is recorded
 
 | File                            | Underneath                       | The game records                                                                                                                                                                          | It doesn't, or only partly | Speaks of what isn't on screen |
