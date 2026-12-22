@@ -11,6 +11,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -20,11 +21,6 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(120000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-const visible = (id) =>
-  page
-    .locator(`#${id}`)
-    .isVisible()
-    .catch(() => false);
 try {
   if (process.env.BENCH_SEED)
     await page.route("**/api/newlife*", (route) => {
@@ -77,12 +73,7 @@ try {
     "Player:",
     names[at],
   );
-  for (let i = 0; i < 20; i += 1) {
-    if (await visible("talk-next")) await page.locator("#talk-next").click();
-    else if (await visible("continue")) await page.locator("#continue").click();
-    else if (!(await page.locator("#week").isDisabled())) break;
-    await page.waitForTimeout(800);
-  }
+  await playThroughOpening(page);
   // The Politics sheet, where the Bills tab is.
   await page
     .locator('#rings [data-tab="politics"]')

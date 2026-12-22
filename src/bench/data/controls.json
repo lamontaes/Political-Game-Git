@@ -170,7 +170,8 @@
   },
   "opening": {
     "news": "News",
-    "closeNews": "Close the news"
+    "closeNews": "Close the news",
+    "closeYou": "Close"
   },
   "person": {
     "whoIs": "Who {lower} is",
