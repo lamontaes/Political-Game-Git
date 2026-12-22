@@ -2829,7 +2829,7 @@ export function createDirector(
       const rule = data.eventImpacts?.find(
         (row) => row.eventKind === record.kind,
       );
-      if (!rule) return `no rule stages a ${record.kind}`;
+      if (!rule) throw new Error(`No rule stages this record: ${record.id}`);
       const date = makeIsoDate(core.date);
       const moment: Moment = {
         id: `${personId}:${date}:${record.id}`,
