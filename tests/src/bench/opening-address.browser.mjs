@@ -1,4 +1,4 @@
-/* global process, console, document, getComputedStyle, innerHeight, innerWidth, URL */
+/* global process, console, document, getComputedStyle, innerHeight, innerWidth, MutationObserver, URL, window */
 // The opening (wire-opening-and-home, engine map line 1): a new life opens on
 // the President's address in the talk box, staged by the director as the
 // `address` scene at home, in the President's own recorded words, before the
@@ -33,6 +33,32 @@ try {
       url.searchParams.set("seed", pinned);
       return route.continue({ url: url.href });
     });
+  // From New game to the end of the speech, every moment a player could move time
+  // on, or saw the room with no speech in it. The page is watched, not polled, so
+  // a moment too short to click still counts (the CTO's reading, Dec 22).
+  await page.addInitScript(() => {
+    window.openTooSoon = new Set();
+    document.addEventListener("DOMContentLoaded", () => {
+      const $ = (id) => document.getElementById(id);
+      let started = false;
+      let spoken = false;
+      const look = () => {
+        if ($("front").classList.contains("loading")) started = true;
+        if (!started || window.speechOver) return;
+        if (!$("talk").hidden) spoken = true;
+        if (!$("front").hidden) return;
+        if (!spoken) window.openTooSoon.add("the empty room");
+        for (const id of ["hour", "day", "week"])
+          if ($(id).checkVisibility() && !$(id).disabled)
+            window.openTooSoon.add(`the ${id} button`);
+      };
+      new MutationObserver(look).observe(document.body, {
+        attributes: true,
+        childList: true,
+        subtree: true,
+      });
+    });
+  });
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
   await page.goto(`${base}/play`);
   await ready;
@@ -136,9 +162,21 @@ try {
       said,
     );
   }
+  assert.deepEqual(
+    await page.evaluate(() => {
+      window.speechOver = true;
+      return [...window.openTooSoon];
+    }),
+    [],
+    `${where}: open to the player before the President has spoken`,
+  );
   const last = await line();
   await skip.click();
   await skip.waitFor({ state: "hidden" });
+  assert.ok(
+    await page.locator("#week").isEnabled(),
+    `${where}: time still can't be moved once the speech is over`,
+  );
   assert.ok(
     !(await page.locator("#talk").isVisible()) || (await line()) !== last,
     "Skip scene ended the address",

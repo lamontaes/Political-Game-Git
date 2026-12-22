@@ -7185,14 +7185,11 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
       date: life.date,
       names: life.names,
     };
-    show("front", false);
     if (opening?.home) me.minuteOfDay = opening.home.minuteOfDay;
-    // Home that evening (the server's rule for the opening day), with the
-    // night's news to pick up, then the first choices pointed out.
-    for (const id of ["rings", "card"]) show(id, true);
-    $("game").classList.add("in-play");
+    // Home that evening (the server's rule for the opening day), made ready behind
+    // the loading card.
     renderPacket(life.packet);
-    await refresh({ keepBackdrop: Boolean(life.sceneMomentId) });
+    await refresh({ keepBackdrop: true });
     const news = await nightsNews(life.personId);
     // The scene the director staged for the evening (the address) plays first
     // and sets the one backdrop the opening loads. The night's news pops up
@@ -7200,7 +7197,11 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     // "News pop-ups wait until the scene ends").
     // The address scene says its own arrival; nothing lands the player twice
     // (owner, Nov 23, P7 and P19: "I thought I was sitting at the kitchen table").
-    if (life.sceneMomentId) await showStory(life.sceneMomentId);
+    await showStory(life.sceneMomentId);
+    // The first box is drawn: the loading card goes, and the game is on screen with it.
+    show("front", false);
+    for (const id of ["rings", "card"]) show(id, true);
+    $("game").classList.add("in-play");
     showNewsSurface(news);
   } catch (error) {
     bar.hidden = true;
