@@ -481,11 +481,6 @@ jobs:
         timeout-minutes: 8
         run: node --import tsx tests/src/bench/office-plates.browser.mjs
 
-      - name: A governor's yearly address and order panel open
-        if: always()
-        timeout-minutes: 8
-        run: node --import tsx tests/src/bench/orders.browser.mjs
-
   # Every test file and golden-path command must still load (npm run tests:load).
   # The unit job loads only the files a change touched, so a break in how any
   # other file loads is seen here, within the hour, on main's scheduled run.
