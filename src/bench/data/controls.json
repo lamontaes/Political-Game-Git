@@ -538,14 +538,6 @@
       "none": "Give no reason"
     }
   },
-  "budgetEditor": {
-    "0": "No change",
-    "10": "Add 10%",
-    "20": "Add 20%",
-    "title": "Budget lines to send",
-    "-20": "Cut 20%",
-    "-10": "Cut 10%"
-  },
   "deals": {
     "title": "Deal to offer when you talk",
     "none": "No deal",
@@ -702,7 +694,22 @@
     "switches": {
       "meetings": "Meetings",
       "floor": "Floor votes",
-      "desk": "Bills on my desk"
+      "desk": "Bills on my desk",
+      "budget": "The budget",
+      "address": "The yearly address",
+      "posts": "Jobs to fill",
+      "orders": "Executive orders",
+      "clemency": "Clemency requests",
+      "town-hall": "Town halls",
+      "cases": "Office hours with a case",
+      "hearing": "My committee's hearings",
+      "committee": "Committee days",
+      "caucus": "Caucus days",
+      "leaders": "Meetings with leaders of the legislature",
+      "heads": "Meetings with department heads",
+      "colleagues": "Talks with colleagues",
+      "interview": "Interviews",
+      "ribbon": "Ribbon cuttings"
     },
     "absent": {
       "stop-off": "Absent: you did not attend",
@@ -823,6 +830,54 @@
       "duty": "Office",
       "meeting": "Meetings",
       "holiday": "Holidays"
+    }
+  },
+  "officeTold": {
+    "label": "Your office",
+    "row": "{line} · {how}",
+    "lines": {
+      "office-hours": "office hours held",
+      "office-hours:passed": "office hours let go by",
+      "town-hall": "town hall held, {n} came",
+      "town-hall:empty": "town hall held, nobody came",
+      "town-hall:passed": "town hall let go by",
+      "interview": "interview with {outlet} given",
+      "interview:declined": "{outlet} turned down an interview",
+      "interview:passed": "interview let go by",
+      "meet-department-head": "met with {name}",
+      "meet-department-head:passed": "meeting with {name} let go by",
+      "talk-to-colleague": "talked with {name}",
+      "talk-to-colleague:passed": "talk with {name} let go by",
+      "cut-ribbon": "ribbon cut",
+      "cut-ribbon:passed": "ribbon cutting let go by",
+      "name-department-head": "{name} named to a job",
+      "name-department-head:none": "a job stays open, nobody was confirmed",
+      "name-department-head:passed": "a job to fill let go by",
+      "state-of-the-city": "yearly address given",
+      "state-of-the-city:passed": "yearly address let go by",
+      "propose-budget": "budget sent",
+      "propose-budget:passed": "budget let go by",
+      "clemency:yes": "clemency granted to {name}",
+      "clemency:no": "clemency turned down for {name}",
+      "attend:yes:committee": "went to the committee",
+      "attend:no:committee": "stayed away from the committee",
+      "attend:yes:interim-committee": "went to the committee",
+      "attend:no:interim-committee": "stayed away from the committee",
+      "attend:yes:caucus": "went to the caucus",
+      "attend:no:caucus": "stayed away from the caucus",
+      "attend:yes:legislative-leaders": "met with the leaders of the legislature",
+      "attend:no:legislative-leaders": "stayed away from the leaders of the legislature",
+      "office-hours:yes": "office hours held in the district",
+      "office-hours:no": "office hours in the district let go by",
+      "address": "the State of the State given",
+      "order:yes": "executive order issued",
+      "order:revoke": "executive order revoked",
+      "order:no": "executive order set aside",
+      "appointment:yes": "a job filled",
+      "appointment:no": "a job left open",
+      "budget": "state budget sent",
+      "budget-request": "budget request sent",
+      "joint-address": "address to Congress given"
     }
   },
   "officeDuties": {
@@ -1283,7 +1338,8 @@
     "sinceLastYear": "Since last year",
     "increased": "Up {amount} ({pct})",
     "decreased": "Down {amount} ({pct})",
-    "unchanged": "No change"
+    "unchanged": "No change",
+    "myChange": "My change"
   },
   "saves": {
     "none": "No life is saved yet.",
@@ -1615,24 +1671,72 @@
     "nobody": "No one is available to nominate"
   },
   "orders": {
-    "issue": "Issue the order",
-    "revoke": "Revoke the order",
-    "decline": "Set it aside",
-    "hearing": "Your committee meets",
-    "hearing-issue": "Hold the hearing",
-    "hearing-decline": "Let the day pass",
-    "request": "The budget request",
-    "request-issue": "Send the request",
-    "joint": "The address to Congress",
-    "joint-issue": "Give the address",
-    "address": "The State of the State",
-    "address-issue": "Give the address",
-    "budget": "The state budget",
-    "budget-issue": "Send the budget",
-    "budget-decline": "Leave it to my staff",
-    "post-own": "Decided for me",
-    "post-issue": "Name them",
-    "post-decline": "Leave it open"
+    "ownPick": "Decided for me",
+    "openBudget": "Back to the budget",
+    "answers": {
+      "propose-budget": {
+        "issue": "Send the budget",
+        "pass": "Leave it to my staff"
+      },
+      "budget-proposal": {
+        "issue": "Send the budget",
+        "pass": "Leave it to my staff"
+      },
+      "budget-request": {
+        "issue": "Send the request",
+        "pass": "Leave it to my staff"
+      },
+      "state-of-the-city": {
+        "issue": "Give the address",
+        "pass": "Let it pass"
+      },
+      "state-of-the-state": {
+        "issue": "Give the address",
+        "pass": "Let it pass"
+      },
+      "joint-address": { "issue": "Give the address", "pass": "Let it pass" },
+      "name-department-head": {
+        "issue": "Fill the job",
+        "pass": "Let it pass"
+      },
+      "appointment": { "issue": "Name them", "decline": "Leave it open" },
+      "executive-order": {
+        "issue": "Issue the order",
+        "decline": "Set it aside"
+      },
+      "executive-order-revoke": {
+        "issue": "Revoke the order",
+        "decline": "Set it aside"
+      },
+      "clemency": {
+        "issue": "Grant clemency",
+        "decline": "Turn it down",
+        "pass": "Let it pass"
+      },
+      "town-hall": { "issue": "Hold the town hall", "pass": "Let it pass" },
+      "office-hours": { "issue": "Hold office hours", "pass": "Let it pass" },
+      "district-office": {
+        "issue": "Hold office hours",
+        "pass": "Let it pass"
+      },
+      "own-hearing": {
+        "issue": "Hold the hearing",
+        "decline": "Let the day pass"
+      },
+      "committee": { "issue": "Go to the committee", "pass": "Let it pass" },
+      "caucus": { "issue": "Go to the caucus", "pass": "Let it pass" },
+      "legislative-leaders": {
+        "issue": "Have the meeting",
+        "pass": "Let it pass"
+      },
+      "meet-department-head": {
+        "issue": "Have the meeting",
+        "pass": "Let it pass"
+      },
+      "talk-to-colleague": { "issue": "Have the talk", "pass": "Let it pass" },
+      "interview": { "issue": "Ask for the interview", "pass": "Let it pass" },
+      "cut-ribbon": { "issue": "Cut the ribbon", "pass": "Let it pass" }
+    }
   },
   "officeCases": {
     "help": "Help",

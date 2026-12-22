@@ -102,6 +102,7 @@ export {
   federalHolidays,
 } from "../office-day-federal-calendar";
 import {
+  earliestModuleStopsV1,
   playerClockFrontierV1,
   type ModuleStopTokenV1,
 } from "../player-stops-v1";
@@ -110,7 +111,15 @@ import { fieldsOf } from "../module-fields";
 import { addDays, makeIsoDate } from "../kernel/dates";
 import { headsLocalExecutive } from "../offices-executives";
 import { allBills, memberChoiceOn } from "./bodies-reads";
-import { putOffToday, type PutOffRow } from "../office-day-duties";
+import {
+  dutiesAhead,
+  firstOpenDay,
+  putOffToday,
+  workEndsOn,
+  type Duty,
+  type PutOffRow,
+} from "../office-day-duties";
+import { casesFor } from "./constituent-cases";
 export { openSuccession } from "./succession";
 
 export const OFFICE_DAY_MODULE_ID = "core2-office-day-v1";
@@ -281,6 +290,7 @@ export const officeHost: OfficeActHost = {
     ]) as unknown as PutOffRow[],
   keepPutOff: (api, row) =>
     table(api, "putOff").put(row as unknown as ModuleRow),
+  held: (api, duty) => !!tokens.get(api.state)?.has(dutyStopId(duty)),
   clearPrepared: (api, personId, actId) =>
     table(api, "prepared").remove(`${personId}|${actId}`),
   given: (api, personId, kind, year) => gaveInYear(api, personId, kind, year),
@@ -318,6 +328,18 @@ export const OFFICE_DAY_MODULE: CoreModule = {
     // a bill on the desk waiting for them; nothing is cast or signed for them.
     { kind: "every-meeting", byDefault: true },
     { kind: "desk", byDefault: true },
+    // The duties of a local office, each on its day after the holder's own
+    // work: the ones with something to decide stop them by default (CTO,
+    // Dec 21, 2026), the routine ones when the player asks.
+    { kind: "propose-budget", byDefault: true },
+    { kind: "name-department-head", byDefault: true },
+    { kind: "state-of-the-city", byDefault: true },
+    { kind: "town-hall", byDefault: true },
+    { kind: "office-hours", byDefault: true },
+    { kind: "cut-ribbon", byDefault: false },
+    { kind: "interview", byDefault: false },
+    { kind: "meet-department-head", byDefault: false },
+    { kind: "talk-to-colleague", byDefault: false },
   ],
   // A plain field, not a getter: the finance engine's read check walks the
   // modules and refuses an accessor (src/core2/finance-plan.ts, directRead).
@@ -349,7 +371,10 @@ export const OFFICE_DAY_MODULE: CoreModule = {
   onCalendarWork: officeDayCalendar,
   onAfterDay(api) {
     const player = playerOf(api);
-    if (player !== undefined) putOffToday(api, officeHost, player);
+    if (player !== undefined) {
+      putOffToday(api, officeHost, player);
+      holdDuties(api, dayOffset(api.state.date, 1));
+    }
     for (const module of carriersOf(api.state as CoreState, "onOfficeAfterDay"))
       module.onOfficeAfterDay!(api);
   },
@@ -1822,6 +1847,103 @@ export function holdPlayerAt(
   return true;
 }
 
+// ---- The duties of a local office ---------------------------------------
+
+const DUTY_STOP = "duty-stop:";
+const dutyStopId = (duty: Duty) => `${DUTY_STOP}${duty.id}:${duty.date}`;
+
+/** The minute of its day a duty stops the player: the end of their own job's last shift, or the office's morning hour. */
+const dutyMinute = (api: CoreAPI, personId: string, date: string): number =>
+  Math.max(officeDayParameter("dutyMinute"), workEndsOn(api, personId, date));
+
+/** Office hours stop the player only when someone's case waits on their answer. */
+const hasSomethingToDecide = (api: CoreAPI, duty: Duty): boolean =>
+  duty.kind !== "office-hours" ||
+  casesFor(api, duty.personId).some((row) => row.status === "open");
+
+/**
+ * Stop the player for the duty their plan puts on a day (their first open day
+ * by default), where its kind is one they want to be stopped for. Run the
+ * evening before, when they take their character up and when they change what
+ * stops them; the stops set before are set again from the plan as it stands.
+ */
+export function holdDuties(api: CoreAPI, on?: string): void {
+  const player = snapshotExplicitControlV1(api.state).personId;
+  if (!player || !api.state.people.get(player)?.alive) return;
+  const date = on ?? firstOpenDay(api, player);
+  const held = tokens.get(api.state) ?? new Map<string, ModuleStopTokenV1>();
+  tokens.set(api.state, held);
+  for (const id of [...held.keys()])
+    if (id.startsWith(DUTY_STOP)) releaseDutyStop(api, player, id);
+  const duties = dutiesAhead(api, officeHost, player, date).filter(
+    (duty) => duty.date === date,
+  );
+  if (!duties.length) return;
+  const stops = stopsOf(api, player);
+  const minuteOfDay = dutyMinute(api, player, date);
+  const frontier = playerClockFrontierV1(api.state as CoreState, player);
+  if (frontier?.date === date && frontier.minuteOfDay > minuteOfDay) return;
+  for (const duty of duties)
+    if (stops[duty.kind] && hasSomethingToDecide(api, duty))
+      held.set(
+        dutyStopId(duty),
+        api.moduleCalendar(OFFICE_DAY_MODULE_ID).registerStop({
+          recordId: dutyStopId(duty),
+          controlledPersonId: player,
+          at: { date: makeIsoDate(date), minuteOfDay },
+          kind: "interrupt",
+          reasonKey: "office-day.duty",
+          source: {
+            tag: "ESTIMATED",
+            citation: "office-day/parameters.json: dutyMinute",
+            asOf: api.state.date,
+            estimatedFrom: "The office day's morning hour, after any shift.",
+          },
+          // The player may go on without answering: the day's close puts the duty off.
+          hold: false,
+        }),
+      );
+}
+
+/** The duties that have stopped the player now and wait for their answer. */
+export function dutiesWaiting(api: CoreAPI, personId: string): Duty[] {
+  const frontier = playerClockFrontierV1(api.state as CoreState, personId);
+  const { date } = api.state;
+  if (
+    frontier?.date !== date ||
+    frontier.minuteOfDay < dutyMinute(api, personId, date)
+  )
+    return [];
+  return dutiesAhead(api, officeHost, personId, date).filter(
+    (duty) => duty.date === date && officeHost.held(api, duty),
+  );
+}
+
+/** The player has answered a duty that stopped them. */
+export function answerDuty(api: CoreAPI, duty: Duty): void {
+  releaseDutyStop(api, duty.personId, dutyStopId(duty));
+}
+
+/** End one duty's stop; one the clock has gone past is closed already. */
+function releaseDutyStop(api: CoreAPI, personId: string, id: string): void {
+  const at = playerClockFrontierV1(api.state as CoreState, personId);
+  const [date] = id.split(":").slice(-1) as [string];
+  const minuteOfDay = dutyMinute(api, personId, date);
+  const passed =
+    !!at &&
+    (at.date > date ||
+      (at.date === date &&
+        (at.minuteOfDay > minuteOfDay ||
+          (at.minuteOfDay === minuteOfDay &&
+            !earliestModuleStopsV1(api.state as CoreState, {
+              controlledPersonId: personId,
+              from: at,
+              through: at,
+            }).some((row) => row.recordId === id)))));
+  if (passed) tokens.get(api.state)!.delete(id);
+  else releaseHeld(api, id);
+}
+
 /** Release a hold set by `holdPlayerAt`. */
 export function releaseHold(api: CoreAPI, recordId: string): void {
   releaseHeld(api, recordId);
@@ -2136,6 +2258,7 @@ export {
   federalDaysAhead,
   heldFederal,
   leaveVoteToCharacter,
+  releaseFederal,
   voteOnFloor,
   federalSeatOf,
   votesOnPassage,
@@ -2151,6 +2274,7 @@ export {
   appointGovernor,
   doEntry,
   legislativeLeaders,
+  ownPriorities,
   petitionerOf,
   seatCoveringTown,
   seatPlayerInStateOffice,
@@ -2166,6 +2290,7 @@ export {
   firstOpenDay,
   interviewOutlet,
   pendingBillsOf,
+  prioritiesSetBy,
   type Duty,
   type DutyKind,
 } from "../office-day-duties";

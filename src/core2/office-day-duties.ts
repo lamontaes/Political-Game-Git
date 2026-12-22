@@ -110,14 +110,22 @@ export function putOffToday(
   host: OfficeActHost,
   personId: string,
 ): void {
-  for (const { kind, targetId, date } of dutiesToday(api, host, personId))
-    host.keepPutOff(api, {
-      id: `put-off:${personId}:${kind}:${targetId}`,
-      personId,
-      kind,
-      targetId,
-      date,
-    });
+  for (const duty of dutiesToday(api, host, personId)) putOff(api, host, duty);
+}
+
+/** One duty is let go by on its day, on the record. */
+export function putOff(
+  api: CoreAPI,
+  host: OfficeActHost,
+  { kind, targetId, date, personId }: Duty,
+): void {
+  host.keepPutOff(api, {
+    id: `put-off:${personId}:${kind}:${targetId}`,
+    personId,
+    kind,
+    targetId,
+    date,
+  });
 }
 
 // ---- When each comes due -------------------------------------------------
@@ -179,7 +187,7 @@ export function addressSeason(
  * The next season in which a mayor or county executive sends the budget: from
  * the proposal's lead time before the fiscal year starts to the last day the
  * body's hearing can still hear it. A season whose budget they already sent is
- * passed over. Null for any other office.
+ * passed over; lines they set and have not sent leave it open. Null for any other office.
  */
 export function budgetSeason(
   api: CoreAPI,
@@ -199,7 +207,6 @@ export function budgetSeason(
   const gov = governments(api).find((g) => g.level === level);
   if (!gov) return null;
   const last = host.lastGiven(api, personId, "propose-budget");
-  const standing = budgetPriorities(api, gov.id)?.setBy === personId;
   const year = Number(from.slice(0, 4));
   for (const y of [year, year + 1, year + 2]) {
     const starts = `${y}-${gov.fiscalYearStart}`;
@@ -207,11 +214,20 @@ export function budgetSeason(
     const before = (days: number) => addDays(makeIsoDate(starts), -days);
     const opens = before(api.parameter("budgetProposalLeadDays"));
     const closes = before(api.parameter("budgetHearingLeadDays") + 1);
-    if (from > closes || (from >= opens && standing) || (last && last >= opens))
-      continue;
+    if (from > closes || (last && last >= opens)) continue;
     return { governmentId: gov.id, fiscalYearStarts: starts, opens, closes };
   }
   return null;
+}
+
+/** The changes by line the person set for a government's next budget, where the ones standing are theirs. */
+export function prioritiesSetBy(
+  api: CoreAPI,
+  governmentId: string,
+  personId: string,
+): Readonly<Record<string, number>> | undefined {
+  const standing = budgetPriorities(api, governmentId);
+  return standing?.setBy === personId ? standing.changes : undefined;
 }
 
 /** The outlet the holder's next interview is with: the player's pick among those that have not had them on yet, else the one with the widest reach. */
@@ -340,13 +356,9 @@ function roomAfterWork(
   const minutesLeft = (date: string): number => {
     let minutes = left.get(date);
     if (minutes === undefined) {
-      const { owners, dayMinutes } = workSpansOnDateV1(api, {
-        controlledPersonId: personId,
-        date,
-      });
       minutes =
-        dayMinutes -
-        Math.max(0, ...owners.flatMap((o) => o.spans.map((s) => s.endMinute)));
+        api.parameter("hoursPerDay") * api.parameter("minutesPerHour") -
+        workEndsOn(api, personId, date);
       left.set(date, minutes);
     }
     return minutes;
@@ -433,6 +445,19 @@ export function dutiesAhead(
     book(row, dueOn(row), week);
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** The minute the holder's own job lets them go on a date: the end of its last shift, midnight on a day without one. */
+export function workEndsOn(
+  api: CoreAPI,
+  personId: string,
+  date: string,
+): number {
+  const { owners } = workSpansOnDateV1(api, {
+    controlledPersonId: personId,
+    date,
+  });
+  return Math.max(0, ...owners.flatMap((o) => o.spans.map((s) => s.endMinute)));
 }
 
 /** The holder's local duties on the day they are living. */

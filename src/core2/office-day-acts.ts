@@ -29,6 +29,8 @@ import {
   dutyInterval,
   interviewOutlet,
   pendingBillsOf,
+  prioritiesSetBy,
+  type Duty,
   type PutOffRow,
 } from "./office-day-duties";
 import { reanswerLeaderRequest } from "./office-day-state";
@@ -366,6 +368,8 @@ export interface OfficeActHost {
   /** The duties the person let go by, and keeping one more. */
   putOffs(api: CoreAPI, personId: string): readonly PutOffRow[];
   keepPutOff(api: CoreAPI, row: PutOffRow): void;
+  /** Whether the duty stops the player and still waits for their answer. */
+  held(api: CoreAPI, duty: Duty): boolean;
   /** The prepared content is used once. */
   clearPrepared(api: CoreAPI, personId: string, actId: string): void;
   /** Whether the person already took this act in the year given. */
@@ -380,6 +384,8 @@ export interface OfficeActHost {
 }
 
 export interface Prepared {
+  /** The player took the act on themselves when it stopped them, so it is theirs whether or not they chose its content. */
+  readonly chosen?: true;
   /** Positions by question for a town hall or an interview; null declines. */
   readonly answers?: Readonly<Record<string, number | null>>;
   /** Decisions by case id for office hours. */
@@ -393,14 +399,10 @@ export interface Prepared {
   readonly outletId?: string;
   /** The person the player names to a vacant town post, and the post, in place of the appointer's own first choice. */
   readonly nominee?: { readonly post: string; readonly personId: string };
-  /** The spending changes by budget line the executive sends with the budget. */
-  readonly budget?: { readonly changes: Readonly<Record<string, number>> };
   /** A deal to offer a colleague, by member, when talking about the player's bill. */
   readonly deals?: Readonly<Record<string, "favor" | "back-their-item">>;
   /** Filing for re-election: the stances the member runs on. */
   readonly platform?: readonly { question: string; position: number }[];
-  /** The budget request: line changes in minor units. */
-  readonly changes?: Readonly<Record<string, number>>;
 }
 
 /**
@@ -456,7 +458,8 @@ export function officeActReasons(host: OfficeActHost) {
 /**
  * The local acts offered to the officeholder the player controls: each on the
  * day the plan of their duties puts it (`dutiesAhead`, the one their calendar
- * shows), never before and never unannounced.
+ * shows), never before and never unannounced. One that will stop the player
+ * later that day waits for their answer (`held`).
  */
 export function officeActProviders(host: OfficeActHost) {
   const offers = (
@@ -467,7 +470,7 @@ export function officeActProviders(host: OfficeActHost) {
     actor.id === controlled(api) &&
     (action.id !== "town-hall" || townHallDue(api, host, actor.id))
       ? dutiesToday(api, host, actor.id)
-          .filter((duty) => duty.kind === action.id)
+          .filter((duty) => duty.kind === action.id && !host.held(api, duty))
           .map((duty) => ({
             definition: action,
             targetId: duty.targetId,
@@ -633,7 +636,7 @@ function townHallAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "town-hall",
-      how: prepared?.answers ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: row.id,
       position: null,
       detail: `${row.attendeeIds.length} came; ${row.questions.length} questions`,
@@ -666,6 +669,7 @@ function interviewAct(host: OfficeActHost) {
         position: null,
         detail: `declined: ${asked.reason ?? "no reason"}`,
       });
+      host.clearPrepared(api, actorId, "interview");
       return;
     }
     const speaker = officeholderSpeaker(api, actorId) ?? {
@@ -686,7 +690,7 @@ function interviewAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "interview",
-      how: prepared?.answers ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: done.id,
       position: null,
       detail: `${outlet.id}: ${done.status}`,
@@ -702,9 +706,8 @@ function interviewAct(host: OfficeActHost) {
  */
 function talkToColleagueAct(host: OfficeActHost) {
   return (api: CoreAPI, actorId: string, offer: ActOffer) => {
-    const deals = {
-      ...host.prepared(api, actorId, "talk-to-colleague")?.deals,
-    };
+    const prepared = host.prepared(api, actorId, "talk-to-colleague");
+    const deals = { ...prepared?.deals };
     const deal = deals[offer.targetId];
     for (const bill of pendingBillsOf(api, actorId)) {
       if (
@@ -727,7 +730,7 @@ function talkToColleagueAct(host: OfficeActHost) {
       host.keep(api, {
         personId: actorId,
         kind: "talk-to-colleague",
-        how: "did",
+        how: prepared?.chosen || deal ? "did" : "own-choice",
         recordId: `${bill.id}|${offer.targetId}`,
         position: dealt ? dealt.after.total : position.total,
         detail: dealt
@@ -735,8 +738,8 @@ function talkToColleagueAct(host: OfficeActHost) {
           : "asked",
       });
     }
-    // A deal is offered once: the next talk with them needs a new one.
-    if (deal) {
+    // A deal is offered once, and a talk is taken on once: the next talk with them needs a new one.
+    if (prepared) {
       delete deals[offer.targetId];
       host.prepare(api, actorId, "talk-to-colleague", { deals });
     }
@@ -788,7 +791,7 @@ function stateOfTheCityAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "state-of-the-city",
-      how: prepared?.topic ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: id,
       position: strength,
       detail: `${topic.desiredChange} ${topic.question}; ${audience.size} heard it`,
@@ -798,8 +801,9 @@ function stateOfTheCityAct(host: OfficeActHost) {
 }
 
 /**
- * The executive sends the budget in its season: the player's changes by
- * line where they made them, else the executive's own priorities by the
+ * The executive sends the budget in its season: the lines as the player set
+ * them on the Budgets screen (`budgetPriorities`), unchanged where they set
+ * none and sent it themselves, else the executive's own priorities by the
  * budgets engine's rule (their lean on each line), which the council or
  * board reads when it votes the budget at the year's start.
  */
@@ -808,8 +812,10 @@ function proposeBudgetAct(host: OfficeActHost) {
     const due = budgetProposalDue(api, host, actorId);
     if (!due) return;
     const prepared = host.prepared(api, actorId, "propose-budget");
+    const theirs = prioritiesSetBy(api, due.governmentId, actorId);
+    const sent = prepared || theirs;
     let changes: Readonly<Record<string, number>> | undefined =
-      prepared?.budget?.changes;
+      theirs ?? (prepared ? {} : undefined);
     let advice = "";
     if (!changes) {
       // The character proposes their own priorities by the budgets rule;
@@ -860,7 +866,7 @@ function proposeBudgetAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "propose-budget",
-      how: prepared?.budget ? "did" : "own-choice",
+      how: sent ? "did" : "own-choice",
       recordId: changes
         ? `priorities:${due.governmentId}`
         : `priorities:${due.governmentId}:executive-rule`,
@@ -886,11 +892,12 @@ function cutRibbonAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "cut-ribbon",
-      how: "did",
+      how: host.prepared(api, actorId, "cut-ribbon") ? "did" : "own-choice",
       recordId: ribbon.projectId,
       position: null,
       detail: ribbon.projectId,
     });
+    host.clearPrepared(api, actorId, "cut-ribbon");
   };
 }
 
@@ -911,7 +918,7 @@ function nameDepartmentHeadAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "name-department-head",
-      how: picked ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: row?.id ?? `appointment:town:${offer.targetId}`,
       position: null,
       detail: row
@@ -929,13 +936,16 @@ function meetDepartmentHeadAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "meet-department-head",
-      how: "did",
+      how: host.prepared(api, actorId, "meet-department-head")
+        ? "did"
+        : "own-choice",
       recordId: offer.targetId,
       position: null,
       // The hours as a number: the office screen words them with the plural
       // by count and names the department head from the record id.
       detail: String(hours),
     });
+    host.clearPrepared(api, actorId, "meet-department-head");
   };
 }
 

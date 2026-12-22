@@ -28,12 +28,7 @@ import {
   JOINT_ADDRESS,
   requestBudget,
 } from "../core2/modules/office-day";
-import {
-  actOn,
-  doEntry,
-  stopKindOf,
-  waitingEntries,
-} from "../core2/modules/office-day";
+import { actOn, doEntry, waitingEntries } from "../core2/modules/office-day";
 import {
   orderQuestionOf,
   pendingGovernorOrders,
@@ -69,7 +64,6 @@ import { remarksOn } from "../core2/modules/meetings";
 import {
   adjourn,
   attendMeeting,
-  clearPrepared,
   decideDesk,
   deskWaiting,
   leaveDeskToCharacter,
@@ -102,9 +96,20 @@ import {
   stateCandidates,
   statePostsToFill,
 } from "../core2/modules/executive";
-import { budgetProposalDue } from "../core2/modules/office-day";
-import { budgetsOf, governmentOfJurisdiction } from "../core2/modules/budgets";
-import { lineName } from "./budget";
+import {
+  budgetSeason,
+  dutiesWaiting,
+  holdDuties,
+  ownPriorities,
+  prioritiesSetBy,
+  releaseFederal,
+} from "../core2/modules/office-day";
+import { doDuty, letDutyPass } from "../core2/office-day-answers";
+import {
+  clearBudgetPriorities,
+  governmentOfJurisdiction,
+} from "../core2/modules/budgets";
+import { dutyLine, federalDutyLine, stateDutyLine } from "./office-duties";
 import { headsExecutive } from "../core2/offices-executives";
 import { allBills } from "../core2/modules/bodies-reads";
 
@@ -375,8 +380,11 @@ export function leaveHoldsToCharacter(core: CoreState, holderId?: string) {
     adjourn(api, meeting.id);
   }
   for (const bill of deskWaiting(api, true)) leaveDeskToCharacter(api, bill.id);
-  if (holderId)
+  if (holderId) {
+    for (const duty of dutiesWaiting(api, holderId))
+      letDutyPass(core, holderId, duty.id);
     for (const entry of waitingEntries(api, holderId)) actOn(api, entry);
+  }
 }
 
 /**
@@ -384,6 +392,8 @@ export function leaveHoldsToCharacter(core: CoreState, holderId?: string) {
  * one name the player knows over the registered stop kinds it sets together, and shows only when
  * the seat has that kind of moment. On by default; off leaves the player away from that kind of
  * vote (the engine records them absent, a desk bill waits, nothing is cast or signed for them).
+ * The rest are duties of the office, one switch for each kind: off, the character sees to it by
+ * their own judgment and the player is told in a line (office-told.ts).
  */
 const STOP_SWITCHES = [
   // The own-bill and deciding-vote stops are moments of the same meetings and floor votes: left on
@@ -394,6 +404,30 @@ const STOP_SWITCHES = [
   },
   { key: "floor", kinds: ["floor-vote", "state-floor-vote", "own-bill-vote"] },
   { key: "desk", kinds: ["desk"] },
+  {
+    key: "budget",
+    kinds: ["propose-budget", "budget-proposal", "budget-request"],
+  },
+  {
+    key: "address",
+    kinds: ["state-of-the-city", "state-of-the-state", "joint-address"],
+  },
+  {
+    key: "posts",
+    kinds: ["name-department-head", "appointment", "nomination"],
+  },
+  { key: "orders", kinds: ["executive-order"] },
+  { key: "clemency", kinds: ["clemency"] },
+  { key: "town-hall", kinds: ["town-hall"] },
+  { key: "cases", kinds: ["office-hours", "district-office"] },
+  { key: "hearing", kinds: ["own-hearing"] },
+  { key: "committee", kinds: ["committee"] },
+  { key: "caucus", kinds: ["caucus"] },
+  { key: "leaders", kinds: ["legislative-leaders"] },
+  { key: "heads", kinds: ["meet-department-head"] },
+  { key: "colleagues", kinds: ["talk-to-colleague"] },
+  { key: "interview", kinds: ["interview"] },
+  { key: "ribbon", kinds: ["cut-ribbon"] },
 ] as const;
 
 /** Which switches this seat has: a local body's meetings, a legislator's floor, an executive's desk. */
@@ -403,6 +437,9 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
     return term.status === "serving" && headsExecutive(office?.kind ?? "");
   });
   const federal = federalSeatOf(api, personId);
+  const state = stateOfficeOf(api, personId)?.role;
+  const heads = executive || federal?.kind === "president";
+  const local = officeHost.officesOf(api, personId).length > 0;
   const has: Record<(typeof STOP_SWITCHES)[number]["key"], boolean> = {
     // A seat in a body that meets, whether or not a meeting is on the calendar this week: a mayor's
     // office has a body record (kind "mayor") but no meetings, so no switch for nothing. A state
@@ -415,9 +452,24 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
       return reach !== "state" && reach !== "federal";
     }),
     floor:
-      stateOfficeOf(api, personId)?.role === "legislator" ||
+      state === "legislator" ||
       (federal !== null && votesOnPassage(federal.kind)),
     desk: executive,
+    budget: heads,
+    address: heads,
+    posts: heads,
+    orders: state === "governor",
+    clemency: state === "governor",
+    leaders: state === "governor",
+    hearing: state === "legislator",
+    committee: state === "legislator",
+    caucus: state === "legislator",
+    cases: local,
+    "town-hall": local,
+    heads: local,
+    colleagues: local,
+    interview: local,
+    ribbon: local,
   };
   return STOP_SWITCHES.filter((row) => has[row.key]);
 }
@@ -456,6 +508,8 @@ export function officeStops(
       row.kinds.filter((k) => known.includes(k)).map((k) => [k, on]),
     ),
   );
+  // What the change means for the day still ahead, not only from tomorrow.
+  holdDuties(api);
   return officeView(core, personId);
 }
 
@@ -532,8 +586,6 @@ export function officeView(core: CoreState, personId: string) {
     }),
     // The aides who serve now and the people the staff engine would weigh for the post, best first by its own score, each with its reasons.
     aides,
-    // The budget the official may send now, line by line, with the change set for each (null outside the season).
-    budget: budgetToSend(core, personId),
     // Each of the player's bills waiting for a vote, with the colleagues who will vote and the deal set to offer each when they talk.
     deals: pendingBills(api, personId).map((bill) => ({
       billId: bill.id,
@@ -659,71 +711,6 @@ export function askHead(
   return { hours: serveAskHours(), eventId: row.eventId };
 }
 
-/** The budget the official may send now, with each line and the change set to send with it. */
-function budgetToSend(core: CoreState, personId: string) {
-  const api = coreAPI(core);
-  // A governor's state budget waits as an entry on their desk the day it is due.
-  const stateEntry = waitingEntries(api, personId).find(
-    (entry) => entry.kind === "budget-proposal",
-  );
-  const due = stateEntry
-    ? { governmentId: stateEntry.subject, fiscalYearStarts: stateEntry.date }
-    : budgetProposalDue(api, officeHost, personId);
-  if (!due) return null;
-  // Another state's budget is kept without a government row of its own.
-  const governmentId =
-    governmentOfJurisdiction(api, due.governmentId)?.id ?? due.governmentId;
-  const latest = [...budgetsOf(api, governmentId)].sort(
-    (a, b) => b.fiscalYear - a.fiscalYear,
-  )[0];
-  if (!latest) return null;
-  const changes =
-    officeHost.prepared(api, personId, "propose-budget")?.budget?.changes ?? {};
-  return {
-    governmentId,
-    fiscalYearStarts: due.fiscalYearStarts,
-    lines: Object.entries(latest.spendingMinor)
-      .map(([line, amountMinor]) => ({
-        line,
-        name: lineName(line) ?? line,
-        amountMinor,
-        changeMinor: changes[line] ?? 0,
-      }))
-      .sort(
-        (a, b) => b.amountMinor - a.amountMinor || a.line.localeCompare(b.line),
-      ),
-  };
-}
-
-/**
- * The official sets the change to one line of the budget they will send (the
- * "Send the budget" act sends exactly these); a line left alone is not
- * changed, and the budgets engine's own rule fills the changes of an
- * official who sets none.
- */
-export function budgetLinePick(
-  core: CoreState,
-  personId: string,
-  line: string,
-  changeMinor: number,
-) {
-  const api = coreAPI(core);
-  const send = budgetToSend(core, personId);
-  if (!send) throw new Error("There is no budget to send now.");
-  if (!send.lines.some((row) => row.line === line))
-    throw new Error("Not a line of this budget.");
-  if (!Number.isSafeInteger(changeMinor))
-    throw new Error("A change is a whole number of cents.");
-  const changes: Record<string, number> = {
-    ...(officeHost.prepared(api, personId, "propose-budget")?.budget?.changes ??
-      {}),
-  };
-  if (changeMinor === 0) delete changes[line];
-  else changes[line] = changeMinor;
-  prepareAct(api, personId, "propose-budget", { budget: { changes } });
-  return officeView(core, personId);
-}
-
 const DEALS = ["favor", "back-their-item"] as const;
 
 /** The player's own bills drafted and waiting for a vote. */
@@ -770,118 +757,133 @@ export function colleagueDeal(
   return officeView(core, personId);
 }
 
-/** What the governor's staff has brought for the player to decide today: executive orders. */
+/** What an answer to a waiting duty may be: take it on, turn it down, or let it pass to the character's own judgment. */
+type Answer = "issue" | "decline" | "pass";
+const ANSWERS: Readonly<
+  Record<string, Readonly<Partial<Record<Answer, string>>>>
+> = controls.orders.answers;
+
+/** The buttons a waiting duty has, each with its words; a duty without them is a fault, never a blank button. */
+function answersFor(key: string): { how: Answer; label: string }[] {
+  const words = Object.entries(ANSWERS[key] ?? {}) as [Answer, string][];
+  if (!words.length) throw new Error(`No answers are worded for ${key}`);
+  return words.map(([how, label]) => ({ how, label }));
+}
+
+/** Everyone an open state post could go to, best first; only someone who may be asked now is offered. */
+function postCandidates(core: CoreState, person: string, post: string) {
+  const api = coreAPI(core);
+  const asks = new Map(
+    postAsks(api, person, post).map((a) => [a.personId, a.mayAsk]),
+  );
+  const names = stateCandidateNames(api, post);
+  return stateCandidates(api, person, post)
+    .filter((reasons) => asks.get(reasons.candidateId) ?? true)
+    .map((reasons) => {
+      const who = core.people.get(reasons.candidateId);
+      const job = who?.jobId ? core.jobs.get(who.jobId) : undefined;
+      return {
+        id: reasons.candidateId,
+        name:
+          names.get(reasons.candidateId) ??
+          personName(core, reasons.candidateId),
+        job: job && job.endsAt === undefined ? job.title : null,
+      };
+    });
+}
+
+/** What waits on the player's answer now, each with its line from the calendar and its buttons. */
 export function ordersView(core: CoreState) {
   const api = coreAPI(core);
   const person = controlledPerson(api);
-  // The president's holds that stop the day: the budget request and the joint address, each the
-  // president's to make or to leave to their own rule.
-  const held: { entryId: string; kind: "request" | "joint" }[] = person
-    ? heldFederal(api).flatMap<{ entryId: string; kind: "request" | "joint" }>(
-        (key) =>
-          key === BUDGET_REQUEST
-            ? [{ entryId: key, kind: "request" as const }]
-            : key === JOINT_ADDRESS
-              ? [{ entryId: key, kind: "joint" as const }]
-              : [],
-      )
-    : [];
-  if (held.length)
-    return held.map((item) => ({
-      ...item,
-      order: item.entryId,
-      name: null,
-      revoke: false,
-    }));
-  if (!person || !api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID)) return [];
+  if (!person) return [];
+  const plain = {
+    name: null as string | null,
+    governmentId: null as string | null,
+    candidates: null as ReturnType<typeof postCandidates> | null,
+  };
+  // The president's day: the budget request and the address to Congress.
+  const federal = heldFederal(api).flatMap((key) =>
+    key === BUDGET_REQUEST || key === JOINT_ADDRESS
+      ? [
+          {
+            ...plain,
+            entryId: key,
+            kind: key === BUDGET_REQUEST ? "request" : "joint",
+            order: key,
+            title: federalDutyLine(
+              key === BUDGET_REQUEST ? "budget-request" : "joint-address",
+            ),
+            governmentId: key === BUDGET_REQUEST ? "US" : null,
+            answers: answersFor(
+              key === BUDGET_REQUEST ? "budget-request" : "joint-address",
+            ),
+          },
+        ]
+      : [],
+  );
+  const local = dutiesWaiting(api, person).map((duty) => ({
+    ...plain,
+    entryId: duty.id,
+    kind: "duty",
+    order: duty.kind,
+    title: dutyLine(core, duty),
+    governmentId:
+      duty.kind === "propose-budget"
+        ? (budgetSeason(api, officeHost, person, duty.date)?.governmentId ??
+          null)
+        : null,
+    answers: answersFor(duty.kind),
+  }));
+  if (!api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID))
+    return [...federal, ...local];
   const names = policyNames();
   const brought = pendingGovernorOrders(api, person);
-  return waitingEntries(api, person)
-    .filter(
-      (entry) =>
-        entry.kind === "executive-order" ||
-        entry.kind === "state-of-the-state" ||
-        stopKindOf(api, entry) === "own-hearing" ||
-        entry.kind === "appointment" ||
-        entry.kind === "budget-proposal",
-    )
-    .map((entry) =>
-      entry.kind === "budget-proposal"
-        ? {
-            entryId: entry.id,
-            kind: "budget" as const,
-            order: entry.subject,
-            name: null,
-            revoke: false,
-            lines: budgetToSend(core, person)?.lines ?? [],
-          }
-        : entry.kind === "appointment"
-          ? {
-              entryId: entry.id,
-              kind: "post" as const,
-              order: entry.subject,
-              name:
-                statePostsToFill(api, person).find(
-                  (p) => p.key === entry.subject,
-                )?.title ?? null,
-              revoke: false,
-              // Only someone who may be asked now is offered; a no stands for
-              // a while. Everyone the post could go to, best first.
-              candidates: (() => {
-                const asks = new Map(
-                  postAsks(api, person, entry.subject).map((a) => [
-                    a.personId,
-                    a.mayAsk,
-                  ]),
-                );
-                const names = stateCandidateNames(api, entry.subject);
-                return stateCandidates(api, person, entry.subject)
-                  .filter((reasons) => asks.get(reasons.candidateId) ?? true)
-                  .map((reasons) => {
-                    const who = core.people.get(reasons.candidateId);
-                    const job = who?.jobId
-                      ? core.jobs.get(who.jobId)
-                      : undefined;
-                    return {
-                      id: reasons.candidateId,
-                      name:
-                        names.get(reasons.candidateId) ??
-                        personName(core, reasons.candidateId),
-                      job: job && job.endsAt === undefined ? job.title : null,
-                    };
-                  });
-              })(),
-            }
-          : stopKindOf(api, entry) === "own-hearing"
-            ? {
-                entryId: entry.id,
-                kind: "hearing" as const,
-                order: entry.subject,
-                name: null,
-                revoke: false,
-              }
-            : entry.kind === "state-of-the-state"
-              ? {
-                  entryId: entry.id,
-                  kind: "address" as const,
-                  order: entry.subject,
-                  name: null,
-                  revoke: false,
-                }
-              : {
-                  entryId: entry.id,
-                  kind: "order" as const,
-                  order: entry.subject,
-                  // The order's own question, worded by the bill catalog's name for it.
-                  name: names[orderQuestionOf(entry.subject) ?? ""] ?? null,
-                  revoke:
-                    brought.find((row) => row.order === entry.subject)
-                      ?.revoke ?? false,
-                },
-    );
+  const state = waitingEntries(api, person)
+    .filter((entry) => entry.stop !== null && entry.stop !== undefined)
+    .map((entry) => {
+      const stop = entry.stop!;
+      const order = stop === "executive-order";
+      return {
+        ...plain,
+        entryId: entry.id,
+        kind: STATE_PANEL_KINDS[stop] ?? stop,
+        order: entry.subject,
+        title: stateDutyLine(core, person, entry),
+        // The order's own question, worded by the bill catalog's name for it.
+        name: order
+          ? (names[orderQuestionOf(entry.subject) ?? ""] ?? null)
+          : null,
+        governmentId:
+          stop === "budget-proposal"
+            ? (governmentOfJurisdiction(api, entry.subject)?.id ??
+              entry.subject)
+            : null,
+        candidates:
+          stop === "appointment"
+            ? postCandidates(core, person, entry.subject)
+            : null,
+        answers: answersFor(
+          order &&
+            brought.find((row) => row.order === entry.subject)?.revoke === true
+            ? "executive-order-revoke"
+            : stop,
+        ),
+      };
+    });
+  return [...federal, ...local, ...state];
 }
 
-/** The player issues the order, or sets it aside. */
+/** The short kind the desk panel draws a state stop by, where it isn't the stop's own name. */
+const STATE_PANEL_KINDS: Readonly<Record<string, string>> = {
+  "budget-proposal": "budget",
+  appointment: "post",
+  "own-hearing": "hearing",
+  "state-of-the-state": "address",
+  "executive-order": "order",
+};
+
+/** The player's answer to one duty waiting on them. */
 export function ordersDecide(
   core: CoreState,
   entryId: string,
@@ -891,66 +893,78 @@ export function ordersDecide(
   const api = coreAPI(core);
   const person = controlledPerson(api);
   if (!person) throw new Error("Choose a resident first.");
-  if (how !== "issue" && how !== "decline")
-    throw new Error("Issue it or set it aside.");
-  if (entryId === BUDGET_REQUEST || entryId === JOINT_ADDRESS) {
-    if (!heldFederal(api).includes(entryId))
-      throw new Error("Nothing is waiting on you.");
-    // The president makes the request or gives the address by their own rule (their
-    // prepared answers are read on the day itself); either clears the hold.
-    if (entryId === BUDGET_REQUEST) requestBudget(api, person);
-    else deliverAddress(api, person);
+  const item = ordersView(core).find((row) => row.entryId === entryId);
+  if (!item) throw new Error("Nothing is waiting on you.");
+  if (!item.answers.some((row) => row.how === how))
+    throw new Error("That is not one of the answers.");
+  // Left to the staff: the lines the player set go back with it.
+  const setLines = item.governmentId
+    ? prioritiesSetBy(api, item.governmentId, person)
+    : undefined;
+  if (item.governmentId && how === "pass" && setLines)
+    clearBudgetPriorities(api, item.governmentId);
+  if (item.kind === "duty") {
+    if (how === "issue") doDuty(core, person, entryId);
+    else letDutyPass(core, person, entryId);
     return;
   }
-  const entry = waitingEntries(api, person).find((row) => row.id === entryId);
-  if (!entry) throw new Error("Nothing is waiting on you.");
-  if (entry.kind === "budget-proposal") {
-    // Send the lines the player set, or leave the budget to the governor's own rule.
-    const changes =
-      how === "issue"
-        ? (officeHost.prepared(api, person, "propose-budget")?.budget
-            ?.changes ?? {})
-        : undefined;
-    if (changes) clearPrepared(api, person, "propose-budget");
-    doEntry(
-      api,
-      entryId,
-      changes
-        ? { kind: "budget", changes }
-        : { kind: "budget", changes: {}, byRule: true },
-    );
+  if (item.kind === "request" || item.kind === "joint") {
+    // Let pass, the president's own rule makes it at the day's close.
+    if (how === "pass") releaseFederal(api, entryId);
+    else if (item.kind === "request")
+      requestBudget(api, person, setLines ?? {});
+    else deliverAddress(api, person, undefined, "did");
     return;
   }
-  if (entry.kind === "appointment") {
-    // Naming someone is asking them (brief J): the post stays open on the
-    // desk while the sit-down plays, and only their yes seats them.
-    if (how === "issue" && nomineeId) {
-      const asked = askHead(core, person, entry.subject, nomineeId);
-      doEntry(api, entryId, { kind: "appointment", leave: true });
-      return asked;
-    }
-    doEntry(api, entryId, {
-      kind: "appointment",
-      ...(how === "decline" ? { leave: true } : {}),
-    });
-    return;
-  }
-  if (stopKindOf(api, entry) === "own-hearing") {
-    // The chair holds the hearing (their time is spent at the committee) or lets the day pass.
-    doEntry(api, entryId, { kind: "attend", attend: how === "issue" });
-    return;
-  }
-  if (entry.kind === "state-of-the-state") {
-    // The address is given by the governor's own priorities (the staff's draft); it has no
-    // "set aside": the day's hold ends once it is given.
+  const entry = waitingEntries(api, person).find((row) => row.id === entryId)!;
+  const take = how === "issue";
+  if (how === "pass") {
     actOn(api, entry);
     return;
   }
-  const revoke =
-    pendingGovernorOrders(api, person).find(
-      (row) => row.order === entry.subject,
-    )?.revoke ?? false;
-  doEntry(api, entryId, { kind: "order", revoke, issue: how === "issue" });
+  switch (entry.kind) {
+    case "budget-proposal":
+      doEntry(api, entryId, { kind: "budget", changes: setLines ?? {} });
+      return;
+    case "appointment":
+      // Naming someone is asking them (brief J): the post stays open on the
+      // desk while the sit-down plays, and only their yes seats them.
+      if (take && nomineeId) {
+        const asked = askHead(core, person, entry.subject, nomineeId);
+        doEntry(api, entryId, { kind: "appointment", leave: true });
+        return asked;
+      }
+      // Nobody picked: the governor's own first choice, which is the character's.
+      if (take) actOn(api, entry);
+      else doEntry(api, entryId, { kind: "appointment", leave: true });
+      return;
+    case "state-of-the-state":
+      // Given by the governor's own priorities.
+      doEntry(api, entryId, {
+        kind: "address",
+        stances: ownPriorities(api, core.people.get(person)!),
+      });
+      return;
+    case "clemency":
+      doEntry(api, entryId, { kind: "clemency", grant: take });
+      return;
+    case "district-office":
+      doEntry(api, entryId, { kind: "office-hours", hold: take });
+      return;
+    case "executive-order":
+      doEntry(api, entryId, {
+        kind: "order",
+        revoke:
+          pendingGovernorOrders(api, person).find(
+            (row) => row.order === entry.subject,
+          )?.revoke ?? false,
+        issue: take,
+      });
+      return;
+    default:
+      // A sitting or a meeting: there, or away for the day.
+      doEntry(api, entryId, { kind: "attend", attend: take });
+  }
 }
 
 /** The president's open cabinet posts, each with the people it could go to, best first. */

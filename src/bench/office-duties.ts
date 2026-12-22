@@ -183,7 +183,7 @@ const townName = (core: CoreState): string =>
   String(core.placeMetadata.placeName).split(",")[0]!;
 
 /** A state officeholder's entry, in the words of the record it comes from. */
-function stateLine(
+export function stateDutyLine(
   core: CoreState,
   personId: string,
   entry: StateDayEntry,
@@ -231,6 +231,11 @@ function stateLine(
   }
 }
 
+/** One of the president's two yearly duties to Congress. */
+export const federalDutyLine = (
+  kind: "budget-request" | "joint-address",
+): string => say(kind);
+
 /**
  * Every coming duty of the offices the person holds, through a date, each on
  * its day: the local acts, the bills on the desk by their last day, and the
@@ -267,7 +272,8 @@ export function officeDutyItems(
   const said = new Map<string, string>();
   for (const entry of stateDaysAhead(api, personId, from, through)) {
     const series = `${entry.kind}:${entry.subject}`;
-    if (!said.has(series)) said.set(series, stateLine(core, personId, entry));
+    if (!said.has(series))
+      said.set(series, stateDutyLine(core, personId, entry));
     out.push({
       date: entry.date,
       line: said.get(series)!,

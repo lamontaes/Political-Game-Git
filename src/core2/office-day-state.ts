@@ -742,12 +742,22 @@ export function stopKindOf(api: CoreAPI, entry: StateDayEntry): string | null {
   if (entry.kind === "committee" || entry.kind === "interim-committee") {
     const [chamber, committee] = splitCommittee(entry.subject);
     const roster = committeeRoster(api, chamber, committee);
-    return roster?.chairId === entry.holderId ? "own-hearing" : null;
+    return roster?.chairId === entry.holderId ? "own-hearing" : "committee";
   }
   if (entry.kind === "state-of-the-state") return "state-of-the-state";
   if (entry.kind === "executive-order") return "executive-order";
   if (entry.kind === "appointment") return "appointment";
   if (entry.kind === "budget-proposal") return "budget-proposal";
+  if (entry.kind === "clemency") return "clemency";
+  if (entry.kind === "caucus") return "caucus";
+  if (entry.kind === "legislative-leaders") return "legislative-leaders";
+  // A day at the district office stops them when someone's case waits on their answer.
+  if (
+    entry.kind === "district-office" &&
+    api.state.modules.has(CASES_MODULE_ID) &&
+    casesFor(api, entry.holderId).some((row) => row.status === "open")
+  )
+    return "district-office";
   return null;
 }
 
@@ -1370,7 +1380,7 @@ export function petitionerOf(
 }
 
 /** A person's strongest stances: what they'd make the State of the State about. */
-function ownPriorities(
+export function ownPriorities(
   api: CoreAPI,
   person: Readonly<PersonState>,
 ): readonly { question: string; position: number }[] {
@@ -2069,6 +2079,14 @@ export const OFFICE_DAY_STATE_MODULE: CoreModule = {
     { kind: "appointment", byDefault: true },
     // The state budget the governor sends the legislature: the player writes the lines, the character does not.
     { kind: "budget-proposal", byDefault: true },
+    // A prisoner's petition: granted or turned down by the governor the player plays.
+    { kind: "clemency", byDefault: true },
+    // A legislator's day at the district office with cases open.
+    { kind: "district-office", byDefault: true },
+    // The routine sittings and meetings: only when the player asks.
+    { kind: "committee", byDefault: false },
+    { kind: "caucus", byDefault: false },
+    { kind: "legislative-leaders", byDefault: false },
   ],
   // The state level's acts: offers and effects, the office day's, the month's and the after-day's steps, and the acts' rows in the core's data.
   offerProviders: STATE_LEVEL.providers,

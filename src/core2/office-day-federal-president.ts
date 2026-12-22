@@ -73,6 +73,7 @@ import {
   officeActsOf,
   officeHost,
   preparedFor,
+  prioritiesSetBy,
   stopsOf,
 } from "./modules/office-day";
 import {
@@ -583,6 +584,7 @@ export function deliverAddress(
   api: CoreAPI,
   presidentId: string,
   answers?: readonly InterviewAnswer[],
+  how: "did" | "own-choice" = answers ? "did" : "own-choice",
 ): string {
   mustBePresident(api, presidentId);
   const speaker = officeholderSpeaker(api, presidentId) ?? {
@@ -651,7 +653,7 @@ export function deliverAddress(
   officeHost.keep(api, {
     personId: presidentId,
     kind: "joint-address",
-    how: answers ? "did" : "own-choice",
+    how,
     recordId: id,
     position: null,
     detail: `${address.kind}: ${statements.length} questions, ${viewers.length} viewers, ${moved} moved`,
@@ -795,11 +797,9 @@ addFederalDayPart((api, personId) => {
   if (
     budgetRequestDate(year(date)).date === date &&
     !gave(api, personId, "budget-request", date)
-  ) {
-    const prepared = preparedFor(api, personId, BUDGET_REQUEST);
-    requestBudget(api, personId, prepared?.changes);
-    clearPrepared(api, personId, BUDGET_REQUEST);
-  }
+  )
+    // The lines the president set on the Budgets screen, else their own rule.
+    requestBudget(api, personId, prioritiesSetBy(api, "US", personId));
   if (
     budgetRequestDate(year(tomorrow)).date === tomorrow &&
     stops["budget-request"]
