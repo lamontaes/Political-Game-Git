@@ -11,7 +11,12 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { countPlaces } from "../../../src/core2/electorate";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { knockDoors } from "../../../src/core2/modules/campaigns";
+import { closenessBetween } from "../../../src/core2/closeness";
+import {
+  CAMPAIGNS_MODULE_ID,
+  knockDoors,
+  pledgesOf,
+} from "../../../src/core2/modules/campaigns";
 import {
   fileCandidacy,
   openContests,
@@ -42,6 +47,7 @@ it("people met at their doors still stand for the rest of the district", () => {
     advanceToFilingOpen(core);
     const api = coreAPI(core);
     let filingId: string | null = null;
+    let contestId = "";
     for (const contest of openContests(api)) {
       const result = fileCandidacy(api, {
         personId: playerId,
@@ -50,6 +56,7 @@ it("people met at their doors still stand for the rest of the district", () => {
       });
       if (result.status !== "refused") {
         filingId = result.filing.id;
+        contestId = contest.id;
         break;
       }
     }
@@ -116,6 +123,36 @@ it("people met at their doors still stand for the rest of the district", () => {
           .map((v) => [v.id, [v.readiness, v.incumbentLean, v.weight]]),
       );
     expect(stand(after), where).toEqual(stand(before));
+
+    // A yes at the door and a friendship with a candidate are this town's: the
+    // people given them stand for everyone else exactly as they did.
+    for (const id of filledIn) {
+      api.meet(id, playerId, {
+        placeId: core.people.get(id)!.householdId,
+        sourceId: `test:${id}`,
+        cause: "neighbors",
+        hours: 40,
+      });
+      api
+        .moduleState(CAMPAIGNS_MODULE_ID)
+        .table("pledges")
+        .put({
+          id: `${id}|${contestId}|${playerId}`,
+          voterId: id,
+          candidateId: playerId,
+          contestId,
+          date: core.date,
+          canvasserId: playerId,
+          causeId: null,
+          firmness: 1,
+        });
+      expect(pledgesOf(api, id).length, `${where}: ${id}`).toBeGreaterThan(0);
+      expect(
+        closenessBetween(core, id, playerId),
+        `${where}: ${id}`,
+      ).toBeGreaterThan(0);
+    }
+    expect(read(), `${where}: a yes or a friendship carried`).toEqual(after);
 
     // What a place counted from afar makes of it, with no candidate campaigning.
     const cast = (sample: typeof before) =>
