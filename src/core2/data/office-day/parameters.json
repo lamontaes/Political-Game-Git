@@ -47,7 +47,7 @@
       "spread": [30, 40]
     },
     "dutyMinute": {
-      "role": "level",
+      "role": "coefficient",
       "value": 540,
       "tag": "TUNABLE",
       "source": "The earliest a duty of a local office stops the player on its day: 9:00 a.m., the hour the desk and the state office day use. On a day the holder's own job has a shift, the stop waits for the last shift's end.",
