@@ -19,7 +19,7 @@
   ],
   "needs": [
     "You have a child of fourteen or fifteen at home",
-    "Money has been tight in your house this year"
+    "You're behind on the rent, or missed a payment this year"
   ],
   "fills": [
     "What a school or a state asks before a fifteen-year-old can work follows the law where you live",
@@ -61,12 +61,6 @@
       "id": "t3",
       "who": "narrator",
       "text": "It isn't for school. The school's name is on it, but it says APPLICATION FOR WORK PERMIT, and halfway down somebody has filled in \"dishwasher, 5 to 10.\"",
-      "swaps": [
-        {
-          "when": "your child's records say something else about work",
-          "text": "It isn't for school. The school's name is on it, but it says APPLICATION FOR WORK PERMIT, and halfway down somebody has filled in \"kitchen help, 5 to 10.\""
-        }
-      ],
       "replies": [
         {
           "text": "Tess. What is this?",

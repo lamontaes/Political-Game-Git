@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "hana",
-      "role": "your upstairs neighbor, who voted for the one who lost",
+      "role": "your upstairs neighbor, who voted for the one who lost, who has a sister and lives by herself",
       "example": "Hana Brandt",
       "age": 44,
       "knows_you": "You carry each other's packages up; you've never talked about this",
@@ -137,10 +137,6 @@
       "text": "She works another corner loose, and it tears. Now it's half a flag.",
       "replies": [
         {
-          "text": "Did you ever ask anybody about the grapefruit?",
-          "next": "f1"
-        },
-        {
           "text": "Leave it on. You've got a right to it.",
           "next": "f2"
         },
@@ -186,6 +182,10 @@
       "who": "hana",
       "text": "I know I've got a right to it. I've got a right to it, and I've got to be there at six, in the dark, with a grapefruit.",
       "replies": [
+        {
+          "text": "Did you ever ask anybody about it?",
+          "next": "f1"
+        },
         {
           "text": "I'll drive you tomorrow.",
           "next": "z2"

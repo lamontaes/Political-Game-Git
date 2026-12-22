@@ -18,7 +18,7 @@
     },
     {
       "id": "opp",
-      "role": "the one you beat",
+      "role": "the one you beat, married",
       "example": "Curtis Bell",
       "age": 58,
       "knows_you": "You ran against him all year",
@@ -323,7 +323,7 @@
         {
           "text": "By spring.",
           "next": "e1",
-          "lie": "You have no idea if it can be done by spring."
+          "lie": "always"
         },
         {
           "text": "I don't know how long it takes. I'll tell you when I know.",

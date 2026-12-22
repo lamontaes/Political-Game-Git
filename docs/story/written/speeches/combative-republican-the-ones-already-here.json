@@ -15,7 +15,7 @@
   "suits": {
     "year": "bad",
     "party": "Republican",
-    "temper": ["reserved", "solemn", "duty-bound", "stubborn"],
+    "temper": ["reserved", "serious", "duty-bound", "stubborn"],
     "congress": "any",
     "margin": "any"
   },
@@ -93,7 +93,7 @@
     ],
     "helped": [
       {
-        "when": "their work pays little or is easy to replace",
+        "when": "their work pays little",
         "text": "That's me. That's my whole life he was telling them about. I never heard one of them say it before."
       },
       {

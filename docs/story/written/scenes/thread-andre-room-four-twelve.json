@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "terrence",
-      "role": "the man on the road crew who got hit",
+      "role": "the man on the road crew who got hit, who has a sister",
       "example": "Terrence Boone",
       "age": 29,
       "knows_you": "Doesn't, until Andre says it",
@@ -18,7 +18,7 @@
     },
     {
       "id": "man",
-      "role": "the barber you'd made a promise to",
+      "role": "the barber you'd made a promise to, married, with children",
       "example": "Andre Whitaker",
       "age": 34,
       "knows_you": "You kept your word to him",

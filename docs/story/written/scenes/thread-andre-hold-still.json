@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "man",
-      "role": "the barber you'd made a promise to",
+      "role": "the barber you'd made a promise to, married, with children",
       "example": "Andre Whitaker",
       "age": 34,
       "knows_you": "Told people to vote for you",
@@ -19,7 +19,7 @@
     },
     {
       "id": "reggie",
-      "role": "an old man who gets his hair cut at Andre's",
+      "role": "an old man who gets his hair cut at Andre's, a widower with a grown daughter",
       "example": "Reggie Tate",
       "age": 81,
       "knows_you": "Voted for you, his first time in years",

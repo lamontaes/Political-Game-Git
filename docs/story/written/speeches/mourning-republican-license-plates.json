@@ -20,7 +20,7 @@
   "suits": {
     "year": "any",
     "party": "Republican",
-    "temper": ["religious", "solemn", "comforting", "duty-bound"],
+    "temper": ["religious", "serious", "comforting", "duty-bound"],
     "congress": "any",
     "margin": "any"
   },
@@ -99,7 +99,7 @@
     ],
     "hurt": [
       {
-        "when": "they worry about federal spending on record",
+        "when": "they're for spending cuts before the debt limit goes up",
         "text": "Then who's ever going to stop building on the river? Not if somebody else is always paying."
       },
       {

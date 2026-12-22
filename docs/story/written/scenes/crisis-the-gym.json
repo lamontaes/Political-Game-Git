@@ -18,7 +18,7 @@
     },
     {
       "id": "man",
-      "role": "a man looking for his wife",
+      "role": "a man looking for his wife, married, with a little girl",
       "example": "Neil Aoki",
       "age": 35,
       "knows_you": "Voted for you, or doesn't remember",
@@ -348,7 +348,7 @@
       "swaps": [
         {
           "when": "chose:c3",
-          "text": "For a second nobody moves. Then a boy about fifteen takes off his socks. After that it's all of them, and they're so glad to have something to do that a few of them run. The man with the keys stops by you. \"I'm Neil,\" he says. \"I've got a truck.\""
+          "text": "For a second nobody moves. Then a boy about fifteen takes off his socks. After that it's all of them, and they're so glad to have something to do that a few of them run. The man with the keys stops by you. \"I'm Neil Aoki,\" he says. \"I've got a truck.\""
         }
       ]
     },

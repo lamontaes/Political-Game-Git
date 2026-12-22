@@ -45,14 +45,8 @@
     {
       "id": "a1",
       "who": "omar",
-      "text": "Three people wanted it. One of them can't start till June, and one of them's your cousin. And there's her.",
-      "next": "a2",
-      "swaps": [
-        {
-          "when": "you don't have a cousin",
-          "text": "Three people wanted it. One of them can't start till June, and one of them thought it was for the zoo. And there's her."
-        }
-      ]
+      "text": "Three people wanted it. One of them can't start till June, and one of them thought it was for the zoo. And there's her.",
+      "next": "a2"
     },
     {
       "id": "a2",

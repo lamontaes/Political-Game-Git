@@ -18,7 +18,7 @@
     },
     {
       "id": "opp",
-      "role": "your opponent",
+      "role": "your opponent, the parent of children at home",
       "example": "Dana Whitlock",
       "age": 41,
       "knows_you": "Two other forums, and a handshake",

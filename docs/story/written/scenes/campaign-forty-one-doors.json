@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "gabe",
-      "role": "your best volunteer",
+      "role": "your best volunteer, who has a sister",
       "example": "Gabe Linden",
       "age": 24,
       "knows_you": "Every weekend since spring",
@@ -20,11 +20,12 @@
   "needs": [
     "You're running for something",
     "The paper printed that you lied at the debate",
-    "A volunteer of yours has been defending you"
+    "A volunteer of yours spent an evening knocking on doors for you since the debate"
   ],
   "fills": [
     "The lie is the one on your record; in the lines it's the bus tax",
-    "The opponent's name, and 'she' and 'her' for them, come from that person's record"
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "Forty-one is how many doors that volunteer knocked on that one evening; the game keeps the number with the evening"
   ],
   "sources": [
     "Santa Barbara Corpus of Spoken American English, SBC001 and SBC034. Shape taken: a person who starts with the small thing he can say and gets to the big one late.",
@@ -35,13 +36,13 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Gabe is sitting on the bumper of his car with the back open and your signs in it. He usually has a list by now and a joke about somebody's dog. He's got the newspaper folded up small.",
+      "text": "Gabe Linden, who's been knocking on doors for you, is sitting on the bumper of his car with the back open and your signs in it. He usually has a list by now and a joke about somebody's dog. He's got the newspaper folded up small.",
       "next": "a2"
     },
     {
       "id": "a2",
       "who": "gabe",
-      "text": "There's a guy on Alder who gave me a sandwich. Because I was so nice about it. I stood there for like twenty minutes, and I told him you never asked for that tax. I said Whitlock was making it up.",
+      "text": "There's a guy on Alder who gave me a sandwich the other night. Because I was so nice about it. I stood there for like twenty minutes, and I told him you never asked for that tax. I said Whitlock was making it up.",
       "replies": [
         {
           "text": "Gabe.",
@@ -77,7 +78,7 @@
     {
       "id": "b0",
       "who": "gabe",
-      "text": "I went home, and I counted. I keep the sheets. It was forty-one houses. I told forty-one people that it was a lie. I called her a liar. I don't even talk like that. I ate the guy's sandwich.",
+      "text": "I went home, and I counted. I keep the sheets. It was forty-one houses, just that one night. I told forty-one people that it was a lie. I called her a liar. I don't even talk like that. I ate the guy's sandwich.",
       "replies": [
         {
           "text": "You didn't know. That's on me, it isn't on you.",

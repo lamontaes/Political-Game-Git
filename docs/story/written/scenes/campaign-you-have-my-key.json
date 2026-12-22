@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "friend",
-      "role": "your best friend",
+      "role": "your best friend, divorced, with a child in school, a sister and a mother living",
       "example": "Renee Castillo",
       "age": 36,
       "knows_you": "Since high school. She has a key to your place.",
@@ -19,7 +19,7 @@
   ],
   "needs": [
     "You're running for something",
-    "You have a close friend of many years",
+    "You have a close friend",
     "Your friend differs with you on a stand you're running on"
   ],
   "fills": [

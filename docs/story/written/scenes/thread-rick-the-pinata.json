@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "denise",
-      "role": "your brother's wife",
+      "role": "your brother's wife, who has a sister",
       "example": "Denise Marsh",
       "age": 41,
       "knows_you": "Fifteen years",
@@ -56,7 +56,7 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "You're holding the rope for the piñata. Rick's inside looking for a bigger stick. Denise has come over to stand next to you, with a stack of paper plates against her chest.",
+      "text": "You're holding the rope for the piñata. It's Pearl's birthday, and she's seven. Her dad's inside looking for a bigger stick. Denise has come over to stand next to you, with a stack of paper plates against her chest.",
       "next": "a2"
     },
     {
@@ -115,7 +115,7 @@
     {
       "id": "b4",
       "who": "narrator",
-      "text": "Pearl, who's seven today, swings and gets the fence. Eight or nine other kids are screaming at her which way to go.",
+      "text": "Pearl swings and gets the fence. Eight or nine other kids are screaming at her which way to go.",
       "next": "c1"
     },
     {

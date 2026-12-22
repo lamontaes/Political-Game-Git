@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "danny",
-      "role": "the member from the other side you work with",
+      "role": "the member from the other side you work with, married, with a daughter in school, whose mother is living",
       "example": "Rep. Danny Ruiz",
       "age": 40,
       "knows_you": "Your friend, and it's a secret",
@@ -28,7 +28,7 @@
     },
     {
       "id": "cand",
-      "role": "the one your party's running against him",
+      "role": "the one your party's running against him, who has a brother",
       "example": "Kit Lowry",
       "age": 28,
       "knows_you": "Has your picture on the bus",

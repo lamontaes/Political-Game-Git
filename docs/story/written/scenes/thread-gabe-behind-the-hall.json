@@ -11,14 +11,14 @@
       "role": "the volunteer who told people you hadn't lied",
       "example": "Gabe Linden",
       "age": 24,
-      "knows_you": "Every weekend since spring",
+      "knows_you": "He's knocked on doors for you",
       "wants": "Not to go back to the tire shop",
       "knows": "The phones went well",
       "has_wrong": "Thinks a job with you would make up for it"
     },
     {
       "id": "burt",
-      "role": "a man who gave him a sandwich",
+      "role": "a man who gave him a sandwich, married",
       "example": "Burt Hanley",
       "age": 58,
       "knows_you": "Voted for you before the paper came out",
@@ -29,7 +29,7 @@
     }
   ],
   "needs": [
-    "It's election night, and they're still counting",
+    "It's election night, the polls have closed, and there's no result yet",
     "Gabe Linden is still working for you"
   ],
   "fills": [
@@ -226,7 +226,7 @@
       ],
       "replies": [
         {
-          "text": "(Let Burt answer.)",
+          "text": "(Let him answer.)",
           "next": "f4"
         },
         {
@@ -244,7 +244,7 @@
     {
       "id": "g1",
       "who": "narrator",
-      "text": "Somebody inside yells a number, and then a lot of people are talking at once. Nobody comes out to get you. Burt says he'll go around and sign the thing.",
+      "text": "Somebody inside yells a number, and then a lot of people are talking at once. Nobody comes out to get you. Mr. Hanley says he'll go around and sign the thing.",
       "next": "g2"
     },
     {

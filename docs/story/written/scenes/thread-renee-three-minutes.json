@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "renee",
-      "role": "your best friend",
+      "role": "your best friend, with a daughter in school",
       "example": "Renee Castillo",
       "age": 37,
       "knows_you": "Since high school. She has a key to your place.",
@@ -158,7 +158,7 @@
     {
       "id": "f1",
       "who": "narrator",
-      "text": "Tolliver looks down the table, one member at a time, trying to work out which one it was. It doesn't take him long.",
+      "text": "The council president looks down the table, one member at a time, trying to work out which one it was. It doesn't take him long.",
       "next": "g1"
     },
     {

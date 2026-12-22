@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "caller",
-      "role": "a woman who calls for a polling company; she never gives her name",
+      "role": "a woman who calls for a polling company; she never gives her name, the mother of a grown son",
       "example": "",
       "age": 49,
       "knows_you": "Has your number on a list",
@@ -17,7 +17,7 @@
       "has_wrong": "Thought she could read the last question without hearing the answer"
     }
   ],
-  "needs": ["You have a phone"],
+  "needs": [],
   "suits": {
     "speech": [
       "combative",

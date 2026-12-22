@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "man",
-      "role": "a barber with a shop on the street they're going to dig up",
+      "role": "a barber with a shop on the street they're going to dig up, married, with children",
       "example": "Andre Whitaker",
       "age": 34,
       "knows_you": "You came in with a flyer five minutes ago",
@@ -19,7 +19,7 @@
     },
     {
       "id": "reggie",
-      "role": "an old man waiting for a haircut",
+      "role": "an old man waiting for a haircut, a widower",
       "example": "Reggie Tate",
       "age": 81,
       "knows_you": "Not at all",

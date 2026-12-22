@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "driver",
-      "role": "the man delivering your refrigerator",
+      "role": "the man delivering your refrigerator, whose father farmed, and has died; he has an older sister",
       "example": "Dean Ostrander",
       "age": 48,
       "knows_you": "You signed his clipboard two minutes ago",
@@ -160,7 +160,7 @@
     {
       "id": "d4",
       "who": "driver",
-      "text": "Okay. Two more, and then there's the turn. Left side down.",
+      "text": "Okay. Two more, and then there's the turn. Left side down. I'm Dean Ostrander, by the way.",
       "replies": [
         {
           "text": "(Left side down.)",

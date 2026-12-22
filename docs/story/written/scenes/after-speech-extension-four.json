@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "boss",
-      "role": "your boss",
+      "role": "your boss, married",
       "example": "Glenn Pike",
       "age": 57,
       "knows_you": "Signs your time card; you've never been in here with the door shut",
@@ -272,7 +272,7 @@
     {
       "id": "y2",
       "who": "boss",
-      "text": "Well, I'm not going to say it again. I'll leave the paper in the drawer, though. It's got your name on it. I can't use it for anybody else.",
+      "text": "Well, I'm not going to say it again. I'll leave the paper in the drawer. It's got your name on it. I can't use it for anybody else.",
       "end": "You go back out. Rita doesn't look up, and she's the first one who always looks up.",
       "records": [
         "You turned down your boss's offer to help you with a loan",

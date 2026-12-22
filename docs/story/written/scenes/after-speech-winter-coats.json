@@ -8,7 +8,7 @@
   "people": [
     {
       "id": "curtis",
-      "role": "a neighbor two doors down",
+      "role": "a neighbor two doors down, married",
       "example": "Curtis Dell",
       "age": 44,
       "knows_you": "To talk to over the fence",
@@ -31,7 +31,7 @@
   "needs": [
     "A deadly disaster somewhere else in the country in the last two months",
     "The speech was about it",
-    "You have neighbors"
+    "You know somebody in town who isn't family or a coworker"
   ],
   "suits": {
     "speech": ["mourning"]
