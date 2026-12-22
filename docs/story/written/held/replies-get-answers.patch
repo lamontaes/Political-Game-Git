@@ -1,0 +1,865 @@
+diff --git a/data/english/parts/scene-talk.json b/data/english/parts/scene-talk.json
+index dac85d9008..ab8f2c9cc6 100644
+--- a/data/english/parts/scene-talk.json
++++ b/data/english/parts/scene-talk.json
+@@ -12432,6 +12432,15 @@
+           "move": "accept",
+           "role": "asker",
+           "after": "thank"
++        },
++        {
++          "subject": "scene",
++          "purpose": "rival-word",
++          "key": "news-received",
++          "step": "follow",
++          "move": "accept",
++          "role": "asker",
++          "after": "promise"
+         }
+       ],
+       "origin": "authored",
+@@ -36646,7 +36655,17 @@
+           "role": "asked",
+           "purpose": "introduction",
+           "key": "arrival",
+-          "after": "press",
++          "after": "scene-talk.follow-press.why-not",
++          "requiresFacts": ["employer"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "introduction",
++          "key": "arrival",
++          "after": "scene-talk.follow-press.even-an-hour",
+           "requiresFacts": ["employer"]
+         }
+       ],
+@@ -49274,7 +49293,17 @@
+           "role": "asked",
+           "purpose": "introduction",
+           "key": "arrival",
+-          "after": "press",
++          "after": "scene-talk.follow-press.why-not",
++          "onlyWhen": ["employer"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "introduction",
++          "key": "arrival",
++          "after": "scene-talk.follow-press.even-an-hour",
+           "onlyWhen": ["employer"]
+         },
+         {
+@@ -49284,7 +49313,7 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.why-not",
+           "onlyWhen": ["employer"]
+         },
+         {
+@@ -49294,7 +49323,17 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.even-an-hour",
++          "onlyWhen": ["employer"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.why-not",
+           "onlyWhen": ["schoolmate", "school"]
+         },
+         {
+@@ -49304,7 +49343,27 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.even-an-hour",
++          "onlyWhen": ["schoolmate", "school"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.why-not",
++          "onlyWhen": ["meeting", "body"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.even-an-hour",
+           "onlyWhen": ["meeting", "body"]
+         }
+       ],
+@@ -49330,7 +49389,17 @@
+           "role": "asked",
+           "purpose": "introduction",
+           "key": "arrival",
+-          "after": "press",
++          "after": "scene-talk.follow-press.why-not",
++          "onlyWhen": ["employer"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "introduction",
++          "key": "arrival",
++          "after": "scene-talk.follow-press.even-an-hour",
+           "onlyWhen": ["employer"]
+         },
+         {
+@@ -49340,7 +49409,7 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.why-not",
+           "onlyWhen": ["employer"]
+         },
+         {
+@@ -49350,7 +49419,17 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.even-an-hour",
++          "onlyWhen": ["employer"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.why-not",
+           "onlyWhen": ["schoolmate", "school"]
+         },
+         {
+@@ -49360,7 +49439,27 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.even-an-hour",
++          "onlyWhen": ["schoolmate", "school"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.why-not",
++          "onlyWhen": ["meeting", "body"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.even-an-hour",
+           "onlyWhen": ["meeting", "body"]
+         }
+       ],
+@@ -65961,11 +66060,11 @@
+         {
+           "subject": "scene",
+           "step": "reply",
+-          "move": "agree",
++          "move": "decline",
+           "role": "asked",
+           "purpose": "letter-ask",
+           "key": "news-received",
+-          "after": "press"
++          "after": "scene-talk.follow-press.is-it-me"
+         }
+       ],
+       "bearing": "contrite",
+@@ -65990,7 +66089,16 @@
+           "role": "asked",
+           "purpose": "letter-ask",
+           "key": "news-received",
+-          "after": "press"
++          "after": "scene-talk.reply-confront.why-though"
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "letter-ask",
++          "key": "news-received",
++          "after": "scene-talk.follow-press.why-not-though"
+         },
+         {
+           "subject": "scene",
+@@ -65999,7 +66107,17 @@
+           "role": "asked",
+           "purpose": "introduction",
+           "key": "arrival",
+-          "after": "press",
++          "after": "scene-talk.follow-press.why-not",
++          "onlyWhen": ["employer"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "introduction",
++          "key": "arrival",
++          "after": "scene-talk.follow-press.even-an-hour",
+           "onlyWhen": ["employer"]
+         },
+         {
+@@ -66009,7 +66127,7 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.why-not",
+           "onlyWhen": ["employer"]
+         },
+         {
+@@ -66019,7 +66137,17 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.even-an-hour",
++          "onlyWhen": ["employer"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.why-not",
+           "onlyWhen": ["schoolmate", "school"]
+         },
+         {
+@@ -66029,7 +66157,27 @@
+           "role": "asked",
+           "purpose": "friend-ask",
+           "key": "routine",
+-          "after": "press",
++          "after": "scene-talk.follow-press.even-an-hour",
++          "onlyWhen": ["schoolmate", "school"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.why-not",
++          "onlyWhen": ["meeting", "body"]
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "friend-ask",
++          "key": "routine",
++          "after": "scene-talk.follow-press.even-an-hour",
+           "onlyWhen": ["meeting", "body"]
+         }
+       ],
+@@ -66762,7 +66910,16 @@
+           "role": "asked",
+           "purpose": "letter-ask",
+           "key": "news-received",
+-          "after": "press"
++          "after": "scene-talk.reply-confront.why-though"
++        },
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "letter-ask",
++          "key": "news-received",
++          "after": "scene-talk.follow-press.why-not-though"
+         }
+       ],
+       "bearing": "contrite",
+diff --git a/src/director/conversation.ts b/src/director/conversation.ts
+index 139a9ed4a3..bc839bc6b5 100644
+--- a/src/director/conversation.ts
++++ b/src/director/conversation.ts
+@@ -113,6 +113,7 @@ import {
+   hear,
+   heardNow,
+   heardRows,
++  withAlsoHeard,
+   withHeard,
+ } from "./talk-heard";
+ import { DEFAULT_DIRECTOR_DATA, type Director } from "./ledger";
+@@ -4902,7 +4903,7 @@ function sayGiveBack(
+   const told = (line.wording?.facts ?? []).flatMap((fact) =>
+     back.learned[fact] ? [back.learned[fact]!] : [],
+   );
+-  if (told.length) {
++  if (told.length && !conversation.look) {
+     const id = `${eventId}:give`;
+     applyCoreEvent(core as CoreState, {
+       id,
+@@ -5259,7 +5260,7 @@ function raiseSubject(
+   // Who a relative of theirs is, the player now knows (and so does anyone
+   // else in the room), told the way a true answer is: the next talk asks
+   // after them by name instead of introducing them again.
+-  if (subject.kind === "kin" && subject.own) {
++  if (subject.kind === "kin" && subject.own && !conversation.look) {
+     const toldId = `conversation:${otherId}:${playerId}:${core.date}:${conversation.lines.length}:${subject.id}`;
+     applyCoreEvent(core as CoreState, {
+       id: toldId,
+@@ -6205,9 +6206,25 @@ const FEDERAL_WORDS = saidAsData.federal;
+  */
+ export function noteHeard(core: CoreState, conversation: Conversation): void {
+   if (conversation.look) return;
++  for (const part of heardKeys(core, conversation))
++    hear(core, conversation.playerId, {
++      key: `${HEARD_PREFIX}${part}`,
++      value: part,
++      learnedAt: core.date,
++      sourceId: `conversation:${conversation.playerId}:${conversation.otherId}:${core.date}`,
++      access: "perceived",
++    });
++}
++
++/** What the player has heard in a talk so far, by the keys it is kept under. */
++function heardKeys(
++  core: Readonly<CoreState>,
++  conversation: Conversation,
++): string[] {
++  const keys: string[] = [];
+   for (const line of conversation.lines) {
+     if (line.speakerId === conversation.playerId) continue;
+-    for (const part of [
++    keys.push(
+       ...(line.wording?.parts ?? []),
+       // Who said each piece, for that speaker's least recently used wording.
+       ...(line.wording?.parts ?? []).map(
+@@ -6224,27 +6241,14 @@ export function noteHeard(core: CoreState, conversation: Conversation): void {
+       // A figure of the speaker's own said in it (what they make an hour),
+       // by its words, so it is said to the player once in its wait.
+       ...ownFiguresSaid(core, line),
+-    ])
+-      hear(core, conversation.playerId, {
+-        key: `${HEARD_PREFIX}${part}`,
+-        value: part,
+-        learnedAt: core.date,
+-        sourceId: `conversation:${conversation.playerId}:${conversation.otherId}:${core.date}`,
+-        access: "perceived",
+-      });
++    );
+   }
+   // The replies offered to the player are kept too: the next talk today
+   // offers other wordings while one fits ("Don't be late, then." to two
+   // people one morning; lead, Nov 12).
+   for (const choice of conversation.choices)
+-    for (const part of choice.wording?.parts ?? [])
+-      hear(core, conversation.playerId, {
+-        key: `${HEARD_PREFIX}${part}`,
+-        value: part,
+-        learnedAt: core.date,
+-        sourceId: `conversation:${conversation.playerId}:${conversation.otherId}:${core.date}`,
+-        access: "perceived",
+-      });
++    keys.push(...(choice.wording?.parts ?? []));
++  return keys;
+ }
+ 
+ /** The speaker's own figures a line said, as heard keys: their hourly pay, from their job record. */
+@@ -7219,6 +7223,10 @@ function offerChoices(
+   const { last, facts, turn } = menu;
+   offerWorded(menu);
+   offerTakingIn(menu);
++  if (!conversation.look)
++    conversation.choices = conversation.choices.filter((choice) =>
++      getsAnswer(core, conversation, data, choice),
++    );
+   // The other person's last line, by the move it made: a question asks.
+   const before = conversation.lines.at(-one);
+   conversation.choices = shapeMenu(core, playerId, conversation.choices, {
+@@ -7237,7 +7245,48 @@ function offerChoices(
+       knowsTruth: () => knowsTruth(core, otherId, playerId, last.subject.own!),
+     })
+   )
+-    conversation.lies = lieChoices(core, conversation, data, turn, facts);
++    conversation.lies = lieChoices(
++      core,
++      conversation,
++      data,
++      turn,
++      facts,
++    ).filter(
++      (lie) => conversation.look || getsAnswer(core, conversation, data, lie),
++    );
++}
++
++/**
++ * Whether the other person says anything back to a reply. A reply that would
++ * be the talk's last word is not offered (the CTO, Dec 22: "make a reply
++ * always get its answer"): at home nobody says goodbye or a bare "Okay.", so
++ * nothing would follow it. It is said on a copy of the talk that is only a
++ * look, so nothing is recorded or learned.
++ */
++function getsAnswer(
++  core: Readonly<CoreState>,
++  conversation: Conversation,
++  data: ConversationData,
++  choice: ConversationChoice,
++): boolean {
++  const look: Conversation = {
++    ...conversation,
++    look: true,
++    lines: [...conversation.lines],
++    choices: [choice],
++    lies: [],
++    used: [...conversation.used],
++    recorded: [...conversation.recorded],
++    topics: [...conversation.topics],
++    questions: [...(conversation.questions ?? [])],
++    pointed: [...(conversation.pointed ?? [])],
++  };
++  withAlsoHeard(heardKeys(core, conversation), () =>
++    sayNow(core as CoreState, look, choice.key, data),
++  );
++  return look.lines
++    .slice(conversation.lines.length)
++    .some((line) => line.speakerId === conversation.otherId);
+ }
+ 
+ /**
+@@ -7851,6 +7900,7 @@ function sayNow(
+     hearers,
+     doubted: false,
+     tell: (id, own) => {
++      if (conversation.look) return;
+       applyCoreEvent(core, {
+         id,
+         date: core.date,
+@@ -7879,7 +7929,8 @@ function sayNow(
+   const { last } = said;
+   const promise =
+     !choice.lie && conversation.director ? promiseOfRaised(last.subject) : null;
+-  if (promise) answerPromise(core, promise, playerId, choice.move);
++  if (promise && !conversation.look)
++    answerPromise(core, promise, playerId, choice.move);
+   // The families that answer a reply, in order, the first to take it ending
+   // the turn: a veto, where they stand (why, then a take), the address's
+   // point, news, a day's own subject.
+@@ -7926,6 +7977,12 @@ function recordAnswer(said: PlayerReply, source: Source): void {
+   const player = core.people.get(playerId)!;
+   if (choice.lie && choice.claim) {
+     const claim = choice.claim;
++    // Only a look: whether they would doubt it, with nothing recorded.
++    if (conversation.look) {
++      const other = core.people.get(otherId);
++      said.doubted = !!other && doubtsClaim(core, other, playerId);
++      return;
++    }
+     // The exact claim and who heard it; the director keeps it as a lie.
+     applyCoreEvent(core, {
+       id: eventId,
+@@ -8000,7 +8057,9 @@ function answersVeto(said: PlayerReply): boolean {
+   const { playerId, otherId } = conversation;
+   const veto = !choice.lie ? vetoOfRaised(last.subject) : null;
+   if (!veto) return false;
+-  const answered = answerVeto(core, veto.actId, playerId, otherId, choice.move);
++  const answered = conversation.look
++    ? null
++    : answerVeto(core, veto.actId, playerId, otherId, choice.move);
+   const back = answerBack(core, {
+     kind: last.kind,
+     replyMove: choice.move,
+@@ -8044,6 +8103,7 @@ function doubtsAnswer(said: PlayerReply): void {
+ /** Talking is time together, recorded through the core's own writer; the listener remembers what the talk was about. */
+ function recordContact(said: PlayerReply): void {
+   const { core, conversation, data, eventId, hearers } = said;
++  if (conversation.look) return;
+   const { playerId, otherId } = conversation;
+   const api = coreAPI(core);
+   for (const hearerId of hearers)
+@@ -8101,7 +8161,7 @@ function answersOwnView(said: PlayerReply): boolean {
+     return true;
+   }
+   if (!ownViewTakes(choice.move)) return false;
+-  if (last.subject.news?.question) {
++  if (last.subject.news?.question && !conversation.look) {
+     const question = last.subject.news.question;
+     for (const hearerId of hearers) {
+       learnView(
+@@ -8520,7 +8580,11 @@ function answerNews(
+ ): void {
+   const { otherId, playerId } = conversation;
+   const api = coreAPI(core);
+-  if (newsTakesSide(choice.move) && last.subject.news?.question) {
++  if (
++    newsTakesSide(choice.move) &&
++    last.subject.news?.question &&
++    !conversation.look
++  ) {
+     const stance = stanceRow(api, playerId, last.subject.news.question);
+     for (const hearerId of hearers)
+       learnView(api, hearerId, playerId, [stance?.id ?? playerId], eventId);
+diff --git a/src/director/data/purpose-arcs.json b/src/director/data/purpose-arcs.json
+index 18715cbd49..6396300062 100644
+--- a/src/director/data/purpose-arcs.json
++++ b/src/director/data/purpose-arcs.json
+@@ -605,7 +605,7 @@
+         "ask": ["answer", "promise"],
+         "comfort": ["thank"],
+         "thank": ["thank"],
+-        "press": ["promise"]
++        "press": ["promise", "decline"]
+       },
+       "endings": [
+         {
+@@ -2277,7 +2277,7 @@
+       "replies": ["agree", "decline"],
+       "follow": {
+         "agree": ["thank"],
+-        "decline": ["press"],
++        "decline": ["press", "accept"],
+         "refuse": ["accept"],
+         "relent": ["thank"]
+       },
+@@ -2458,7 +2458,7 @@
+       "replies": ["ask", "promise", "thank"],
+       "follow": {
+         "ask": ["answer"],
+-        "promise": ["thank"],
++        "promise": ["thank", "accept"],
+         "thank": ["accept"]
+       },
+       "again": {
+@@ -3204,7 +3204,7 @@
+         "decline": ["accept", "press"]
+       },
+       "again": {
+-        "press": ["agree", "promise"],
++        "press": ["agree", "promise", "decline"],
+         "answer": ["agree", "promise", "decline"]
+       },
+       "endings": [
+@@ -3271,7 +3271,7 @@
+         "decline": ["accept", "press"]
+       },
+       "again": {
+-        "press": ["agree"],
++        "press": ["agree", "decline"],
+         "answer": ["agree", "decline"]
+       },
+       "endings": [
+@@ -3309,7 +3309,7 @@
+         "decline": ["press", "accept"]
+       },
+       "again": {
+-        "press": ["agree"],
++        "press": ["agree", "decline"],
+         "answer": ["agree", "decline"]
+       },
+       "endings": [
+@@ -3348,7 +3348,7 @@
+         "decline": ["press", "accept"]
+       },
+       "again": {
+-        "press": ["agree", "promise"],
++        "press": ["agree", "promise", "decline"],
+         "answer": ["agree", "promise", "decline"]
+       },
+       "endings": [
+@@ -3386,7 +3386,7 @@
+         "decline": ["press", "accept"]
+       },
+       "again": {
+-        "press": ["agree"],
++        "press": ["agree", "decline"],
+         "answer": ["agree", "decline"]
+       },
+       "endings": [
+@@ -3424,7 +3424,7 @@
+         "decline": ["press", "accept"]
+       },
+       "again": {
+-        "press": ["agree"],
++        "press": ["agree", "decline"],
+         "answer": ["agree", "decline"]
+       },
+       "endings": [
+diff --git a/src/director/scene-talk.ts b/src/director/scene-talk.ts
+index b384af0769..79a398700a 100644
+--- a/src/director/scene-talk.ts
++++ b/src/director/scene-talk.ts
+@@ -3055,8 +3055,6 @@ export function composeSceneTalk(
+       lastAsker: statement,
+     },
+   ];
+-  // The led path's chosen replies, in order, for the flat view.
+-  const ledChoices = new Map<TreeNode, TreeReply>();
+ 
+   /**
+    * Opens a next beat on a node where the reply settled the purpose
+@@ -3071,7 +3069,7 @@ export function composeSceneTalk(
+     node: TreeNode,
+     path: Path,
+     reply: SceneTalkLine,
+-    lastAsker: SceneTalkLine,
++    lastAsker: Pick<SceneTalkLine, "move">,
+     outcome: Outcome,
+     round: number,
+   ): boolean => {
+@@ -3204,10 +3202,6 @@ export function composeSceneTalk(
+     return undefined;
+   };
+ 
+-  const ledBranch = new Map<
+-    TreeNode,
+-    NonNullable<TreeNode["branches"]>[number]
+-  >();
+   const caughtCandidates = (move: string): string[] =>
+     (ARCS.lie?.afterCaught[move] ?? []).filter((answer) => answer !== "close");
+ 
+@@ -3291,9 +3285,6 @@ export function composeSceneTalk(
+       branches.push({ label: "if not", knows: false, node });
+     } else gap("follow", lie.believed.join("/"), "lie (believed)");
+     next.branches = branches;
+-    const picked =
+-      branches.find((row) => row.knows === knows) ?? branches[zero];
+-    if (picked && childPath.led) ledBranch.set(next, picked);
+   };
+ 
+   // The replies that do the thing asked (arc.acts), and the facts the closing
+@@ -3399,11 +3390,9 @@ export function composeSceneTalk(
+       (row) => `${scene}:${path.id}:${row.move}`,
+     );
+     const ledLine = path.led ? ranked[zero] : undefined;
+-    if (ledLine) ledLine.chosen = true;
+     for (const reply of offered) {
+       const treeReply: TreeReply = { line: reply, next: null };
+       node.replies.push(treeReply);
+-      if (reply === ledLine) ledChoices.set(node, treeReply);
+       // Past the node bound only the trait-led branch is kept.
+       if (nodes >= maxNodes && reply !== ledLine) continue;
+       // Inside a beat the purpose is already settled: every end past it
+@@ -3530,6 +3519,15 @@ export function composeSceneTalk(
+       }
+       if (!answer) {
+         gap("follow", reply.move, reply.parts[zero]);
++        // No answer is written for this reply, but the asker may still have
++        // something to go on to: a line written to follow it opens a beat.
++        if (
++          !last &&
++          !childPath.caught &&
++          childPath.beats.length < beatLimit &&
++          openBeat(next, childPath, reply, lastAsker, replyOutcome, round)
++        )
++          continue;
+         next.end = {
+           outcome: replyOutcome,
+           ...closed(closeFor(replyOutcome, childPath, undefined)),
+@@ -3642,18 +3640,99 @@ export function composeSceneTalk(
+     }
+   }
+ 
++  // Every reply on offer gets an answer (the CTO, Dec 22: "the box held only
++  // my own line and Continue"). One nobody can say anything back to is taken
++  // off the menu and listed for the writers; a menu left empty ends the talk
++  // on the asker's line before it, so the ends are read first.
++  for (let at = queue.length - one; at >= zero; at -= one) {
++    const { node, path, outcome, lastAsker } = queue[at]!;
++    if (!node.replies.length) continue;
++    const answered = node.replies.filter(({ line, next }) => {
++      if (saysSomethingBack(next)) return true;
++      gap("silent", line.move, line.parts[zero]);
++      return false;
++    });
++    if (answered.length === node.replies.length) continue;
++    // A menu that could say no never keeps only its yes.
++    const refuses = (row: TreeReply) => outcomeOf(row.line.move) === "refused";
++    const onlyYes =
++      node.replies.some(refuses) &&
++      answered.every((row) => outcomeOf(row.line.move) === "resolved");
++    node.replies = onlyYes ? [] : answered;
++    if (node.replies.length) continue;
++    if (path.id === "root")
++      return {
++        kind: "skipped",
++        reason: onlyYes
++          ? `only a yes has an answer for ${purpose}`
++          : `no reply of ${arc.replies.join("/")} has an answer for ${purpose}`,
++      };
++    endNode(node, outcome, path, lastAsker);
++  }
++
++  // The led path, read from what the menus still hold: at each node the reply
++  // the player's traits lean toward most and, after a lie, the branch the
++  // staged records give.
++  const pathOf = new Map(queue.map((row) => [row.node, row.path]));
++  const ledChoices = new Map<TreeNode, TreeReply>();
++  const ledBranch = new Map<
++    TreeNode,
++    NonNullable<TreeNode["branches"]>[number]
++  >();
++  for (let node: TreeNode | null = root; node?.replies.length;) {
++    const at = pathOf.get(node)!.id;
++    const [led] = byLean(
++      core,
++      node.replies,
++      (row) => row.line.move,
++      askedTraits,
++      (row) => `${scene}:${at}:${row.line.move}`,
++    );
++    led!.line.chosen = true;
++    ledChoices.set(node, led!);
++    node = led!.next;
++    const branches = node?.branches;
++    if (node && branches?.length) {
++      const branch = branches.find((row) => row.knows) ?? branches[zero]!;
++      ledBranch.set(node, branch);
++      node = branch.node;
++    }
++  }
++
+   return finish({
+     narrate,
+     open,
+     intro,
+     statement,
+     root,
+-    nodes,
++    nodes: nodesIn(root),
+     ledChoices,
+     ledBranch,
+   });
+ }
+ 
++/**
++ * Whether a reply that leads to this node is answered as play reaches it: the
++ * other person says a line, closes the talk, or is told reacting. A beat of
++ * the room is not an answer.
++ */
++export function saysSomethingBack(reached: TreeNode | null): boolean {
++  if (!reached) return false;
++  const node = playedNode(reached);
++  return (
++    !!node.end?.close ||
++    node.lines.some((line) => line.role === "asker" || line.move === "react")
++  );
++}
++
++/** How many nodes a tree holds. */
++function nodesIn(node: TreeNode): number {
++  return [
++    ...node.replies.map((reply) => reply.next),
++    ...(node.branches ?? []).map((branch) => branch.node),
++  ].reduce((sum, next) => sum + (next ? nodesIn(next) : zero), one);
++}
++
+ /** The short form of a slot once a scene has said it in full (data/english/said-as.json `slotAgain`). */
+ const SLOT_AGAIN_ROW = (
+   SAID_AS_DATA as unknown as {
+diff --git a/src/director/talk-heard.ts b/src/director/talk-heard.ts
+index 72feec7335..97fb29b506 100644
+--- a/src/director/talk-heard.ts
++++ b/src/director/talk-heard.ts
+@@ -155,3 +155,14 @@ export function withHeard<T>(
+     heardRows = order;
+   }
+ }
++
++/** Runs a step with these keys held back from the picks too: what the talk under way has said and offered, not yet kept as heard. */
++export function withAlsoHeard<T>(keys: Iterable<string>, run: () => T): T {
++  const before = heardNow;
++  heardNow = new Set([...before, ...keys]);
++  try {
++    return run();
++  } finally {
++    heardNow = before;
++  }
++}
+diff --git a/tests/src/director/home-talk-fortnight.test.ts b/tests/src/director/home-talk-fortnight.test.ts
+index 2b8009debb..5a8d02fe48 100644
+--- a/tests/src/director/home-talk-fortnight.test.ts
++++ b/tests/src/director/home-talk-fortnight.test.ts
+@@ -19,6 +19,7 @@ const __moveTestsDir = __moveTestsDirname(__moveTestsFile);
+  * - no closer names a part of the day that is over, or promises to check in;
+  * - no two people of the household say the same sentence on one day;
+  * - the President's full name is said at most once in one talk;
++ * - every reply the player gives gets something back (CTO, Dec 22);
+  * - no answer is only "Okay." or "Oh, I see.";
+  * - no job or employer is said as the outside market;
+  * - nobody asks whether the player saw the address they watched together;
+@@ -220,6 +221,7 @@ function fortnight(draw: number, passedOver: string[]): string[] {
+   const played: string[] = [];
+   const lastTopic = new Map<string, number>();
+   let talks = 0;
++  let replies = 0;
+   let homeEver = false;
+   const silent: string[] = [];
+   const toldOnce = new Set<string>();
+@@ -303,11 +305,16 @@ function fortnight(draw: number, passedOver: string[]): string[] {
+         const offered: string[] = [];
+         for (let turn = 0; turn < TURNS && talk.choices.length; turn += 1) {
+           offered.push(...talk.choices.map((row) => row.text));
+-          say(
+-            core,
+-            talk,
+-            talk.choices[(day + turn) % talk.choices.length]!.key,
+-          );
++          const before = talk.lines.length;
++          const reply = talk.choices[(day + turn) % talk.choices.length]!;
++          say(core, talk, reply.key);
++          replies += 1;
++          if (
++            !talk.lines.slice(before).some((row) => row.speakerId === otherId)
++          )
++            broken.push(
++              `${where}, day ${day}, with ${core.people.get(otherId)!.givenName}: "${reply.text}" (${talk.last?.kind}/${reply.move}) after "${talk.lines[before - 1]?.text}" got nothing back`,
++            );
+         }
+         const here = `${where}, day ${day} at ${Math.floor(minute / 60)}:${String(minute % 60).padStart(2, "0")}, with ${core.people.get(otherId)!.givenName}`;
+         if (SHOWN_DAYS.has(day)) {
+@@ -492,7 +499,7 @@ function fortnight(draw: number, passedOver: string[]): string[] {
+       );
+   }
+   process.stdout.write(
+-    `HOME-TALK ${where}: ${talks} talks, ${typedSeen} point parts typed by stand, ${silent.length} silent days\n${played.join("\n")}\nSILENT ${where}: ${silent.join("; ") || "none"}\n`,
++    `HOME-TALK ${where}: ${talks} talks, ${replies} replies, ${typedSeen} point parts typed by stand, ${silent.length} silent days\n${played.join("\n")}\nSILENT ${where}: ${silent.join("; ") || "none"}\n`,
+   );
+   if (!talks && !homeEver)
+     passedOver.push(`${where}: no one of the household in the room`);
