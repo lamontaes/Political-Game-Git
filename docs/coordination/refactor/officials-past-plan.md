@@ -106,7 +106,7 @@ That is six worlds, with today's engines. The President was always first, so tha
 
 **Why prison gets in.** The rule that would stop it exists: a prison term isn't written if the job held on opening day began before the release (`prisonTermOf`, `src/core2/past-work.ts`). For an official, that job has no date of its own, so the rule reads the day the game opened. I gave it the day they took office, in two worlds, and tried again: officials in prison while serving went from 1 to 0 and from 2 to 0.
 
-**A player can see this today**, by opening that Vice President's card.
+Opening that Vice President's card writes this record, so it is there for the card to show. I read the record, not the screen.
 
 **Two more things for whoever builds this:**
 
@@ -117,7 +117,7 @@ That is six worlds, with today's engines. The President was always first, so tha
 
 **Yes: one past for everyone, by the same engines, written the first time somebody needs it.** Build it in this order, each its own small pull request.
 
-1. **The smallest first pull request: an official's job says the day they took office.** The prison rule then works, and the service rule reads the same day. Its test draws a world, opens every member of Congress, the President and the Vice President, and fails if anyone is in prison or in uniform during their term. It fails on main today.
+1. **The smallest first pull request: an official's job says the day they took office.** The prison rule then works, and the service rule reads the same day. Its test draws a world, opens every member of Congress, the President and the Vice President, and fails if anyone is in prison or in uniform during their term. On main today it fails in five of the eight worlds I drew.
 2. **A home town.** It is picked once and kept as their birthplace record. School and moves read it. Each state's list of towns is worked out once.
 3. **Whoever needs a life asks for the whole life.** The opening speech, and any other reader, reads it in that one way. After steps 1 and 2 it can say where a President grew up, how far they went in school, whether they served and whether they lost a spouse.
 4. **Earlier offices with dates**, from the world's own past elections, in the offices' records. This takes the count of real Presidents out.
