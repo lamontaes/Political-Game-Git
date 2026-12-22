@@ -359,17 +359,21 @@ function blankBecause(
 function countFaults(result: ResultRow, seats: number): string[] {
   const faults: string[] = [];
   const names = Object.keys(result.totals).length;
+  const places = placesOf(coreAPI(w.core), result.contestId);
   for (const { part, votes, ballots } of partsOf(result)) {
+    const outlying = part === "other places";
+    // Each outlying place's count is kept in its own row (`recordPlaces`).
+    if (outlying && ballots && !places.length) {
+      faults.push(
+        `${part} cast ${ballots} ballots and no place's count is on record`,
+      );
+      continue;
+    }
     if (!ballots || votes) continue;
     // Each outlying place is counted, and rounded, by itself.
-    const together =
-      part === "other places"
-        ? Math.max(
-            ...placesOf(coreAPI(w.core), result.contestId).map(
-              (place) => place.cast,
-            ),
-          )
-        : ballots;
+    const together = outlying
+      ? Math.max(...places.map((place) => place.cast))
+      : ballots;
     const blank = blankBecause(part, together, names, seats);
     if (blank) tell(`${part}: ${ballots} ballots, no vote (${blank})`);
     else
