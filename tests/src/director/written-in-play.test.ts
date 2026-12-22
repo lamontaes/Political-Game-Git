@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { BenchPlayer } from "../../../src/bench/player";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, OPENING_WARMUP_DAYS } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { parentsOf } from "../../../src/core2/family-origin";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -41,6 +41,8 @@ afterAll(() => setBookkeeping(was));
 function lifeAt(at: { seed: string; placeKey?: string }) {
   const world = buildBenchWorld(at.seed, gameStartDate(), {
     twoLevel: true,
+    // As a new game builds it: the town's last month runs first.
+    warmUpDays: OPENING_WARMUP_DAYS,
     ...(at.placeKey ? { placeKey: at.placeKey } : {}),
     settings: { writtenSpeech: speech.id },
   });
