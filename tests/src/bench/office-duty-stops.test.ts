@@ -8,6 +8,7 @@ import {
   setStops,
   type DutyKind,
 } from "../../../src/core2/modules/office-day";
+import { resultsOf } from "../../../src/core2/office-day-state";
 import { dutiesAhead } from "../../../src/core2/office-day-duties";
 import { workSpansOnDateV1 } from "../../../src/core2/work-spans-v1";
 import { coreAPI } from "../../../src/core2/state";
@@ -31,6 +32,13 @@ const EVERY: readonly DutyKind[] = [
   "state-of-the-city",
   "meet-department-head",
 ];
+const STATE = [
+  "caucus",
+  "clemency",
+  "committee",
+  "district-office",
+  "legislative-leaders",
+] as const;
 const LIMIT = 240_000;
 
 const stopFor = ({ core, personId }: OfficePlay, on: boolean) =>
@@ -175,6 +183,45 @@ describe("a duty that needs the player", () => {
       }
       for (const line of lines)
         expect(line, where).toMatch(/ let go by, now on [A-Z][a-z]+ \d+$/);
+    },
+    LIMIT,
+  );
+
+  it.each(["governor", "legislator"] as const)(
+    `of a state office is never taken up by the character first (%s, draw ${seed})`,
+    (role) => {
+      // A legislature out of session, or a state whose governor hears no petitions, brings nothing to these offices: another is drawn.
+      const quiet: string[] = [];
+      for (let draw = 0; draw < 4; draw += 1) {
+        const play = playAs(role, `${seed}:${role}:first:${draw}`);
+        const { core, personId, where } = play;
+        const api = coreAPI(core);
+        const from = core.date;
+        setStops(
+          api,
+          personId,
+          Object.fromEntries(STATE.map((kind) => [kind, true])),
+        );
+        playDays(play, 10, () => {
+          for (const { entryId, answers } of ordersView(core))
+            ordersDecide(
+              core,
+              entryId,
+              answers.some((row) => row.how === "decline")
+                ? "decline"
+                : answers[0]!.how,
+            );
+          leaveAll(play);
+        });
+        const stopped = resultsOf(api, personId).filter(
+          (row) => row.date >= from && STATE.some((kind) => kind === row.stop),
+        );
+        for (const row of stopped)
+          expect(row.by, `${where}: ${row.kind} on ${row.date}`).toBe("player");
+        if (stopped.length) return;
+        quiet.push(where);
+      }
+      throw new Error(`Nothing came up for ${quiet.join("; ")}`);
     },
     LIMIT,
   );

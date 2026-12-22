@@ -2063,13 +2063,16 @@ const STATE_LEVEL: {
   providers: {
     "state-office-entry": (api, actor, action) => {
       if (actor.id !== controlled(api)) return [];
-      return waitingEntries(api, actor.id)
-        .filter((entry) => entry.date === api.state.date)
-        .map((entry) => ({
-          definition: action,
-          targetId: entry.id,
-          availableHours: api.parameter(action.effortParameter),
-        }));
+      return (
+        waitingEntries(api, actor.id)
+          // One that stops the player waits for their answer, not the character's.
+          .filter((entry) => entry.date === api.state.date && !entry.stop)
+          .map((entry) => ({
+            definition: action,
+            targetId: entry.id,
+            availableHours: api.parameter(action.effortParameter),
+          }))
+      );
     },
   },
   handlers: {

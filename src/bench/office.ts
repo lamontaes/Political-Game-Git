@@ -49,7 +49,7 @@ import {
 import { officeById, termsOfPerson } from "../core2/modules/offices";
 import { billOf as legislatureBillOf } from "../core2/modules/legislature";
 import { deskVetoReasons } from "../core2/modules/office-day";
-import type { CoreAPI, CoreState } from "../core2/types";
+import type { CoreState } from "../core2/types";
 import {
   billOf,
   bodyOf,
