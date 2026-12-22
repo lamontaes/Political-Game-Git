@@ -37,7 +37,6 @@ import contingentData from "../data/elections/contingent-election.json" with { t
 import electorsData from "../data/elections/electoral-votes.json" with { type: "json" };
 import { contingentElection } from "../contingent-election";
 import { lawChain } from "./laws";
-import { openingTraitLevels } from "./health";
 import {
   NATIONAL_ENGAGEMENT,
   townEngagementCenter,
@@ -128,6 +127,7 @@ import {
   decisionTraitWeight,
   leanedByKinds,
   leanedYes,
+  openingTraitLevels,
   reportOutcome,
 } from "../trait-decisions";
 import type {
