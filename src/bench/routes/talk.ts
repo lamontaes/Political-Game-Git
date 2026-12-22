@@ -1,6 +1,6 @@
 // The talk screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
 import { personOrFillIn } from "../../core2/state";
-import { openingArrivalMinute } from "../opening";
+import { openingArrivalMinute } from "../../director/opening-evening";
 import { roomIds } from "../scene";
 import {
   openConversation,
@@ -23,6 +23,7 @@ import {
   gapMarker,
   namesFor,
   requireCore,
+  roomNow,
   sceneNow,
   state,
   talkView,
@@ -87,7 +88,7 @@ export const talkRoutes: readonly Route[] = [
         const opens = tapOpens(requireCore(), state.director, me, other, at);
         if (opens === "scene") {
           // The scene plays in the room the player is standing in.
-          const { place, backdrop } = sceneNow(requireCore(), me);
+          const room = roomNow(requireCore(), me);
           const sceneMomentId = openReason(
             requireCore(),
             state.director,
@@ -95,7 +96,7 @@ export const talkRoutes: readonly Route[] = [
             other,
             at,
           );
-          state.tapped = { momentId: sceneMomentId, place, backdrop };
+          state.tapped = { momentId: sceneMomentId, ...room };
           send(200, { sceneMomentId });
           return;
         }

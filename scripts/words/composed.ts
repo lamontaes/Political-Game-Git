@@ -46,7 +46,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { benchRequest, benchWorld } from "../../src/bench/handler";
-import { openingArrivalMinute } from "../../src/bench/opening";
+import { openingArrivalMinute } from "../../src/director/opening-evening";
 import { officeholders } from "../../src/bench/officeholders";
 import { corePlaceStateIdentities } from "../../src/core2/place-lookup";
 import { realLocalities } from "../../src/core2/places";

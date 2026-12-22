@@ -4,6 +4,8 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { daysBetween, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { petitionOf } from "../../../src/core2/elections-reads";
+import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import directorData from "../../../src/director/data/director.json" with { type: "json" };
 import { SITUATION_LIBRARY } from "../../../src/director/scheduling";
@@ -157,10 +159,11 @@ it(`thirty outings: some with no scene, the rest with one or two (seed ${seed})`
           await goOn();
         }
       }
+      const petition = petitionOf(coreAPI(benchWorld().core!), filingId);
       const count = (scenes: number) =>
         tally.filter((row) => row.scenes === scenes).length;
       process.stdout.write(
-        `DOORS-DAYS (GOLDEN_PATH_SEED=${seed}) ${where}: ${OUTINGS} outings, ${count(0)} with no scene, ${count(1)} with one, ${count(2)} with two\n${tally.map((row) => `${row.on} opened ${row.opened}, scenes ${row.scenes}`).join("\n")}\n${words.join("\n")}\npassed over: ${passed.join("; ") || "none"}\n`,
+        `DOORS-DAYS (GOLDEN_PATH_SEED=${seed}) ${where}: ${OUTINGS} outings, ${count(0)} with no scene, ${count(1)} with one, ${count(2)} with two; ${petition ? `its petition needs ${petition.needed}` : "no petition"}\n${tally.map((row) => `${row.on} opened ${row.opened}, scenes ${row.scenes}`).join("\n")}\n${words.join("\n")}\npassed over: ${passed.join("; ") || "none"}\n`,
       );
       if (!count(2)) {
         passed.push(`${where}: no outing with a second door`);

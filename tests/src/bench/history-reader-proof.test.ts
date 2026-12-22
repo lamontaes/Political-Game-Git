@@ -41,7 +41,7 @@ import { heardItems } from "../../../src/bench/calendar";
 import { knownCard } from "../../../src/bench/card";
 import { loadingStory } from "../../../src/bench/loading";
 import { nationStories } from "../../../src/bench/nation-news";
-import { openingArrivalMinute } from "../../../src/bench/opening";
+import { openingArrivalMinute } from "../../../src/director/opening-evening";
 import { roomIds } from "../../../src/bench/scene";
 import { BenchPlayer } from "../../../src/bench/player";
 
