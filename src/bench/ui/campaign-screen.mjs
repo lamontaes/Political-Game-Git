@@ -2,6 +2,7 @@
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: campaignParts takes the page's context first.
 import { select, numberBox } from "./fields.mjs";
 import { travelScreen } from "./travel-screen.mjs";
+import { giveReason } from "./hover-reason.mjs";
 import { line } from "./text.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import {
@@ -64,6 +65,7 @@ export async function campaignParts(ctx, keep = null) {
     log,
     pictures,
     runningMate,
+    ownCashMinor,
   } of v.campaigns) {
     const goOut = async (outing, outletId) => {
       const kindOf = {
@@ -152,22 +154,31 @@ export async function campaignParts(ctx, keep = null) {
       const result = await ctx.post(
         `/api/campaign/act?${new URLSearchParams({ filingId: filing.id, kind, ...extra })}`,
       );
+      const ownIn = result.answers?.[0]?.givenMinor ?? 0;
       ctx.campaignResult =
-        typeof result.line === "string" && result.setAsideMinor !== undefined
-          ? result.line
-          : result.volunteers !== undefined
-            ? ctx.volunteerCount(result.volunteers)
-            : result.endorsements !== undefined
-              ? ctx.endorsementCount(result.endorsements)
-              : result.contacted !== undefined
-                ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
-                    result.answers,
-                  )
-                    .map(([k, n]) => `${ctx.plain(k) ?? ""} ${n}`)
-                    .join(" · ")}`
-                : result.reached !== undefined
-                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.reached} · +${result.warmer} · −${result.cooler}`
-                  : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
+        kind === "contribute"
+          ? ownIn
+            ? ctx.controls.campaignContribute.went.replace(
+                "{amount}",
+                moneyWords(ownIn),
+              )
+            : ctx.controls.campaignContribute.nothing
+          : typeof result.line === "string" &&
+              result.setAsideMinor !== undefined
+            ? result.line
+            : result.volunteers !== undefined
+              ? ctx.volunteerCount(result.volunteers)
+              : result.endorsements !== undefined
+                ? ctx.endorsementCount(result.endorsements)
+                : result.contacted !== undefined
+                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
+                      result.answers,
+                    )
+                      .map(([k, n]) => `${ctx.plain(k) ?? ""} ${n}`)
+                      .join(" · ")}`
+                  : result.reached !== undefined
+                    ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.reached} · +${result.warmer} · −${result.cooler}`
+                    : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
       // A volunteer shift is a scene: each person asked is the next Continue.
       if (kind === "ad" && result.scene) {
         ctx.playAsks({ asked: [], summary: result.line, scene: result.scene });
@@ -336,10 +347,24 @@ export async function campaignParts(ctx, keep = null) {
         group: T.groupMoney,
         title: ctx.controls.campaignContribute.give,
         picture: pictures?.contribute,
+        // What the player holds is what can go in; with nothing, the tile says so in place of the box.
         load: async () => {
+          const facts = [
+            {
+              label: ctx.controls.campaignContribute.have,
+              value: moneyWords(ownCashMinor),
+            },
+          ];
+          const mostIn = Math.floor(ownCashMinor / 100);
+          if (mostIn < 1)
+            return {
+              facts,
+              nodes: [line(ctx.controls.campaignContribute.nothing)],
+            };
           const dollarsIn = numberBox({
             value: 0,
             min: 0,
+            max: mostIn,
             step: 1,
             label: ctx.controls.campaignContribute.dollars,
           });
@@ -351,7 +376,16 @@ export async function campaignParts(ctx, keep = null) {
               amountMinor: String(Math.round(Number(dollarsIn.value) * 100)),
             }),
           );
-          return { nodes: [buttonRow(dollarsIn, give)] };
+          const ready = () => {
+            give.disabled = !(Number(dollarsIn.value) >= 1);
+            giveReason(
+              give,
+              give.disabled ? ctx.controls.campaignContribute.amount : "",
+            );
+          };
+          dollarsIn.addEventListener("input", ready);
+          ready();
+          return { facts, nodes: [buttonRow(dollarsIn, give)] };
         },
       },
       {

@@ -2381,9 +2381,9 @@ function trailView(part) {
   $("sheet-body").replaceChildren(...part.trail);
   $("sheet-body").classList.add("place-view");
 }
-/** Back to the trail after an act that stays on the screen (a poll, an ad, a speech's next step), on the act's own card (`title`). */
+/** Back to the trail after an act that stays on the screen (a poll, an ad, a speech's next step), on the act's own card (`title`), under the tab it was pressed on. */
 async function reopenTrail(filingId, title) {
-  await openSheet("travel");
+  if (openTab !== "campaign") await openSheet("travel");
   const part = (await campaignParts({ filingId, title })).find(
     (p) => p.filing.id === filingId,
   );

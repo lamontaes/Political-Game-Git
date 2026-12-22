@@ -210,6 +210,8 @@ export function campaignView(core: CoreState, personId: string) {
             name: personName(core, id),
           })),
         },
+        // What the player holds, all their own money can put into the campaign.
+        ownCashMinor: Math.max(0, core.people.get(personId)?.liquidMinor ?? 0),
         polls: polls.slice(-3),
         // Each day's acts and what they did, read from the campaign's cause rows.
         log: campaignLog(api, filing.id),

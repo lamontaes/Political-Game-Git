@@ -97,6 +97,10 @@
   },
   "campaignContribute": {
     "give": "Put in your own money",
+    "have": "You have",
+    "amount": "Put in an amount first.",
+    "nothing": "You have less than a dollar of your own to put in.",
+    "went": "{amount} of your own money went in.",
     "dollars": "dollars"
   },
   "venues": {

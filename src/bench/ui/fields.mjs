@@ -24,6 +24,7 @@ export function select(props) {
 export function numberBox({
   value = 0,
   min,
+  max,
   step,
   label,
   className = "number-box",
@@ -33,6 +34,7 @@ export function numberBox({
     value: String(value),
     className,
     ...(min !== undefined ? { min: String(min) } : {}),
+    ...(max !== undefined ? { max: String(max) } : {}),
     ...(step !== undefined ? { step: String(step) } : {}),
     ...(label ? { ariaLabel: label } : {}),
   });
