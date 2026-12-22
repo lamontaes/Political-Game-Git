@@ -127,4 +127,69 @@ A girl teaches swimming on dry cement, and you tell her there'll be water. The m
 | 1     | Adults on the grass (`campaign-the-deep-end`)                    |                                         |                     |
 | 2     | The people who were here (`first-days-the-people-who-were-here`) | You promised something that costs money | Adults on the grass |
 
-Records written by all scenes: 552. Records a later scene uses: 70.
+## Cal Marrow's slip
+
+A man was sent into a trench in your name. The paper that says so has three copies, and you're handed one. What his wife wants for it isn't what you'd think, and in the end she's the one who says who can dig.
+
+| Order | Scene                                                     | Opened by                                                                          | Which comes from                      |
+| ----- | --------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------- |
+| 1     | Somebody has to tell her (`crisis-the-boots-by-the-door`) |                                                                                    |                                       |
+| 2     | White, yellow, pink (`thread-tina-three-copies`)          | Cal Marrow had told the city that the trench wasn't safe, and you know it          | Somebody has to tell her              |
+| 3     | In the left boot (`thread-tina-the-pink-one`)             | You've got the yellow slip that Cal Marrow turned in, and you haven't told anybody | White, yellow, pink                   |
+| 4     | I don't want him fired (`thread-tina-ron-goes-first`)     | You turned over Cal Marrow's slip to the state                                     | In the left boot; White, yellow, pink |
+| 5     | I've got four (`thread-tina-four-boxes`)                  | Ron Shea stands in every trench before anybody else does                           | I don't want him fired                |
+
+## Jolene Vance, who was dead
+
+You bring a bus driver back to life with one letter, and you bring back her mother, too. It ends in Washington, and it isn't about either one of them.
+
+| Order | Scene                                                           | Opened by                                                               | Which comes from                |
+| ----- | --------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------- |
+| 1     | According to this (`the-work-according-to-this`)                |                                                                         |                                 |
+| 2     | She gets the first of the month (`thread-jolene-the-other-one`) | Jolene Vance is alive again on paper, and your letter did it            | According to this               |
+| 3     | It's your letter (`thread-jolene-your-letter`)                  | You know that Jolene Vance is spending her dead mother's checks         | She gets the first of the month |
+| 4     | Are you living? (`thread-jolene-state-your-name`)               | You told Jolene Vance to call Social Security about her mother's checks | She gets the first of the month |
+
+## Lonnie Beck and the Rourkes
+
+A governor decides about one man. If he's let out, somebody wasn't told, and it comes home to a church basement. If he isn't, he's back on the phone, asking for somebody else.
+
+| Order | Scene                                                                | Opened by                                                    | Which comes from               |
+| ----- | -------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------ |
+| 1     | Did you get enough? (`the-work-the-man-who-made-lunch`)              |                                                              |                                |
+| 2     | The girl at the hardware store (`thread-lonnie-the-cashier-told-me`) | Nobody told Pete Rourke before you let Lonnie Beck out       | Did you get enough?            |
+| 3     | They gave me keys (`thread-lonnie-a-ring-of-keys`)                   | You ordered Lonnie Beck to stay away from the town he's from | The girl at the hardware store |
+| 4     | Will you accept the charges? (`thread-lonnie-will-you-accept`)       | You told Lonnie Beck no, to his face                         | Did you get enough?            |
+
+## Vera Stahl, who isn't dying
+
+She gave you her chair because she had till March. It's past March. She takes your old place at the microphone, and she's better at it.
+
+| Order | Scene                                                        | Opened by                                                               | Which comes from         |
+| ----- | ------------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------ |
+| 1     | Somebody you can't stand (`on-ramp-somebody-you-cant-stand`) |                                                                         |                          |
+| 2     | As you can see (`thread-vera-not-dead`)                      | Vera Stahl told you she's dying                                         | Somebody you can't stand |
+| 3     | A public nuisance (`thread-vera-a-public-nuisance`)          | Vera Stahl sits in the front row at council meetings now, with a folder | As you can see           |
+
+## Cody Raines's ice rink
+
+He wants to name it for a girl whose bag he carried. She hated every day of it, and she tells you, and not him.
+
+| Order | Scene                                                   | Opened by                                                     | Which comes from            |
+| ----- | ------------------------------------------------------- | ------------------------------------------------------------- | --------------------------- |
+| 1     | What would you want for it? (`first-days-the-ice-rink`) |                                                               |                             |
+| 2     | Home of Lacy Dupree (`thread-cody-lacy-dupree`)         | You promised Cody Raines your vote for the ice rink in Harmon | What would you want for it? |
+| 3     | I've got the bottom (`thread-cody-bottom-bunk`)         | Lacy Dupree said you could tell Cody she'd hated it           | Home of Lacy Dupree         |
+| 4     | One light (`thread-cody-opening-day`)                   | Cody Raines took Lacy Dupree's name off the rink              | I've got the bottom         |
+
+## Mr. Dunleavy
+
+He hired you once to tell him if there was something in his teeth. Years later there is.
+
+| Order | Scene                                                      | Opened by                                                             | Which comes from             |
+| ----- | ---------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------- |
+| 1     | He has your essay (`on-ramp-mr-dunleavy`)                  |                                                                       |                              |
+| 2     | What are the three branches? (`thread-dunleavy-third-row`) | You work for Francis Dunleavy's campaign for Congress                 | He has your essay            |
+| 3     | I never once finished (`thread-dunleavy-the-bell`)         | Francis Dunleavy's going to bring back his own bill, and then go home | What are the three branches? |
+
+Records written by all scenes: 641. Records a later scene uses: 91.

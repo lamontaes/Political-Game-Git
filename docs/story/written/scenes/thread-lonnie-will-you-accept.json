@@ -1,0 +1,302 @@
+{
+  "id": "thread-lonnie-will-you-accept",
+  "title": "Will you accept the charges?",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Thread: the man you said no to asks you for something, and it isn't for him",
+  "place": "Your car, on the way home from a ball game",
+  "people": [
+    {
+      "id": "op",
+      "role": "the recorded voice on a call from the prison",
+      "example": "",
+      "age": 0,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": "",
+      "label": "A recording"
+    },
+    {
+      "id": "lonnie",
+      "role": "cooks for the prison; you turned him down",
+      "example": "Lonnie Beck",
+      "age": 49,
+      "knows_you": "You told him no to his face",
+      "wants": "You to read somebody else's file",
+      "knows": "How to ask, now",
+      "has_wrong": "Thinks you're the only one who reads them, and he may be right",
+      "label": "The caller"
+    },
+    {
+      "id": "dre",
+      "offstage": true,
+      "role": "a young man in the prison kitchen",
+      "example": "Dre Coates",
+      "age": 21,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "warden",
+      "offstage": true,
+      "role": "runs the prison",
+      "example": "Warden Ruth Haskell",
+      "age": 59,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": ["You're the governor", "You told Lonnie Beck no, to his face"],
+  "fills": [
+    "What the young man did, and what he got for it, come from his record",
+    "Who can call out, and for how long, follow that prison's rules"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028. Shape taken: a phone call where one of them's counting the minutes."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "op",
+      "text": "\"You have a collect call from an inmate at a state prison. Will you accept the charges?\"",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "a2"
+        },
+        {
+          "text": "Who is it?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "op",
+      "text": "\"To accept, say yes.\"",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "a2"
+        },
+        {
+          "text": "(Hang up.)",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "narrator",
+      "text": "You drive a little way. It rings again.",
+      "replies": [
+        {
+          "text": "(Answer it.)",
+          "next": "a2"
+        },
+        {
+          "text": "(Let it ring.)",
+          "next": "x2"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "who": "narrator",
+      "text": "It rings nine times. Then it's only the road.",
+      "end": "In the morning there's a message from Warden Haskell. It says it wasn't about him, and he'd like you to know that.",
+      "records": ["You didn't take Lonnie Beck's call"]
+    },
+    {
+      "id": "a2",
+      "who": "lonnie",
+      "text": "Governor? It's Lonnie Beck. From the rolls. I've got ten minutes, and there's a fella behind me. Is this a bad time?",
+      "replies": [
+        {
+          "text": "I'm in the car. Go ahead.",
+          "next": "a4"
+        },
+        {
+          "text": "How did you get this number?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "lonnie",
+      "text": "Who won?",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "lonnie",
+      "text": "Warden Haskell dialed it. She's right here, she's looking out the window. She'd like it if I said that she isn't in the room.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "lonnie",
+      "text": "I'm not calling about me. I want to say that first. You told me no, and that's all right. I've been asking people for things for a long time, and you're the first one who came in and said it.",
+      "replies": [
+        {
+          "text": "Then what is it?",
+          "next": "b2"
+        },
+        {
+          "text": "I've thought about it since, Mr. Beck.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "lonnie",
+      "text": "Well. Don't do it now, I'll use up my time. I want to tell you about somebody.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "lonnie",
+      "text": "There's a kid I've got in the kitchen. Dre Coates. He's twenty-one. He was in the car. He was sitting in the back seat with a hamburger, and the other two went in the store, and one of them had a gun. He got the same as they did. He got twelve years.",
+      "replies": [
+        {
+          "text": "Did he know about the gun?",
+          "next": "c1"
+        },
+        {
+          "text": "Did anybody get hurt?",
+          "next": "c2"
+        },
+        {
+          "text": "Everybody in there has a story, Mr. Beck.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "lonnie",
+      "text": "He says he didn't. I don't know if he did. I've asked him about six different ways when he was tired. He says the same thing every time, and he cries at the same place.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "lonnie",
+      "text": "The clerk got hit. He lost a tooth. I'm not going to tell you that nobody did. He lost a tooth.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "lonnie",
+      "text": "Yes. They do. I've heard all of them, and I'm calling you about one.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "lonnie",
+      "text": "He's got a file. It's in a drawer someplace. It's only about nine pages. I'm not asking you to let him out. I'm just asking you to read it. You told me you read all of mine.",
+      "swaps": [
+        {
+          "when": "you didn't tell him you'd read it",
+          "text": "He's got a file. It's in a drawer someplace. It's only about nine pages. I'm not asking you to let him out. I'm just asking you to read it. The warden told me you read all of mine."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I did read all of yours.",
+          "next": "d2"
+        },
+        {
+          "text": "I get a lot of these.",
+          "next": "d3"
+        },
+        {
+          "text": "What did he do, to get you to call?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "lonnie",
+      "text": "Then you know I'm not a good man to vouch for anybody. But I was that kid's age when I came in here. I'd like to see one of them go the other way.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "lonnie",
+      "text": "I know you do. I'd bet there's a room. I used to think about that room.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "lonnie",
+      "text": "He won't eat until everybody's been through the line. I never told him to do that. I looked up one day, and he was standing there with a plate.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "op",
+      "text": "\"You have one minute remaining.\"",
+      "replies": [
+        {
+          "text": "I'll read it tonight.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll read it. But I told you no, and I might tell him no.",
+          "next": "e2"
+        },
+        {
+          "text": "Put him on.",
+          "next": "e3"
+        },
+        {
+          "text": "I can't take a file over the phone like this. There's a way it's done.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "lonnie",
+      "text": "Start in the middle. The front part's all just",
+      "end": "It cuts off. You turn the car around. The office is the other way.",
+      "records": ["You told Lonnie Beck you'd read Dre Coates's file"]
+    },
+    {
+      "id": "e2",
+      "who": "lonnie",
+      "text": "That's all right. Only go and tell him. Don't send a letter.",
+      "end": "It cuts off. You drive for a while with the phone still in your hand.",
+      "records": [
+        "You told Lonnie Beck you'd read Dre Coates's file",
+        "You told Lonnie Beck you'd tell Dre Coates yourself, whichever way it went"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "lonnie",
+      "text": "He's right behind me. Dre! It's the governor. No, it's the real one. Take it.",
+      "end": "There's somebody breathing. \"Hi,\" he says. \"I'm the one with the hamburger.\" Then the recording says goodbye.",
+      "records": [
+        "You told Lonnie Beck you'd read Dre Coates's file",
+        "Dre Coates has talked to you, for about four seconds"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "lonnie",
+      "text": "I know the way it's done. That's how come I called.",
+      "end": "It cuts off, and you don't know if he hung up or if that was the ten minutes.",
+      "records": ["You wouldn't take Dre Coates's file from Lonnie Beck"]
+    }
+  ]
+}

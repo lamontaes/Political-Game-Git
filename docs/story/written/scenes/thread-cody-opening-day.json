@@ -1,0 +1,292 @@
+{
+  "id": "thread-cody-opening-day",
+  "title": "One light",
+  "stage": "the-work",
+  "tone": "comic",
+  "pattern": "Thread: opening day",
+  "place": "A new ice rink, with four hundred people in it",
+  "people": [
+    {
+      "id": "cody",
+      "role": "a member from Harmon",
+      "example": "Rep. Cody Raines",
+      "age": 33,
+      "knows_you": "You voted for it, and you told him about Lacy",
+      "wants": "It to go well",
+      "knows": "He can't skate",
+      "has_wrong": "Thinks nobody knows that",
+      "label": "Cody"
+    },
+    {
+      "id": "boy",
+      "role": "a boy who used to slide in the road",
+      "example": "Micah Tull",
+      "age": 9,
+      "knows_you": "Not at all",
+      "wants": "To go around again",
+      "knows": "How you stop",
+      "has_wrong": "",
+      "label": "A boy in rental skates"
+    },
+    {
+      "id": "lacy",
+      "role": "grew up here; does nails",
+      "example": "Lacy Dupree",
+      "age": 32,
+      "knows_you": "From the statehouse steps",
+      "wants": "To watch from the rail, for once",
+      "knows": "",
+      "has_wrong": "",
+      "label": "Lacy"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "Cody Raines took Lacy Dupree's name off the rink",
+    "The rink in Harmon's been built"
+  ],
+  "fills": [
+    "Whether it passed, and what it cost, come from the roll call and the world's prices; if it failed, this scene never opens",
+    "Whether schools get in free is in the bill if you asked for it",
+    "Who comes is whoever lives there"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028. Shape taken: a crowd, and three people trying to have one conversation in it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The sign says HARMON ICE. Inside there's a ribbon, and a high school band with gloves on, and Cody Raines out in the middle of all that ice, in a suit and rented skates. He's holding on to an orange cone.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "cody",
+      "text": "Hey! You made it! I can't come over there!",
+      "replies": [
+        {
+          "text": "Can you skate, Cody?",
+          "next": "a3"
+        },
+        {
+          "text": "Do you want me to come and get you?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "cody",
+      "text": "No! I thought I could! I thought I'd have picked it up!",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "cody",
+      "text": "Can you skate?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "b1"
+        },
+        {
+          "text": "A little. Hang on to the cone.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "A boy goes around him, and around again, closer. He's the only one out there who doesn't have his arms out.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "boy",
+      "text": "You've got to bend your knees, mister. You're standing up like it's the floor.",
+      "replies": [
+        {
+          "text": "He's got to cut a ribbon. Could you tow him?",
+          "next": "c1"
+        },
+        {
+          "text": "How'd you learn to do that?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "boy",
+      "text": "In the road. This is way better. You don't have to get out of the way of the truck.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "The boy gets behind him and pushes, like he's moving a couch. They go by you at a pretty good speed. \"I had a speech!\" Cody says, on his way past.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "There's a woman in a red coat at the rail, down where it's dark. She's got both elbows up on it, and a hot chocolate.",
+      "replies": [
+        {
+          "text": "(Go stand next to her.)",
+          "next": "d1"
+        },
+        {
+          "text": "(Wave.)",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "She waves the cup. She moves over, to make some room.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "lacy",
+      "text": "He sent me a picture of the sign. Then he sent me another one, in case I couldn't read it.",
+      "replies": [
+        {
+          "text": "How's it feel to be back?",
+          "next": "d3"
+        },
+        {
+          "text": "Did you ever tell your mother?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "lacy",
+      "text": "Cold. I forgot how it smells. It's not bad from this side. I never saw it from here.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "lacy",
+      "text": "She's over there by the pretzels. I told her. She said, \"Well, why didn't you say so? I hated it, too.\" She had chilblains.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Down at the far end, the boy lets go. Cody doesn't stop. He goes through the ribbon with his chest, and into the band.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "lacy",
+      "text": "Oh, no. Oh, Cody. Is he all right?",
+      "replies": [
+        {
+          "text": "He's getting up.",
+          "next": "f3"
+        },
+        {
+          "text": "He's waving.",
+          "next": "f3"
+        },
+        {
+          "text": "You're the only one here who knows how to go get him.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "lacy",
+      "text": "He's going to go down again. Look at his feet. Nobody ever told him about his feet.",
+      "replies": [
+        {
+          "text": "Go tell him.",
+          "next": "g1"
+        },
+        {
+          "text": "He'll figure it out.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "lacy",
+      "text": "I've got my boots on.",
+      "replies": [
+        {
+          "text": "They've got skates at the counter.",
+          "next": "g3"
+        },
+        {
+          "text": "Then walk.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "lacy",
+      "text": "What size does it look like I am? No. I know what size I am.",
+      "replies": [
+        {
+          "text": "You don't have to, Lacy.",
+          "next": "e3"
+        },
+        {
+          "text": "I'll hold your cup.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "lacy",
+      "text": "He carried my bag for four years. I never told him it had rollers.",
+      "replies": [
+        {
+          "text": "You could tell him now.",
+          "next": "e2"
+        },
+        {
+          "text": "It's a good rink.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "She does them up without looking down. She goes out onto the ice as if somebody'd left a door open, and she's behind him before he knows it, with her hands under his arms.",
+      "end": "She gets him to the rail, and she turns around and comes straight back for her cup. \"That's it,\" she says. \"That's all you get.\"",
+      "records": ["Lacy Dupree skated across the rink in Harmon, one time"]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She goes right out on it in her boots, in the red coat, holding her cup up. Everybody gets out of her way. She takes him by the tie.",
+      "end": "They come back across together, very slowly. She's telling him something, and he's laughing so hard that they have to stop.",
+      "records": [
+        "The rink in Harmon opened, and it hasn't got anybody's name on it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "lacy",
+      "text": "Look at that little guy go.",
+      "end": "He's the one from the road. She watches him all the way around. She watches his feet.",
+      "records": [
+        "The rink in Harmon opened, and it hasn't got anybody's name on it"
+      ]
+    }
+  ]
+}

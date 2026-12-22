@@ -1,0 +1,356 @@
+{
+  "id": "the-work-according-to-this",
+  "title": "According to this",
+  "stage": "the-work",
+  "tone": "comic",
+  "pattern": "Where it starts: somebody comes to your office with a thing only the government could do to a person",
+  "place": "Your office back home, between a nail place and a tax place",
+  "people": [
+    {
+      "id": "jo",
+      "role": "a school bus driver who's been declared dead",
+      "example": "Jolene Vance",
+      "age": 41,
+      "knows_you": "From your sign",
+      "wants": "To be able to buy gas",
+      "knows": "The number of every office she's called",
+      "has_wrong": "Thinks it's a typing mistake and that's all it is",
+      "label": "The woman in the jacket"
+    },
+    {
+      "id": "mark",
+      "role": "answers the phone in your office back home",
+      "example": "Marcus Bell",
+      "age": 27,
+      "knows_you": "Works for you",
+      "wants": "To do it by the form",
+      "knows": "The form takes ninety days",
+      "has_wrong": "",
+      "label": "The young man at the desk"
+    },
+    {
+      "id": "abe",
+      "role": "a clerk at Social Security, on the phone",
+      "example": "Mr. Tate, in Unit 4",
+      "age": 52,
+      "knows_you": "Not at all",
+      "wants": "A document",
+      "knows": "Which key does it",
+      "has_wrong": "",
+      "label": "The man on the phone"
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "Somebody in your district has been marked dead by mistake"
+  ],
+  "fills": [
+    "What she can't do, and for how long, come from her own record; in the lines it's her bank card and her license",
+    "How long the form takes is the agency's own time",
+    "'Mr. Tate' is whoever answers"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC014. Shape taken: people at a desk reading somebody's file out loud to them."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're in your office back home, the one between the nail place and the tax place. Marcus Bell, who answers the phones for you there, is holding a letter up to the light. There's a woman in a bus driver's jacket watching him do it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "mark",
+      "text": "It says here she's dead.",
+      "replies": [
+        {
+          "text": "Who is?",
+          "next": "a3"
+        },
+        {
+          "text": "Let me see that.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "jo",
+      "text": "Me. Hi. Jolene Vance.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "\"We are sorry for your loss,\" it starts out. It's addressed to the family of Jolene Vance.",
+      "next": "b0"
+    },
+    {
+      "id": "b0",
+      "who": "jo",
+      "text": "That's me. I opened it. I guess I'm the family, too.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "jo",
+      "text": "It's been five weeks. My card quit working at the gas station. I thought I was out of money, so I was embarrassed, and I put back the chips. Then my license wouldn't come up. They let me drive the bus till Friday. They said they're not supposed to have a dead person drive the kids.",
+      "replies": [
+        {
+          "text": "Did you call them?",
+          "next": "b2"
+        },
+        {
+          "text": "How does that even happen?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "jo",
+      "text": "I've called them nineteen times. I say, \"I'm not dead,\" and they say, \"Are you calling on behalf of the deceased?\"",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "jo",
+      "text": "My mother died. In August. I sent in her papers. So I figure somebody hit the wrong one. She was Jolene, too. I'm the second one.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "mark",
+      "text": "There's a form. We send the form, and they get back to us in ninety days. I've done it for people. Not for this.",
+      "replies": [
+        {
+          "text": "She can't buy gas, Marcus.",
+          "next": "d1"
+        },
+        {
+          "text": "What do they need to see?",
+          "next": "d2"
+        },
+        {
+          "text": "Ms. Vance, I'll have you alive by Friday.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "mark",
+      "text": "I know she can't. I bought her a sandwich.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "mark",
+      "text": "Proof of life. It really says that. I don't know what they want. She's right there.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "jo",
+      "text": "You will?",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "mark",
+      "text": "We don't usually say a day.",
+      "replies": [
+        {
+          "text": "I'm saying a day. Friday.",
+          "next": "f1",
+          "records": [
+            "You promised Jolene Vance you'd have her alive by Friday"
+          ]
+        },
+        {
+          "text": "As soon as we can.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Marcus gives you the number. It's written on the back of a menu, and Jolene has written it down, too, on the back of her glove.",
+      "replies": [
+        {
+          "text": "(Call it. Put it on the speaker.)",
+          "next": "g1"
+        },
+        {
+          "text": "Marcus will send in the form today. And we'll call every morning.",
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "You get music. You all listen to the music. Marcus eats half of the sandwich, and Jolene eats the other half. It's most of an hour before anybody picks up.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "abe",
+      "text": "Unit 4, Mr. Tate. Are you calling on behalf of the deceased?",
+      "replies": [
+        {
+          "text": "I'm calling on behalf of Jolene Vance. She's sitting right here.",
+          "next": "g3"
+        },
+        {
+          "text": "I'm a member of Congress.",
+          "next": "g4"
+        },
+        {
+          "text": "(Point to Jolene.)",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "abe",
+      "text": "I have her passing on August the ninth.",
+      "next": "h1"
+    },
+    {
+      "id": "g4",
+      "who": "abe",
+      "text": "Yes. We get those. I have her passing on August the ninth.",
+      "next": "h1"
+    },
+    {
+      "id": "g5",
+      "who": "jo",
+      "text": "Hi. I'm the deceased.",
+      "next": "g5b"
+    },
+    {
+      "id": "g5b",
+      "who": "abe",
+      "text": "Ma'am, I have you passing on August the ninth.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "jo",
+      "text": "That's my mother. She was seventy. I'm forty-one! I've got her birthday, and I've got mine. Do you want to hear them? Do you want me to sing something?",
+      "replies": [
+        {
+          "text": "There's two of them, Mr. Tate. Same name. Look up the mother.",
+          "next": "h2"
+        },
+        {
+          "text": "What would it take for you to believe her?",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "abe",
+      "text": "I'd need that in writing. I need a letter, on your paper, asking us to restore Jolene Vance.",
+      "next": "h4"
+    },
+    {
+      "id": "h3",
+      "who": "abe",
+      "text": "It isn't up to me to believe her. I need a letter, on your paper, asking us to restore Jolene Vance.",
+      "next": "h4"
+    },
+    {
+      "id": "h4",
+      "who": "narrator",
+      "text": "Marcus is already typing it. \"We ask that you restore Jolene Vance.\" He holds it up, and you sign it, and he feeds it into the machine. You can hear it come out on the other end, in Unit 4.",
+      "next": "h5"
+    },
+    {
+      "id": "h5",
+      "who": "abe",
+      "text": "I have it.",
+      "next": "h6"
+    },
+    {
+      "id": "h6",
+      "who": "narrator",
+      "text": "You hear him hit one key. He hits it slowly, like it's a doorbell.",
+      "next": "h7"
+    },
+    {
+      "id": "h7",
+      "who": "abe",
+      "text": "There. Is there anything else I can help you with today?",
+      "replies": [
+        {
+          "text": "Is that all it is? One key?",
+          "next": "h8"
+        },
+        {
+          "text": "That's all. Thank you, Mr. Tate.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "h8",
+      "who": "abe",
+      "text": "It's two. You have to hold down the other one.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "jo",
+      "text": "Am I alive?",
+      "end": "She goes next door to the gas station to try her card. Through the window you see her come out with a bag of chips, and hold it up.",
+      "records": [
+        "Jolene Vance is alive again on paper, and your letter did it",
+        "Mr. Tate in Unit 4 did it with one key"
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "jo",
+      "text": "Ninety days. What do I drive them in, till then?",
+      "replies": [
+        {
+          "text": "We'll call the school for you.",
+          "next": "e2"
+        },
+        {
+          "text": "I know. I'm sorry.",
+          "next": "e3"
+        },
+        {
+          "text": "Marcus, give me the phone.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "mark",
+      "text": "I went to that school. I know who to talk to.",
+      "end": "They let her ride along on the bus, in the front seat, and tell the new driver where to turn.",
+      "records": [
+        "Jolene Vance is still dead on paper, and your office sent in the form"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "jo",
+      "text": "No, I know. You're only the government.",
+      "end": "She signs the form. Where it says \"relation to the deceased,\" she puts \"me.\"",
+      "records": [
+        "Jolene Vance is still dead on paper, and your office sent in the form"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "id": "thread-lonnie-the-cashier-told-me",
+  "title": "The girl at the hardware store",
+  "stage": "the-work",
+  "tone": "tense",
+  "pattern": "Thread: the person you forgot to call",
+  "place": "A stock barn at the state fair",
+  "people": [
+    {
+      "id": "pete",
+      "role": "raises sheep; his brother was killed when he was twenty",
+      "example": "Pete Rourke",
+      "age": 49,
+      "knows_you": "Knows what you signed",
+      "wants": "One thing, and he's worked out how to say it",
+      "knows": "Where his mother buys her groceries",
+      "has_wrong": "Thinks you'll send somebody else to talk to him",
+      "label": "The man with the sheep"
+    },
+    {
+      "id": "mother",
+      "offstage": true,
+      "role": "his mother",
+      "example": "Eileen Rourke",
+      "age": 76,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "tommy",
+      "offstage": true,
+      "role": "his brother, who was killed",
+      "example": "Tommy Rourke",
+      "age": 23,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "lonnie",
+      "offstage": true,
+      "role": "the man you let out",
+      "example": "Lonnie Beck",
+      "age": 48,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "Nobody told Pete Rourke before you let Lonnie Beck out"
+  ],
+  "fills": [
+    "The fair's whatever that state holds; it can be a ball game or a parade",
+    "What a governor can still ask of somebody who's been let out follows that state's law, and the paper that was signed"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC001 and SBC031. Shape taken: a person who goes on working with an animal the whole time he's talking to you."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're handing out ribbons at the state fair. You've gotten to the sheep. The second-place man takes the ribbon out of your hand and he doesn't let go of your hand.",
+      "replies": [
+        {
+          "text": "Congratulations. She's a beautiful animal.",
+          "next": "a2"
+        },
+        {
+          "text": "Have we met?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "pete",
+      "text": "It's a he. My name's Pete Rourke.",
+      "next": "a4"
+    },
+    {
+      "id": "a3",
+      "who": "pete",
+      "text": "No. We were supposed to. My name's Pete Rourke.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "It takes you a second. He watches you get there.",
+      "replies": [
+        {
+          "text": "Tommy's brother.",
+          "next": "b1"
+        },
+        {
+          "text": "Mr. Rourke. I meant to call you.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "pete",
+      "text": "So you know the name. I didn't know if you did.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "pete",
+      "text": "Did you? Okay.",
+      "next": "b3",
+      "swaps": [
+        {
+          "when": "You said you'd see to it that Pete Rourke was told",
+          "text": "Did you? They told me at the prison that you said you'd see to it. I called them. She was very sorry."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "pete",
+      "text": "I was in the hardware store, getting a hinge. And the girl at the register says, \"Isn't that something about that Beck fella getting out?\" She's about eighteen. She didn't know. She was only talking.",
+      "replies": [
+        {
+          "text": "I'm so sorry.",
+          "next": "c1"
+        },
+        {
+          "text": "That should have been me.",
+          "next": "c1"
+        },
+        {
+          "text": "(Let him finish.)",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "pete",
+      "text": "I paid for the hinge.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "The sheep leans on him. He's got a hand down in its wool, and he's working something out of it, a burr, without looking.",
+      "replies": [
+        {
+          "text": "Did you want me to leave him in there?",
+          "next": "d1"
+        },
+        {
+          "text": "Is there somewhere we can sit down?",
+          "next": "d2"
+        },
+        {
+          "text": "What can I do?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "pete",
+      "text": "I don't know. You never asked me. I'd have had to think about it, and I'd have liked to. I might've said yes. That's what gets me. I might've.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "pete",
+      "text": "No. If I sit down with you they'll take a picture of it.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "pete",
+      "text": "I'm getting to that. I had it all worked out, how I'd say it, and then you gave me a ribbon.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "pete",
+      "text": "My mother's seventy-six. She's still in the house. She's got one store she can drive to, she knows where to park. And his people are from two streets over. He's going to go home, and he's going to want a loaf of bread.",
+      "replies": [
+        {
+          "text": "You think she'd run into him?",
+          "next": "f2"
+        },
+        {
+          "text": "What do you want me to do?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "pete",
+      "text": "It's a small store. It's got four aisles. There's only the one kind of bread.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "pete",
+      "text": "I want you to tell him that he can't come back there. I don't care where he goes. He can have the whole rest of the state.",
+      "replies": [
+        {
+          "text": "I'll tell him. I'll put it on the paper.",
+          "next": "g1"
+        },
+        {
+          "text": "His mother lives there, too.",
+          "next": "g2"
+        },
+        {
+          "text": "I can't do that to him now. I've already signed it.",
+          "next": "g3"
+        },
+        {
+          "text": "Does your mother know that he's out?",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "pete",
+      "text": "I know she does. She sent us a pie. In that whole time she never sent anything, and then a pie came, with no name on it. We knew the plate.",
+      "swaps": [
+        {
+          "when": "his mother has died",
+          "text": "She's dead. She's been dead for six years. He'd be going home to a shut-up house. So what's he need it for?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "What did your mother do with it?",
+          "next": "g5",
+          "swaps": [
+            {
+              "when": "his mother has died",
+              "text": "You're asking me to keep him out of his own house."
+            }
+          ]
+        },
+        {
+          "text": "All right. I'll tell him he can't go back.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "pete",
+      "text": "She washed the plate, and she put it out on the step.",
+      "swaps": [
+        {
+          "when": "his mother has died",
+          "text": "I'm asking you to let her buy bread."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I'll tell him he can't go back.",
+          "next": "g1"
+        },
+        {
+          "text": "I won't do that to him, Mr. Rourke. I'm sorry.",
+          "next": "g6"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "pete",
+      "text": "You couldn't call me, and now you can't call him.",
+      "replies": [
+        {
+          "text": "You're right. I'll call him.",
+          "next": "g1"
+        },
+        {
+          "text": "I'm sorry. I can't.",
+          "next": "g6"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "pete",
+      "text": "She's got the radio. She hasn't said anything. She's been wearing her coat in the house.",
+      "replies": [
+        {
+          "text": "I'll tell him he can't go back there.",
+          "next": "g1"
+        },
+        {
+          "text": "Would it help if I went to see her?",
+          "next": "g7"
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "who": "pete",
+      "text": "You?",
+      "replies": [
+        {
+          "text": "I should've come before. I'll come now.",
+          "next": "e2"
+        },
+        {
+          "text": "No. I guess it wouldn't. I'll tell him to stay away.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "pete",
+      "text": "You'll put that down on paper?",
+      "replies": [
+        {
+          "text": "Today.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "who": "pete",
+      "text": "Okay. Well, you told me to my face. I'll give you that.",
+      "end": "He pins the ribbon on the rail, next to three others that say the same thing. \"Second,\" he says. \"Every year.\"",
+      "records": [
+        "You told Pete Rourke you wouldn't keep Lonnie Beck away from home",
+        "Pete Rourke heard it from a girl at the hardware store"
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "pete",
+      "text": "Then I'm done. I'm not going to write to the paper about you.",
+      "end": "He goes back to the sheep. He's found another burr.",
+      "records": [
+        "You ordered Lonnie Beck to stay away from the town he's from",
+        "Pete Rourke heard it from a girl at the hardware store"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "pete",
+      "text": "She's going to give you something to eat. You've got to eat it.",
+      "end": "He gives his sheep to the third-place man to hold. You follow his truck, and he drives so slowly that you're the head of a line.",
+      "records": [
+        "You went to see Tommy Rourke's mother",
+        "Pete Rourke heard it from a girl at the hardware store"
+      ]
+    }
+  ]
+}

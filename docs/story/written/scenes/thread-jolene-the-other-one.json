@@ -1,0 +1,414 @@
+{
+  "id": "thread-jolene-the-other-one",
+  "title": "She gets the first of the month",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Thread: the favor worked too well",
+  "place": "An empty school bus, parked",
+  "people": [
+    {
+      "id": "jo",
+      "role": "a school bus driver your office brought back from the dead",
+      "example": "Jolene Vance",
+      "age": 41,
+      "knows_you": "You made a phone call for her",
+      "wants": "To be told it's all right, or told to stop",
+      "knows": "To the dollar",
+      "has_wrong": "Thinks somebody at the agency did it"
+    },
+    {
+      "id": "mother",
+      "offstage": true,
+      "role": "her mother, who died in August",
+      "example": "Jolene Vance, the older one",
+      "age": 70,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "tate",
+      "offstage": true,
+      "role": "a clerk at Social Security",
+      "example": "Mr. Tate",
+      "age": 52,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "Jolene Vance is alive again on paper, and your letter did it"
+  ],
+  "fills": [
+    "How many checks have come, and for how much, come from the agency's own payments",
+    "What she spent it on comes from her books; in the lines it's the burial",
+    "What the law does to somebody who keeps the money, and to somebody who knew, is federal law; nobody in this scene is sure of it"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016. Shape taken: somebody who starts with thanks, and takes a while to get around to what the matter is."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You came to the school to give out a flag. On your way back to the car, a horn blows, and the door of a parked school bus folds open. It's Jolene Vance. She's by herself in there, with a broom.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "jo",
+      "text": "Get in a minute. Watch the gum.",
+      "replies": [
+        {
+          "text": "You're driving again!",
+          "next": "a3"
+        },
+        {
+          "text": "Is everything all right?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "jo",
+      "text": "Since the day after. They clapped for me. One of them had made me a card, and it had a ghost on it. Sit down. Sit right there.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "jo",
+      "text": "Yeah. No. Sit down. Sit right there, I just did that one.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "She pulls the lever, and the door folds shut. She sits down in the seat in front of yours, sideways, with her knees in the aisle.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "jo",
+      "text": "You brought me back. And I'm so grateful. I mean that. But you got both of us.",
+      "replies": [
+        {
+          "text": "Both of who?",
+          "next": "c1"
+        },
+        {
+          "text": "Your mother?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "jo",
+      "text": "She gets a check. My mother. It started coming again, the first of the month, right after you called him. It goes in the account we had together, for the light bill. I thought it was for me. I thought it was the government saying sorry.",
+      "replies": [
+        {
+          "text": "When did you find out it wasn't?",
+          "next": "c2"
+        },
+        {
+          "text": "How many have there been?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "jo",
+      "text": "When the second one came.",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "jo",
+      "text": "Four.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "jo",
+      "text": "I knew at two. I'm telling you, I knew it at two. I'd gotten the bill for the stone that morning. And I looked at it, and I thought, well, Mama, you may as well.",
+      "replies": [
+        {
+          "text": "So you spent it.",
+          "next": "d1"
+        },
+        {
+          "text": "On her headstone?",
+          "next": "d2"
+        },
+        {
+          "text": "Why are you telling me?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "jo",
+      "text": "On her! I never bought me a thing. I paid for the stone, and I paid off the box. She's got a nice one. It's got a cardinal on it.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "jo",
+      "text": "It's a nice one. It's got a cardinal on it. She'd have said it was too much, and then she'd have driven people by it.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "jo",
+      "text": "Who else am I going to tell? I called you up and I said I was dead, and you didn't laugh. I spent it on her stone. It's got a cardinal on it.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "She's looking out the windshield. Two boys have come out of the school, and they're putting a third boy in a trash can. She raps on the glass with her ring, and they take him out again.",
+      "replies": [
+        {
+          "text": "You've got to call them, Jolene. Today.",
+          "next": "g1"
+        },
+        {
+          "text": "How much is it, all together?",
+          "next": "g2"
+        },
+        {
+          "text": "Don't tell me any more.",
+          "next": "g3"
+        },
+        {
+          "text": "Let me call Mr. Tate.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "jo",
+      "text": "Fifty-one hundred, and some. I've got it written down. I've got eighty of it.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "narrator",
+      "text": "She means eighty dollars.",
+      "replies": [
+        {
+          "text": "You've got to call them. Today.",
+          "next": "g1"
+        },
+        {
+          "text": "Let me call Mr. Tate.",
+          "next": "g4"
+        },
+        {
+          "text": "Keep it. It was their mistake.",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "jo",
+      "text": "I'll lose the bus. You can't drive the bus if you've got a thing on you. It doesn't matter what kind of a thing.",
+      "replies": [
+        {
+          "text": "You don't know that. If you call them first, it's different.",
+          "next": "h1"
+        },
+        {
+          "text": "I'll be on the phone with you.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "jo",
+      "text": "Oh. Because then you'd know.",
+      "replies": [
+        {
+          "text": "Because then I'd have to do something.",
+          "next": "h3"
+        },
+        {
+          "text": "Because then I'd know.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "jo",
+      "text": "He'll take it out of his own pay. He was so sorry. He sent me a card, too.",
+      "replies": [
+        {
+          "text": "He'll know how to do it so you can pay it back slow.",
+          "next": "h2"
+        },
+        {
+          "text": "Then what do you want me to do?",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "jo",
+      "text": "Are you allowed to say that?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "h5"
+        },
+        {
+          "text": "I just did.",
+          "next": "h5"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "jo",
+      "text": "I want you to say it's all right.",
+      "next": "g6"
+    },
+    {
+      "id": "g6",
+      "who": "narrator",
+      "text": "She isn't kidding. She's got both hands around the top of the broom.",
+      "replies": [
+        {
+          "text": "It isn't. You've got to call them.",
+          "next": "g1"
+        },
+        {
+          "text": "It's all right. It was their mistake.",
+          "next": "h5"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "jo",
+      "text": "Is it? Do you know that, or are you just being nice?",
+      "replies": [
+        {
+          "text": "I don't know it. I'll find out before you call.",
+          "next": "e1"
+        },
+        {
+          "text": "I know it.",
+          "next": "e1b",
+          "lie": "You don't know what the law would do"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "jo",
+      "text": "Right now?",
+      "replies": [
+        {
+          "text": "Right now. I've still got the number.",
+          "next": "e2"
+        },
+        {
+          "text": "Tomorrow. Before your route.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "The first bell rings. She gets up, and goes to the front, and sits down behind the wheel.",
+      "replies": [
+        {
+          "text": "Jolene. Call them.",
+          "next": "e3"
+        },
+        {
+          "text": "(Get off the bus.)",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "who": "jo",
+      "text": "It's just till I catch up. I'll put it all back. She's only going to get a couple more.",
+      "next": "e5"
+    },
+    {
+      "id": "e1",
+      "who": "jo",
+      "text": "Okay. Okay. I've got to do my first run. If I look like I've been crying, they'll all want to know who did it.",
+      "end": "She opens the door for you. They're already lined up outside, and the first one says, \"Who's that?\" \"That's who brought me back,\" she says.",
+      "records": [
+        "You told Jolene Vance to call Social Security about her mother's checks",
+        "You told Jolene Vance you'd find out what they could do to her"
+      ]
+    },
+    {
+      "id": "e1b",
+      "who": "jo",
+      "text": "Okay. If you know it.",
+      "end": "She opens the door for you. They're already lined up outside, and the first one says, \"Who's that?\" \"That's who brought me back,\" she says.",
+      "records": [
+        "You told Jolene Vance to call Social Security about her mother's checks",
+        "You told Jolene Vance she'd be all right if she called first, and you didn't know it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You get the music. You hold the phone between the two seats, and she sweeps while you wait. When he picks up, she says, \"Mr. Tate? It's me. I've got to tell you something about my mother.\"",
+      "end": "He doesn't say anything for a while. Then he says, \"Is that the one with the cardinal?\" She'd sent him a picture.",
+      "records": [
+        "Jolene Vance told Mr. Tate about her mother's checks, with you on the phone"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "jo",
+      "text": "Uh-huh.",
+      "end": "She opens the door. You can't tell if that was a yes, and there are fifty children getting on.",
+      "records": [
+        "You know that Jolene Vance is spending her dead mother's checks",
+        "You told Jolene Vance to call Social Security about her mother's checks"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "jo",
+      "text": "Watch the gum.",
+      "end": "You step down. The kids go up past you, one at a time, and every one of them tells her good morning.",
+      "records": [
+        "You know that Jolene Vance is spending her dead mother's checks"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "text": "She leans over and hugs you, broom and all.",
+      "end": "She's got the bus to do. You walk back to your car, and you check to see who was in the parking lot.",
+      "records": [
+        "You told Jolene Vance to keep her dead mother's checks",
+        "You know that Jolene Vance is spending her dead mother's checks"
+      ]
+    }
+  ]
+}

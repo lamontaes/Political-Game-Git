@@ -1,0 +1,359 @@
+{
+  "id": "thread-cody-lacy-dupree",
+  "title": "Home of Lacy Dupree",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Thread: the person it's named for hasn't been asked",
+  "place": "The statehouse steps, in the wind",
+  "people": [
+    {
+      "id": "lacy",
+      "role": "a skater from Harmon, a long time ago",
+      "example": "Lacy Dupree",
+      "age": 31,
+      "knows_you": "From a list of who's voting for it",
+      "wants": "Her name off it, and to not be the one who says so",
+      "knows": "What four in the morning was like",
+      "has_wrong": "Thinks Cody did it to get at her",
+      "label": "The woman in the red coat"
+    },
+    {
+      "id": "cody",
+      "offstage": true,
+      "role": "a member from Harmon",
+      "example": "Rep. Cody Raines",
+      "age": 32,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "mom",
+      "offstage": true,
+      "role": "her mother",
+      "example": "Jan Dupree",
+      "age": 57,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You promised Cody Raines your vote for the ice rink in Harmon"
+  ],
+  "fills": [
+    "The rink and its name come from Cody's bill",
+    "What she did, and when she quit, come from her record",
+    "When the vote is comes from the calendar"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016 and SBC035. Shape taken: somebody who keeps saying it's a small thing."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a woman on the statehouse steps in a red coat, reading the names off a piece of paper that's trying to blow away. She steps in front of you. She walks like it hurts and she's used to it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "lacy",
+      "text": "Are you Marsh? You're a yes. I've got you down as a yes on the ice rink.",
+      "replies": [
+        {
+          "text": "That's right.",
+          "next": "a3"
+        },
+        {
+          "text": "Who's asking?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "lacy",
+      "text": "I'm Lacy Dupree. It's got my name on it.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "lacy",
+      "text": "Lacy Dupree. It's got my name on it.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "lacy",
+      "text": "It's in the bill. \"The Lacy Dupree Ice Center.\" I heard it on the radio, in the shower.",
+      "replies": [
+        {
+          "text": "You're Lacy Dupree! Ninth in the country.",
+          "next": "b1"
+        },
+        {
+          "text": "Nobody told you?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "lacy",
+      "text": "Yeah. That's what it says when you drive into town.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "lacy",
+      "text": "Nobody asked me. He left me a message. It was just him, kind of yelling, and there was a pan frying.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "lacy",
+      "text": "So I took off work and I drove up here. I've been to four people already, and they all tell me how excited I must be. One of them hugged me.",
+      "replies": [
+        {
+          "text": "You're not excited.",
+          "next": "c1"
+        },
+        {
+          "text": "What do you do now?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "lacy",
+      "text": "I do nails. I sit down all day. It's great.",
+      "next": "c1b"
+    },
+    {
+      "id": "c1",
+      "who": "lacy",
+      "text": "I haven't had skates on since I was nineteen.",
+      "next": "c1b"
+    },
+    {
+      "id": "c1b",
+      "who": "lacy",
+      "text": "I hated it. I've never told anybody from there. I hated every day of it. I'd be asleep in the car, and she'd wake me up, and it'd be dark, and I'd think, please let the thing be broken. The ice machine. It broke one time, and I cried, I was so happy, and my mom thought it was because I couldn't skate.",
+      "replies": [
+        {
+          "text": "Does your mother know?",
+          "next": "d1"
+        },
+        {
+          "text": "Does Cody know?",
+          "next": "d2"
+        },
+        {
+          "text": "Then why'd you keep on?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "lacy",
+      "text": "She sold her car for the last year of it. No. She doesn't know.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "lacy",
+      "text": "Cody? He used to come and carry my bag. He'd stand there at the rail with his mouth open. No.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "lacy",
+      "text": "Everybody was so nice. The bank gave us gas money. What was I going to say, at fifteen? \"No, thank you\"?",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "The paper gets away from her. You both watch it go across the street, and flatten out against a bus.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "lacy",
+      "text": "I don't want some little girl getting up at four in the morning because of my name. That's all. It's a small thing. They can have the rink.",
+      "replies": [
+        {
+          "text": "You want me to get your name off it.",
+          "next": "f1"
+        },
+        {
+          "text": "Tell Cody. He'd take it off in a second.",
+          "next": "f2"
+        },
+        {
+          "text": "Do you want me to vote against it?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "lacy",
+      "text": "Could you? And not say it was me. If it was me, it'd be in the paper. She gets the paper.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "lacy",
+      "text": "I can't tell Cody. He'd cry. He'd cry, and then he'd say it on the radio.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "lacy",
+      "text": "I thought about that. I came up here to ask you to. Then I saw a kid on the way out of town, sliding in the road in his sneakers. He looked like he was having a really good time.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "lacy",
+      "text": "You could just say that it ought to be somebody else. Somebody who's dead.",
+      "replies": [
+        {
+          "text": "I'll get it off, and I won't say why.",
+          "next": "h1"
+        },
+        {
+          "text": "I'll get it off. But I've got to tell Cody the truth.",
+          "next": "h2"
+        },
+        {
+          "text": "I think you've got to tell your mother, Lacy. Before somebody cuts a ribbon.",
+          "next": "h3"
+        },
+        {
+          "text": "I gave him my word on that bill. I can't touch it.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "lacy",
+      "text": "What'll you tell him?",
+      "replies": [
+        {
+          "text": "I'll tell him there's a rule about it.",
+          "next": "e1",
+          "lie": "There isn't any rule"
+        },
+        {
+          "text": "I'll tell him it's better as the Harmon rink. That's true.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "lacy",
+      "text": "All of it?",
+      "replies": [
+        {
+          "text": "That you didn't like it. He carried your bag. He'd want to know.",
+          "next": "e3"
+        },
+        {
+          "text": "Just that you don't want your name on it.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "lacy",
+      "text": "She's fifty-seven. She's got the medals on the wall in the hall. She dusts them.",
+      "replies": [
+        {
+          "text": "She got up at four in the morning, too.",
+          "next": "e4"
+        },
+        {
+          "text": "Then I'll get it off, and I won't say why.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "lacy",
+      "text": "It's only the name.",
+      "replies": [
+        {
+          "text": "If I touch it, he'll have to start all over.",
+          "next": "e5"
+        },
+        {
+          "text": "Go and see him. He's in the basement. He'll be so glad to see you.",
+          "next": "e5b"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "lacy",
+      "text": "Is there one?",
+      "end": "You tell her no. She laughs, and looks around to see who heard. Then she does the steps, one at a time, holding on to the rail.",
+      "records": [
+        "You told Lacy Dupree you'd get her name off the rink, and keep her out of it",
+        "You said you'd tell Cody there's a rule about naming things"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "lacy",
+      "text": "The Harmon rink. Yeah. That's what I'd call it.",
+      "end": "She gives you a card with a nail polish bottle on it. \"You could use it,\" she says. She's looking at your hands.",
+      "records": [
+        "You told Lacy Dupree you'd get her name off the rink, and keep her out of it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "lacy",
+      "text": "He'd want to know. I guess he would. Okay. But not till I'm past the county line.",
+      "end": "She drives a very small car, very fast. You give her an hour.",
+      "records": ["Lacy Dupree said you could tell Cody she'd hated it"]
+    },
+    {
+      "id": "e4",
+      "who": "lacy",
+      "text": "I know she did. That's why I",
+      "end": "She doesn't finish it. She looks at her watch. It's two hours to Harmon, and her mother gets off at five.",
+      "records": ["Lacy Dupree has gone to tell her mother she hated skating"]
+    },
+    {
+      "id": "e5",
+      "who": "lacy",
+      "text": "Okay. Well. You're the first one that didn't hug me.",
+      "end": "She goes down the steps, holding on to the rail. The paper with the names is still stuck to the side of the bus when it pulls out.",
+      "records": ["You told Lacy Dupree you couldn't get her name off the rink"]
+    },
+    {
+      "id": "e5b",
+      "who": "lacy",
+      "text": "That's what I'm afraid of.",
+      "end": "But she goes in. You can hear him from the front door. \"LACE!\"",
+      "records": [
+        "You told Lacy Dupree you couldn't get her name off the rink",
+        "Lacy Dupree went in to see Cody Raines herself"
+      ]
+    }
+  ]
+}

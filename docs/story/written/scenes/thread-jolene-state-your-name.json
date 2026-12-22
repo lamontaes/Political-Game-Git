@@ -1,0 +1,360 @@
+{
+  "id": "thread-jolene-state-your-name",
+  "title": "Are you living?",
+  "stage": "the-work",
+  "tone": "warm",
+  "pattern": "Thread: she comes to town, and it isn't about her",
+  "place": "A hearing room in Washington",
+  "people": [
+    {
+      "id": "jo",
+      "role": "a school bus driver, and today a witness",
+      "example": "Jolene Vance",
+      "age": 41,
+      "knows_you": "You brought her back, and her mother with her",
+      "wants": "To say one thing about Mr. Tate",
+      "knows": "She isn't supposed to",
+      "has_wrong": "Thinks they'll throw her out if she goes over",
+      "label": "The witness"
+    },
+    {
+      "id": "chair",
+      "role": "the chairman of the committee",
+      "example": "Rep. Walter Gaines",
+      "age": 66,
+      "knows_you": "You're the newest one at his table",
+      "wants": "A good clip about waste",
+      "knows": "There's a dead woman who got paid",
+      "has_wrong": "Thinks Jolene's on his side",
+      "label": "The chairman"
+    },
+    {
+      "id": "tate",
+      "role": "a clerk at Social Security, on his day off",
+      "example": "Mr. Tate",
+      "age": 52,
+      "knows_you": "From the phone",
+      "wants": "To see what she looks like",
+      "knows": "",
+      "has_wrong": "",
+      "label": "A man in the back row"
+    }
+  ],
+  "needs": [
+    "You're in Congress, and you sit on the committee",
+    "You told Jolene Vance to call Social Security about her mother's checks"
+  ],
+  "fills": [
+    "What she owes, and what they did to her, come from the agency and the law; in the lines she's paying it back out of her check",
+    "What the committee votes to do comes from the roll call",
+    "What becomes of the clerk is the agency's to say"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026. Shape taken: a person at a microphone who's been told how long she has.",
+    "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript), for a chair keeping a room in order."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The hearing's about waste at Social Security, and the chairman's got a witness he's proud of. She's sitting down there at the long table in her bus driver's jacket, behind a card that says MS. VANCE. You're up in the last seat, on the end. She sees you, and she waves with just her fingers.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "chair",
+      "text": "Would you state your name for the record?",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "jo",
+      "text": "Jolene Vance. The second. I'm the live one.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "chair",
+      "text": "Ms. Vance, is it true that the government paid your mother after she passed away?",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "jo",
+      "text": "Yes, sir. Five times. And I spent it. I'm paying it back, a little out of every check. I called them up and told them.",
+      "next": "a6",
+      "swaps": [
+        {
+          "when": "Jolene Vance told Mr. Tate about her mother's checks, with you on the phone",
+          "text": "Yes, sir. Five times. And I spent it. I'm paying it back, a little out of every check. I called up and told on myself. I was on the bus."
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "who": "chair",
+      "text": "And would you say that somebody over there was asleep at the switch?",
+      "replies": [
+        {
+          "text": "(Watch her.)",
+          "next": "b1"
+        },
+        {
+          "text": "Mr. Chairman, I ought to say something here.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "chair",
+      "text": "The member will get five minutes when it's the member's turn.",
+      "replies": [
+        {
+          "text": "It's about how it happened.",
+          "next": "b3"
+        },
+        {
+          "text": "(Sit back.)",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "chair",
+      "text": "Then it'll keep.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "jo",
+      "text": "No, sir.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "chair",
+      "text": "No?",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "jo",
+      "text": "He wasn't asleep. He's the only one who picked up. I called nineteen times, and nobody'd listen to me, and he had the two of us to look at, and he did what it said. And I heard you want to get rid of his whole unit. That's why I came. I didn't come about my mother.",
+      "replies": [
+        {
+          "text": "(Look down the table at the chairman.)",
+          "next": "c1"
+        },
+        {
+          "text": "(Write \"I'll yield you my time\" and hold it up.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "chair",
+      "text": "Ms. Vance, I think we've gotten a little far from the subject.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "She squints at it. You turn it around, because you've got it upside down.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "There are three red lights on the table, and the last one's on. She puts her hand over it.",
+      "replies": [
+        {
+          "text": "Mr. Chairman, I'd like to take my turn now.",
+          "next": "d1"
+        },
+        {
+          "text": "(Let the chairman handle it.)",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "chair",
+      "text": "It isn't the member's turn. It's Mr. Osgood's turn.",
+      "replies": [
+        {
+          "text": "Mr. Osgood, would you trade with me?",
+          "next": "d3"
+        },
+        {
+          "text": "I'll wait.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "Mr. Osgood has been asleep. He says, \"What? Sure.\"",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "He thanks her for coming. He goes all the way around the table, and everybody asks her how much the check was. It takes an hour, and she tells every one of them the same number.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "chair",
+      "text": "And our newest member. Five minutes.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Now it's you. The whole table has leaned forward so that they can see down to the end.",
+      "replies": [
+        {
+          "text": "Ms. Vance, who wrote the letter that brought your mother back?",
+          "next": "g1"
+        },
+        {
+          "text": "Ms. Vance, how many people work in Mr. Tate's unit?",
+          "next": "g2"
+        },
+        {
+          "text": "Ms. Vance, what did you want to say about Mr. Tate?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "jo",
+      "text": "You want me to say?",
+      "replies": [
+        {
+          "text": "Yes. Go ahead.",
+          "next": "g4"
+        },
+        {
+          "text": "Never mind. I'll say it. I did.",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "jo",
+      "text": "You did. You did it to help me. There were two of us with the one name, and you never put which.",
+      "next": "g6"
+    },
+    {
+      "id": "g5",
+      "who": "narrator",
+      "text": "There's a lot of writing down, all of a sudden, over where the reporters sit.",
+      "next": "g6"
+    },
+    {
+      "id": "g6",
+      "who": "chair",
+      "text": "Is the member telling this committee that the waste was the member's?",
+      "replies": [
+        {
+          "text": "All five checks. Yes, sir.",
+          "next": "h1"
+        },
+        {
+          "text": "I'm telling you it wasn't Mr. Tate's.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "jo",
+      "text": "Four. There used to be a dozen. He told me, he wasn't complaining. He said you can hear the vents now.",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "jo",
+      "text": "That he sent me a card. When I was alive again. It was his own stamp.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "There's somebody standing up in the back. He's a big man in a brown suit, and he's got his hat in front of him in both hands.",
+      "replies": [
+        {
+          "text": "Is that him?",
+          "next": "h2"
+        },
+        {
+          "text": "Sir? Did you want to say something?",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "jo",
+      "text": "Who? I've never seen him. I only know his voice. Say something!",
+      "next": "h4"
+    },
+    {
+      "id": "h3",
+      "who": "tate",
+      "text": "No, no. I was only stretching.",
+      "next": "h4"
+    },
+    {
+      "id": "h4",
+      "who": "jo",
+      "text": "That's him! That's him. Say \"on behalf of the deceased.\"",
+      "replies": [
+        {
+          "text": "Mr. Tate, thank you for coming.",
+          "next": "e1"
+        },
+        {
+          "text": "Mr. Chairman, I've got two minutes left, and I'd like to give them to the man in the back.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "tate",
+      "text": "It's my day off.",
+      "end": "The chairman bangs for order, and there isn't anything out of order. She's gone down the aisle to the back row. She only comes up to his shoulder.",
+      "records": [
+        "Jolene Vance came to Washington to speak up for Mr. Tate",
+        {
+          "when": "chose:g6",
+          "text": "You said in front of the committee that it was your letter that did it"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "chair",
+      "text": "He's not on the list.",
+      "end": "He says it's all right, he hasn't got two minutes' worth. Jolene saves him a seat at the long table anyhow, and he sits there with his hat on his knees until they turn off the lights.",
+      "records": [
+        "Jolene Vance came to Washington to speak up for Mr. Tate",
+        "You tried to give Mr. Tate your two minutes",
+        {
+          "when": "chose:g6",
+          "text": "You said in front of the committee that it was your letter that did it"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "id": "thread-tina-the-pink-one",
+  "title": "In the left boot",
+  "stage": "crisis",
+  "tone": "serious",
+  "pattern": "Thread: the other copy",
+  "place": "A folding table outside a church, with everything on it a quarter",
+  "people": [
+    {
+      "id": "tina",
+      "role": "Cal Marrow's wife",
+      "example": "Tina Marrow",
+      "age": 32,
+      "knows_you": "You came to the house the day he died",
+      "wants": "To hear he wasn't careless",
+      "knows": "What's on the pink one",
+      "has_wrong": "Thinks you'd want to know"
+    },
+    {
+      "id": "boy",
+      "role": "her son",
+      "example": "Wes Marrow",
+      "age": 4,
+      "knows_you": "Not at all",
+      "wants": "The truck back",
+      "knows": "",
+      "has_wrong": "",
+      "label": "The little boy"
+    },
+    {
+      "id": "cal",
+      "offstage": true,
+      "role": "her husband",
+      "example": "Cal Marrow",
+      "age": 34,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "ron",
+      "offstage": true,
+      "role": "his boss",
+      "example": "Ron Shea",
+      "age": 51,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You've got the yellow slip that Cal Marrow turned in, and you haven't told anybody"
+  ],
+  "fills": [
+    "What the state's found so far comes from its own report; it can't find what it was never given",
+    "The church sale is whatever that town has: a yard sale, a swap, a clothing drive"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028. Shape taken: a serious thing gets said between small ones, because there are other people around."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Tina Marrow has a table at the church sale. It's all Cal's. There are shirts, a tackle box, and a pair of work boots with the mud knocked off, and a little boy's sitting under it with a toy dump truck.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "tina",
+      "text": "You came. Everybody goes around me. They get as far as the lamps, and then they go look at the lamps.",
+      "replies": [
+        {
+          "text": "How are you, Tina?",
+          "next": "a3"
+        },
+        {
+          "text": "How much for the tackle box?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "tina",
+      "text": "I'm good till about four o'clock.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "tina",
+      "text": "A quarter. Everything's a quarter. I don't want to talk about how much things are.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "boy",
+      "text": "That's not for sale.",
+      "replies": [
+        {
+          "text": "The truck?",
+          "next": "b2"
+        },
+        {
+          "text": "Okay. I won't buy it.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "tina",
+      "text": "That's his, Wes. That's yours. Nobody's going to buy it. I was going to call you up. I thought, I'm not going to bother the mayor. And then there you were.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "She looks around to see who's close. Then she puts her hand all the way down in the left boot, and she takes out a piece of paper, folded up small. It's pink.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "tina",
+      "text": "I had them all cleaned up to sell, and there was something in the toe.",
+      "replies": [
+        {
+          "text": "(Read it.)",
+          "next": "c1"
+        },
+        {
+          "text": "What is it?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "\"Trench box, Pine St.\" It's the same as the one in your desk. It's fainter, because it was on the bottom. You can still read \"Not going down again.\"",
+      "replies": [
+        {
+          "text": "When did you find it?",
+          "next": "c2"
+        },
+        {
+          "text": "(Give it back to her.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "tina",
+      "text": "Thursday. So he did write it down. The man from the state told me there wasn't anything written down. He was nice about it. He said that sometimes a man'll tell his wife that he said something.",
+      "replies": [
+        {
+          "text": "He said that to you?",
+          "next": "c3"
+        },
+        {
+          "text": "I'm sorry.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "tina",
+      "text": "And I believed him! I want you to know that. I was mad at Cal for a week. I'd be doing the dishes, and I'd be mad at him, because I thought, you never told them. You just told me.",
+      "replies": [
+        {
+          "text": "(Say nothing.)",
+          "next": "d1"
+        },
+        {
+          "text": "You weren't wrong to believe him.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "tina",
+      "text": "So there's got to be the other two. Somebody's got a white one, and somebody's got a yellow one. Could you find out? You could just ask, and they'd have to tell you.",
+      "replies": [
+        {
+          "text": "I've got the yellow one, Tina. I've had it the whole time.",
+          "next": "f1"
+        },
+        {
+          "text": "I'll look into it.",
+          "next": "g1",
+          "lie": "It's in your desk.",
+          "records": [
+            "You told Tina Marrow you'd look for the yellow slip, and it was in your desk"
+          ]
+        },
+        {
+          "text": "Ron's got it. Ask Ron.",
+          "next": "h1",
+          "lie": "Ron gave it to you.",
+          "records": [
+            "You told Tina Marrow that Ron Shea had the yellow slip, and you had it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "She doesn't say anything. She starts to straighten the shirts. She gets them all lined up, and then she does it again.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "tina",
+      "text": "How long's the whole time?",
+      "replies": [
+        {
+          "text": "Since the week he died.",
+          "next": "f3"
+        },
+        {
+          "text": "Ron gave it to me, and I didn't know what to do.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "tina",
+      "text": "You sat next to me. At the funeral lunch. You asked if I had enough potato salad.",
+      "swaps": [
+        {
+          "when": "you weren't at the funeral lunch",
+          "text": "You sent flowers. There was a card on them. It said if there was anything you could do."
+        }
+      ],
+      "replies": [
+        {
+          "text": "There's more. Ron told him I'd ordered it. I hadn't, but Cal went down there because of my name.",
+          "next": "f4"
+        },
+        {
+          "text": "I'll take it to the state right now. You can come and watch me do it.",
+          "next": "f5"
+        },
+        {
+          "text": "I was scared of it.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "tina",
+      "text": "He voted for you.",
+      "replies": [
+        {
+          "text": "Come with me to the state. Bring yours.",
+          "next": "f5"
+        },
+        {
+          "text": "I don't know what to say to you.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "tina",
+      "text": "Watch the table. Wes, you stay here with the mayor. I've got to go stand over there for a minute.",
+      "end": "She stands by the lamps. The boy lets you hold the truck. When she comes back she's got her car keys out. \"Well?\" she says. \"Are they open Saturdays?\"",
+      "records": [
+        "You gave Tina Marrow the yellow slip, and told her how long you'd had it",
+        "You turned over Cal Marrow's slip to the state",
+        {
+          "when": "chose:f4",
+          "text": "You told Tina Marrow that Ron had used your name"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "tina",
+      "text": "Would you? Thank you. I didn't want to go in there by myself with a pink one. Nobody ever knows what the pink one's for.",
+      "replies": [
+        {
+          "text": "Can I hang on to that?",
+          "next": "g2"
+        },
+        {
+          "text": "Keep that somewhere safe.",
+          "next": "g3"
+        },
+        {
+          "text": "Tina, wait. It's in my desk.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "tina",
+      "text": "This?",
+      "replies": [
+        {
+          "text": "So I can show them.",
+          "next": "g4"
+        },
+        {
+          "text": "No. You keep it.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "narrator",
+      "text": "She looks at it, and she looks at you. She isn't suspicious. It's only that it was in his boot.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
+      "who": "tina",
+      "text": "I'd rather make you a copy.",
+      "end": "She says the library's got a machine. She goes back to work on the shirts. \"Take the tackle box,\" she says. \"He'd want somebody to use it.\"",
+      "records": ["You asked Tina Marrow for the pink slip, and she kept it"]
+    },
+    {
+      "id": "g3",
+      "who": "tina",
+      "text": "It's going back in the boot. I'm not selling the boots now.",
+      "end": "She gives you the tackle box, and she won't take the quarter.",
+      "records": ["Tina Marrow still has the pink slip"]
+    },
+    {
+      "id": "h1",
+      "who": "tina",
+      "text": "Ron.",
+      "replies": [
+        {
+          "text": "He'd have the yellow one.",
+          "next": "h2"
+        },
+        {
+          "text": "No. That's not right. I've got it.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "tina",
+      "text": "He left a ham on my step. I thought that was so sweet. I thought he just didn't want to bother me.",
+      "end": "She's got the pink slip in her hand, and she's already looking for somebody to watch the table.",
+      "records": ["Tina Marrow has gone to ask Ron Shea about the slip"]
+    }
+  ]
+}

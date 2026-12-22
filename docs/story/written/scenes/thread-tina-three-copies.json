@@ -1,0 +1,329 @@
+{
+  "id": "thread-tina-three-copies",
+  "title": "White, yellow, pink",
+  "stage": "crisis",
+  "tone": "serious",
+  "pattern": "Thread: somebody brings you the thing you'd rather not have",
+  "place": "The city garage, at night, by the time clock",
+  "people": [
+    {
+      "id": "ron",
+      "role": "the boss of the pipe crew",
+      "example": "Ron Shea",
+      "age": 51,
+      "knows_you": "Works for you, four levels down",
+      "wants": "To hand it to somebody",
+      "knows": "What he told Cal, and that it wasn't so",
+      "has_wrong": "Thinks if he gives it to you, it's yours"
+    },
+    {
+      "id": "cal",
+      "offstage": true,
+      "role": "killed in the trench on Pine Street",
+      "example": "Cal Marrow",
+      "age": 34,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "tina",
+      "offstage": true,
+      "role": "Cal's wife",
+      "example": "Tina Marrow",
+      "age": 32,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "Cal Marrow had told the city that the trench wasn't safe, and you know it"
+  ],
+  "fills": [
+    "What Cal turned in, and when, come from the record; in the lines it's a slip asking for a trench box",
+    "Who from the state's looking into it follows that state's law",
+    "Whether you ever told anybody to hurry comes from your own record; if you did, Ron says so, and his part of it changes"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC031. Shape taken: a man who tells you about the paperwork for a long time before he tells you the thing.",
+    "Anita Campbell, a road worker, on what crews say to each other about being safe (WTKR, April 2023)."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Ron Shea runs the pipe crew. He's called and asked if you'd come down to the city garage, by yourself, after everybody's gone. He's standing next to the time clock with his coat on. Cal Marrow's card is still in the rack.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "ron",
+      "text": "Thanks for coming down. You want a soda? The machine takes your money, but I've got a key.",
+      "replies": [
+        {
+          "text": "No, thanks. What is it, Ron?",
+          "next": "a3"
+        },
+        {
+          "text": "How's the crew?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "ron",
+      "text": "I'm going to show you how the slips work.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "ron",
+      "text": "They're not talking. They come in, and they do it, and they go home. I'm going to show you how the slips work.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "ron",
+      "text": "So if a fella needs something for a job, he fills out one of these. It makes three. You get a white one, that goes upstairs. You get a yellow one, that's mine. And there's a pink. Nobody knows what the pink's for.",
+      "replies": [
+        {
+          "text": "Ron.",
+          "next": "b2"
+        },
+        {
+          "text": "And Cal filled one out.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "He takes a yellow one out of his shirt pocket. It's been in there a while. It's gone soft.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "\"Trench box, Pine St.,\" it says. \"Its over my head and its sandy. Not going down again til we have it.\" It's dated Tuesday. He's pressed so hard that you could read it with your thumb.",
+      "replies": [
+        {
+          "text": "Where's the white one?",
+          "next": "c1"
+        },
+        {
+          "text": "But he did go down again.",
+          "next": "c2"
+        },
+        {
+          "text": "Who else has seen this?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "ron",
+      "text": "I never sent it up. The box was coming on Friday. I thought, it's coming Friday, what do I want to get the office all excited for.",
+      "next": "c2b"
+    },
+    {
+      "id": "c3",
+      "who": "ron",
+      "text": "You. I never sent the white one up. I told the man from the state that I'd have to look.",
+      "next": "c2b"
+    },
+    {
+      "id": "c2b",
+      "who": "narrator",
+      "text": "He puts his hand on the time clock, like he's going to punch out.",
+      "replies": [
+        {
+          "text": "\"Not going down again.\" But he went down.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "ron",
+      "text": "Yeah. He did. I've got to tell you about that. That's what I wanted you down here for.",
+      "replies": [
+        {
+          "text": "Go ahead.",
+          "next": "d1"
+        },
+        {
+          "text": "(Wait.)",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "ron",
+      "text": "I told him it was you. He said he wouldn't do it, and I said, \"Cal, the mayor wants that street open.\" I said you'd called me yourself. You never called me. You never said a thing. I just thought he'd go if it was you.",
+      "replies": [
+        {
+          "text": "You used my name.",
+          "next": "d2"
+        },
+        {
+          "text": "I never said that.",
+          "next": "d2"
+        },
+        {
+          "text": "(You can't think of anything to say.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "ron",
+      "text": "I know it.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "The soda machine comes on, and hums, and shuts itself off.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "ron",
+      "text": "He said, \"Well, if it's the mayor.\" And he put his hat on. I've been hearing it all day long. I hear it when I'm brushing my teeth.",
+      "replies": [
+        {
+          "text": "Why are you telling me, and not the state?",
+          "next": "f1"
+        },
+        {
+          "text": "Does Tina know?",
+          "next": "f2"
+        },
+        {
+          "text": "Give me the slip.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "ron",
+      "text": "Because it's your name. I figured I ought to ask you what you want me to say. I don't mean lie. I don't know what I mean.",
+      "next": "f4"
+    },
+    {
+      "id": "f2",
+      "who": "ron",
+      "text": "I was at their wedding. I danced with his mother. No. I went over there with a ham, and I put it down on the step, and I went home.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "He gives it to you right away. He looks better the second it's out of his hand, and then he sees that, and he looks worse.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "ron",
+      "text": "There's nobody knows there was a yellow one. I'm just saying that. I'm not saying anything by it.",
+      "replies": [
+        {
+          "text": "The state gets this in the morning. You're going to bring it, and I'm going with you.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll hold on to it for now.",
+          "next": "e2"
+        },
+        {
+          "text": "You're going to tell her, Ron. Before you tell anybody.",
+          "next": "e3"
+        },
+        {
+          "text": "Go home. Don't say anything to anyone until I call you.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "ron",
+      "text": "And the part about you?",
+      "replies": [
+        {
+          "text": "That part, too. All of it.",
+          "next": "g1"
+        },
+        {
+          "text": "Say you told him. You don't have to say what you told him.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "ron",
+      "text": "Okay. Okay. What do you wear to a thing like that?",
+      "end": "He's there before you are. He's got on the suit from the wedding.",
+      "records": [
+        "You turned over Cal Marrow's slip to the state",
+        "Ron Shea told the state that he'd used the mayor's name to get Cal Marrow into the trench"
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "ron",
+      "text": "That'd be better for you.",
+      "end": "He doesn't say it in a mean way. In the morning he gives them the slip, and he says what you told him to say.",
+      "records": [
+        "You turned over Cal Marrow's slip to the state",
+        "You told Ron Shea to leave out that he'd used your name"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He looks at your pocket, the one you put it in.",
+      "end": "He turns out the lights behind the two of you. On your way out you see him take Cal's card out of the rack, and look at it, and put it back.",
+      "records": [
+        "You've got the yellow slip that Cal Marrow turned in, and you haven't told anybody"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "ron",
+      "text": "She'll shut the door on me.",
+      "replies": [
+        {
+          "text": "She might.",
+          "next": "g3"
+        },
+        {
+          "text": "I'll be with you.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "ron",
+      "text": "Can I bring the slip?",
+      "end": "She doesn't shut the door. She reads it, standing there, and she says, \"He never could do an apostrophe.\" Then she shuts it.",
+      "records": [
+        "Ron Shea told Tina Marrow himself what he'd said to get Cal into the trench",
+        "You turned over Cal Marrow's slip to the state"
+      ]
+    }
+  ]
+}

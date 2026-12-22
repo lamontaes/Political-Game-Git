@@ -1,0 +1,388 @@
+{
+  "id": "thread-cody-bottom-bunk",
+  "title": "I've got the bottom",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Thread: you have to tell a friend something about the best day of his life",
+  "place": "An apartment that three legislators share",
+  "people": [
+    {
+      "id": "cody",
+      "role": "a member from Harmon",
+      "example": "Rep. Cody Raines",
+      "age": 32,
+      "knows_you": "You're his yes",
+      "wants": "To name it after her",
+      "knows": "The sound her skates made",
+      "has_wrong": "All of it, and he was there",
+      "label": "Cody"
+    },
+    {
+      "id": "mate",
+      "role": "another member, who lives with him",
+      "example": "Rep. Dwight Olsen",
+      "age": 61,
+      "knows_you": "From across the aisle",
+      "wants": "His ribs",
+      "knows": "Cody talks in his sleep",
+      "has_wrong": "",
+      "label": "His roommate"
+    },
+    {
+      "id": "lacy",
+      "offstage": true,
+      "role": "a skater from Harmon",
+      "example": "Lacy Dupree",
+      "age": 31,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "Lacy Dupree said you could tell Cody she'd hated it"
+  ],
+  "fills": [
+    "What's in the bill, and when it's voted on, come from the calendar",
+    "How the roommates vote comes from the roll call, not from this scene"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC002 and SBC019. Shape taken: cooking, and somebody hanging around, and a thing that doesn't get said until the food's nearly done."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "mate",
+      "text": "It's open! If you're from the gravel people, he's in the kitchen.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "Cody Raines lives with two other members, in an apartment over a dry cleaner's. There really are bunk beds, right there in the front room. Dwight Olsen's lying in the top one with his shoes on, reading a bill. Cody's at the stove in an apron.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "cody",
+      "text": "Hey! You came! It's rib night. Grab a, don't grab that, that one's Dwight's.",
+      "replies": [
+        {
+          "text": "Smells good.",
+          "next": "b1"
+        },
+        {
+          "text": "Cody, have you got a minute?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "cody",
+      "text": "It's vinegar. That's the whole secret. Don't tell anybody.",
+      "next": "b3",
+      "swaps": [
+        {
+          "when": "Cody Raines promised you three votes for the night bus",
+          "text": "It's vinegar. That's how I got you your three votes. Don't tell anybody."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "cody",
+      "text": "I've got forty of them. That's how long they need.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "cody",
+      "text": "I was just working on what I'm going to say. When it opens. I'm going to have her come out on the ice by herself, with one light. She doesn't know. I left her a message, but I didn't tell her about the light.",
+      "replies": [
+        {
+          "text": "She came to see me, Cody. Lacy did.",
+          "next": "c1"
+        },
+        {
+          "text": "Maybe don't do the light.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "cody",
+      "text": "Why? Is it too much? I can do two lights.",
+      "replies": [
+        {
+          "text": "Lacy came to see me, Cody.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "cody",
+      "text": "Lacy was here? Today? In the building? Did she ask for me?",
+      "replies": [
+        {
+          "text": "She didn't want to upset you.",
+          "next": "d1"
+        },
+        {
+          "text": "She wants her name off the rink.",
+          "next": "d2"
+        },
+        {
+          "text": "You ought to turn that down for a minute.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "He turns it down. He turns it all the way off, and then he turns it back on, low.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1",
+      "who": "cody",
+      "text": "Upset me how?",
+      "replies": [
+        {
+          "text": "She wants her name off the rink.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "cody",
+      "text": "What?",
+      "replies": [
+        {
+          "text": "She wants her name off the rink.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "cody",
+      "text": "Is she being modest? She does that. When she got ninth, she said that there were only fifteen.",
+      "replies": [
+        {
+          "text": "No. She didn't like it, Cody. The skating. She never did.",
+          "next": "f1"
+        },
+        {
+          "text": "She says it ought to be for the kids.",
+          "next": "f2",
+          "lie": "That's not what she said",
+          "records": ["You told Cody Raines that Lacy was only being modest"]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Up on the top bunk, Dwight quits turning pages.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "cody",
+      "text": "No. I was there. I carried her bag. I was there every single day.",
+      "replies": [
+        {
+          "text": "She told me that. She remembers you at the rail.",
+          "next": "f4"
+        },
+        {
+          "text": "She used to pray the ice machine would break.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "cody",
+      "text": "She said that? What'd she say?",
+      "next": "g1"
+    },
+    {
+      "id": "f5",
+      "who": "cody",
+      "text": "It did break. She cried. I went and got her a hot chocolate.",
+      "next": "g1",
+      "swaps": [
+        {
+          "when": "you haven't heard that part from him",
+          "text": "It did break! One time. She cried so hard. I went and got her a hot chocolate."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "cody",
+      "text": "I thought that was, I tell people that. I tell everybody that. I said that in my first campaign, about how she cried when it broke.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "He sits down on the bottom bunk with the tongs. There's a picture taped up on the slats over his head, where you'd see it lying down. It's a girl in the middle of a jump. Everything's blurry but her face, and once you know, it isn't hard to see.",
+      "replies": [
+        {
+          "text": "You couldn't have known.",
+          "next": "h1"
+        },
+        {
+          "text": "(Sit down next to him.)",
+          "next": "h2"
+        },
+        {
+          "text": "You were a kid. You brought her hot chocolate.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "cody",
+      "text": "See? That's Lacy. That's so Lacy. Okay. Okay! \"The Lacy Dupree Ice Center for Kids.\"",
+      "next": "e4"
+    },
+    {
+      "id": "h1",
+      "who": "cody",
+      "text": "I could've asked. I had two hours in the car with her. I talked the whole time.",
+      "replies": [
+        {
+          "text": "What do you want to do about the bill?",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "mate",
+      "text": "Mind your head.",
+      "replies": [
+        {
+          "text": "What do you want to do about the bill, Cody?",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "cody",
+      "text": "It was from the machine. It was mostly water.",
+      "next": "h3b"
+    },
+    {
+      "id": "h3b",
+      "who": "mate",
+      "text": "Your ribs are smoking.",
+      "replies": [
+        {
+          "text": "What do you want to do about the bill?",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "cody",
+      "text": "I don't know what it's for now. I had the whole thing worked out, and it was for her.",
+      "replies": [
+        {
+          "text": "There's a kid in Harmon who slides in the road in his sneakers. She told me about him.",
+          "next": "j1"
+        },
+        {
+          "text": "Then pull it. Nobody'd blame you.",
+          "next": "j2"
+        },
+        {
+          "text": "She doesn't mind the rink. It's just the name.",
+          "next": "j1"
+        }
+      ]
+    },
+    {
+      "id": "j1",
+      "who": "cody",
+      "text": "In the road?",
+      "replies": [
+        {
+          "text": "In the road. She said he was having a good time.",
+          "next": "e1"
+        },
+        {
+          "text": "Go home and ask some of them if they want it. This time, ask.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "who": "mate",
+      "text": "I'd blame him. I've been eating these ribs since January. I'm committed.",
+      "replies": [
+        {
+          "text": "You heard him.",
+          "next": "e1"
+        },
+        {
+          "text": "It's up to you, Cody.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "cody",
+      "text": "Does anybody have a pencil?",
+      "end": "He crosses it out right there on the ironing board. He can't think what to put. He puts \"Harmon Ice,\" and Dwight says it sounds like a beer.",
+      "records": [
+        "Cody Raines took Lacy Dupree's name off the rink",
+        "Cody Raines knows that Lacy hated it, and you're the one who told him"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "cody",
+      "text": "Tomorrow. I could be there by breakfast. Do they get up for breakfast?",
+      "end": "He leaves the ribs for the three of you, and there's only two. Dwight comes down the ladder in his socks.",
+      "records": [
+        "Cody Raines has gone home to ask the kids in Harmon if they want a rink",
+        "Cody Raines knows that Lacy hated it, and you're the one who told him"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "cody",
+      "text": "I've got to turn these.",
+      "end": "He does it right. He gives you the end piece, which is the best one. He leaves the picture where it is.",
+      "records": [
+        "Cody Raines knows that Lacy hated it, and you're the one who told him"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "mate",
+      "text": "That's longer.",
+      "end": "Cody's already got his phone out. He's looking up how you rent a light.",
+      "records": [
+        "Cody Raines is planning to put Lacy Dupree out on the ice by herself, with a light on her"
+      ]
+    }
+  ]
+}

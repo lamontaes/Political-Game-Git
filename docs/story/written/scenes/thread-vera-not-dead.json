@@ -1,0 +1,351 @@
+{
+  "id": "thread-vera-not-dead",
+  "title": "As you can see",
+  "stage": "the-work",
+  "tone": "comic",
+  "pattern": "Thread: somebody gave you their chair because they were dying, and they didn't",
+  "place": "The council chamber, before anybody else has come in",
+  "people": [
+    {
+      "id": "vera",
+      "role": "had your seat on the council before you did",
+      "example": "Vera Stahl",
+      "age": 80,
+      "knows_you": "Fought you for years, and then picked you",
+      "wants": "Her chair",
+      "knows": "What the doctor told her on Monday",
+      "has_wrong": "Thinks you'd give it to her if she asked right",
+      "label": "The woman in your chair"
+    },
+    {
+      "id": "crewe",
+      "offstage": true,
+      "role": "the council president",
+      "example": "Lyman Crewe",
+      "age": 69,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're on the council, in the seat that was Vera Stahl's",
+    "Vera Stahl told you she's dying",
+    "It's past when she said she'd be gone"
+  ],
+  "fills": [
+    "Whether she's living comes from the world's own records; if she's died, this scene never opens",
+    "What she had, and what changed, come from her record; in the lines it was the wrong slide",
+    "How a council member leaves, and who fills the seat, follow that state's law"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC031. Shape taken: somebody old and sharp who answers the question you didn't ask."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Somebody's sitting in your chair. It's an hour before the council meets, and the lights are only half on. There's a cane hung over your microphone.",
+      "replies": [
+        {
+          "text": "Vera?",
+          "next": "a2"
+        },
+        {
+          "text": "Excuse me. That's my seat.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "vera",
+      "text": "You changed the cushion.",
+      "next": "b1"
+    },
+    {
+      "id": "a3",
+      "who": "vera",
+      "text": "Is it? It's got a dent in it that says otherwise.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "vera",
+      "text": "It's June.",
+      "swaps": [
+        {
+          "when": "it isn't June",
+          "text": "I said March. It isn't March anymore."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I noticed that. How do you feel?",
+          "next": "b2"
+        },
+        {
+          "text": "You said you'd be gone by now.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "vera",
+      "text": "I feel fine! That's what I'm telling you. I've never been so mad in my life.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "vera",
+      "text": "I did say that. I gave away my coat.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "vera",
+      "text": "They had the wrong slide. There's a man named Stahler. I went in on Monday to hear how long, and there's a new girl, and she looks at it, and looks at me, and she goes and gets somebody. I've got a bad hip. That's what I've got. My daughter was right.",
+      "replies": [
+        {
+          "text": "Vera, that's wonderful.",
+          "next": "c2"
+        },
+        {
+          "text": "What about Stahler?",
+          "next": "c3"
+        },
+        {
+          "text": "You gave me your seat.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "vera",
+      "text": "People keep saying that. I had it all done. I picked out the music. I'd told off everyone I meant to.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "vera",
+      "text": "I asked them that. They wouldn't tell me. So I looked him up in the book, and I called him, and I said, \"Go in and see them. Go today.\"",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "vera",
+      "text": "I gave it to you because I was dying. I'd like to talk about that.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "She runs her hand along the edge of the table. There's a place in front of the microphone where the varnish has worn off, in the shape of an elbow, and she puts her elbow in it.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "vera",
+      "text": "I want it back.",
+      "replies": [
+        {
+          "text": "You can't have it back, Vera.",
+          "next": "f1"
+        },
+        {
+          "text": "How would that even work?",
+          "next": "f2"
+        },
+        {
+          "text": "What would you do with it?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "vera",
+      "text": "Why not? You quit, and I tell them I want it. Lyman would have to vote for me, he sent flowers. He sent them to the house. They said \"In Loving Memory.\"",
+      "replies": [
+        {
+          "text": "He did not.",
+          "next": "f4"
+        },
+        {
+          "text": "I've got a bill coming up tonight.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "vera",
+      "text": "I kept the card. He got a deal on it, I think.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "vera",
+      "text": "You quit, and I ask for it. It worked the other way around.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "vera",
+      "text": "What I did before! I'd say no to things. You say yes too much. I've been listening on the radio, from what I thought was my deathbed.",
+      "next": "g1"
+    },
+    {
+      "id": "f5",
+      "who": "vera",
+      "text": "I know you do. I read it. The second page is wrong.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "It isn't a joke. She's got the letter with her. It's typed, with your name at the bottom, and a line to sign on.",
+      "replies": [
+        {
+          "text": "No. I ran for things, too, Vera. I'm staying.",
+          "next": "h1",
+          "records": ["You told Vera Stahl she couldn't have her seat back"]
+        },
+        {
+          "text": "What's wrong with my second page?",
+          "next": "h2"
+        },
+        {
+          "text": "Let me think about it.",
+          "next": "h3"
+        },
+        {
+          "text": "All right. It was yours.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "vera",
+      "text": "That's what I'd have said.",
+      "replies": [
+        {
+          "text": "Then why did you ask me?",
+          "next": "i1"
+        },
+        {
+          "text": "There's an election coming. You could run against me.",
+          "next": "i2"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "vera",
+      "text": "Because I'd have liked you to say yes, and I'd have never forgiven you.",
+      "next": "e1"
+    },
+    {
+      "id": "i2",
+      "who": "vera",
+      "text": "Against you? I'd beat you like a rug.",
+      "next": "e2"
+    },
+    {
+      "id": "h2",
+      "who": "vera",
+      "text": "You've got the county paying for the pipe, and it doesn't say what year. They'll pay for it when your grandchildren are up here.",
+      "replies": [
+        {
+          "text": "She's right. (Fix it.)",
+          "next": "e3"
+        },
+        {
+          "text": "I'll look at it. Can I have my chair?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "vera",
+      "text": "Don't think about it. I'll be eighty-one.",
+      "replies": [
+        {
+          "text": "Then no.",
+          "next": "h1"
+        },
+        {
+          "text": "Then yes.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "narrator",
+      "text": "You take the pen. She watches it go all the way down to the line.",
+      "replies": [
+        {
+          "text": "(Sign it.)",
+          "next": "e4"
+        },
+        {
+          "text": "(Don't sign it.)",
+          "next": "h5"
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "who": "vera",
+      "text": "You thought about it. I saw you.",
+      "next": "h1"
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "The door opens, and it's Lyman Crewe with his coffee. He sees who's in the chair.",
+      "end": "\"Lyman,\" she says. He has to go and sit down. When he comes back, she's in the front row with a folder.",
+      "records": [
+        "Vera Stahl isn't dying",
+        "Vera Stahl sits in the front row at council meetings now, with a folder"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "vera",
+      "text": "I'd have to buy back that coat.",
+      "end": "She goes to the clerk's window with her cane and asks for the papers. You can hear her through the wall, spelling her own name.",
+      "records": [
+        "Vera Stahl isn't dying",
+        "Vera Stahl has the papers to run against you for her old seat"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You sit down in the public chairs, side by side, and she gives you the year, and the clause to put it in. She doesn't have to look it up.",
+      "end": "People start to come in. Lyman Crewe walks past the two of you, and says good evening, and then he drops his coffee.",
+      "records": [
+        "Vera Stahl isn't dying",
+        "Vera Stahl fixes your bills before anybody else sees them"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "vera",
+      "text": "You spelled it right. \"Resignation.\"",
+      "end": "She folds it up, and you move your things over to the front row. It's a very hard chair. The first thing up is your bill, and she votes no.",
+      "records": [
+        "Vera Stahl isn't dying",
+        "You gave Vera Stahl back her seat on the council"
+      ]
+    }
+  ]
+}

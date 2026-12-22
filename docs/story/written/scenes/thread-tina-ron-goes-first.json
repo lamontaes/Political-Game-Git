@@ -1,0 +1,404 @@
+{
+  "id": "thread-tina-ron-goes-first",
+  "title": "I don't want him fired",
+  "stage": "crisis",
+  "tone": "serious",
+  "pattern": "Thread: she asks for the one thing you didn't expect",
+  "place": "The bleachers at a T-ball game",
+  "people": [
+    {
+      "id": "tina",
+      "role": "Cal Marrow's wife",
+      "example": "Tina Marrow",
+      "age": 32,
+      "knows_you": "You came to the house the day he died",
+      "wants": "Ron, every morning, in the bottom of the hole",
+      "knows": "What Ron did",
+      "has_wrong": "Thinks a mayor can just say so, and in this case it's about true"
+    },
+    {
+      "id": "dad",
+      "role": "another player's father",
+      "example": "Phil Anders",
+      "age": 38,
+      "knows_you": "Not at all",
+      "wants": "His kid to run the right way",
+      "knows": "",
+      "has_wrong": "",
+      "label": "A father"
+    },
+    {
+      "id": "ron",
+      "offstage": true,
+      "role": "the boss of the pipe crew",
+      "example": "Ron Shea",
+      "age": 51,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "cal",
+      "offstage": true,
+      "role": "her husband",
+      "example": "Cal Marrow",
+      "age": 34,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "wes",
+      "offstage": true,
+      "role": "her son",
+      "example": "Wes Marrow",
+      "age": 4,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "You turned over Cal Marrow's slip to the state"
+  ],
+  "fills": [
+    "What the state found, and what it can do to the city or to Ron, come from its report and that state's law",
+    "Whether you can fire Ron, or keep him, follows his job's own rules"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028 and SBC016. Shape taken: two people watching something else while they talk."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've got a letter in your coat that takes away Ron Shea's job. All it needs is your name. You've come to tell Tina Marrow first, and she's in the bleachers at the T-ball field, with a cooler.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "tina",
+      "text": "That's Wes in the outfield. He's the one sitting down.",
+      "replies": [
+        {
+          "text": "Is he having a good time?",
+          "next": "a3"
+        },
+        {
+          "text": "Can I sit here?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "tina",
+      "text": "He likes the hat.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "tina",
+      "text": "Move the cooler. It's my week for the oranges.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "tina",
+      "text": "Is it about Ron?",
+      "replies": [
+        {
+          "text": "I'm letting him go. I wanted you to hear it from me.",
+          "next": "b2"
+        },
+        {
+          "text": "How did you know?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "tina",
+      "text": "No.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "tina",
+      "text": "You had your hand on your coat the whole way up. Are you firing him?",
+      "replies": [
+        {
+          "text": "Yes. I've got the letter here.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "dad",
+      "text": "Other way! Tyler! Other way, buddy!",
+      "replies": [
+        {
+          "text": "No?",
+          "next": "c2"
+        },
+        {
+          "text": "Tina, he got Cal killed.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "tina",
+      "text": "I don't want him fired. I thought about it, and I don't.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "tina",
+      "text": "I know what he did. Don't tell me what he did. I don't want him fired.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "tina",
+      "text": "If you fire him, he goes home. He'll sit in that house and feel bad, and he's good at that, he'll do it for thirty years. And you'll get somebody new, and he'll be careful for about a month.",
+      "replies": [
+        {
+          "text": "What do you want?",
+          "next": "d2"
+        },
+        {
+          "text": "I can't just leave him there.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "tina",
+      "text": "I didn't say leave him there.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "tina",
+      "text": "I want him to go first. Every hole. I don't care if it's up to his knees. Before anybody else gets in it, Ron gets down in the bottom and stands there. And they've all got to stand up top and watch him do it.",
+      "replies": [
+        {
+          "text": "For how long?",
+          "next": "f1"
+        },
+        {
+          "text": "Every morning?",
+          "next": "f2"
+        },
+        {
+          "text": "That's an awful thing to do to a man.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "tina",
+      "text": "Till he's ready to say that it's good. He'll know. He'd know in about a second, if it was him down there.",
+      "next": "f4"
+    },
+    {
+      "id": "f2",
+      "who": "tina",
+      "text": "Every morning. And after lunch, because it'll have been sitting.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "tina",
+      "text": "Is it? It's a hole. It's what he told Cal to do.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "There's a hit. It goes about six feet. Everybody on both teams runs for it except Wes, who's found something in the grass.",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "tina",
+      "text": "I'd get to know where he was. Every morning. I'd be putting the cereal out, and I'd look at the clock, and I'd think, well, there goes Ron.",
+      "replies": [
+        {
+          "text": "Would he do it?",
+          "next": "g1"
+        },
+        {
+          "text": "What if one of them comes down on him?",
+          "next": "g2"
+        },
+        {
+          "text": "I signed this last night, Tina. It's done.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "tina",
+      "text": "Ask him. He'd do it if you told him he had to paint himself blue. He came to the house again, and I made him eat some of the ham.",
+      "next": "h1",
+      "swaps": [
+        {
+          "when": "Ron Shea told Tina Marrow himself what he'd said to get Cal into the trench",
+          "text": "Ask him. He came and stood on my step and told me what he did. He'd do it if you told him to paint himself blue."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "tina",
+      "text": "Then they didn't have the box in. Did they? So they'll have the box in.",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "tina",
+      "text": "Is it signed? Let me see it.",
+      "replies": [
+        {
+          "text": "(Show her.)",
+          "next": "g4"
+        },
+        {
+          "text": "No. It isn't signed.",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "narrator",
+      "text": "There's no name on it. She looks at the line where it's supposed to go, and hands it back to you.",
+      "next": "g5b"
+    },
+    {
+      "id": "g5",
+      "who": "tina",
+      "text": "I didn't think so. You'd have mailed it.",
+      "next": "h1"
+    },
+    {
+      "id": "g5b",
+      "who": "tina",
+      "text": "You'd have mailed it, if it was done.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "tina",
+      "text": "So?",
+      "replies": [
+        {
+          "text": "All right. He goes first.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll keep him on, and he goes first. But if he misses one day, he's gone.",
+          "next": "e2"
+        },
+        {
+          "text": "I can't do that. He's got to go.",
+          "next": "e3"
+        },
+        {
+          "text": "I'll ask him. If he says no, I sign this.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "tina",
+      "text": "Do I need to sign something?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "i1"
+        },
+        {
+          "text": "I'll have the city write it down as a rule.",
+          "next": "i2"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "dad",
+      "text": "Run! Wes! Run, run, run!",
+      "end": "She's on her feet. He isn't running to the ball. He's bringing her what he found.",
+      "records": [
+        "Ron Shea stands in every trench before anybody else does",
+        "Tina Marrow asked you not to fire Ron Shea"
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "tina",
+      "text": "Put his name on it. Not Ron's.",
+      "end": "It goes in the book as Rule 14, and it's got Cal Marrow's name on it. Ron's the one who reads it out loud to the crew.",
+      "records": [
+        "Ron Shea stands in every trench before anybody else does",
+        "The city has a rule named for Cal Marrow"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "tina",
+      "text": "He won't miss.",
+      "end": "She peels you an orange. You tear up the letter, and there's no place to put it, so she holds out the cooler.",
+      "records": [
+        "Ron Shea stands in every trench before anybody else does",
+        "Tina Marrow asked you not to fire Ron Shea"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "tina",
+      "text": "Then why'd you come and ask me?",
+      "replies": [
+        {
+          "text": "I didn't come to ask. I came to tell you.",
+          "next": "i3"
+        },
+        {
+          "text": "I thought it'd be what you wanted.",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "who": "tina",
+      "text": "Everybody keeps doing that.",
+      "end": "She turns back to the game. You sign it in the car, on the steering wheel.",
+      "records": ["You fired Ron Shea, and Tina Marrow had asked you not to"]
+    },
+    {
+      "id": "e4",
+      "who": "tina",
+      "text": "Ask him in the morning. He's better before he's had a chance to think.",
+      "end": "He doesn't say yes or no. He gets his hat, and he goes down the ladder, and he stands there with his arms at his sides, looking up at you.",
+      "records": [
+        "Ron Shea stands in every trench before anybody else does",
+        "Tina Marrow asked you not to fire Ron Shea"
+      ]
+    }
+  ]
+}

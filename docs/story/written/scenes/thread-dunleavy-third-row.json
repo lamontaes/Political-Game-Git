@@ -1,0 +1,430 @@
+{
+  "id": "thread-dunleavy-third-row",
+  "title": "What are the three branches?",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Thread: the one thing he hired you for",
+  "place": "The little train under the Capitol",
+  "people": [
+    {
+      "id": "kim",
+      "role": "runs Francis Dunleavy's office",
+      "example": "Kim Sorrell",
+      "age": 41,
+      "knows_you": "Let you in on a Monday, years ago",
+      "wants": "You to sit next to him, and fix it",
+      "knows": "He voted wrong twice this month",
+      "has_wrong": "Thinks he doesn't know",
+      "label": "Kim Sorrell"
+    },
+    {
+      "id": "frank",
+      "role": "your old teacher, now a member of Congress",
+      "example": "Francis Dunleavy",
+      "age": 73,
+      "knows_you": "Third row, by the radiator",
+      "wants": "Somebody to say it",
+      "knows": "More than Kim thinks",
+      "has_wrong": "",
+      "label": "Mr. Dunleavy"
+    }
+  ],
+  "needs": [
+    "You're in Congress, and so is Francis Dunleavy",
+    "You work for Francis Dunleavy's campaign for Congress",
+    "He's gotten forgetful, and it's on his record"
+  ],
+  "fills": [
+    "That he won, and how he votes, come from the record; how he's doing comes from his health",
+    "What a member can do about a vote cast by mistake follows the House's rules",
+    "'You work for his campaign' was years ago"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC033 and SBC035. Shape taken: a family talking about somebody who's in the next room."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a little train under the Capitol, and Kim Sorrell gets on it right behind you and sits down so that your knees are touching. She's run Francis Dunleavy's office since he won. She's got the same watch.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "kim",
+      "text": "I've got about two minutes. He's in the car behind us. Don't turn around.",
+      "replies": [
+        {
+          "text": "(Turn around.)",
+          "next": "a3"
+        },
+        {
+          "text": "What's going on?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "He's there, through the glass, in the good overcoat. He sees you and puts up his hand like somebody who knows the answer.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "kim",
+      "text": "He voted no on Tuesday. On the school lunches. It's his own bill. He wrote it.",
+      "replies": [
+        {
+          "text": "He pushed the wrong button?",
+          "next": "b1"
+        },
+        {
+          "text": "Did he say why?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "kim",
+      "text": "I said that it was the button. I put it out that it was the button. It was the second time.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "kim",
+      "text": "He said, \"Did I?\" And then he told me a story about a boy named Pruitt. I've heard it. He'd told it to me at breakfast.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "kim",
+      "text": "You sit two rows back from him. I thought, if you could move up. You could just say it to him. \"Yes,\" or \"no.\" He'd listen to you. I'd give you a list.",
+      "replies": [
+        {
+          "text": "You want me to tell him how to vote.",
+          "next": "c1"
+        },
+        {
+          "text": "How long has this been going on?",
+          "next": "c2"
+        },
+        {
+          "text": "Does he know you're asking me?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "kim",
+      "text": "No! I want you to tell him how he'd vote. If he was having a good day.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "kim",
+      "text": "Since about Easter. It comes and goes. He did an hour on the Constitution last week without one note, and then he couldn't find the men's room.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "kim",
+      "text": "He doesn't know. I don't mean about you. I mean that he doesn't know there's anything the matter. I'd like to keep it like that.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "The train stops. She gets up fast. \"Please,\" she says, and she's gone up the escalator, and he's coming along the platform with his hand out.",
+      "replies": [
+        {
+          "text": "Mr. Dunleavy.",
+          "next": "d2"
+        },
+        {
+          "text": "(Straighten his tie.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "It's under his ear. He puts up his chin and lets you do it, like a little boy.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "frank",
+      "text": "Pruitt! Look at you. How's the governor?",
+      "replies": [
+        {
+          "text": "It's Casey, Mr. Dunleavy. Third row, by the radiator.",
+          "next": "f1"
+        },
+        {
+          "text": "He's fine, Mr. Dunleavy.",
+          "next": "f2",
+          "lie": "You're not Pruitt"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "frank",
+      "text": "Marsh! Of course it's Marsh. What did I say?",
+      "replies": [
+        {
+          "text": "You said Pruitt.",
+          "next": "f3"
+        },
+        {
+          "text": "Nothing. It doesn't matter.",
+          "next": "f2b"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "frank",
+      "text": "Good. You were always a good boy. You copied, but you copied neatly.",
+      "next": "f2c",
+      "swaps": [
+        {
+          "when": "you're a woman",
+          "text": "Good. You always had such nice handwriting."
+        }
+      ]
+    },
+    {
+      "id": "f2b",
+      "who": "frank",
+      "text": "It matters. Never tell a teacher that it doesn't matter.",
+      "next": "f2c"
+    },
+    {
+      "id": "f3",
+      "who": "frank",
+      "text": "I did, didn't I?",
+      "next": "f2c"
+    },
+    {
+      "id": "f2c",
+      "who": "narrator",
+      "text": "He steers you over by the wall, out of the way. People are going by with their folders. He waits until there's a gap.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "frank",
+      "text": "What did you write for me? When you were sixteen. I had it in a folder. \"Why I Would Not Want to Be President.\"",
+      "replies": [
+        {
+          "text": "\"Because everybody around you would be scared to tell you that you had something in your teeth.\"",
+          "next": "g1"
+        },
+        {
+          "text": "Do you remember what it said?",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "frank",
+      "text": "I remember all of that. It's Tuesday I can't find.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "frank",
+      "text": "And I hired you to do it. That was the whole job. So. Have I got something in my teeth?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "h1"
+        },
+        {
+          "text": "Kim's worried about you.",
+          "next": "h2"
+        },
+        {
+          "text": "You're fine, Mr. Dunleavy.",
+          "next": "h3",
+          "lie": "He isn't, and you know it",
+          "records": ["You told Francis Dunleavy he was fine"]
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "frank",
+      "text": "How long?",
+      "replies": [
+        {
+          "text": "Since about Easter. You voted against your own bill.",
+          "next": "i1"
+        },
+        {
+          "text": "A while. People have noticed.",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "frank",
+      "text": "Kim thinks that I don't know. Don't tell her. She's been so careful. She put my shoes out on Thursday, with a note in one of them.",
+      "replies": [
+        {
+          "text": "You've known?",
+          "next": "i2"
+        },
+        {
+          "text": "You voted against your own bill, Mr. Dunleavy.",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "He nods for a while. He pats you on the arm, twice, like you'd pat somebody else's dog.",
+      "next": "x1"
+    },
+    {
+      "id": "x1",
+      "who": "frank",
+      "text": "That's what I'd have said, too. C-plus.",
+      "end": "He goes up the escalator, holding on to the rail. At the top he turns the wrong way, and Kim comes and gets him.",
+      "records": [
+        "Francis Dunleavy asked you if there was something wrong, and you told him no"
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "frank",
+      "text": "The lunches. I knew it when I'd done it. I saw it come up on the board, and I thought, who's that fool? And it was me.",
+      "replies": [
+        {
+          "text": "What do you want to do?",
+          "next": "i2"
+        },
+        {
+          "text": "Kim wants me to sit next to you, and tell you how to vote.",
+          "next": "j1"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "frank",
+      "text": "I've known since the summer. My father had it. I've been waiting for somebody to say it. I'd have liked it to be her, but she loves me, so I thought it would have to be you.",
+      "swaps": [
+        {
+          "when": "you had supper with him last week",
+          "text": "I've known since the summer. My father had it. I've been waiting for somebody to say it. I thought you'd do it at supper, and you asked me if I wanted the rest of the potatoes."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I should have said it before.",
+          "next": "j2"
+        },
+        {
+          "text": "Tell her, Mr. Dunleavy. Let her off the hook.",
+          "next": "j3"
+        },
+        {
+          "text": "Kim wants me to sit next to you, and tell you how to vote.",
+          "next": "j1"
+        }
+      ]
+    },
+    {
+      "id": "j1",
+      "who": "frank",
+      "text": "And would you be right?",
+      "replies": [
+        {
+          "text": "Most of the time.",
+          "next": "j4"
+        },
+        {
+          "text": "I'd be voting twice.",
+          "next": "j4"
+        }
+      ]
+    },
+    {
+      "id": "j4",
+      "who": "frank",
+      "text": "Nobody voted for that. Did they? I used to give a quiz on it.",
+      "next": "j2"
+    },
+    {
+      "id": "j2",
+      "who": "frank",
+      "text": "I want to finish out the lunches. They'll let you bring it back up. Then I'll go home, and I'd like to go home while I can still say who I am.",
+      "replies": [
+        {
+          "text": "I'll sit next to you for that one. You push it yourself.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll go with you to tell Kim.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "j3",
+      "who": "frank",
+      "text": "She'll be so angry about the shoes.",
+      "replies": [
+        {
+          "text": "I'll go with you.",
+          "next": "e2"
+        },
+        {
+          "text": "She'll be all right. Go on up.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "frank",
+      "text": "You'd better bring a pencil.",
+      "end": "He says goodbye to you by your right name. He says it twice, so you'll see that he's got it.",
+      "records": [
+        "You told Francis Dunleavy the truth when he asked you",
+        "Francis Dunleavy's going to bring back his own bill, and then go home"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "frank",
+      "text": "She'll look at that watch.",
+      "end": "She does. She looks at it, and takes it off, and puts it in her pocket. \"All right, Frank,\" she says. \"Take as long as you want.\"",
+      "records": [
+        "You told Francis Dunleavy the truth when he asked you",
+        "Kim Sorrell knows that Francis Dunleavy knows",
+        "Francis Dunleavy's going to bring back his own bill, and then go home"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "frank",
+      "text": "Up. Yes. Which one's up?",
+      "end": "You show him. He takes hold of the rail, and you wait at the bottom until you see Kim's shoes.",
+      "records": [
+        "You told Francis Dunleavy the truth when he asked you",
+        "Francis Dunleavy's going to bring back his own bill, and then go home"
+      ]
+    }
+  ]
+}

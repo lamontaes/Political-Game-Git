@@ -1,0 +1,290 @@
+{
+  "id": "thread-vera-a-public-nuisance",
+  "title": "A public nuisance",
+  "stage": "the-work",
+  "tone": "comic",
+  "pattern": "Thread: she's out there where you used to stand",
+  "place": "The council chamber, late, with one person left in it",
+  "people": [
+    {
+      "id": "vera",
+      "role": "had your seat, and now comes to every meeting",
+      "example": "Vera Stahl",
+      "age": 80,
+      "knows_you": "You used to stand where she's standing",
+      "wants": "The landfill map looked at again",
+      "knows": "There's a second map",
+      "has_wrong": "Nothing. She did the reading",
+      "label": "Vera"
+    },
+    {
+      "id": "crewe",
+      "role": "the council president",
+      "example": "Lyman Crewe",
+      "age": 69,
+      "knows_you": "Wishes you were his nephew",
+      "wants": "To go home",
+      "knows": "What's in the drawer",
+      "has_wrong": "Thinks she'll sit down",
+      "label": "The council president"
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "Vera Stahl sits in the front row at council meetings now, with a folder"
+  ],
+  "fills": [
+    "What's on the map comes from the town's records; the landfill stands for whatever the two of you fought about",
+    "How long a person gets to talk is that council's rule"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026. Shape taken: a public meeting where the person talking knows the rules better than the person running it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "It's past ten, and the room's emptied out except for one. Vera Stahl's at the microphone, with her cane over her arm and her folder open. The light turned red a while ago.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "crewe",
+      "text": "Vera, that's your three minutes.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "vera",
+      "text": "I'm on page two, Lyman. You've got nowhere to be. Your car's in the shop.",
+      "replies": [
+        {
+          "text": "Let her finish.",
+          "next": "b1"
+        },
+        {
+          "text": "Vera, what's on page two?",
+          "next": "b2"
+        },
+        {
+          "text": "(Look at your watch.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "vera",
+      "text": "I saw that. You used to hate it when I did that.",
+      "next": "b2"
+    },
+    {
+      "id": "b1",
+      "who": "crewe",
+      "text": "You don't have to sit up here with her every week for the rest of your life.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "vera",
+      "text": "There's another map. The one we voted on, that was wrong, I've said so. I went down to the county and asked what they'd had before it. And there was a boy there who was so bored that he let me in the back.",
+      "replies": [
+        {
+          "text": "What does it show?",
+          "next": "c1"
+        },
+        {
+          "text": "You went in the back?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "vera",
+      "text": "I told him I was dying. It still works.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "vera",
+      "text": "It shows the creek. It's right there in blue. Somebody took it off of ours. It didn't fall off.",
+      "replies": [
+        {
+          "text": "Who took it off?",
+          "next": "d1"
+        },
+        {
+          "text": "Lyman, did you know about this?",
+          "next": "d2"
+        },
+        {
+          "text": "Let me see that.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "vera",
+      "text": "I couldn't tell you who. I can tell you whose initials.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "crewe",
+      "text": "It's ten o'clock at night. Nobody knows anything at ten o'clock at night.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "She walks it up to you. It takes a while. You could go down and get it, but she gives you a look that says not to.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "There's a thin blue line on it, and it runs right under where the landfill is. Down in the corner it says \"L.C.\" Lyman Crewe's putting on his coat.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "crewe",
+      "text": "That's three minutes, and then three more. I'd like to hear a motion to go home.",
+      "replies": [
+        {
+          "text": "(Don't move.)",
+          "next": "f1"
+        },
+        {
+          "text": "I move that we take up the map.",
+          "next": "f2"
+        },
+        {
+          "text": "So moved. We'll go home.",
+          "next": "f3"
+        },
+        {
+          "text": "Lyman, are those your initials?",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "Nobody else says it, either. The clock over the door's very loud.",
+      "replies": [
+        {
+          "text": "I move that we take up the map.",
+          "next": "f2"
+        },
+        {
+          "text": "Lyman, are those your initials?",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "crewe",
+      "text": "I initialed every page. I initialed the lunch orders. That's what a president does.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "vera",
+      "text": "You did. I've got the lunch orders, too.",
+      "replies": [
+        {
+          "text": "I move that we take up the map.",
+          "next": "f2"
+        },
+        {
+          "text": "We'll look at it in the morning, in the light. All of us.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "crewe",
+      "text": "Is there a second?",
+      "replies": [
+        {
+          "text": "(Look down the table.)",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "There's a long wait. Then somebody down at the end puts up a hand, and it's the one who never says anything.",
+      "replies": [
+        {
+          "text": "Thank you.",
+          "next": "e1"
+        },
+        {
+          "text": "Vera, sit down. You've been standing there for twenty minutes.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "vera",
+      "text": "You're going home.",
+      "replies": [
+        {
+          "text": "It's late, Vera. Bring it next week.",
+          "next": "h1"
+        },
+        {
+          "text": "I've got to work with him.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "vera",
+      "text": "I had you down as different. I put it in a letter.",
+      "end": "She folds the map the way it was folded before. It takes her four tries, and nobody up there gets up to help.",
+      "records": ["You went home instead of looking at Vera Stahl's map"]
+    },
+    {
+      "id": "e1",
+      "who": "vera",
+      "text": "It's about time.",
+      "end": "She shuts the folder. \"You called me a public nuisance once,\" you tell her on the way out. \"I looked it up,\" she says. \"It only takes one.\"",
+      "records": [
+        "The council's going to look at the map with the creek on it",
+        "Lyman Crewe's initials are on the map, and he knows you saw them"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "vera",
+      "text": "I'll sit down when he does.",
+      "end": "Lyman Crewe is still standing, with one arm in his coat. He sits down. She sits down.",
+      "records": [
+        "The council's going to look at the map with the creek on it",
+        "Lyman Crewe's initials are on the map, and he knows you saw them"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "vera",
+      "text": "Then I'm taking it home with me.",
+      "end": "She puts it down the front of her coat and buttons it. You drive her. She tells you where to turn, on streets you've lived on for years.",
+      "records": [
+        "Vera Stahl has the map with the creek on it, and she's keeping it at home",
+        "Lyman Crewe's initials are on the map, and he knows you saw them"
+      ]
+    }
+  ]
+}

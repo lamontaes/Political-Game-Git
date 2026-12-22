@@ -1,0 +1,347 @@
+{
+  "id": "thread-tina-four-boxes",
+  "title": "I've got four",
+  "stage": "the-work",
+  "tone": "warm",
+  "pattern": "Thread: years later, she's somebody you have to deal with",
+  "place": "A yard full of steel boxes, behind a chain-link fence",
+  "people": [
+    {
+      "id": "tina",
+      "role": "owns the yard",
+      "example": "Tina Marrow",
+      "age": 34,
+      "knows_you": "Better than she ever wanted to",
+      "wants": "To see where it's going before she sends it",
+      "knows": "The weight of every one of them, and what sand does",
+      "has_wrong": "Nothing about boxes"
+    },
+    {
+      "id": "builder",
+      "role": "a builder who's in a hurry",
+      "example": "Hal Dufresne",
+      "age": 55,
+      "knows_you": "Came to your swearing-in",
+      "wants": "A box on his truck by noon",
+      "knows": "What a day costs him",
+      "has_wrong": "Thinks a mayor can make her",
+      "label": "The man with the truck"
+    },
+    {
+      "id": "ron",
+      "offstage": true,
+      "role": "the boss of the city's pipe crew",
+      "example": "Ron Shea",
+      "age": 53,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "cal",
+      "offstage": true,
+      "role": "her husband, who was killed in a trench",
+      "example": "Cal Marrow",
+      "age": 34,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "Ron Shea stands in every trench before anybody else does",
+    "It's been a year or more"
+  ],
+  "fills": [
+    "What she was paid, and by whom, comes from the record; in the lines it bought the boxes",
+    "The builder's a real one with a job on in that town, and what he's building is real, too"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC014 and SBC016. Shape taken: somebody who knows their own equipment, and somebody who only wants the price."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "It's the old lumberyard. There's a new sign on the fence that says MARROW, and nothing else. Behind it there are four steel boxes, each one about the size of a garage with no roof. Tina Marrow's up on one of them with a wrench, and there's a man down below in very clean boots.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "builder",
+      "text": "Here's the mayor! Good. Tell her. I've got a crew standing around, and I've got a check in my hand, and she won't rent it to me.",
+      "replies": [
+        {
+          "text": "What's all this, Tina?",
+          "next": "a3"
+        },
+        {
+          "text": "Why won't you rent it to him?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "tina",
+      "text": "They paid me. For Cal. I didn't want it in the bank, looking at me. So I bought one of these, and then I went and got three more. There's nobody between here and the river who's got one.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "tina",
+      "text": "He won't tell me what's in the hole.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "builder",
+      "text": "It's dirt! It's a hole! What do you think is in it?",
+      "replies": [
+        {
+          "text": "She means what kind.",
+          "next": "b1"
+        },
+        {
+          "text": "How deep is it, Hal?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "tina",
+      "text": "Is it clay? Is it sand? Is it sitting next to where somebody dug before? If it's been dug before, it's nothing. It's soup.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "builder",
+      "text": "Nine feet. Ten. I don't know, I've got a guy.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "tina",
+      "text": "You've got a guy. Where's he right now?",
+      "replies": [
+        {
+          "text": "Hal. Where is he?",
+          "next": "b4"
+        },
+        {
+          "text": "(Look at Hal.)",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "builder",
+      "text": "He's waiting for me.",
+      "replies": [
+        {
+          "text": "In it?",
+          "next": "b5"
+        },
+        {
+          "text": "Where's he waiting?",
+          "next": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "He doesn't answer. Tina's already coming down the side of the box. She doesn't use the ladder.",
+      "replies": [
+        {
+          "text": "Call him. Tell him to get out of there.",
+          "next": "c1"
+        },
+        {
+          "text": "I'll drive.",
+          "next": "c2"
+        },
+        {
+          "text": "I'm sure he's not standing in it, Tina.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "builder",
+      "text": "He's only laying out string! All right. All right. Give me a minute, it's ringing.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "builder",
+      "text": "He's only laying out string! Would you two hold on? I'm calling him. It's ringing.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "tina",
+      "text": "Ask him.",
+      "next": "c3b"
+    },
+    {
+      "id": "c3b",
+      "who": "builder",
+      "text": "He's laying out string. He might be in it. I'm calling him! It's ringing.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "It takes nine rings. \"Get out of the hole,\" Hal says. \"No. Now. Because I said so. Leave the string.\" He puts the phone away. He's a little gray.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "tina",
+      "text": "I'll follow you over there, and I'll look at it. If it's all right, you get the box. If it isn't, you still get it, but I put it in.",
+      "replies": [
+        {
+          "text": "That seems fair, Hal.",
+          "next": "f1"
+        },
+        {
+          "text": "What does it cost him?",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "builder",
+      "text": "I'm losing the whole day.",
+      "next": "f3"
+    },
+    {
+      "id": "f2",
+      "who": "tina",
+      "text": "Forty a day. It's on the sign. It's on the other side of the sign.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "builder",
+      "text": "I built half of this town. Nobody ever came and looked in my hole.",
+      "swaps": [
+        {
+          "when": "he's new in town",
+          "text": "I've built in six towns. Nobody ever came and looked in my hole."
+        }
+      ],
+      "replies": [
+        {
+          "text": "She's going to.",
+          "next": "g1"
+        },
+        {
+          "text": "I could make it a rule, you know. Nobody digs without somebody looking.",
+          "next": "g2"
+        },
+        {
+          "text": "She doesn't have to be that hard on you. Tina, could you let it go this once?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "builder",
+      "text": "Is that an order?",
+      "next": "h1"
+    },
+    {
+      "id": "g2",
+      "who": "builder",
+      "text": "You'd do that? For a string?",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "tina",
+      "text": "No.",
+      "replies": [
+        {
+          "text": "All right. No.",
+          "next": "h1"
+        },
+        {
+          "text": "He's lost half a day already.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "tina",
+      "text": "I heard him.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "Hal looks at the four boxes, and at the name on the fence. He's lived here all along. You can see him get there.",
+      "next": "h2",
+      "swaps": [
+        {
+          "when": "he's new in town",
+          "text": "Hal looks at the four boxes, and at the name on the fence. He doesn't know what it is. He looks at you, and you tell him who Cal was."
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "builder",
+      "text": "What do you do, you just stand in it?",
+      "replies": [
+        {
+          "text": "There's a man who'll show you. He does it every morning.",
+          "next": "e1"
+        },
+        {
+          "text": "Go with her.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "tina",
+      "text": "Ron? He'd love it. Bring him a soda.",
+      "end": "She climbs up in the cab, and moves a toy dump truck off the seat and onto the dash. It takes her two tries to find reverse.",
+      "records": [
+        "Tina Marrow rents out the only trench boxes in the county",
+        "Hal Dufresne got his man out of the hole",
+        {
+          "when": "chose:g2",
+          "text": "You said you'd make a rule that nobody digs without somebody looking"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "builder",
+      "text": "Okay. She's not going to tell anybody about the string, is she?",
+      "end": "\"Bring your check,\" Tina says. She drives, and he rides on the outside with one foot on the step.",
+      "records": [
+        "Tina Marrow rents out the only trench boxes in the county",
+        "Hal Dufresne got his man out of the hole",
+        {
+          "when": "chose:g2",
+          "text": "You said you'd make a rule that nobody digs without somebody looking"
+        }
+      ]
+    }
+  ]
+}

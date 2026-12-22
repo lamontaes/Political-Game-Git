@@ -1,0 +1,366 @@
+{
+  "id": "the-work-the-man-who-made-lunch",
+  "title": "Did you get enough?",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Where it starts: you decide about one person, and they don't know you're the one",
+  "place": "The dining hall of a state prison, after lunch",
+  "people": [
+    {
+      "id": "lonnie",
+      "role": "cooks for the prison; he's been in for twenty-nine years",
+      "example": "Lonnie Beck",
+      "age": 48,
+      "knows_you": "Knows you're the governor. He doesn't know his file's in your car",
+      "wants": "To know if the rolls were all right",
+      "knows": "What he did",
+      "has_wrong": "Thinks his papers went in a drawer in March",
+      "label": "The cook"
+    },
+    {
+      "id": "warden",
+      "role": "runs the prison",
+      "example": "Warden Ruth Haskell",
+      "age": 58,
+      "knows_you": "Works for you",
+      "wants": "You to see him before you decide",
+      "knows": "What it'll cost her to lose him",
+      "has_wrong": "",
+      "label": "The warden"
+    },
+    {
+      "id": "dead",
+      "offstage": true,
+      "role": "the man Lonnie Beck killed",
+      "example": "Tommy Rourke",
+      "age": 23,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "brother",
+      "offstage": true,
+      "role": "Tommy Rourke's brother",
+      "example": "Pete Rourke",
+      "age": 49,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the governor, and it's yours to decide who gets out early",
+    "A man who's served a long time has asked you to let him go"
+  ],
+  "fills": [
+    "What he did, how long he's been in, and what the board said come from the record",
+    "What a governor can do, alone or with a board, follows that state's law",
+    "Whether the family's been told, and by whom, comes from the record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC031 and SBC035. Shape taken: a man who'll talk about the food as long as you'll let him."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "They've given you lunch, and everybody else has gone out to the cars. Warden Haskell asked you to stay. There's a man in a paper hat wiping down the long table, and he works his way along it until he gets to you.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "lonnie",
+      "text": "Did you get enough?",
+      "replies": [
+        {
+          "text": "I had two of the rolls. They're very good.",
+          "next": "a3"
+        },
+        {
+          "text": "I did. Thank you.",
+          "next": "a4"
+        },
+        {
+          "text": "Sit down a minute, if you can.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "lonnie",
+      "text": "Were they? The oven's hot on the one side. I turn them around at about ten minutes, and I've got to be fast, or they fall.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "lonnie",
+      "text": "You left the roll. It's all right. The oven's hot on the one side, and I can't always get to them.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "lonnie",
+      "text": "I'm not supposed to sit out here. I can stand. The rolls are better than that, usually. The oven's hot on the one side.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "warden",
+      "text": "Lonnie's been cooking for us for nineteen years. He taught himself out of a Navy cookbook. This is Lonnie Beck, Governor.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You know the name. There's a file about this thick in the back seat of your car. He asked to be let out, in March, and it's been going from desk to desk until it got to yours. He's looking at your plate.",
+      "replies": [
+        {
+          "text": "How long have you been here, Mr. Beck?",
+          "next": "c1"
+        },
+        {
+          "text": "I've got your file, Mr. Beck.",
+          "next": "c2"
+        },
+        {
+          "text": "(Look at the warden.)",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "lonnie",
+      "text": "Twenty-nine years in May. I was nineteen.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "lonnie",
+      "text": "Mine? You've got it? I thought it was in a drawer someplace.",
+      "next": "c2b"
+    },
+    {
+      "id": "c2b",
+      "who": "narrator",
+      "text": "He takes the hat off, and he doesn't know what to do with it, so he puts it back on.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "warden",
+      "text": "I wanted you to see who it was. That's all. I'm not going to say anything.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "lonnie",
+      "text": "I don't know what they put in there. If it says I didn't mean to, I never said that. The lawyer said that. I was drunk, and he was drunk, and I hit him with a jack handle. His name was Tommy Rourke. He was twenty-three.",
+      "replies": [
+        {
+          "text": "What was it about?",
+          "next": "d2"
+        },
+        {
+          "text": "Why are you telling me?",
+          "next": "d3"
+        },
+        {
+          "text": "What would you do, if you got out?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "lonnie",
+      "text": "Whose turn it was. We were playing pool. I've had a long time to think of a better reason than that, and there isn't one.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "lonnie",
+      "text": "Because you'd be thinking about it. I'd be thinking about it.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "lonnie",
+      "text": "I'd like to go in a store and buy an onion. I'm not being funny. I'd like to pick it out.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "warden",
+      "text": "If you do let him go, I've got nine hundred men who'll want to know where the rolls went.",
+      "swaps": [
+        {
+          "when": "the prison holds a different number",
+          "text": "If you do let him go, I've got a whole building full of men who'll want to know where the rolls went."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Has anybody talked to Tommy Rourke's family?",
+          "next": "f2"
+        },
+        {
+          "text": "What did the board say?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "warden",
+      "text": "We sent a letter. It came back. They'd moved. There's a brother, Pete. I don't know that anybody's gone and looked.",
+      "next": "f4"
+    },
+    {
+      "id": "f3",
+      "who": "warden",
+      "text": "They said yes, and then one of them called me at home and said she'd been awake about it. They split. It's yours.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "narrator",
+      "text": "There's a bell. Lonnie looks at the clock, and then at the kitchen, and he doesn't go.",
+      "replies": [
+        {
+          "text": "I'm going to let you out, Mr. Beck.",
+          "next": "g1"
+        },
+        {
+          "text": "I can't do it. I'm sorry. I wanted to tell you to your face.",
+          "next": "n1"
+        },
+        {
+          "text": "I'm going to read the whole thing tonight. I can't tell you today.",
+          "next": "m1"
+        },
+        {
+          "text": "Before I do anything, I'm going to find Pete Rourke myself.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "lonnie",
+      "text": "What do you mean?",
+      "replies": [
+        {
+          "text": "I mean that you're going home.",
+          "next": "g2"
+        },
+        {
+          "text": "I'll sign it tonight.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "He sits down. He isn't supposed to, and he sits down, and he puts both his hands flat on the table that he just wiped.",
+      "replies": [
+        {
+          "text": "Is there somebody we can call for you?",
+          "next": "e1"
+        },
+        {
+          "text": "Somebody's got to tell Pete Rourke first. I'll see to it.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "lonnie",
+      "text": "Would you? I wrote to him every year till they told me to quit. I'd rather he said no than nobody asked him.",
+      "replies": [
+        {
+          "text": "I'll let you know what he says.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "lonnie",
+      "text": "I've got to get the bread out.",
+      "end": "He gets it out. The warden lets him. You can hear the pans, and then you can't hear anything.",
+      "records": [
+        "You let Lonnie Beck out of prison",
+        "Nobody told Pete Rourke before you let Lonnie Beck out"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "warden",
+      "text": "I'll write down the last address we've got.",
+      "end": "You put it in your pocket, and it goes to the cleaners with the coat.",
+      "records": [
+        "You let Lonnie Beck out of prison",
+        "Nobody told Pete Rourke before you let Lonnie Beck out",
+        "You said you'd see to it that Pete Rourke was told"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "lonnie",
+      "text": "You take some rolls with you. He used to eat with us. He was a skinny kid.",
+      "end": "They're still warm when you get to the car. You put them on top of the file.",
+      "records": [
+        "You told Lonnie Beck you'd find Pete Rourke and ask him first"
+      ]
+    },
+    {
+      "id": "n1",
+      "who": "lonnie",
+      "text": "No. Okay. No, I didn't think so.",
+      "replies": [
+        {
+          "text": "I read the whole file.",
+          "next": "n2"
+        },
+        {
+          "text": "It's what you did, Mr. Beck. It isn't who you are now.",
+          "next": "n3"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "who": "lonnie",
+      "text": "Did you? All of it? There's a lot of it that's just me asking for a new mixer.",
+      "next": "e4"
+    },
+    {
+      "id": "n3",
+      "who": "lonnie",
+      "text": "Well. It was me that did it.",
+      "next": "e4"
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "He picks up your plate, and your cup, and your fork, and the knife. He counts them. He has to.",
+      "end": "He stops at the kitchen door. \"Thank you for saying it yourself,\" he says. \"Most of the time it's a letter.\"",
+      "records": ["You told Lonnie Beck no, to his face"]
+    },
+    {
+      "id": "m1",
+      "who": "lonnie",
+      "text": "It's long. I'd start in the middle.",
+      "end": "He gives you two rolls in a napkin. You start in the middle, and at two in the morning you're still up.",
+      "records": ["Lonnie Beck is waiting to hear from you"]
+    }
+  ]
+}

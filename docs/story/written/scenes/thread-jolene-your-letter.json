@@ -1,0 +1,348 @@
+{
+  "id": "thread-jolene-your-letter",
+  "title": "It's your letter",
+  "stage": "the-work",
+  "tone": "tense",
+  "pattern": "Thread: the trail comes back to you",
+  "place": "Your kitchen, with a suitcase by the door",
+  "people": [
+    {
+      "id": "agent",
+      "role": "looks into Social Security payments for the government",
+      "example": "Carol Yount",
+      "age": 46,
+      "knows_you": "Voted in your last election, and won't say how",
+      "wants": "To know how a dead woman got turned back on",
+      "knows": "There's a letter",
+      "has_wrong": "Thinks it's the clerk",
+      "label": "The woman on the phone"
+    },
+    {
+      "id": "mark",
+      "role": "runs the phones in your office back home",
+      "example": "Marcus Bell",
+      "age": 27,
+      "knows_you": "Works for you, and typed the letter",
+      "wants": "To know if he's fired",
+      "knows": "He didn't put 'the second'",
+      "has_wrong": "Thinks it's all his fault",
+      "label": "Marcus, from your office"
+    },
+    {
+      "id": "jo",
+      "offstage": true,
+      "role": "a school bus driver",
+      "example": "Jolene Vance",
+      "age": 41,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "tate",
+      "offstage": true,
+      "role": "a clerk in Unit 4",
+      "example": "Mr. Tate",
+      "age": 52,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "You know that Jolene Vance is spending her dead mother's checks"
+  ],
+  "fills": [
+    "Who looks into it, and what they can ask you, follow federal law",
+    "What happens to the clerk, and to her, comes from the agency and the law"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC033 and SBC014. Shape taken: a polite person with a list of questions, who waits after each one."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "mark",
+      "text": "It's Marcus. Are you by yourself? There's a lady going to call you. She called here first. I told her you were on your way to the airport, but I don't lie very good. I don't lie very well.",
+      "replies": [
+        {
+          "text": "What lady?",
+          "next": "a2"
+        },
+        {
+          "text": "I'm leaving in ten minutes, Marcus.",
+          "next": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "mark",
+      "text": "From Social Security. The part that looks into things. She read me our letter. It says, \"restore Jolene Vance.\" I didn't put which one. I never put which one! He just turned them both on.",
+      "replies": [
+        {
+          "text": "Marcus. Breathe.",
+          "next": "a3"
+        },
+        {
+          "text": "It's got my name on it. It doesn't have yours.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "mark",
+      "text": "There's another call coming in. That's her. That's got to be her. I'm hanging up. Tell her it was me.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "agent",
+      "text": "This is Carol Yount, with Social Security. I look into payments. I won't keep you, I know you've got a plane. Do you know a Mr. Tate, in Unit 4?",
+      "replies": [
+        {
+          "text": "I've talked to him once.",
+          "next": "b2"
+        },
+        {
+          "text": "What's this about?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "agent",
+      "text": "There's a woman back home who passed in August, and she's been getting her check since October. It was Mr. Tate who put her back on. He's got twenty-six years in, and they've got him sitting in a room.",
+      "replies": [
+        {
+          "text": "What does he say?",
+          "next": "b3"
+        },
+        {
+          "text": "In a room?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "agent",
+      "text": "He says he made a mistake. That's all he'll say. He won't say how. And I went through his basket, and there's a letter from you.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "agent",
+      "text": "I guess I'm asking you what you know about it.",
+      "replies": [
+        {
+          "text": "That letter's how it happened. We asked for Jolene Vance, and there were two of them.",
+          "next": "c1"
+        },
+        {
+          "text": "We help a lot of people. I'd have to look it up.",
+          "next": "d1",
+          "lie": "You remember it very well",
+          "records": [
+            "You told Carol Yount that you'd have to look up who Jolene Vance was"
+          ]
+        },
+        {
+          "text": "Mr. Tate must have hit the wrong key.",
+          "next": "d2",
+          "lie": "It was your letter",
+          "records": ["You let Mr. Tate take the blame for your letter"]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "agent",
+      "text": "Two of them.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "You can hear her writing. You tell her about the mother and the daughter, and the bus, and the hour on the phone. She laughs once, at the part with the chips.",
+      "replies": [
+        {
+          "text": "So it isn't his fault. It's ours.",
+          "next": "c3"
+        },
+        {
+          "text": "Can he go back to his desk?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "agent",
+      "text": "I'll tell them. I'll tell them that this afternoon. That leaves me with one more thing. Somebody's been taking the money out. Do you know who that'd be?",
+      "replies": [
+        {
+          "text": "I do. She told me about it.",
+          "next": "f1"
+        },
+        {
+          "text": "You'd have to ask the bank.",
+          "next": "f2"
+        },
+        {
+          "text": "I'd like to call somebody before I answer that.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "agent",
+      "text": "You wouldn't remember it? It says, \"She's sitting right here.\"",
+      "swaps": [
+        {
+          "when": "you didn't say that on the call",
+          "text": "You wouldn't remember it? A woman who came in and said she was dead?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "Now that you say it. Yes.",
+          "next": "c1"
+        },
+        {
+          "text": "I'm sorry, my car's here.",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "agent",
+      "text": "That's what he says, too. I just wondered why he'd be looking at your letter when he did it.",
+      "replies": [
+        {
+          "text": "Because it was my letter that did it.",
+          "next": "c1"
+        },
+        {
+          "text": "You'd have to ask him that.",
+          "next": "x2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "agent",
+      "text": "When?",
+      "replies": [
+        {
+          "text": "In the fall. She was scared she'd lose her job.",
+          "next": "f4"
+        },
+        {
+          "text": "I should've called you then. I didn't.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "agent",
+      "text": "All right. Thank you. You know I've got to put that down. That you knew.",
+      "replies": [
+        {
+          "text": "Put it down.",
+          "next": "e1"
+        },
+        {
+          "text": "Does it matter that it went for a headstone?",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "agent",
+      "text": "Not to them. It does to me. I'll put that down, too.",
+      "next": "e1"
+    },
+    {
+      "id": "f2",
+      "who": "agent",
+      "text": "I did ask the bank. It's got two names on it, and they're the same name. So I thought you might save me a drive.",
+      "replies": [
+        {
+          "text": "I can't help you with that.",
+          "next": "x3"
+        },
+        {
+          "text": "It's the daughter. She told me herself.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "agent",
+      "text": "Go ahead. I won't be out there till Thursday. I'd a lot rather hear it from them than from you.",
+      "replies": [
+        {
+          "text": "Thank you.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "She gives you a number to write down. You write it on the back of your ticket.",
+      "end": "Then you've got Marcus again, on the other line. \"Am I fired?\" he says.",
+      "records": [
+        "You told the government that your letter brought back Jolene Vance's mother",
+        "You told the government that you'd known about the checks",
+        "Mr. Tate went back to his desk"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You've got the phone in your hand, and the suitcase, and your car's outside with its lights on.",
+      "end": "You sit down on the suitcase, and you call the bus garage.",
+      "records": [
+        "You told the government that your letter brought back Jolene Vance's mother",
+        "You warned Jolene Vance that they were coming on Thursday"
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "agent",
+      "text": "You go ahead. I've got your letter.",
+      "end": "You make the plane. You read the same page of the magazine until they come around with the drinks.",
+      "records": ["Mr. Tate is sitting in a room because of your letter"]
+    },
+    {
+      "id": "x2",
+      "who": "agent",
+      "text": "I've asked him. He says he'd rather not say. He says you were very nice on the phone.",
+      "end": "She tells you to have a good flight.",
+      "records": ["Mr. Tate is sitting in a room because of your letter"]
+    },
+    {
+      "id": "x3",
+      "who": "agent",
+      "text": "All right. I had to ask.",
+      "end": "She thanks you for what you said about Mr. Tate. She says it as if that's the end of the page.",
+      "records": [
+        "You told the government that your letter brought back Jolene Vance's mother",
+        "You told Carol Yount you couldn't help her with who'd taken the money, and you could"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "id": "thread-lonnie-a-ring-of-keys",
+  "title": "They gave me keys",
+  "stage": "the-work",
+  "tone": "warm",
+  "pattern": "Thread: he went back",
+  "place": "The prison kitchen, at four in the morning",
+  "people": [
+    {
+      "id": "lonnie",
+      "role": "teaches cooking at the prison he used to live in",
+      "example": "Lonnie Beck",
+      "age": 50,
+      "knows_you": "You let him out, and told him where he couldn't go",
+      "wants": "One day",
+      "knows": "Whose funeral it is",
+      "has_wrong": "Thinks he'd have to explain why he goes back in every morning",
+      "label": "The man at the stove"
+    },
+    {
+      "id": "kid",
+      "role": "a young man who's learning to make rolls",
+      "example": "Dre Coates",
+      "age": 22,
+      "knows_you": "Not at all",
+      "wants": "To turn them at the right time",
+      "knows": "Ten minutes",
+      "has_wrong": "",
+      "label": "The young man in the paper hat"
+    },
+    {
+      "id": "mother",
+      "offstage": true,
+      "role": "the mother of the man he killed",
+      "example": "Eileen Rourke",
+      "age": 78,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "pete",
+      "offstage": true,
+      "role": "her son",
+      "example": "Pete Rourke",
+      "age": 51,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "warden",
+      "offstage": true,
+      "role": "runs the prison",
+      "example": "Warden Ruth Haskell",
+      "age": 60,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "You ordered Lonnie Beck to stay away from the town he's from",
+    "Tommy Rourke's mother has died"
+  ],
+  "fills": [
+    "Whether the prison can hire him follows that state's rules",
+    "Her death is the world's own; if she's living, this scene waits",
+    "What the order says, and who can lift it, come from the paper you signed"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC001. Shape taken: the work doesn't stop for the talk."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The note said that he'd be there from three thirty on, if you were ever up. It's the prison kitchen. All the lights are on, and Lonnie Beck's at the stove in a white coat, with a ring of keys on his belt that's as big as a doughnut.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "lonnie",
+      "text": "You came! You want an egg? Dre, get the governor an egg.",
+      "replies": [
+        {
+          "text": "Lonnie, what are you doing in here?",
+          "next": "a3"
+        },
+        {
+          "text": "They gave you keys.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "lonnie",
+      "text": "I work here! I'm on the payroll. I've got a locker.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "lonnie",
+      "text": "Look at that. I've got the pantry, I've got the back dock, I've got one that nobody knows what it is. The first day, I couldn't make myself lock the door behind me. I stood there and held it.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "kid",
+      "text": "He sleeps in his truck, in the lot.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "lonnie",
+      "text": "I don't sleep there. I get here early. It's too quiet where I live. There's a refrigerator, and that's it.",
+      "replies": [
+        {
+          "text": "You could do this anywhere. You could cook in a restaurant.",
+          "next": "b1"
+        },
+        {
+          "text": "Do you like it?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "lonnie",
+      "text": "I tried one. It was very nice. They had a boy who only did salads. And I kept looking up at about ten to four, and thinking, who's got the bread?",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "lonnie",
+      "text": "I like it better when you can go home. Dre, how long's that been?",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "kid",
+      "text": "Nine and a half.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "The young man's got his hand on the oven door already. \"Now,\" Lonnie says, and he pulls out the pan, and turns it, and shoves it back in, and shuts the door with his knee. It takes him about a second.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "lonnie",
+      "text": "When he gets out he'll walk right into a job. I've got four of them like that. So. I didn't get you up here for an egg.",
+      "replies": [
+        {
+          "text": "What is it?",
+          "next": "c1"
+        },
+        {
+          "text": "It's a good egg.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "lonnie",
+      "text": "Mrs. Rourke died. Tommy's mother. It's on Thursday, at the church there. And I'm not allowed in the town.",
+      "replies": [
+        {
+          "text": "You want to go to her funeral?",
+          "next": "c2"
+        },
+        {
+          "text": "I'm the one who wrote that order.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "lonnie",
+      "text": "I don't want to. I got asked.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "lonnie",
+      "text": "I know you are. I'm not sore about it. I'd have written it, too. But I got asked.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "He wipes his hands, and he gets an envelope down from on top of the spice rack. It's already got flour on it.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "lonnie",
+      "text": "It's from Pete. He says that she saved my letters. I didn't know that she ever got them. I thought they'd been throwing them out. He says she had them in the drawer with the good napkins, and there's one from every year up to where I quit.",
+      "replies": [
+        {
+          "text": "What does he want?",
+          "next": "d3"
+        },
+        {
+          "text": "Did she ever write back?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "lonnie",
+      "text": "No. She put a date on every one, for when it came.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "lonnie",
+      "text": "He wants me to do the lunch. After. In the church basement. He says there'll be sixty people, and she never could stand a store-bought roll.",
+      "replies": [
+        {
+          "text": "And you want me to lift the order.",
+          "next": "f1"
+        },
+        {
+          "text": "Did he say that? About the rolls?",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "lonnie",
+      "text": "It's right here. \"She never could stand a store-bought roll.\" It doesn't say anything else. It's not a long letter.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "lonnie",
+      "text": "One day. I'd go in the back, and I'd do it, and I'd go. I wouldn't go to the store.",
+      "replies": [
+        {
+          "text": "I'll call Pete Rourke first. This time I'm going to ask him.",
+          "next": "g1"
+        },
+        {
+          "text": "You've got it. I'll lift it for the day.",
+          "next": "g2"
+        },
+        {
+          "text": "I'll take it off altogether. She's gone.",
+          "next": "g3"
+        },
+        {
+          "text": "I can't, Lonnie. Not for that.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "lonnie",
+      "text": "It's four in the morning.",
+      "replies": [
+        {
+          "text": "He's got sheep. He's up.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "lonnie",
+      "text": "You ought to put it in writing. I'd want to have it on me, if somebody stopped me.",
+      "replies": [
+        {
+          "text": "Have you got a pen?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "lonnie",
+      "text": "Don't do that. Pete didn't ask for that. He asked for Thursday.",
+      "replies": [
+        {
+          "text": "Then Thursday.",
+          "next": "e2"
+        },
+        {
+          "text": "You've earned it, Lonnie.",
+          "next": "g5"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "lonnie",
+      "text": "It's not for me, that paper. It never was.",
+      "replies": [
+        {
+          "text": "All right. Thursday.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "lonnie",
+      "text": "Okay.",
+      "replies": [
+        {
+          "text": "There'd be cameras, and it'd be about you, and not about her.",
+          "next": "g6"
+        },
+        {
+          "text": "It isn't because of you.",
+          "next": "g6"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "who": "lonnie",
+      "text": "No. I see that. Okay. Could somebody else drive them there? If I made them here?",
+      "next": "e3"
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "He is. You can hear them. You ask him, and he's quiet for so long that you look to see if the call dropped. \"Tell him there's a big oven,\" he says. \"It's hot on the one side.\"",
+      "end": "You tell him. \"They all are,\" Lonnie says.",
+      "records": [
+        "Lonnie Beck cooked for Eileen Rourke's funeral",
+        "You asked Pete Rourke first"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "kid",
+      "text": "I've got one.",
+      "end": "You write it on the back of a flour order, and sign it. He reads it through twice, and puts it in with the letter.",
+      "records": ["Lonnie Beck cooked for Eileen Rourke's funeral"]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You drive them yourself. There are six dozen, wrapped up in towels, and you've got the heater on so they'll stay warm.",
+      "end": "Pete Rourke opens the basement door. He looks at the towels, and then he looks past you at the car, to see if there's anybody else in it.",
+      "records": [
+        "You kept Lonnie Beck away from Eileen Rourke's funeral, and you took the rolls there yourself"
+      ]
+    }
+  ]
+}

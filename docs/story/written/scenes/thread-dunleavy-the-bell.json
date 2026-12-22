@@ -1,0 +1,291 @@
+{
+  "id": "thread-dunleavy-the-bell",
+  "title": "I never once finished",
+  "stage": "the-work",
+  "tone": "warm",
+  "pattern": "Thread: his last day, and you've got the clock",
+  "place": "The floor of the House, with hardly anybody in it",
+  "people": [
+    {
+      "id": "frank",
+      "role": "a member of Congress, on his last day",
+      "example": "Francis Dunleavy",
+      "age": 73,
+      "knows_you": "Third row, by the radiator",
+      "wants": "To get to the end of one",
+      "knows": "It by heart, on a good day",
+      "has_wrong": "",
+      "label": "Mr. Dunleavy"
+    },
+    {
+      "id": "chair",
+      "role": "the member with the gavel",
+      "example": "Rep. Alma Whitcomb",
+      "age": 49,
+      "knows_you": "Sits on a committee with you",
+      "wants": "To keep to the time",
+      "knows": "",
+      "has_wrong": "",
+      "label": "The woman with the gavel"
+    },
+    {
+      "id": "kim",
+      "role": "runs his office",
+      "example": "Kim Sorrell",
+      "age": 41,
+      "knows_you": "You told him, and she couldn't",
+      "wants": "It to go all right",
+      "knows": "He's had a bad morning",
+      "has_wrong": "",
+      "label": "Kim"
+    }
+  ],
+  "needs": [
+    "You're in Congress, and so is Francis Dunleavy",
+    "Francis Dunleavy's going to bring back his own bill, and then go home"
+  ],
+  "fills": [
+    "How the school lunches come out is the roll call's; the vote's after this scene",
+    "How long a member gets, and who can give time to whom, follow the House's rules",
+    "The bill is his own, from his record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC012. Shape taken: a teacher who asks a question and waits.",
+    "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript), for time being called."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "kim",
+      "text": "He called me Joan this morning. I don't know any Joan. I put it all on cards, and he's left the cards in the car.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "You're at the back of the House with Kim Sorrell. Down in front, Francis Dunleavy's getting up to speak for the school lunches, and then he's going home for good. There are maybe thirty people in there, and a school class up in the balcony.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "chair",
+      "text": "The gentleman has five minutes.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "frank",
+      "text": "Thank you. I taught for thirty-eight years by a bell, and I never once finished.",
+      "replies": [
+        {
+          "text": "(Go sit next to him.)",
+          "next": "a5"
+        },
+        {
+          "text": "(Stay with Kim.)",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "You slide in one seat over. He sees who it is, and nods to you as if you're late.",
+      "next": "b1"
+    },
+    {
+      "id": "a6",
+      "who": "kim",
+      "text": "Go on. Go on down there. I can't look.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "frank",
+      "text": "There was a boy in my class who fell asleep every day at ten past ten. I thought he was lazy. I wrote home about it. And his sister came in, because there wasn't anybody else to come, and she said, \"He gives me his.\"",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "He stops. You think that he's waiting for it to sink in. Then you see his hand, going along the top of the desk, looking for something to read.",
+      "replies": [
+        {
+          "text": "(Whisper it.) \"His lunch.\"",
+          "next": "c1"
+        },
+        {
+          "text": "(Wait.)",
+          "next": "c2"
+        },
+        {
+          "text": "Will the gentleman yield for a question?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "frank",
+      "text": "I know it's his lunch, Marsh. I was letting them get it.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "You count to six. Somebody coughs. Kim's got both hands over her mouth.",
+      "next": "c2b"
+    },
+    {
+      "id": "c2b",
+      "who": "frank",
+      "text": "His lunch. He gave her his lunch. I'd been taking off points.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "frank",
+      "text": "I'll yield. That's Marsh. By the radiator.",
+      "replies": [
+        {
+          "text": "What did he give her, Mr. Dunleavy?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "frank",
+      "text": "That's the right question. His lunch! He gave her his lunch. And I'd been taking off points.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "Up in the balcony the kids have quit wiggling. He's found them. He turns all the way around, with his back to the woman with the gavel, and he talks to them.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "frank",
+      "text": "Now, who can tell me why it's Congress that has to pay for it, and not the school? Anyone? You. In the green.",
+      "replies": [
+        {
+          "text": "(Look up at the balcony.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "chair",
+      "text": "The gentleman will address the chair.",
+      "replies": [
+        {
+          "text": "(Don't move.)",
+          "next": "d4"
+        },
+        {
+          "text": "Madam Chairwoman, I don't think he can hear you.",
+          "next": "d4",
+          "lie": "He can hear fine"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "The girl in green's standing up. You're not supposed to talk from up there. She says it anyway, and she says it very fast. \"Because some places don't have any money.\"",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "frank",
+      "text": "What's your name?",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "chair",
+      "text": "The gentleman's time has expired.",
+      "replies": [
+        {
+          "text": "I'll give him my five minutes.",
+          "next": "g1"
+        },
+        {
+          "text": "(Let him sit down.)",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "frank",
+      "text": "There it goes. There's the bell.",
+      "next": "e2"
+    },
+    {
+      "id": "g1",
+      "who": "chair",
+      "text": "The gentleman's recognized for five more.",
+      "replies": [
+        {
+          "text": "Go ahead, Mr. Dunleavy.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "He looks at the clock, and he looks at you. He's got all of it back, you can see that. He could go anywhere he wants to.",
+      "next": "g4"
+    },
+    {
+      "id": "g4",
+      "who": "frank",
+      "text": "No. That's it. That's the end of it. She said it.",
+      "replies": [
+        {
+          "text": "(Shake his hand.)",
+          "next": "e1"
+        },
+        {
+          "text": "You've got four minutes left.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "frank",
+      "text": "Is that all? I always wondered what happened at the end.",
+      "end": "He sits down. The girl in green is still standing, and so is her whole class. Then so is everybody.",
+      "records": [
+        "Francis Dunleavy got to the end of one",
+        "You gave Francis Dunleavy your five minutes"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He sits down in the middle of it, the same as always. He's smiling. He pushes his button himself, and you both look up at the board to see what color it came out.",
+      "end": "It's green. He asks you to make sure.",
+      "records": [
+        "You were next to Francis Dunleavy when he voted for his own bill"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "frank",
+      "text": "Then let them out early. I never got to do that, either.",
+      "end": "He waves up at the balcony with both arms, like he's sending them out to recess. Their teacher doesn't know what to do.",
+      "records": [
+        "Francis Dunleavy got to the end of one",
+        "You gave Francis Dunleavy your five minutes"
+      ]
+    }
+  ]
+}
