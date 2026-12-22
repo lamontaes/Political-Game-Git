@@ -2521,8 +2521,9 @@ function playExchange(story) {
       },
     );
   // The path is the index of each reply chosen, from the first.
-  // The asker follows up: no walking away mid-exchange, no silence as a reply.
-  talkControls({ silent: false, leave: false });
+  // The asker follows up: no walking away mid-exchange, no silence as a reply. A decision that stays
+  // open can be left before anything is said, and is asked again on another day.
+  talkControls({ silent: false, leave: talk.mayLeave });
   // Dev mode: beside the talk, why each line was placed, each record one
   // click from the Trace box.
   const trace = devModeOn() ? traceBox(controls.devTrace.trace) : null;
@@ -2553,6 +2554,7 @@ function playExchange(story) {
           index,
         })),
         ({ reply, index }) => {
+          talkControls({ silent: false, leave: false });
           const chosen = [...path, index];
           // The reply is the player's: the game keeps it (purpose-scene.ts
           // replyInScene).

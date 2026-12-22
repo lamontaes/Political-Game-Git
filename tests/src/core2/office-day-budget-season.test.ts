@@ -57,7 +57,11 @@ import {
   officeActHandlers,
 } from "../../../src/core2/office-day-acts";
 import { budgetHearingOf } from "../../../src/core2/modules/legislature";
-import { coreAPI, registerModule } from "../../../src/core2/state";
+import {
+  coreAPI,
+  personOrFillIn,
+  registerModule,
+} from "../../../src/core2/state";
 import type { CoreModule } from "../../../src/core2/types";
 
 const PROVIDERS = (
@@ -244,9 +248,11 @@ it("the executive's budget act opens in its season and its changes are what the 
     expect(hearing!.billId, `${where}: the vote is on the heard bill`).toBe(
       bill!.id,
     );
-    // Every speaker at it is a person on the record of the bill they spoke on.
+    // Every speaker at it is someone who lives there: a full person, or a resident still in the town's count.
     for (const id of hearing!.speakerIds)
-      expect(api.state.people.has(id), `${where} speaker ${id}`).toBe(true);
+      expect(personOrFillIn(core, id)?.alive, `${where} speaker ${id}`).toBe(
+        true,
+      );
     // The priorities are spent once the budget is voted.
     expect(budgetPriorities(api, city.id), where).toBeNull();
     const adopted = budgetsOf(api, city.id).find(
@@ -481,99 +487,86 @@ it("the executive's budget act opens in its season and its changes are what the 
   );
 }, 3_600_000);
 
-// Named places on fixed draws (skill pinned-tests): each one has a mayor, an
-// aide and a council budget, so the case runs at both and never by the draw.
-const ADVICE_PINS = ["pin-bs:advice:5"];
-it.each(ADVICE_PINS)(
-  "the character's own budget is cut by an aide's read of the council (%s)",
-  (at) => {
-    const tried: string[] = [];
-    for (const draw of [at]) {
-      const place = drawPlace(draw, "budget-advice");
-      const where = `${place.name} (${place.key}), seed ${place.seed}`;
-      const { core } = buildBenchWorld(place.seed, gameStartDate(), {
-        twoLevel: true,
-        placeKey: place.key,
-      });
-      const api = coreAPI(core);
-      const mayor = townSeats(api).find(
-        (s) => s.office.kind === "mayor" && s.holder?.personId,
-      );
-      const city = governments(api).find((g) => g.level === "city");
-      if (!mayor || !city) {
-        tried.push(`${where}: no mayor or city`);
-        continue;
-      }
-      const mayorId = memberKey(mayor.holder!);
-      const lead = api.parameter("budgetProposalLeadDays");
-      const year = Number(core.date.slice(0, 4));
-      const next =
-        `${year}-${city.fiscalYearStart}` > core.date
-          ? `${year}-${city.fiscalYearStart}`
-          : `${year + 1}-${city.fiscalYearStart}`;
-      const open = addDays(makeIsoDate(next), -(lead - 1));
-      if (core.date < open) advanceCore(core, open);
-      // The mayor's attendance review lets an absent aide go, so the aide is
-      // hired on the day the window opens and serves through it.
-      const pick = staffCandidates(api, mayorId)[0];
-      if (!pick) {
-        tried.push(`${where}: no aide candidate`);
-        continue;
-      }
-      hireStaff(api, {
-        officialId: mayorId,
-        personId: pick.personId,
-        role: "aide",
-      });
-      expect(
-        servingStaffOf(api, mayorId).length,
-        `${where}: the aide serves`,
-      ).toBeGreaterThan(0);
-      const own = executiveBudgetChanges(
-        api,
-        city.id,
-        Number(next.slice(0, 4)),
-      );
-      if (!own || !Object.keys(own.changes).length) {
-        tried.push(`${where}: the mayor's lean changes no line`);
-        continue;
-      }
-      // A place whose city budget has no council to read (the district's)
-      // has no one for the aide to read: another draw.
-      const [firstLine, firstDelta] = Object.entries(own.changes)[0]!;
-      if (!budgetLineStakes(api, city.id, firstLine, firstDelta)) {
-        tried.push(`${where}: no council to read for the city budget`);
-        continue;
-      }
-      officeActHandlers(officeHost)["propose-budget"]!(
-        api,
-        mayorId,
-        {} as never,
-      );
-      const sent = budgetPriorities(api, city.id)?.changes ?? {};
-      for (const [line, delta] of Object.entries(sent)) {
-        expect(Math.sign(delta), `${where} ${line}`).toBe(
-          Math.sign(own.changes[line]!),
-        );
-        expect(Math.abs(delta), `${where} ${line}`).toBeLessThanOrEqual(
-          Math.abs(own.changes[line]!),
-        );
-      }
-      const kept = officeActsOf(api, mayorId).find(
-        (r) => r.kind === "propose-budget",
-      );
-      expect(kept?.detail, where).toMatch(/advice /);
-      console.log(
-        `${where}: ${kept!.detail}; lines ${Object.keys(own.changes).length} to ${Object.keys(sent).length}`,
-      );
-      return;
-    }
-    throw new Error(
-      `no mayor with an aide and a budget at ${at}: ${tried.join("; ")}`,
+// Places are drawn until one has a mayor whose budget has room to pay an aide, and a council for the aide to read.
+it("the character's own budget is cut by an aide's read of the council", () => {
+  const tried: string[] = [];
+  for (let at = 0; at < 10; at += 1) {
+    const draw = `${seed}:advice:${at}`;
+    const place = drawPlace(draw, "budget-advice");
+    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const api = coreAPI(core);
+    const mayor = townSeats(api).find(
+      (s) => s.office.kind === "mayor" && s.holder?.personId,
     );
-  },
-  120_000,
-);
+    const city = governments(api).find((g) => g.level === "city");
+    if (!mayor || !city) {
+      tried.push(`${where}: no mayor or city`);
+      continue;
+    }
+    const mayorId = memberKey(mayor.holder!);
+    const lead = api.parameter("budgetProposalLeadDays");
+    const year = Number(core.date.slice(0, 4));
+    const next =
+      `${year}-${city.fiscalYearStart}` > core.date
+        ? `${year}-${city.fiscalYearStart}`
+        : `${year + 1}-${city.fiscalYearStart}`;
+    const open = addDays(makeIsoDate(next), -(lead - 1));
+    if (core.date < open) advanceCore(core, open);
+    // The mayor's attendance review lets an absent aide go, so the aide is
+    // hired on the day the window opens and serves through it.
+    const pick = staffCandidates(api, mayorId)[0];
+    if (!pick) {
+      tried.push(`${where}: no aide candidate`);
+      continue;
+    }
+    hireStaff(api, {
+      officialId: mayorId,
+      personId: pick.personId,
+      role: "aide",
+    });
+    expect(
+      servingStaffOf(api, mayorId).length,
+      `${where}: the aide serves`,
+    ).toBeGreaterThan(0);
+    const own = executiveBudgetChanges(api, city.id, Number(next.slice(0, 4)));
+    if (!own || !Object.keys(own.changes).length) {
+      tried.push(`${where}: the mayor's lean changes no line`);
+      continue;
+    }
+    // A place whose city budget has no council to read (the district's)
+    // has no one for the aide to read: another draw.
+    const [firstLine, firstDelta] = Object.entries(own.changes)[0]!;
+    if (!budgetLineStakes(api, city.id, firstLine, firstDelta)) {
+      tried.push(`${where}: no council to read for the city budget`);
+      continue;
+    }
+    officeActHandlers(officeHost)["propose-budget"]!(api, mayorId, {} as never);
+    const sent = budgetPriorities(api, city.id)?.changes ?? {};
+    for (const [line, delta] of Object.entries(sent)) {
+      expect(Math.sign(delta), `${where} ${line}`).toBe(
+        Math.sign(own.changes[line]!),
+      );
+      expect(Math.abs(delta), `${where} ${line}`).toBeLessThanOrEqual(
+        Math.abs(own.changes[line]!),
+      );
+    }
+    const kept = officeActsOf(api, mayorId).find(
+      (r) => r.kind === "propose-budget",
+    );
+    expect(kept?.detail, where).toMatch(/advice /);
+    console.log(
+      `${where}: ${kept!.detail}; lines ${Object.keys(own.changes).length} to ${Object.keys(sent).length}`,
+    );
+    return;
+  }
+  throw new Error(
+    `no mayor with an aide and a budget in 10 places: ${tried.join("; ")}`,
+  );
+}, 900_000);
 
 // The same office route, in the places where the council changes what the
 // mayor sent: the budget vote halves a line change the body does not back

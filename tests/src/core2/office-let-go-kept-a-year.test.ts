@@ -10,7 +10,7 @@ import {
 } from "../../../src/core2/modules/office-day";
 import type { PutOffRow } from "../../../src/core2/office-day-duties";
 import { coreAPI } from "../../../src/core2/state";
-import { leaveAll, playAs, playDays } from "../../support/office-play";
+import { playAs, playDays } from "../../support/office-play";
 
 // A duty let go by is a row of its own each time it goes by, and nothing ever
 // cleared them, so an office kept a whole career of them
@@ -24,7 +24,8 @@ function letAllGoBy(draw: string) {
   const play = playAs("mayor", draw);
   const { core, personId, where } = play;
   const api = coreAPI(core);
-  // Stopped for everything and answering no duty: each goes by, and comes back to go by again.
+  // Stopped for everything: each duty is let pass and comes back to go by again, and the bills on the
+  // desk, the open posts and the votes beside it are answered, as a mayor would before going on.
   setStops(
     api,
     personId,
@@ -34,9 +35,7 @@ function letAllGoBy(draw: string) {
   );
   const ever = new Map<string, PutOffRow>();
   for (let month = 0; month < MONTHS; month += 1) {
-    playDays(play, 30, (stops) => {
-      if (!stops.includes("office-day.duty")) leaveAll(play);
-    });
+    playDays(play, 30);
     const kept = officeHost.putOffs(api, personId);
     for (const row of kept) ever.set(row.id, row);
     const newest = kept
