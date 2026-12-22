@@ -1,0 +1,33 @@
+name: Played path, late places
+# The played path (tests/golden-path/path-check.ts) in the places validate passes
+# over because their first race opens 46 to 78 weeks into the game, most of them
+# places that first vote in November 2026. The wait makes these lives too long for
+# a pull request (La Plata, Maryland: 954 s on a four-core container), so one is
+# played each night on main. A red here is a red on main. It is not a required check.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: played-path-late-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  played-path-late:
+    name: Played path, late places
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.13.0
+          cache: npm
+      - run: npm ci
+      - name: Play a place whose first race opens late
+        env:
+          GOLDEN_PATH_LATE: "1"
+          # A new draw each night, on a commit already played too.
+          GOLDEN_PATH_SEED: late-${{ github.sha }}-${{ github.run_id }}
+        run: node --max-old-space-size=8192 --import tsx tests/golden-path/path-check.ts
