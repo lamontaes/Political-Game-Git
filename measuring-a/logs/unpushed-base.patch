@@ -1,0 +1,36 @@
+diff --git a/tests/src/core2/counted-weight.test.ts b/tests/src/core2/counted-weight.test.ts
+index e58f9d129a..92ee8f3f2e 100644
+--- a/tests/src/core2/counted-weight.test.ts
++++ b/tests/src/core2/counted-weight.test.ts
+@@ -28,6 +28,10 @@ const FIT_BAND = 0.15;
+ // Households of different weights mix a little differently in a group's average rate.
+ const RATE_BAND = 0.2;
+ 
++/** The run's seed: `GOLDEN_PATH_SEED` replays one. */
++const SEED = process.env.GOLDEN_PATH_SEED || randomBytes(32).toString("hex");
++console.log(`counted-weight: seed ${SEED}`);
++
+ function openTown(seed: string, key: string, countScale?: number) {
+   setBookkeeping(false);
+   const { core } = buildBenchWorld(seed, gameStartDate(), {
+@@ -61,7 +65,7 @@ const weightedByHousehold = (
+ };
+ 
+ it("reads a counted household as many times as it stands for, and keeps the people when one is filled in", () => {
+-  const draw = drawPlace(randomBytes(32).toString("hex"), "census-weight");
++  const draw = drawPlace(SEED, "census-weight");
+   const base = openTown(draw.seed, draw.key);
+   const scaled = openTown(draw.seed, draw.key, SCALE);
+   const everyone = { ageFrom: 0 };
+@@ -128,10 +132,7 @@ it("weighs movers in real people: the monthly pull is the unscaled pull times th
+   };
+   // Draw places until one opens with counted groups in the town itself.
+   for (let attempt = 0; attempt < 8; attempt++) {
+-    const draw = drawPlace(
+-      randomBytes(32).toString("hex"),
+-      "census-weight-moves",
+-    );
++    const draw = drawPlace(`${SEED}:${attempt}`, "census-weight-moves");
+     const base = openTown(draw.seed, draw.key);
+     const before = pulls(base);
+     // Only the town opens from a sample; its neighbors' groups are not scaled.
