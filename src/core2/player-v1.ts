@@ -39,6 +39,7 @@ import {
   bindModuleStopClockV1,
   comparePlayerMomentsV1,
   earliestModuleStopsV1,
+  playerClockStartV1,
 } from "./player-stops-v1";
 import type { ModuleStopV1 } from "./player-stops-v1";
 import type { ActOffer, CoreAPI, CoreState, DecisionResult } from "./types";
@@ -251,8 +252,7 @@ function earliestPlayerStopV1Impl(
     (s && s.personId !== personId)
   )
     throw new Error("Invalid controlled person.");
-  const from =
-    s?.at ?? Object.freeze({ date: nextDay(core.date), minuteOfDay: 0 });
+  const from = s?.at ?? playerClockStartV1(core);
   if (compare(through, from) < 0)
     throw new Error("Player query cannot move backward.");
   if (s) {
@@ -649,8 +649,7 @@ function advancePlayerV1Impl(
   let s = sessions.get(core);
   if (s && s.personId !== personId)
     throw new Error("Retire the player clock before changing person.");
-  const from =
-    s?.at ?? Object.freeze({ date: nextDay(core.date), minuteOfDay: 0 });
+  const from = s?.at ?? playerClockStartV1(core);
   if (compare(through, from) < 0)
     throw new Error("Player advance cannot move backward.");
   r.verify();

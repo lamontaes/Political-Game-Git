@@ -11,13 +11,13 @@ import {
   noteSceneHeard,
 } from "../../director/conversation";
 import { parameter } from "../../core2/parameters";
-import { makeIsoDate } from "../../core2/kernel/dates";
 import type { PersonId } from "../../core2/types";
 import { composeJournal } from "../../director/journal";
 import { chapterPicture } from "../journal-pictures";
 import { SITUATION_LIBRARY } from "../../director/scheduling";
 import { storyScene, storyReply } from "../story";
 import { writeLineGrade } from "../grade-line";
+import { openReason, tapOpens } from "../meeting-reason";
 import type { Route } from "../session-state";
 import {
   gapMarker,
@@ -26,6 +26,7 @@ import {
   sceneNow,
   state,
   talkView,
+  togetherNow,
 } from "../session-state";
 
 export const talkRoutes: readonly Route[] = [
@@ -74,24 +75,34 @@ export const talkRoutes: readonly Route[] = [
         state.player.packet,
         openingDay ? minuteOfDay : undefined,
       );
-      // A scene that waited for the two of them to be in one place (a
-      // mentor's advice) plays now, in place of the talk: the player met them
-      // (director-a-waiting-scene-is-never-played, fix 3). A talk a scene
-      // opens about its own moment is that scene's, never another's.
-      const met =
-        !occasionId && state.director && minuteOfDay !== undefined
-          ? state.director.meetWaiting(
-              state.player.personId as PersonId,
-              [otherId as PersonId],
-              {
-                date: makeIsoDate(requireCore().date),
-                minuteOfDay,
-              },
-            )
-          : undefined;
-      if (met) {
-        send(200, { sceneMomentId: met });
-        return;
+      // The scene that is the reason the two of them are together (a door the
+      // player knocked, a donor on the phone, a mentor who waited to see
+      // them) plays now, in place of the talk; a reason with no scene here
+      // opens nothing. A talk a scene opens about its own moment is that
+      // scene's, never another's.
+      if (!occasionId && state.director) {
+        const me = state.player.personId as PersonId;
+        const other = otherId as PersonId;
+        const at = togetherNow(requireCore(), me);
+        const opens = tapOpens(requireCore(), state.director, me, other, at);
+        if (opens === "scene") {
+          // The scene plays in the room the player is standing in.
+          const { place, backdrop } = sceneNow(requireCore(), me);
+          const sceneMomentId = openReason(
+            requireCore(),
+            state.director,
+            me,
+            other,
+            at,
+          );
+          state.tapped = { momentId: sceneMomentId, place, backdrop };
+          send(200, { sceneMomentId });
+          return;
+        }
+        if (opens === "none") {
+          send(200, null);
+          return;
+        }
       }
       state.conversation = openConversation(
         requireCore(),
@@ -327,6 +338,9 @@ export const talkRoutes: readonly Route[] = [
           {
             held: url.searchParams.get("held") === "1",
             dev: url.searchParams.get("dev") === "1",
+            ...(state.tapped?.momentId === url.searchParams.get("momentId")
+              ? { room: state.tapped }
+              : {}),
           },
         ),
       );

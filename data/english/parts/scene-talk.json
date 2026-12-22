@@ -6009,7 +6009,8 @@
           "role": "narrator",
           "purpose": "donor-ask.small",
           "key": "favor-asked",
-          "requiresFacts": ["gift"]
+          "requiresFacts": ["gift"],
+          "excludesFacts": ["apart"]
         }
       ],
       "origin": "authored",
@@ -6107,7 +6108,8 @@
           "role": "narrator",
           "purpose": "donor-ask.large",
           "key": "favor-asked",
-          "requiresFacts": ["gift"]
+          "requiresFacts": ["gift"],
+          "excludesFacts": ["apart"]
         }
       ],
       "origin": "authored",
@@ -6256,7 +6258,8 @@
           "role": "narrator",
           "purpose": "donor-ask.friend",
           "key": "favor-asked",
-          "requiresFacts": ["gift"]
+          "requiresFacts": ["gift"],
+          "excludesFacts": ["apart"]
         }
       ],
       "origin": "authored",
