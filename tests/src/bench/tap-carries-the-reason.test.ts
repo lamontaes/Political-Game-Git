@@ -12,6 +12,8 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const CALL_DAYS = 4;
 const CALLS_TOWN = 10_000;
+/** A city past this takes minutes to build, and has no kind of donor the smaller ones lack. */
+const CALLS_CITY = 100_000;
 const MAX_DRAWS = 6;
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -59,18 +61,17 @@ async function announced(
 }
 
 /**
- * A drawn town of `CALLS_TOWN` people or more: a first-time candidate in a
+ * A drawn town of `CALLS_TOWN` to `CALLS_CITY` people: a first-time candidate in a
  * smaller one knows almost no one with money to give.
  */
 function callsTown(draw: number): DrawnPlace {
   const purpose = `tap-calls:${draw}`;
   // The world's seed is the same whatever the draw accepts.
   const { seed: worldSeed } = drawPlace(seed, purpose);
-  return drawPlace(
-    seed,
-    purpose,
-    (key) => (placePopulation(key, worldSeed) ?? 0) >= CALLS_TOWN,
-  );
+  return drawPlace(seed, purpose, (key) => {
+    const people = placePopulation(key, worldSeed) ?? 0;
+    return people >= CALLS_TOWN && people < CALLS_CITY;
+  });
 }
 
 it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
