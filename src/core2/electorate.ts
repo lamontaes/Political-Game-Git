@@ -15,6 +15,7 @@ import {
   type StanceProfile,
   registerCountedPeople,
   registerViewLeans,
+  personLean,
 } from "./campaign-views";
 import { campaignParameter, type Stance } from "./campaign-data";
 import {
@@ -188,6 +189,25 @@ export function registerElectorate(core: CoreState): void {
     }
     return countedLean(api, record as CountedVoter);
   });
+}
+
+/**
+ * Where a voter stands on the lean order when they stand for people elsewhere
+ * (`electorateSample`): the lean their record opened with, met or not. What
+ * someone has lived through or been talked into since is their own, and no
+ * reason for a county to move.
+ */
+export function leanForOthers(
+  core: CoreState,
+  voter: Pick<
+    CountedVoter,
+    "id" | "traits" | "birthDate" | "placeId" | "householdId"
+  >,
+  townLean: number,
+): number {
+  return core.modules.has(VIEWS_MODULE_ID)
+    ? countedLean(coreAPI(core), voter)
+    : personLean(core.people, voter, townLean);
 }
 
 const MIN_CELL = (

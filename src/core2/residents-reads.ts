@@ -10,7 +10,7 @@
  * writer of the runtime.
  */
 import type { ResidentWageShortfall } from "./budgets-treasury";
-import type { CountedHousehold } from "./counted-groups";
+import type { CountedHousehold, CountedStore } from "./counted-groups";
 import type { ResidentsRuntime, ResidentFacts } from "./modules/residents";
 import type { ResidentHouseholdRecord } from "./residents";
 import type {
@@ -321,6 +321,31 @@ export function countedParameter(key: string): number {
   const row = COUNTED[key];
   if (!row) throw new Error(`Untagged counted parameter: ${key}`);
   return row.value;
+}
+
+/**
+ * How a counted household's work away from town falls on its members. The
+ * record keeps how many of them work outside (`unplacedWorkers`), never which,
+ * so each member free to, of working age with no recorded job, holds an equal
+ * share of it.
+ */
+export function awayWorkOf(
+  store: CountedStore,
+  h: CountedHousehold,
+  date: string,
+): { readonly share: number; readonly free: ReadonlySet<string> } {
+  const from = countedParameter("countedWorkingAgeFrom");
+  const below = countedParameter("countedWorkingAgeBelow");
+  const placed = new Set(
+    h.jobs.filter((job) => job.endsAt === undefined).map((job) => job.personId),
+  );
+  const free = new Set<string>();
+  for (const m of store.countedMembers(h)) {
+    const age = ageOn(store.born[m]!, date);
+    if (age >= from && age < below && !placed.has(store.ids[m]!))
+      free.add(store.ids[m]!);
+  }
+  return { share: free.size ? h.unplacedWorkers / free.size : 0, free };
 }
 
 /** A household's part of a merged purchase flow is keyed `hh:<household id>`. */

@@ -9,6 +9,7 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { countPlaces } from "../../../src/core2/electorate";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { knockDoors } from "../../../src/core2/modules/campaigns";
 import {
@@ -101,7 +102,13 @@ it("people met at their doors still stand for the rest of the district", () => {
         expect(weeklyWorkOf(core, id), `${where}: ${id}'s hours`).toBe(
           hoursBefore.get(id),
         );
-    expect(settled.size, where).toBeLessThan(filledIn.length);
+    if (settled.size === filledIn.length) {
+      passedOver.push(`${where}: everyone met is in a home with work away`);
+      continue;
+    }
+    // Nor where they stand on the lean order, whoever they are.
+    const order = (sample: typeof before) => sample.map((v) => [v.id, v.rank]);
+    expect(order(after), where).toEqual(order(before));
     const stand = (sample: typeof before) =>
       Object.fromEntries(
         sample
@@ -110,8 +117,32 @@ it("people met at their doors still stand for the rest of the district", () => {
       );
     expect(stand(after), where).toEqual(stand(before));
 
+    // What a place counted from afar makes of it, with no candidate campaigning.
+    const cast = (sample: typeof before) =>
+      countPlaces(
+        sample,
+        [
+          {
+            id: "afar",
+            name: "afar",
+            eligible: 50_000,
+            rightShare: 0.5,
+            votes2024: 0,
+            source: "test",
+          },
+        ],
+        [1, -1].map((side) => ({
+          id: String(side),
+          side,
+          isIncumbent: false,
+          standing: 0,
+          localStanding: 0,
+          recognition: 0,
+          platform: [],
+        })),
+      ).cast;
     console.log(
-      `district sample: ${where}; ${filledIn.length} of ${before.length} voters met at the door, ${settled.size} of them in a household with work away from town`,
+      `district sample: ${where}; ${filledIn.length} of ${before.length} voters met at the door, ${settled.size} of them in a household with work away from town; votes cast afar ${cast(before)}, then ${cast(after)}`,
     );
     return;
   }

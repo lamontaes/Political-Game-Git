@@ -52,6 +52,7 @@ import {
   partyStrength,
   engagementOf,
   groupEngagement,
+  leanForOthers,
   type CountedAppeal,
   countedEndorsed,
   type CountedFieldEntry,
@@ -5028,7 +5029,7 @@ export function electorateSample(
       );
       return {
         id: voter.id,
-        lean: personLean(api.state.people, voter, lean0),
+        lean: leanForOthers(api.state as CoreState, voter, lean0),
         // No campaign reaches a place counted from afar, and no one there
         // has a record in play.
         readiness: readinessOf({

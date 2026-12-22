@@ -34,7 +34,11 @@ import {
 } from "./counted-groups";
 import type { CoreState } from "./types";
 import type { CountedVoter } from "./electorate";
-import { countedParameter, residentsRuntime } from "./residents-reads";
+import {
+  awayWorkOf,
+  countedParameter,
+  residentsRuntime,
+} from "./residents-reads";
 import { bookkeeping } from "./bookkeeping";
 import type { TieRow, PartyRow, PartyMeetingRow } from "./modules/parties";
 import type { CandidacyDecision } from "./modules/candidacy";
@@ -621,36 +625,18 @@ export function countedResidents(core: CoreState): readonly CountedVoter[] {
   let at: CountedHousehold | undefined;
   const minutes = new Map<string, number>();
   const hourly = new Map<string, number>();
-  let away = 0;
-  const from = countedParameter("countedWorkingAgeFrom");
-  const below = countedParameter("countedWorkingAgeBelow");
+  let away: ReturnType<typeof awayWorkOf> | undefined;
   const awayWeek =
     countedParameter("countedCommuterWorkdayHours") *
     countedParameter("countedCommuterWorkdaysPerWeek") *
     60;
-  // Free to be one of the household's workers away from town: of working age,
-  // with no recorded job.
-  const free = (store: CountedStore, h: CountedHousehold, m: number) => {
-    const age = ageOn(store.born[m]!, core.date);
-    return (
-      age >= from &&
-      age < below &&
-      !h.jobs.some(
-        (job) => job.endsAt === undefined && job.personId === store.ids[m],
-      )
-    );
-  };
   eachCountedResident(core, (store, h, m, id) => {
     if (h !== at) {
       at = h;
       minutes.clear();
       hourly.clear();
-      const open =
-        h.unplacedWorkers > 0
-          ? store.countedMembers(h).filter((other) => free(store, h, other))
-              .length
-          : 0;
-      away = open ? Math.min(1, h.unplacedWorkers / open) * awayWeek : 0;
+      away =
+        h.unplacedWorkers > 0 ? awayWorkOf(store, h, core.date) : undefined;
       for (const c of h.workCommitments) {
         if (c.endsAt !== undefined && c.endsAt <= core.date) continue;
         minutes.set(
@@ -670,7 +656,9 @@ export function countedResidents(core: CoreState): readonly CountedVoter[] {
       householdId: h.id,
       traits: store.packedTraits(m),
       weeklyMinutes: minutes.get(id) ?? 0,
-      ...(away > 0 && free(store, h, m) ? { awayMinutes: away } : {}),
+      ...(away?.free.has(id)
+        ? { awayMinutes: Math.min(1, away.share) * awayWeek }
+        : {}),
       hourlyMinor: hourly.get(id) ?? 0,
       weight: store.weightOf(h),
       ...(h.since ? { yearsInPlace: ageOn(h.since, core.date) } : {}),

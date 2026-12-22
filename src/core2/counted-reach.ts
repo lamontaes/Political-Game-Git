@@ -9,7 +9,7 @@
 import { ageOn } from "./counted-groups";
 import { isNoncitizen } from "./citizenship";
 import {
-  countedParameter,
+  awayWorkOf,
   residentsRuntime,
   unplacedPayPerWorker,
 } from "./residents-reads";
@@ -199,8 +199,6 @@ export function reachOf(
   const rt = residentsRuntime(core);
   if (rt) {
     const store = rt.store;
-    const from = countedParameter("countedWorkingAgeFrom"),
-      below = countedParameter("countedWorkingAgeBelow");
     for (const h of store.liveHouseholds()) {
       if (h.placeId !== placeId) continue;
       // A group-quarters room has no household income to test, so a means
@@ -221,15 +219,11 @@ export function reachOf(
           row.minutes += c.expectedWeeklyMinutes;
       }
       const ages = members.map((m) => ageOn(store.born[m]!, date));
-      const eligible = members.filter(
-        (m, i) =>
-          !jobs.has(store.ids[m]!) && ages[i]! >= from && ages[i]! < below,
-      ).length;
-      const share = eligible > 0 ? h.unplacedWorkers / eligible : 0;
+      const { share, free } = awayWorkOf(store, h, date);
       const household: Member[] = members.map((m, i) => {
         const id = store.ids[m]!;
         const job = jobs.get(id);
-        const open = !job && ages[i]! >= from && ages[i]! < below;
+        const open = free.has(id);
         const gender = store.text(store.genderIx[m]!);
         return {
           id,
