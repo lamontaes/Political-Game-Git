@@ -28,7 +28,7 @@ merged-at: 2026-11-24T10:51:21.966Z
 
 **Time box.** 2 hours for one Sonnet session. When it runs out, push what passes, set the state honestly with a one-line note, and stop.
 
-**Rules.** One list for pictures (owner, Nov 14, `.agents/rules/scene-pictures.md`): a missing picture never holds work back, and a wanted picture goes in `wantedPictures`. Replace, never layer: the old keys are deleted, not left beside the new section.
+**Rules.** One list for pictures (owner, Nov 14, `.agents/rules/scene-pictures.md` (removed)): a missing picture never holds work back, and a wanted picture goes in `wantedPictures`. Replace, never layer: the old keys are deleted, not left beside the new section.
 
 **Done when.** A second session starts the bench on main in a drawn place (named with its seed), files for an office when filing opens, opens the campaign trail at 1440x900 and sees no two tiles with the same picture except the two at the player's home (a house party before its host is known, and the player's own money); `npm run scene-pictures -- --check` passes.
 

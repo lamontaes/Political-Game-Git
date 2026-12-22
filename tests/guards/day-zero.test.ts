@@ -1,5 +1,5 @@
 /**
- * Day one in motion (skill day-one-in-motion): the day-zero file is well formed, its known-red list
+ * Day one in motion (skill simulation): the day-zero file is well formed, its known-red list
  * only shrinks, and every module in src/core2 has answered the day-0 question. The worlds themselves
  * are read by tests/src/core2/day-zero.test.ts.
  */
@@ -76,6 +76,6 @@ it("every module has answered the day-0 question", () => {
   const missing = [...ids].filter((id) => !(id in file.modules)).sort();
   expect(
     missing,
-    "add each to modules in src/core2/data/opening/day-zero.json, with rows for the tables a real place would already hold on day 0, at town, state and federal level (skill day-one-in-motion)",
+    "add each to modules in src/core2/data/opening/day-zero.json, with rows for the tables a real place would already hold on day 0, at town, state and federal level (skill simulation)",
   ).toEqual([]);
 });

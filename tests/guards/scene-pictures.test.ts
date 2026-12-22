@@ -1,6 +1,6 @@
 /**
  * Every scene has a picture row, and a missing picture never holds work back
- * (owner, Nov 14, 2026; .agents/rules/scene-pictures.md, skill scene-pictures).
+ * (owner, Nov 14, 2026; skill screens).
  * Fails only on rows that name something that does not exist, a painted place
  * with no category row, and a scene type that is neither grandfathered nor
  * mapped nor listed as wanted. Never fails on a gap that is already listed;
