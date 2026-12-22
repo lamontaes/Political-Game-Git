@@ -22,6 +22,7 @@ case $name in
   Object.keys(counted.votes).forEach((id) => delete (counted.votes as Record<string, number>)[id]);
   if (wider) recordPlaces';;
  places-lost) word=r26; py $M/voting.ts 'Object.entries(wider?.votes ?? {}).map(([id, n]) => [id, Math.round(n)])' 'Object.entries({} as Record<string, number>).map(([id, n]) => [id, Math.round(n)])';;
+ places-no-rows) word=r26; old=a8ccb52f9d; py $M/voting.ts 'Object.entries(wider?.votes ?? {}).map(([id, n]) => [id, Math.round(n)])' 'Object.entries({} as Record<string, number>).map(([id, n]) => [id, Math.round(n)])'; py $M/voting.ts '  if (wider) recordPlaces(api, input.id, wider.places);' '';;
  primary-zeroed) word=r1; py $M/voting.ts "$round" 'votes[id] = 0;';;
  primary-emptied) word=r26; py $M/voting.ts "$round" 'delete votes[id];';;
  primary-party-lost) word=r26; py $M/voting.ts "$round" 'votes[id] = filings.find((f) => f.personId === id)?.party === filings.find((f) => f.personId === (api.state as CoreState).playerId)?.party ? 0 : Math.round(votes[id]!);';;
