@@ -278,6 +278,7 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
           await devBillCard({
             paper,
             labels: ctx.controls.devBill,
+            ended: ended ?? floor.status[stage.status],
             traceLabel: ctx.controls.devTrace.trace,
             onTrace: async () => {
               const drawTrace = async (chosen) => {

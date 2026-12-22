@@ -338,7 +338,6 @@ export function billStage(core: CoreState, billId: string, asId?: string) {
           chamberTitle: at ? title(at) : null,
           /** The chamber whose vote to override the veto fell short, and by what. */
           failing,
-          overridePending: overridePending(api, bill.id),
           passedOn: bill.passedOn ?? null,
           failedOn: bill.failedOn ?? null,
         };

@@ -27,11 +27,12 @@ function lit(text, on, onClick) {
 
 /**
  * The section for one bill. `paper` is GET /api/bill (id, bodyOfficeId); `labels` is
- * controls.devBill; `onDone()` redraws the bill's page once the game has moved.
+ * controls.devBill; `ended` says what became of the bill, as its page does; `onDone()` redraws the bill's page once the game has moved.
  */
 export async function devBillCard({
   paper,
   labels,
+  ended,
   onDone,
   onTrace,
   traceLabel,
@@ -211,7 +212,7 @@ export async function devBillCard({
     el("div", { className: "acts" }, chairButton),
     el("div", { className: "acts" }, ...buttons),
     result,
-    ...(await outcomeLines({ billId: paper.id, labels, onDone })),
+    ...(await outcomeLines({ billId: paper.id, labels, ended, onDone })),
     ...twinLines(labels),
     // Views registered from their own files draw here (ui/dev-views.mjs, slot "bill-card").
     ...(await devViewNodes("bill-card", { billId: paper.id, onDone })),
@@ -296,29 +297,16 @@ function twinLines(labels) {
   ];
 }
 
-/** How a bill ended, in the labels' words, from the legislature's own ending record. */
-export function endingText(labels, outcome) {
-  const e = outcome.ending;
-  const names = outcome.endingNames;
-  const key =
-    e.how === "committee-held" && e.discharge
-      ? "committee-held-petition"
-      : e.how === "vetoed" && e.override
-        ? "vetoed-override"
-        : e.how;
-  return fill(labels.endings[key] ?? e.how, {
-    ...e,
-    chamber: names.chamber || e.chamber,
-    chair: names.chair || e.chairId,
-    position: e.chairPosition,
-    trait: e.chairTrait,
-    signed: e.discharge?.signed,
-    needed: e.discharge?.needed ?? e.needed,
-    reasons: (e.reasons ?? []).map((r) => r.reason).join(", "),
-    tallies: (e.override ?? [])
-      .map((t) => `${t.yes} of ${t.needed}`)
-      .join(", "),
-  });
+/** Why its committee's chair kept it, for a bill never heard: the chair's own pull, or the petition that fell short. */
+function heldText(labels, { ending, endingNames }) {
+  if (ending.how !== "committee-held") return "";
+  return ending.discharge
+    ? fill(labels.petition, ending.discharge)
+    : fill(labels.held, {
+        chair: endingNames.chair,
+        position: ending.chairPosition,
+        trait: ending.chairTrait,
+      });
 }
 
 /**
@@ -326,7 +314,7 @@ export function endingText(labels, outcome) {
  * made with who that law reached (the core's one reach reader), in counts and dollars. A law not
  * yet in force can be run to its effective date. Record data and control names only.
  */
-async function outcomeLines({ billId, labels, onDone }) {
+async function outcomeLines({ billId, labels, ended, onDone }) {
   let outcome;
   try {
     outcome = await send(`bill-outcome?billId=${encodeURIComponent(billId)}`);
@@ -340,7 +328,10 @@ async function outcomeLines({ billId, labels, onDone }) {
   };
   const out = [
     el("h4", { className: "label", textContent: labels.outcome }),
-    line(endingText(labels, outcome), "dev-bill-ending"),
+    line(
+      [ended, heldText(labels, outcome)].filter(Boolean).join(" · "),
+      "dev-bill-ending",
+    ),
     line(
       labels.addedSections.replace("{n}", String(outcome.addedSections)),
       "dev-bill-added-sections",

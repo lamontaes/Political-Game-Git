@@ -1461,12 +1461,9 @@
       "blocked": "Not allowed, because this body has no power to pass it",
       "vetoed": "Vetoed by {executive}",
       "vetoed-short": "Vetoed by {executive}, and the vote to override got {yes} of the {needed} it needed",
-      "vetoed-waiting": "Vetoed by {executive}, and the vote to override is still to come",
-      "signed": "Signed into law",
-      "overridden": "Law over a veto",
-      "enacted": "Became law"
+      "law": "Became law",
+      "short": "Defeated, {yes} of the {needed} it needed"
     },
-    "short": "Fell short, {yes} for and {no} against, {needed} needed",
     "aideCaveat": "An estimate from what members have told you. It can be wrong.",
     "cosponsors": "Cosponsors",
     "referred": "Referred to",
@@ -1731,20 +1728,8 @@
       "since": "last ended {date}",
       "noneEnded": "None of its reach has ended yet"
     },
-    "endings": {
-      "pending": "Not decided yet",
-      "law": "Became law",
-      "blocked": "Blocked: the body lacks the power ({reasons})",
-      "moot": "Never voted: the law was already made ({question})",
-      "committee-held": "Held in committee, never heard: {chamber}, {committee}, chair {chair} (position {position}, temperament {trait})",
-      "committee-held-petition": "Held in committee, never heard: {chamber}, {committee}, chair {chair}; discharge petition {signed} of {needed}",
-      "committee-lost": "Lost in committee: {chamber}, {committee}, {yes}–{no}",
-      "floor-lost": "Lost on the floor: {chamber}, {yes}–{no}",
-      "cloture-short": "Short of the votes to end debate: {chamber}, {yes}–{no}, needed {needed}",
-      "vetoed": "Vetoed",
-      "vetoed-override": "Vetoed; the override fell short: {tallies}",
-      "session-ended": "The session ended before a vote"
-    },
+    "held": "Chair {chair}, position {position}, temperament {trait}",
+    "petition": "Petition: {signed}/{needed}",
     "twin": {
       "title": "The money, against the same world left alone",
       "run": "Follow the money",

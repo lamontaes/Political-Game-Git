@@ -853,12 +853,8 @@ export class DevMode {
     return {
       bill: { id: bill.id, number: bill.number, status: bill.status },
       ending,
-      /** The names a screen needs beside the ending's ids: the chamber's own name and the chair's. */
+      /** The chair's name, for a bill its committee never heard. */
       endingNames: {
-        chamber:
-          "chamber" in ending
-            ? (bodyOf(api, ending.chamber)?.bodyName ?? "")
-            : "",
         chair: "chairId" in ending ? nameOf(ending.chairId) : "",
       },
       addedSections: sectionsAddedTo(bill),

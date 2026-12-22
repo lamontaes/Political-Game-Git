@@ -61,9 +61,8 @@ const fill = (text, facts) =>
 /** One chamber's result in words: short of what the vote needed when most voted yes and it still failed. */
 export function resultText(entry, words) {
   return entry.shortOf
-    ? fill(words.short, {
+    ? fill(words.endings.short, {
         yes: entry.yes.length,
-        no: entry.no.length,
         needed: entry.shortOf,
       })
     : entry.result;
@@ -77,16 +76,7 @@ export function endingText(stage, words, committees, status) {
   const end = stage.ending;
   if (!end) return null;
   if (end.how === "pending") return status[end.status];
-  const key =
-    end.how === "law"
-      ? end.by
-      : end.how !== "vetoed"
-        ? end.how
-        : end.overridePending
-          ? "vetoed-waiting"
-          : end.failing
-            ? "vetoed-short"
-            : "vetoed";
+  const key = end.how === "vetoed" && end.failing ? "vetoed-short" : end.how;
   return fill(words.endings[key], {
     ...end,
     ...end.failing,
