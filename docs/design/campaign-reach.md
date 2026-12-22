@@ -16,20 +16,23 @@ A candidate who does nothing still has a few volunteers who knock on doors, beca
 | county board, Stateline, Nevada         | idle      | 1,803  | 1 of 19    | 0 of 9,228 (0.0%)                 | 0 of 1             |
 | state house, Chattaroy, West Virginia   | campaign  | 7,444  | 24 of 35   | 0 of 4,805 (0.0%)                 | 0 of 1             |
 | state house, Chattaroy, West Virginia   | idle      | 2,402  | 23 of 37   | 822 of 4,443 (18.5%)              | 1 of 1             |
+| governor, Sweetwater, Idaho             | campaign  | 35,343 | 210 of 674 | 7,830 of 268,060 (2.9%)           | 44 of 44           |
+| governor, Sweetwater, Idaho             | idle      | 10,300 | 282 of 674 | 8,266 of 307,968 (2.7%)           | 44 of 44           |
 | U.S. House, Hoven, South Dakota         | campaign  | 15,525 | 4 of 58    | 36,142 of 199,016 (18.2%)         | 1 of 1             |
 | U.S. House, Hoven, South Dakota         | idle      | 5,930  | 1 of 52    | 17,341 of 175,578 (9.9%)          | 1 of 1             |
 
-**In no race does a season's work show up outside the home town.** In Stateline the two worlds end with the same count to the vote. In Chattaroy the candidate who worked did worse, though the two worlds also gave them different opponents. Most of the difference elsewhere goes away once the shrinking sample (below) is mended. A gap of four points stays in Fort Ashby, and I have not traced it; nothing the candidate did is recorded there.
+**In no race does a season's work show up outside the home town.** In Stateline the two worlds end with the same count to the vote. In Idaho's governor race, 35,000 doors and $12,700 left the share outside town where it was, about 3%. In Chattaroy the candidate who worked did worse, though the two worlds also gave them different opponents. Most of the difference elsewhere goes away once the shrinking sample (below) is mended. A gap of four points stays in Fort Ashby, and I have not traced it; nothing the candidate did is recorded there.
 
 ## What each cause costs
 
-The candidate's share of the vote outside town, in percent, with the campaign / without it. Each column changes one thing on election day and counts the same people again. The columns after the second start from the mended sample, because without it a race can hang on two people.
+The candidate's share of the vote outside town, in percent, with the campaign / without it. Each column changes one thing on election day and counts the same people again. The columns after the second start from the mended sample, because without it a race can hang on two people. A district counted as one place shows one place; only the governor's race is counted by county.
 
 | Race                     | As it is   | Sample mended | + town line | + party pull | + both      | + groups divide by appeal | + groups spread by leaning |
 | ------------------------ | ---------- | ------------- | ----------- | ------------ | ----------- | ------------------------- | -------------------------- |
 | county board, Fort Ashby | 17.4 / 6.6 | 10.2 / 6.3    | 15.6 / 10.2 | 33.8 / 32.3  | 34.4 / 34.4 | 29.7 / 29.3               | 10.2 / 6.7                 |
 | county board, Stateline  | 0.0 / 0.0  | 0.0 / 0.0     | 0.0 / 0.0   | 12.0 / 12.0  | 27.5 / 20.7 | 25.4 / 25.4               | 0.0 / 0.0                  |
 | state house, Chattaroy   | 0.0 / 18.5 | 13.8 / 25.1   | 13.9 / 24.8 | 56.9 / 50.1  | 56.9 / 49.2 | 34.8 / 38.3               | 13.7 / 25.1                |
+| governor, Sweetwater     | 2.9 / 2.7  | 1.9 / 3.5     | 4.7 / 7.9   | 28.8 / 31.8  | 38.1 / 44.0 | 21.8 / 22.1               | 1.9 / 3.5                  |
 | U.S. House, Hoven        | 18.2 / 9.9 | 9.6 / 9.2     | 0.3 / 0.2   | 24.7 / 23.3  | 17.8 / 11.0 | 23.2 / 22.9               | 10.2 / 9.2                 |
 
 - **Town line** (name, scandal and endorsements count only in town). It is real, but copying the town's figure outward is not the fix. In town 99 to 100% of people "know" the candidate with or without a campaign, so the gap between the two worlds hardly moves.
@@ -39,6 +42,8 @@ The candidate's share of the vote outside town, in percent, with the campaign / 
 - **The missing record.** Nothing is written down outside town. A computer-run candidate's evening elsewhere is dropped. The part of an ad or a mailing meant for the rest of the district is never bought.
 
 **The 13 votes.** They were not the volunteers and endorsers. In Chattaroy 24 named voters chose the candidate and none was a volunteer or an endorser; in Fort Ashby it was 30, and six were. Helpers often can't vote in the race or stay home. The match was chance. I could not replay the original game, so this is from these races.
+
+**The seeds.** Fort Ashby `ace71f5e5042`, Stateline `05c03e5cfc95`, Chattaroy `33c9c78e8541`, Sweetwater `5ef3973fb8e7`, Hoven `ddde55b5cf72`. Every race votes on November 3, 2026. The places were drawn at random; a draw was passed over when its town had no such race by the end of 2027 with a seat held by a major party.
 
 ## The design
 
