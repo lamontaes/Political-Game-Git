@@ -1546,6 +1546,38 @@ export function stateCandidateNames(
 }
 
 /**
+ * The drawn people a state post could go to, by candidate id, with the work each holds where they
+ * live, as they would hold it once filled in: "none" for one who holds none.
+ */
+export function stateCandidateWork(
+  api: CoreAPI,
+  post: string,
+): ReadonlyMap<
+  string,
+  {
+    readonly name: string;
+    readonly work:
+      { readonly title: string; readonly employer: string } | "none";
+  }
+> {
+  return new Map(
+    [...stateDrawnCandidates(api, { key: post })].map(([id, candidate]) => {
+      const work =
+        candidate.lives === "elsewhere" && candidate.home
+          ? workFromHome(api.state.seed, candidate.home.key, id)
+          : undefined;
+      return [
+        id,
+        {
+          name: candidate.name,
+          work: work ? { title: work.title, employer: work.workplace } : "none",
+        },
+      ];
+    }),
+  );
+}
+
+/**
  * Fills in one drawn person the office panel offers for a state post, so a
  * governor can ask them to serve and they can answer as themselves (the
  * serve-asks engine's post seat). Once filled in, the person is one of the

@@ -1,0 +1,343 @@
+// @vitest-environment node
+import { randomBytes } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import { decideHearing, officeFacts } from "../../../src/bench/office-facts";
+import { billPaper } from "../../../src/bench/legislature";
+import { addDaysText, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { considerBribe } from "../../../src/core2/modules/corruption";
+import { appointmentsIn } from "../../../src/core2/modules/executive";
+import { JUSTICE_MODULE_ID } from "../../../src/core2/modules/justice";
+import { lawChain } from "../../../src/core2/modules/laws";
+import { servingTerms } from "../../../src/core2/modules/offices";
+import { townResidentsByCash } from "../../support/resident-adults-test-kit";
+import {
+  CASES_MODULE_ID,
+  casesOpenFor,
+} from "../../../src/core2/modules/constituent-cases";
+import { committeeRecords } from "../../../src/core2/modules/legislature";
+import { deskWaiting } from "../../../src/core2/modules/office-day";
+import { coreAPI, fillInCount } from "../../../src/core2/state";
+import {
+  playAs,
+  playDays,
+  type OfficePlay,
+  type OfficeRole,
+} from "../../support/office-play";
+
+// What waits on an officeholder came up as a title and two buttons (CTO, Dec 22): a bill with no word
+// of what it does, a visitor with no face, a prisoner with no crime. One call reads every fact.
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const PLACES = 3;
+
+type Facts = ReturnType<typeof officeFacts>[number];
+type Kind = Facts["kind"];
+
+/** Every morning's facts over `days` days as one officeholder. */
+function mornings(
+  play: OfficePlay,
+  days: number,
+  each: (facts: Facts[]) => void,
+) {
+  for (let day = 0; day < days; day += 1) {
+    const facts = officeFacts(play.core);
+    each(facts);
+    playDays(play, 1);
+    if (!play.core.people.get(play.personId as never)?.alive) return;
+  }
+}
+
+/** Each fact against the record its own engine keeps. */
+function agrees(play: OfficePlay, row: Facts) {
+  const { core, personId, where } = play;
+  const api = coreAPI(core);
+  const at = `${where}, ${core.date}, ${row.kind}`;
+  if (row.kind === "bill-to-sign") {
+    const bill = deskWaiting(api).find((each) => each.id === row.billId)!;
+    expect(row.does, at).toBe(billPaper(core, bill.id).title);
+    expect(row.lastDay >= core.date, `${at}: ${row.lastDay}`).toBe(true);
+    expect(
+      row.votes.some((vote) => vote.vote === "yes"),
+      at,
+    ).toBe(true);
+  } else if (row.kind === "office-hours") {
+    const open = casesOpenFor(api, personId);
+    for (const person of row.people) {
+      expect(
+        open.map((each) => each.id),
+        at,
+      ).toContain(person.caseId);
+      expect(person.face.bust, at).toBeTruthy();
+    }
+  } else if (row.kind === "job-to-fill") {
+    expect(row.candidates.length, at).toBeGreaterThan(0);
+    for (const candidate of row.candidates)
+      expect(candidate.work, `${at}: ${candidate.name}`).toBeTruthy();
+  } else if (row.kind === "clemency") {
+    expect(row.crimes.length, at).toBeGreaterThan(0);
+    expect(row.release > core.date, at).toBe(true);
+    expect(row.sentenceMonths, at).toBeGreaterThan(0);
+  }
+}
+
+/** A head whose job the player fills dies, so the job is open. */
+function openAJob(
+  { core, personId }: OfficePlay,
+  keyOf: "townPlaceId" | "stateKey",
+) {
+  const api = coreAPI(core);
+  const row = appointmentsIn(api, lawChain(api)[keyOf]!).find(
+    (each) =>
+      each.appointedBy === personId &&
+      core.people.get(each.holderId as never)?.alive,
+  );
+  const head = row && core.people.get(row.holderId as never);
+  if (!head) return;
+  Object.assign(head, { alive: false, diedOn: makeIsoDate(core.date) });
+  if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
+}
+
+/** Someone the state convicted of a bribe they offered, serving a term this governor may end. */
+function aPrisoner({ core, personId }: OfficePlay): string | undefined {
+  const api = coreAPI(core);
+  const officials = servingTerms(api).flatMap((term) =>
+    term.personId && term.personId !== personId ? [term.personId] : [],
+  );
+  const offerers = townResidentsByCash(core, api).filter(
+    (row) => row.alive && !officials.includes(row.id),
+  );
+  let crime: ReturnType<typeof considerBribe> = null;
+  for (const offerer of offerers.slice(0, 15))
+    for (const officialId of officials.slice(0, 40))
+      crime ??= considerBribe(api, {
+        offererId: offerer.id,
+        officialId,
+        stakeMinor: 50_000_000,
+        subjectId: `favor:${offerer.id}:${officialId}`,
+      });
+  if (!crime) return undefined;
+  const table = (name: string) =>
+    api.moduleState(JUSTICE_MODULE_ID).table(name);
+  table("cases").put({
+    id: "case:facts",
+    kind: "person",
+    status: "convicted",
+    defendantId: crime.offererId,
+    prosecutorOfficeId: `prosecutor:${lawChain(api).stateKey}`,
+    crimeIds: [crime.id],
+    plea: true,
+    testifiedAgainst: [crime.officialId],
+  });
+  table("sentences").put({
+    id: "sentence:facts",
+    personId: crime.offererId,
+    caseId: "case:facts",
+    custodyMonths: 40,
+    fineMinor: 500_000,
+    finePaidMinor: 200_000,
+    releaseDate: addDaysText(core.date, 900),
+  });
+  table("custody").put({
+    id: "custody:facts",
+    kind: "person",
+    personId: crime.offererId,
+    sentenceId: "sentence:facts",
+    status: "serving",
+    from: addDaysText(core.date, -300),
+    until: addDaysText(core.date, 900),
+  });
+  return crime.officialId;
+}
+
+/** Four residents bring the player a problem each: few towns have one of every kind in three weeks. */
+function visitors({ core, personId }: OfficePlay, jailed: string) {
+  const table = coreAPI(core).moduleState(CASES_MODULE_ID).table("cases");
+  const problems = [
+    ["looking-for-work", { cushionMonths: 3 }],
+    ["paid-under-minimum-wage", { hourlyMinor: 900, floorMinor: 1200 }],
+    ["rent-notice", { owedMinor: 80_000, cureBy: addDaysText(core.date, 20) }],
+    ["family-in-custody", { relativeId: jailed, custodyId: "custody:facts" }],
+  ] as const;
+  const residents = townResidentsByCash(core, coreAPI(core)).filter(
+    (row) => row.alive && row.id !== personId && row.id !== jailed,
+  );
+  problems.forEach(([problem, facts], at) =>
+    table.put({
+      id: `case:facts:${problem}`,
+      personId: residents[at]!.id,
+      officialId: personId,
+      problem,
+      severity: 1,
+      standing: 0,
+      facts,
+      opened: core.date,
+      respondBy: addDaysText(core.date, 10 + at),
+      status: "open",
+      handledBy: null,
+      outcome: null,
+    }),
+  );
+}
+
+const WANTED: readonly (readonly [
+  OfficeRole,
+  number,
+  readonly Kind[],
+  (play: OfficePlay) => void,
+])[] = [
+  [
+    "mayor",
+    21,
+    ["bill-to-sign", "job-to-fill", "office-hours"],
+    (play) => {
+      openAJob(play, "townPlaceId");
+      if (!aPrisoner(play)) return;
+      const { core } = play;
+      const jailed = coreAPI(core)
+        .moduleState(JUSTICE_MODULE_ID)
+        .table("custody")
+        .get("custody:facts") as unknown as { personId: string };
+      visitors(play, jailed.personId);
+      const hours = officeFacts(core).find(
+        (row) => row.kind === "office-hours",
+      )!;
+      expect(
+        hours.kind === "office-hours" && hours.people,
+        play.where,
+      ).toMatchObject([
+        { monthsOfSavings: 3 },
+        { hourlyMinor: 900, lawMinor: 1200 },
+        { owedMinor: 80_000, payBy: addDaysText(core.date, 20) },
+        {
+          relative: expect.objectContaining({ personId: jailed.personId }),
+          release: addDaysText(core.date, 900),
+        },
+      ]);
+    },
+  ],
+  [
+    "governor",
+    30,
+    ["bill-to-sign", "job-to-fill", "clemency"],
+    (play) => {
+      openAJob(play, "stateKey");
+      aPrisoner(play);
+    },
+  ],
+  ["legislator", 30, ["committee", "vote"], () => undefined],
+];
+
+/** A committee's day tells something only with a bill before it. */
+const tells = (row: Facts) => row.kind !== "committee" || row.bills.length > 0;
+
+describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => {
+  for (const [role, days, wanted, opens] of WANTED)
+    it(`one call gives them all to a ${role}, the same twice`, () => {
+      const seen = new Map<Kind, string>();
+      const places: string[] = [];
+      // Three places at least, and more until each kind has come up.
+      for (
+        let draw = 0;
+        draw < 8 && (draw < PLACES || !wanted.every((kind) => seen.has(kind)));
+        draw += 1
+      ) {
+        const play = playAs(role, `${seed}:${role}:${draw}`);
+        places.push(play.where);
+        opens(play);
+        mornings(play, days, (facts) => {
+          const people = fillInCount(play.core);
+          expect(officeFacts(play.core), play.where).toEqual(facts);
+          expect(fillInCount(play.core), `${play.where}: read twice`).toBe(
+            people,
+          );
+          for (const row of facts) {
+            agrees(play, row);
+            if (!seen.has(row.kind) && tells(row))
+              seen.set(
+                row.kind,
+                `${play.where}, ${play.core.date}: ${JSON.stringify(row).slice(0, 700)}`,
+              );
+          }
+        });
+      }
+      process.stdout.write(
+        `FACTS ${[...places, ...[...seen].map((row) => row.join(" "))].join("\nFACTS ")}\n`,
+      );
+      for (const kind of wanted)
+        expect([...seen.keys()], `${kind}: ${places.join("; ")}`).toContain(
+          kind,
+        );
+    }, 900_000);
+
+  it("a fact that is missing says which", () => {
+    const passed: string[] = [];
+    for (let draw = 0; draw < 8; draw += 1) {
+      const play = playAs("governor", `${seed}:missing:${draw}`);
+      const { core, where } = play;
+      const named = aPrisoner(play);
+      const plea = () =>
+        officeFacts(core).find((row) => row.kind === "clemency");
+      const before = named ? plea() : undefined;
+      // Where a board decides clemency, no petition comes to the governor.
+      if (before?.kind !== "clemency") {
+        passed.push(where);
+        continue;
+      }
+      expect(
+        before.namedInCourt.map((row) => row.personId),
+        where,
+      ).toEqual([named]);
+      expect([
+        before.servedDays,
+        before.fineMinor,
+        before.finePaidMinor,
+      ]).toEqual([300, 500_000, 200_000]);
+      const cases = coreAPI(core).moduleState(JUSTICE_MODULE_ID).table("cases");
+      cases.put({ ...cases.get("case:facts")!, crimeIds: ["crime:gone"] });
+      expect(plea, where).toThrow(
+        "Missing from the record: the crime crime:gone",
+      );
+      return;
+    }
+    throw new Error(`No governor had a petition: ${passed.join("; ")}`);
+  }, 900_000);
+
+  it("a chair hears one bill and holds the other", () => {
+    const passed: string[] = [];
+    for (let draw = 0; draw < 8; draw += 1) {
+      const play = playAs("legislator", `${seed}:chair:${draw}`);
+      const { core, where } = play;
+      let picked: { hear?: string; hold?: string; chamber: string } | undefined;
+      mornings(play, 60, (facts) => {
+        if (picked) return;
+        for (const row of facts)
+          if (row.kind === "committee") {
+            const mine = row.bills.filter((bill) => bill.hearing);
+            if (mine.length < 2) continue;
+            const [first, second] = mine as [
+              (typeof mine)[0],
+              (typeof mine)[0],
+            ];
+            // Each the other way from the chair's own lean, so the word is what decides.
+            decideHearing(core, first.billId, true);
+            decideHearing(core, second.billId, false);
+            picked = {
+              hear: first.billId,
+              hold: second.billId,
+              chamber: row.chamber,
+            };
+            return;
+          }
+      });
+      if (!picked) {
+        passed.push(where);
+        continue;
+      }
+      const met = committeeRecords(coreAPI(core));
+      const of = (id: string) => met.find((row) => row.billId === id);
+      expect(of(picked.hear!)?.heard, `${where}: ${picked.hear}`).toBe(true);
+      expect(of(picked.hold!)?.heard, `${where}: ${picked.hold}`).toBe(false);
+      return;
+    }
+    throw new Error(`No chair with two bills on a day: ${passed.join("; ")}`);
+  }, 900_000);
+});
