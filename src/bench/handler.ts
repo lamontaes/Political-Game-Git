@@ -132,9 +132,11 @@ const ROUTES: readonly Route[] = [
       const settings = url.searchParams.get("settings")
         ? (JSON.parse(url.searchParams.get("settings")!) as WorldSettings)
         : undefined;
-      // Story's speeches open a game in dev mode only, which the page says.
-      if (settings?.writtenSpeech && url.searchParams.get("dev") !== "1")
-        throw new Error("A written speech opens a game only in dev mode.");
+      // Story's speeches open a game in dev mode only. A saved life opens again as it began.
+      if (settings?.writtenSpeech && !devPermission && !replaying) {
+        send(403, { error: "Turn on dev mode in Options first." });
+        return;
+      }
       state.building = true;
       try {
         // The whole town, two-level (OPUS-CORE): full people for the
