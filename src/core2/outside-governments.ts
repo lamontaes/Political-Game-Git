@@ -6,17 +6,27 @@
  * SG-CORE-outside-governments covers it until every government that
  * acts here keeps a treasury.
  */
-import { corePlaceStateIdentities } from "./place-lookup";
+import { governmentUnitDisplayName } from "./gov-rules/government-unit-names";
+import { corePlaceByKey, corePlaceStateIdentities } from "./place-lookup";
+import { governmentUnit } from "./reference/government-units";
 import type { CoreAPI, Source } from "./types";
 
-/** A government's name from its key: a state's or territory's as people write it ("Ohio"); the nation's is its key ("US"). */
+/**
+ * A government's name from its key, as people write it: a state's or
+ * territory's ("Ohio"), a recorded unit's ("Washington County"), a county's or
+ * a town's. The nation's is its key ("US").
+ */
 function governmentName(governmentKey: string): string {
   if (governmentKey === "US") return governmentKey;
   const state = corePlaceStateIdentities().find(
     (row) => row.jurisdictionKey === governmentKey,
   );
-  if (!state) throw new Error(`No state or territory ${governmentKey}.`);
-  return state.name;
+  if (state) return state.name;
+  const unit = governmentUnit(governmentKey);
+  if (unit) return governmentUnitDisplayName(unit);
+  const place = corePlaceByKey(governmentKey.replace(/^place:/, ""));
+  if (!place) throw new Error(`No government ${governmentKey}.`);
+  return place.formalName ?? place.displayName.split(",")[0]!;
 }
 
 export function outsideGovernment(api: CoreAPI, governmentKey: string): string {

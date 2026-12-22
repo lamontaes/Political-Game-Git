@@ -58,7 +58,7 @@ export interface PersonWork {
  * words reader, Nov 14). A title that does not begin with "City", or one at an
  * employer whose name carries no kind, is as stored.
  */
-function jobTitleByKind(
+export function jobTitleByKind(
   title: string,
   employer: string | null | undefined,
 ): string {
