@@ -1443,23 +1443,10 @@ export function playerFilingBar(
       : "window-closed";
   if (!office || !LOCAL_LEVELS.has(office.level ?? "")) return null;
   // The body's other races on the same day: its seats up together.
-  const sameDay = (
-    table(api, "contests").query("byOffice", [
-      contest.officeId,
-    ]) as unknown as ContestRow[]
-  ).filter((other) => other.electionDate === contest.electionDate);
+  const sameDay = seatsUpTogether(api, contest);
   const playerId = (api.state as CoreState).playerId;
-  if (playerId) {
-    const others = new Set(
-      sameDay.filter((other) => other.id !== contest.id).map((o) => o.id),
-    );
-    const filedElsewhere = (
-      table(api, "filings").query("byPerson", [
-        playerId,
-      ]) as unknown as FilingRow[]
-    ).some((f) => f.status !== "withdrawn" && others.has(f.contestId));
-    if (filedElsewhere) return "filed-elsewhere";
-  }
+  if (playerId && filedForAnotherSeat(api, contest, playerId))
+    return "filed-elsewhere";
   // A district seat: only the home's own district.
   if (seat?.district)
     return seat.district === homeDistrict(api, contest.officeId, office)
@@ -1661,6 +1648,34 @@ export function holdsAnotherSeatOnBody(
       term.officeId === contest.officeId &&
       !race.has(term.seatId),
   );
+}
+
+/** The contests of a body's seats up on one day, this one among them. */
+function seatsUpTogether(api: CoreAPI, contest: ContestRow): ContestRow[] {
+  return (
+    table(api, "contests").query("byOffice", [
+      contest.officeId,
+    ]) as unknown as ContestRow[]
+  ).filter((other) => other.electionDate === contest.electionDate);
+}
+
+/**
+ * Whether a person already stands for another of the body's seats up that day.
+ * One person seeks one seat on a body, whoever they are: the player is not
+ * offered the second race (`playerFilingBar`), and nobody's papers for it are
+ * taken (`checkEligibility`).
+ */
+export function filedForAnotherSeat(
+  api: CoreAPI,
+  contest: ContestRow,
+  personId: string,
+): boolean {
+  const filings = filingsOfPerson(api, personId).filter(
+    (row) => row.status !== "withdrawn" && row.contestId !== contest.id,
+  );
+  if (!filings.length) return false;
+  const together = new Set(seatsUpTogether(api, contest).map((row) => row.id));
+  return filings.some((row) => together.has(row.contestId));
 }
 
 /**
@@ -1903,12 +1918,17 @@ export function checkEligibility(
   }
   // A person never holds two seats on one body: the clerk refuses a sitting
   // member's filing for a seat that isn't their own race.
-  if (holdsAnotherSeatOnBody(api, contest, personId))
+  // Nor do they stand for two: whoever has filed for one of its seats up that
+  // day is refused the next.
+  const holds = holdsAnotherSeatOnBody(api, contest, personId);
+  if (holds || filedForAnotherSeat(api, contest, personId))
     checks.push({
       rule: "one-seat-per-body",
       met: false,
       required: "one seat on a body",
-      actual: "holds another seat on this body",
+      actual: holds
+        ? "holds another seat on this body"
+        : "stands for another seat on this body",
       source: "A person never holds two seats on one body (owner, Nov 27)",
     });
   // One office on a ballot where the place's law says so (E6, Dec 3): a
