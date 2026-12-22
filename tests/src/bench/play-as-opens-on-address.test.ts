@@ -86,3 +86,24 @@ it("opens on the address for the person picked, once", async () => {
   await replayLife(save, { developer: false });
   expect(schedule(), `${where}: loaded another opening`).toEqual(lived);
 }, 900_000);
+
+it("never has the President hear their own speech", async () => {
+  const seed = process.env.GOLDEN_PATH_SEED ?? randomUUID();
+  const world = await ask("POST", "/api/newlife", { seed, pick: "1" });
+  const where = `${world.placeName}, seed ${seed}`;
+  const holders: { personId: string; title: string }[] = await ask(
+    "GET",
+    "/api/advanced/officeholders",
+  );
+  const president = holders.find((row) => row.title === "President")!.personId;
+  const opened = await ask("POST", "/api/play", { id: president, opens: "1" });
+  expect(opened.sceneMomentId, where).toBeNull();
+  const chapters: { key: string }[] = await ask("GET", "/api/journal", {
+    id: president,
+  });
+  console.log(`${where}: ${chapters.length} chapters in the Journal`);
+  expect(
+    chapters.filter((row) => row.key.startsWith("evening:")),
+    `${where}: the Journal says they watched it`,
+  ).toEqual([]);
+}, 900_000);

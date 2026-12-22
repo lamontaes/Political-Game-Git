@@ -2631,11 +2631,21 @@ body:not(.dev) .dev-only {
   max-width: 340px;
   padding: 12px 12px 12px 16px;
 }
-/* Who you are, on the first evening: the bottom corner the date and time leave free. */
-#you-note {
+/* The bottom corner the date and time leave free: the Journal's new line, and
+   under it who you are on the first evening. */
+#corner-notes {
+  position: absolute;
   right: var(--gutter);
   bottom: 26px;
   z-index: 4;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+#corner-notes > .toast {
+  position: static;
+}
+#you-note {
   gap: 4px;
   width: max-content;
   max-width: min(420px, calc(var(--vw) - 2 * var(--gutter)));
