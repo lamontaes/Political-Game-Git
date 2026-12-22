@@ -1,0 +1,371 @@
+{
+  "id": "election-night-you-first",
+  "title": "You go first",
+  "stage": "election-night",
+  "tone": "comic",
+  "pattern": "B31 The tie, by telephone",
+  "place": "Your kitchen",
+  "people": [
+    {
+      "id": "opp",
+      "role": "the one you ran against",
+      "example": "Lyle Fenster",
+      "age": 35,
+      "knows_you": "Ran against you; your kids have the same dentist",
+      "wants": "To lose politely and go to bed",
+      "knows": "One station says you won",
+      "has_wrong": "Thinks he lost"
+    },
+    {
+      "id": "partner",
+      "role": "your husband, wife or partner",
+      "example": "Sam Okafor",
+      "age": 44,
+      "knows_you": "Fourteen years",
+      "wants": "To put the phone in the freezer",
+      "knows": "The other station says he won",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "It's election night, and the count is so close that nobody's called it right",
+    "The race was small enough that you both did it without a staff"
+  ],
+  "fills": [
+    "The count comes from the real race; the two stations are reading two halves of it"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B31, The tie, and B30, Ahead at eleven.",
+    "Santa Barbara Corpus of Spoken American English, SBC028, a phone call between two people where each one waits for the other to hang up."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've been trying to call Lyle Fenster for ten minutes, to tell him he won. It keeps going to his message. Sam is eating cereal out of the box.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "partner",
+      "text": "Maybe he's calling somebody.",
+      "replies": [
+        {
+          "text": "Who's he calling at this hour?",
+          "next": "a3"
+        },
+        {
+          "text": "I just want to get it over with.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "The phone rings in your hand.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "opp",
+      "text": "Finally! I've been trying to call you. It keeps going to your message. Listen, congratulations.",
+      "replies": [
+        {
+          "text": "For what?",
+          "next": "b1"
+        },
+        {
+          "text": "No, congratulations to you.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "opp",
+      "text": "You won.",
+      "replies": [
+        {
+          "text": "You won.",
+          "next": "b2"
+        },
+        {
+          "text": "Who told you that?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "opp",
+      "text": "Channel 9 has you up by six.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "partner",
+      "text": "Channel 5 has him up by four.",
+      "replies": [
+        {
+          "text": "Channel 5 has you up by four.",
+          "next": "b4"
+        },
+        {
+          "text": "Lyle, are you conceding to me?",
+          "next": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "opp",
+      "text": "No, they don't. Do they? Honey, put on 5. Put on 5! Where's the thing?",
+      "next": "b4b"
+    },
+    {
+      "id": "b4b",
+      "who": "narrator",
+      "text": "You can hear somebody looking for the thing.",
+      "next": "c1"
+    },
+    {
+      "id": "b5",
+      "who": "opp",
+      "text": "Yes! That's why I called! I've got it written down. \"It was an honor to run against you.\" I had to look up if it's \"against\" or \"with.\"",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "opp",
+      "text": "Well, now I don't know what to do. Can I take it back?",
+      "replies": [
+        {
+          "text": "I didn't get mine out yet. You're the only one who's conceded.",
+          "next": "c2"
+        },
+        {
+          "text": "Take it back. I'll take mine back, too.",
+          "next": "c3"
+        },
+        {
+          "text": "What does it say on the county's page?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "opp",
+      "text": "That's not funny. Is that legal? Does that count?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "c4b"
+        },
+        {
+          "text": "I don't know. I've never won anything.",
+          "next": "c4b"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "opp",
+      "text": "Okay. On three. No, that's stupid.",
+      "next": "c4b"
+    },
+    {
+      "id": "c4",
+      "who": "opp",
+      "text": "It says \"Loading.\"",
+      "next": "d1"
+    },
+    {
+      "id": "c4b",
+      "who": "opp",
+      "text": "Look at the county's page. Mine says \"Loading.\" It's been doing that since nine.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "partner",
+      "text": "Ask him about the sign.",
+      "replies": [
+        {
+          "text": "Sam wants to know about our sign.",
+          "next": "d2"
+        },
+        {
+          "text": "Not now, Sam.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "opp",
+      "text": "That was my son. He's seven. He thought you were supposed to collect them. We've got about thirty.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "opp",
+      "text": "Is it about the sign? It's about the sign. That was my son, he's seven. He thought you were supposed to collect them.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "It's quiet on the line. He's still trying to get the page to come up. You can hear him breathing on it.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "opp",
+      "text": "Can I tell you something? I kind of hoped it was you. When I saw the six. I thought, oh, good, I can coach.",
+      "replies": [
+        {
+          "text": "I felt the same way when I saw the four.",
+          "next": "f1"
+        },
+        {
+          "text": "I didn't. I want it.",
+          "next": "f2"
+        },
+        {
+          "text": "Then why'd you run?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "opp",
+      "text": "Did you? Oh, that's terrible. What do we do if it's a tie?",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "opp",
+      "text": "Yeah. I know you do. I knew it at the forum. I had my little cards, and you had it by heart.",
+      "replies": [
+        {
+          "text": "You were good, though.",
+          "next": "g1"
+        },
+        {
+          "text": "So let me have it.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "opp",
+      "text": "I can't just let you have it. My wife made shirts.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "opp",
+      "text": "My brother-in-law said I couldn't. That's it. That's the whole reason. I've spent four thousand dollars.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Sam holds out the phone from the other counter. The county's page came up. Your two names are there, with the same number next to each of them.",
+      "replies": [
+        {
+          "text": "It's a tie, Lyle.",
+          "next": "g2"
+        },
+        {
+          "text": "Go look at the page.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "opp",
+      "text": "No, it's not.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "opp",
+      "text": "Oh, my God.",
+      "next": "g4"
+    },
+    {
+      "id": "g4",
+      "who": "partner",
+      "text": "What happens now?",
+      "replies": [
+        {
+          "text": "I think they flip a coin.",
+          "next": "g5"
+        },
+        {
+          "text": "I don't know. I guess we find out tomorrow.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "opp",
+      "text": "A coin?",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "opp",
+      "text": "What do you want to do?",
+      "replies": [
+        {
+          "text": "Let's not either one of us say anything until they count it again.",
+          "next": "e1"
+        },
+        {
+          "text": "You go down there with me in the morning. Both of us.",
+          "next": "e2"
+        },
+        {
+          "text": "Go to bed, Lyle.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "opp",
+      "text": "Deal. I'm going to tell my wife, though.",
+      "end": "By seven in the morning everybody knows. They count it again on Thursday, and it's one.",
+      "records": [
+        "Your race for office was a tie on the first count",
+        "You and Lyle Fenster are still talking to each other"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "opp",
+      "text": "I'll bring the signs back.",
+      "end": "You sit together on a bench in the hall for two days, while they count. He brings a deck of cards. When the clerk comes out, you're both scared to stand up.",
+      "records": [
+        "Your race for office was a tie on the first count",
+        "You and Lyle Fenster watched the recount together"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "opp",
+      "text": "You hang up first.",
+      "end": "Neither of you does. After a minute you can hear him eating cereal, too.",
+      "records": ["Your race for office was a tie on the first count"]
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "id": "first-days-you-said-yes",
+  "title": "You said yes in April",
+  "stage": "first-days",
+  "tone": "serious",
+  "pattern": "B44 Your first vote is the big one",
+  "place": "The hall outside the chamber, ten minutes before the vote",
+  "people": [
+    {
+      "id": "man",
+      "role": "a man you promised a vote to",
+      "example": "Andre Whitaker",
+      "age": 34,
+      "knows_you": "You came to his shop in April. He got you sixty votes.",
+      "wants": "To see your face while you say it",
+      "knows": "What you told him, and who else was standing there",
+      "has_wrong": "Thinks you've already made up your mind"
+    },
+    {
+      "id": "boy",
+      "role": "his son",
+      "example": "Miles Whitaker",
+      "age": 9,
+      "knows_you": "Not at all",
+      "wants": "To see where they vote",
+      "knows": "His dad got a tie for this",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're new on the council, and your first big vote is on the calendar",
+    "You promised somebody, by name, how you'd vote",
+    "You've heard something since that makes you want to vote the other way"
+  ],
+  "fills": [
+    "The promise and the vote come from the record; in the lines it's letting shops stay open on Grand Avenue while the road is torn up",
+    "What you heard since is in the record too: here, that the crew says somebody could be killed"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B44, and its branch where the people who helped elect you say you've set them back.",
+    "Santa Barbara Corpus of Spoken American English, SBC016. Shape taken: a man who's easy to talk to until the price comes up."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Andre Whitaker is on the bench outside the council chamber in a new tie. He got you sixty votes out of his barbershop. There's a boy next to him, swinging his feet.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "man",
+      "text": "There you are. Look at you with the badge. This is Miles. Miles, this is who I was telling you about.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "boy",
+      "text": "Do you get to hit the hammer?",
+      "replies": [
+        {
+          "text": "No. That's the lady in the middle.",
+          "next": "a4"
+        },
+        {
+          "text": "Not yet.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "man",
+      "text": "I took the day off. I told all of them down the block, \"I'm going to go down there and watch it.\" So we're good, right? We're staying open?",
+      "replies": [
+        {
+          "text": "We need to talk, Andre.",
+          "next": "b1"
+        },
+        {
+          "text": "I haven't made up my mind.",
+          "next": "b2"
+        },
+        {
+          "text": "We're good.",
+          "next": "b3",
+          "lie": "You're leaning toward voting to close the street."
+        },
+        {
+          "text": "Miles, there's a water fountain down there that squirts.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "Okay. That's how my doctor said it.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "man",
+      "text": "You haven't, what? You made up your mind in April. You were sitting in my chair. I had the cape on you.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "He lets out a breath and slaps your arm. \"I told her,\" he says. \"I told my wife, that one's all right.\" The boy's reading the names on the door out loud.",
+      "replies": [
+        {
+          "text": "Wait. No. I shouldn't have said that.",
+          "next": "b3b"
+        },
+        {
+          "text": "(Go in and take your seat.)",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "b3b",
+      "who": "man",
+      "text": "Shouldn't have said what?",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "man",
+      "text": "Go ahead. Stay where I can see you.",
+      "next": "b4b"
+    },
+    {
+      "id": "b4b",
+      "who": "man",
+      "text": "That bad?",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Inside, somebody is testing the microphones. You've got the letter from the road crew folded in your jacket. You got it on Monday.",
+      "replies": [
+        {
+          "text": "The crew wrote to us. They had a truck come through the cones and miss a man by a foot.",
+          "next": "d1"
+        },
+        {
+          "text": "They need the whole street. It's eleven weeks if it's closed, and seven months if it isn't.",
+          "next": "d2"
+        },
+        {
+          "text": "I made you a promise before I knew enough to make it.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "man",
+      "text": "Is he okay?",
+      "replies": [
+        {
+          "text": "He's okay. He's got two kids.",
+          "next": "d1b"
+        },
+        {
+          "text": "This time.",
+          "next": "d1b"
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "man",
+      "text": "I've got three. And two chairs I'm still paying on.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "man",
+      "text": "I don't have eleven weeks. I've got about four. I showed you the book. I never showed anybody the book.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "man",
+      "text": "Then why'd you make it?",
+      "replies": [
+        {
+          "text": "Because you had the cape on me.",
+          "next": "d3b"
+        },
+        {
+          "text": "Because I wanted you to like me.",
+          "next": "d3b"
+        },
+        {
+          "text": "Because I meant it.",
+          "next": "d3b"
+        }
+      ]
+    },
+    {
+      "id": "d3b",
+      "who": "man",
+      "text": "See, I believed that. I believed that all summer.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "man",
+      "text": "I stood in my own shop, and I told people to go vote for you. Old man Reggie, he hasn't voted since his wife passed. I drove him. I drove him over there in my truck.",
+      "replies": [
+        {
+          "text": "I know what I owe you.",
+          "next": "f2"
+        },
+        {
+          "text": "What would keep you open? If they close the street, what would it take?",
+          "next": "g1"
+        },
+        {
+          "text": "If a man gets killed out there, that's mine.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "man",
+      "text": "Then pay it.",
+      "replies": [
+        {
+          "text": "What would it take to keep you open, if it's closed?",
+          "next": "g1"
+        },
+        {
+          "text": "I can't. Not with this in my pocket.",
+          "next": "f3"
+        },
+        {
+          "text": "All right. I told you yes. It's yes.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "man",
+      "text": "And if I go under, whose is that?",
+      "replies": [
+        {
+          "text": "Mine, too.",
+          "next": "g1b"
+        },
+        {
+          "text": "I don't have an answer for that.",
+          "next": "g1b"
+        }
+      ]
+    },
+    {
+      "id": "g1b",
+      "who": "man",
+      "text": "At least you said it. What am I supposed to tell them down the block?",
+      "replies": [
+        {
+          "text": "What would it take to keep you open?",
+          "next": "g1"
+        },
+        {
+          "text": "Tell them I broke my word, and I told you first.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "man",
+      "text": "Rent. Rent on eight shops for eleven weeks. That, and let people park behind the bank. You think they'd do that? Nobody asked us that. They sent us a map.",
+      "replies": [
+        {
+          "text": "I'll put it on the floor right now. No rent money, no closing.",
+          "next": "e3"
+        },
+        {
+          "text": "I can try. I'm new. They might not even let me finish.",
+          "next": "e3b"
+        },
+        {
+          "text": "It's too late to add it today.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "man",
+      "text": "Then ask them to wait. Can't you ask them to wait?",
+      "replies": [
+        {
+          "text": "I can ask for two weeks.",
+          "next": "e3c"
+        },
+        {
+          "text": "The crew's out there tonight, Andre. No.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e3b",
+      "who": "narrator",
+      "text": "The clerk puts her head out the door and says your name.",
+      "replies": [
+        {
+          "text": "(Go in, and ask for the rent.)",
+          "next": "e3"
+        },
+        {
+          "text": "(Go in, and vote to close it.)",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "boy",
+      "text": "Did we win?",
+      "end": "You vote to keep it open. It's four to three. In October a car goes through the cones, and a man named Terrence loses the use of his hand. Andre sends the family money, and he asks you if you've been to see them.",
+      "records": [
+        "You kept your word to Andre Whitaker, and Grand Avenue stayed open",
+        "A man on the road crew was hurt after you voted to keep the street open"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He looks for Miles. He straightens the boy's collar, and it was straight already. \"Let's go see it anyhow,\" he says. \"You got dressed.\"",
+      "end": "They sit in the front row while you vote to close the street. Andre looks at you the whole time. The shop's closed by Thanksgiving.",
+      "records": [
+        "You broke your promise to Andre Whitaker, and told him to his face before you did it",
+        "His barbershop closed"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "Your hand's up before the clerk has finished reading. Nobody new ever does that. The president looks at the attorney, and the attorney shrugs.",
+      "end": "You get six weeks of rent, and not eleven, and the parking. Five of the eight shops make it. Andre's is one of them, and he charges you full price now.",
+      "records": [
+        "You voted to close Grand Avenue, and got the shops some of their rent",
+        "Andre Whitaker says you broke your word, and then tells people the rest of it"
+      ]
+    },
+    {
+      "id": "e3c",
+      "who": "narrator",
+      "text": "You ask for two weeks. You get one. A councilman you've never talked to says, into the microphone, that some people need more time to read.",
+      "end": "In the week, nobody's hurt. You spend it on the phone. You find the money for the rent, and you lose the vote anyway.",
+      "records": [
+        "You asked the council to wait a week on closing Grand Avenue",
+        "The street was closed without the rent money, and you voted no"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "When they get to your name, you say what you've got to say. You don't look at the front row until after. Miles is still smiling, because he doesn't know which one was which.",
+      "end": "Andre finds you by the elevator. He says, \"You looked right at my kid.\" He doesn't say anything else to you, that day or any other.",
+      "records": [
+        "You told Andre Whitaker you were with him, and ten minutes later you voted to close his street",
+        "The whole block knows"
+      ]
+    }
+  ]
+}

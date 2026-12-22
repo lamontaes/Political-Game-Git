@@ -1,0 +1,378 @@
+{
+  "id": "campaign-page-four",
+  "title": "Page four",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "B14 Your past comes out: a lie that comes back",
+  "place": "Your campaign office, before anybody else is in",
+  "people": [
+    {
+      "id": "rep",
+      "role": "a reporter from the local paper",
+      "example": "Simone Achebe",
+      "age": 28,
+      "knows_you": "Sat on the aisle at the debate",
+      "wants": "To get it right, and not to be yelled at",
+      "knows": "She has the minutes, and she's listened to the tape twice",
+      "has_wrong": "Nothing. She keeps acting like she might."
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "You said in public that you never did a thing, and it was a lie",
+    "The record shows that you did it"
+  ],
+  "fills": [
+    "The lie, where you told it and the page that shows it come from your record; in the lines it's the bus tax"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B14, where a letter in the person's own hand shows more than they said.",
+    "Santa Barbara Corpus of Spoken American English, SBC008, for how somebody goes back over what was said and when."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Simone Achebe, from the paper, is sitting on the step when you come to open up. She has a folder, and two coffees in a tray, and she's already sorry about something.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "rep",
+      "text": "I got you one. I don't know if that's a problem. I'm not supposed to give people things. You could give me a dollar.",
+      "replies": [
+        {
+          "text": "(Give her a dollar.)",
+          "next": "a3"
+        },
+        {
+          "text": "What's in the folder?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "rep",
+      "text": "Thanks. Okay. So this is about the thing at the debate.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "rep",
+      "text": "I went to the clerk's yesterday, for something else, it was about a fence. And I was sitting there, and I thought, well, I could just look. I wasn't out to get you. I want to say that first.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "She takes out two sheets stapled together and puts them on the step, and puts her coffee on the corner so they won't blow away.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "rep",
+      "text": "It's page four. It's got your name, and then it says, \"spoke in favor, asked the council to pass it, received applause.\" And at the debate, Whitlock asked you if you did, and you said no.",
+      "replies": [
+        {
+          "text": "I know what I said.",
+          "next": "b1"
+        },
+        {
+          "text": "That's not what I meant.",
+          "next": "b2"
+        },
+        {
+          "text": "There must be some mistake in the minutes.",
+          "next": "b3",
+          "lie": "There's no mistake. You said it."
+        },
+        {
+          "text": "Are you taping this?",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "rep",
+      "text": "Okay.",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "She has her pen out. She doesn't write. She waits so long that a man comes by with a dog, and says good morning, and goes on.",
+      "replies": [
+        {
+          "text": "I did it, and then I lied about it. She had me, and I panicked.",
+          "next": "c1",
+          "swaps": [
+            {
+              "when": "your opponent is a man",
+              "text": "I did it, and then I lied about it. He had me, and I panicked."
+            }
+          ]
+        },
+        {
+          "text": "I'm not going to talk about this.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "rep",
+      "text": "She said \"yes or no.\" I've got it here, I wrote it down. \"Yes or no. Did you ask them to pass this tax?\" So I don't know what else it could've meant. I tried. I sat in the car and tried to think of one.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "He said \"yes or no.\" I've got it here, I wrote it down. \"Yes or no. Did you ask them to pass this tax?\" So I don't know what else it could've meant. I tried. I sat in the car and tried to think of one."
+        }
+      ],
+      "replies": [
+        {
+          "text": "There isn't one. I lied.",
+          "next": "c1"
+        },
+        {
+          "text": "I was thinking about a different meeting.",
+          "next": "b2b",
+          "lie": "You knew which meeting she meant."
+        },
+        {
+          "text": "I'm not going to talk about this.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "who": "rep",
+      "text": "Which one?",
+      "replies": [
+        {
+          "text": "I'd have to look it up.",
+          "next": "d1"
+        },
+        {
+          "text": "I don't have one. Forget I said that.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "rep",
+      "text": "I thought about that, too. So I asked for the tape.",
+      "next": "b3b"
+    },
+    {
+      "id": "b3b",
+      "who": "narrator",
+      "text": "She has it on her phone. It's your voice, and it's younger, and you're saying \"please pass this.\" She stops it before the clapping.",
+      "replies": [
+        {
+          "text": "Okay. That's me.",
+          "next": "c1"
+        },
+        {
+          "text": "That could be anybody.",
+          "next": "d1",
+          "lie": "It's you."
+        },
+        {
+          "text": "Who else has this?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "rep",
+      "text": "No. I can. I'd tell you. Do you want me to?",
+      "replies": [
+        {
+          "text": "No. I'd rather just say it. I did ask for the tax, and I said I didn't.",
+          "next": "c1"
+        },
+        {
+          "text": "I want you to leave.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "She writes it down. It doesn't take long. It's about nine words.",
+      "next": "c1b"
+    },
+    {
+      "id": "c1b",
+      "who": "rep",
+      "text": "Can I ask you something that isn't for the story? Why didn't you just say yes? It isn't even that bad. Half the town wanted the bus.",
+      "replies": [
+        {
+          "text": "They clapped. I'd never had them clap like that.",
+          "next": "f1"
+        },
+        {
+          "text": "I don't know. It was out before I thought.",
+          "next": "f1"
+        },
+        {
+          "text": "Because I wanted to win.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "rep",
+      "text": "I'm going to have to ask if I can use that.",
+      "replies": [
+        {
+          "text": "Use it.",
+          "next": "e1"
+        },
+        {
+          "text": "I'd rather you didn't.",
+          "next": "e1b"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "rep",
+      "text": "Okay. I have to put that you wouldn't talk about it. That's how we do it. It always looks bad, I'm sorry. I don't know another way to write it.",
+      "replies": [
+        {
+          "text": "Then write it.",
+          "next": "e2"
+        },
+        {
+          "text": "Wait. Sit down.",
+          "next": "c2b"
+        }
+      ]
+    },
+    {
+      "id": "c2b",
+      "who": "narrator",
+      "text": "She sits back down. You take the lid off the coffee, and it's got cream in it, and you don't take cream.",
+      "replies": [
+        {
+          "text": "I did ask for it. I lied up there.",
+          "next": "f1b"
+        },
+        {
+          "text": "Can it wait until after the election?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "f1b",
+      "who": "narrator",
+      "text": "She writes it down, and asks you to say it once more, slower.",
+      "next": "e1"
+    },
+    {
+      "id": "c3",
+      "who": "rep",
+      "text": "Just me. And my editor. And the clerk, she got it out of the box for me. She said, \"Oh, I remember that one.\"",
+      "replies": [
+        {
+          "text": "Can it wait until after the election?",
+          "next": "c4"
+        },
+        {
+          "text": "Then you'd better write it down right. I lied.",
+          "next": "f1b"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "rep",
+      "text": "No. I'm not, I don't think I'm allowed to have even heard that.",
+      "replies": [
+        {
+          "text": "Then forget it. I lied at the debate. You can print that.",
+          "next": "f1b"
+        },
+        {
+          "text": "Do you know what this'll do to me?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "rep",
+      "text": "Okay. So I should put that you say it isn't so?",
+      "replies": [
+        {
+          "text": "Put that.",
+          "next": "e4"
+        },
+        {
+          "text": "No. Don't. I'm tired. It's me. I said it, and I lied about it.",
+          "next": "f1b"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "rep",
+      "text": "I'll call you and read you your part before it runs. I'll read it just how it's written.",
+      "end": "It runs on Thursday under a small headline. It says you lied and then said so. Two people who had your signs take them down, and one of them writes you a letter.",
+      "records": [
+        "You told the paper that you lied at the debate",
+        "Simone Achebe trusts what you tell her"
+      ]
+    },
+    {
+      "id": "e1b",
+      "who": "rep",
+      "text": "Okay. Then I won't.",
+      "end": "It runs on Thursday. It says you lied and then said so. She leaves out the other part.",
+      "records": [
+        "You told the paper that you lied at the debate",
+        "Simone Achebe knows why, and she didn't print it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "rep",
+      "text": "Do you want the coffee?",
+      "end": "It runs on Thursday, with page four next to it, big enough to read. It says you wouldn't discuss it. People ask you about it at every door for two weeks, and you say you'd rather talk about the clinic.",
+      "records": [
+        "The paper caught you in a lie, and you wouldn't talk about it",
+        "People bring it up at the door"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "rep",
+      "text": "I think about that all the time. I threw up in the car. I'm not kidding. But you said it, I didn't.",
+      "end": "It runs on Thursday. It says you asked her to hold it until after the election. That's the part everybody remembers.",
+      "records": [
+        "The paper caught you in a lie and printed that you'd asked them to sit on it",
+        "Simone Achebe won't meet with you alone anymore"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "She writes that down, too. She takes the coffee off the papers, and she leaves the papers.",
+      "end": "It runs on Thursday with the tape next to it, and anybody can play it. By noon somebody's put your voice to music.",
+      "records": [
+        "You lied to the paper about your lie, and they had the tape",
+        "People play it at you"
+      ]
+    }
+  ]
+}

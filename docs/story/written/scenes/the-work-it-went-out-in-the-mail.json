@@ -1,0 +1,410 @@
+{
+  "id": "the-work-it-went-out-in-the-mail",
+  "title": "It went out in the mail",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "A hearing, where you ask the questions",
+  "place": "A hearing room, with a pitcher of water on every table",
+  "people": [
+    {
+      "id": "wit",
+      "role": "the head of the water company",
+      "example": "Paul Everhart",
+      "age": 38,
+      "knows_you": "Not at all. He's read up on you.",
+      "wants": "To get out of the room without saying the date",
+      "knows": "They knew in August. The letters went out in November.",
+      "has_wrong": "Thinks nobody on the committee has the lab sheet"
+    },
+    {
+      "id": "chair",
+      "role": "the committee chairwoman",
+      "example": "Senator Gwen Tillery",
+      "age": 54,
+      "knows_you": "You're the newest one",
+      "wants": "No yelling",
+      "knows": "The company gives to everybody up here",
+      "has_wrong": ""
+    },
+    {
+      "id": "mom",
+      "role": "a woman in the front row",
+      "example": "Kelsey Aldrich",
+      "age": 27,
+      "knows_you": "You called her back",
+      "wants": "Somebody to ask him when",
+      "knows": "What she put in the bottles from August to November",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in a legislature and sit on the committee",
+    "A water company or a water department knew the water was bad before it told anybody",
+    "A person who drank it is on record"
+  ],
+  "fills": [
+    "What was in the water, and the dates, are on record",
+    "Whether the company gave you money comes from your records; box k1 needs that"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B7-07, The witness in the hall.",
+    "Atlanta Press Club debate, 2021 (PBS captions), for how long people talk when they're asked something they don't want to answer, and what the person with the clock says."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're last, because you're new. The head of the water company, Paul Everhart, has been answering questions for two hours, and he's been good at it. In the front row there's a young woman named Kelsey with a baby bottle standing up in her purse.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "chair",
+      "text": "You have five minutes. We'd all like to get to lunch.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "wit",
+      "text": "Good to finally meet you. I've heard good things.",
+      "replies": [
+        {
+          "text": "Mr. Everhart, did you know the water was bad?",
+          "next": "b1"
+        },
+        {
+          "text": "When did you know?",
+          "next": "b2"
+        },
+        {
+          "text": "I'm going to start by saying why I'm asking.",
+          "next": "b3"
+        },
+        {
+          "text": "Would you like some water?",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "wit",
+      "text": "\"Bad\" is a hard word. I'd say that we take every single reading seriously. I've got two kids. They drink it. I want to be really clear that at every step we followed the notification protocol, and we're proud of the folks who did that work, a lot of them are my neighbors.",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "That took fifty seconds. You're not sure what he said.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "wit",
+      "text": "So that's a great question, and there's a couple of ways to think about \"know.\" There's a preliminary reading, and there's a confirmed reading, and then there's what we call an actionable result.",
+      "replies": [
+        {
+          "text": "I'll take the first one.",
+          "next": "c1"
+        },
+        {
+          "text": "Which one did you have in August?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "You've got two pages in front of you, and you turn them over.",
+      "replies": [
+        {
+          "text": "There's a woman in the front row who called every office in this building. I'm the one who called her back, and I'm ashamed that it took me nine days. She didn't yell. She just wanted to know how long. She said, \"How long was I giving it to her?\" And I said I'd find out. So I'm going to use my five minutes on that, and I'm not going to ask you anything else.",
+          "next": "b3b"
+        },
+        {
+          "text": "I've lived here all my life, and I never once thought about the water. You turn it on. I think that's the whole deal, isn't it? You send the bill, and we don't have to think about it. And then in November there was a letter, and it was under the pizza coupons, and it was in the same envelope as the bill.",
+          "next": "b3b"
+        }
+      ]
+    },
+    {
+      "id": "b3b",
+      "who": "narrator",
+      "text": "Nobody's talking about lunch. Everhart has moved his chair in.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "wit",
+      "text": "Ha. Thank you. I'm all right.",
+      "next": "b4b"
+    },
+    {
+      "id": "b4b",
+      "who": "narrator",
+      "text": "There's a pitcher right in front of him. You'd both been looking at it. It gets a laugh, and then it doesn't sound so funny.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "chair",
+      "text": "Three minutes and a half.",
+      "replies": [
+        {
+          "text": "When did somebody at your company first see that number on a piece of paper? The month's fine.",
+          "next": "d1"
+        },
+        {
+          "text": "I've got a lab sheet here. It's dated the ninth of August. Is that your signature?",
+          "next": "c2b"
+        },
+        {
+          "text": "Ms. Aldrich, would you stand up?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "wit",
+      "text": "I'd have to go back and look.",
+      "replies": [
+        {
+          "text": "I've got it here. It's dated the ninth. Is that your signature?",
+          "next": "c2b"
+        },
+        {
+          "text": "You've got four people behind you with folders. Go ahead. I'll wait.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "c2b",
+      "who": "narrator",
+      "text": "A clerk walks it over to him. It takes her a long time in those shoes. He reads it, and he reads it again, and one of the lawyers leans up and says something in his ear.",
+      "next": "c2c"
+    },
+    {
+      "id": "c2c",
+      "who": "wit",
+      "text": "That appears to be my signature.",
+      "replies": [
+        {
+          "text": "August.",
+          "next": "f1"
+        },
+        {
+          "text": "And when did the letters go out?",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "wit",
+      "text": "I wouldn't want to guess and be wrong. I'd be happy to get that to the committee in writing.",
+      "replies": [
+        {
+          "text": "I'd rather have it now. You've got four people behind you with folders. I'll wait.",
+          "next": "d3"
+        },
+        {
+          "text": "I've got it here. It's the ninth of August. Is that your signature?",
+          "next": "c2b"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "mom",
+      "text": "Me?",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "chair",
+      "text": "This isn't, we don't do that here. She isn't on the list.",
+      "next": "d2c"
+    },
+    {
+      "id": "d2c",
+      "who": "narrator",
+      "text": "She's already up. She has the bottle in her hand, and it's empty, and she doesn't know what to do with it. She sits back down.",
+      "next": "d2d"
+    },
+    {
+      "id": "d2d",
+      "who": "wit",
+      "text": "I'm very sorry for what your family's gone through.",
+      "replies": [
+        {
+          "text": "She didn't ask you to be sorry. She asked you when.",
+          "next": "d3"
+        },
+        {
+          "text": "Then tell her the month.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "You wait. You don't fill it in for him, and it's awful. Somebody coughs. The chairwoman's looking at the clock, and she doesn't say anything, either. One of the lawyers has opened a folder and shut it.",
+      "next": "d3b"
+    },
+    {
+      "id": "d3b",
+      "who": "wit",
+      "text": "August.",
+      "replies": [
+        {
+          "text": "And when did the letters go out?",
+          "next": "f2"
+        },
+        {
+          "text": "Say it to her.",
+          "next": "f1b"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "wit",
+      "text": "August, yes. The preliminary.",
+      "next": "g0"
+    },
+    {
+      "id": "f1b",
+      "who": "wit",
+      "text": "August, ma'am. We had it in August.",
+      "next": "g0"
+    },
+    {
+      "id": "f2",
+      "who": "wit",
+      "text": "The first mailing was in November. I'd want to point out that we were under no legal obligation to",
+      "next": "g0"
+    },
+    {
+      "id": "g0",
+      "who": "narrator",
+      "text": "In the front row, Kelsey is counting on her fingers. August, September, October. She gets to four and holds it there.",
+      "next": "g0b"
+    },
+    {
+      "id": "g0b",
+      "who": "chair",
+      "text": "One minute.",
+      "replies": [
+        {
+          "text": "No more questions. I'd like it to be quiet for the rest of my time.",
+          "next": "h1"
+        },
+        {
+          "text": "I'm going to write a bill, and it's going to be one line long. When you know, we know. The same day. I'd like to hear anybody in this room tell me what's wrong with that.",
+          "next": "h2"
+        },
+        {
+          "text": "You ought to be in jail. You sat there and mailed her a bill. You poisoned a baby, and you mailed her mother a bill for it.",
+          "next": "h3"
+        },
+        {
+          "text": "Your company gave me five hundred dollars last fall. I'm giving it back, and I'd like everybody else up here to say what they got.",
+          "next": "k1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "It's forty-some seconds. You didn't know how long that was. Everhart looks at the pitcher, and then he pours a glass and drinks it, all of it, and it doesn't help him.",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "chair",
+      "text": "We'll stop there.",
+      "next": "e1"
+    },
+    {
+      "id": "h2",
+      "who": "wit",
+      "text": "There'd be concerns about a panic.",
+      "next": "h2b"
+    },
+    {
+      "id": "h2b",
+      "who": "mom",
+      "text": "I'd have liked to panic.",
+      "next": "e2"
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "There's clapping in the back, and somebody whistles. The chairwoman hits the gavel. Everhart's shoulders come down about an inch. You can see it. He's got something to be mad about now.",
+      "next": "h3b"
+    },
+    {
+      "id": "h3b",
+      "who": "wit",
+      "text": "I'm not going to sit here for that.",
+      "next": "e3"
+    },
+    {
+      "id": "k1",
+      "who": "narrator",
+      "text": "Nobody up there moves. A senator two seats down has found something in his desk. The chairwoman puts her hand over her microphone.",
+      "next": "k1b"
+    },
+    {
+      "id": "k1b",
+      "who": "chair",
+      "text": "You don't know what you just did.",
+      "next": "e4"
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "People get up quietly. Kelsey waits for you by the door. \"Four months,\" she says. \"Okay. Thanks. I just wanted to know what to tell her doctor.\"",
+      "end": "The glass of water is the picture in every paper in the state.",
+      "records": [
+        "You got the water company to say that it knew in August",
+        "Kelsey Aldrich has her answer"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "chair",
+      "text": "That's time. Send me that bill.",
+      "end": "It's one line long when you send it. It comes back at eleven pages. The one line's still in there, on page six.",
+      "records": [
+        "You wrote a bill that makes a water company tell people the same day",
+        "Kelsey Aldrich is coming to speak for it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "chair",
+      "text": "We're adjourned.",
+      "end": "That's what they show on the news, you yelling and him leaving. They don't get to August until the end, and in some places they cut it.",
+      "records": [
+        "You yelled at the head of the water company, and it's the only part people saw",
+        "He won't come back without being ordered to"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "She takes her hand off. \"We're adjourned,\" she says. The room empties from the front. Three reporters come up to the table, and none of them want to talk to you. They want the list.",
+      "end": "Eleven of the thirteen had taken money, and one of them was the chairwoman. She moves you to the committee on state fairs.",
+      "records": [
+        "You gave back the water company's money in public, and made everybody else own up to theirs",
+        "The chairwoman took you off the committee"
+      ]
+    }
+  ]
+}

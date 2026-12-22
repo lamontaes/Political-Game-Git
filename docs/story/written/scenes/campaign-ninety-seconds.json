@@ -1,0 +1,566 @@
+{
+  "id": "campaign-ninety-seconds",
+  "title": "Ninety seconds",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "B21 Under the lights",
+  "place": "A stage in a school auditorium",
+  "people": [
+    {
+      "id": "mod",
+      "role": "the moderator, from the radio station",
+      "example": "Lena Ortiz",
+      "age": 37,
+      "knows_you": "Interviewed you once",
+      "wants": "To stay on time",
+      "knows": "The rules, and that there's a clock you can see",
+      "has_wrong": ""
+    },
+    {
+      "id": "opp",
+      "role": "your opponent",
+      "example": "Dana Whitlock",
+      "age": 41,
+      "knows_you": "Two other forums, and a handshake",
+      "wants": "You on record about the bus tax",
+      "knows": "You spoke for it at a public meeting",
+      "has_wrong": "Thinks you'll run from it"
+    }
+  ],
+  "needs": [
+    "You're running for something, and a debate is set",
+    "You spoke for a tax in public, on the record, before you ran",
+    "Your opponent is against that tax"
+  ],
+  "fills": [
+    "The tax, what it was for and what you said come from the record; in the lines it's a sales tax for the buses",
+    "Whether it passed comes from the record",
+    "Who the opponent is, and how good, comes from their own record"
+  ],
+  "sources": [
+    "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript). Shape taken: an opponent who says your position depends on who's in the room, and a moderator who cuts in with a follow-up.",
+    "Atlanta Press Club debate for city council president, 2021 (PBS captions). Shape taken: a loaded question with the record in it, ending on 'why should we.'"
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There are two stands and a little clock on the floor that only you two can see. Your opponent, Dana Whitlock, has no notes. She's already found somebody in the front row and waved.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "There are two stands and a little clock on the floor that only you two can see. Your opponent, Dan Whitlock, has no notes. He's already found somebody in the front row and waved."
+        }
+      ],
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "mod",
+      "text": "We're going to start with buses, because it's most of what you sent in. Dana, you have ninety seconds.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "opp",
+      "text": "Thanks, Lena. I drove here tonight behind the Number 6. It had two people on it. I counted, we were at the light a long time. And I thought, everybody in this room is paying for those two people, every time you buy a pair of kids' shoes. That's what the bus tax is. It's on the shoes.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "opp",
+      "text": "Now, I'm against it. I've always been against it, and you can look it up. What I'd like to know is where my opponent is, because I've been to three of these, and it depends on who's in the room.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "Some people clap. The clock goes back to ninety. She turns and looks at you, and she looks interested.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "Some people clap. The clock goes back to ninety. He turns and looks at you, and he looks interested."
+        }
+      ],
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "mod",
+      "text": "Ninety seconds.",
+      "replies": [
+        {
+          "text": "I'm for it. I was for it before I was running, and I stood up in a meeting and said so.",
+          "next": "b1"
+        },
+        {
+          "text": "I've never been for a tax on kids' shoes.",
+          "next": "b2",
+          "lie": "You spoke for the bus tax at a public meeting, and it's in the minutes."
+        },
+        {
+          "text": "I want to talk about who's on that bus.",
+          "next": "b3"
+        },
+        {
+          "text": "I had some questions about it at the time.",
+          "next": "b4",
+          "lie": "You didn't have questions. You spoke for it."
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "You hear a chair creak. Nobody claps. The clock says eighty.",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "Now you have to tell them why.",
+      "replies": [
+        {
+          "text": "I rode the Number 6 last week. One of those two people cleans the rooms at the hospital.",
+          "next": "k1"
+        },
+        {
+          "text": "It's a penny on five dollars. I'll pay the penny.",
+          "next": "k1"
+        },
+        {
+          "text": "Because I wanted it, and I thought you ought to know it was me that asked.",
+          "next": "k1"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "who": "narrator",
+      "text": "Dana has a card in her hand that she hasn't looked at all night. She looks at it now, and puts it back.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "Dan has a card in his hand that he hasn't looked at all night. He looks at it now, and puts it back."
+        }
+      ],
+      "next": "k2"
+    },
+    {
+      "id": "k2",
+      "who": "mod",
+      "text": "Dana, you get thirty seconds.",
+      "next": "k3"
+    },
+    {
+      "id": "k3",
+      "who": "opp",
+      "text": "I had a whole thing for you if you'd said no. So I'll just ask you what I'd ask anybody. You got your tax. Is the Number 6 coming any more often than it did?",
+      "swaps": [
+        {
+          "when": "the tax didn't pass",
+          "text": "I had a whole thing for you if you'd said no. So I'll just ask you what I'd ask anybody. They turned your tax down. Would you go right back up there and ask for it again?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "No. And that's what I'd fix first.",
+          "next": "k4",
+          "swaps": [
+            {
+              "when": "the tax didn't pass",
+              "text": "Yes. I'd ask for it again."
+            }
+          ]
+        },
+        {
+          "text": "I don't know. I'd have to find out.",
+          "next": "k5",
+          "swaps": [
+            {
+              "when": "the tax didn't pass",
+              "text": "I don't know. I'd want to see who's riding first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k4",
+      "who": "opp",
+      "text": "Then we agree on that much.",
+      "next": "h0",
+      "swaps": [
+        {
+          "when": "the tax didn't pass",
+          "text": "Then people know what they're getting. That's all I wanted."
+        }
+      ]
+    },
+    {
+      "id": "k5",
+      "who": "opp",
+      "text": "Okay. I'd have found out.",
+      "next": "h0"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "They like that. It's the first real clapping you've gotten all night. She writes one word on her hand.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "They like that. It's the first real clapping you've gotten all night. He writes one word on his hand."
+        }
+      ],
+      "next": "b2b"
+    },
+    {
+      "id": "b2b",
+      "who": "narrator",
+      "text": "You still have seventy-five seconds.",
+      "next": "c2"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "It gets a little quieter. The clock says eighty-two.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "You can see people waiting for the rest of the sentence. The clock says eighty.",
+      "next": "c2"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Now you have to tell them why.",
+      "replies": [
+        {
+          "text": "I rode the Number 6 last week. One of those two people cleans the rooms at the hospital.",
+          "next": "d1"
+        },
+        {
+          "text": "My mother quit driving two years ago. That bus is how she gets to be a person.",
+          "next": "d2",
+          "swaps": [
+            {
+              "when": "your mother has died",
+              "text": "My mother quit driving the last two years of her life. That bus was how she got to be a person."
+            }
+          ]
+        },
+        {
+          "text": "It's a penny on five dollars. I'll pay the penny.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "Now you have to say something else.",
+      "replies": [
+        {
+          "text": "What I'm for is a bus that shows up.",
+          "next": "d3b"
+        },
+        {
+          "text": "We ought to fix the bus before we talk about paying for it.",
+          "next": "d3b"
+        },
+        {
+          "text": "Dana's been to three of these, and hasn't said how anybody gets to work.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "Somebody way in back says \"That's me,\" or it might be \"That's Bea.\" People turn around to look.",
+      "next": "f0"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "Your voice does something in the middle of it. You keep going. An old man in the third row is nodding and doesn't seem to know he's doing it.",
+      "next": "f0"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "A man yells, \"It adds up!\" Somebody else tells him to hush.",
+      "next": "f0"
+    },
+    {
+      "id": "d3b",
+      "who": "narrator",
+      "text": "A few people nod. It's the kind of nod they'd give to anybody.",
+      "next": "f0"
+    },
+    {
+      "id": "d4",
+      "who": "narrator",
+      "text": "That gets an \"ooh\" from the high school kids along the wall.",
+      "next": "d4b"
+    },
+    {
+      "id": "d4b",
+      "who": "opp",
+      "text": "I'll say it right now. They drive, or they get a ride from somebody who loves them.",
+      "next": "d4c"
+    },
+    {
+      "id": "d4c",
+      "who": "narrator",
+      "text": "It goes over badly. A man in a bus driver's jacket has folded his arms.",
+      "next": "f0",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "It goes over badly. A man in a bus driver's jacket has folded his arms. Dan sees him, too."
+        }
+      ]
+    },
+    {
+      "id": "f0",
+      "who": "mod",
+      "text": "Dana, you get thirty seconds.",
+      "swaps": [
+        {
+          "when": "chose:d4b",
+          "text": "Dana, that was out of turn, but you still get your thirty seconds."
+        }
+      ],
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "opp",
+      "text": "I'd just ask one thing. Yes or no. On the night of that meeting, did you stand up and ask the council to pass this tax?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "g1"
+        },
+        {
+          "text": "No.",
+          "next": "g2",
+          "lie": "You did, and it's in the minutes."
+        },
+        {
+          "text": "I said a lot of things that night.",
+          "next": "g3"
+        },
+        {
+          "text": "You know I did. You've got it written on your hand.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "opp",
+      "text": "Well. All right, then.",
+      "swaps": [
+        {
+          "when": "chose:b2",
+          "text": "Then you just told these people something that wasn't so. Four minutes ago. I was standing right here."
+        },
+        {
+          "when": "chose:b4",
+          "text": "So those weren't questions."
+        }
+      ],
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "narrator",
+      "text": "She had more ready. You can see her put it away.",
+      "next": "h0",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "He had more ready. You can see him put it away."
+        },
+        {
+          "when": "chose:b2",
+          "text": "It's quiet. Lena looks down at her cards longer than she needs to."
+        },
+        {
+          "when": "chose:b4",
+          "text": "It's quiet. Lena looks down at her cards longer than she needs to."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "opp",
+      "text": "Okay. That's what I wanted to know. Thank you.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "narrator",
+      "text": "That's all of it. She doesn't argue, she doesn't roll her eyes. A woman with a notebook on the aisle writes something down and underlines it.",
+      "next": "h0",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "That's all of it. He doesn't argue, he doesn't roll his eyes. A woman with a notebook on the aisle writes something down and underlines it."
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "opp",
+      "text": "I'll bet you did. I've got the one.",
+      "next": "h0"
+    },
+    {
+      "id": "g4",
+      "who": "narrator",
+      "text": "People laugh, and then they look at her hand. She holds it up. It says \"minutes.\"",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "People laugh, and then they look at his hand. He holds it up. It says \"minutes.\""
+        }
+      ],
+      "next": "g4b"
+    },
+    {
+      "id": "g4b",
+      "who": "opp",
+      "text": "I didn't want to forget. Page four.",
+      "next": "h0"
+    },
+    {
+      "id": "h0",
+      "who": "mod",
+      "text": "Closing statements. We flipped a coin, so you're last. Dana?",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "opp",
+      "text": "I'm not going to tell you a story. I think you work hard, and I think it's your money. If you want somebody who'll say no and then say it again the next day, that's me. I'm not all that much fun. My kids are here, they'll tell you.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "It's good. It's short, and people laugh at the right place. The clock goes to sixty, and it's yours.",
+      "replies": [
+        {
+          "text": "I'm not going to say no to everything. I'll tell you what I'd say yes to.",
+          "next": "i1"
+        },
+        {
+          "text": "You heard two different things tonight, and I'd like you to go home and argue about it.",
+          "next": "i2"
+        },
+        {
+          "text": "I got something wrong up here, and I want to fix it before you go.",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "You tell them three things. You can only think of two while you're saying it, and then the third one comes.",
+      "replies": [
+        {
+          "text": "The bus. The clinic. And I'd answer my own phone.",
+          "next": "e1"
+        },
+        {
+          "text": "The bus. The clinic. And sidewalks, God help me.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "narrator",
+      "text": "A couple in the fourth row look at each other, and they've obviously started already.",
+      "replies": [
+        {
+          "text": "She's right that it costs you something. I'm right that somebody's standing out there.",
+          "next": "e1",
+          "swaps": [
+            {
+              "when": "your opponent is a man",
+              "text": "He's right that it costs you something. I'm right that somebody's standing out there."
+            }
+          ]
+        },
+        {
+          "text": "And then come vote, even if you lose the argument.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "who": "narrator",
+      "text": "Lena looks up from her cards.",
+      "replies": [
+        {
+          "text": "I did ask for that tax. I should have said it straight out. I still think it's right.",
+          "next": "e2",
+          "swaps": [
+            {
+              "when": "chose:b1",
+              "text": "You asked me why I'm for that tax, and I gave you one reason. I was nervous. I had four."
+            }
+          ]
+        },
+        {
+          "text": "I was hard on Dana, and I'd take that back.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "It's over. Everybody's folding chairs. Dana shakes your hand and says, \"That was a real one,\" and goes off to find her kids.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "It's over. Everybody's folding chairs. Dan shakes your hand and says, \"That was a real one,\" and goes off to find his kids."
+        }
+      ],
+      "end": "The paper gives it to Whitlock by a little. The radio station gives it to you by a little. Everybody you know says you won.",
+      "records": [
+        "You debated Dana Whitlock, and what you said about the bus tax is on tape"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "Nobody claps for a second. Then a few people do, and not all of them are yours.",
+      "end": "It's the line the paper runs, over a picture of you looking at the floor. Some people like you better for it. Dana has it on a flyer by the weekend.",
+      "records": [
+        "You said in front of everybody that you'd asked for the bus tax",
+        "Dana Whitlock is using it against you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "opp",
+      "text": "You weren't that hard on me.",
+      "end": "People laugh, and that's how it ends. The woman with the notebook stays in her seat after the lights come up, going back over a page.",
+      "records": [
+        "You debated Dana Whitlock, and what you said about the bus tax is on tape"
+      ]
+    }
+  ]
+}

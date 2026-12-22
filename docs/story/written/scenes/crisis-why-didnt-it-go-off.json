@@ -1,0 +1,425 @@
+{
+  "id": "crisis-why-didnt-it-go-off",
+  "title": "Why didn't it go off?",
+  "stage": "crisis",
+  "tone": "serious",
+  "pattern": "Something terrible in town, a week after",
+  "place": "The same gym, a week later",
+  "people": [
+    {
+      "id": "woman",
+      "role": "a woman whose father died in the storm",
+      "example": "Carla Lindahl",
+      "age": 45,
+      "knows_you": "You came to the funeral",
+      "wants": "To know why the siren didn't go off",
+      "knows": "She was on the phone with him",
+      "has_wrong": "Thinks you know and aren't saying"
+    },
+    {
+      "id": "tech",
+      "role": "the young man from the city who tests the sirens",
+      "example": "Jesse Kline",
+      "age": 25,
+      "knows_you": "Works for the city; you've never met",
+      "wants": "Nobody to look at him",
+      "knows": "He wrote it up in the spring. The part cost sixty dollars.",
+      "has_wrong": "Thinks it's his fault"
+    },
+    {
+      "id": "loud",
+      "role": "a man who talks at every meeting",
+      "example": "Bud Fairley",
+      "age": 61,
+      "knows_you": "He's been against you since you filed",
+      "wants": "Your head",
+      "knows": "Less than he's saying",
+      "has_wrong": "Thinks you sold the siren"
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "A storm killed people in town, and a siren didn't go off",
+    "The city was told that the siren was broken"
+  ],
+  "fills": [
+    "What failed, who wrote it up, and where it stopped come from the record",
+    "If you were told yourself, box d3's first reply is the true one"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, the crisis patterns.",
+    "Santa Barbara Corpus of Spoken American English, SBC026, a public meeting where people tell what happened to them in place of asking a question.",
+    "Mayor Doug Olerud of Haines, Alaska (khns.org, December 2021), a mayor who says out loud what he can't find words for."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "They've put the chairs back in the gym, and somebody's hung up the banner again. You're at a table with a microphone, by yourself. The first one up is Carla Lindahl. You were at her father's funeral on Wednesday.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "woman",
+      "text": "I was on the phone with him. I said, \"Dad, is the siren going?\" And he said, \"No, it's just wind.\" I could hear it. I could hear it over the phone, and I told him, \"Dad, go down to the hall,\" and he said, \"They'd ring it if it was anything.\"",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "woman",
+      "text": "That's all. I want to know why it didn't ring.",
+      "replies": [
+        {
+          "text": "I don't know yet.",
+          "next": "b1",
+          "lie": "You've had the write-up on your desk since Monday."
+        },
+        {
+          "text": "It was broken.",
+          "next": "b2"
+        },
+        {
+          "text": "Carla, I'm so sorry.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "loud",
+      "text": "Sure you don't!",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "There's a young man in a city jacket against the wall, by the mats. When you say it, he puts his hand over his eyes.",
+      "next": "c0"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You can feel it hit the room. Nobody had said it. It was only going around.",
+      "next": "c0"
+    },
+    {
+      "id": "b3",
+      "who": "woman",
+      "text": "I know you are. You told me on Wednesday. Why didn't it ring?",
+      "next": "c0"
+    },
+    {
+      "id": "c0",
+      "who": "loud",
+      "text": "I'll tell you why! They sold it! They sold the good one, and put up a cheap one, and somebody's got a boat out of it!",
+      "replies": [
+        {
+          "text": "Sit down, Bud. You'll get your turn.",
+          "next": "c1"
+        },
+        {
+          "text": "That's not true.",
+          "next": "c2"
+        },
+        {
+          "text": "(Let him talk.)",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "loud",
+      "text": "I've been sitting down for three years!",
+      "next": "d0"
+    },
+    {
+      "id": "c2",
+      "who": "loud",
+      "text": "Then what is? You don't say, \"That's not true,\" and stop. What is?",
+      "next": "d0"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "He goes on about the boat. After a while people start turning around to look at him, and it isn't to agree. Carla's still at the microphone. She's just standing there with her hand on it.",
+      "next": "d0"
+    },
+    {
+      "id": "d0",
+      "who": "narrator",
+      "text": "The young man by the mats has started to come forward. He's got a piece of paper. He isn't very steady.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "tech",
+      "text": "It was me. I test them. I'm Jesse, I test the sirens.",
+      "replies": [
+        {
+          "text": "Jesse, you don't have to do this.",
+          "next": "d2"
+        },
+        {
+          "text": "Come up here and sit down.",
+          "next": "d2"
+        },
+        {
+          "text": "(Let him go on.)",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "tech",
+      "text": "There's a relay. On the Fuller Street one. It was sticking, and I wrote it up in March. It's sixty dollars. I should've just bought it. I had sixty dollars. I had it in my wallet, I keep thinking about that.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "Nobody makes a sound. Bud Fairley is still on his feet, with his mouth open, and nothing's coming out. They're all looking at that boy.",
+      "replies": [
+        {
+          "text": "He did his job. He wrote it up, and it came to city hall, and it sat on a desk. It was my desk.",
+          "next": "f1",
+          "swaps": [
+            {
+              "when": "you were never told",
+              "text": "He did his job. He wrote it up, and it came to city hall, and it sat on a desk. It wasn't my desk, but it's my building."
+            }
+          ]
+        },
+        {
+          "text": "We're going to look into how this happened.",
+          "next": "f2"
+        },
+        {
+          "text": "Why didn't you call somebody, Jesse?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "woman",
+      "text": "Whose?",
+      "swaps": [
+        {
+          "when": "you were never told",
+          "text": "Whose desk?"
+        }
+      ],
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "narrator",
+      "text": "She'd been looking at Jesse. Now she's looking at you.",
+      "replies": [
+        {
+          "text": "Mine. It was in a stack with the light bills. I read it on Monday, after. I didn't read it in March.",
+          "next": "g1",
+          "swaps": [
+            {
+              "when": "you were never told",
+              "text": "I'm not going to say a name so you can all go to their house. They work for me. You can come to mine."
+            }
+          ]
+        },
+        {
+          "text": "It doesn't matter whose.",
+          "next": "f1c"
+        }
+      ]
+    },
+    {
+      "id": "f1c",
+      "who": "woman",
+      "text": "It does to me.",
+      "next": "g2"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "Jesse's still standing there holding the paper out. Nobody has taken it from him.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "woman",
+      "text": "Look into it? He just told you how it happened. He's standing right there.",
+      "replies": [
+        {
+          "text": "You're right. It came to city hall in March, and nobody read it. That's how it happened.",
+          "next": "g1"
+        },
+        {
+          "text": "I have to be careful what I say. There are lawyers.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "As soon as it's out, you'd give anything to have it back. He looks like you'd slapped him.",
+      "next": "f3b"
+    },
+    {
+      "id": "f3b",
+      "who": "woman",
+      "text": "Don't you do that. Don't you put it on him! He's the only one in this whole place who said anything!",
+      "replies": [
+        {
+          "text": "No. You're right. Jesse, I'm sorry. It was on us. You told us.",
+          "next": "g1"
+        },
+        {
+          "text": "I'm only asking.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Carla lets go of the microphone. You thought that she'd yell. You'd been ready for that all day.",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "woman",
+      "text": "He'd have gone down to the hall. He did whatever a siren told him. He was that kind of a man.",
+      "replies": [
+        {
+          "text": "I can't fix that. I can tell you they've all been tested since Tuesday, every one, and I stood under them.",
+          "next": "h1"
+        },
+        {
+          "text": "What would you want done, Carla?",
+          "next": "h2"
+        },
+        {
+          "text": "I'll quit, if that's what people want.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "There's a noise in the room, low, from the back. Chairs start to move. They aren't waiting to be told it's over.",
+      "next": "g2b"
+    },
+    {
+      "id": "g2b",
+      "who": "loud",
+      "text": "What'd I tell you?",
+      "next": "e4"
+    },
+    {
+      "id": "h1",
+      "who": "loud",
+      "text": "Ring it, then.",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "narrator",
+      "text": "It isn't a joke, and nobody takes it for one.",
+      "replies": [
+        {
+          "text": "Jesse. Can you do that from here?",
+          "next": "e1"
+        },
+        {
+          "text": "It'll scare people half to death.",
+          "next": "e1b"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "woman",
+      "text": "I want somebody to have to read them. Out loud. What's broken. I don't care if it takes all night, I want somebody to stand up every month and read what's broken.",
+      "replies": [
+        {
+          "text": "Starting next month. I'll read it.",
+          "next": "e2"
+        },
+        {
+          "text": "Jesse ought to read it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "woman",
+      "text": "I don't want you to quit. Who'd I yell at?",
+      "replies": [
+        {
+          "text": "Then tell me what you do want.",
+          "next": "h2"
+        },
+        {
+          "text": "I'd understand it.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "tech",
+      "text": "I can call it in.",
+      "end": "It takes a minute. Then it goes, all of them, all over town, and it's so loud that the windows buzz. Carla stands there with her eyes shut until it quits.",
+      "records": [
+        "You told the town why the siren didn't go off",
+        "Every siren in town works, and everybody's heard it"
+      ]
+    },
+    {
+      "id": "e1b",
+      "who": "woman",
+      "text": "Good.",
+      "end": "He calls it in. It goes for one minute, and dogs bark for an hour. Three people call to complain, and you pick up the phone yourself.",
+      "records": [
+        "You told the town why the siren didn't go off",
+        "Every siren in town works, and everybody's heard it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She thinks about it, and she nods, and she goes and sits down. Somebody moves over for her.",
+      "end": "The first month it takes you two hours and ten minutes. By the fourth month it's forty minutes. Nobody's ever told you it's a good idea.",
+      "records": [
+        "You read out loud every month what's broken in town",
+        "Carla Lindahl comes to every one"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "tech",
+      "text": "Me?",
+      "end": "He does it. He's no good at it, and he shakes. Carla sits in front and holds the list up for him where he can see.",
+      "records": [
+        "Jesse Kline reads out loud every month what's broken in town",
+        "You told the town why the siren didn't go off"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "They go out past the table. Some of them look at you, and most don't. Jesse's left his paper on the floor, and somebody's stepped on it.",
+      "end": "He quits on Monday. The paper runs his write-up from March on the front page, with the footprint on it.",
+      "records": [
+        "The town thinks you covered up what happened with the siren",
+        "Jesse Kline quit"
+      ]
+    }
+  ]
+}

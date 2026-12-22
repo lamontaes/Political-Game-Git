@@ -1,0 +1,387 @@
+{
+  "id": "campaign-the-door-with-the-stroller",
+  "title": "The door with the stroller",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "B12 Not one of us; a door that goes badly",
+  "place": "A front porch",
+  "people": [
+    {
+      "id": "man",
+      "role": "a man who lost his job when the plant closed",
+      "example": "Kyle Brannigan",
+      "age": 31,
+      "knows_you": "By sight. He saw you at the meeting.",
+      "wants": "For you to say it was wrong",
+      "knows": "What you said that night, close to word for word",
+      "has_wrong": "Thinks your one speech did it"
+    },
+    {
+      "id": "wife",
+      "role": "his wife, inside",
+      "example": "Jenna Brannigan",
+      "age": 29,
+      "knows_you": "Not at all",
+      "wants": "Him to come in",
+      "knows": "The bank called again",
+      "has_wrong": ""
+    },
+    {
+      "id": "vol",
+      "role": "a volunteer on your first day out with her",
+      "example": "Priscilla Oyelaran",
+      "age": 26,
+      "knows_you": "Met you this morning",
+      "wants": "To go to the next house",
+      "knows": "He's marked on the sheet as a maybe",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "You spoke in public for closing or limiting a plant, or for a rule it blamed when it closed",
+    "Somebody who worked there lives where you're running"
+  ],
+  "fills": [
+    "The plant, what came out of it and who worked there are on record",
+    "If what you were for was something else that cost people work, the man says that"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B12, Not one of us.",
+    "Santa Barbara Corpus of Spoken American English, SBC033, a family argument. Shape taken: he keeps answering an earlier thing you said, not the last one."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a stroller on the porch with a bag of returnable bottles in it. Priscilla has marked this house as a maybe. The man who opens the door has a baby on his shoulder and a dish towel under the baby.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "man",
+      "text": "No. Uh-uh. I know who you are.",
+      "replies": [
+        {
+          "text": "Then you're ahead of most people.",
+          "next": "a3"
+        },
+        {
+          "text": "Have we met?",
+          "next": "a4"
+        },
+        {
+          "text": "We can come back another time.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "man",
+      "text": "I'm not laughing.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "man",
+      "text": "You talked for three minutes. I was in the second row.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "man",
+      "text": "No, you're here now. You walked all the way up here.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "\"The smell isn't the worst of it.\" That's what you said. You had a jar of water, and you held it up. And everybody clapped. I went to work the next morning, and there was a guy putting a chain on the gate.",
+      "next": "b1b"
+    },
+    {
+      "id": "b1b",
+      "who": "narrator",
+      "text": "Priscilla has taken one step back down off the porch.",
+      "replies": [
+        {
+          "text": "They were going to close it anyway. You know that.",
+          "next": "c1"
+        },
+        {
+          "text": "The water was bad. I'd say it again.",
+          "next": "c2"
+        },
+        {
+          "text": "I never wanted anybody to lose a job.",
+          "next": "c3"
+        },
+        {
+          "text": "I'm sorry. How long were you there?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "man",
+      "text": "Don't tell me what I know. I ran the number four press. We had orders into the next year. I saw the orders.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "man",
+      "text": "I know it was bad! I drank it! I've been drinking it since I was born, my kid's bottles get made with it. You think I didn't know? I had a job and bad water. Now I've got bad water.",
+      "replies": [
+        {
+          "text": "They're supposed to be cleaning it up.",
+          "next": "c2b"
+        },
+        {
+          "text": "Then we were on the same side.",
+          "next": "c2c"
+        }
+      ]
+    },
+    {
+      "id": "c2b",
+      "who": "man",
+      "text": "Who's paying for it? You know who's paying for it? It's on my bill.",
+      "next": "d1"
+    },
+    {
+      "id": "c2c",
+      "who": "man",
+      "text": "No, we weren't. You went home.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "man",
+      "text": "Did you say that? That night? Because I didn't hear you say it. I would've remembered that part.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "man",
+      "text": "Nine years. My dad did thirty-one. He won't come over here now, because I voted for the guy who shook your hand.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "wife",
+      "text": "Kyle? Who is it?",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "man",
+      "text": "It's nobody. It's the jar.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "The baby's awake. He moves it to the other side, and he's careful about it, and he doesn't take his eyes off you.",
+      "replies": [
+        {
+          "text": "What are you doing for work now?",
+          "next": "f1"
+        },
+        {
+          "text": "I'd like to hear what you think I should have done.",
+          "next": "f2"
+        },
+        {
+          "text": "You're blaming me because I came to your door. The owners won't.",
+          "next": "f3"
+        },
+        {
+          "text": "We'll go. I'm sorry we bothered you.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "man",
+      "text": "What do you think? I'm doing this. She's got the hospital, nights. I get a call when somebody needs a driveway done. I'm thirty-one, and I do driveways.",
+      "replies": [
+        {
+          "text": "There's a job program with the county. I could find out for you.",
+          "next": "g1"
+        },
+        {
+          "text": "That's not right.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "man",
+      "text": "I did it. I've got a certificate. It's for computers. You want to see it? It's on the refrigerator.",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "h1"
+        },
+        {
+          "text": "And nobody hired you?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "man",
+      "text": "No. It's not.",
+      "next": "h1"
+    },
+    {
+      "id": "f2",
+      "who": "man",
+      "text": "Come to the gate. Before. You could've come to the gate at three o'clock when we got off and said, \"I'm going to do this, and here's why.\" There were two hundred of us. You didn't, because you didn't want to look at us.",
+      "replies": [
+        {
+          "text": "You're right. I didn't.",
+          "next": "h1",
+          "swaps": [
+            {
+              "when": "chose:c1",
+              "text": "You're right. I never came to the gate."
+            }
+          ]
+        },
+        {
+          "text": "I was scared to.",
+          "next": "h2"
+        },
+        {
+          "text": "That wouldn't have changed anything.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "man",
+      "text": "Well. That's something.",
+      "next": "h1"
+    },
+    {
+      "id": "h3",
+      "who": "man",
+      "text": "Get off my porch.",
+      "next": "i1"
+    },
+    {
+      "id": "f3",
+      "who": "man",
+      "text": "The owners don't live here! I can't go yell at them, I don't know where they live! You live over by the school!",
+      "replies": [
+        {
+          "text": "Then yell at me.",
+          "next": "h1"
+        },
+        {
+          "text": "Do you want to come and yell at them with me? I know where they live.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "narrator",
+      "text": "He looks at you for a while. You can see that he'd like to, and he'd like not to have been asked by you.",
+      "next": "h4b"
+    },
+    {
+      "id": "h4b",
+      "who": "man",
+      "text": "Where?",
+      "next": "e2"
+    },
+    {
+      "id": "h1",
+      "who": "wife",
+      "text": "Kyle, the bottle's getting cold.",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "man",
+      "text": "I've got to go in. You going to put me down as something? What does she write down?",
+      "replies": [
+        {
+          "text": "She'll put down that you're against me.",
+          "next": "e3"
+        },
+        {
+          "text": "What do you want her to put?",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "He says it quietly, because of the baby. Priscilla is already at the sidewalk.",
+      "replies": [
+        {
+          "text": "We're going.",
+          "next": "e1"
+        },
+        {
+          "text": "I'd still like your vote.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "The door closes. You can hear him tell her who it was, and then you can hear her say, \"Why'd you even open it?\"",
+      "end": "Priscilla doesn't say anything for two houses. Then she asks if they're all like that.",
+      "records": ["Kyle Brannigan is against you, and he tells people why"]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You write down the name of the town, and the street. He takes the paper with two fingers.",
+      "end": "He drives up there by himself on a Sunday. He sits across from a big house for an hour, and nobody comes out.",
+      "records": [
+        "Kyle Brannigan knows where the owners of the plant live, because of you",
+        "He hasn't decided about you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "man",
+      "text": "Good.",
+      "end": "He puts up a sign for the other side that afternoon. By the weekend there are nine of them on the block.",
+      "records": ["Kyle Brannigan is against you, and so is most of his street"]
+    },
+    {
+      "id": "e4",
+      "who": "man",
+      "text": "Put down that I was home.",
+      "end": "That's what Priscilla puts. You see it on the sheet that night, in her handwriting, \"Home.\"",
+      "records": [
+        "You talked to Kyle Brannigan about the plant, and you didn't argue",
+        "He hasn't decided about you"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "text": "It just comes out of you. It's what you've said at every door since nine o'clock.",
+      "end": "He tells that part more than any of the rest of it.",
+      "records": [
+        "You asked Kyle Brannigan for his vote after he told you to leave, and people have heard about it"
+      ]
+    }
+  ]
+}

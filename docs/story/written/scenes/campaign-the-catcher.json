@@ -1,0 +1,333 @@
+{
+  "id": "campaign-the-catcher",
+  "title": "The catcher",
+  "stage": "campaign",
+  "tone": "comic",
+  "pattern": "B14 Your past comes out, a small one",
+  "place": "The county fair, at the pie table",
+  "people": [
+    {
+      "id": "dot",
+      "role": "a woman who caught for the team that year",
+      "example": "Dawn Petty",
+      "age": 43,
+      "knows_you": "She doesn't. That's the trouble.",
+      "wants": "To know what position you played",
+      "knows": "There were eleven people on that team, and she can name them",
+      "has_wrong": "Thinks she might have forgotten you"
+    },
+    {
+      "id": "aide",
+      "role": "the man who runs your campaign",
+      "example": "Omar Said",
+      "age": 33,
+      "knows_you": "Since the summer",
+      "wants": "To get you to the tractor pull",
+      "knows": "It's on nine thousand flyers",
+      "has_wrong": "Thinks it's true"
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "Your flyer says you were on a team that won it all, and it isn't so"
+  ],
+  "fills": [
+    "The brag is whatever small thing you've stretched on your record; the softball team is an example",
+    "The team and who was on it come from the record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC019 and SBC032. Shape taken: people who are trying to place each other, going through names.",
+    "docs/story/scene-patterns.json, B14."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're shaking hands next to the pies. A woman in a visor has one of your flyers. She's been reading it, and then looking at you, and then reading it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "dot",
+      "text": "It says here you were on the team that won state.",
+      "replies": [
+        {
+          "text": "That's right. Good to meet you.",
+          "next": "a3",
+          "lie": "You weren't on the team."
+        },
+        {
+          "text": "Where does it say that?",
+          "next": "a4"
+        },
+        {
+          "text": "Did you go to those games?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "dot",
+      "text": "I was on that team.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "aide",
+      "text": "Right here, under \"Fighter.\" It's my favorite part.",
+      "next": "b0"
+    },
+    {
+      "id": "a5",
+      "who": "dot",
+      "text": "I caught.",
+      "next": "b1"
+    },
+    {
+      "id": "b0",
+      "who": "dot",
+      "text": "I was on that team.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "aide",
+      "text": "No way! You two played together! This is great, can I get a picture? Get in there. Get in there by the pies.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "She puts her arm around you for the picture. She smells like sunscreen. She's still looking at you when he's done.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "dot",
+      "text": "I'm so embarrassed. I'm so bad with faces. What'd you play?",
+      "replies": [
+        {
+          "text": "Outfield.",
+          "next": "c1",
+          "lie": "You didn't play."
+        },
+        {
+          "text": "I was more of a bench person.",
+          "next": "c2",
+          "lie": "You weren't on the bench, either."
+        },
+        {
+          "text": "I kept the book. For a couple of the games.",
+          "next": "c3"
+        },
+        {
+          "text": "I wasn't on the team.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "dot",
+      "text": "Which field?",
+      "replies": [
+        {
+          "text": "Right.",
+          "next": "c1b",
+          "lie": "You didn't play."
+        },
+        {
+          "text": "I wasn't on the team.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1b",
+      "who": "dot",
+      "text": "Right was Tammy. Tammy Osgood, with the arm. She's over there. Tammy! Come here! Do you remember this one?",
+      "next": "c1c"
+    },
+    {
+      "id": "c1c",
+      "who": "narrator",
+      "text": "A tall woman puts down her corn and starts across the grass. She's bringing two others with her.",
+      "replies": [
+        {
+          "text": "I wasn't on the team. I kept the book, for a couple of games.",
+          "next": "c3b"
+        },
+        {
+          "text": "(Eat something.)",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "dot",
+      "text": "There were only eleven of us. There wasn't anybody on the bench but Coach and the cooler.",
+      "replies": [
+        {
+          "text": "I was behind the cooler.",
+          "next": "c2b"
+        },
+        {
+          "text": "I wasn't on the team.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2b",
+      "who": "dot",
+      "text": "What were you doing behind the cooler?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "dot",
+      "text": "The book! Oh, my God. You were that kid! You kept giving me errors!",
+      "next": "d1",
+      "swaps": [
+        {
+          "when": "chose:c2b",
+          "text": "Wait. The kid with the pencil? You kept the book! You kept giving me errors!"
+        }
+      ]
+    },
+    {
+      "id": "c3b",
+      "who": "dot",
+      "text": "The book! That was you? You kept giving me errors!",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "dot",
+      "text": "Oh. Well, that's a relief. I thought I was losing it. I had a concussion that year. So why's it say that?",
+      "replies": [
+        {
+          "text": "I kept the book for a couple of games. It got bigger.",
+          "next": "d1"
+        },
+        {
+          "text": "I've been telling it for so long, I kind of forgot.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "You've got a whole forkful of rhubarb in your mouth when they get there. The four of them stand in a half circle.",
+      "next": "c5b"
+    },
+    {
+      "id": "c5b",
+      "who": "dot",
+      "text": "Tammy says you weren't on it.",
+      "next": "c5c"
+    },
+    {
+      "id": "c5c",
+      "who": "narrator",
+      "text": "Tammy hasn't said anything. \"You kept score,\" she says. \"You had a little visor.\" Dawn slaps her own leg. \"You gave me errors!\"",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "dot",
+      "text": "In the semifinal. That ball took a hop. That wasn't an error.",
+      "swaps": [
+        {
+          "when": "chose:c4",
+          "text": "Hold on. You're the kid with the book! You gave me an error in the semifinal. That ball took a hop. That wasn't an error."
+        }
+      ],
+      "replies": [
+        {
+          "text": "It went between your knees.",
+          "next": "d3"
+        },
+        {
+          "text": "It took a hop. I can see that now.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "dot",
+      "text": "My brother does that. He was never in the navy.",
+      "next": "d5"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "Somebody says \"Ohhh.\" Dawn points a fork at you. She's trying to stay mad, and she isn't doing a very good job of it.",
+      "next": "d5"
+    },
+    {
+      "id": "d4",
+      "who": "dot",
+      "text": "Thank you! Twenty-five years I've been saying that!",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "aide",
+      "text": "I'm sorry. Hold on. Were you on the team or not?",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "narrator",
+      "text": "He's got a box of flyers under one arm. There are nine thousand of them, and you've mailed about half.",
+      "replies": [
+        {
+          "text": "No. Pull the flyer. Print it right.",
+          "next": "e1"
+        },
+        {
+          "text": "I was around the team.",
+          "next": "e2"
+        },
+        {
+          "text": "Dawn, would you ever do a commercial?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "aide",
+      "text": "What do I put?",
+      "end": "The new one says \"Kept Score.\" It costs you eleven hundred dollars. Dawn puts it on her refrigerator with the word \"errors\" circled.",
+      "records": [
+        "You took back a brag about the softball team, and paid to reprint it",
+        "Dawn Petty is telling it all over the county, and she likes you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "aide",
+      "text": "Around it.",
+      "end": "He doesn't pull it. Nobody says anything about it for three weeks. Then Whitlock's people have eleven women in visors at a press conference, and Dawn looks like she'd rather be someplace else.",
+      "records": [
+        "The whole team said you were never on it, in front of cameras"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "dot",
+      "text": "Would I get to say it took a hop?",
+      "end": "She gets to say it took a hop. It's the only commercial of yours that anybody remembers.",
+      "records": [
+        "Dawn Petty did a commercial for you, and told the truth about the team"
+      ]
+    }
+  ]
+}

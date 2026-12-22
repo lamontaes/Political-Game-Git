@@ -1,0 +1,488 @@
+{
+  "id": "election-night-the-carpet-store",
+  "title": "You lost",
+  "stage": "election-night",
+  "tone": "serious",
+  "pattern": "B34 The concession call",
+  "place": "The back of a carpet store, with the people who worked for you",
+  "people": [
+    {
+      "id": "mgr",
+      "role": "your campaign manager",
+      "example": "Omar Said",
+      "age": 33,
+      "knows_you": "Every day since summer",
+      "wants": "For you to call before the other side's people start asking",
+      "knows": "What's left to count, and that it isn't enough",
+      "has_wrong": ""
+    },
+    {
+      "id": "opp",
+      "role": "the one who beat you",
+      "example": "Dana Whitlock",
+      "age": 41,
+      "knows_you": "Two debates and a fight about a tax",
+      "wants": "To be decent about it, and to go hug her kids",
+      "knows": "She thought she was going to lose",
+      "has_wrong": ""
+    },
+    {
+      "id": "kid",
+      "role": "a high school girl who folded your mail",
+      "example": "Mina Park",
+      "age": 16,
+      "knows_you": "After school, four days a week",
+      "wants": "For somebody to say it isn't over",
+      "knows": "She did eleven thousand of them",
+      "has_wrong": "Thinks they could still find some votes"
+    }
+  ],
+  "needs": [
+    "It's election night, and you've lost",
+    "You had a campaign with people in it",
+    "Your opponent won"
+  ],
+  "fills": [
+    "What you and the opponent fought about comes from the race; in the lines it's the bus tax",
+    "How far behind you are, and what's left, come from the count",
+    "The people in the room are the ones who really worked for you"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B34 and B35.",
+    "Santa Barbara Corpus of Spoken American English, SBC034, two tired people at the end of a long shift. Shape taken: the short answers, and who does the next practical thing."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You lost. Omar has gone over it three times on the back of a carpet sample, and it comes out the same. Everybody who worked for you is out front, eating the food you bought for a party.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "mgr",
+      "text": "There's the east side left, and some of the mail. If every single one of them was for you, you'd still be short. I did it if every one of them was for you.",
+      "replies": [
+        {
+          "text": "Do it again.",
+          "next": "a3"
+        },
+        {
+          "text": "How short?",
+          "next": "a4"
+        },
+        {
+          "text": "Okay.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "mgr",
+      "text": "I can do it again. I'll do it as many times as you want. It's just that they're waiting on us.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "mgr",
+      "text": "A lot. I'll tell you tomorrow how many. I don't think you want it in your head when you go out there.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "mgr",
+      "text": "So you call Dana Whitlock first, and tell her that she won. Then you go out and tell them. You do it in that order, so nobody out there hears it from the TV.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "So you call Dan Whitlock first, and tell him that he won. Then you go out and tell them. You do it in that order, so nobody out there hears it from the TV."
+        }
+      ],
+      "replies": [
+        {
+          "text": "What do I say?",
+          "next": "a6"
+        },
+        {
+          "text": "She called me a liar in front of my mother.",
+          "next": "a7",
+          "swaps": [
+            {
+              "when": "your opponent is a man",
+              "text": "He called me a liar in front of my mother."
+            },
+            {
+              "when": "your mother has died",
+              "text": "She called me a liar on the radio."
+            }
+          ]
+        },
+        {
+          "text": "Give me the phone.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "who": "mgr",
+      "text": "\"Congratulations.\" That's it, that's all you have to say. Anything after that's extra.",
+      "next": "b1"
+    },
+    {
+      "id": "a7",
+      "who": "mgr",
+      "text": "I know she did.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "I know he did."
+        }
+      ],
+      "next": "a7b"
+    },
+    {
+      "id": "a7b",
+      "who": "mgr",
+      "text": "You don't have to like it. You could do it in one word. People have done it in one word.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "There's a roll of blue carpet, and you sit on that. She picks up on the first ring. There's a lot of noise behind her, and then a door, and then there isn't.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "There's a roll of blue carpet, and you sit on that. He picks up on the first ring. There's a lot of noise behind him, and then a door, and then there isn't."
+        }
+      ],
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "opp",
+      "text": "Hello? Sorry. I'm in a closet.",
+      "replies": [
+        {
+          "text": "Congratulations, Dana. You won.",
+          "next": "c1",
+          "swaps": [
+            {
+              "when": "your opponent is a man",
+              "text": "Congratulations, Dan. You won."
+            }
+          ]
+        },
+        {
+          "text": "I'm in a carpet store.",
+          "next": "c2"
+        },
+        {
+          "text": "I wanted to hear you say it was close.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "opp",
+      "text": "Oh. Thank you. God. I had a thing ready for if I was calling you. I've got it right here, it's in my pocket.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "opp",
+      "text": "Is it over? Are you calling to say it's over? I don't want to go out there and say it if it's not.",
+      "replies": [
+        {
+          "text": "It's over. You won.",
+          "next": "c1"
+        },
+        {
+          "text": "It's over. Congratulations.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "opp",
+      "text": "It was close. I was sick all day. I couldn't eat.",
+      "replies": [
+        {
+          "text": "Well, you won. Congratulations.",
+          "next": "c1"
+        },
+        {
+          "text": "You ought to be sick. What you said about me wasn't right.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "opp",
+      "text": "Which part?",
+      "replies": [
+        {
+          "text": "That I'd say anything to anybody.",
+          "next": "c5"
+        },
+        {
+          "text": "You know which part.",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "opp",
+      "text": "I thought it was true. I still kind of think it. I don't know, maybe that's not something to say tonight.",
+      "replies": [
+        {
+          "text": "No. It isn't. You won. Good night.",
+          "next": "d5"
+        },
+        {
+          "text": "There's something to it. Congratulations, Dana.",
+          "next": "d1",
+          "swaps": [
+            {
+              "when": "your opponent is a man",
+              "text": "There's something to it. Congratulations, Dan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "Neither one of you hangs up.",
+      "replies": [
+        {
+          "text": "What did you have ready, if you'd lost?",
+          "next": "d2"
+        },
+        {
+          "text": "Do one thing for me. Ride the Number 6 once before you cut it.",
+          "next": "d3"
+        },
+        {
+          "text": "Take care of it.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "opp",
+      "text": "It says \"You ran a tough race, and I'll be watching you.\" It sounded nicer when I wrote it.",
+      "next": "d5"
+    },
+    {
+      "id": "d3",
+      "who": "opp",
+      "text": "I will. I'll do that. I'm not saying I'll change my mind.",
+      "replies": [
+        {
+          "text": "I didn't ask you to.",
+          "next": "d5"
+        },
+        {
+          "text": "I know.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "opp",
+      "text": "I'm scared to death, if you want to know. I've got to go out there and jump up and down.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "Omar takes the phone out of your hand. He's got your jacket. Mina, who folded your mail after school, is standing in the door, with a paper plate.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "kid",
+      "text": "There's still the east side.",
+      "replies": [
+        {
+          "text": "There isn't enough of it, Mina.",
+          "next": "f1"
+        },
+        {
+          "text": "Come out front with me. I want to say this once.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "There are thirty or forty people out there between the racks. They stop talking when they see the jacket. You step up on a stack of remnants, and it slides a little.",
+      "replies": [
+        {
+          "text": "We lost. I just talked to Dana Whitlock, and I told her congratulations.",
+          "next": "g1",
+          "swaps": [
+            {
+              "when": "your opponent is a man",
+              "text": "We lost. I just talked to Dan Whitlock, and I told him congratulations."
+            }
+          ]
+        },
+        {
+          "text": "I don't have a speech. I had one, and it was for the other thing.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Somebody boos. It's only one person, and then it's five or six.",
+      "replies": [
+        {
+          "text": "No. Don't do that. She won it, and she's got to get up in the morning and do it.",
+          "next": "h1",
+          "swaps": [
+            {
+              "when": "your opponent is a man",
+              "text": "No. Don't do that. He won it, and he's got to get up in the morning and do it."
+            }
+          ]
+        },
+        {
+          "text": "Go ahead. Get it out. I did it in the back.",
+          "next": "h1"
+        },
+        {
+          "text": "(Let them.)",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "\"We lost,\" you say. \"You know that.\" A few people laugh, not much. Somebody says, \"Read it anyway.\" You look down, and there's Mina, right in front, with the plate.",
+      "next": "h1"
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "You let them. It goes on for a while, and it's ugly, and then they've had enough of it. A man in the back says he's sorry.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "They're waiting. This is the part you didn't practice.",
+      "replies": [
+        {
+          "text": "Mina folded eleven thousand letters. She's sixteen, she can't even vote.",
+          "next": "i1"
+        },
+        {
+          "text": "I'm not going to tell you it was worth it. I don't know that tonight.",
+          "next": "i2"
+        },
+        {
+          "text": "We lost, and they still need a bus. I'm going to be at that meeting.",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "Everybody looks at Mina. She holds the plate up in front of her face.",
+      "replies": [
+        {
+          "text": "I read some of them, Mina. You folded them all exactly the same.",
+          "next": "e1"
+        },
+        {
+          "text": "So I want you all to go shake that kid's hand.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "narrator",
+      "text": "It's quiet enough to hear the lights buzz. A woman you met in April has her hand over her mouth.",
+      "replies": [
+        {
+          "text": "I know I'd rather have lost with you than sat home. That's all I've got.",
+          "next": "e2"
+        },
+        {
+          "text": "I'm sorry. I thought I could do it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "who": "narrator",
+      "text": "\"What meeting?\" somebody says.",
+      "replies": [
+        {
+          "text": "The council's. It's Tuesday. There's always a couple of chairs.",
+          "next": "e4"
+        },
+        {
+          "text": "Whichever one is next. I'll find out, and I'll call you.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "kid",
+      "text": "It was eleven thousand two hundred.",
+      "end": "People stay until the food's gone. Mina stays to sweep.",
+      "records": [
+        "You conceded to Dana Whitlock on election night",
+        "Mina Park is asking when the next one is"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You step down. They all come at once, and for a while it's just coats.",
+      "end": "You wake up at five, the same as every day since summer, and there's nothing on the list.",
+      "records": ["You conceded to Dana Whitlock on election night"]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "Nobody knows what to do with that. Omar starts to clap, and stops. You get down off the carpet by yourself.",
+      "end": "They go home early. There's a lot of food left. Omar drives you, and he doesn't put the radio on.",
+      "records": [
+        "You conceded to Dana Whitlock on election night",
+        "The people who worked for you went home worried about you"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "Somebody writes it on their hand. It isn't a cheer. It's more like people looking for their keys.",
+      "end": "Nine of them come on Tuesday. Dana Whitlock sees all nine of you come in, and moves her water glass.",
+      "records": [
+        "You conceded to Dana Whitlock on election night",
+        "You and nine of your people are going to the meetings"
+      ]
+    }
+  ]
+}

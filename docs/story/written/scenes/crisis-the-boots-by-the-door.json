@@ -1,0 +1,377 @@
+{
+  "id": "crisis-the-boots-by-the-door",
+  "title": "Somebody has to tell her",
+  "stage": "crisis",
+  "tone": "serious",
+  "pattern": "Something terrible in town, and you're the one who has to say something: one person",
+  "place": "A front step, and then a kitchen",
+  "people": [
+    {
+      "id": "sarge",
+      "role": "the police sergeant who came with you",
+      "example": "Sgt. Luther Bass",
+      "age": 49,
+      "knows_you": "Drove you over",
+      "wants": "To get it said, and stay after",
+      "knows": "He's done this eleven times",
+      "has_wrong": ""
+    },
+    {
+      "id": "wife",
+      "role": "the wife of a man who worked for the city",
+      "example": "Tina Marrow",
+      "age": 32,
+      "knows_you": "From the picture at the water office",
+      "wants": "You to have the wrong house",
+      "knows": "He'd been saying the trench wasn't right",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "A person who worked for the city was killed on the job today",
+    "They have a wife, a husband or a parent in town"
+  ],
+  "fills": [
+    "Who died, how, and who's at home come from the record; in the lines it's a sewer trench that fell in",
+    "Whether anybody had been warned comes from the record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008. Shape taken: a person in shock keeps to the order of things, what was on the stove and what time it was.",
+    "AARP, an essay on being widowed (opened for the mourning talks). Shape taken: the useless practical thoughts that come first."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a tricycle on the walk, and Sergeant Bass moves it over with his foot. A man named Cal Marrow was killed this afternoon, in a trench on Pine Street, putting in a pipe for you. This is his house.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "sarge",
+      "text": "Say \"dead.\" You're going to want to say something else. Don't. If you say \"we lost him,\" she'll ask you where you looked.",
+      "replies": [
+        {
+          "text": "Have you done this before?",
+          "next": "a3"
+        },
+        {
+          "text": "I'll do it. You just stand there.",
+          "next": "b1"
+        },
+        {
+          "text": "I don't think I can.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "sarge",
+      "text": "Eleven. You don't get better at it. You just get shorter.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "sarge",
+      "text": "Then I'll say it. But he worked for the city. She'll want to know who you are.",
+      "replies": [
+        {
+          "text": "No. I'll do it.",
+          "next": "b1"
+        },
+        {
+          "text": "You say it. I'll be right next to you.",
+          "next": "b1s"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "The door opens before you knock. She has a dish towel, and she looks at you, and then at the uniform, and you can see her try to make it be about something else.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "wife",
+      "text": "Is this about the car? We paid that.",
+      "replies": [
+        {
+          "text": "Mrs. Marrow, I'm the mayor. Can we come in?",
+          "next": "b3"
+        },
+        {
+          "text": "Mrs. Marrow, Cal's dead. There was an accident this afternoon, on Pine Street. I'm so sorry.",
+          "next": "c1"
+        },
+        {
+          "text": "There's been an accident.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b1s",
+      "who": "narrator",
+      "text": "The door opens before he knocks. She has a dish towel, and she looks at you, and then at the uniform. \"Mrs. Marrow,\" Bass says, \"Cal's dead. The trench fell in on him, on Pine Street, about two o'clock. I'm sorry.\"",
+      "next": "b1t"
+    },
+    {
+      "id": "b1t",
+      "who": "narrator",
+      "text": "He says it like he's reading her the time. It's the kindest thing you've ever heard anybody do.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "wife",
+      "text": "No. Just say it there.",
+      "replies": [
+        {
+          "text": "Cal's dead. There was an accident this afternoon, on Pine Street. I'm so sorry.",
+          "next": "c1"
+        },
+        {
+          "text": "He was hurt.",
+          "next": "b4b",
+          "lie": "He's dead."
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "wife",
+      "text": "Is he at St. Mary's? Let me get my shoes. Can you watch the, let me get my shoes.",
+      "replies": [
+        {
+          "text": "No. He's dead, Mrs. Marrow. He died there.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b4b",
+      "who": "wife",
+      "text": "Is he at St. Mary's? Let me get my shoes.",
+      "next": "b4c"
+    },
+    {
+      "id": "b4c",
+      "who": "sarge",
+      "text": "Ma'am. No. He's dead.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "wife",
+      "text": "I've got rice on.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "She goes back in the kitchen, and you follow her, because the door's open. She turns off the stove. Then she turns it on again, and stands there.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "wife",
+      "text": "He eats at five thirty.",
+      "replies": [
+        {
+          "text": "(Turn off the stove.)",
+          "next": "d1"
+        },
+        {
+          "text": "Is there somebody we can call?",
+          "next": "d2"
+        },
+        {
+          "text": "Where are the kids?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "You reach around her and turn it off. She lets you. Her hand's still out where the knob was.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "wife",
+      "text": "His mother. Oh, God. No. Don't call his mother. I have to call his mother.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "wife",
+      "text": "Next door. They're at Peg's. They've got the sprinkler on. You can hear them.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "You can hear kids yelling, and water. There's a pair of boots on a newspaper by the back door, with mud dried on them.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "wife",
+      "text": "Was it the trench?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "g1"
+        },
+        {
+          "text": "It fell in. It was very fast.",
+          "next": "g2"
+        },
+        {
+          "text": "We don't know everything yet.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "wife",
+      "text": "He said it wasn't right. He told me that on Tuesday. He told them. He said there's supposed to be a box in there, to hold it up.",
+      "next": "h1"
+    },
+    {
+      "id": "g2",
+      "who": "wife",
+      "text": "How do you know it was fast?",
+      "replies": [
+        {
+          "text": "That's what they told me.",
+          "next": "g2b"
+        },
+        {
+          "text": "I don't. I don't know why I said that.",
+          "next": "g2b"
+        }
+      ]
+    },
+    {
+      "id": "g2b",
+      "who": "wife",
+      "text": "He told them on Tuesday there was supposed to be a box in there. To hold up the sides. He came home, and he said it to me, right there.",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "wife",
+      "text": "I do. He said it on Tuesday. He said there's supposed to be a box in there, and they didn't have it, and he told them.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "Bass takes out his notebook, and thinks about it, and puts it away. She's looking at you. It isn't an angry look. She's waiting for you to know something.",
+      "replies": [
+        {
+          "text": "Who did he tell?",
+          "next": "i1"
+        },
+        {
+          "text": "I didn't know that. I should have. I'm going to find out who did.",
+          "next": "i2"
+        },
+        {
+          "text": "There'll be an investigation.",
+          "next": "i3"
+        },
+        {
+          "text": "I'm sorry. I'm so sorry, Mrs. Marrow.",
+          "next": "i4"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "wife",
+      "text": "His boss. Ron. Ron's a nice man, he was at our wedding. Ron said it was coming on Friday.",
+      "next": "j1"
+    },
+    {
+      "id": "i2",
+      "who": "wife",
+      "text": "Ron did. Ron's a nice man. Don't, I don't want you to go yell at Ron.",
+      "next": "j1"
+    },
+    {
+      "id": "i3",
+      "who": "wife",
+      "text": "That's what they say on the news.",
+      "next": "j1"
+    },
+    {
+      "id": "i4",
+      "who": "wife",
+      "text": "Quit saying that. Please. You're the third, no, you're the only ones. I don't know why I said that. I feel like I've heard it already.",
+      "next": "j1"
+    },
+    {
+      "id": "j1",
+      "who": "narrator",
+      "text": "The kids have stopped yelling. The sprinkler's still going. She hears it, too, and she looks at the back door.",
+      "next": "j2"
+    },
+    {
+      "id": "j2",
+      "who": "wife",
+      "text": "What do I say to them?",
+      "replies": [
+        {
+          "text": "Do you want me to stay while you do it?",
+          "next": "e1"
+        },
+        {
+          "text": "The sergeant told me to say \"dead.\" He said not to say anything else.",
+          "next": "e2"
+        },
+        {
+          "text": "I don't know.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "wife",
+      "text": "No. You're in his chair.",
+      "end": "You hadn't noticed. You wait outside on the step with Bass until his mother comes, and hers. On Friday the box is delivered, and nobody knows where to put it.",
+      "records": [
+        "You told Tina Marrow yourself that Cal was dead",
+        "Cal Marrow had told the city that the trench wasn't safe, and you know it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She looks at Bass. He nods. She folds the dish towel in half, and in half again, and she goes out the back in her bare feet.",
+      "end": "She asks for the sergeant at the funeral, to stand with the family. She doesn't ask for you.",
+      "records": [
+        "You told Tina Marrow yourself that Cal was dead",
+        "Cal Marrow had told the city that the trench wasn't safe, and you know it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "sarge",
+      "text": "Ma'am, let me tell you how some other people have done it.",
+      "end": "He sits down with her at the table. You take the rice off the stove, and wash the pot, because it's the only thing in there you know how to do.",
+      "records": [
+        "You were with Tina Marrow when she found out",
+        "Cal Marrow had told the city that the trench wasn't safe, and you know it"
+      ]
+    }
+  ]
+}

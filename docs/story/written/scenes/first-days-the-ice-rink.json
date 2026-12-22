@@ -1,0 +1,433 @@
+{
+  "id": "first-days-the-ice-rink",
+  "title": "What would you want for it?",
+  "stage": "first-days",
+  "tone": "comic",
+  "pattern": "B7-04 One section for one vote",
+  "place": "Your office at the statehouse, which used to be a closet",
+  "people": [
+    {
+      "id": "rep",
+      "role": "a member from the other end of the state",
+      "example": "Rep. Cody Raines",
+      "age": 32,
+      "knows_you": "Met you at the orientation, by the bagels",
+      "wants": "Your vote on his ice rink",
+      "knows": "He's one short",
+      "has_wrong": "Thinks this is how it works in the movies"
+    }
+  ],
+  "needs": [
+    "You're new in the state legislature",
+    "You have a bill of your own that's short of votes",
+    "Another member has a bill that needs yours"
+  ],
+  "fills": [
+    "Your bill comes from your record; in the lines it's the night bus for hospital workers",
+    "The other member's bill is a real one in that session; the ice rink is an example",
+    "What members may trade for a vote, and what counts as a bribe, follows that state's law. A vote for a vote is ordinary politics; money for one is a crime"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B7-04, One section for one vote.",
+    "Santa Barbara Corpus of Spoken American English, SBC016 and SBC028. Shape taken: a man who talks past the sale."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your office used to be a supply closet, and there's still a shelf of paper towels. A big young man in a very small jacket squeezes in and shuts the door behind him, and then there isn't room for his elbows.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "rep",
+      "text": "Hey. Cody. We met by the bagels. Is this a safe place to talk?",
+      "replies": [
+        {
+          "text": "It's a closet.",
+          "next": "a3"
+        },
+        {
+          "text": "What's going on?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "rep",
+      "text": "Perfect. Okay. So I've got a thing, and you've got a thing. I've been told that's how you do it. You say, \"I've got a thing, and you've got a thing.\"",
+      "replies": [
+        {
+          "text": "Who told you that?",
+          "next": "b1"
+        },
+        {
+          "text": "What's your thing?",
+          "next": "b2"
+        },
+        {
+          "text": "What do you think my thing is?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "rep",
+      "text": "My uncle. He was a lobbyist. He was a lobbyist for gravel.",
+      "next": "b2"
+    },
+    {
+      "id": "b3",
+      "who": "rep",
+      "text": "The bus! For the nurses. That's a great bill. I read it. I read the first page. I cried a little, that part about the lady walking home.",
+      "replies": [
+        {
+          "text": "There's no lady walking home in it.",
+          "next": "b4"
+        },
+        {
+          "text": "So what's your thing?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "rep",
+      "text": "Then I read somebody else's, and it was really good.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "rep",
+      "text": "It's a rink. An ice rink. In Harmon. It's only two million. I know how it sounds.",
+      "replies": [
+        {
+          "text": "It sounds like an ice rink.",
+          "next": "c1"
+        },
+        {
+          "text": "Doesn't Harmon have about four thousand people?",
+          "next": "c2"
+        },
+        {
+          "text": "It's ninety degrees in Harmon.",
+          "next": "c2",
+          "swaps": [
+            {
+              "when": "it's a cold state",
+              "text": "Doesn't Harmon have a lake? It freezes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "rep",
+      "text": "It does. It is.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "rep",
+      "text": "That's why it's got to be inside! See, everybody says that. I've got a whole answer.",
+      "swaps": [
+        {
+          "when": "it's a cold state",
+          "text": "It did. A kid went through it. That's the answer. I don't like saying it, because then people feel like they can't say no to me."
+        }
+      ],
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "rep",
+      "text": "There was a girl from Harmon. Lacy Dupree. She drove two hours each way to skate, her mom drove her, every day at four in the morning. She got ninth in the whole country. And there's a sign when you come into town that says \"Home of Lacy Dupree,\" and she's never lived there since, because there's nothing for her to do there.",
+      "replies": [
+        {
+          "text": "Are you related to Lacy Dupree?",
+          "next": "d1"
+        },
+        {
+          "text": "That's actually a good story.",
+          "next": "d2"
+        },
+        {
+          "text": "Two million dollars, Cody.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "rep",
+      "text": "I took her to the prom.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "rep",
+      "text": "Right? I didn't even have to make it up. I was so happy.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "rep",
+      "text": "I know. I know! I said one, and the guy at the rink company laughed at me on the phone.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "rep",
+      "text": "So I'm one short. And I counted yours, and you're about three short. And I've got me, and I've got the two guys I live with.",
+      "replies": [
+        {
+          "text": "You live with two other members?",
+          "next": "f2"
+        },
+        {
+          "text": "You can promise me their votes?",
+          "next": "f3"
+        },
+        {
+          "text": "So you want to trade.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "rep",
+      "text": "There's bunk beds. I've got the bottom. Anyway, I do the cooking, so they pretty much have to.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "rep",
+      "text": "I do the cooking. They'd pretty much have to.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "He puts his hand out to shake. In here it's right up against your shirt.",
+      "replies": [
+        {
+          "text": "What if I think your rink's a waste of money?",
+          "next": "h1"
+        },
+        {
+          "text": "I'd vote for it if it was open to schools for free.",
+          "next": "h2"
+        },
+        {
+          "text": "I'll vote for yours. You vote for mine. All three of you.",
+          "next": "h3"
+        },
+        {
+          "text": "I don't do it like that. If my bill's any good, vote for it.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "rep",
+      "text": "Then you'd be voting for a bus. That's what I tell myself. I don't care about the bus, no offense. I'd be voting for a rink.",
+      "replies": [
+        {
+          "text": "That's the most honest thing I've heard in this building.",
+          "next": "h1b"
+        },
+        {
+          "text": "And what do I tell the people at home?",
+          "next": "h1c"
+        }
+      ]
+    },
+    {
+      "id": "h1b",
+      "who": "rep",
+      "text": "I've only been here nine days.",
+      "next": "i1"
+    },
+    {
+      "id": "h1c",
+      "who": "rep",
+      "text": "Tell them about Lacy.",
+      "next": "i1"
+    },
+    {
+      "id": "h2",
+      "who": "rep",
+      "text": "For free? Like, all the time?",
+      "replies": [
+        {
+          "text": "Weekday mornings. It's empty then anyhow.",
+          "next": "h2b"
+        },
+        {
+          "text": "And skates. They'd need skates.",
+          "next": "h2b"
+        }
+      ]
+    },
+    {
+      "id": "h2b",
+      "who": "rep",
+      "text": "Hold on. Let me write that down. That's good. That's better than mine. Can I say I thought of it?",
+      "next": "i2"
+    },
+    {
+      "id": "h3",
+      "who": "rep",
+      "text": "Okay. Wow. Okay! I thought it'd take longer. I had two more things to offer you.",
+      "next": "i1"
+    },
+    {
+      "id": "h4",
+      "who": "rep",
+      "text": "Oh.",
+      "next": "h4b"
+    },
+    {
+      "id": "h4b",
+      "who": "narrator",
+      "text": "He looks really hurt. He tries to take a step back, and there's a paper towel roll, and it goes down behind him.",
+      "next": "h4c"
+    },
+    {
+      "id": "h4c",
+      "who": "rep",
+      "text": "I would, but I don't know if it's good. I don't know anything about buses. Would you just tell me about it? Like, for real?",
+      "replies": [
+        {
+          "text": "Sit down. There's a box there.",
+          "next": "i3"
+        },
+        {
+          "text": "It's all in the bill, Cody.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "rep",
+      "text": "What were the two things? You didn't ask me what the two things were.",
+      "replies": [
+        {
+          "text": "What were they?",
+          "next": "i1b"
+        },
+        {
+          "text": "Save them. You'll need them.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "i1b",
+      "who": "rep",
+      "text": "My parking spot. And I was going to tell you which of the bathrooms is good.",
+      "replies": [
+        {
+          "text": "Deal.",
+          "next": "e1"
+        },
+        {
+          "text": "Let me sleep on it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "narrator",
+      "text": "You shake on it. He's got a grip like somebody who's lifted a lot of hay.",
+      "replies": [
+        {
+          "text": "Say whatever you want, if I get my three.",
+          "next": "e2"
+        },
+        {
+          "text": "You can say it. But the free mornings go in the bill, or I'm out.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "who": "narrator",
+      "text": "You tell him about a woman named Bernice, who gets off at eleven at night and walks four miles because the last bus is at ten. He listens with his mouth open a little.",
+      "next": "i3b"
+    },
+    {
+      "id": "i3b",
+      "who": "rep",
+      "text": "See, that's what I thought was in it.",
+      "replies": [
+        {
+          "text": "It should be. I'll put it in.",
+          "next": "e5"
+        },
+        {
+          "text": "Now tell me why Harmon really needs a rink.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "You shake on it. He goes out sideways.",
+      "end": "He votes for your bus. His roommates don't. He's very sorry, and he brings you a lasagna.",
+      "records": [
+        "You traded your vote for an ice rink in Harmon",
+        "Cody Raines gave you one vote out of three, and he owes you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "rep",
+      "text": "Three. You've got them. I'm making ribs tonight.",
+      "end": "All three come through, and the bus bill passes by one. In the spring a class of second graders goes around the rink in Harmon holding on to the wall. Cody tells them it was his idea.",
+      "records": [
+        "The night bus passed, and so did the rink in Harmon",
+        "Cody Raines keeps his word to you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "rep",
+      "text": "Sure. Yeah. That's what a grown-up would say.",
+      "end": "By the time you've slept on it, he's traded his vote for a bridge.",
+      "records": [
+        "You waited on Cody Raines, and he made his deal with somebody else"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "rep",
+      "text": "Okay. I'll read it. I'll read the whole thing.",
+      "end": "He reads the whole thing. He votes no. He leaves you a note with three questions in it, and two of them are good.",
+      "records": [
+        "You wouldn't trade votes with Cody Raines, and he voted against you"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "narrator",
+      "text": "You're in there for an hour. Somebody comes for paper towels, and has to hand them out to herself over the top of him.",
+      "end": "He votes for the bus. You vote against the rink. He says he gets it, and he doesn't sit by you at lunch for a month.",
+      "records": [
+        "Cody Raines voted for your night bus because he thought it was right",
+        "You voted against his rink, and he knows it"
+      ]
+    }
+  ]
+}

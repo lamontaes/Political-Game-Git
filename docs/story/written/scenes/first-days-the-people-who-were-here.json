@@ -1,0 +1,451 @@
+{
+  "id": "first-days-the-people-who-were-here",
+  "title": "The people who were here",
+  "stage": "first-days",
+  "tone": "warm",
+  "pattern": "The first week: the staff who were there before you",
+  "place": "Your new office at city hall",
+  "people": [
+    {
+      "id": "desk",
+      "role": "the mayor's assistant",
+      "example": "Bri Coleman",
+      "age": 29,
+      "knows_you": "Voted for the other one, and thinks you know",
+      "wants": "To keep her job, and not to have to act like she likes you",
+      "knows": "How everything gets done, and where the last mayor hid",
+      "has_wrong": "Thinks you're bringing your own people Monday"
+    },
+    {
+      "id": "cfo",
+      "role": "the finance director",
+      "example": "Howard Yee",
+      "age": 57,
+      "knows_you": "Shook your hand once",
+      "wants": "You to read one page before you say anything to anybody",
+      "knows": "The money for the thing you promised was spent in June",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're a mayor, and it's your first week",
+    "Somebody held the office before you, and the staff worked for them",
+    "You promised something that costs money"
+  ],
+  "fills": [
+    "The promise and what's left in the budget come from the record; in the lines it's the pool",
+    "Which staff a mayor can let go follows the place's own rules"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC018, a front office in the morning. Shape taken: three things getting done at once, and the important one mentioned third."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a clean square on the wall where the last mayor's picture was. A young woman is on her knees under your desk, with a flashlight in her teeth. She backs out when she hears you, and hits her head.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "desk",
+      "text": "Ow. Good morning! Sorry. It's the phone line. He used to kick it when he was on with the governor. I'm Bri, I'm your, I was his assistant. I'm the assistant.",
+      "replies": [
+        {
+          "text": "Are you all right?",
+          "next": "a3"
+        },
+        {
+          "text": "You don't have to get up.",
+          "next": "a3"
+        },
+        {
+          "text": "Good morning. Where do I sit?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "desk",
+      "text": "I do that about once a week. So that's your chair, it leans, and that's the button for me. You've got the fire chief at nine, and the ribbon thing, and Howard's going to want five minutes and he'll take thirty.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "desk",
+      "text": "Anyplace! It's yours. That one leans. You've got the fire chief at nine, and the ribbon thing, and Howard's going to want five minutes and he'll take thirty.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "There's a cardboard box by her desk out there. It's got a plant in it, and a pair of shoes, and a stapler.",
+      "replies": [
+        {
+          "text": "Whose box is that?",
+          "next": "c1"
+        },
+        {
+          "text": "Are you leaving?",
+          "next": "c1"
+        },
+        {
+          "text": "Who's Howard?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "desk",
+      "text": "Money. He's nice. He's like if a calculator was sad. He's been out there since eight, he's looking at your fish.",
+      "replies": [
+        {
+          "text": "I've got a fish?",
+          "next": "b3"
+        },
+        {
+          "text": "Send him in.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "desk",
+      "text": "It's the city's fish. It was a gift from Japan.",
+      "replies": [
+        {
+          "text": "Is that your box out there?",
+          "next": "c1"
+        },
+        {
+          "text": "Send Howard in.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "desk",
+      "text": "That's mine. I just thought I'd have it ready. So it's not a whole thing on Monday, with me crying and going around looking for my shoes.",
+      "replies": [
+        {
+          "text": "What happens Monday?",
+          "next": "c2"
+        },
+        {
+          "text": "Who told you that you were leaving?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "desk",
+      "text": "Your people come in. Everybody brings their people. He did. I was one of his people.",
+      "replies": [
+        {
+          "text": "I don't have any people. I've got my sister.",
+          "next": "c3"
+        },
+        {
+          "text": "Do you want to stay?",
+          "next": "c4"
+        },
+        {
+          "text": "You voted for him.",
+          "next": "c5",
+          "swaps": [
+            {
+              "when": "the last mayor was a woman",
+              "text": "You voted for her."
+            }
+          ]
+        },
+        {
+          "text": "I might bring somebody. I haven't decided.",
+          "next": "c6"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "desk",
+      "text": "Can she type?",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "desk",
+      "text": "I've got a one-year-old. So, yeah. I'd really like to. I'm not going to say I was for you. I'd rather just tell you that now.",
+      "next": "d1"
+    },
+    {
+      "id": "c5",
+      "who": "desk",
+      "text": "I had his sign up. You came to my door, actually. I hid in the hall till you left.",
+      "swaps": [
+        {
+          "when": "the last mayor was a woman",
+          "text": "I had her sign up. You came to my door, actually. I hid in the hall till you left."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I know. I could see your feet.",
+          "next": "d1"
+        },
+        {
+          "text": "You don't have to have been for me. You have to tell me where things are.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "who": "desk",
+      "text": "Okay. No, that's fair. Could you tell me by Thursday? It's just the daycare, I've got to pay it or not pay it.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "The finance director has come in without being asked. He has one sheet of paper. He puts it on the desk, and turns it around so that you can read it, and lines it up with the edge.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "cfo",
+      "text": "Mayor. Welcome. Before you see the paper this afternoon about the pool, I'd like you to see that.",
+      "replies": [
+        {
+          "text": "What am I looking at?",
+          "next": "d3"
+        },
+        {
+          "text": "I told everybody I'd open that pool.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "cfo",
+      "text": "That's the pool. That line. You'll notice there isn't a number on it.",
+      "replies": [
+        {
+          "text": "Where did the number go?",
+          "next": "d4"
+        },
+        {
+          "text": "There was a number in the budget. I read it.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "cfo",
+      "text": "There was, until June. It's in the roof at the fire station. It was a good roof. I'd have done the same. But nobody announced it, because there was an election on, and I was asked not to bring it up.",
+      "next": "d5"
+    },
+    {
+      "id": "d5",
+      "who": "desk",
+      "text": "I typed that memo.",
+      "next": "d6"
+    },
+    {
+      "id": "d6",
+      "who": "cfo",
+      "text": "She did type it.",
+      "replies": [
+        {
+          "text": "Who asked you not to bring it up?",
+          "next": "f1"
+        },
+        {
+          "text": "And you let me go around saying it for four months?",
+          "next": "f2"
+        },
+        {
+          "text": "How much would it take?",
+          "next": "f3"
+        },
+        {
+          "text": "So what do I tell the paper this afternoon?",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "cfo",
+      "text": "The man in the picture that isn't there.",
+      "next": "g1",
+      "swaps": [
+        {
+          "when": "the last mayor was a woman",
+          "text": "The woman in the picture that isn't there."
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "cfo",
+      "text": "I work for the mayor. You weren't the mayor. I did think about calling you. I thought about it at your forum. I was in the back.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "cfo",
+      "text": "Four hundred thousand, to do it right. A hundred and fifty to do it so it leaks.",
+      "next": "g1"
+    },
+    {
+      "id": "f4",
+      "who": "cfo",
+      "text": "I've never been any good at that part. I can tell you what's so.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Bri has moved over to where she can see the sheet. Her phone's ringing out there, and she's letting it.",
+      "replies": [
+        {
+          "text": "I'm going to tell them the truth, all of it, the roof, too.",
+          "next": "h1"
+        },
+        {
+          "text": "I'm going to say we're looking into it.",
+          "next": "h2"
+        },
+        {
+          "text": "Bri, what would you do?",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "cfo",
+      "text": "All of it?",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "desk",
+      "text": "They're going to call him. He'll say you're blaming the firemen.",
+      "next": "i1",
+      "swaps": [
+        {
+          "when": "the last mayor was a woman",
+          "text": "They're going to call her. She'll say you're blaming the firemen."
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "desk",
+      "text": "He always said that. We've got a drawer for it. It's labeled.",
+      "next": "i1",
+      "swaps": [
+        {
+          "when": "the last mayor was a woman",
+          "text": "She always said that. We've got a drawer for it. It's labeled."
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "desk",
+      "text": "Me?",
+      "next": "h3b"
+    },
+    {
+      "id": "h3b",
+      "who": "desk",
+      "text": "I'd say it before somebody says it for you. I'd get the fire chief to stand there, he's coming at nine anyhow. He's got a nice roof. He should have to talk about it.",
+      "next": "i1"
+    },
+    {
+      "id": "i1",
+      "who": "cfo",
+      "text": "I'll be in my office. I'll be there until about eight tonight, I generally am.",
+      "replies": [
+        {
+          "text": "Leave me the sheet. Bri, put that box back on your desk.",
+          "next": "e1"
+        },
+        {
+          "text": "Get me the fire chief. And the paper, right after.",
+          "next": "e2"
+        },
+        {
+          "text": "Nobody says a word about this until I do.",
+          "next": "e3a"
+        },
+        {
+          "text": "Howard, sit down. Show me the rest of it.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "desk",
+      "text": "Is that a yes? I just want to make sure. Because I'm going to go call the daycare.",
+      "end": "She calls the daycare. The plant's back by lunch. The stapler, it turns out, was the last mayor's, and it's the only good one.",
+      "records": [
+        "Bri Coleman is staying on, and she'll tell you when you're wrong",
+        "You know that the pool money is gone"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "The chief stands next to you with his hat in his hands. He says it was leaking on the engines. He says thank you, and he says he didn't know.",
+      "end": "It's in the paper that the pool money went to a roof. Some people are mad at you about it anyway. The old mayor calls, and Bri says you're in a meeting.",
+      "records": [
+        "You told the paper that the pool money was gone, the day you found out",
+        "The fire chief stood up with you"
+      ]
+    },
+    {
+      "id": "e3a",
+      "who": "desk",
+      "text": "Okay.",
+      "next": "e3"
+    },
+    {
+      "id": "e3",
+      "who": "cfo",
+      "text": "That's what he said, too.",
+      "swaps": [
+        {
+          "when": "the last mayor was a woman",
+          "text": "That's what she said, too."
+        }
+      ],
+      "end": "It comes out in nine days. The story has the memo in it, and Bri's initials at the bottom.",
+      "records": [
+        "You found out the pool money was gone, and you kept it quiet, and it came out anyway",
+        "Bri Coleman's name is on the memo in the paper"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "He's surprised. He sits down on the edge of the chair and takes a folder out of his jacket. It's about an inch thick, and he's had it in there the whole time.",
+      "end": "You miss the fire chief, and the ribbon. By noon you know there are four more lines without a number on them.",
+      "records": [
+        "Howard Yee has shown you everything the last mayor left you",
+        "You missed your first two appointments"
+      ]
+    }
+  ]
+}

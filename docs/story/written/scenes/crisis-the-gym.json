@@ -1,0 +1,351 @@
+{
+  "id": "crisis-the-gym",
+  "title": "The gym",
+  "stage": "crisis",
+  "tone": "serious",
+  "pattern": "Something terrible in town, and you're the one who has to say something",
+  "place": "A high school gym, the night of the storm",
+  "people": [
+    {
+      "id": "chief",
+      "role": "the fire chief",
+      "example": "Chief Tasha Boyd",
+      "age": 46,
+      "knows_you": "Works for you",
+      "wants": "People to stay in here and out of the street",
+      "knows": "The nursing home on Fuller Street is down, and who's missing",
+      "has_wrong": ""
+    },
+    {
+      "id": "man",
+      "role": "a man looking for his wife",
+      "example": "Neil Aoki",
+      "age": 35,
+      "knows_you": "Voted for you, or doesn't remember",
+      "wants": "To go look for her himself",
+      "knows": "She was on shift",
+      "has_wrong": ""
+    },
+    {
+      "id": "girl",
+      "role": "a little girl in a sleeping bag",
+      "example": "Poppy Aoki",
+      "age": 6,
+      "knows_you": "Not at all",
+      "wants": "Her cat",
+      "knows": "The cat went under the porch",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "A storm hit the town tonight, and people are missing or dead",
+    "There's a place people have gone to"
+  ],
+  "fills": [
+    "The storm, what it hit and who's missing come from the record",
+    "Whether Neil's wife is alive comes from the record; this scene ends before anybody knows"
+  ],
+  "sources": [
+    "Mayor Austin Hammond of Menasha, Wisconsin, to residents the morning after a tornado, July 2026 (Wisconsin public television transcript). Shape taken: a tired person who gives practical things, forgets where he was, and says the same true thing over again.",
+    "Mayor Kathy O'Nan of Mayfield, Kentucky, December 2021 (NBC). Shape taken: she talks about one object, and who picked it up.",
+    "Mayor Doug Olerud of Haines, Alaska, a year after the landslide (khns.org, December 2021). Shape taken: he names one man who answered the call."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There are three hundred people in the high school gym, and some of them don't have shoes on. The lights are on because of a generator, and it's loud. The fire chief, Tasha Boyd, finds you by the door. There's insulation in her hair.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "chief",
+      "text": "You've got to say something to them. They're starting to leave. They're going to go out there and look, and there's lines down all over Fuller Street.",
+      "replies": [
+        {
+          "text": "What do we know?",
+          "next": "b1"
+        },
+        {
+          "text": "What do I tell them?",
+          "next": "b1"
+        },
+        {
+          "text": "Give me a minute.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "chief",
+      "text": "You can have one.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "chief",
+      "text": "The nursing home's gone. I mean, it's flat. We've got nineteen out. There's thirty-one on the sheet, and the night shift. Two I know for sure. I haven't told the families, so don't you say it. Don't say two.",
+      "replies": [
+        {
+          "text": "Who are they?",
+          "next": "b2"
+        },
+        {
+          "text": "If they ask me?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "chief",
+      "text": "Mrs. Lindahl. And Joey Pike, he's one of mine. He went in twice. He's twenty-three. I've got to go tell his dad, and I'm talking to you.",
+      "next": "c0"
+    },
+    {
+      "id": "b3",
+      "who": "chief",
+      "text": "They're going to ask you. Say we're still in there. We are.",
+      "next": "c0"
+    },
+    {
+      "id": "c0",
+      "who": "narrator",
+      "text": "Somebody gives you the thing the gym teacher uses, with the button. A man in a wet T-shirt has got his keys in his hand, and he's walking to the door past you. There's a little girl holding on to his back pocket.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "man",
+      "text": "My wife's at the home. She's on nights. Get out of the way, please.",
+      "replies": [
+        {
+          "text": "There are wires down. You'll get killed, and then who's got her?",
+          "next": "c2"
+        },
+        {
+          "text": "What's her name?",
+          "next": "c3"
+        },
+        {
+          "text": "(Get out of his way.)",
+          "next": "c4"
+        },
+        {
+          "text": "Let me say this one thing, and then I'll walk you over to the chief myself.",
+          "next": "d0"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "girl",
+      "text": "Who's got who?",
+      "next": "c2b"
+    },
+    {
+      "id": "c2b",
+      "who": "narrator",
+      "text": "He looks down at her. He puts his keys in his other hand. He doesn't sit, but he stops.",
+      "next": "d0"
+    },
+    {
+      "id": "c3",
+      "who": "man",
+      "text": "Kira. Kira Aoki. She's got a blue, they all wear the blue thing.",
+      "next": "c3b"
+    },
+    {
+      "id": "c3b",
+      "who": "narrator",
+      "text": "You write it on your hand. He watches you do it. He stays by the door, but he stays.",
+      "next": "d0"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "He gets as far as the doors. The wind takes one out of his hand. The little girl sits down on the floor, and she won't get up, and he comes back for her.",
+      "next": "d0"
+    },
+    {
+      "id": "d0",
+      "who": "narrator",
+      "text": "You press the button, and it squeals. Three hundred people look up. Now you have to say something.",
+      "replies": [
+        {
+          "text": "It's me. I'm not going to talk long. I'm going to tell you what I know, and then I'll tell you what I don't.",
+          "next": "f1"
+        },
+        {
+          "text": "I don't have any good way to say this.",
+          "next": "f2"
+        },
+        {
+          "text": "Everybody's going to be all right.",
+          "next": "f3",
+          "lie": "Two people are dead, and you know it."
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "They get quiet for that. Somebody turns off a radio.",
+      "replies": [
+        {
+          "text": "The nursing home came down. They're in there now, with lights, and they've been getting people out. They got nineteen. They haven't stopped, and they're not going to.",
+          "next": "g0"
+        },
+        {
+          "text": "Fuller Street's bad, and so is everything behind the school. There are live wires in the water. Please don't go home tonight. I know you want to see it. It'll still be there.",
+          "next": "g0"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "You stop. You hadn't planned to stop. A woman on the bleachers says, \"Just say it, honey.\"",
+      "replies": [
+        {
+          "text": "The nursing home came down. They're in there getting people out. I can't tell you about everybody yet, because I don't know.",
+          "next": "g0"
+        },
+        {
+          "text": "I was in my basement. I came up, and I couldn't tell which way I was looking. I guess you all did, too. Fuller Street's gone.",
+          "next": "g0"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "You see it go across the room, people letting go of each other a little. The chief's by the wall. She looks at you, and then she looks at the floor.",
+      "replies": [
+        {
+          "text": "I mean we've got food coming, and there are blankets.",
+          "next": "g0"
+        },
+        {
+          "text": "No. I shouldn't have said that. I don't know that. I want it to be so.",
+          "next": "g0"
+        }
+      ]
+    },
+    {
+      "id": "g0",
+      "who": "man",
+      "text": "Are there people dead?",
+      "next": "g0b"
+    },
+    {
+      "id": "g0b",
+      "who": "narrator",
+      "text": "He says it in a regular voice. It's quiet enough for that.",
+      "replies": [
+        {
+          "text": "Yes. I can't tell you who. Their people get to hear it first, and not from me with this thing.",
+          "next": "h1"
+        },
+        {
+          "text": "I don't know yet.",
+          "next": "h2",
+          "lie": "You know of two."
+        },
+        {
+          "text": "The chief asked me not to answer that until she's talked to some families. I'm not going to answer it. You all know what that means.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "Nobody screams. There's a sound, but it's more like everybody sitting down. The man with the keys has picked up the little girl, and he's got his mouth against the top of her head.",
+      "replies": [
+        {
+          "text": "Here's what I need. If you've got a truck and a chain, go stand by the trophy case. If you're a nurse, go stand by the stage. If you've got a dry pair of socks on, look at the person next to you.",
+          "next": "i1"
+        },
+        {
+          "text": "I'm not going anyplace. I'll be right here, by this door, all night. If I hear a name, I'll come and find you. I won't do it over the speaker.",
+          "next": "i2"
+        },
+        {
+          "text": "There's a boy who went in there twice tonight to get other people's mothers out. I'm not going to say his name yet. I want you to be thinking about him.",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "narrator",
+      "text": "He nods. The chief has gone out a side door, to tell somebody's father.",
+      "replies": [
+        {
+          "text": "We're going to need trucks. If you've got a truck and a chain, go stand by the trophy case.",
+          "next": "i1"
+        },
+        {
+          "text": "I'll be right here, by this door, all night. If I hear a name, I'll come and find you.",
+          "next": "i2"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "For a second nobody moves. Then a boy about fifteen takes off his socks. After that it's all of them, and they're so glad to have something to do that a few of them run.",
+      "next": "e1"
+    },
+    {
+      "id": "i2",
+      "who": "narrator",
+      "text": "You sit down on a folding chair, by the door. People come up one at a time and tell you a name, and you write them all down. It goes up your arm.",
+      "next": "e2"
+    },
+    {
+      "id": "i3",
+      "who": "narrator",
+      "text": "An older man in a fireman's jacket is standing by the far door. You hadn't seen him come in. The chief has her hand on his back. He heard you. He'd been about to hear it from her.",
+      "next": "e3"
+    },
+    {
+      "id": "e1",
+      "who": "girl",
+      "text": "Can the truck get my cat?",
+      "end": "They get four more out before it's light. One of them is wearing the blue thing. The cat's under the porch, and the porch is on Dover Street now.",
+      "swaps": [
+        {
+          "when": "Kira Aoki died",
+          "text": "They get four more out before it's light. None of them is Kira. Neil's truck was the first one there."
+        }
+      ],
+      "records": [
+        "You were with the town on the night of the storm, and you put people to work"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "At ten after four the chief comes in and looks at your arm, and then she says a name, very low. You have to get up now, and go find somebody.",
+      "end": "You do it seven times before it's light. You never use the speaker.",
+      "records": [
+        "You sat up with the families on the night of the storm, and told seven of them yourself"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You put the thing down on the floor. He's a big man, and he's walking toward you, and people move out of his way. He doesn't hit you. He says, \"Twice?\"",
+      "end": "He asks you to tell it again, all of it, and you only know the one part.",
+      "records": [
+        "You told a room about Joey Pike before his father had been told",
+        "Joey's father has asked you to speak at the funeral"
+      ]
+    }
+  ]
+}

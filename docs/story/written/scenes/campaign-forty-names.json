@@ -1,0 +1,474 @@
+{
+  "id": "campaign-forty-names",
+  "title": "Forty names",
+  "stage": "campaign",
+  "tone": "warm",
+  "pattern": "Asking for money, the first calls",
+  "place": "A little study room at the library",
+  "people": [
+    {
+      "id": "theo",
+      "role": "a volunteer who keeps track of the pledges",
+      "example": "Theo Banks",
+      "age": 22,
+      "knows_you": "Signed up at your table; this is his third day",
+      "wants": "To be good at something",
+      "knows": "What's on the sheet, and that nobody's given yet",
+      "has_wrong": "Thinks everybody you've ever met is waiting to hear from you"
+    },
+    {
+      "id": "marcy",
+      "role": "somebody you worked with a long time ago",
+      "example": "Marcy Dunn",
+      "age": 44,
+      "knows_you": "Shared a desk with you for two years",
+      "wants": "To hear from somebody",
+      "knows": "She got laid off in the spring",
+      "has_wrong": ""
+    },
+    {
+      "id": "pete",
+      "role": "your cousin",
+      "example": "Pete Marsh",
+      "age": 38,
+      "knows_you": "All his life",
+      "wants": "To get off the phone without giving you money",
+      "knows": "You still have his tent",
+      "has_wrong": "Thinks you're in the other party"
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "The campaign has almost no money",
+    "A person you used to work with has lost a job"
+  ],
+  "fills": [
+    "The names on the list are people you really know, the closest first",
+    "What Marcy can give comes from what she has"
+  ],
+  "sources": [
+    "Cassie McClure, 'The Price of Public Service' (creators.com, January 2025). Shape taken: a handler with a sheet, a booked room at the library, calls on the speaker, the wrong person picking up, party getting in the way.",
+    "'The surprising joys of campaign fundraising' (Daily Kos, 2018). Shape taken: people from decades ago, some of them out of work, who are only glad to be called."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Theo has booked a study room with a window in the door. He's put your phone in the middle of the table, and he's got a sheet with forty names on it. He's sharpened four pencils.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "theo",
+      "text": "So how I thought we'd do it is, you call, I write down the number, and then I ring this. I found it at the dollar store, it's a bell. We don't have to do the bell. My mom said not to do the bell.",
+      "replies": [
+        {
+          "text": "Do the bell.",
+          "next": "a3"
+        },
+        {
+          "text": "Let's hold off on the bell.",
+          "next": "a3"
+        },
+        {
+          "text": "Who's first?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "theo",
+      "text": "Okay. Cool. So the first one is Marcy Dunn. You put her down at the top, so I figured she's rich.",
+      "replies": [
+        {
+          "text": "She isn't rich. She's nice.",
+          "next": "b1"
+        },
+        {
+          "text": "I put her first because I'm scared of the rest of them.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "theo",
+      "text": "Marcy Dunn. You put her down at the top, so I figured she's rich.",
+      "replies": [
+        {
+          "text": "She isn't rich. She's nice.",
+          "next": "b1"
+        },
+        {
+          "text": "I put her first because I'm scared of the rest of them.",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "It rings five times. Theo holds a pencil over the paper the whole time.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "marcy",
+      "text": "Hello? Oh my gosh. Oh my gosh, is this who it says it is?",
+      "replies": [
+        {
+          "text": "It's me. How are you?",
+          "next": "b3"
+        },
+        {
+          "text": "Marcy, I'm calling to ask you for money.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "marcy",
+      "text": "I'm all right. I'm, you know. They let the whole floor go in March, so I'm home. I've been painting the bathroom. I've painted it twice. What are you doing? Are you still over there?",
+      "replies": [
+        {
+          "text": "I'm running for office.",
+          "next": "c1"
+        },
+        {
+          "text": "You got laid off? I didn't know that.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "marcy",
+      "text": "You're what? Oh, honey, are you okay? What happened?",
+      "replies": [
+        {
+          "text": "No, I'm fine. I'm running for office.",
+          "next": "c1"
+        },
+        {
+          "text": "I'm sorry. I should have asked how you are.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "marcy",
+      "text": "You are not! You! You used to hide in the supply room when it was somebody's birthday!",
+      "next": "c1b"
+    },
+    {
+      "id": "c1b",
+      "who": "narrator",
+      "text": "Theo points to the sheet. In the first box he's written \"$250?\"",
+      "replies": [
+        {
+          "text": "That's why I'm calling. I'm trying to raise some money for it.",
+          "next": "d1"
+        },
+        {
+          "text": "What about you? You're home, you said. Are you looking?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "marcy",
+      "text": "They called us in, and there was a man with a folder for everybody. I got mine and I thought, well, that's a nice folder. That's what I thought. I'm fine. I've got till about September. Nobody's called, you know? People from work. I think they think it's catching.",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "There was a man with a folder for everybody. I got mine and I thought, well, that's a nice folder. That's what I thought. I'm fine. I've got till about September. Nobody's called, you know? People from work. I think they think it's catching."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I should have called. I'm calling now because I need something, and I feel bad about it.",
+          "next": "d1"
+        },
+        {
+          "text": "I was going to ask you for money, and I'm not going to.",
+          "next": "d2"
+        },
+        {
+          "text": "(Don't ask. Just talk to her.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "marcy",
+      "text": "Well, how much? I don't have much. I could do ten. Is ten stupid?",
+      "replies": [
+        {
+          "text": "Ten's not stupid. You'd be the first one.",
+          "next": "f1"
+        },
+        {
+          "text": "Keep it. Come knock on doors with me.",
+          "next": "f2"
+        },
+        {
+          "text": "Could you do twenty-five?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "marcy",
+      "text": "Oh. Sure. Yeah. I could do that. I'd just have to do it on the first.",
+      "replies": [
+        {
+          "text": "No, ten. I don't know why I said that.",
+          "next": "f1"
+        },
+        {
+          "text": "The first is fine. Thank you.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "marcy",
+      "text": "Now you've got to tell me how much. Because I'm going to lie here tonight and think about it.",
+      "replies": [
+        {
+          "text": "Whatever you want. Ten dollars.",
+          "next": "f1"
+        },
+        {
+          "text": "Come knock on doors with me.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "You talk for half an hour. She tells you about the bathroom, and a man named Gary. Theo has put down the pencil. He's looking out the window in the door at some kids.",
+      "next": "f4"
+    },
+    {
+      "id": "f1",
+      "who": "marcy",
+      "text": "I'm the first one? Put my name on it. Can you put my name on something?",
+      "next": "g0"
+    },
+    {
+      "id": "f2",
+      "who": "marcy",
+      "text": "On doors? Like, I'd talk to people?",
+      "replies": [
+        {
+          "text": "You talked to me for two years.",
+          "next": "f2b"
+        },
+        {
+          "text": "You'd get out of the bathroom.",
+          "next": "f2b"
+        }
+      ]
+    },
+    {
+      "id": "f2b",
+      "who": "marcy",
+      "text": "What do I wear?",
+      "next": "g0"
+    },
+    {
+      "id": "f3",
+      "who": "marcy",
+      "text": "Okay. I'll write it down. It was good to hear from you. I thought somebody died.",
+      "next": "g0"
+    },
+    {
+      "id": "f4",
+      "who": "marcy",
+      "text": "Listen to me go on. You called me for something, didn't you? You don't have to say it. Send me a thing in the mail.",
+      "next": "g0"
+    },
+    {
+      "id": "g0",
+      "who": "theo",
+      "text": "So do I ring it?",
+      "replies": [
+        {
+          "text": "Ring it.",
+          "next": "g1"
+        },
+        {
+          "text": "She's out of work, Theo.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "He rings it. A librarian comes and looks in the window at you both.",
+      "next": "g3"
+    },
+    {
+      "id": "g2",
+      "who": "theo",
+      "text": "I know. I heard. I didn't know what to do with my face.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "theo",
+      "text": "So that's one. This next one says \"Pete, cousin.\" There's a little star by it.",
+      "replies": [
+        {
+          "text": "That's a warning.",
+          "next": "h1"
+        },
+        {
+          "text": "Pete's got a boat.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "pete",
+      "text": "If this is about the tent, I don't need the tent.",
+      "replies": [
+        {
+          "text": "It isn't the tent. I'm running for office, and I'm raising money.",
+          "next": "h2"
+        },
+        {
+          "text": "You can have the tent back for a hundred dollars.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "pete",
+      "text": "For which side?",
+      "replies": [
+        {
+          "text": "You know which side.",
+          "next": "h4"
+        },
+        {
+          "text": "Does it matter? I'm your cousin.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "pete",
+      "text": "That's my tent!",
+      "replies": [
+        {
+          "text": "I'm running for office, Pete. Everything's for sale.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "pete",
+      "text": "See, I thought you were with us. Mom said you were with us. I can't give to that. It's nothing against you. I'll buy you lunch. I'll buy you a lunch that costs a hundred dollars.",
+      "replies": [
+        {
+          "text": "Then buy me the lunch and write \"lunch\" on the check.",
+          "next": "h5"
+        },
+        {
+          "text": "You'd rather see some stranger get it?",
+          "next": "h6"
+        },
+        {
+          "text": "Okay. How's your mom?",
+          "next": "h7"
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "who": "pete",
+      "text": "I don't think that's allowed. Is that allowed?",
+      "next": "i1"
+    },
+    {
+      "id": "h6",
+      "who": "pete",
+      "text": "I'd rather not talk about it. I'd rather go to the lake and not talk about it, like a family.",
+      "next": "i1"
+    },
+    {
+      "id": "h7",
+      "who": "pete",
+      "text": "She's good. She's voting for you. Don't tell her I didn't.",
+      "next": "i1"
+    },
+    {
+      "id": "i1",
+      "who": "theo",
+      "text": "That's thirty-eight more. I moved one of them. It says \"Dad's friend from the bank?\" with a question mark.",
+      "swaps": [
+        {
+          "when": "met",
+          "text": "That's thirty-eight more. I moved one of them. It says \"guy with the bank?\" with a question mark."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Give me the bank. Let's get it over with.",
+          "next": "e1"
+        },
+        {
+          "text": "You call one. You're better at it than you think.",
+          "next": "e2"
+        },
+        {
+          "text": "I need a minute.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "He slides you the phone. He's chewed one of the pencils flat.",
+      "end": "You call all thirty-eight. The man from the bank gives you five hundred dollars in under a minute and never asks what you're running for.",
+      "records": [
+        "You have your first money, and most of it's from one banker",
+        "Theo Banks is your treasurer now, because he had the sheet"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "theo",
+      "text": "Me? Who would I say I am?",
+      "end": "He says he's Theo and he's twenty-two and he's never done this. He gets four people in a row. He forgets to ask two of them for money, and they send it anyway.",
+      "records": ["Theo Banks is raising money for you, and he's good at it"]
+    },
+    {
+      "id": "e3",
+      "who": "theo",
+      "text": "Take as long as you want. We've got the room till six.",
+      "end": "You make eleven more calls and quit. There's enough for the signs, and there isn't enough for the mail.",
+      "records": [
+        "You raised a little, and you still owe people calls",
+        "You don't have the money to mail anything"
+      ]
+    }
+  ]
+}

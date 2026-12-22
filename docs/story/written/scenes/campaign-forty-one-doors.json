@@ -1,0 +1,287 @@
+{
+  "id": "campaign-forty-one-doors",
+  "title": "I told forty-one people",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "B14 Your past comes out: the person who repeated it",
+  "place": "The back of a parked car with your signs in it",
+  "people": [
+    {
+      "id": "gabe",
+      "role": "your best volunteer",
+      "example": "Gabe Linden",
+      "age": 24,
+      "knows_you": "Every weekend since spring",
+      "wants": "For you to have a good reason",
+      "knows": "What he told people, and which houses",
+      "has_wrong": "Thought you couldn't lie"
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "The paper has shown that you told a lie in public",
+    "A volunteer of yours has been defending you"
+  ],
+  "fills": ["The lie is the one on your record; in the lines it's the bus tax"],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC001 and SBC034. Shape taken: a person who starts with the small thing he can say and gets to the big one late.",
+    "docs/story/scene-patterns.json, B14."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Gabe is sitting on the bumper of his car with the back open and your signs in it. He usually has a list by now and a joke about somebody's dog. He's got the newspaper folded up small.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gabe",
+      "text": "There's a guy on Alder who gave me a sandwich. Because I was so nice about it. I stood there for like twenty minutes, and I told him you never asked for that tax. I said Whitlock was making it up.",
+      "replies": [
+        {
+          "text": "Gabe.",
+          "next": "a3"
+        },
+        {
+          "text": "I saw the paper. I was going to call you.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "gabe",
+      "text": "No, hang on. I want to do this in order.",
+      "next": "b0"
+    },
+    {
+      "id": "a4",
+      "who": "gabe",
+      "text": "When?",
+      "replies": [
+        {
+          "text": "Today.",
+          "next": "b0"
+        },
+        {
+          "text": "I don't know. I didn't want to.",
+          "next": "b0"
+        }
+      ]
+    },
+    {
+      "id": "b0",
+      "who": "gabe",
+      "text": "I went home, and I counted. I keep the sheets. It was forty-one houses. I told forty-one people that it was a lie. I called her a liar. I don't even talk like that. I ate the guy's sandwich.",
+      "swaps": [
+        {
+          "when": "your opponent is a man",
+          "text": "I went home, and I counted. I keep the sheets. It was forty-one houses. I told forty-one people that it was a lie. I called him a liar. I don't even talk like that. I ate the guy's sandwich."
+        }
+      ],
+      "replies": [
+        {
+          "text": "You didn't know. That's on me, it isn't on you.",
+          "next": "c1"
+        },
+        {
+          "text": "It's one thing, Gabe. Everything else I told you is true.",
+          "next": "c2"
+        },
+        {
+          "text": "I should have told you before you went out.",
+          "next": "c3"
+        },
+        {
+          "text": "You shouldn't have called anybody a liar.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "gabe",
+      "text": "Yeah, but they don't know that. They just know a guy in a green jacket came by. I can't wear the jacket.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "gabe",
+      "text": "But how do I know that? I'm not being mean. I really want to know how I'd know.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "gabe",
+      "text": "You saw me go. You gave me the water bottles. You said, \"Give them hell.\"",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "gabe",
+      "text": "Wow.",
+      "next": "c4b"
+    },
+    {
+      "id": "c4b",
+      "who": "narrator",
+      "text": "He opens up the newspaper, and folds it again the same way.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "gabe",
+      "text": "My sister said, \"They all lie, what did you think?\" And I said you didn't. I got really mad at her. She made me this big breakfast after, because she felt bad for me.",
+      "replies": [
+        {
+          "text": "Are you quitting?",
+          "next": "f1"
+        },
+        {
+          "text": "I'll go back with you. All forty-one.",
+          "next": "g1"
+        },
+        {
+          "text": "Your sister's right. You ought to know that going in.",
+          "next": "h1"
+        },
+        {
+          "text": "I'm sorry.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "gabe",
+      "text": "Don't say that. Why would you say that?",
+      "replies": [
+        {
+          "text": "Because I don't want you to be surprised again.",
+          "next": "f1"
+        },
+        {
+          "text": "I'm sorry. That was a lousy thing to say.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "gabe",
+      "text": "Okay. I thought that would do more, when you said it.",
+      "replies": [
+        {
+          "text": "What would do more?",
+          "next": "h3"
+        },
+        {
+          "text": "So did I.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "gabe",
+      "text": "I don't know. Go tell the guy on Alder.",
+      "replies": [
+        {
+          "text": "Get in. I'll go right now.",
+          "next": "g1"
+        },
+        {
+          "text": "I can't go to every door and say that.",
+          "next": "f1b"
+        }
+      ]
+    },
+    {
+      "id": "f1b",
+      "who": "gabe",
+      "text": "I did.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "gabe",
+      "text": "I like you. That's what's so stupid. I still want you to win. I just don't think I can say it to people anymore, like out loud, with my face.",
+      "replies": [
+        {
+          "text": "Then do the phones. Do the signs. You don't have to say anything.",
+          "next": "e2"
+        },
+        {
+          "text": "I understand. Leave the signs.",
+          "next": "e3"
+        },
+        {
+          "text": "Come with me and watch me say it.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "gabe",
+      "text": "All of them?",
+      "replies": [
+        {
+          "text": "All of them. You keep the sheet.",
+          "next": "g2"
+        },
+        {
+          "text": "We'll start with the sandwich.",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "He looks at the signs, and he shuts the back of the car. He gets in on the wrong side, and then he remembers it's his car.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "gabe",
+      "text": "What are you going to say?",
+      "replies": [
+        {
+          "text": "That you told them what I told you, and I lied.",
+          "next": "e1"
+        },
+        {
+          "text": "I don't know. I'll see what comes out.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "The man on Alder has a napkin in his shirt. You tell him. He listens to all of it. \"I voted already,\" he says. \"I mailed it Monday.\"",
+      "end": "You do nineteen of the forty-one before it's too dark. Six of them shut the door. Gabe wears the jacket.",
+      "records": [
+        "You went back to the houses where Gabe Linden had vouched for you, and told them the truth",
+        "Gabe Linden is staying"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "gabe",
+      "text": "I can fold stuff.",
+      "end": "He folds eleven hundred letters. He doesn't read one of them out loud the way he used to.",
+      "records": ["Gabe Linden is still with you, but he won't knock on doors"]
+    },
+    {
+      "id": "e3",
+      "who": "gabe",
+      "text": "Okay.",
+      "end": "He leaves them stacked against the wall, neat, the small ones in front. He votes. He doesn't tell you who for, and you don't ask.",
+      "records": ["Gabe Linden quit your campaign because you lied"]
+    }
+  ]
+}

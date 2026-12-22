@@ -1,0 +1,316 @@
+{
+  "id": "the-work-page-three",
+  "title": "Page three",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "A floor speech; B7-06 Before the roll is called",
+  "place": "The floor of the statehouse",
+  "people": [
+    {
+      "id": "pres",
+      "role": "the member in the chair",
+      "example": "Speaker Alma Reese",
+      "age": 63,
+      "knows_you": "You're in the back row",
+      "wants": "To vote before supper",
+      "knows": "It's going to pass, unless something happens",
+      "has_wrong": ""
+    },
+    {
+      "id": "other",
+      "role": "the member who wrote the bill",
+      "example": "Rep. Danny Ruiz",
+      "age": 39,
+      "knows_you": "You eat lunch with him",
+      "wants": "For kids like he was to be able to earn",
+      "knows": "What it was like to need the money at fourteen",
+      "has_wrong": "Thinks a kid can say no to a boss"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "A bill to let younger kids work nights is on the floor",
+    "You're against it",
+    "You know a girl who worked nights and got hurt"
+  ],
+  "fills": [
+    "The bill and who wrote it are the real ones in that session",
+    "The girl, where she worked and how she was hurt come from your record",
+    "If you're for the bill, this isn't the scene"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B7-06, Before the roll is called.",
+    "Seattle City Council debate, October 18, 2017 (Seattle Public Library transcript). Shape taken: the best answers start from a job somebody had at fourteen or so and what the pay was for."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Danny Ruiz has just sat down to a lot of clapping. It's his bill, and you eat lunch with him. The Speaker looks out over the desks, and everybody's looking at the clock, and you stand up.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "pres",
+      "text": "The member in the back. For what purpose?",
+      "replies": [
+        {
+          "text": "To speak against the bill.",
+          "next": "a3"
+        },
+        {
+          "text": "To say something before we vote.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "pres",
+      "text": "You have ten minutes. You don't have to use them.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "Somebody laughs. You haven't got it written down. You've got the first line, on a card, and you leave it on the desk.",
+      "replies": [
+        {
+          "text": "I sit with Danny at lunch. I like him, and I think he believes every word he just said. I want you all to know that before I tell you he's wrong.",
+          "next": "b1"
+        },
+        {
+          "text": "This bill's four pages long. I'd like you to turn to the third one, because I don't think anybody's read it. I hadn't, until last night.",
+          "next": "b2"
+        },
+        {
+          "text": "I know a girl who works at a laundry. She's fifteen. I signed a piece of paper about her once, and I've thought about it ever since.",
+          "next": "b3",
+          "swaps": [
+            {
+              "when": "you didn't sign her papers",
+              "text": "I know a girl who works at a laundry. She's fifteen. I saw her hands once, and I've thought about it ever since."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "Danny puts two fingers up to his forehead and tips them at you. A few people put down their pens.",
+      "next": "c0"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You hear paper turning. It goes around the whole room, a little at a time.",
+      "replies": [
+        {
+          "text": "It says \"until two in the morning.\" It says it once, in the middle of a line about something else. A fourteen-year-old, on a school night, until two in the morning.",
+          "next": "c0"
+        },
+        {
+          "text": "It takes out the part about the machines. That's all it says, \"strike lines nine through fourteen.\" Go look up what was on nine through fourteen. It's a list, and every one of those things has a blade or a roller.",
+          "next": "c0"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "It gets quiet in the front, where they'd been talking.",
+      "replies": [
+        {
+          "text": "She wears her sleeve pulled down. It was a presser. It comes down whether your arm's in there or not. She told me it was her own fault, because she was tired.",
+          "next": "c0"
+        },
+        {
+          "text": "Her mother knew. I knew. Her boss knew, and he's not a bad man, he let her sit down. Every one of us knew how old she was, and every one of us figured it was up to somebody else.",
+          "next": "c0"
+        }
+      ]
+    },
+    {
+      "id": "c0",
+      "who": "other",
+      "text": "Would you yield for a question?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "c2"
+        },
+        {
+          "text": "In a minute, Danny. Let me finish this.",
+          "next": "c1"
+        },
+        {
+          "text": "No.",
+          "next": "c1b"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "You go on for a while. You say what you know about being tired. When you stop for a breath he's still on his feet, with one hand on the back of his chair.",
+      "next": "c1y"
+    },
+    {
+      "id": "c1y",
+      "who": "other",
+      "text": "Now?",
+      "next": "c3"
+    },
+    {
+      "id": "c1b",
+      "who": "pres",
+      "text": "The member doesn't yield.",
+      "next": "c1c"
+    },
+    {
+      "id": "c1c",
+      "who": "narrator",
+      "text": "You go on. You say what you know about being tired. But they've quit looking at you. They're looking at Danny, who's still standing there with his hand on his chair.",
+      "replies": [
+        {
+          "text": "All right. Go ahead, Danny.",
+          "next": "c2"
+        },
+        {
+          "text": "I've got more to say, and then I'll sit down.",
+          "next": "f0"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "other",
+      "text": "I appreciate it.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "other",
+      "text": "I was fourteen. My father was in the hospital. I worked at a cannery, nights, and I lied about my age, because they had this same law. If they'd caught me, we'd have lost the house. So what I want to know is, what do you tell that kid? He's not going to stop. He's just going to lie, like I did, and then nobody's watching out for him at all.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "There's clapping, and it's not only from his side. It's a real question, and he means it. He sits down to hear what you'll say.",
+      "replies": [
+        {
+          "text": "I'd tell him I'm sorry. I'd tell him we should have been paying his father, so he could've been in school. That's what's wrong here, Danny. We're all sitting in here fixing the wrong end of it.",
+          "next": "d1"
+        },
+        {
+          "text": "I don't have a good answer to that. You needed the money. I just don't think the answer's to make it all right for the cannery. They knew you were lying. They liked it.",
+          "next": "d2"
+        },
+        {
+          "text": "You came out fine, and you've got all your fingers. Not everybody did, and those people don't get elected to anything. They're not here to ask me a question.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "Danny doesn't nod, but he doesn't look away, either. In the second row a woman who hasn't said a word all session has taken her glasses off.",
+      "next": "f0"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "\"They did,\" Danny says. He isn't supposed to talk without a microphone, and the Speaker lets it go.",
+      "next": "f0"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "There's a noise in the room like a chair being pushed back. You can't tell if that went too far. Danny's looking at his own hands.",
+      "next": "f0"
+    },
+    {
+      "id": "f0",
+      "who": "narrator",
+      "text": "The Speaker holds up two fingers. That's two minutes. Now you have to finish.",
+      "replies": [
+        {
+          "text": "I'm not asking you to vote no forever. Take out page three. Take out the machines and the two in the morning, and send it back, and I'll vote for the rest of it with Danny.",
+          "next": "g1"
+        },
+        {
+          "text": "Her name's Rosa Delgado. She goes to the school you drive past to get here. If you vote for this, I'd like you to go and tell her about it yourselves.",
+          "next": "g2"
+        },
+        {
+          "text": "Somebody in here is going to go home tonight and tell a fourteen-year-old to turn the light off and go to bed. I'd just like you to think about that when they call your name. That's all I've got.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Danny's already writing. He holds up the page with a line through it, so you can see it from there, and then he scratches out something else.",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "other",
+      "text": "Madam Speaker, could we have ten minutes?",
+      "next": "e1"
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "You'd told yourself you wouldn't say her name. It's in the record now. A reporter up in the gallery is writing it down.",
+      "next": "e2"
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "You sit down. Nobody claps, not right away. The Speaker looks at the clock, and then she says to call the roll.",
+      "next": "e3"
+    },
+    {
+      "id": "e1",
+      "who": "pres",
+      "text": "Ten. And I mean ten.",
+      "end": "They take forty. It comes back without page three, and you and Danny both vote for it. Some of your own people say you gave him what he wanted.",
+      "records": [
+        "You got the machines and the night hours out of the bill, and then voted for it",
+        "Danny Ruiz trusts you"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "pres",
+      "text": "The clerk will call the roll.",
+      "end": "The bill loses by three. By Monday the laundry has let Rosa go, and there's a man with a camera outside her school.",
+      "records": [
+        "Your speech stopped the bill",
+        "You said Rosa Delgado's name on the floor, and she lost her job over it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "It passes by two. You hear every name. The woman in the second row votes no, and that's against her own side, and she doesn't look at anybody.",
+      "end": "Danny sits down across from you at lunch the next day. He asks if you want his pickle.",
+      "swaps": [
+        {
+          "when": "chose:d3",
+          "text": "Danny eats at another table the next day."
+        }
+      ],
+      "records": [
+        "You spoke against the bill, and it passed anyway",
+        "A member from the other side voted with you"
+      ]
+    }
+  ]
+}

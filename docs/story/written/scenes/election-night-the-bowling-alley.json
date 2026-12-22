@@ -1,0 +1,384 @@
+{
+  "id": "election-night-the-bowling-alley",
+  "title": "They want you out there",
+  "stage": "election-night",
+  "tone": "warm",
+  "pattern": "Election night, and you win",
+  "place": "A bowling alley",
+  "people": [
+    {
+      "id": "sis",
+      "role": "your sister",
+      "example": "Jo Marsh",
+      "age": 37,
+      "knows_you": "All your life",
+      "wants": "For you to stop looking at the numbers and look at her",
+      "knows": "You won. She's known for four minutes.",
+      "has_wrong": "Thinks the hard part's over"
+    },
+    {
+      "id": "opp",
+      "role": "the one you beat",
+      "example": "Curtis Bell",
+      "age": 58,
+      "knows_you": "You ran against him all year",
+      "wants": "To get through the call",
+      "knows": "He's cleaned out his desk already",
+      "has_wrong": "Thought he'd win by ten"
+    }
+  ],
+  "needs": [
+    "It's election night, and you've won",
+    "The one you beat was already in the office",
+    "You have a brother or sister, or somebody as close"
+  ],
+  "fills": [
+    "What you said you'd do comes from your promises on record; in the lines it's the clinic",
+    "The opponent and how long he's been there come from the record",
+    "Your sister can be a brother or your oldest friend"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, B34, the call from the other end.",
+    "Santa Barbara Corpus of Spoken American English, SBC002, people talking over each other at a party, for how news gets across a loud room in pieces."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your sister Jo has you by both arms, next to the shoe counter. She's yelling, and so is everybody. Somebody just got a strike, too.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "sis",
+      "text": "You won! You won! They just said it! You were in the bathroom!",
+      "replies": [
+        {
+          "text": "Who said it?",
+          "next": "a3"
+        },
+        {
+          "text": "Are you sure?",
+          "next": "a3"
+        },
+        {
+          "text": "What?",
+          "next": "a2b"
+        }
+      ]
+    },
+    {
+      "id": "a2b",
+      "who": "sis",
+      "text": "YOU WON!",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "sis",
+      "text": "Channel 9! And the other one! I saw it with my own eyes, it had your face and then a little check mark. It's a terrible picture. You look like you're about to sneeze.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "Your phone is buzzing in her other hand. The screen says it's Curtis Bell, who's had this seat for sixteen years, and who you've been running against since January.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "sis",
+      "text": "Don't answer that. Let him sweat.",
+      "replies": [
+        {
+          "text": "Give it here.",
+          "next": "b1"
+        },
+        {
+          "text": "What if he wants a recount?",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "who": "sis",
+      "text": "Then he can have one. Answer it. No, don't answer it. Oh, my God, answer it.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "opp",
+      "text": "This is Curtis Bell.",
+      "replies": [
+        {
+          "text": "Mr. Bell.",
+          "next": "b2"
+        },
+        {
+          "text": "Curtis. I can hardly hear you.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "opp",
+      "text": "Well, I'm calling to say you got me. I didn't think you would. I told my wife ten points. She had you by two.",
+      "replies": [
+        {
+          "text": "She was right.",
+          "next": "b3"
+        },
+        {
+          "text": "You ran a good race.",
+          "next": "b4"
+        },
+        {
+          "text": "Thank you for calling. I know it wasn't easy.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "opp",
+      "text": "She always is. She's asleep. She went to bed at nine, she said, \"Let me know.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "opp",
+      "text": "Don't. You'll have plenty of people telling you things like that starting tomorrow. You said I'd fallen asleep up there. That's what I kept hearing, all year.",
+      "next": "c1",
+      "replies": [
+        {
+          "text": "I believed it when I said it.",
+          "next": "c1"
+        },
+        {
+          "text": "I'm sorry about that one.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "opp",
+      "text": "I'll tell you something, for free. There's a woman named Alma Pruitt. She'll call you on the first of the month about her water. There's nothing you can do about it. Take the call.",
+      "replies": [
+        {
+          "text": "For sixteen years?",
+          "next": "c2"
+        },
+        {
+          "text": "I will.",
+          "next": "c2"
+        },
+        {
+          "text": "What's wrong with her water?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "opp",
+      "text": "Nothing. We tested it five times. She likes to talk.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "opp",
+      "text": "Every month. I'm going to miss that, I think. Isn't that something. All right. Good night.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "He's gone. Somebody has turned off the music, and the pins, and people are banging on the ball returns. They want you up on the counter with the shoes.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "sis",
+      "text": "They want you out there. Go. You've got frosting on you. Go.",
+      "replies": [
+        {
+          "text": "What do I say?",
+          "next": "d3"
+        },
+        {
+          "text": "(Get up on the counter.)",
+          "next": "f0"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "sis",
+      "text": "Say thank you. Say you're going to do the clinic. Don't say anything about bowling.",
+      "next": "f0"
+    },
+    {
+      "id": "f0",
+      "who": "narrator",
+      "text": "You get up. There are about a hundred of them, and half are in rented shoes. It takes a long time to get quiet. Now you have to say something.",
+      "replies": [
+        {
+          "text": "I just talked to Curtis Bell.",
+          "next": "g1"
+        },
+        {
+          "text": "I was in the bathroom. I missed it.",
+          "next": "g2"
+        },
+        {
+          "text": "I can't see any of you. Could somebody get that light?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Some of them boo.",
+      "replies": [
+        {
+          "text": "No, come on. Sixteen years. I couldn't get my own sister to call me that fast.",
+          "next": "g1b",
+          "swaps": [
+            {
+              "when": "your brother or friend is in this part",
+              "text": "No, come on. Sixteen years. He picked up the phone himself."
+            }
+          ]
+        },
+        {
+          "text": "He told me about a woman who calls about her water. I'm going to take the call.",
+          "next": "g1c"
+        }
+      ]
+    },
+    {
+      "id": "g1b",
+      "who": "narrator",
+      "text": "They let it go. One man in the back claps for him, by himself, and keeps going until a few more do.",
+      "next": "h0"
+    },
+    {
+      "id": "g1c",
+      "who": "narrator",
+      "text": "\"Alma!\" somebody yells, and there's a big laugh. It seems like everybody in town knew about Alma but you.",
+      "next": "h0"
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "That's the biggest laugh you'll ever get in your life, and it wasn't hard.",
+      "next": "h0"
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "The light goes off. Now you can see them. There's the man from the feed store, and your old boss. There's somebody crying who you've never seen before.",
+      "next": "h0"
+    },
+    {
+      "id": "h0",
+      "who": "narrator",
+      "text": "It gets quiet again. They want more than that.",
+      "replies": [
+        {
+          "text": "I said I'd open the clinic. I'm going to say it again, so you all heard me.",
+          "next": "i1"
+        },
+        {
+          "text": "I don't know how to do this job. I'm going to need you to tell me when I'm doing it wrong.",
+          "next": "i2"
+        },
+        {
+          "text": "There are people in this town who are sick about this tonight. I work for them, too.",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "The noise that comes back is something you can feel in the counter. Jo isn't yelling. She's looking at you, and she looks a little scared.",
+      "replies": [
+        {
+          "text": "By spring.",
+          "next": "e1",
+          "lie": "You have no idea if it can be done by spring."
+        },
+        {
+          "text": "I don't know how long it takes. I'll tell you when I know.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "narrator",
+      "text": "\"We will!\" yells a woman in the back, and she means it, and you know her, and she will.",
+      "replies": [
+        {
+          "text": "Good. Not tonight, though.",
+          "next": "e2"
+        },
+        {
+          "text": "Start with that one. She's had practice.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "who": "narrator",
+      "text": "They don't cheer for that. A few of them nod. A man looks down and works on the lane oil on his shoe.",
+      "replies": [
+        {
+          "text": "Go easy on your neighbors tomorrow. That's all. Who's got the cake?",
+          "next": "e3"
+        },
+        {
+          "text": "Some of them are in here, I'll bet. I saw you come in for the cake.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "It just came out. It's what the noise wanted. Omar, who runs your campaign, has quit clapping.",
+      "end": "\"By spring\" is on the front page. There's no building and no doctor, and it's already November.",
+      "records": [
+        "You won, and Curtis Bell called you",
+        "You promised the clinic by spring"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "You get down. Jo has your coat, and she's put your shoes in a bag, because you're still wearing the bowling ones.",
+      "end": "You lie there until four with your eyes open. On the first of the month the phone rings, and it's Alma Pruitt.",
+      "records": [
+        "You won, and Curtis Bell called you",
+        "You made them no promise about when"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "sis",
+      "text": "That was weird. That was good, though. It was kind of weird.",
+      "end": "One of the other side's people is at the next lane. He finishes his frame, and comes over, and shakes your hand without saying anything.",
+      "records": [
+        "You won, and Curtis Bell called you",
+        "You said that you work for the ones who voted against you, too"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "id": "campaign-you-have-my-key",
+  "title": "I love you, and no",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "A friend who won't back you",
+  "place": "Your best friend's driveway",
+  "people": [
+    {
+      "id": "friend",
+      "role": "your best friend",
+      "example": "Renee Castillo",
+      "age": 36,
+      "knows_you": "Since high school. She has a key to your place.",
+      "wants": "To tell you herself before you hear it",
+      "knows": "What you're like when you want something",
+      "has_wrong": "She may not have anything wrong"
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "You have a close friend of many years",
+    "Your friend differs with you on a stand you're running on"
+  ],
+  "fills": [
+    "The stand you differ on comes from both records; in the lines it's the school tax",
+    "A man in this part works the same way"
+  ],
+  "sources": [
+    "docs/story/scene-patterns.json, A29, on what a race does to a long friendship.",
+    "Santa Barbara Corpus of Spoken American English, SBC001, two friends and a visitor working. Shape taken: the hands stay busy while the hard part gets said."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've brought Renee a yard sign, the first one off the stack. She's in the driveway washing her car, and she looks at the sign, and she keeps washing.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "friend",
+      "text": "They came out nice.",
+      "replies": [
+        {
+          "text": "I got you the good corner. The first one.",
+          "next": "a3"
+        },
+        {
+          "text": "Where do you want it?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "friend",
+      "text": "Put it down a second. Lean it on the, no, not on the car. Hold this hose.",
+      "replies": [
+        {
+          "text": "What's the matter?",
+          "next": "b1"
+        },
+        {
+          "text": "(Hold the hose.)",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "friend",
+      "text": "I practiced this. I was going to do it at dinner, and I had a whole thing. I can't put it up.",
+      "replies": [
+        {
+          "text": "Because of your neighbors?",
+          "next": "b2"
+        },
+        {
+          "text": "Because of work?",
+          "next": "b2"
+        },
+        {
+          "text": "You can't, or you won't?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "friend",
+      "text": "No. It'd be so much easier if it was that. I could just say it was that, couldn't I?",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "friend",
+      "text": "I won't. Okay. I won't.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "friend",
+      "text": "I'm not voting for you.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "The water's running out of the hose onto your shoes.",
+      "replies": [
+        {
+          "text": "That's not funny.",
+          "next": "c1"
+        },
+        {
+          "text": "You're voting for the other one?",
+          "next": "c2"
+        },
+        {
+          "text": "Why?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "friend",
+      "text": "I know it's not.",
+      "next": "c3b"
+    },
+    {
+      "id": "c2",
+      "who": "friend",
+      "text": "I don't know. Maybe. Maybe I'll just skip that line. I've been thinking about it so much, I burned the rice twice.",
+      "next": "c3b"
+    },
+    {
+      "id": "c3",
+      "who": "friend",
+      "text": "You want the real one?",
+      "next": "c3b"
+    },
+    {
+      "id": "c3b",
+      "who": "friend",
+      "text": "It's the school tax. You want to do away with it. My kid's teacher buys the paper towels. And I've told you that. I told you that a year ago in your kitchen, and you said, \"That's a good point.\" And then I got your thing in the mail.",
+      "swaps": [
+        {
+          "when": "you're for raising the school tax",
+          "text": "It's the school tax. You want to raise it. I sat there with my mom and her tax bill at my table, I've told you about that. I told you that a year ago in your kitchen, and you said, \"That's a good point.\" And then I got your thing in the mail."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I thought about what you said. I still came down on the other side.",
+          "next": "d1"
+        },
+        {
+          "text": "I never said I'd change my mind.",
+          "next": "d2"
+        },
+        {
+          "text": "It's one thing. You agree with me on everything else.",
+          "next": "d3"
+        },
+        {
+          "text": "So nineteen years, and it's a tax.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "friend",
+      "text": "But you didn't tell me that. That's what I'm saying. You let me think I got somewhere.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "friend",
+      "text": "No, you said, \"That's a good point.\" Do you know how many people you say that to? I've heard you say it to a waiter.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "friend",
+      "text": "I agree with you about dogs. I agree with you about my ex-husband. I don't know if we agree on that much else, we just never had to check.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "friend",
+      "text": "Don't do that. Don't make it nineteen years. I'm trying really hard to make it not be the nineteen years.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "She takes the hose from you and does the wheel she's already done.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "friend",
+      "text": "I would do anything for you. I'd drive you to the hospital. I'd lie to the cops. I just don't think I want you in charge of the schools.",
+      "replies": [
+        {
+          "text": "Would I be bad at it?",
+          "next": "g1"
+        },
+        {
+          "text": "People are going to ask where you are.",
+          "next": "g2"
+        },
+        {
+          "text": "Okay. Can you at least not tell anybody?",
+          "next": "g3"
+        },
+        {
+          "text": "Then help me get it right. Tell me what I've got wrong.",
+          "next": "g4"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "friend",
+      "text": "I think you'd be good at it. That's what scares me. You'd get it done.",
+      "replies": [
+        {
+          "text": "That's the nicest thing anybody's said about me all week.",
+          "next": "h1"
+        },
+        {
+          "text": "And you'd still vote the other way.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "friend",
+      "text": "Yeah.",
+      "next": "i1"
+    },
+    {
+      "id": "g2",
+      "who": "friend",
+      "text": "I know. I thought about that. What do you want me to say to them?",
+      "replies": [
+        {
+          "text": "Say you're sick.",
+          "next": "h2"
+        },
+        {
+          "text": "Tell them the truth.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "friend",
+      "text": "I'm not going to be sick till November.",
+      "next": "i1"
+    },
+    {
+      "id": "h3",
+      "who": "friend",
+      "text": "I don't think you mean that. I think you'll hate it. But all right.",
+      "next": "i1"
+    },
+    {
+      "id": "g3",
+      "who": "friend",
+      "text": "I haven't told anybody. I wanted to tell you first. I told my sister. She said I should just put up the sign.",
+      "next": "i1"
+    },
+    {
+      "id": "g4",
+      "who": "friend",
+      "text": "You really want that? Or is it, \"That's a good point\"?",
+      "replies": [
+        {
+          "text": "I really want it.",
+          "next": "h4"
+        },
+        {
+          "text": "I don't know. I'm mad at you.",
+          "next": "h5"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "friend",
+      "text": "Then come in. I've still got my mom's folder. It's going to take a while, and you can't eat while you do it.",
+      "next": "e3"
+    },
+    {
+      "id": "h5",
+      "who": "friend",
+      "text": "Good. You ought to be. I was starting to get worried.",
+      "next": "i1"
+    },
+    {
+      "id": "i1",
+      "who": "friend",
+      "text": "Are you still coming Sunday?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "e1"
+        },
+        {
+          "text": "I don't know. I'll call you.",
+          "next": "e2"
+        },
+        {
+          "text": "You keep the sign. Put it in the garage.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "friend",
+      "text": "Okay. Bring the big bowl.",
+      "end": "You come on Sunday. You both talk about dogs.",
+      "records": [
+        "Renee Castillo isn't voting for you, and she told you to your face",
+        "You and Renee are still friends"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "friend",
+      "text": "Okay.",
+      "end": "You don't call. In October somebody asks you how Renee is, and you say she's good.",
+      "records": [
+        "Renee Castillo isn't voting for you",
+        "You and Renee haven't talked since"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "You're there until dark. She's right about two things and wrong about one, and you're not going to agree on the rest of it.",
+      "end": "You change the two things. The other side says you flip-flopped. Renee still doesn't put up the sign.",
+      "records": [
+        "You changed your plan for the schools after Renee Castillo went over it with you",
+        "The other side is saying that you changed your story"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "friend",
+      "text": "In the garage?",
+      "end": "It stays in the garage. Her daughter finds it and puts it up in her own window, facing in.",
+      "records": [
+        "Renee Castillo isn't voting for you, and she has your sign in her garage"
+      ]
+    }
+  ]
+}
