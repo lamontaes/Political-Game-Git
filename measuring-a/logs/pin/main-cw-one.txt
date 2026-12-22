@@ -1,0 +1,32 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "../../../src/core2/parameters" without a file extension (scripts/core2/tooling/vitest.config.ts:2:19). Add the file extension
+  - import "./bookkeeping" without a file extension (src/core2/parameters.ts:2:29). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[46m RUN [49m[22m [36mv4.1.1 [39m[90m/tmp/claude-0/s/589037598295/scratchpad/base[39m
+
+DRAW Orin, Wyoming 5658100 b7dc3bef18d36bd8159833f6df09bbc5c65b96af86044db1587f00f861652f3a
+DRAW Confluence, Pennsylvania 4215680 c2ba3e194e9a65efb1b99f340b363b5f43b24a3b7cdb7e3cca66fea0fc37a231
+ [31m❯[39m tests/src/core2/zz-pin.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 78976[2mms[22m[39m
+[31m   [31m×[31m weighs movers in real people: the monthly pull is the unscaled pull times the scale[39m[33m 51806[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/src/core2/zz-pin.test.ts[2m > [22mweighs movers in real people: the monthly pull is the unscaled pull times the scale
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'people')[39m
+[36m [2m❯[22m tests/src/core2/zz-pin.test.ts:[2m152:21[22m[39m
+    [90m150|[39m     [35mfor[39m ([35mconst[39m [id[33m,[39m row] [35mof[39m townGroups) {
+    [90m151|[39m       [35mconst[39m scaled [33m=[39m after[33m.[39m[35mget[39m(id)[33m![39m[33m;[39m
+    [90m152|[39m       [34mexpect[39m(scaled[33m.[39mpeople)[33m.[39m[34mtoBeGreaterThan[39m(row[33m.[39mpeople)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m153|[39m       peopleBefore [33m+=[39m row[33m.[39mpeople[33m;[39m
+    [90m154|[39m       peopleAfter [33m+=[39m scaled[33m.[39mpeople[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 08:57:10
+[2m   Duration [22m 104.63s[2m (transform 21.12s, setup 0ms, import 25.50s, tests 78.98s, environment 0ms)[22m
+

@@ -1,0 +1,9 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "../../../src/core2/parameters" without a file extension (scripts/core2/tooling/vitest.config.ts:2:19). Add the file extension
+  - import "./bookkeeping" without a file extension (src/core2/parameters.ts:2:29). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[46m RUN [49m[22m [36mv4.1.1 [39m[90m/tmp/claude-0/s/589037598295/scratchpad/base[39m
+
+DRAW Drexel Heights, Arizona 0420540 39b0f0544106659898dd5a1a472dd1fccc5c26382b8467cf31f7bfa9faf609f1
+DRAW Greers Ferry, Arkansas 0528810 424ad28a41a9bb35e6af057b402b115ec2c1756f0c425640492ce2ba7af9717c
