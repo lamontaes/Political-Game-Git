@@ -32,5 +32,6 @@ describe("who is drawn in a bedroom", () => {
         presentIds(core, player.id, bedroom, "talk", others[0], 1380),
         context,
       ).toEqual([]);
-  });
+    // One drawn town is built: 12 to 13 seconds alone and 42 beside the rest of the unit set (Dec 22).
+  }, 120_000);
 });

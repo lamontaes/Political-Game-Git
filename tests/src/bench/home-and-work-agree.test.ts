@@ -108,5 +108,6 @@ describe("home and workplace agree on who is on a shift", () => {
     throw new Error(
       `seed ${seed}: no drawn place gave a worker in a household with a pictured workplace; passed over: ${passed.join("; ")}`,
     );
-  });
+    // Up to eight drawn towns are built: one took 13 to 16 seconds alone and 41 beside the rest of the unit set (Dec 22).
+  }, 600_000);
 });
