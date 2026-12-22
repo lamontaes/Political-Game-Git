@@ -5,8 +5,13 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { runSuite, specBudget, validateFeatures } from "./runner.mjs";
-import policies from "../../scripts/core2-guard/policies.json" with { type: "json" };
+import {
+  jobOf,
+  runSuite,
+  specBudget,
+  summary,
+  validateFeatures,
+} from "./runner.mjs";
 import { drawPlace } from "./place.ts";
 import { runCommand } from "../../scripts/core2-guard/process.mjs";
 const fixturePlace = () => ({
@@ -81,6 +86,39 @@ test("the quick run leaves the long-running specs out and the long run holds onl
     long.results.map((row) => row.id),
     ["year"],
   );
+});
+test("a spec with a job of its own runs only under that job, keeps its output, and an unknown job is refused", async () => {
+  const says = [process.execPath, "-e", "console.log('how far it got')"];
+  const features = [
+    { ...spec("path", true, says), longRunning: true, job: "played-path" },
+    { ...spec("year", true, says), longRunning: true },
+    spec("quick", true, says),
+  ];
+  const ran = async (only) =>
+    (await suite(features, { only })).results.map((row) => row.id);
+  assert.deepEqual(await ran("played-path"), ["path"]);
+  assert.deepEqual(await ran("long"), ["year"]);
+  assert.deepEqual(await ran("quick"), ["quick"]);
+  assert.deepEqual(await ran("all"), ["quick", "path", "year"]);
+  const own = await suite(features, { only: "played-path" });
+  assert.match(own.results[0].output, /how far it got/);
+  await assert.rejects(ran("playd-path"), /No spec runs in the playd-path job/);
+});
+test("the played path is accepted, and the pull request workflow plays it in a required job", () => {
+  const row = validateFeatures(
+    JSON.parse(readFileSync(resolve("docs/roadmap/features.json"), "utf8")),
+  ).find((r) => r.id === "M0-14");
+  assert.equal(row.passes, true);
+  assert.equal(jobOf(row), "played-path");
+  const workflow = readFileSync(
+    resolve(".github/workflows/validate.yml"),
+    "utf8",
+  );
+  assert.match(workflow, /runner\.mjs --job played-path/);
+  // The aggregate job branch protection requires waits for it and reads its result.
+  const aggregate = workflow.slice(workflow.indexOf("\n  validate:\n"));
+  assert.match(aggregate, /\n {6}- played-path\n/);
+  assert.match(aggregate, /needs\.played-path\.result/);
 });
 test("missing accepted command is red, missing goal remains visible", async () => {
   const receipt = await suite([
@@ -277,19 +315,57 @@ test("an accepted spec is still cut off at its own budget, and an accepted row w
     50,
   );
 });
-test("every accepted spec's own budget, added up, fits its job's time limit less setup", () => {
+/** The minutes each workflow job that runs the golden path is given, by the runner's job name. */
+function jobMinutes() {
+  const minutes = new Map();
+  for (const file of ["m0-guard.yml", "validate.yml"]) {
+    const text = readFileSync(resolve(".github/workflows", file), "utf8");
+    // One part for each job: its name is the only thing indented by two spaces.
+    for (const job of text.split(/^ {2}(?=[\w-]+:$)/m)) {
+      if (!job.includes("tests/golden-path/runner.mjs")) continue;
+      const name = job.includes("--only-long")
+        ? "long"
+        : job.includes("--skip-long")
+          ? "quick"
+          : job.match(/runner\.mjs --job (\S+)/)?.[1];
+      assert.ok(name && !minutes.has(name), `${file}: which job is this?`);
+      minutes.set(name, Number(job.match(/^ {4}timeout-minutes: (\d+)/m)?.[1]));
+    }
+  }
+  return minutes;
+}
+test("every accepted spec's own budget, added up, fits its own job's time limit less setup", () => {
   const rows = validateFeatures(
     JSON.parse(readFileSync(resolve("docs/roadmap/features.json"), "utf8")),
   ).filter((row) => row.passes && row.command);
-  // goldenJobMinutes includes five minutes of dependency setup.
-  const limit = (policies.goldenJobMinutes - 5) * 60000;
-  for (const long of [false, true]) {
+  const minutes = jobMinutes();
+  for (const job of new Set(rows.map(jobOf))) {
+    assert.ok(minutes.get(job) > 5, `${job} job: no time limit in a workflow`);
+    // A job's limit includes five minutes of dependency setup.
+    const limit = (minutes.get(job) - 5) * 60000;
     const total = rows
-      .filter((row) => (row.longRunning === true) === long)
+      .filter((row) => jobOf(row) === job)
       .reduce((sum, row) => sum + specBudget(row), 0);
     assert.ok(
       total <= limit,
-      `${long ? "long" : "quick"} job: ${total} ms of budgets against ${limit} ms`,
+      `${job} job: ${total} ms of budgets against ${limit} ms`,
     );
   }
+});
+test("a stopped spec's row names the place it was playing, not the first drawn", async () => {
+  const receipt = await suite([
+    spec(
+      "stopped",
+      true,
+      [
+        process.execPath,
+        "-e",
+        "console.log('golden-path place: 1 First, Ohio');console.log('golden-path place: 2 Second, Iowa');setInterval(()=>{},1000)",
+      ],
+      500,
+    ),
+  ]);
+  assert.equal(receipt.results[0].status, "timeout");
+  assert.equal(receipt.results[0].place.name, "Second, Iowa");
+  assert.match(summary(receipt), /Second, Iowa/);
 });
