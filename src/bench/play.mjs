@@ -3786,6 +3786,11 @@ const sheets = {
               labels: controls.devScene,
               wordOf: keyWords,
               onDone: () => refresh(),
+              openScene: async (momentId) => {
+                closeCards();
+                await refresh({ keepBackdrop: true });
+                await showStory(momentId);
+              },
             }),
           ]
         : []),

@@ -48,12 +48,6 @@
       "name": "SANTA_BARBARA",
       "reason": "Source citation for the register checks, read only inside REGISTER_CARDS.",
       "reads": []
-    },
-    {
-      "file": "src/director/written/conditions.ts",
-      "name": "WRITTEN_CONDITIONS",
-      "reason": "The conditions Story writes beside a speech or a scene, word for word, each with the check that answers it; play reads only the check, and dev mode names the one that failed.",
-      "reads": ["check"]
     }
   ]
 }

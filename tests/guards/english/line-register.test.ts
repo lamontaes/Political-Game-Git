@@ -9,7 +9,13 @@ import {
   literals,
   registerCounts,
   sentenceShaped,
+  writtenLines,
 } from "../../../scripts/words/line-register";
+import {
+  WRITTEN_SCENES,
+  WRITTEN_SPEECHES,
+} from "../../../src/director/written/bank";
+import { hasCheck } from "../../../src/director/written/conditions";
 
 /**
  * The register of every player-facing line (owner, Nov 16: no leftovers,
@@ -138,6 +144,52 @@ describe("the line register", () => {
       .map((name) => name.replace(/\.json$/, ""))
       .sort();
     expect(Object.keys(registerCounts().bankCount).sort()).toEqual(files);
+  });
+  it("registers every written line through what starts it and what it needs", () => {
+    const lines = writtenLines();
+    // No line of Story's files is left off: every text, ending and plain
+    // retelling in them is here.
+    const words: string[] = [];
+    const read = (value: unknown, name = ""): void => {
+      if (typeof value === "string") {
+        if (["text", "end"].includes(name)) words.push(value);
+      } else if (Array.isArray(value)) value.forEach((row) => read(row));
+      else if (value && typeof value === "object")
+        for (const [key, row] of Object.entries(value)) read(row, key);
+    };
+    read(WRITTEN_SPEECHES);
+    read(WRITTEN_SCENES);
+    for (const speech of WRITTEN_SPEECHES)
+      for (const rows of Object.values(speech.heard))
+        words.push(
+          ...rows.filter((row): row is string => typeof row === "string"),
+        );
+    expect(lines.map((line) => line.text).sort()).toEqual(words.sort());
+    expect(
+      lines
+        .filter(
+          (line) =>
+            !line.startedBy ||
+            !line.needs.length ||
+            !line.needs.every(hasCheck),
+        )
+        .map((line) => line.key),
+    ).toEqual([]);
+    // The retellings no scene says yet, which only shrink.
+    expect(now.writtenUnsaid).toEqual(BASELINE.writtenUnsaid);
+    // A box nothing leads to is not reached.
+    const [scene] = WRITTEN_SCENES;
+    expect(
+      writtenLines(
+        [],
+        [
+          {
+            ...scene!,
+            nodes: [...scene!.nodes, { ...scene!.nodes[0]!, id: "z" }],
+          },
+        ],
+      ).filter((line) => !line.reached),
+    ).toHaveLength(1);
   });
   it("tells a sentence from a code token", () => {
     expect(sentenceShaped("You meet {name} at the door.")).toBe(true);

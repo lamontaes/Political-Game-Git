@@ -2,6 +2,7 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { parentsOf } from "../../../src/core2/family-origin";
 import { gameStartDate } from "../../../src/core2/game-start";
 import type { PersonId } from "../../../src/core2/types";
 import {
@@ -23,12 +24,13 @@ import {
   talkOf,
 } from "../../../src/director/written/stage";
 
-// Story's speech and talk, played in a built world. Nogales, Arizona was drawn
-// at random (run db774571, world 0) and its President fits the speech; Donahue,
-// Iowa (run 5b60489b, world 3) has one who doesn't.
+// Story's speech and talk, played in built worlds from one random count of
+// forty (run 5b60489b). Manchester, New Hampshire (world 27) has a President who
+// fits the speech and a boy whose mother is on record; Donahue, Iowa (world 3)
+// has a President who doesn't.
 const FITS = {
-  seed: "15e85934348ca411911ef04860891d569d5b021714e20b5207ceaba79dfa471e",
-  placeKey: "0449640",
+  seed: "ffc418c1e021bf57685427f45c60347b67d0db6c58f7a34d74e8e01ab1fe306f",
+  placeKey: "3345140",
 };
 const speech = WRITTEN_SPEECHES[0]!;
 const scene = WRITTEN_SCENES[0]!;
@@ -86,6 +88,7 @@ it("plays the talk the day after with a boy of the town and his mother, and keep
   const mother = core.people.get(cast.mother!)!;
   expect(boy.placeId).toBe(core.people.get(playerId)!.placeId);
   expect(boy.householdId).toBe(mother.householdId);
+  expect(parentsOf(core, boy.id)).toContain(mother.id);
   expect(boy.looks.gender).toBe("male");
   expect(mother.looks.gender).toBe("female");
 
@@ -127,6 +130,7 @@ it("plays the talk the day after with a boy of the town and his mother, and keep
 
 it("gives the usual address, and says why, where the speech isn't true", () => {
   const { core, director, playerId } = lifeAt({
+    placeKey: "1921720",
     seed: "74104fdec56bc19d22b936d3dda515714ed2240d235618b2555942f6b41141bf",
   });
   expect(speechGiven(director)).toBeNull();

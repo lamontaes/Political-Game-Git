@@ -18,6 +18,7 @@ import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
 import { bookkeeping } from "../core2/bookkeeping";
 import { WRITTEN_SCENES } from "../director/written/bank";
 import { speechWhyNot } from "../director/written/speech";
+import { castHere, castScene } from "../director/written/talk";
 import { speechGiven, stageWritten } from "../director/written/stage";
 import { journalCheckCounts } from "../core2/journal";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
@@ -1608,15 +1609,24 @@ export class DevMode {
     const given = this.director ? speechGiven(this.director) : null;
     const asked = buildRecipeOf(this.core)?.options.settings?.writtenSpeech;
     const stopped = asked && !given ? speechWhyNot(this.core, asked) : null;
+    const playerId = this.player?.personId as PersonId | undefined;
+    const whyNot = (sceneId: string): string | null => {
+      if (stopped) return `${asked}: ${stopped}`;
+      if (!given || !playerId)
+        return "the President hasn't given a written speech";
+      // The button goes to the day after the speech itself, so on the day of
+      // it only the casting can stop a scene.
+      const cast =
+        this.core.date === given.date
+          ? castHere(this.core, playerId, sceneId)
+          : castScene(this.core, playerId, sceneId, given);
+      return "why" in cast ? cast.why : null;
+    };
     return WRITTEN_SCENES.map((scene) => ({
       id: scene.id,
       title: scene.title,
       speech: given?.speechId ?? null,
-      why: given
-        ? null
-        : stopped
-          ? `${asked}: ${stopped}`
-          : "the President hasn't given a written speech",
+      why: whyNot(scene.id),
     }));
   }
 

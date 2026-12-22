@@ -10,7 +10,10 @@ import {
   type WrittenScene,
   type WrittenSpeech,
 } from "../../../src/director/written/bank";
-import { WRITTEN_CONDITIONS } from "../../../src/director/written/conditions";
+import {
+  hasCheck,
+  unaskedChecks,
+} from "../../../src/director/written/conditions";
 import { stagingOf } from "../../../src/director/written/stage";
 import { castingFaults } from "../../../src/director/written/talk";
 
@@ -40,7 +43,7 @@ function speechFaults(speech: WrittenSpeech): string[] {
   ];
   return [
     ...asked
-      .filter((row) => !WRITTEN_CONDITIONS[row])
+      .filter((row) => !hasCheck(row))
       .map((row) => `${speech.id}: nothing checks "${row}"`),
     ...speech.boxes
       .flatMap((box) => [box.text, ...(box.swaps ?? []).map((row) => row.text)])
@@ -72,12 +75,12 @@ function sceneFaults(scene: WrittenScene): string[] {
   const faults = [
     ...castingFaults(scene),
     ...scene.needs
-      .filter((row) => !WRITTEN_CONDITIONS[row])
+      .filter((row) => !hasCheck(row))
       .map((row) => at(`nothing checks "${row}"`)),
     ...scene.nodes
       .flatMap((node) => node.replies ?? [])
       .flatMap((row) => [row.when, row.lie])
-      .filter((row) => row && !WRITTEN_CONDITIONS[row])
+      .filter((row) => row && !hasCheck(row))
       .map((row) => at(`nothing checks "${row}"`)),
     ...scene.nodes
       .filter(
@@ -124,6 +127,7 @@ describe("the written speeches and scenes", () => {
   it("can all be played as written", () => {
     expect(WRITTEN_SPEECHES.flatMap(speechFaults)).toEqual([]);
     expect(WRITTEN_SCENES.flatMap(sceneFaults)).toEqual([]);
+    expect(unaskedChecks()).toEqual([]);
   });
 
   it("are the files Story wrote, unedited here, and every shipped file is read", async () => {

@@ -21,6 +21,18 @@
   "unreachedConversation": [],
   "unreadBanks": [],
   "goodWaitingForReader": [],
+  "writtenUnsaid": [
+    "written/speeches/crisis-democrat-six-in-the-morning:stand-1",
+    "written/speeches/crisis-democrat-six-in-the-morning:stand-2",
+    "written/speeches/crisis-democrat-six-in-the-morning:gist-2",
+    "written/speeches/crisis-democrat-six-in-the-morning:picture-2",
+    "written/speeches/crisis-democrat-six-in-the-morning:liked-2",
+    "written/speeches/crisis-democrat-six-in-the-morning:doubted-2",
+    "written/speeches/crisis-democrat-six-in-the-morning:helped-1",
+    "written/speeches/crisis-democrat-six-in-the-morning:helped-2",
+    "written/speeches/crisis-democrat-six-in-the-morning:hurt-1",
+    "written/speeches/crisis-democrat-six-in-the-morning:hurt-2"
+  ],
   "codeLines": {
     "src/bench/printed-words.ts": 2,
     "src/bench/progress.ts": 13,

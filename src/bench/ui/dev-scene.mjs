@@ -21,9 +21,9 @@ let lastType = "";
 
 /**
  * The panel. `labels` is controls.devScene; `wordOf(kind)` says a setting kind in words;
- * `onDone()` refreshes the game's screens.
+ * `onDone()` refreshes the game's screens; `openScene(momentId)` plays a scene now.
  */
-export async function devScenePanel({ labels, wordOf, onDone }) {
+export async function devScenePanel({ labels, wordOf, onDone, openScene }) {
   const scenes = await send("scenes");
   // Every kind, under the one of three headings that says what dev mode can do for it (the
   // engines' own records decide it, `scenes()`): bring it about now, run the world until its
@@ -182,9 +182,9 @@ export async function devScenePanel({ labels, wordOf, onDone }) {
     button.addEventListener("click", async () => {
       button.disabled = true;
       try {
-        await send("written-scene", { sceneId: row.id });
+        const { momentId } = await send("written-scene", { sceneId: row.id });
         lastResult = "";
-        await onDone();
+        await openScene(momentId);
       } catch (error) {
         lastResult = error.message;
         result.textContent = lastResult;

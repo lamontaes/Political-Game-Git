@@ -5,8 +5,6 @@
  */
 import { parentsOf } from "../../core2/family-origin";
 import { ageOnDate, makeIsoDate } from "../../core2/kernel/dates";
-import { residentsRuntime } from "../../core2/residents-reads";
-import { personOrFillIn } from "../../core2/state";
 import type { CoreState, PersonId, PersonState } from "../../core2/types";
 import { pronounSetOfGender, pronounWords } from "../../english/pronoun-words";
 import {
@@ -46,71 +44,45 @@ export interface WrittenTalk {
   readonly boxes: Readonly<Record<string, TalkBox>>;
 }
 
-const ADULT = 18;
 const NARRATOR = "narrator";
 
 const ageOf = (core: CoreState, person: { birthDate: string }): number =>
   ageOnDate(makeIsoDate(person.birthDate), makeIsoDate(core.date));
 
-/** A living woman at home who is recorded as a child's mother. */
-function motherAtHome(
-  core: CoreState,
-  child: PersonState,
-): PersonState | undefined {
-  return parentsOf(core, child.id)
-    .map((id) => core.people.get(id))
-    .find(
-      (row) =>
-        row?.alive &&
-        row.householdId === child.householdId &&
-        row.looks?.gender === "female" &&
-        ageOf(core, row) >= ADULT,
-    );
-}
-
-/** The boy says he's nine or ten by the narrator's own words, so that is what he is. */
+/** The narrator says he's nine or ten, so that is what he is. */
 const NINE_OR_TEN = [9, 10];
 
 /**
- * A boy of the player's town, nine or ten, whose mother is at home, neither of
- * whom the player has met: the town's full residents first, then its counted
- * ones, each brought in the way anybody the player meets is. The same town
- * gives the same boy.
+ * A boy of the player's town, nine or ten, living with the woman his records
+ * name as his mother, neither of whom the player has met. The same town gives
+ * the same boy. Only the town's full residents: a counted household records who
+ * is family and not how, so nobody in one is known to be anybody's mother.
  */
 function boyAndMother(core: CoreState, playerId: PersonId): Cast | null {
   const player = core.people.get(playerId)!;
-  const isBoy = (row: { birthDate: string; looks?: { gender?: string } }) =>
-    row.looks?.gender === "male" && NINE_OR_TEN.includes(ageOf(core, row));
   const stranger = (row: PersonState) =>
     row.householdId !== player.householdId && !player.knownIds.has(row.id);
-  const castOf = (boy: PersonState | undefined): Cast | null => {
-    const mother = boy && motherAtHome(core, boy);
-    return mother && stranger(boy) && stranger(mother)
-      ? { boy: boy.id, mother: mother.id }
-      : null;
-  };
-  const full = [...core.people.values()]
-    .filter((row) => row.alive && row.placeId === player.placeId && isBoy(row))
-    .sort((a, b) => a.id.localeCompare(b.id));
-  for (const boy of full) {
-    const cast = castOf(boy);
-    if (cast) return cast;
-  }
-  const store = residentsRuntime(core)?.store;
-  for (const home of [...(store?.liveHouseholds() ?? [])]) {
-    if (home.placeId !== player.placeId) continue;
-    const rows = store!.peopleOf(home);
-    const boy = rows.find(isBoy);
-    // Family the household's record names, so nobody is brought in for nothing.
-    const woman = rows.some(
+  const boys = [...core.people.values()]
+    .filter(
       (row) =>
-        boy?.familyIds.includes(row.id) &&
-        row.looks?.gender === "female" &&
-        ageOf(core, row) >= ADULT,
-    );
-    if (!boy || !woman) continue;
-    const cast = castOf(personOrFillIn(core, boy.id as PersonId));
-    if (cast) return cast;
+        row.alive &&
+        row.placeId === player.placeId &&
+        row.looks?.gender === "male" &&
+        NINE_OR_TEN.includes(ageOf(core, row)) &&
+        stranger(row),
+    )
+    .sort((a, b) => a.id.localeCompare(b.id));
+  for (const boy of boys) {
+    const mother = parentsOf(core, boy.id)
+      .map((id) => core.people.get(id))
+      .find(
+        (row) =>
+          row?.alive &&
+          row.householdId === boy.householdId &&
+          row.looks?.gender === "female" &&
+          stranger(row),
+      );
+    if (mother) return { boy: boy.id, mother: mother.id };
   }
   return null;
 }
@@ -161,9 +133,18 @@ export function castScene(
     given: { speech: writtenSpeech(given.speechId), date: given.date },
   });
   if (failing) return { why: `not so here: ${failing}` };
+  return castHere(core, playerId, sceneId);
+}
+
+/** Who in this town would play a scene's parts, whatever day it is, or why nobody can. */
+export function castHere(
+  core: CoreState,
+  playerId: PersonId,
+  sceneId: string,
+): { cast: Cast } | { why: string } {
   if (!pronounsOf(core, presidentOf(core).id as PersonId))
     return { why: "the lines have no words for a President who is they" };
-  const cast = CASTING[sceneId]?.find(core, playerId);
+  const cast = CASTING[sceneId]!.find(core, playerId);
   return cast ? { cast } : { why: CASTING[sceneId]!.none };
 }
 
