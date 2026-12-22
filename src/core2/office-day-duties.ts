@@ -499,9 +499,8 @@ export function dutyPlan(
     out.push(duty(date));
   };
   const passed = new Map(
-    host
-      .putOffs(api, personId)
-      .toSorted((a, b) => a.date.localeCompare(b.date))
+    [...host.putOffs(api, personId)]
+      .sort((a, b) => a.date.localeCompare(b.date))
       .map((row) => [`${row.kind}|${row.targetId}`, row.date]),
   );
   /** The day a duty comes due, a week on from the day it was let go by. */

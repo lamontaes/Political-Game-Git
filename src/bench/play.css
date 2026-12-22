@@ -2675,7 +2675,8 @@ body:not(.dev) .dev-only {
 #office-note {
   right: auto;
   left: 50%;
-  max-width: 420px;
+  width: max-content;
+  max-width: 520px;
   transform: translateX(-50%);
 }
 #office-note-lines {
@@ -2873,12 +2874,29 @@ body:not(.dev) .dev-only {
 }
 #ballot .acts,
 #meeting > .acts,
-/* A duty's answers sit side by side, each as wide as its words, so a chair's nine committees fit the panel whole. */
 #desk .acts {
   display: grid;
+  gap: 6px;
+}
+/* A duty's answers sit side by side, each as wide as its words. */
+#desk .acts {
   grid-auto-flow: column;
   grid-auto-columns: max-content;
-  gap: 6px;
+}
+/* A day with more duties than the panel is tall (a chair of nine committees): each is one row, its
+   name and its answers, and the panel is as wide as the longest. */
+#desk:has(#desk-items > .plate:nth-child(8)) {
+  width: max-content;
+  max-width: calc(var(--vw) - 2 * var(--gutter));
+}
+#desk-items:has(> .plate:nth-child(8)) > .plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+#desk-items:has(> .plate:nth-child(8)) > .plate > :first-child {
+  margin: 0;
 }
 #desk-items > .plate {
   padding-block: 0;
@@ -5315,6 +5333,11 @@ body:not(.dev) .dev-only {
   gap: 16px;
   margin: 0;
   padding: 0;
+}
+.strip-board.office-board .setting-label {
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
 }
 .strip-board.office-board .setting .tab-rail {
   flex: none;
