@@ -1,0 +1,2011 @@
+diff --git a/data/english/parts/scene-talk.json b/data/english/parts/scene-talk.json
+index 532024e55a..cf6d9f6ef1 100644
+--- a/data/english/parts/scene-talk.json
++++ b/data/english/parts/scene-talk.json
+@@ -11512,7 +11512,7 @@
+       "key": "scene-talk.state-request.vote-day-is-coming-and-i-m-asking-for-your-endorsement-for-office",
+       "move": "state-request",
+       "kind": "spoken",
+-      "text": "{vote-day} is coming, and I'm asking for your endorsement for {office}.",
++      "text": "I'm asking for endorsements for {office}, and I'd like yours.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -11521,7 +11521,7 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["office", "vote-day"],
++          "requiresFacts": ["office"],
+           "excludesFacts": ["asked-again"]
+         }
+       ],
+@@ -20684,7 +20684,7 @@
+       "key": "scene-talk.state-request.i-m-self-the-vote-for-office-is-vote-day-can-i-count-on-you",
+       "move": "state-request",
+       "kind": "spoken",
+-      "text": "I'm {self}. The vote for {office} is {vote-day}. Can I count on you?",
++      "text": "I'm {self}. When {place} votes for {office}, can I count on you?",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -20693,7 +20693,7 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"],
++          "requiresFacts": ["self", "office", "place"],
+           "excludesFacts": ["knocked-before"]
+         }
+       ],
+@@ -20710,7 +20710,7 @@
+       "key": "scene-talk.state-request.i-m-self-running-for-office-i-d-like-your-vote-on-vote-day",
+       "move": "state-request",
+       "kind": "spoken",
+-      "text": "I'm {self}, running for {office}. I'd like your vote on {vote-day}.",
++      "text": "I'm {self}, running for {office}. If you want to ask me anything about {place}, go ahead. I'd like your vote.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -20719,7 +20719,7 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"],
++          "requiresFacts": ["self", "office", "place"],
+           "excludesFacts": ["knocked-before"]
+         }
+       ],
+@@ -20745,7 +20745,7 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["rival"],
++          "requiresFacts": ["self", "office", "rival"],
+           "excludesFacts": ["knocked-before"]
+         }
+       ],
+@@ -20785,24 +20785,274 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen",
++      "key": "scene-talk.reply-agree.i-d-vote-the-other-way-on-about-i-ll-still-sign-because-you-came-and-asked",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "Sure. Everybody should get a shot at {office}. Give me the pen.",
++      "text": "I'd vote the other way on {about}. I'll still sign, because you came and asked.",
+       "uses": [
+         {
+           "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
+           "purpose": "ask-signature",
+           "key": "door",
++          "requiresFacts": ["signed", "side-against", "about"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.i-ve-had-time-to-think-since-you-were-here-i-ll-sign-for-office",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "I've had time to think since you were here. I'll sign for {office}.",
++      "uses": [
++        {
++          "subject": "scene",
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["office"],
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["knocked-before", "office"],
+           "excludesFacts": ["would-not-sign"]
+         }
+       ],
+       "bearing": "calm",
+       "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.place-needs-more-people-who-are-willing-to-run-i-ll-sign",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "{place} needs more people who are willing to run. I'll sign.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed", "place"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.i-might-still-vote-for-rival-but-i-ll-sign-so-you-can-run",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "I might still vote for {rival}, but I'll sign so you can run.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed", "rival"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.you-took-the-time-to-come-here-yourself-so-i-ll-sign-for-office",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "You took the time to come here yourself, so I'll sign for {office}.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed", "office"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.i-want-more-than-one-name-to-pick-from-for-office-i-ll-sign",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "I want more than one name to pick from for {office}. I'll sign.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed", "office"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.running-for-office-is-more-than-i-d-ever-do-i-ll-sign",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "Running for {office} is more than I'd ever do. I'll sign.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed", "office"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.i-m-not-saying-i-ll-vote-for-you-but-i-ll-sign-so-you-can-run-for-office",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "I'm not saying I'll vote for you, but I'll sign so you can run for {office}.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed", "office"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.fine-by-me",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "Fine by me.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.sure-i-ll-sign",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "Sure. I'll sign.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["signed"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "agree",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen",
++      "move": "reply-agree",
++      "kind": "spoken",
++      "text": "Sure. Anybody who wants a shot at {office} should get one.",
++      "uses": [
++        {
++          "subject": "scene",
++          "purpose": "ask-signature",
++          "key": "door",
++          "step": "reply",
++          "move": "agree",
++          "role": "asked",
++          "requiresFacts": ["signed", "office"]
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
+       "author": "Story lead (Fable) with a Sonnet writer",
+       "date": "2026-11-17",
+       "tag": {
+@@ -20823,8 +21073,7 @@
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["office"],
+-          "excludesFacts": ["would-not-sign"]
++          "requiresFacts": ["signed", "office"]
+         }
+       ],
+       "bearing": "calm",
+@@ -20866,7 +21115,7 @@
+       "key": "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "Sure. Everybody in {place} should get a shot. Give me the pen.",
++      "text": "I'd sign for just about anybody in {place} who asked me nicely.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -20875,8 +21124,7 @@
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["place"],
+-          "excludesFacts": ["would-not-sign"]
++          "requiresFacts": ["signed", "place"]
+         }
+       ],
+       "bearing": "calm",
+@@ -21020,7 +21268,7 @@
+       "key": "scene-talk.reply-agree.i-ll-vote-for-you-on-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "I'll vote for you on {vote-day}.",
++      "text": "Alright, {self}. I'll vote for you.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -21029,7 +21277,7 @@
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["vote-day"]
++          "requiresFacts": ["self"]
+         }
+       ],
+       "bearing": "calm",
+@@ -21117,19 +21365,19 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-agree.you-came-back-you-ve-got-my-vote-on-vote-day",
++      "key": "scene-talk.reply-agree.i-ll-vote-for-you-on-vote-day-i-mean-it-self",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "You came back. You've got my vote on {vote-day}.",
++      "text": "I'll vote for you, {self}. I mean it.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-support",
++          "purpose": "ask-support.knows-you",
+           "key": "door",
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["knocked-before", "vote-day"]
++          "requiresFacts": ["read-close", "self"]
+         }
+       ],
+       "bearing": "calm",
+@@ -21142,10 +21390,10 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-agree.i-ll-vote-for-you-on-vote-day-i-mean-it-self",
++      "key": "scene-talk.reply-agree.you-knew-you-had-me-before-you-knocked-self-i-ll-be-there-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "I'll vote for you on {vote-day}. I mean it, {self}.",
++      "text": "You knew you had me before you knocked, {self}. I'm voting for you.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -21154,7 +21402,7 @@
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["read-close", "vote-day"]
++          "requiresFacts": ["read-close", "self"]
+         }
+       ],
+       "bearing": "calm",
+@@ -21167,19 +21415,19 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-agree.you-knew-you-had-me-before-you-knocked-self-i-ll-be-there-vote-day",
++      "key": "scene-talk.reply-agree.we-re-on-the-same-side-already-you-ve-got-my-vote-for-office",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "You knew you had me before you knocked, {self}. I'll be there {vote-day}.",
++      "text": "We're on the same side already. You've got my vote for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-support.knows-you",
++          "purpose": "ask-support.same-party",
+           "key": "door",
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["read-close", "vote-day"]
++          "requiresFacts": ["read-same-party", "office"]
+         }
+       ],
+       "bearing": "calm",
+@@ -21192,10 +21440,10 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-agree.we-re-on-the-same-side-already-you-ve-got-my-vote-for-office",
++      "key": "scene-talk.reply-agree.same-party-same-side-i-ll-be-there-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "We're on the same side already. You've got my vote for {office}.",
++      "text": "Same party, same side. You have my vote for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -21217,51 +21465,234 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-agree.same-party-same-side-i-ll-be-there-vote-day",
+-      "move": "reply-agree",
++      "key": "scene-talk.reply-decline.i-d-rather-keep-my-name-off-a-petition-for-office",
++      "move": "reply-decline",
+       "kind": "spoken",
+-      "text": "Same party, same side. I'll be there {vote-day}.",
++      "text": "I'd rather keep my name off a petition for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-support.same-party",
++          "purpose": "ask-signature",
+           "key": "door",
+           "step": "reply",
+-          "move": "agree",
++          "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["read-same-party", "vote-day"]
++          "requiresFacts": ["office"],
++          "excludesFacts": ["signed", "door-pressed"]
+         }
+       ],
+-      "bearing": "calm",
++      "bearing": "guarded",
+       "origin": "authored",
+       "author": "Story lead (Fable) with a Sonnet writer",
+       "date": "2026-11-17",
+       "tag": {
+-        "move": "agree",
++        "move": "decline",
+         "key": "door"
+       }
+     },
+     {
+-      "key": "scene-talk.reply-decline.i-d-rather-keep-my-name-off-a-petition-for-office",
++      "key": "scene-talk.reply-decline.i-already-signed-for-rival-i-m-not-signing-two-of-these",
+       "move": "reply-decline",
+       "kind": "spoken",
+-      "text": "I'd rather keep my name off a petition for {office}.",
++      "text": "I already signed for {rival}. I'm not signing two of these.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign", "rival-signed", "rival"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.rival-is-already-running-we-don-t-need-another-name-on-the-ballot",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "{rival} is already running. We don't need another name on the ballot.",
+       "uses": [
+         {
+           "subject": "scene",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
+           "purpose": "ask-signature",
+           "key": "door",
++          "requiresFacts": ["would-not-sign", "rival"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.i-m-not-sure-you-re-the-right-person-for-office-so-no",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "I'm not sure you're the right person for {office}, so no.",
++      "uses": [
++        {
++          "subject": "scene",
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["office"],
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign", "office"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.you-caught-me-at-a-bad-time-try-somebody-else-in-place",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "You caught me at a bad time. Try somebody else in {place}.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign", "place"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.i-stay-out-of-politics-in-place-sorry",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "I stay out of politics in {place}. Sorry.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign", "place"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.i-don-t-want-my-name-on-a-list-that-anyone-in-place-can-read",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "I don't want my name on a list that anyone in {place} can read.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign", "place"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.i-never-sign-petitions-it-s-nothing-against-you-running-for-office",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "I never sign petitions. It's nothing against you running for {office}.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign", "office"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.no-thanks",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "No, thanks.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign"],
+           "excludesFacts": ["signed", "door-pressed"]
+         }
+       ],
+       "bearing": "guarded",
+       "origin": "authored",
+-      "author": "Story lead (Fable) with a Sonnet writer",
+-      "date": "2026-11-17",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
+       "tag": {
+         "move": "decline",
+         "key": "door"
+@@ -21280,8 +21711,8 @@
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["office"],
+-          "excludesFacts": ["signed", "door-pressed"]
++          "requiresFacts": ["would-not-sign", "office"],
++          "excludesFacts": ["door-pressed"]
+         }
+       ],
+       "bearing": "guarded",
+@@ -21346,36 +21777,62 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-decline.i-m-not-promising-my-vote-for-office-yet",
++      "key": "scene-talk.reply-decline.i-haven-t-paid-any-attention-to-office-ask-somebody-who-has",
+       "move": "reply-decline",
+       "kind": "spoken",
+-      "text": "I'm not promising my vote for {office} yet.",
++      "text": "I haven't paid any attention to {office}. Ask somebody who has.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-support",
++          "step": "reply",
++          "move": "decline",
++          "role": "asked",
++          "purpose": "ask-signature",
+           "key": "door",
++          "requiresFacts": ["would-not-sign", "no-view", "office"],
++          "excludesFacts": ["door-pressed"]
++        }
++      ],
++      "bearing": "guarded",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "decline",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.reply-decline.i-don-t-know-who-s-running-for-office-so-i-m-not-signing-for-anybody",
++      "move": "reply-decline",
++      "kind": "spoken",
++      "text": "I don't know who's running for {office}, so I'm not signing for anybody.",
++      "uses": [
++        {
++          "subject": "scene",
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["office"],
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["would-not-sign", "no-view", "office"],
+           "excludesFacts": ["door-pressed"]
+         }
+       ],
+       "bearing": "guarded",
+       "origin": "authored",
+-      "author": "Story lead (Fable) with a Sonnet writer",
+-      "date": "2026-11-17",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
+       "tag": {
+         "move": "decline",
+         "key": "door"
+       }
+     },
+     {
+-      "key": "scene-talk.reply-decline.i-haven-t-decided-who-gets-my-vote-for-office-ask-me-closer-to-vote-day",
++      "key": "scene-talk.reply-decline.i-m-not-promising-my-vote-for-office-yet",
+       "move": "reply-decline",
+       "kind": "spoken",
+-      "text": "I haven't decided who gets my vote for {office}. Ask me closer to {vote-day}.",
++      "text": "I'm not promising my vote for {office} yet.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -21384,7 +21841,7 @@
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["office", "vote-day"],
++          "requiresFacts": ["office"],
+           "excludesFacts": ["door-pressed"]
+         }
+       ],
+@@ -21398,20 +21855,20 @@
+       }
+     },
+     {
+-      "key": "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day",
++      "key": "scene-talk.reply-decline.i-haven-t-decided-who-gets-my-vote-for-office-ask-me-closer-to-vote-day",
+       "move": "reply-decline",
+       "kind": "spoken",
+-      "text": "Not today, thanks. I don't know enough about the race before {vote-day}.",
++      "text": "I haven't decided who gets my vote for {office}. Ask me closer to the election.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-signature",
++          "purpose": "ask-support",
+           "key": "door",
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["vote-day"],
+-          "excludesFacts": ["signed", "door-pressed"]
++          "requiresFacts": ["office"],
++          "excludesFacts": ["door-pressed"]
+         }
+       ],
+       "bearing": "guarded",
+@@ -21907,44 +22364,69 @@
+       }
+     },
+     {
+-      "key": "scene-talk.follow-thank.thank-you-for-hearing-me-out-again-i-m-running-in-place",
++      "key": "scene-talk.follow-thank.i-m-glad-i-came-back-thank-you-for-helping-me-get-on-the-ballot-in-place",
+       "move": "follow-thank",
+       "kind": "spoken",
+-      "text": "Thank you for hearing me out again. I'm running in {place}.",
++      "text": "I'm glad I came back. Thank you for helping me get on the ballot in {place}.",
+       "uses": [
+         {
+           "subject": "scene",
++          "step": "follow",
++          "move": "thank",
++          "role": "asker",
+           "purpose": "ask-signature",
+           "key": "door",
++          "requiresFacts": ["knocked-before", "place"]
++        }
++      ],
++      "bearing": "glad",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "thank",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.follow-thank.thank-you-for-giving-me-another-minute-that-s-one-more-name-for-office",
++      "move": "follow-thank",
++      "kind": "spoken",
++      "text": "Thank you for giving me another minute. That's one more name for {office}.",
++      "uses": [
++        {
++          "subject": "scene",
+           "step": "follow",
+           "move": "thank",
+           "role": "asker",
+-          "requiresFacts": ["knocked-before", "place"]
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["knocked-before", "office"]
+         }
+       ],
+       "bearing": "glad",
+       "origin": "authored",
+-      "author": "Story lead (Fable) with a Sonnet writer",
+-      "date": "2026-11-17",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
+       "tag": {
+         "move": "thank",
+         "key": "door"
+       }
+     },
+     {
+-      "key": "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
++      "key": "scene-talk.follow-thank.thank-you-for-hearing-me-out-again-i-m-running-in-place",
+       "move": "follow-thank",
+       "kind": "spoken",
+-      "text": "Thanks. That means more coming from you. Every name counts for {office}.",
++      "text": "Thank you for hearing me out again. I'm running in {place}.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-signature.knows-you",
++          "purpose": "ask-signature",
+           "key": "door",
+           "step": "follow",
+           "move": "thank",
+           "role": "asker",
+-          "requiresFacts": ["read-close", "office"]
++          "requiresFacts": ["knocked-before", "place"]
+         }
+       ],
+       "bearing": "glad",
+@@ -21957,19 +22439,19 @@
+       }
+     },
+     {
+-      "key": "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-i-ll-earn-it-before-vote-day",
++      "key": "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+       "move": "follow-thank",
+       "kind": "spoken",
+-      "text": "Thanks. That means more coming from you. I'll earn it before {vote-day}.",
++      "text": "Thanks. That means more coming from you. Every name counts for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-support.knows-you",
++          "purpose": "ask-signature.knows-you",
+           "key": "door",
+           "step": "follow",
+           "move": "thank",
+           "role": "asker",
+-          "requiresFacts": ["read-close", "vote-day"]
++          "requiresFacts": ["read-close", "office"]
+         }
+       ],
+       "bearing": "glad",
+@@ -21982,19 +22464,19 @@
+       }
+     },
+     {
+-      "key": "scene-talk.follow-thank.thank-you-i-ll-earn-it-before-vote-day",
++      "key": "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-i-ll-earn-it-before-vote-day",
+       "move": "follow-thank",
+       "kind": "spoken",
+-      "text": "Thank you. I'll earn it before {vote-day}.",
++      "text": "Thanks. That means more coming from you. I'll work for it in {place}.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-support",
++          "purpose": "ask-support.knows-you",
+           "key": "door",
+           "step": "follow",
+           "move": "thank",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"]
++          "requiresFacts": ["read-close", "place"]
+         }
+       ],
+       "bearing": "glad",
+@@ -22010,7 +22492,7 @@
+       "key": "scene-talk.follow-thank.thanks-i-ll-see-you-on-vote-day",
+       "move": "follow-thank",
+       "kind": "spoken",
+-      "text": "Thanks. I'll see you on {vote-day}.",
++      "text": "Thanks. Look for my name when you vote for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -22019,7 +22501,7 @@
+           "step": "follow",
+           "move": "thank",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"]
++          "requiresFacts": ["office"]
+         }
+       ],
+       "bearing": "glad",
+@@ -22085,7 +22567,7 @@
+       "key": "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+       "move": "follow-accept",
+       "kind": "spoken",
+-      "text": "Fair enough. Thanks for hearing me out before {vote-day}.",
++      "text": "Fair enough. If you have questions about the race for {office}, ask me any time.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -22094,7 +22576,7 @@
+           "step": "follow",
+           "move": "accept",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"]
++          "requiresFacts": ["office"]
+         }
+       ],
+       "bearing": "calm",
+@@ -22137,7 +22619,7 @@
+       "key": "scene-talk.follow-accept.fair-enough-i-ll-come-back-before-vote-day",
+       "move": "follow-accept",
+       "kind": "spoken",
+-      "text": "Fair enough. I'll come back before {vote-day}.",
++      "text": "Fair enough. You have time to decide about {office}, and I'll come by again.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -22146,7 +22628,7 @@
+           "step": "follow",
+           "move": "accept",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"]
++          "requiresFacts": ["office"]
+         }
+       ],
+       "bearing": "calm",
+@@ -22212,7 +22694,7 @@
+       "key": "scene-talk.follow-accept.fair-enough-think-about-about-and-i-ll-see-you-vote-day",
+       "move": "follow-accept",
+       "kind": "spoken",
+-      "text": "Fair enough. Think about {about}, and I'll see you {vote-day}.",
++      "text": "Fair enough. Think about {about}, and I'll come by again.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -22221,7 +22703,7 @@
+           "step": "follow",
+           "move": "accept",
+           "role": "asker",
+-          "requiresFacts": ["about", "about-said", "vote-day"]
++          "requiresFacts": ["about", "about-said"]
+         }
+       ],
+       "bearing": "calm",
+@@ -22508,31 +22990,6 @@
+         "key": "door"
+       }
+     },
+-    {
+-      "key": "scene-talk.follow-promise.i-ll-come-back-before-vote-day",
+-      "move": "follow-promise",
+-      "kind": "spoken",
+-      "text": "I'll come back before {vote-day}.",
+-      "uses": [
+-        {
+-          "subject": "scene",
+-          "purpose": "ask-support",
+-          "key": "door",
+-          "step": "follow",
+-          "move": "promise",
+-          "role": "asker",
+-          "requiresFacts": ["vote-day"]
+-        }
+-      ],
+-      "bearing": "calm",
+-      "origin": "authored",
+-      "author": "Story lead (Fable) with a Sonnet writer",
+-      "date": "2026-11-17",
+-      "tag": {
+-        "move": "promise",
+-        "key": "door"
+-      }
+-    },
+     {
+       "key": "scene-talk.follow-promise.i-ll-come-back-before-due-take-your-time",
+       "move": "follow-promise",
+@@ -22598,7 +23055,7 @@
+       "key": "scene-talk.follow-promise.i-ll-come-back-before-vote-day-and-ask-again",
+       "move": "follow-promise",
+       "kind": "spoken",
+-      "text": "I'll come back before {vote-day} and ask again.",
++      "text": "I'll give you some time, then ask you again about the race for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -22607,7 +23064,7 @@
+           "step": "follow",
+           "move": "promise",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"]
++          "requiresFacts": ["office"]
+         },
+         {
+           "subject": "scene",
+@@ -24294,11 +24751,89 @@
+       },
+       "elements": ["petition-the-hustle-before-the-deadline"]
+     },
++    {
++      "key": "scene-talk.state-request.i-m-still-collecting-names-so-i-can-run-for-office-and-they-re-due-due-will-you",
++      "move": "state-request",
++      "kind": "spoken",
++      "text": "I'm still collecting names so I can run for {office}, and they're due {due}. Will you sign?",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "state",
++          "move": "request",
++          "role": "asker",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["due", "office", "knocked-before"]
++        }
++      ],
++      "bearing": "hopeful",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "request",
++        "key": "door"
++      },
++      "elements": ["petition-the-hustle-before-the-deadline"]
++    },
++    {
++      "key": "scene-talk.state-request.i-was-here-before-about-the-race-for-office-i-need-names-by-due-to-get-on-the-ba",
++      "move": "state-request",
++      "kind": "spoken",
++      "text": "I was here before about the race for {office}. I need names by {due} to get on the ballot. Would you sign?",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "state",
++          "move": "request",
++          "role": "asker",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["due", "office", "knocked-before"]
++        }
++      ],
++      "bearing": "hopeful",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "request",
++        "key": "door"
++      },
++      "elements": ["petition-the-hustle-before-the-deadline"]
++    },
++    {
++      "key": "scene-talk.state-request.it-s-self-again-i-need-enough-names-by-due-to-run-for-office-would-you-sign",
++      "move": "state-request",
++      "kind": "spoken",
++      "text": "It's {self} again. I need enough names by {due} to run for {office}. Would you sign?",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "state",
++          "move": "request",
++          "role": "asker",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["due", "office", "knocked-before"]
++        }
++      ],
++      "bearing": "hopeful",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "request",
++        "key": "door"
++      },
++      "elements": ["petition-the-hustle-before-the-deadline"]
++    },
+     {
+       "key": "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "Hand me the pen. I'd like to see your name on the ballot in {place}.",
++      "text": "I'd like to see your name on the ballot in {place}. I'll sign.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -24307,8 +24842,7 @@
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["place"],
+-          "excludesFacts": ["would-not-sign"]
++          "requiresFacts": ["signed", "place"]
+         }
+       ],
+       "bearing": "calm",
+@@ -24361,8 +24895,8 @@
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["place"],
+-          "excludesFacts": ["signed", "door-pressed"]
++          "requiresFacts": ["would-not-sign", "place"],
++          "excludesFacts": ["door-pressed"]
+         }
+       ],
+       "bearing": "guarded",
+@@ -24414,8 +24948,8 @@
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["place"],
+-          "excludesFacts": ["signed", "door-pressed"]
++          "requiresFacts": ["would-not-sign", "place"],
++          "excludesFacts": ["door-pressed"]
+         }
+       ],
+       "bearing": "guarded",
+@@ -24440,8 +24974,8 @@
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["rival"],
+-          "excludesFacts": ["signed", "door-pressed"]
++          "requiresFacts": ["would-not-sign", "rival"],
++          "excludesFacts": ["door-pressed"]
+         }
+       ],
+       "bearing": "guarded",
+@@ -24479,6 +25013,58 @@
+       },
+       "elements": ["a-petition-signature-becomes-a-public-record"]
+     },
++    {
++      "key": "scene-talk.reply-ask.what-happens-if-you-don-t-get-enough-names-by-due",
++      "move": "reply-ask",
++      "kind": "spoken",
++      "text": "What happens if you don't get enough names by {due}?",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "ask",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["due"]
++        }
++      ],
++      "bearing": "curious",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "ask",
++        "key": "door"
++      },
++      "elements": ["a-petition-signature-becomes-a-public-record"]
++    },
++    {
++      "key": "scene-talk.reply-ask.why-should-i-sign-for-you-and-not-rival",
++      "move": "reply-ask",
++      "kind": "spoken",
++      "text": "Why should I sign for you and not {rival}?",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "reply",
++          "move": "ask",
++          "role": "asked",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["rival"]
++        }
++      ],
++      "bearing": "curious",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "ask",
++        "key": "door"
++      },
++      "elements": ["a-petition-signature-becomes-a-public-record"]
++    },
+     {
+       "key": "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+       "move": "follow-accept",
+@@ -24556,6 +25142,58 @@
+         "key": "door"
+       }
+     },
++    {
++      "key": "scene-talk.follow-answer.then-i-m-not-on-the-ballot-for-office-that-s-why-i-m-knocking-on-doors",
++      "move": "follow-answer",
++      "kind": "spoken",
++      "text": "Then I'm not on the ballot for {office}. That's why I'm knocking on doors.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "follow",
++          "move": "answer",
++          "role": "asker",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["office"],
++          "after": "scene-talk.reply-ask.what-happens-if-you-don-t-get-enough-names-by-due"
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "answer",
++        "key": "door"
++      }
++    },
++    {
++      "key": "scene-talk.follow-answer.you-can-still-vote-for-either-of-us-i-just-need-enough-names-to-be-on-the-ballot",
++      "move": "follow-answer",
++      "kind": "spoken",
++      "text": "You can still vote for either of us. I just need enough names to be on the ballot for {office}.",
++      "uses": [
++        {
++          "subject": "scene",
++          "step": "follow",
++          "move": "answer",
++          "role": "asker",
++          "purpose": "ask-signature",
++          "key": "door",
++          "requiresFacts": ["office"],
++          "after": "scene-talk.reply-ask.why-should-i-sign-for-you-and-not-rival"
++        }
++      ],
++      "bearing": "calm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: more ways to answer a petition at the door)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "answer",
++        "key": "door"
++      }
++    },
+     {
+       "key": "scene-talk.follow-answer.it-s-a-name-on-a-petition-in-place-you-re-only-saying-i-should-get-a-chance-to-run",
+       "move": "follow-answer",
+@@ -24649,7 +25287,7 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["office", "morning"],
++          "requiresFacts": ["self", "office", "morning"],
+           "excludesFacts": ["knocked-before", "afternoon", "evening"]
+         }
+       ],
+@@ -24703,7 +25341,7 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["office", "rival"],
++          "requiresFacts": ["self", "office", "rival"],
+           "excludesFacts": ["knocked-before"]
+         }
+       ],
+@@ -24730,7 +25368,7 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["office", "rival"],
++          "requiresFacts": ["self", "office", "rival"],
+           "excludesFacts": ["knocked-before"]
+         }
+       ],
+@@ -24826,7 +25464,7 @@
+       "key": "scene-talk.reply-agree.you-came-back-and-that-counts-i-m-voting-for-you-on-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "You came back, and that counts. I'm voting for you on {vote-day}.",
++      "text": "You came back, and that counts. You have my vote for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -24835,7 +25473,7 @@
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["knocked-before", "vote-day"]
++          "requiresFacts": ["knocked-before", "office"]
+         }
+       ],
+       "bearing": "warm",
+@@ -24877,7 +25515,7 @@
+       "key": "scene-talk.reply-decline.i-m-busy-and-the-race-isn-t-something-i-follow-maybe-closer-to-vote-day",
+       "move": "reply-decline",
+       "kind": "spoken",
+-      "text": "I'm busy, and the race isn't something I follow. Maybe closer to {vote-day}.",
++      "text": "I'm busy, and I don't follow the race for {office}. Maybe closer to the election.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -24886,7 +25524,7 @@
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["vote-day"],
++          "requiresFacts": ["office"],
+           "excludesFacts": ["door-pressed"]
+         }
+       ],
+@@ -24953,7 +25591,7 @@
+       "key": "scene-talk.follow-accept.no-pressure-i-ll-be-on-this-block-again-before-vote-day",
+       "move": "follow-accept",
+       "kind": "spoken",
+-      "text": "No pressure. I'll be on this block again before {vote-day}.",
++      "text": "No pressure. I'll be around {place} if you change your mind.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -24962,7 +25600,7 @@
+           "step": "follow",
+           "move": "accept",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"]
++          "requiresFacts": ["place"]
+         }
+       ],
+       "bearing": "calm",
+@@ -25081,7 +25719,7 @@
+       "key": "scene-talk.reply-agree.i-thought-it-over-after-you-left-i-m-voting-for-you-on-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "I thought it over after you left. I'm voting for you on {vote-day}.",
++      "text": "I thought it over after you left. I'm with you for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -25090,7 +25728,7 @@
+           "step": "reply",
+           "move": "agree",
+           "role": "asked",
+-          "requiresFacts": ["knocked-before", "vote-day"]
++          "requiresFacts": ["knocked-before", "office"]
+         }
+       ],
+       "bearing": "calm",
+@@ -25158,7 +25796,7 @@
+       "key": "scene-talk.follow-accept.fair-enough-i-ll-stop-troubling-you-before-vote-day",
+       "move": "follow-accept",
+       "kind": "spoken",
+-      "text": "Fair enough. I'll stop troubling you before {vote-day}.",
++      "text": "Fair enough. I won't keep asking you about the race for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -25167,7 +25805,7 @@
+           "step": "follow",
+           "move": "accept",
+           "role": "asker",
+-          "requiresFacts": ["knocked-before", "vote-day"],
++          "requiresFacts": ["knocked-before", "office"],
+           "after": "decline"
+         }
+       ],
+@@ -48117,7 +48755,7 @@
+       "key": "scene-talk.state-tell.filing-for-office-is-done-no-signatures-are-asked-here-so-what-s-left-is-the-cam",
+       "move": "state-tell",
+       "kind": "spoken",
+-      "text": "Filing for {office} is done. No signatures are asked here, so what's left is the campaign before {vote-day}.",
++      "text": "Filing for {office} is done, and no signatures are asked here. What's left is the campaign. The vote is {vote-day}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -81503,7 +82141,8 @@
+           "step": "state",
+           "move": "request",
+           "role": "asker",
+-          "requiresFacts": ["self", "office", "place"]
++          "requiresFacts": ["self", "office", "place"],
++          "excludesFacts": ["knocked-before"]
+         }
+       ],
+       "bearing": "warm",
+@@ -81516,6 +82155,87 @@
+       },
+       "elements": ["volunteer-opens-with-name-office-and-three-points"]
+     },
++    {
++      "key": "scene-talk.state-request.i-m-self-and-i-m-running-for-office-i-wanted-to-ask-people-in-place-myself-will",
++      "move": "state-request",
++      "kind": "spoken",
++      "text": "I'm {self}, and I'm running for {office}. I wanted to ask people in {place} myself. Will you vote for me?",
++      "uses": [
++        {
++          "subject": "scene",
++          "purpose": "ask-support",
++          "key": "door",
++          "step": "state",
++          "move": "request",
++          "role": "asker",
++          "requiresFacts": ["self", "office", "place"],
++          "excludesFacts": ["knocked-before"]
++        }
++      ],
++      "bearing": "warm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: a mayor's doors open more than one way)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "request",
++        "key": "door"
++      },
++      "elements": ["volunteer-opens-with-name-office-and-three-points"]
++    },
++    {
++      "key": "scene-talk.state-request.i-don-t-need-an-answer-today-i-m-self-running-for-office-in-place-and-i-d-like-y",
++      "move": "state-request",
++      "kind": "spoken",
++      "text": "I don't need an answer today. I'm {self}, running for {office} in {place}, and I'd like you to consider me.",
++      "uses": [
++        {
++          "subject": "scene",
++          "purpose": "ask-support",
++          "key": "door",
++          "step": "state",
++          "move": "request",
++          "role": "asker",
++          "requiresFacts": ["self", "office", "place"],
++          "excludesFacts": ["knocked-before"]
++        }
++      ],
++      "bearing": "warm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: a mayor's doors open more than one way)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "request",
++        "key": "door"
++      },
++      "elements": ["volunteer-opens-with-name-office-and-three-points"]
++    },
++    {
++      "key": "scene-talk.state-request.i-m-self-running-for-office-if-i-win-i-d-stand-can-i-have-your-vote",
++      "move": "state-request",
++      "kind": "spoken",
++      "text": "I'm {self}, running for {office}. If I win, I'd {stand}. Can I have your vote?",
++      "uses": [
++        {
++          "subject": "scene",
++          "purpose": "ask-support",
++          "key": "door",
++          "step": "state",
++          "move": "request",
++          "role": "asker",
++          "requiresFacts": ["self", "office", "stand"],
++          "excludesFacts": ["knocked-before", "above-office"]
++        }
++      ],
++      "bearing": "warm",
++      "origin": "authored",
++      "author": "Story lead (Dec 22: a mayor's doors open more than one way)",
++      "date": "2026-12-22",
++      "tag": {
++        "move": "request",
++        "key": "door"
++      },
++      "elements": ["volunteer-opens-with-name-office-and-three-points"]
++    },
+     {
+       "key": "scene-talk.state-request.good-to-meet-you-i-m-self-running-for-office-have-i-got-your-support",
+       "move": "state-request",
+@@ -81783,7 +82503,7 @@
+       "key": "scene-talk.follow-accept.sorry-to-bother-you-i-ll-leave-you-in-peace-until-vote-day",
+       "move": "follow-accept",
+       "kind": "spoken",
+-      "text": "Sorry to bother you. I'll leave you in peace until {vote-day}.",
++      "text": "Sorry to bother you. I'll try someone else in {place}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -81792,7 +82512,7 @@
+           "step": "follow",
+           "move": "accept",
+           "role": "asker",
+-          "requiresFacts": ["vote-day"],
++          "requiresFacts": ["place"],
+           "after": "decline"
+         }
+       ],
+@@ -82022,7 +82742,7 @@
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-signature.plain",
++          "purpose": "ask-signature",
+           "key": "door",
+           "step": "reply",
+           "move": "agree",
+@@ -82044,16 +82764,17 @@
+       "key": "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to",
+       "move": "reply-decline",
+       "kind": "spoken",
+-      "text": "No. I'd be signing for someone I know nothing about, and nobody in {place} asked me to.",
++      "text": "I don't know anything about you or what you'd do for {place}, so no.",
+       "uses": [
+         {
+           "subject": "scene",
+-          "purpose": "ask-signature.plain",
++          "purpose": "ask-signature",
+           "key": "door",
+           "step": "reply",
+           "move": "decline",
+           "role": "asked",
+-          "requiresFacts": ["would-not-sign", "place"]
++          "requiresFacts": ["would-not-sign", "place"],
++          "excludesFacts": ["door-pressed", "knocked-before"]
+         }
+       ],
+       "bearing": "guarded",
+@@ -106669,7 +107390,7 @@
+       "key": "scene-talk.state-greet-counter.come-on-up-if-you-re-running-for-something-in-place-i-have-the-papers-what-s-it",
+       "move": "state-greet-counter",
+       "kind": "spoken",
+-      "text": "Come on up. If you're running for something in {place}, I have the papers. What's it going to be?",
++      "text": "Come on up. If you're running for something in {place}, you file with me. What's it going to be?",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -106695,7 +107416,7 @@
+       "key": "scene-talk.state-greet-counter.filing-for-place-tell-me-the-office-and-i-ll-start-you-on-the-forms",
+       "move": "state-greet-counter",
+       "kind": "spoken",
+-      "text": "Filing for {place}? Tell me the office and I'll start you on the forms.",
++      "text": "Filing for {place}? Tell me the office and I'll tell you what it takes.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -107057,7 +107778,7 @@
+       "key": "scene-talk.state-pick-office.office-i-d-like-the-papers-for-that",
+       "move": "state-pick-office",
+       "kind": "spoken",
+-      "text": "{office}. I'd like the papers for that.",
++      "text": "{office}. That's the one I want to run for.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -107606,7 +108327,7 @@
+       "key": "scene-talk.state-tell-running.office-alright-let-me-pull-what-we-have-on-it",
+       "move": "state-tell-running",
+       "kind": "spoken",
+-      "text": "{office}. Alright, let me pull what we have on it.",
++      "text": "{office}. Alright, I can tell you what that one takes.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -109220,7 +109941,7 @@
+       "key": "scene-talk.reply-agree.i-m-ready-take-my-papers-for-seat",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "I'm ready. Take my papers for {seat}.",
++      "text": "I'm ready. File me for {seat}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -109376,7 +110097,7 @@
+       "key": "scene-talk.reply-agree.i-m-sure-go-ahead-and-take-my-papers-for-seat",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "I'm sure. Go ahead and take my papers for {seat}.",
++      "text": "I'm sure. Go ahead and put me down for {seat}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -109455,7 +110176,7 @@
+       "key": "scene-talk.reply-agree.that-s-what-i-needed-to-know-take-my-papers-for-seat-and-general-is-the-date-i-l",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "That's what I needed to know. Take my papers for {seat}, and {general} is the date I'll be working toward.",
++      "text": "That's what I needed to know. I'm filing for {seat}. The general is {general}, and I'll be ready.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -109562,7 +110283,7 @@
+       "key": "scene-talk.reply-agree.okay-seat-and-i-m-in-for-the-whole-run-to-general",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "Okay. {seat}, and I'm in for the whole run to {general}.",
++      "text": "Okay. {seat}, and I'm in for the whole race.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -109572,7 +110293,7 @@
+           "purpose": "filing-clerk",
+           "key": "routine",
+           "after": "answer",
+-          "requiresFacts": ["seat", "general"]
++          "requiresFacts": ["seat"]
+         }
+       ],
+       "origin": "authored",
+@@ -109589,7 +110310,7 @@
+       "key": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+       "move": "reply-ask",
+       "kind": "spoken",
+-      "text": "What happens once you've taken my papers, {clerk}?",
++      "text": "What happens once I've filed, {clerk}?",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -109668,7 +110389,7 @@
+       "key": "scene-talk.follow-answer.i-log-it-i-stamp-your-copy-and-you-re-a-candidate-for-seat-the-weeks-after-that",
+       "move": "follow-answer",
+       "kind": "spoken",
+-      "text": "I log it, I stamp your copy, and you're a candidate for {seat}. The weeks after that are the campaign.",
++      "text": "You're a candidate for {seat} as soon as I log it. After that, it's all campaigning.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -110367,7 +111088,7 @@
+       "key": "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+       "move": "state-tell",
+       "kind": "spoken",
+-      "text": "Filing for {office} is done, and no signatures are asked here. What's left is the campaign before {vote-day}. Have you run a campaign before?",
++      "text": "Filing for {office} is done, and no signatures are asked here. The vote is {vote-day}. Have you run a campaign before?",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -110512,7 +111233,7 @@
+       "key": "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+       "move": "state-tell",
+       "kind": "spoken",
+-      "text": "Filing for {office} is done, and no signatures are asked here. The race itself is next, with the vote on {vote-day}.",
++      "text": "Filing for {office} is done, and no signatures are asked here. The race itself is next. The vote is {vote-day}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113110,7 +113831,7 @@
+       "key": "scene-talk.reply-agree.good-i-ll-plan-the-campaign-around-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "Good. I'll plan the campaign around {vote-day}.",
++      "text": "Good. I'll get started on the campaign for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113119,7 +113840,7 @@
+           "role": "asked",
+           "purpose": "filing-petition",
+           "key": "filed",
+-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113137,7 +113858,7 @@
+       "key": "scene-talk.reply-ask.is-there-anything-else-i-have-to-hand-in-for-office-before-vote-day",
+       "move": "reply-ask",
+       "kind": "spoken",
+-      "text": "Is there anything else I have to hand in for {office} before {vote-day}?",
++      "text": "Is there anything else you need from me for {office}?",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113146,12 +113867,7 @@
+           "role": "asked",
+           "purpose": "filing-petition",
+           "key": "filed",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113201,7 +113917,7 @@
+       "key": "scene-talk.reply-ask.what-do-i-do-between-now-and-vote-day",
+       "move": "reply-ask",
+       "kind": "spoken",
+-      "text": "What do I do between now and {vote-day}?",
++      "text": "What do I do now that I'm running for {office}?",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113210,12 +113926,7 @@
+           "role": "asked",
+           "purpose": "filing-petition",
+           "key": "filed",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113376,7 +114087,7 @@
+       "key": "scene-talk.follow-refuse.that-s-the-rule-for-office-here-i-keep-the-filings-and-the-voters-decide-the-res",
+       "move": "follow-refuse",
+       "kind": "spoken",
+-      "text": "That's the rule for {office} here. I keep the filings, and the voters decide the rest on {vote-day}.",
++      "text": "That's the rule for {office} here. I keep the filings, and the voters decide the rest.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113386,12 +114097,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "scene-talk.reply-confront.no-petition-at-all-that-seems-too-easy-for-office",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113409,7 +114115,7 @@
+       "key": "scene-talk.follow-refuse.anyone-who-meets-the-requirements-can-file-for-office-and-the-voters-decide-on-v",
+       "move": "follow-refuse",
+       "kind": "spoken",
+-      "text": "Anyone who meets the requirements can file for {office}, and the voters decide on {vote-day}. I don't pick between them.",
++      "text": "Anyone who meets the requirements can file for {office}, and the voters decide. I don't pick between them.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113419,12 +114125,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "scene-talk.reply-confront.if-it-takes-that-little-what-keeps-a-hundred-people-from-filing-for-office",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         },
+         {
+@@ -113435,12 +114136,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113458,7 +114154,7 @@
+       "key": "scene-talk.reply-agree.fair-enough-i-ll-make-the-most-of-the-time-before-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "Fair enough. I'll make the most of the time before {vote-day}.",
++      "text": "Fair enough. I'll get to work on the race for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113468,7 +114164,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "refuse",
+-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113650,60 +114346,6 @@
+       },
+       "elements": ["filing-at-the-clerks-counter"]
+     },
+-    {
+-      "key": "scene-talk.reply-agree.good-i-ll-start-from-vote-day-and-work-backward",
+-      "move": "reply-agree",
+-      "kind": "spoken",
+-      "text": "Good. I'll start from {vote-day} and work backward.",
+-      "uses": [
+-        {
+-          "subject": "scene",
+-          "step": "reply",
+-          "move": "agree",
+-          "role": "asked",
+-          "purpose": "filing-petition",
+-          "key": "filed",
+-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+-          "excludesFacts": ["first-filing", "signatures", "one-signature"]
+-        }
+-      ],
+-      "bearing": "steady",
+-      "origin": "authored",
+-      "author": "Story B (SB5, second round)",
+-      "date": "2026-12-04",
+-      "tag": {
+-        "move": "agree",
+-        "key": "filed"
+-      },
+-      "elements": ["filing-at-the-clerks-counter"]
+-    },
+-    {
+-      "key": "scene-talk.reply-agree.then-vote-day-is-the-date-i-m-working-toward",
+-      "move": "reply-agree",
+-      "kind": "spoken",
+-      "text": "Then {vote-day} is the date I'm working toward.",
+-      "uses": [
+-        {
+-          "subject": "scene",
+-          "step": "reply",
+-          "move": "agree",
+-          "role": "asked",
+-          "purpose": "filing-petition",
+-          "key": "filed",
+-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+-          "excludesFacts": ["first-filing", "signatures", "one-signature"]
+-        }
+-      ],
+-      "bearing": "steady",
+-      "origin": "authored",
+-      "author": "Story B (SB5, second round)",
+-      "date": "2026-12-10",
+-      "tag": {
+-        "move": "agree",
+-        "key": "filed"
+-      },
+-      "elements": ["filing-at-the-clerks-counter"]
+-    },
+     {
+       "key": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
+       "move": "reply-confront",
+@@ -113735,7 +114377,7 @@
+       "key": "scene-talk.follow-refuse.the-requirements-for-office-are-the-only-test-i-apply-past-that-it-s-up-to-the-v",
+       "move": "follow-refuse",
+       "kind": "spoken",
+-      "text": "The requirements for {office} are the only test I apply. Past that, it's up to the voters on {vote-day}.",
++      "text": "The requirements for {office} are the only test I apply. Past that, it's up to the voters.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113745,12 +114387,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "scene-talk.reply-confront.if-it-takes-that-little-what-keeps-a-hundred-people-from-filing-for-office",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         },
+         {
+@@ -113761,12 +114398,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113784,7 +114416,7 @@
+       "key": "scene-talk.follow-refuse.a-serious-candidate-is-whoever-the-voters-pick-on-vote-day-i-only-check-the-requ",
+       "move": "follow-refuse",
+       "kind": "spoken",
+-      "text": "A serious candidate is whoever the voters pick on {vote-day}. I only check the requirements for {office}.",
++      "text": "A serious candidate is whoever the voters pick. I only check the requirements for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113794,12 +114426,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
+-          "requiresFacts": [
+-            "repeat-filing",
+-            "no-petition",
+-            "office",
+-            "vote-day"
+-          ],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
+@@ -113845,7 +114472,7 @@
+       "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-one-voters-pick-on-vote-day",
+       "move": "reply-agree",
+       "kind": "spoken",
+-      "text": "Alright. Then I'll have to be the one voters pick on {vote-day}.",
++      "text": "Alright. Then I'll have to be the one voters pick for {office}.",
+       "uses": [
+         {
+           "subject": "scene",
+@@ -113855,7 +114482,7 @@
+           "purpose": "filing-petition",
+           "key": "filed",
+           "after": "refuse",
+-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
++          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+           "excludesFacts": ["first-filing", "signatures", "one-signature"]
+         }
+       ],
