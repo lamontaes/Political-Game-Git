@@ -5226,12 +5226,9 @@ const INTERVIEW_INVITED_EVENT = "interview-invited";
  * candidate's answers, said there, publish the interview (`answerInterview`).
  */
 export const INTERVIEW_ACCEPTED_EVENT = "interview-accepted";
-// The replies that accept or turn down an ask live with every engine that reads them.
-import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
 import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 export { livedQuestion } from "../outcome-news";
 export { monthEvent } from "../outcome-news";
-export { ACCEPTING_MOVES, REFUSING_MOVES };
 
 /**
  * The races an outlet takes up this week. Each week a race in its horizon

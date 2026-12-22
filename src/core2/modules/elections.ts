@@ -34,7 +34,7 @@ import {
   partyMeetings,
   partyTie,
 } from "../elections-reads";
-import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
+import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 
 /** The parties module's id and readers, for readers outside the elections family (the director's party veterans, a first meeting's shared party) to take from the family's entry. */
 export { PARTIES_MODULE_ID, partiesHere, partyTie };
@@ -54,7 +54,13 @@ import {
 import type { HistoryRow, HistorySource } from "../past";
 import { novemberGeneralElectionDay } from "../elections-calendar";
 import { coreAPI, registerModule } from "../state";
-import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
+import type {
+  CoreAPI,
+  CoreEventInput,
+  CoreModule,
+  CoreState,
+  PersonState,
+} from "../types";
 import type { ModuleRow } from "../module-data";
 import {
   corePlaceByJurisdictionId,
@@ -703,9 +709,16 @@ export const ELECTIONS_MODULE: CoreModule = {
   },
   // An offered seat the player has not answered goes as the rule fills it when nobody is offered it.
   onCalendarWork: (api, work) => {
-    if (work.kind !== "seat-offer-lapse") return;
+    if (work.kind !== "seat-offer-lapse" && work.kind !== NO_STANDS_WORK)
+      return;
     const playerId = (api.state as CoreState).playerId;
-    const vacancyId = work.sourceRecordIds[0];
+    const recordId = work.sourceRecordIds[0];
+    const vacancyId =
+      work.kind === NO_STANDS_WORK && recordId
+        ? String(
+            api.state.durableLog.get(recordId as never)?.facts?.vacancyId ?? "",
+          )
+        : recordId;
     if (playerId && vacancyId)
       answerVacancyOffer(api, vacancyId, playerId, false);
   },
@@ -944,20 +957,18 @@ const offerSeatToPlayer = (
 };
 
 /** The player's reply in the seat offer's scene: a yes seats them; a no passes the seat on. */
-function answerSeatOffer(
-  api: CoreAPI,
-  event: Readonly<{ facts?: Readonly<Record<string, unknown>> }>,
-): void {
+function answerSeatOffer(api: CoreAPI, event: Readonly<CoreEventInput>): void {
   const facts = event.facts ?? {};
   if (facts.typeKey !== "seat-appointment-offer") return;
   const cause = api.state.durableLog.get(String(facts.causeId ?? "") as never);
   if (cause?.kind !== SEAT_OFFERED_EVENT) return;
   const playerId = (api.state as CoreState).playerId;
   if (!playerId || cause.facts?.askedId !== playerId) return;
-  const move = String(facts.move);
-  const yes = ACCEPTING_MOVES.has(move);
-  if (!yes && !REFUSING_MOVES.has(move)) return;
-  answerVacancyOffer(api, String(cause.facts?.vacancyId ?? ""), playerId, yes);
+  const vacancyId = String(cause.facts?.vacancyId ?? "");
+  answerByReply(api, ELECTIONS_MODULE_ID, event, cause.id, {
+    yes: () => answerVacancyOffer(api, vacancyId, playerId, true),
+    no: () => answerVacancyOffer(api, vacancyId, playerId, false),
+  });
 }
 
 /**

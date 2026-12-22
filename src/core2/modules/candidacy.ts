@@ -28,6 +28,7 @@ import {
  */
 import { voteCountOf, votesCast } from "./record";
 import { registerDerivedCache } from "../snapshot";
+import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 import { leanOf } from "./legislature";
 import {
   groupsHere,
@@ -1704,10 +1705,8 @@ const askKindOf = (recordId: string): AskKind =>
     : recordId.startsWith(`${SUCCESSOR_ASKED_EVENT}:`)
       ? SUCCESSOR_ASKED_EVENT
       : PARTY_ASKED_EVENT;
-/** The replies in an ask's scene that mean yes. */
-const AGREEING_MOVES: ReadonlySet<string> = new Set(["agree", "relent"]);
-/** The replies in an ask's scene that mean no, or not now. */
-const REFUSING_MOVES: ReadonlySet<string> = new Set(["decline", "stall"]);
+/** The reply in an ask's scene that means not now: the party goes on to its next member, as for a no. */
+const NOT_NOW: ReadonlySet<string> = new Set(["stall"]);
 
 /**
  * A party with no one filed for a partisan seat looks for someone to run
@@ -2620,12 +2619,26 @@ function answerAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
     ask?.kind !== SUCCESSOR_ASKED_EVENT
   )
     return;
+  answerByReply(
+    api,
+    CANDIDACY_MODULE_ID,
+    event,
+    String(facts.causeId),
+    {
+      yes: () => runAsAsked(api, ask, event),
+      no: () => askNextAfterRefusal(api, ask),
+    },
+    NOT_NOW,
+  );
+}
+
+/** The player's yes to an ask that they run: their decision is kept and they file. */
+function runAsAsked(
+  api: CoreAPI,
+  ask: Readonly<CoreEventInput>,
+  event: Readonly<CoreEventInput>,
+): void {
   const kind = ask.kind as AskKind;
-  if (REFUSING_MOVES.has(String(facts.move))) {
-    askNextAfterRefusal(api, ask);
-    return;
-  }
-  if (!AGREEING_MOVES.has(String(facts.move))) return;
   const personId = ask.facts?.askedId as PersonId | undefined;
   const contest = api
     .moduleState(ELECTIONS_MODULE_ID)
@@ -2895,6 +2908,10 @@ export const candidacyModule: CoreModule = {
     }
     answerAsk(api, event);
     noteHouseholdBacking(api, event);
+  },
+  onCalendarWork: (api, work) => {
+    const ask = api.state.durableLog.get(work.sourceRecordIds[0] ?? "");
+    if (work.kind === NO_STANDS_WORK && ask) askNextAfterRefusal(api, ask);
   },
   reasonProviders: {
     "candidacy-announce-circumstances": (api, actor, offer, binding) => {

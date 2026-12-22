@@ -13,6 +13,8 @@
 /tests/src/core2/world-base-rates.ts @lamontaes
 /src/core2/scene-replies.ts @lamontaes
 /tests/src/core2/scene-replies.ts @lamontaes
+/src/core2/later-yes.ts @lamontaes
+/tests/src/core2/later-yes.ts @lamontaes
 /src/core2/shares.ts @lamontaes
 /tests/src/core2/shares.ts @lamontaes
 /src/core2/union-rate.ts @lamontaes

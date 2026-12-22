@@ -31,6 +31,7 @@ import type {
   CoreState,
   PersonId,
   PersonState,
+  CoreEventInput,
 } from "../types";
 import type { ModuleRow } from "../module-data";
 import { corePlaceByKey } from "../place-lookup";
@@ -41,7 +42,7 @@ import { viewOn } from "./views";
 import { deliverSpeech, meetAtMeeting, SPEECH_MODULE_ID } from "./people";
 import { MOVED_AWAY_EVENT } from "../moved-away-event";
 import { closenessBetween } from "../closeness";
-import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
+import { answerByReply, NO_STANDS_WORK } from "../later-yes";
 import {
   decisionLean,
   decisionTraitWeight,
@@ -619,20 +620,30 @@ function invitePlayer(api: CoreAPI, date: string): void {
 /** The player's reply in the meeting invitation's scene: a yes puts them in the room that day; a no keeps them home. */
 function answerMeetingInvite(
   api: CoreAPI,
-  event: Readonly<{ facts?: Readonly<Record<string, unknown>> }>,
+  event: Readonly<CoreEventInput>,
 ): void {
   const facts = event.facts ?? {};
   if (facts.typeKey !== "party-meeting-invite") return;
   const cause = api.state.durableLog.get(String(facts.causeId ?? "") as never);
   if (cause?.kind !== PARTY_MEETING_INVITED) return;
+  answerByReply(api, PARTIES_MODULE_ID, event, cause.id, {
+    yes: () => settleInvite(api, cause.id, "yes"),
+    no: () => settleInvite(api, cause.id, "no"),
+  });
+}
+
+/** Keeps the player's answer to an invitation; a meeting already held keeps none. */
+function settleInvite(
+  api: CoreAPI,
+  invitationId: string,
+  answer: "yes" | "no",
+): void {
+  const invitation = api.state.durableLog.get(invitationId as never);
   const attends = api.moduleState(PARTIES_MODULE_ID).table("playerAttends");
-  const held = attends.get(String(cause.facts?.inviteId ?? "")) as unknown as
-    PlayerAttendsRow | undefined;
-  if (!held) return;
-  const move = String(facts.move);
-  const yes = ACCEPTING_MOVES.has(move);
-  if (!yes && !REFUSING_MOVES.has(move)) return;
-  attends.put({ ...held, answer: yes ? "yes" : "no" } as unknown as ModuleRow);
+  const held = attends.get(
+    String(invitation?.facts?.inviteId ?? ""),
+  ) as unknown as PlayerAttendsRow | undefined;
+  if (held) attends.put({ ...held, answer } as unknown as ModuleRow);
 }
 
 /** Whether the player said yes to this party's meeting on this day. */
@@ -1100,6 +1111,8 @@ export function tieBeforeFiling(api: CoreAPI, personId: string): void {
  * members inclined to show up meet the leader.
  */
 function partyMeeting(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
+  if (work.kind === NO_STANDS_WORK)
+    return settleInvite(api, work.sourceRecordIds[0] ?? "", "no");
   if (work.kind !== "party-meeting") return;
   // The player's answers to meetings already held are spent: only the coming meetings' stay.
   const attends = api.moduleState(PARTIES_MODULE_ID).table("playerAttends");

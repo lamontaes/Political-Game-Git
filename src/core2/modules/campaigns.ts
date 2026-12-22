@@ -127,9 +127,8 @@ import {
 } from "./laws";
 import { deliverSpeech, SPEECH_MODULE_ID } from "./people";
 import { OFFICES_MODULE_ID, type TermRow } from "./offices";
+import { ACCEPTING_MOVES } from "../scene-replies";
 import {
-  ACCEPTING_MOVES,
-  REFUSING_MOVES,
   answerInterview,
   candidateAnswers,
   newsroomHere,
@@ -6526,18 +6525,28 @@ function answerVolunteerAsk(
   const held = table(api, "volunteerAsks").get(
     String(cause.facts?.askId ?? ""),
   ) as unknown as VolunteerAskRow | undefined;
-  if (!held || held.answer === "yes") return;
-  const move = String(facts.move);
-  const yes = ACCEPTING_MOVES.has(move);
-  if (!yes && !REFUSING_MOVES.has(move) && move !== "refuse") return;
-  // A no said in this same scene may be given up on the press that follows it; any other no stands.
-  if (held.answer === "no" && !(yes && held.date === api.state.date)) return;
+  if (!held) return;
+  answerByReply(api, CAMPAIGNS_MODULE_ID, event, cause.id, {
+    yes: () => settleVolunteerAsk(api, held.id, "yes"),
+    no: () => settleVolunteerAsk(api, held.id, "no"),
+  });
+}
+
+/** The player's answer to a campaign's ask for their time, once: a yes or a no given stands. */
+function settleVolunteerAsk(
+  api: CoreAPI,
+  askId: string,
+  answer: "yes" | "no",
+): void {
+  const held = table(api, "volunteerAsks").get(askId) as unknown as
+    VolunteerAskRow | undefined;
+  if (!held || held.answer === "yes" || held.answer === "no") return;
   table(api, "volunteerAsks").put({
     ...held,
     date: api.state.date,
-    answer: yes ? "yes" : "no",
+    answer,
   } as unknown as ModuleRow);
-  if (!yes) return;
+  if (answer === "no") return;
   castVolunteer(api, held.filingId, held.personId, true);
   askToVolunteer(api, held.filingId, held.personId);
 }
@@ -6707,17 +6716,18 @@ function answerEndorsementAsk(
   if (facts.typeKey !== "endorsement-ask") return;
   const cause = api.state.durableLog.get(String(facts.causeId ?? ""));
   if (cause?.kind !== ENDORSEMENT_ASKED_EVENT) return;
-  const move = String(facts.move);
-  const yes = ACCEPTING_MOVES.has(move);
-  // "refuse" is the hold on a no after the asker presses.
-  if (!yes && !REFUSING_MOVES.has(move) && move !== "refuse") return;
-  const held = table(api, "endorsements").get(
-    String(cause.facts?.endorsementId ?? ""),
-  ) as unknown as EndorsementRow | undefined;
-  // A yes stands. A no said in this same scene (the day it was asked) may be
-  // given up on the press that follows it; any other no stands too.
-  if (!held || held.answer === "yes" || held.answer === "withdrawn") return;
-  if (held.answer === "no" && !(yes && held.date === api.state.date)) return;
+  const id = String(cause.facts?.endorsementId ?? "");
+  answerByReply(api, CAMPAIGNS_MODULE_ID, event, cause.id, {
+    yes: () => settleEndorsementAsk(api, id, true),
+    no: () => settleEndorsementAsk(api, id, false),
+  });
+}
+
+/** The player's answer to an endorsement ask, once: a yes or a no given stands. */
+function settleEndorsementAsk(api: CoreAPI, id: string, yes: boolean): void {
+  const held = table(api, "endorsements").get(id) as unknown as
+    EndorsementRow | undefined;
+  if (held?.answer !== "asked") return;
   const campaign = campaignFor(api, held.filingId);
   const player = api.state.people.get(held.speakerId);
   if (!player) return;
@@ -8553,6 +8563,16 @@ export function campaignTurn(
 
 const contestsSeen = new WeakMap<object, number>();
 
+/** The day closed on the player's no to an ask the campaigns engine made: it stands. */
+function noStands(api: CoreAPI, askId: string): void {
+  const ask = api.state.durableLog.get(askId);
+  if (ask?.kind === VOLUNTEER_ASKED_EVENT)
+    settleVolunteerAsk(api, String(ask.facts?.askId ?? ""), "no");
+  else if (ask?.kind === ENDORSEMENT_ASKED_EVENT)
+    settleEndorsementAsk(api, String(ask.facts?.endorsementId ?? ""), false);
+  else turnDownOffer(api, askId);
+}
+
 /**
  * Every few days, each world candidate on the ballot of a contest the town
  * votes in (the player excepted) takes a campaign turn, from the day they
@@ -8564,7 +8584,7 @@ const contestsSeen = new WeakMap<object, number>();
  */
 function campaignWork(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   if (work.kind === NO_STANDS_WORK)
-    return turnDownOffer(api, work.sourceRecordIds[0] ?? "");
+    return noStands(api, work.sourceRecordIds[0] ?? "");
   if (work.kind !== "campaign-turn") return;
   scheduleTurn(api);
   if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return;

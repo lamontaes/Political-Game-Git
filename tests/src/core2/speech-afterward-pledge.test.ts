@@ -34,7 +34,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { pledgesOf } from "../../../src/core2/modules/campaigns";
-import { ACCEPTING_MOVES } from "../../../src/core2/modules/press";
+import { ACCEPTING_MOVES } from "../../../src/core2/scene-replies";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 

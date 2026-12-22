@@ -17,10 +17,12 @@ export function answerByReply(
   reply: Readonly<CoreEventInput>,
   askId: string,
   answer: { readonly yes: () => void; readonly no: () => void },
+  /** Replies this asker takes as a no besides the shared ones. */
+  alsoNo?: ReadonlySet<string>,
 ): void {
   const move = String(reply.facts?.move);
   const yes = ACCEPTING_MOVES.has(move);
-  if (!yes && !REFUSING_MOVES.has(move)) return;
+  if (!yes && !REFUSING_MOVES.has(move) && !alsoNo?.has(move)) return;
   const calendar = api.moduleCalendar(moduleId);
   const key = `${NO_STANDS_WORK}:${askId}`;
   const waiting = calendar.get(key)?.status === "pending";
