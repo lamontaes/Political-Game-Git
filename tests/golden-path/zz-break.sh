@@ -25,6 +25,14 @@ case $name in
  primary-zeroed) word=r1; py $M/voting.ts "$round" 'votes[id] = 0;';;
  primary-emptied) word=r26; py $M/voting.ts "$round" 'delete votes[id];';;
  primary-party-lost) word=r26; py $M/voting.ts "$round" 'votes[id] = filings.find((f) => f.personId === id)?.party === filings.find((f) => f.personId === (api.state as CoreState).playerId)?.party ? 0 : Math.round(votes[id]!);';;
+ primary-player-lost) word=r26; py $M/voting.ts '  api.emit({
+    id: `primary-result:${contestId}`,' '  delete votes[(api.state as CoreState).playerId!];
+  api.emit({
+    id: `primary-result:${contestId}`,';;
+ general-player-lost) word=r26; py $M/voting.ts '  const { wider } = input;
+  if (wider) recordPlaces' '  for (const part of [named.votes, counted.votes, input.wider?.votes ?? {}]) delete (part as Record<string, number>)[(api.state as CoreState).playerId!];
+  const { wider } = input;
+  if (wider) recordPlaces';;
  filing) word=a; old=main; sed -i '2036s/if (unmet.length)/if (unmet.length || input.personId === api.state.playerId)/' $M/elections.ts;;
  count) word=a; old=main; sed -i '5104s/`result:/`result-lost:/' $M/voting.ts;;
  vote) word=a; old=main; sed -i '6427s/countVote(api, billId, options.anyDay === true)/billOf(api, billId)/' $M/legislature.ts;;
