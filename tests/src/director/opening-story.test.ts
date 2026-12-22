@@ -88,18 +88,18 @@ describe("the opening story", () => {
   it("plays as the director's address scene at home, in the President's words", () => {
     const here = `${place.name} (${place.key}), seed ${seed}`;
     new BenchPlayer(core, director).select(playerId);
-    // The director's board picks the day's scenes when the day closes
-    // (#11285, `pickTheDay` on the day's end): the opening day is played
-    // to its close before its scenes are read.
-    const next = new Date(`${core.date}T00:00:00Z`);
-    next.setUTCDate(next.getUTCDate() + 1);
-    advanceCore(core, next.toISOString().slice(0, 10));
     const book = director.ledger.people.get(playerId)!;
     const entry = book.schedule.find((row) =>
       row.bindings.some((binding) => binding.typeKey === "address"),
     );
     expect(entry, `${here}: no address scene staged`).toBeTruthy();
     expect(entry!.outcome, here).toMatch(/^scene/);
+    // The game starts with it: nothing is played first, and it is no pick of
+    // the day, so it neither waits on the board nor spends the year's room.
+    expect(director.openingScene(playerId), here).toBe(entry);
+    expect(entry!.board?.pending, here).toBeUndefined();
+    expect(entry!.board?.picked, here).toBeUndefined();
+    expect(book.boardPicks, here).toEqual([]);
     const moment = book.momentsById.get(entry!.momentId)!;
     expect(moment.causeId, here).toBe(story.id);
     const binding = entry!.bindings.find((row) => row.typeKey === "address")!;
@@ -109,6 +109,17 @@ describe("the opening story", () => {
     const scene = storyScene(core, director, playerId, entry!.momentId, 1230);
     expect(scene.speech?.speakerId, here).toBe(story.president.id);
     expect(scene.speech?.text, here).toBe(story.address.text);
+    // Seen once: three days on, the clock has not stopped for it again.
+    const at = new Date(`${core.date}T00:00:00Z`);
+    for (let day = 0; day < 3; day += 1) {
+      at.setUTCDate(at.getUTCDate() + 1);
+      advanceCore(core, at.toISOString().slice(0, 10));
+    }
+    expect(entry!.stop, `${here}: it stopped the clock`).toBeUndefined();
+    expect(
+      director.waitingScenes(playerId, core.date).map((row) => row.momentId),
+      here,
+    ).not.toContain(entry!.momentId);
   }, 600_000);
 
   it("is never talked about with someone who did not see or hear it, by their record of it", () => {
