@@ -38,8 +38,8 @@ _Jayden Silva, 18, in Milwaukee, North Carolina. No job. Lives with a mother, a 
 > **3. "What happens with the judge?"**
 > **Taylor:** The judge asks if I owe it, and I do. So I don't know what I'd say after that. I've thought about it a good deal.
 >
-> **4. "I don't have any money. I just got offered a job, but I haven't said yes."**
-> **Taylor:** A job? Where? The market? Well, good for you. No, I'm not asking you for money. Lord. I got off the subject.
+> **4. "I don't have any money. I just got offered a job at the market, but I haven't said yes."**
+> **Taylor:** Did you? Well, good for you. Is it days? No, I'm not asking you for money. Lord. I got off the subject.
 
 **Taylor:** It's been just me since August, since we split up. So I haven't had anybody to talk it over with, and I've been going around and around with it by myself. I was going to ask your mother if I could stay here. For a while. I don't know how long, and she's going to ask me how long.
 
@@ -216,7 +216,7 @@ _Sophia Luna, 18, in Disputanta, Virginia. No job. Lives alone in a rented trail
 >
 > > **"Two months. We could all pay on this one, though. It costs a lot less than yours."** _(Goes to "All on one place.")_
 > >
-> > **"Two months. We need to tell Mom."** _(Goes to "Tell your mother.")_
+> > **"Two months. We need to tell Mom about mine."** _(Goes to "Tell your mother.")_
 > >
 > > **"Two months. I'm sorry, Dad."**
 > > **Aaron:** Don't you be sorry. I came over here and asked you for a place to stay. Two months. I'd have told you to call me, and I didn't call you.
@@ -251,8 +251,8 @@ _Sophia Luna, 18, in Disputanta, Virginia. No job. Lives alone in a rented trail
 > **Aaron:** No. I can see that. Then where are you going to go? I came over here so I could quit worrying about one thing.
 > _Ends. Kept: you told your father they couldn't stay._
 >
-> **3. "We need to tell Mom."** _(This is "Tell your mother.")_
-> **Aaron:** All of it? Yours, too? She's going to be so upset with us. No, you're right. You want to come with me? I've still got to go to the store.
+> **3. "We need to tell Mom about mine."** _(This is "Tell your mother.")_
+> **Aaron:** She's already so upset about ours. No, you're right. You're right. You want to come with me? I've still got to go to the store.
 > _Ends. Kept: you told your father about your notice and said your mother should know._
 
 ### The facts it used, and where each is kept
