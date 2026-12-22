@@ -2,6 +2,7 @@ import { governmentProperName } from "../core2/government-proper-name";
 import {
   allTerms,
   servingTermsOf,
+  townSeats,
   TERM_HELD,
   officeById,
   termById,
@@ -175,6 +176,15 @@ export function personCard(core: CoreState, personId: string) {
     "politics",
   ];
   const aides = aidesOf(core, personId);
+  // Town's order: who holds an office here, who lives in town, who lives elsewhere.
+  const api = coreAPI(core);
+  const seatsHere = new Set(townSeats(api).map(({ seat }) => seat.id));
+  const townRankOf = (otherId: PersonId) =>
+    servingTermsOf(api, otherId).some((term) => seatsHere.has(term.seatId))
+      ? 0
+      : core.people.get(otherId)?.placeId === person.placeId
+        ? 1
+        : 2;
   // Everyone this person knows, closest first: one entry per relationship
   // record (a meeting writes one). The People screen lists them all; the
   // card's own page shows the closest few, with faces and why each changed.
@@ -192,8 +202,7 @@ export function personCard(core: CoreState, personId: string) {
         relation,
         why: relation ?? whyKnown(core, person.id, otherId, aides),
         groups: groupsOf(otherId, row.kind, relation, aides.has(otherId)),
-        // Town lists who holds an office here before anyone else.
-        office: servingOffices(core, otherId).length > 0,
+        townRank: townRankOf(otherId),
         level: currentCloseness(core, row),
       };
     })
@@ -316,7 +325,7 @@ export function personCard(core: CoreState, personId: string) {
       relation: tie.relation,
       why: tie.why,
       groups: tie.groups,
-      office: tie.office,
+      townRank: tie.townRank,
       level: tie.level,
     })),
     schools: schoolsOf(core, personId),

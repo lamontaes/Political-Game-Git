@@ -27,9 +27,8 @@ export function peopleScreen({ people, household, labels, card }) {
     className: "people",
     groups: ORDER.flatMap((key) => {
       const members = people.filter((p) => groupOf(p, household) === key);
-      // Town lists who holds an office here before anyone else.
-      if (key === "politics")
-        members.sort((a, b) => Number(b.office) - Number(a.office));
+      // Town: who holds an office here, then who lives here, then the rest.
+      if (key === "politics") members.sort((a, b) => a.townRank - b.townRank);
       return members.length
         ? [
             {

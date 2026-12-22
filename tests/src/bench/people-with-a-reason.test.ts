@@ -8,8 +8,12 @@
  */
 import { expect, it } from "vitest";
 import { personCard } from "../../../src/bench/card";
-import { servingTermsOf } from "../../../src/core2/modules/offices";
-import { servingStaffOf } from "../../../src/core2/modules/staff";
+import { servingTermsOf, townSeats } from "../../../src/core2/modules/offices";
+import {
+  servingStaffOf,
+  staffCandidates,
+} from "../../../src/core2/modules/staff";
+import { hireAide } from "../../../src/bench/office";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import { tieSide } from "../../../src/director/relation-facts";
@@ -26,7 +30,12 @@ it("everyone the mayor knows is listed with the reason they know them", () => {
     const { core, where } = play;
     const me = play.personId as PersonId;
     const api = coreAPI(core);
+    // Hired from the desk as the player does it, where the town can pay one.
+    const [candidate] = staffCandidates(api, me);
+    if (candidate && !servingStaffOf(api, me).length)
+      hireAide(core, me, candidate.personId);
     const { known, home } = personCard(core, me);
+    const seatsHere = new Set(townSeats(api).map(({ seat }) => seat.id));
     expect(known.length, where).toBeGreaterThan(0);
     const aides = new Set(servingStaffOf(api, me).map((row) => row.personId));
     for (const person of [...known, ...(home?.members ?? [])]) {
@@ -46,9 +55,14 @@ it("everyone the mayor knows is listed with the reason they know them", () => {
         seen.aide += 1;
         expect(person.why, who).toBe("Your aide");
         expect(person.groups, who).toContain("work");
-      } else if (servingTermsOf(api, person.personId).length) {
+      } else if (
+        servingTermsOf(api, person.personId).some((t) =>
+          seatsHere.has(t.seatId),
+        )
+      ) {
         seen.office += 1;
-        expect(person.office, who).toBe(true);
+        expect(person.townRank, who).toBe(0);
+        expect(person.why, who).not.toMatch(/^Lives in/);
       }
     }
     const rows = known.map((p) => `${p.groups.join("+")}/${p.name}: ${p.why}`);

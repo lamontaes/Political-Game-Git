@@ -3031,7 +3031,7 @@ const sheets = {
       ...(me.card.home?.members ?? []),
       // Everyone you know, not only the card's closest page. Someone who only
       // stands in the same room is not one of them.
-      ...(me.card.known ?? me.card.ties),
+      ...me.card.known,
     ]) {
       if (person.personId === me.id) continue;
       const prior = records.get(person.personId) ?? {};
@@ -3046,7 +3046,7 @@ const sheets = {
     }
     // Closest first within each group (the roster keeps this order).
     const level = new Map(
-      (me.card.known ?? me.card.ties).map((t) => [t.personId, t.level]),
+      me.card.known.map((t) => [t.personId, t.level]),
     );
     return peopleScreen({
       people: [...records.values()].sort(
