@@ -56,7 +56,7 @@ try {
   await ready;
   const seed = (await (await page.request.get(`${base}/api/seed`)).json()).seed;
   const made = await page.request.post(
-    `${base}/api/newlife?${new URLSearchParams({ seed, date: "2026-10-12", person })}`,
+    `${base}/api/newlife?${new URLSearchParams({ seed, person })}`,
     { timeout: 300000 },
   );
   assert.equal(made.status(), 200);
@@ -72,8 +72,11 @@ try {
     "seed",
     seed,
   );
-  const { contestId } = await fileWhenFilingOpens(page);
-  assert.ok(contestId, "the player could file for nothing in this town");
+  const { contestId, tried } = await fileWhenFilingOpens(page);
+  assert.ok(
+    contestId,
+    `the player could file for nothing in this town: ${tried.join("; ")}`,
+  );
 
   // Options: whole, with Quit to title inside the panel.
   await page.keyboard.press("Escape");

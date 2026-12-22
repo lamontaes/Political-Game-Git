@@ -228,6 +228,9 @@ export async function newLifeWithARace(
   throw new Error(`No drawn town had a race to file for: ${passed.join("; ")}`);
 }
 
+/** The longest any place goes between elections for the offices a player runs for: four years. */
+const ROUND_OF_ELECTIONS_WEEKS = 4 * 52;
+
 /**
  * Files the player for the first race the records let them file for, as the
  * filing screens do. Filing opens on a set day (elections-filing-window-opens),
@@ -236,9 +239,14 @@ export async function newLifeWithARace(
  * checks' form of campaigns.test.ts's wait (#7171). Reloads the page and
  * continues the life when weeks passed, so the screens show the new date.
  * Returns { contestId, filingId, date, weeks, tried }; contestId is null when
- * nothing opened in `maxWeeks`.
+ * nothing opened in `maxWeeks`: a full round of elections, since a place that
+ * votes for everything on one day in four (Puerto Rico) opens no filing at all
+ * in the two years after a new game begins.
  */
-export async function fileWhenFilingOpens(page, { maxWeeks = 104 } = {}) {
+export async function fileWhenFilingOpens(
+  page,
+  { maxWeeks = ROUND_OF_ELECTIONS_WEEKS } = {},
+) {
   const tried = [];
   for (let weeks = 0; weeks <= maxWeeks; weeks += 1) {
     const attempt = await page.evaluate(async () => {
