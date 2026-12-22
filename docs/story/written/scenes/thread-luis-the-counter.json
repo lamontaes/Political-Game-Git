@@ -1,0 +1,360 @@
+{
+  "id": "thread-luis-the-counter",
+  "title": "I've got a dentist now",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Thread: the kid who worked for you",
+  "place": "Your old store, empty",
+  "people": [
+    {
+      "id": "luis",
+      "role": "used to work for you, and now works for a paving company",
+      "example": "Luis Ortega",
+      "age": 21,
+      "knows_you": "Two years behind your counter, and then he put up your signs",
+      "wants": "To keep the job, and for you not to think less of him",
+      "knows": "How thick the road is, because he helped lay it",
+      "has_wrong": "Thinks you'd be ashamed of him",
+      "label": "Luis"
+    },
+    {
+      "id": "dale",
+      "offstage": true,
+      "role": "the county party chairman",
+      "example": "Dale Rusk",
+      "age": 62,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're on the county commission, and your store has closed",
+    "Luis Ortega offered to put up signs for you",
+    "Luis Ortega works for the company that has the county's road contract",
+    "A vote on the road contract is on the commission's calendar"
+  ],
+  "fills": [
+    "The company, the contract and what it costs come from the county's books; the Pryor brothers are an example",
+    "What the contract says about how thick a road has to be is a line in it; three inches is an example",
+    "What the store sold comes from your record; in the lines it's paint"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016. Shape taken: two people busy with a thing between them, who get to the money sideways."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "The shelves are gone. The counter's the last thing left in the store, and Luis has come to help you carry it out. He's got his jacket on inside out.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "luis",
+      "text": "Did it always weigh this much? I leaned on it for two years. I never once thought about it.",
+      "replies": [
+        {
+          "text": "Your jacket's inside out.",
+          "next": "a3"
+        },
+        {
+          "text": "Set it down a minute. How have you been?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "luis",
+      "text": "Yeah. I know. It's got a name on it.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "luis",
+      "text": "Good. Good! I went to the dentist. I'd never been to one where you just go. They had a fish tank.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "He looks at the counter for a while. Then he takes the jacket off and turns it right side out, and it says PRYOR BROS. PAVING across the back.",
+      "replies": [
+        {
+          "text": "The Pryors.",
+          "next": "b2"
+        },
+        {
+          "text": "Since when?",
+          "next": "b3"
+        },
+        {
+          "text": "They've got insurance, I guess.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "luis",
+      "text": "I know. I know! I put up sixty signs for you. I put one in their yard. They remember it, too, they call me \"Sixty.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "luis",
+      "text": "Since you closed. I tried the lumberyard, I tried the hospital. I'd have told you. I kept thinking I'd run into you.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "luis",
+      "text": "They do. I've had two teeth pulled. Don't laugh. I felt like a rich person.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "luis",
+      "text": "So are you still going to do it? Put it out for bids? You said it to Dale Rusk's face. I was standing right there with the mop.",
+      "replies": [
+        {
+          "text": "I said I would. It's on the calendar.",
+          "next": "c2"
+        },
+        {
+          "text": "What happens to you if I do?",
+          "next": "c3"
+        },
+        {
+          "text": "Did they send you to ask me that?",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "luis",
+      "text": "No, that's right. You should. That's why I put up the signs.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "luis",
+      "text": "If they lose it? I'm the last one they hired. So.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "luis",
+      "text": "No! They don't know I'm here. They think I'm at the dentist.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "luis",
+      "text": "They fixed my road. Did you see it? I got to do my own road. My mother came out and stood there with coffee for everybody.",
+      "replies": [
+        {
+          "text": "The one with the hole you could lose a dog in.",
+          "next": "d2"
+        },
+        {
+          "text": "How'd it come out?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "luis",
+      "text": "It's gone. I drove over it about nine times.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "luis",
+      "text": "It looks great. It looks really great.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "luis",
+      "text": "Can I ask you something, and you're not the county for a second?",
+      "replies": [
+        {
+          "text": "I'm always the county, Luis.",
+          "next": "d5"
+        },
+        {
+          "text": "Go ahead.",
+          "next": "d6"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "luis",
+      "text": "Okay. Well, I'm going to say it anyhow.",
+      "next": "d7"
+    },
+    {
+      "id": "d6",
+      "who": "luis",
+      "text": "Okay.",
+      "next": "d7"
+    },
+    {
+      "id": "d7",
+      "who": "luis",
+      "text": "You had me measure everything. Remember? If it said a gallon, you wanted to see a gallon. So I had my tape on me. It's supposed to be three inches. It's two. It's a little under two.",
+      "replies": [
+        {
+          "text": "On your road?",
+          "next": "f1"
+        },
+        {
+          "text": "Did you tell anybody?",
+          "next": "f2"
+        },
+        {
+          "text": "Why are you telling me?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "luis",
+      "text": "On my road. And on the next one, because I checked. I quit checking after that.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "luis",
+      "text": "I told the guy on the roller. He said, \"Who are you, the tape police?\" So now I've got two names.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "luis",
+      "text": "I don't know! I was going to come here and carry the counter.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "luis",
+      "text": "It'll look fine till about the second winter. And I like them. I want to say that. They're good to me. One of them drove my mother to get her eyes done.",
+      "replies": [
+        {
+          "text": "I can't un-hear it, Luis.",
+          "next": "h1"
+        },
+        {
+          "text": "I'll send somebody out to measure. Your name won't be in it.",
+          "next": "h2"
+        },
+        {
+          "text": "Would you say it at a meeting?",
+          "next": "h3"
+        },
+        {
+          "text": "Then I didn't hear it from you, and I'm not going to do anything about it.",
+          "next": "h4"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "luis",
+      "text": "No. I guess I knew that when I put my tape in my pocket.",
+      "replies": [
+        {
+          "text": "I'll have somebody go out and measure. I won't say why.",
+          "next": "h2"
+        },
+        {
+          "text": "You could say it yourself, before I do.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "luis",
+      "text": "There's nine of us. There's only one that carries a tape.",
+      "replies": [
+        {
+          "text": "I'll have them measure every road the county paid for.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm sorry. I'm still going to do it.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "luis",
+      "text": "Up at the thing? With the microphone? What would I even say?",
+      "replies": [
+        {
+          "text": "What you said to me. \"It's supposed to be three, and it's two.\"",
+          "next": "e2"
+        },
+        {
+          "text": "Nothing you don't want to.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "who": "luis",
+      "text": "Really?",
+      "replies": [
+        {
+          "text": "You need the job.",
+          "next": "e3"
+        },
+        {
+          "text": "It's one road.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "luis",
+      "text": "Can you do mine last?",
+      "end": "You get the counter out to the truck. He measures the tailgate, and then the counter, and it doesn't fit.",
+      "records": [
+        "Luis Ortega told you the Pryor brothers' roads are too thin",
+        "You told Luis Ortega you'd have the county's roads measured"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "luis",
+      "text": "I'd have to wear something else.",
+      "end": "He turns the jacket inside out again before he picks up his end.",
+      "records": [
+        "Luis Ortega told you the Pryor brothers' roads are too thin",
+        "You asked Luis Ortega to say it at a meeting, and he didn't say no"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "luis",
+      "text": "Okay. Okay, thanks. No, that's good.",
+      "end": "He picks up his end. He doesn't say anything else until you're out at the truck, and then he asks if you want the tape measure back. It was the store's.",
+      "records": [
+        "Luis Ortega told you the Pryor brothers' roads are too thin",
+        "You told Luis Ortega you wouldn't do anything about it"
+      ]
+    }
+  ]
+}

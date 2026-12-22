@@ -192,4 +192,14 @@ He hired you once to tell him if there was something in his teeth. Years later t
 | 2     | What are the three branches? (`thread-dunleavy-third-row`) | You work for Francis Dunleavy's campaign for Congress                 | He has your essay            |
 | 3     | I never once finished (`thread-dunleavy-the-bell`)         | Francis Dunleavy's going to bring back his own bill, and then go home | What are the three branches? |
 
-Records written by all scenes: 641. Records a later scene uses: 91.
+## Luis from the store
+
+He stood there with a mop when you turned the party down, and he put up your signs for it. Then your store closed, and the only people hiring were the ones you'd said it about. If you do nothing about what he tells you, he does something.
+
+| Order | Scene                                                  | Opened by                                              | Which comes from       |
+| ----- | ------------------------------------------------------ | ------------------------------------------------------ | ---------------------- |
+| 1     | Closing sale (`on-ramp-the-man-who-counted-my-stock`)  |                                                        |                        |
+| 2     | I've got a dentist now (`thread-luis-the-counter`)     | Luis Ortega offered to put up signs for you            | Closing sale           |
+| 3     | Are you using the stakes? (`thread-luis-sixty-stakes`) | You told Luis Ortega you wouldn't do anything about it | I've got a dentist now |
+
+Records written by all scenes: 647. Records a later scene uses: 93.

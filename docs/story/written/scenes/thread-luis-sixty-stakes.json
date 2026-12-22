@@ -1,0 +1,285 @@
+{
+  "id": "thread-luis-sixty-stakes",
+  "title": "Are you using the stakes?",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Thread: the kid who worked for you",
+  "place": "Your garage",
+  "people": [
+    {
+      "id": "luis",
+      "role": "used to work for you, and now he's running against you",
+      "example": "Luis Ortega",
+      "age": 22,
+      "knows_you": "You taught him to count a drawer",
+      "wants": "Your sign stakes, and for you not to be mad",
+      "knows": "He told you about the road, and nothing happened",
+      "has_wrong": "Thinks you haven't heard he filed",
+      "label": "Luis"
+    },
+    {
+      "id": "pal",
+      "role": "a friend of his who drives the truck",
+      "example": "Marisa Bloom",
+      "age": 22,
+      "knows_you": "Not at all",
+      "wants": "To get the stakes and go",
+      "knows": "What stakes cost new",
+      "has_wrong": "",
+      "label": "The girl in the truck"
+    }
+  ],
+  "needs": [
+    "You're on the county commission, and you're running again",
+    "You told Luis Ortega you wouldn't do anything about it",
+    "Luis Ortega has filed to run for your seat"
+  ],
+  "fills": [
+    "What a candidate can take from another one, and what has to be written down, follows the law where you live",
+    "The road contract and who has it come from the county's books"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC035. Shape taken: somebody asks for a small thing first, and the big thing is already on the paper in their hand."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're looking for the rake. A truck backs into your driveway, and Luis gets out of the passenger side with his hands in his pockets. There's a girl at the wheel, and she doesn't turn it off.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "luis",
+      "text": "Hi. Are you using the stakes?",
+      "replies": [
+        {
+          "text": "What stakes?",
+          "next": "a3"
+        },
+        {
+          "text": "I heard you filed, Luis.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "luis",
+      "text": "From the signs. The wire ones. There's sixty of them, I put them behind your water heater. I came back in November and picked them all up, remember?",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "luis",
+      "text": "Oh, man. I was going to say it. I had a whole way I was going to say it. I was going to do the stakes first.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "luis",
+      "text": "I'm running for something.",
+      "replies": [
+        {
+          "text": "You're running for my something.",
+          "next": "b1"
+        },
+        {
+          "text": "And you came to me for the stakes?",
+          "next": "b2",
+          "swaps": [
+            {
+              "when": "chose:a4",
+              "text": "And you still want the stakes? -> b2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "luis",
+      "text": "Yeah. It's the only one that was up.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "luis",
+      "text": "They're three dollars apiece! New. I looked. I've got two hundred and ten dollars.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "pal",
+      "text": "It's a hundred and eighty for the stakes. And then you don't have any signs to put on them.",
+      "replies": [
+        {
+          "text": "Who's this?",
+          "next": "b4"
+        },
+        {
+          "text": "What does it say on your signs?",
+          "next": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "luis",
+      "text": "That's Marisa. She's my treasurer. She made me open a bank account.",
+      "next": "c1"
+    },
+    {
+      "id": "b5",
+      "who": "luis",
+      "text": "\"Ortega.\" And then there's a tape measure. Marisa drew it. It goes all the way around.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Behind the water heater there's a bundle of wire stakes with a bungee cord on it. You can still see dirt on them. You'd forgotten they were there.",
+      "replies": [
+        {
+          "text": "Is this about your road?",
+          "next": "d1"
+        },
+        {
+          "text": "You could've come and talked to me.",
+          "next": "d2"
+        },
+        {
+          "text": "They're yours. You did the work.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "luis",
+      "text": "It's got a crack in it already. You can put a pencil in it. I put a pencil in it.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "luis",
+      "text": "I did. We carried a counter.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "luis",
+      "text": "Really? Okay. I thought you'd at least say something first.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "luis",
+      "text": "I'm not going to say anything bad about you. I told Marisa that. I said, \"They gave me a job when I was seventeen, and I'm not doing it.\" She thinks that's going to be a problem.",
+      "replies": [
+        {
+          "text": "It is. You've got to tell people why you're running.",
+          "next": "f1"
+        },
+        {
+          "text": "Say it. I told you I wouldn't do anything, and I didn't.",
+          "next": "f2"
+        },
+        {
+          "text": "Do you still work for the Pryors?",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "luis",
+      "text": "I'm running because it was two inches.",
+      "replies": [
+        {
+          "text": "And who knew that?",
+          "next": "f4"
+        },
+        {
+          "text": "That's your whole speech. Don't put anything on the end of it.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "luis",
+      "text": "I thought you were being nice to me. I went home, and I told my mother you were being nice. She said, \"To who?\"",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "luis",
+      "text": "They let me go when I filed. They were pretty decent about it. They let me keep the jacket.",
+      "next": "g1",
+      "swaps": [
+        {
+          "when": "Luis Ortega still works for the Pryor brothers",
+          "text": "Till Friday. They don't know yet. I've got one more dentist."
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "luis",
+      "text": "I did. And you did.",
+      "next": "g1"
+    },
+    {
+      "id": "f5",
+      "who": "pal",
+      "text": "Can you say that again? I'm writing it down.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "pal",
+      "text": "Do we have to give a receipt? If it's stuff from the other side?",
+      "replies": [
+        {
+          "text": "You write it down like anything else. Sixty, used.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll sell them to you. A dollar for all of them.",
+          "next": "e2"
+        },
+        {
+          "text": "I might need them, Luis. I'm running, too.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "luis",
+      "text": "Used how much? They're pretty good.",
+      "end": "He counts them on the driveway. There are fifty-eight. He writes down fifty-eight.",
+      "records": [
+        "Luis Ortega is running against you with your old sign stakes"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "luis",
+      "text": "I've only got the two hundreds and the ten.",
+      "end": "She has a dollar. She wants it back from him by tomorrow, and she writes that down, too.",
+      "records": [
+        "Luis Ortega is running against you with your old sign stakes"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "luis",
+      "text": "No, yeah. That's fair. I should've thought of that.",
+      "end": "He puts the bungee cord back on. On his way out he finds your rake, and leans it on the door where you'll see it.",
+      "records": ["You kept the sign stakes from Luis Ortega"]
+    }
+  ]
+}
