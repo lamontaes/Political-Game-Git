@@ -770,15 +770,12 @@ describe("a door yes holds for the one household the door reached", () => {
       expect(doorChoicesOf(api, resident!.id, contestId, visit)?.[0]).toBe(
         countedChoice(visited) ?? undefined,
       );
-      // A word given after a speech has its vote as one given at a door does:
+      // The player's word after a speech has its vote as one given at a door does:
       // the voter keeps no more words in the race than it fills seats, so
       // where it fills one the word to the rival is taken back.
       const speaker = mine.personId;
       const rival = filed[1]!.personId;
-      const listener = adults.find(
-        (p) =>
-          p.id !== rival && p.id !== speaker && !pledgesOf(api, p.id).length,
-      )!;
+      const listener = core.people.get(core.playerId!)!;
       const race = raceContestIds(api, contestId);
       api
         .moduleState(CAMPAIGNS_MODULE_ID)
