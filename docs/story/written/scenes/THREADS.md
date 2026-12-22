@@ -211,4 +211,4 @@ Your brother asked you to supper, and you took it with you in a dish. She comes 
 | 1     | It's your plane (`in-office-pot-roast`)               |                                          |                  |
 | 2     | There were paper clips in it (`thread-luke-the-dish`) | You've got Luke Marsh's wife's good dish | It's your plane  |
 
-Records written by all scenes: 657. Records a later scene uses: 94.
+Records written by all scenes: 650. Records a later scene uses: 94.
