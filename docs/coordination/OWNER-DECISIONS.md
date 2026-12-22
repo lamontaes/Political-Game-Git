@@ -2,6 +2,17 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 22, 2026, early morning: how talk should sound, and one session in charge of story (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **The tryout scenes did not sound like people** (1:14 a.m., after reading the second round): "These are very unnatural. I didn't really notice any difference in either of them. I guess the first one was worse, but they were both pretty bad. I could understand the premise that they were trying to say, and they were good. It's just the words, and it was not good. Like it says, you tell me why, Dale. How do you know that guy's name is Dale?"
+  - On the one scene he graded, "The list", 1 of 10: "I understand what the scenes trying to do but the pros are the wording or whatever the copy whatever you called is absolutely awful. It doesn't read naturally at all. It reads like jumbled AI mess."
+  - CTO's reading, not his words: the premises were right and the instructions were wrong. The writers were held to about six or seven words a line, told to add no facts, and given nothing to look up. Nobody writes to a word target again, and a speaker uses only what that speaker would know, a name included.
+- **What good talk sounds like** (1:35 a.m., on Duet's rewrite of "The list"): "Okay, I would assume at this point in the game, you would know who Denise is, but for this instance, I'll allow that you're chief of staff. Yes, this is spot on what I'm looking for."
+  - In that rewrite a chief of staff says how she heard the news, what she did about it and who she hasn't told, instead of stating it.
+  - CTO's reading, not his words: people explain themselves, get thrown off and say where they heard things, and different people talk differently. Somebody the player already knows is not introduced again. The rewrite is a direction, not a pattern to copy.
+- **One session is in charge of story** (1:35 a.m.): "So put that one in charge of story. Have that session working all night. I don't want it to stop. I want story working all night, starting from the initial speech and, a bunch of variants." The blind tryout is over.
+  - CTO's reading, not his words: that session writes every speech, scene and conversation, and changes no code. The engine that stores, picks and plays them stays with the session that has it.
+
 ## Dec 21, 2026, late evening: whole scenes may be written ahead if they vary; a blind writing tryout; the Fable advisor for every session; the calendar (owner, verbatim; each line says where he said it; recorded by the CTO)
 
 - **Scenes may be written whole ahead of time, as long as they vary** (11:16 p.m., in the CTO's thread). The CTO asked: "Can scenes be written whole ahead of time, starting with one for you to play and grade?" He answered: "Yes. With 2 exceptions." He went straight on to ask for two writing sessions and for the advisor, both below.
