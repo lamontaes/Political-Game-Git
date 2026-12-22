@@ -171,12 +171,12 @@ const proof = new Map<(typeof asked)[number], string>();
  * How far ahead, in weeks, a filing window may open before the place is passed
  * over. Waiting is most of the run's time (Eagle Bend, Minnesota: 314 s for 77
  * weeks), and nothing is checked while it lasts. Of sixteen places drawn on
- * Dec 21, eleven open a race inside 78 weeks and five inside the 45 a pull
+ * Dec 21, eleven open a race inside 78 weeks and four inside the 45 a pull
  * request waits (validate.yml).
  */
 const WAIT_WEEKS = Number(process.env.GOLDEN_PATH_WAIT_WEEKS ?? 78);
 /** How many places are drawn, at most, to find one: each passed over costs only its opening. */
-const DRAWS = 20;
+const DRAWS = 30;
 
 const started = performance.now();
 let w!: ReturnType<typeof buildBenchWorld>;
