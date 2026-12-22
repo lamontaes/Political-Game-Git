@@ -1,9 +1,11 @@
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { BenchPlayer } from "../../../src/bench/player";
+import { leaveHoldsToCharacter } from "../../../src/bench/office";
 import { storyReply, storyScene } from "../../../src/bench/story";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { agreedMeetings } from "../../support/kept-meetings";
@@ -92,20 +94,9 @@ function playYear(answers: boolean) {
           }
         }
       }
-      try {
-        player.resume({ kind: "stop", pauseId: packet.pauseId });
-      } catch (error) {
-        // The player answered and the day will not go on: nothing more of the year can be seen.
-        if (!answers) throw error;
-        findings.push({
-          rule: "day-wont-go-on",
-          about: packet.at.minuteOfDay
-            ? "after an answer in the day"
-            : "after an answer",
-          said: `${packet.at.date}, minute ${packet.at.minuteOfDay}: ${(error as Error).message}`,
-        });
-        break;
-      }
+      // A meeting or a desk of the player's own holds the clock until someone does it.
+      leaveHoldsToCharacter(core, personId);
+      player.resume({ kind: "stop", pauseId: packet.pauseId });
       continue;
     }
     if ((packet?.at.date ?? "") >= until) break;
@@ -115,6 +106,10 @@ function playYear(answers: boolean) {
     }
     player.advance("week");
   }
+  expect(
+    (player.packet?.at.date ?? "") >= until,
+    `the year stood still on ${player.packet?.at.date} in ${where}: ${JSON.stringify(player.packet).slice(0, 700)}`,
+  ).toBe(true);
   // Every moment that stopped the day staged a scene.
   const book = director.ledger.people.get(personId)!;
   const stopped = book.schedule.filter((entry) => entry.stop);
@@ -130,7 +125,6 @@ function playYear(answers: boolean) {
     answers
       ? {
           "stop-without-answer": stories,
-          "day-wont-go-on": stories,
           "meeting-never-happened": stories,
         }
       : { "stop-without-answer": stories },
@@ -151,8 +145,13 @@ it(
   1_800_000,
 );
 
-it(
-  "a player who answers everyone gets through the year, and is met when they said yes",
-  () => playYear(true),
-  1_800_000,
-);
+it("a player who answers everyone gets through the year, and is met when they said yes", () => {
+  // Read tracing off, as the running game has it: with it on, an answer given during a shift stops
+  // the day (docs/pool/items/bench-visits-break-pending-work-choice-under-read-tracing.md).
+  const tracing = setBookkeeping(false);
+  try {
+    playYear(true);
+  } finally {
+    setBookkeeping(tracing);
+  }
+}, 1_800_000);

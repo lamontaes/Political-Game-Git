@@ -25,7 +25,6 @@ export const RULES = {
     "a bill's page says it passed and that it failed, and not why",
   "meeting-never-happened": "a meeting the player said yes to never came",
   "stop-without-answer": "the day stopped for the player with nobody to answer",
-  "day-wont-go-on": "the player answered somebody and the day would not go on",
   "scene-without-words": "a kind of scene whose words can't be found",
 };
 
