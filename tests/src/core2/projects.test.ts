@@ -8,10 +8,6 @@ import {
   makeIsoDate,
 } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import {
-  localOfficeFields,
-  OFFICE_ACTS,
-} from "../../../src/core2/office-day-acts";
 import { governments } from "../../../src/core2/modules/budgets";
 import { contractsOf } from "../../../src/core2/modules/contracts";
 import {
@@ -21,7 +17,8 @@ import {
   ribbonOf,
   ribbonsToCut,
 } from "../../../src/core2/modules/projects";
-import { officeHost } from "../../../src/core2/modules/office-day";
+import { dutiesAhead, officeHost } from "../../../src/core2/modules/office-day";
+import { servingTerms } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 
 // A public work is the year's award of a capital line to a town firm; it is
@@ -114,21 +111,18 @@ it(`a finished public work is offered as a ribbon, cut once, and recorded, seed 
         (p) => p.id === project.id,
       ),
     ).toBe(true);
-    // The office day offers it, citing the record.
-    const fields = localOfficeFields({
-      ...officeHost,
-      officesOf: () => ["office:test"],
-      localOfficesOf: () => ["office:test"],
-    });
-    const player = core.playerId!;
-    const action = OFFICE_ACTS.find((a) => a.id === "cut-ribbon")!;
-    const offers = fields.offerProviders!["public-project"]!(
-      api,
-      core.people.get(player)!,
-      action,
-    );
+    // It has a day in the plan of whoever holds a local office, citing the record.
+    const player = servingTerms(api).find(
+      (term) =>
+        term.personId &&
+        core.people.get(term.personId)?.alive &&
+        officeHost.localOfficesOf(api, term.personId).length,
+    )?.personId;
+    if (!player) throw new Error(`${where}: no one holds a local office`);
     expect(
-      offers.map((o) => o.targetId),
+      dutiesAhead(api, officeHost, player)
+        .filter((duty) => duty.kind === "cut-ribbon")
+        .map((duty) => duty.targetId),
       `${where}: the office day offers the ribbon`,
     ).toContain(project.id);
     // Cutting it records the ribbon once and publishes it.

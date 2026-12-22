@@ -401,7 +401,6 @@ export const OFFICE_DAY_MODULE: CoreModule = {
     const player = playerOf(api);
     if (player !== undefined) {
       putOffToday(api, officeHost, player);
-      settleDays(api, officeHost, player);
       holdDuties(api, dayOffset(api.state.date, 1));
     }
     for (const module of carriersOf(api.state as CoreState, "onOfficeAfterDay"))
@@ -1892,7 +1891,8 @@ const hasSomethingToDecide = (api: CoreAPI, duty: Duty): boolean =>
 
 /**
  * Stop the player for the duty their plan puts on a day (their first open day
- * by default), where its kind is one they want to be stopped for. Run the
+ * by default), where its kind is one they want to be stopped for, with that day
+ * and the next settled as the plan has them. Run the
  * evening before, when they take their character up and when they change what
  * stops them; the stops set before are set again from the plan as it stands.
  */
@@ -1900,6 +1900,7 @@ export function holdDuties(api: CoreAPI, on?: string): void {
   const player = snapshotExplicitControlV1(api.state).personId;
   if (!player || !api.state.people.get(player)?.alive) return;
   const date = on ?? firstOpenDay(api, player);
+  settleDays(api, officeHost, player, date);
   const held = tokens.get(api.state) ?? new Map<string, ModuleStopTokenV1>();
   tokens.set(api.state, held);
   for (const id of [...held.keys()])
@@ -2302,6 +2303,7 @@ export {
   actOn,
   appointGovernor,
   doEntry,
+  dropFallen,
   legislativeLeaders,
   ownPriorities,
   seatCoveringTown,

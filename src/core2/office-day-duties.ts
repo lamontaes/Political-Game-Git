@@ -128,15 +128,16 @@ export interface SettledRow {
 }
 
 /**
- * As a day closes, settle the next two as the plan has them: the morning's
- * calendar then shows a tomorrow that holds what it says.
+ * As a day closes, and as the player takes up their character, settle the next
+ * two as the plan has them: the morning's calendar then shows a tomorrow that
+ * holds what it says.
  */
 export function settleDays(
   api: CoreAPI,
   host: OfficeActHost,
   personId: string,
+  next: string,
 ): void {
-  const next = day(api.state.date, 1);
   const plan = dutiesAhead(api, host, personId, next);
   const days = host.settled(api, personId)?.days ?? {};
   host.keepSettled(api, {

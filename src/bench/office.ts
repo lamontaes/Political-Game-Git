@@ -28,7 +28,12 @@ import {
   JOINT_ADDRESS,
   requestBudget,
 } from "../core2/modules/office-day";
-import { actOn, doEntry, waitingEntries } from "../core2/modules/office-day";
+import {
+  actOn,
+  doEntry,
+  dropFallen,
+  waitingEntries,
+} from "../core2/modules/office-day";
 import {
   orderQuestionOf,
   pendingGovernorOrders,
@@ -383,6 +388,7 @@ export function leaveHoldsToCharacter(core: CoreState, holderId?: string) {
   if (holderId) {
     for (const duty of dutiesWaiting(api, holderId))
       letDutyPass(core, holderId, duty.id);
+    dropFallen(api, holderId);
     for (const entry of waitingEntries(api, holderId)) actOn(api, entry);
   }
 }

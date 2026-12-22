@@ -1576,7 +1576,7 @@ function stillStands(
 }
 
 /** Takes the player's entries that are no longer duties off the record, with the stops they set. */
-function dropFallen(api: CoreAPI, holderId: string): void {
+export function dropFallen(api: CoreAPI, holderId: string): void {
   const office = stateOfficeOf(api, holderId);
   for (const entry of table(
     api,
