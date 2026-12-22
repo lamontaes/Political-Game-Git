@@ -10,11 +10,12 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { healthReport } from "../../../src/core2/modules/health";
 import type { PersonId } from "../../../src/core2/types";
 
-// Whoever is played may die of an illness while a day, a week or a jump on the calendar goes by. The clock closed
-// the day of the death and then stopped on "Controlled person is no longer alive", so the player read
-// that sentence instead of being offered someone else to carry on as (the CTO, Dec 22).
-// death-handoff.test.ts ends a life by hand between two advances; here the health engine ends it, on a
-// day it set itself, inside one. Places are drawn until three played people have died in play.
+// Whoever is played may die of an illness while a day, a week or a jump on the calendar goes by. The
+// clock closed the day of the death and then threw "Controlled person is no longer alive", and the page
+// put that sentence where nobody sees it: Day did nothing, and nobody was offered to carry on as
+// (the CTO, Dec 22). death-handoff.test.ts ends a life by hand between two advances; here the health
+// engine ends it, on a day it set itself, inside one. Places are drawn until three played people have
+// died in play.
 const seed = process.env.DEATH_IN_PLAY_SEED ?? randomBytes(10).toString("hex");
 const DRAWS = 12;
 /** Days lived first, for the illnesses under way to be on the health engine's books. */
