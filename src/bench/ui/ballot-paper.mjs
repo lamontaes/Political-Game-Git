@@ -1,25 +1,32 @@
 // The ballot at the polls (owner, Oct 26: "Why can't you click these people"; mock pl-ballot):
-// each race as a block on a paper, its candidates with an oval to mark, Leave blank; at the
-// right "What I know about them", the candidate under the pointer (or the first of the race)
-// with face and what the player knows. The voting engine counts what is marked.
+// each race as a block on a paper with how many names it takes, its candidates with an oval to
+// mark, Leave blank; at the right "What I know about them", the candidate under the pointer (or
+// the first of the race) with face and what the player knows. Marks change nothing until the
+// voter casts the ballot.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
 import { stripSection, introText } from "./strips.mjs";
 
 /**
- * `contests`: [{ id, title, ticketTitle?, candidates: [{ personId, name, party, runningMate? }],
- * marked }]; `labels`: { forRace ("For {title}"), forTicket ("For {title} and {ticket}"), ticket
- * ("{name} and {mate}"), blank, leave, know, official }; a governor's race that carries the office
- * the law elects on its ticket is one block, each line the candidate and their running mate, one
- * mark for both; `onMark(contestId, candidateId)`
- * (null for leave blank); `know(personId) -> { name, face, summary }`; `onLeave()`.
- * A race that fills several seats at once is one block: `seats` is how many (the words that say
- * "vote for three" wait on Story Night, CTO Dec 1), every candidate of the field is listed, and
- * each mark takes one of the places; `marked` is
- * `{ candidateIds, done }`, and Leave blank closes the places not yet marked.
+ * `contests`: [{ id, title, ticketTitle?, seats, seatsSaid, candidates: [{ personId, name,
+ * party, runningMate? }], marked: { candidateIds, full, blank } | null }]; `labels`: { forRace
+ * ("For {title}"), forTicket ("For {title} and {ticket}"), ticket ("{name} and {mate}"),
+ * voteFor, voteUpTo ("{number}" in words), full, blank, cast, leave, know }; a governor's race
+ * that carries the office the law elects on its ticket is one block, each line the candidate
+ * and their running mate, one mark for both; `onMark(contestId, candidateId)` (null for leave
+ * blank); `know(personId) -> { name, face, summary }`; `onCast()`; `onLeave()`.
+ * A race that fills several seats at once is one block listing every candidate of the field;
+ * once every place is taken, the other names wait, saying why, until one comes off.
  */
-export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
+export function ballotPaper({
+  contests,
+  labels,
+  onMark,
+  know,
+  onCast,
+  onLeave,
+}) {
   const side = el("div", { className: "ballot-know strip-screen strips" });
   const paper = el("div", { className: "ballot-sheet" });
   const showKnown = async (candidates) => {
@@ -48,18 +55,27 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
   };
   for (const contest of contests) {
     const choice = (text, candidateId, candidates) => {
-      const node = makeButton({ className: "ballot-choice" });
+      const picked =
+        candidateId === null
+          ? Boolean(contest.marked?.blank)
+          : Boolean(contest.marked?.candidateIds.includes(candidateId));
+      // In a race for one, another name takes the mark's place; in a race for several, a
+      // full paper takes no more until a name comes off.
+      const waits =
+        candidateId !== null &&
+        !picked &&
+        contest.seats > 1 &&
+        Boolean(contest.marked?.full);
+      const node = makeButton({
+        className: "ballot-choice",
+        ...(waits ? { disabled: true, reason: labels.full } : {}),
+      });
       node.append(
         el("span", { className: "oval" }),
         el("span", { textContent: text }),
       );
-      const picked =
-        candidateId !== null &&
-        contest.marked?.candidateIds.includes(candidateId);
-      node.setAttribute("aria-pressed", String(Boolean(picked)));
-      // A candidate already marked, or a race with every place taken, is no longer a choice.
-      if (contest.marked?.done || picked) node.disabled = true;
-      else
+      node.setAttribute("aria-pressed", String(picked));
+      if (!waits)
         node.addEventListener("click", () => onMark(contest.id, candidateId));
       if (candidates) {
         node.addEventListener("mouseenter", () => showKnown(candidates));
@@ -80,6 +96,13 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
               .replace("{ticket}", contest.ticketTitle)
           : labels.forRace.replace("{title}", contest.title),
       }),
+      el("p", {
+        className: "ballot-count",
+        textContent: (contest.seats > 1
+          ? labels.voteUpTo
+          : labels.voteFor
+        ).replace("{number}", contest.seatsSaid),
+      }),
       ...contest.candidates.map((c) =>
         choice(
           c.runningMate
@@ -94,15 +117,21 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
       choice(labels.blank, null),
     );
   }
+  const cast = makeButton({
+    className: "action primary",
+    textContent: labels.cast,
+  });
+  cast.id = "ballot-cast";
+  cast.addEventListener("click", onCast);
   const leave = makeButton({ className: "action", textContent: labels.leave });
   leave.id = "ballot-leave";
   leave.addEventListener("click", onLeave);
-  // Leave stays under the paper, never at the end of a long scroll (the mock's foot).
+  // Cast and Leave stay under the paper, never at the end of a long scroll (the mock's foot).
   const column = el(
     "div",
     { className: "ballot-column" },
     paper,
-    el("div", { className: "ballot-foot" }, leave),
+    el("div", { className: "ballot-foot" }, cast, leave),
   );
   if (contests[0]) showKnown(contests[0].candidates);
   return el("div", { className: "ballot-paper" }, column, side);

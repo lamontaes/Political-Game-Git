@@ -101,6 +101,26 @@ async function checkBallotFits() {
     );
   }
 }
+/** The first name in every race, one mark at a time, then Cast your ballot. */
+async function markAndCast() {
+  const races = await page.locator("#ballot .ballot-race").count();
+  for (let race = 0; race < races; race += 1) {
+    const redrawn = page.waitForResponse(
+      (r) => new URL(r.url()).pathname === "/api/polling-place/mark",
+    );
+    await page.evaluate((at) => {
+      const heading = document.querySelectorAll("#ballot .ballot-race")[at];
+      let node = heading.nextElementSibling;
+      while (node && !node.matches(".ballot-choice"))
+        node = node.nextElementSibling;
+      node.click();
+    }, race);
+    await redrawn;
+    await page.waitForTimeout(300);
+  }
+  await page.locator("#ballot-cast").click();
+  await page.locator("#ballot").waitFor({ state: "hidden" });
+}
 try {
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
   await page.goto(`${base}/play`);
@@ -341,25 +361,9 @@ try {
     await shot("eday-3-ballot");
     await checkBallotFits();
   }
-  // Mark each race for its first candidate, as a voter might; a race below
-  // the panel's fold is marked the same way (the ballot scrolls).
-  for (let i = 0; i < 40 && !away; i += 1) {
-    if (!(await page.locator("#ballot:not([hidden])").isVisible())) break;
-    const marked = await page.evaluate(() => {
-      const open = document.querySelector(
-        "#ballot .ballot-choice:not([disabled])",
-      );
-      if (open) {
-        open.click();
-        return true;
-      }
-      return false;
-    });
-    if (!marked) break;
-    await page.waitForTimeout(800);
-  }
-  if (await page.locator("#ballot:not([hidden])").isVisible())
-    await page.locator("#ballot-leave").click();
+  // Mark each race for its first candidate, as a voter might (a race below the
+  // panel's fold is marked the same way: the ballot scrolls), then cast.
+  if (!away) await markAndCast();
   // Election night: the returns pop-up, step by step to the call.
   const returns = page.locator("#returns:not([hidden])");
   for (let i = 0; i < 30; i += 1) {
@@ -382,17 +386,7 @@ try {
         .catch(() => {});
       await checkBallotFits();
       await shot("eday-3b-ballot-household");
-      for (let mark = 0; mark < 12; mark += 1) {
-        const open = page.locator("#ballot .ballot-choice:not([disabled])");
-        if (!(await open.count())) break;
-        await open
-          .first()
-          .click({ timeout: 5000 })
-          .catch(() => {});
-        await page.waitForTimeout(800);
-      }
-      if (await page.locator("#ballot:not([hidden])").isVisible())
-        await page.locator("#ballot-leave").click();
+      await markAndCast();
       continue;
     }
     const talk = page.locator("#talk-leave");

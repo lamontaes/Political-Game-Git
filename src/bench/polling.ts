@@ -1,5 +1,6 @@
 import { contestOf } from "../core2/modules/elections";
 import { coreAPI } from "../core2/state";
+import { numberWord } from "../director/words";
 import { raceTitle } from "./race-words";
 import { backdropFor, peopleHere } from "./scene";
 import type { CoreState } from "../core2/types";
@@ -42,19 +43,24 @@ export function pollingScene(core: CoreState, visit: PollingVisit) {
     people: peopleHere(core, backdrop.file, cast).people,
     contests: visit.contests.map((contest) => {
       const seen = contest.seatIds.filter((id) => id in visit.record.marked);
+      const seats = contest.seatIds.length;
+      const candidateIds = seen.flatMap((id) => {
+        const picked = visit.record.marked[id];
+        return picked ? [picked] : [];
+      });
       return {
         ...contest,
         title: raceTitle(contest.title, districtOf(contest.id)),
-        seats: contest.seatIds.length,
-        // The candidates marked so far, and whether every seat of the race is marked (a blank
-        // closes the rest), for a race that fills one seat or several ("vote for three").
+        seats,
+        // How many names the race takes, as the paper says it ("two").
+        seatsSaid: numberWord(seats),
+        // What is on the paper: the names marked, whether every place has one,
+        // and whether the voter left the whole race blank.
         marked: seen.length
           ? {
-              candidateIds: seen.flatMap((id) => {
-                const picked = visit.record.marked[id];
-                return picked ? [picked] : [];
-              }),
-              done: seen.length === contest.seatIds.length,
+              candidateIds,
+              full: candidateIds.length === seats,
+              blank: seen.length === seats && !candidateIds.length,
             }
           : null,
       };

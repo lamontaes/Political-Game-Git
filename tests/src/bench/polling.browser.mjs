@@ -642,18 +642,21 @@ try {
   const playerId = ownPersonId;
   assert.ok(playerId, "the title names no player");
   assert.ok(filedContest, "no accepted filing contest id captured");
-  assert.equal(
-    record.marked?.[filedContest],
-    playerId,
+  // A race with several seats is one block; the mark takes one of its places.
+  const race = (await marked.then((r) => r.json())).pollingPlace?.contests.find(
+    (c) => c.seatIds.includes(filedContest),
+  );
+  assert.ok(race, `the ballot holds no race for ${filedContest}`);
+  assert.ok(
+    race.seatIds.some((id) => record.marked?.[id] === playerId),
     `mark response: marked[${filedContest}] is not the player ${playerId}: ${JSON.stringify(record.marked)}`,
   );
   const readBack = await (
     await page.request.get(`${BASE}/api/polling-place`)
   ).json();
-  const readContest = readBack?.contests?.find((c) => c.id === filedContest);
-  assert.equal(
-    readContest?.marked?.candidateId,
-    playerId,
+  const readContest = readBack?.contests?.find((c) => c.id === race.id);
+  assert.ok(
+    readContest?.marked?.candidateIds.includes(playerId),
     `polling scene read back does not show the player's mark on ${filedContest}`,
   );
   console.log(
@@ -668,9 +671,9 @@ try {
   await page.screenshot({
     path: "docs/reports/ballot-pages-2026-10-24/after-mark.png",
   });
-  // Leaving the polls takes the ballot with it: no race button stays in the page to post a mark
+  // Casting takes the ballot with it: no race button stays in the page to post a mark
   // to polls that are closed ("The polls aren't open for this character." once per later press).
-  await page.locator("#ballot-leave").click();
+  await page.locator("#ballot-cast").click();
   await page.waitForTimeout(800);
   assert.equal(
     await page.locator("#ballot .ballot-choice").count(),

@@ -485,6 +485,10 @@
   },
   "polling": {
     "leaveBlank": "Leave blank",
+    "voteFor": "Vote for {number}",
+    "voteUpTo": "Vote for up to {number}",
+    "full": "Take a name off to mark another",
+    "cast": "Cast your ballot",
     "leave": "Leave",
     "forRace": "For {title}",
     "forTicket": "For {title} and {ticket}",

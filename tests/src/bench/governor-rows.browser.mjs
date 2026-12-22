@@ -69,7 +69,7 @@ try {
         while (polls) {
           const open = polls.contests.find((c) => !c.marked);
           if (!open) {
-            await post("/api/polling-place/leave");
+            await post("/api/polling-place/cast");
             break;
           }
           const marked = await post(

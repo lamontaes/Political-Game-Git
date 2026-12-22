@@ -5334,6 +5334,8 @@ body:not(.dev) .dev-only {
   min-height: 0;
 }
 .ballot-foot {
+  display: flex;
+  gap: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--brass-lo);
 }
@@ -5356,6 +5358,11 @@ body:not(.dev) .dev-only {
   text-transform: uppercase;
   color: var(--cream);
 }
+.ballot-count {
+  margin: 0 0 2px;
+  font: 400 var(--t-label) var(--ui);
+  color: var(--gold);
+}
 #ballot .ballot-sheet .ballot-choice {
   display: flex;
   align-items: center;
@@ -5369,6 +5376,9 @@ body:not(.dev) .dev-only {
   font: 600 var(--t-ui) var(--ui);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+#ballot .ballot-sheet .ballot-choice:disabled {
+  color: var(--text-3);
 }
 .ballot-choice .oval {
   width: 28px;

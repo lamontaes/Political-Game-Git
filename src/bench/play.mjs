@@ -1722,8 +1722,9 @@ function electionNight(night) {
 // ---- Election day (owner, Oct 14, 2026: election day is a scene) ----
 // The polling place's picture with the voter and the household members who
 // may vote, and the ballot: each race as the elections engine lists it, each
-// candidate by name and party. A click marks the race; Leave blank and Leave
-// are control names. The voting engine counts what is marked.
+// candidate by name and party. A click marks the paper, and a mark can be
+// changed; Cast your ballot is what the voting engine counts. Leave blank and
+// Leave are control names.
 function atThePolls(scene) {
   return new Promise((resolve) => {
     const labels = {
@@ -1756,6 +1757,10 @@ function atThePolls(scene) {
             ).catch(() => null);
             if (result?.pollingPlace) draw(result.pollingPlace);
             else finish();
+          },
+          onCast: async () => {
+            await post("/api/polling-place/cast").catch(() => null);
+            finish();
           },
           know: (personId) =>
             api(
