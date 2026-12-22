@@ -9,10 +9,11 @@ import { narrationNotOpeningOnTheClockOrDate } from "../../../src/english/compos
  * no-day-or-place-in-narration; owner, Nov 24, on "Late in the morning on
  * January 21st, you knock": "you already know what day and time it is").
  * The pattern part of the rule reads the words a bank line holds; this reads
- * the slot that fills one: `{begins}` is `dayOpening(date, minute)` in
- * src/director/scene.ts, a daypart and a date ("Late in the morning on
- * January 21st"), so a narration line that opens on `{begins}` opens on a
- * date. The lines that do are the known list in
+ * the slots that fill one, both set in src/director/scene.ts: `{begins}` is
+ * `dayOpening(date, minute)`, a daypart and a date ("Late in the morning on
+ * January 21st"), and `{landing}` is `dayLanding(date, minute)`, said after
+ * "It's" ("It's the evening of January 20"). A narration line that opens on
+ * either opens on a date. The lines that do are the known list in
  * narration-opening-slot-baseline.json, which only shrinks: a new one fails,
  * and a line rewritten or cut must leave the list.
  */
@@ -26,8 +27,11 @@ const KNOWN = (
       ),
       "utf8",
     ),
-  ) as { opensOnBegins: string[] }
-).opensOnBegins;
+  ) as { opensOnDate: string[] }
+).opensOnDate;
+
+/** A line that opens on the day, by either slot. */
+const OPENS_ON_DATE = /^(?:\{begins\}|It['’]s \{landing\})/;
 
 const now = (
   JSON.parse(
@@ -37,12 +41,12 @@ const now = (
     ),
   ) as { parts: { key: string; text: string }[] }
 ).parts
-  .filter((piece) => /^\{begins\}/.test(piece.text))
+  .filter((piece) => OPENS_ON_DATE.test(piece.text))
   .map((piece) => piece.key)
   .sort();
 
 describe("narration that opens on the day's own date", () => {
-  it("adds no line that opens on {begins}", () => {
+  it("adds no line that opens on {begins} or It's {landing}", () => {
     expect(
       now.filter((key) => !KNOWN.includes(key)),
       "a new narration line opens on a date; open on the place or the person",
@@ -53,6 +57,11 @@ describe("narration that opens on the day's own date", () => {
       KNOWN.filter((key) => !now.includes(key)),
       "remove these from narration-opening-slot-baseline.json",
     ).toEqual([]);
+  });
+  it("reads an opening by either slot, and no other", () => {
+    for (const text of ["{begins}, you knock.", "It's {landing}. You stay in."])
+      expect(OPENS_ON_DATE.test(text), text).toBe(true);
+    expect(OPENS_ON_DATE.test("You stay in.")).toBe(false);
   });
   it("the slot is a date: filled, the opening is what the check lists", () => {
     // `{begins}` is the day's opening: a daypart and a date, in play.
