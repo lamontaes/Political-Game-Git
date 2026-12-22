@@ -5,10 +5,10 @@ import { benchRequest, benchWorld } from "../../../src/bench/handler";
 import { placePopulation } from "../../../src/core2/gov-rules/place-population";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 
-// A tap on someone opens the scene that is the reason you are there (Dec 21): after a morning at the
-// doors every resident who opened has their own door scene that same day, never small talk, and the
-// player stays on the street until they have talked to them or gone on with the day. Before, the tap
-// opened a talk about nothing ("Working these days?") and the door scene came by itself a day later.
+// A tap on someone opens the scene that is the reason you are there (Dec 21): a donor just called talks
+// about their gift, and the people at a house party, whose evening has no scene of its own, can't be
+// tapped into small talk. Before, the tap opened a talk about nothing ("Working these days?"). The doors
+// are in doors-some-days.test.ts.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const CALL_DAYS = 4;
 const CALLS_TOWN = 10_000;
@@ -57,75 +57,6 @@ async function announced(
   });
   return reply.body.filing.id as string;
 }
-
-it(`every door that opened has its own scene the day it was knocked (seed ${seed})`, async () => {
-  setBookkeeping(false);
-  try {
-    const passed: string[] = [];
-    for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
-      const place = drawPlace(seed, `tap-door:${draw}`);
-      const where = `${place.name} (${place.key}), seed ${place.seed}`;
-      const filingId = await announced(place, where, passed);
-      if (!filingId) continue;
-      const me = benchWorld().core!.playerId!;
-      const day = (
-        await ask("POST", "/api/campaign/day", { filingId, kind: "canvass" })
-      ).body;
-      // The door with the most at stake stops the clock; the others are the player's to walk up to.
-      const others = ((day.scene?.people ?? []) as Json[]).filter(
-        (person) => person.talkable !== false,
-      );
-      if (others.length < 2) {
-        passed.push(`${where}: ${others.length} other doors with a scene`);
-        continue;
-      }
-      expect(day.packet.kind, where).toBe("stop");
-      await ask("POST", "/api/resume", {
-        kind: "stop",
-        pauseId: day.packet.pauseId,
-      });
-      const said: string[] = [];
-      // The street shows a few at a time: the next steps up as one is done.
-      const talked = new Set<string>();
-      for (;;) {
-        const now = (await ask("GET", "/api/scene", { id: me })).body;
-        if (now.place !== day.scene.place) break;
-        const person = (now.people as Json[]).find(
-          (row) => row.talkable && row.reason !== "you",
-        )!;
-        expect(person, `${where}: someone left to talk to`).toBeTruthy();
-        expect(talked, `${where}: ${person.name} once`).not.toContain(
-          person.personId,
-        );
-        talked.add(person.personId);
-        const opened = (
-          await ask("POST", "/api/talk/open", { otherId: person.personId })
-        ).body;
-        expect(opened?.sceneMomentId, `${where}: ${person.name}`).toBeTruthy();
-        const story = (
-          await ask("GET", "/api/story", { momentId: opened.sceneMomentId })
-        ).body;
-        expect(story.talk.askerId, where).toBe(person.personId);
-        expect(["door-ask", "door-signature"], where).toContain(
-          String(story.talk.typeKey).split("|")[0],
-        );
-        said.push(
-          `${person.name}: ${story.narration.map((l: Json) => l.text).join(" ")} / ${story.talk.opening.map((l: Json) => l.text).join(" / ")} / ${story.talk.tree.lines.map((l: Json) => l.text).join(" ")}`,
-        );
-      }
-      // Once each, and the day out is over when nobody is left with a reason.
-      for (const person of others)
-        expect(talked, `${where}: ${person.name}`).toContain(person.personId);
-      process.stdout.write(
-        `TAP-DOOR (GOLDEN_PATH_SEED=${seed}) ${where}\n${said.join("\n")}\npassed over: ${passed.join("; ") || "none"}\n`,
-      );
-      return;
-    }
-    expect.fail(`No drawn place had two more doors: ${passed.join("; ")}`);
-  } finally {
-    setBookkeeping(true);
-  }
-}, 900_000);
 
 /**
  * A drawn town of `CALLS_TOWN` people or more: a first-time candidate in a
@@ -178,6 +109,8 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
         continue;
       }
       const said: string[] = [];
+      const standing = (await ask("GET", "/api/scene")).body;
+      const room = [standing.place, standing.backdrop.file];
       for (const donor of donors) {
         expect(
           gave.map((call) => call.personId),
@@ -191,6 +124,8 @@ it(`a donor on the phone talks about their gift (seed ${seed})`, async () => {
           await ask("GET", "/api/story", { momentId: opened.sceneMomentId })
         ).body;
         expect(story.talk.askerId, where).toBe(donor.personId);
+        // The room the player is standing in stays.
+        expect([story.place, story.backdrop.file], where).toEqual(room);
         expect(String(story.talk.typeKey), where).toContain("donor-ask");
         // They are on the phone, and the player asked them.
         expect(JSON.stringify(story.narration), where).not.toMatch(
@@ -247,6 +182,60 @@ it(`people at a supporter's house party can't be tapped into small talk (seed ${
       return;
     }
     expect.fail(`No drawn place had a party: ${passed.join("; ")}`);
+  } finally {
+    setBookkeeping(true);
+  }
+}, 900_000);
+
+it(`a gift from a house party is not talked about as a call that evening (seed ${seed})`, async () => {
+  setBookkeeping(false);
+  try {
+    const passed: string[] = [];
+    for (let draw = 0; draw < MAX_DRAWS; draw += 1) {
+      const place = callsTown(draw);
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const filingId = await announced(place, where, passed);
+      if (!filingId) continue;
+      const campaignDay = async (kind: string) =>
+        (await ask("POST", "/api/campaign/day", { filingId, kind })).body;
+      const party = await campaignDay("donor-meeting");
+      const handed = ((party?.calls ?? []) as Json[]).filter(
+        (row) => row.givenMinor > 0,
+      );
+      if (!handed.length) {
+        passed.push(`${where}: ${party?.error ?? "no one gave at a party"}`);
+        continue;
+      }
+      const evening = await campaignDay("raise-money");
+      expect(evening?.error, where).toBeUndefined();
+      const called = (evening.calls as Json[]).filter(
+        (row) => row.givenMinor > 0,
+      );
+      const { core, director } = benchWorld();
+      const book = director!.ledger.people.get(core!.playerId!)!;
+      // Every scene set on the phone is about the gift that call brought in.
+      const phoned = book.schedule.flatMap((entry) =>
+        entry.bindings.some(
+          (row) => row.typeKey === "donor-ask" && row.setting.kind === "phone",
+        )
+          ? [
+              core!.durableLog.get(
+                book.momentsById.get(entry.momentId)!.causeId,
+              )!.facts!,
+            ]
+          : [],
+      );
+      for (const gift of phoned)
+        expect(
+          called.map((row) => [row.personId, String(row.givenMinor)]),
+          `${where}: ${JSON.stringify(gift)}`,
+        ).toContainEqual([gift.donorId, gift.amountMinor]);
+      process.stdout.write(
+        `TAP-PARTY-THEN-CALLS (GOLDEN_PATH_SEED=${seed}) ${where}: ${handed.length} gave at the party, ${called.length} by phone, ${phoned.length} scenes on the phone\npassed over: ${passed.join("; ") || "none"}\n`,
+      );
+      return;
+    }
+    expect.fail(`No drawn place had party gifts: ${passed.join("; ")}`);
   } finally {
     setBookkeeping(true);
   }

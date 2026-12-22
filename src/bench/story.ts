@@ -117,6 +117,12 @@ const STAGE_REASON: Readonly<Record<string, StageReason>> = {
   "former-coworkers": "coworker",
 };
 
+/** The room the player was standing in when their tap opened a scene. */
+export interface StoryRoom {
+  readonly place: string;
+  readonly backdrop: ReturnType<typeof backdropFor>;
+}
+
 /** A big moment, staged: its setting's picture, the people there, the narration. */
 export function storyScene(
   core: CoreState,
@@ -126,9 +132,10 @@ export function storyScene(
   minuteOfDay: number,
   /**
    * The grading view: a scene with a purpose may say lines still held. Dev
-   * mode: each line says why it was placed (`placed`).
+   * mode: each line says why it was placed (`placed`). `room`: a scene a tap
+   * opened plays where the player stands, whatever picture its setting has.
    */
-  options: { held?: boolean; dev?: boolean } = {},
+  options: { held?: boolean; dev?: boolean; room?: StoryRoom | undefined } = {},
 ) {
   const book = director.ledger.people.get(personId);
   const entry = book?.schedule.find((row) => row.momentId === momentId);
@@ -168,21 +175,23 @@ export function storyScene(
       : null;
   const variant =
     purpose?.kind === "composed" ? purpose.scene.variant?.purpose : undefined;
-  const pictured = scenePicture(
-    core,
-    personId,
-    {
-      typeKey: scene.typeKey,
-      variant,
-      setting: scene.setting.kind,
-      seat: scene.setting.seat,
-      recordId: scene.setting.recordId,
-      presentIds: scene.presentIds,
-      age,
-    },
-    minuteOfDay,
-    chamber,
-  );
+  const pictured =
+    options.room?.place ??
+    scenePicture(
+      core,
+      personId,
+      {
+        typeKey: scene.typeKey,
+        variant,
+        setting: scene.setting.kind,
+        seat: scene.setting.seat,
+        recordId: scene.setting.recordId,
+        presentIds: scene.presentIds,
+        age,
+      },
+      minuteOfDay,
+      chamber,
+    );
   // Who stands in the room is the director's cast, each for the reason the
   // director recorded (the role that cast them); this view decides no one
   // (the plan of Oct 28, section 3: "One cast, decided once, in the director").
@@ -255,7 +264,9 @@ export function storyScene(
           why: { cause: purpose.scene.cause, facts: purpose.scene.facts },
         }
       : null;
-  const backdrop = backdropFor(core, pictured, minuteOfDay, personId);
+  const backdrop =
+    options.room?.backdrop ??
+    backdropFor(core, pictured, minuteOfDay, personId);
   const apart =
     scene.setting.kind === "phone" || scene.setting.kind === "letter";
   // The address as the montage stages it (cutaways on a sentence when the

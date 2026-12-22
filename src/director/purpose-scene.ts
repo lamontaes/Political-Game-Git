@@ -147,6 +147,7 @@ import {
   type AskStanding,
   type PurposeType,
   type SceneTalk,
+  type SceneTalkLine,
   type TreeNode,
   type TreeReply,
 } from "./scene-talk";
@@ -344,6 +345,8 @@ export function purposeScene(
     next?: boolean;
     /** Dev mode and the words walks: the variant of the purpose to play, by name (arc-variant.ts `play`). */
     variant?: string;
+    /** Only looking: what a door would say does not count as said to the doors after it. */
+    look?: boolean;
   } = {},
 ): PurposeSceneResult | null {
   const book = director.ledger.people.get(personId);
@@ -673,17 +676,22 @@ export function swornLevelFacts(
   };
 }
 
-/** One purpose scene of a moment, worded from its records. */
 /** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
 const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
 
+/** One purpose scene of a moment, worded from its records. */
 function composeBinding(
   core: Readonly<CoreState>,
   director: Director,
   personId: PersonId,
   moment: Moment,
   binding: ScheduleEntry["bindings"][number],
-  options: { includeHeld?: boolean; stopMinute?: number; variant?: string },
+  options: {
+    includeHeld?: boolean;
+    stopMinute?: number;
+    variant?: string;
+    look?: boolean;
+  },
 ): PurposeSceneResult {
   const type = typeForCause(
     TYPES.get(binding.typeKey) as PurposeType,
@@ -2808,8 +2816,8 @@ function composeBinding(
     variant && variant.purpose !== type.purpose
       ? { ...type, purpose: variant.purpose, family: type.purpose }
       : type;
-  // At a door, the pieces of the player's earlier door scenes (earlier days)
-  // are shown: an unused fitting piece is said first, so the opening and the
+  // At a door, the pieces of the player's earlier door scenes (earlier days,
+  // and the one before it on the same outing) are shown: an unused fitting piece is said first, so the opening and the
   // rest differ from outing to outing (Words lead, Nov 14, ruling 67).
   const doorDay = record?.date ?? moment.date;
   const seenAtDoors = door
@@ -2825,7 +2833,7 @@ function composeBinding(
     seenAtDoors?.size ? { ...wording, shown: seenAtDoors } : wording,
   );
   if (result.kind !== "composed") return result;
-  if (door)
+  if (door && !options.look)
     keepDoorPieces(core, askedId, doorDay, moment.causeId, result.talk.tree, [
       ...result.talk.narration,
       result.talk.state,
@@ -3670,9 +3678,9 @@ const DESK_ACTS = (
 /**
  * The pieces each door scene said, by the player and the cause, kept the
  * first time the scene is composed (per world, never saved): the doors of
- * earlier days are shown to the next door scene so its pieces differ. A
- * scene composed again (its reply) reads the same earlier days and so the
- * same pieces.
+ * earlier days, and the door before it on the same outing, are shown to the
+ * next door scene so its pieces differ. A scene composed again (its reply)
+ * reads the same earlier doors and so the same pieces.
  */
 const DOOR_PIECES = new WeakMap<
   object,
@@ -3686,10 +3694,38 @@ function doorPiecesBefore(
   causeId: string,
 ): ReadonlySet<string> {
   const out = new Set<string>();
-  for (const [id, row] of DOOR_PIECES.get(core)?.get(playerId) ?? [])
-    if (id !== causeId && row.date < date)
+  // The rows stand in the order the scenes were first composed, so one kept
+  // after this door's own is the outing's later door.
+  let later = false;
+  for (const [id, row] of DOOR_PIECES.get(core)?.get(playerId) ?? []) {
+    if (id === causeId) later = true;
+    else if (row.date < date || (row.date === date && !later))
       for (const part of row.parts) out.add(part);
+  }
   return out;
+}
+
+/** Every sentence the one the scene is with may say in it, whatever the player answers. */
+export function sentencesOf(scene: PurposeScene): string[] {
+  const otherId = scene.askerId;
+  const said = new Set<string>();
+  const hear = (line: SceneTalkLine) => {
+    if (line.speakerId !== otherId) return;
+    for (const text of line.text.split(/(?<=[.!?])\s+/)) said.add(text);
+  };
+  const walk = (node: TreeNode) => {
+    node.lines.forEach(hear);
+    for (const reply of node.replies) {
+      hear(reply.line);
+      if (reply.next) walk(reply.next);
+    }
+  };
+  if (scene.talk.open) hear(scene.talk.open);
+  scene.talk.intro.forEach(hear);
+  hear(scene.talk.state);
+  walk(scene.talk.tree);
+  if (scene.talk.close) hear(scene.talk.close);
+  return [...said];
 }
 
 function keepDoorPieces(

@@ -1,33 +1,17 @@
 // What a tap on someone opens: the scene that is the reason the player and they are together, plain talk where
 // neither has one, or nothing where the reason has no scene (a person is never offered small talk in its place).
-import { personLean } from "../core2/campaign-views";
-import { askInPerson, voteBetween } from "../core2/modules/legislature";
 import { servingStaffOf } from "../core2/modules/staff";
 import { makeIsoDate } from "../core2/kernel/dates";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { Director, MeetingAt } from "../director/ledger";
-import { purposeScene } from "../director/purpose-scene";
-import { voteAnswerWorded } from "../director/vote-ask-facts";
 
-/** Where the player and the people around them are. */
-export type Whereabouts =
-  /** At home, or somewhere in town with no business of its own. */
-  | "home"
-  /** At work, or at a place the player went to. */
-  | "place"
-  /** Out on a campaign day, with the people it met. */
-  | "outing";
-
-/** The kinds of setting a scene due now may play in, by where the player is. */
-const SETTINGS: Readonly<Record<Whereabouts, readonly string[]>> = {
-  home: ["home"],
-  place: ["office", "workplace", "chamber"],
-  outing: [],
-};
-
+/** Where and when the player and the people around them are. */
 export interface Together {
-  readonly where: Whereabouts;
+  /** Out on a campaign day, with the people it met. */
+  readonly outing: boolean;
+  /** The home, workplace or visited place whose room they are in, by its record. */
+  readonly roomId?: string;
   readonly date: string;
   readonly minuteOfDay: number;
 }
@@ -35,18 +19,45 @@ export interface Together {
 const meetingAt = (at: Together): MeetingAt => ({
   date: makeIsoDate(at.date),
   minuteOfDay: at.minuteOfDay,
-  settings: SETTINGS[at.where],
+  room: { recordId: at.roomId },
 });
 
-/** Whether the scene this record caused has been answered. */
-const playedOut = (director: Director, personId: PersonId, causeId: string) => {
-  const book = director.ledger.people.get(personId);
-  return !!book?.schedule.some(
-    (row) =>
-      book.momentsById.get(row.momentId)?.causeId === causeId &&
-      !!row.answered?.length,
-  );
-};
+/** Why two people are together, and what that opens. */
+type Reason =
+  /** A scene of theirs is due here: the director opens it. */
+  { opens: "scene" } | { opens: "talk" } | { opens: "none"; why: string };
+
+/** The one reading of why the two are together. Writes nothing. */
+function reasonTogether(
+  core: CoreState,
+  director: Director,
+  personId: PersonId,
+  otherId: PersonId,
+  at: Together,
+): Reason {
+  if (director.reasonToMeet(personId, otherId, meetingAt(at)))
+    return { opens: "scene" };
+  // Everyone met on a campaign day was met for the campaign.
+  if (at.outing)
+    return { opens: "none", why: "met on the campaign day, with no scene" };
+  if (
+    core.people.get(personId)?.householdId ===
+    core.people.get(otherId)?.householdId
+  )
+    return { opens: "talk" };
+  // A scene of theirs is due, set somewhere else: it is said there.
+  const { date, minuteOfDay } = meetingAt(at);
+  if (director.reasonToMeet(personId, otherId, { date, minuteOfDay }))
+    return { opens: "none", why: "their scene is set somewhere else" };
+  // The player's own aide, who is there for the office's work.
+  if (
+    servingStaffOf(coreAPI(core), personId).some(
+      (row) => row.personId === otherId,
+    )
+  )
+    return { opens: "none", why: "their aide, with no scene" };
+  return { opens: "talk" };
+}
 
 /**
  * "scene": the reason they are together has its own scene, which plays.
@@ -60,61 +71,23 @@ export function tapOpens(
   otherId: PersonId,
   at: Together,
 ): "scene" | "talk" | "none" {
-  if (director.reasonToMeet(personId, otherId, meetingAt(at))) return "scene";
-  // Everyone met on a campaign day was met for the campaign.
-  if (at.where === "outing") return "none";
-  if (
-    core.people.get(personId)?.householdId ===
-    core.people.get(otherId)?.householdId
-  )
-    return "talk";
-  // A scene of theirs is due, set somewhere else: it is said there.
-  const { date, minuteOfDay } = meetingAt(at);
-  if (director.reasonToMeet(personId, otherId, { date, minuteOfDay }))
-    return "none";
-  const api = coreAPI(core);
-  // A colleague before a vote one of the two sponsors: the ask's lines are
-  // written for the office and the chamber, so it plays only there.
-  const vote = voteBetween(api, personId, otherId);
-  if (vote && !vote.asked)
-    return at.where === "place" &&
-      // The player answers a colleague's ask themselves.
-      (vote.askedId === personId ||
-        voteAnswerWorded(
-          core,
-          {
-            billId: vote.bill.id,
-            askedId: vote.askedId,
-            askerId: vote.bill.sponsorId,
-          },
-          personLean,
-        ))
-      ? "scene"
-      : "none";
-  // Asked, and the scene of it has not been played: there is no other talk to have first.
-  if (vote && !playedOut(director, personId, vote.askId)) return "none";
-  // The player's own aide, who is there for the office's work.
-  if (servingStaffOf(api, personId).some((row) => row.personId === otherId))
-    return "none";
-  return "talk";
+  return reasonTogether(core, director, personId, otherId, at).opens;
 }
 
-/** Plays the scene `tapOpens` named: its moment, or undefined where the records cannot stage it. */
+/** Plays the scene `tapOpens` named and returns its moment. Throws where there is none, with nothing written. */
 export function openReason(
   core: CoreState,
   director: Director,
   personId: PersonId,
   otherId: PersonId,
   at: Together,
-): string | undefined {
+): string {
+  const reason = reasonTogether(core, director, personId, otherId, at);
+  if (reason.opens !== "scene")
+    throw new Error(
+      `No scene for ${personId} with ${otherId}: ${reason.opens === "none" ? reason.why : "they have no reason on record"}`,
+    );
   const met = director.meet(personId, otherId, meetingAt(at));
-  if (met) return met;
-  const askId = askInPerson(coreAPI(core), personId, otherId);
-  const staged = askId
-    ? director.stageOwnPress(core, personId, askId)
-    : undefined;
-  return staged &&
-    purposeScene(core, director, personId, staged)?.kind === "composed"
-    ? staged.momentId
-    : undefined;
+  if (!met) throw new Error(`Their scene is gone: ${personId}, ${otherId}`);
+  return met;
 }

@@ -12,10 +12,18 @@ import type { openingFrames } from "./opening";
 import { openingArrivalMinute } from "./opening";
 import { DevMode } from "./dev-mode";
 import { type Game } from "../core2/saves";
+import { playerNowV1 } from "../core2/player-stops-v1";
 import { visitPlace } from "./places";
 import { type CampaignOuting, outingScene } from "./campaign";
 import { tapOpens, type Together } from "./meeting-reason";
-import { type BenchScene, benchScene, scenePlace } from "./scene";
+import {
+  type BenchScene,
+  benchScene,
+  homeRooms,
+  isWorkShift,
+  scenePlace,
+} from "./scene";
+import type { StoryRoom } from "./story";
 import { choiceName } from "./words";
 
 // This is a reference to engine-owned state, not a parallel state or writer.
@@ -38,6 +46,8 @@ export interface ServerState {
   visit: { organizationId: string; date: string } | undefined;
   /** The people a campaign day out met and the day, while any of them has something to say to the player. */
   outing: CampaignOuting | undefined;
+  /** The scene a tap opened, and the room the player was standing in: the scene plays there. */
+  tapped: ({ momentId: string } & StoryRoom) | undefined;
   /** The election nights each player has watched, and the mornings they canvassed. */
   nightsWatched: Set<string>;
   canvassedOn: Set<string>;
@@ -71,6 +81,7 @@ export const state: ServerState = {
   filingVisit: undefined,
   visit: undefined,
   outing: undefined,
+  tapped: undefined,
   nightsWatched: new Set<string>(),
   canvassedOn: new Set<string>(),
   speechBuild: undefined,
@@ -133,23 +144,20 @@ export function sceneNow(current: CoreState, id: string) {
 
 /** Where the player is and when, for what a tap on someone there opens. */
 export function togetherNow(current: CoreState, id: PersonId): Together {
-  const at = state.player?.packet?.at;
-  const date = at?.date ?? current.date;
-  const why = scenePlace(current, id, state.player?.packet).why;
-  return {
-    where:
-      state.outing?.date === date
-        ? "outing"
-        : state.visit ||
-            why === "work-shift" ||
-            why === "attend-scheduled-work-date-segment"
-          ? "place"
-          : "home",
-    date,
-    minuteOfDay: shownMinute() ?? NOON,
-  };
+  const { date, minuteOfDay } = playerNowV1(current, id);
+  const when = { date, minuteOfDay };
+  if (state.outing?.date === date) return { outing: true, ...when };
+  const person = current.people.get(id)!;
+  const { place, why } = scenePlace(current, id, state.player?.packet);
+  const roomId =
+    state.visit?.organizationId ??
+    (isWorkShift(why)
+      ? person.jobId && current.jobs.get(person.jobId)?.organizationId
+      : homeRooms(current, id).has(place)
+        ? person.householdId
+        : undefined);
+  return { outing: false, ...(roomId ? { roomId } : {}), ...when };
 }
-const NOON = 12 * 60;
 
 /**
  * Who has something to say: a scene that is the reason they are here, else the
@@ -210,10 +218,7 @@ export function goOutWith(
   outing: Omit<CampaignOuting, "date">,
 ) {
   state.visit = undefined;
-  state.outing = {
-    ...outing,
-    date: state.player?.packet?.at.date ?? current.date,
-  };
+  state.outing = { ...outing, date: playerNowV1(current, id).date };
   const open = outingNow(current, id);
   if (open) return open;
   const scene = outingScene(current, id, outing, new Set());

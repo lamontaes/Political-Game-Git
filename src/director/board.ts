@@ -186,7 +186,7 @@ export function scheduleMoment(
      * kind), set by dev mode's force-scene; the type's own order follows.
      */
     preferredSettings?: ReadonlyMap<string, string>;
-    /** The player went to them (a day at the doors): their own press, outside the season's cap. */
+    /** The player's own press put them there: outside the season's cap, and never folded into a scene already played today. */
     pressed?: true;
   },
   library: SituationLibrary = SITUATION_LIBRARY,
@@ -243,7 +243,9 @@ export function scheduleMoment(
       entry.date > seasonStart &&
       entry.date <= moment.date &&
       entry.momentId !== moment.id &&
-      entry.outcome !== "journal-line"
+      entry.outcome !== "journal-line" &&
+      // An outing's two doors count once.
+      !entry.secondOf
     )
       for (const typeKey of new Set(entry.bindings.map((row) => row.typeKey)))
         inSeason.set(typeKey, (inSeason.get(typeKey) ?? zero) + one);
@@ -340,7 +342,7 @@ export function scheduleMoment(
   // is a record of the player's own act, already limited by what is on the
   // record (one sitting a day with the same person, the same bill asked of
   // the same person once in the repeat window, a person who said no knows it
-  // and says so), and each door the player went out to knock.
+  // and says so), and the second door of an outing, whose first was counted.
   const pressedByPlayer = (row: SceneBinding) => {
     if (options.pressed) return true;
     const type = library.types.find((t) => t.key === row.typeKey);
@@ -410,7 +412,7 @@ export function scheduleMoment(
         heldBack.find((held) => held.typeKey === row.typeKey)?.reason ??
         (!receivable(row)
           ? "not-received"
-          : !eachCause(row) && sittingToday.has(castOf(row))
+          : !options.pressed && !eachCause(row) && sittingToday.has(castOf(row))
             ? "joined"
             : undefined)));
   const cards = found.map((row) => {
@@ -435,7 +437,7 @@ export function scheduleMoment(
       ),
   );
   for (const row of wanted) {
-    if (eachCause(row)) continue;
+    if (options.pressed || eachCause(row)) continue;
     const sitting = sittings.get(castOf(row));
     if (!sitting) continue;
     sitting.joined ??= [];

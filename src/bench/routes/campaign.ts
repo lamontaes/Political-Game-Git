@@ -217,7 +217,7 @@ export const campaignRoutes: readonly Route[] = [
       const id = state.player.personId as PersonId;
       if (day.kind === "canvass") state.director?.stageDoors(requireCore(), id);
       if (day.kind === "raise-money")
-        state.director?.stageCalls(requireCore(), id);
+        state.director?.stageCalls(requireCore(), id, met);
       // The outing's hours come off the same clock the packet reports.
       const spent = state.player.spend(day.hours);
       send(200, {

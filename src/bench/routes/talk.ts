@@ -85,12 +85,22 @@ export const talkRoutes: readonly Route[] = [
         const other = otherId as PersonId;
         const at = togetherNow(requireCore(), me);
         const opens = tapOpens(requireCore(), state.director, me, other, at);
-        if (opens !== "talk") {
-          const momentId =
-            opens === "scene"
-              ? openReason(requireCore(), state.director, me, other, at)
-              : undefined;
-          send(200, momentId ? { sceneMomentId: momentId } : null);
+        if (opens === "scene") {
+          // The scene plays in the room the player is standing in.
+          const { place, backdrop } = sceneNow(requireCore(), me);
+          const sceneMomentId = openReason(
+            requireCore(),
+            state.director,
+            me,
+            other,
+            at,
+          );
+          state.tapped = { momentId: sceneMomentId, place, backdrop };
+          send(200, { sceneMomentId });
+          return;
+        }
+        if (opens === "none") {
+          send(200, null);
           return;
         }
       }
@@ -328,6 +338,9 @@ export const talkRoutes: readonly Route[] = [
           {
             held: url.searchParams.get("held") === "1",
             dev: url.searchParams.get("dev") === "1",
+            ...(state.tapped?.momentId === url.searchParams.get("momentId")
+              ? { room: state.tapped }
+              : {}),
           },
         ),
       );

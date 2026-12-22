@@ -188,6 +188,7 @@ const ROUTES: readonly Route[] = [
         state.conversation = undefined;
         state.visit = undefined;
         state.outing = undefined;
+        state.tapped = undefined;
         forgetLastLife();
         state.placeId = world.placeId;
         state.placeName = world.place.displayName;
@@ -388,6 +389,7 @@ const ROUTES: readonly Route[] = [
       state.player.select(id);
       state.visit = undefined;
       state.outing = undefined;
+      state.tapped = undefined;
       if (state.conversation?.playerId !== state.player.personId)
         state.conversation = undefined;
       send(200, {
@@ -427,6 +429,7 @@ const ROUTES: readonly Route[] = [
         state.conversation = undefined;
         state.visit = undefined;
         state.outing = undefined;
+        state.tapped = undefined;
         forgetLastLife();
         state.placeId = place.context.jurisdiction.id;
         state.placeName = place.displayName;
