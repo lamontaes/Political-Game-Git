@@ -1,4 +1,4 @@
-/* global process, URL, console, document, Event */
+/* global process, URL, console, document, fetch */
 // The president's open cabinet posts (legislation, Nov 8): the player steps in as the president, the first
 // morning holds them on the vacant cabinet posts, the screen lists each post with the people it could go to,
 // and naming one closes that post. BENCH_SEED replays a world; SHOTS_DIR saves the screen.
