@@ -108750,6 +108750,84 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
+      "key": "scene-talk.state-rule-one-office-per-ballot.the-law-here-won-t-put-you-on-one-ballot-for-seat-and-the-office-you-re-already-ru",
+      "move": "state-rule-one-office-per-ballot",
+      "kind": "spoken",
+      "text": "The law here won't put you on one ballot for {seat} and the office you're already running for. I can't take your papers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-office-per-ballot",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-office-per-ballot",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-office-per-ballot.you-re-already-running-for-something-else-this-election-and-the-law-here-won-t-let",
+      "move": "state-rule-one-office-per-ballot",
+      "kind": "spoken",
+      "text": "You're already running for something else this election, and the law here won't let you run for {seat} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-office-per-ballot",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-office-per-ballot",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-office-per-ballot.i-d-take-it-if-i-could-you-re-in-another-race-on-the-same-ballot-and-the-law-here",
+      "move": "state-rule-one-office-per-ballot",
+      "kind": "spoken",
+      "text": "I'd take it if I could. You're in another race on the same ballot, and the law here rules out {seat} while you are.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-office-per-ballot",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-office-per-ballot",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
       "key": "scene-talk.state-rule-one-seat-per-body.you-already-sit-on-the-body-and-nobody-holds-two-seats-on-one-body-i-can-t-take",
       "move": "state-rule-one-seat-per-body",
       "kind": "spoken",
