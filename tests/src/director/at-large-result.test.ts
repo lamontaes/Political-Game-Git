@@ -471,11 +471,11 @@ it(`a winner is called exactly where someone was left out of the cut, and every 
 }, 900_000);
 
 /**
- * A race with several seats hands the call's wording the extra facts `seats`, `winners` and
- * `several` (S50). The bank's pieces that name no such fact must still fit, so the call is told
- * as before until Story writes a piece that reads them.
+ * A race with several seats hands the call's wording `seats`, `winners` and `several` in place of
+ * the one `winner` (S50), so no line can name one of them as the winner. Until Story writes a
+ * piece that reads `winners`, the board alone says who was elected.
  */
-it("the night's call still has its line when the race has several seats", () => {
+it("the night's call never names one winner of a race for several seats", () => {
   const fact = (text: string) => ({
     text,
     sourceRecordIds: ["election-result:x"],
@@ -491,11 +491,15 @@ it("the night's call still has its line when the race has several seats", () => 
     cast: fact("2,571"),
   };
   const several = {
-    ...one,
+    office: one.office,
+    cast: one.cast,
     seats: fact("3"),
     winners: fact("Ann Lee, Bo Chen and Cy Diaz"),
     several: fact("yes"),
   };
   expect(electionDayLine("returns-call", one, moment)).not.toBeNull();
-  expect(electionDayLine("returns-call", several, moment)).not.toBeNull();
+  const line = electionDayLine("returns-call", several, moment);
+  if (line)
+    for (const name of ["Ann Lee", "Bo Chen", "Cy Diaz"])
+      expect(line.text).toContain(name);
 });

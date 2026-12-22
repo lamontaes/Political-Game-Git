@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { electionDay } from "../../../src/bench/election-night";
+import { electionDay, electionNight } from "../../../src/bench/election-night";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -15,7 +15,7 @@ import {
   fileCandidacy,
   type ContestRow,
 } from "../../../src/core2/modules/elections";
-import { candidateIdentity } from "../../../src/core2/modules/voting";
+import { candidateIdentity, resultOf } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import { gatherSignatures } from "../../support/campaign-petition-kit";
@@ -31,7 +31,7 @@ import { advanceToRaceFiling } from "../../support/gov-test-clock";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const ATTEMPTS = 10;
 
-it(`a race for several seats names no one rival on election morning (seed ${seed})`, () => {
+it(`a race for several seats names no one rival on election morning and marks every winner that night (seed ${seed})`, () => {
   setBookkeeping(false);
   const passedOver: string[] = [];
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
@@ -124,6 +124,32 @@ it(`a race for several seats names no one rival on election morning (seed ${seed
           line.text.includes(name),
           `${where}: "${line.text}" names one of ${standing.size - 1} other candidates`,
         ).toBe(false);
+    // That night the board marks every winner, and no line names one of them as the winner.
+    advanceCore(core, addDays(day, 1));
+    const won = seats.map((seat) => resultOf(api, seat.id)?.winnerId);
+    const winners = won.map((id) => {
+      const who = candidateIdentity(api, id!);
+      return `${who?.givenName} ${who?.familyName}`;
+    });
+    const night = electionNight(core, me)!;
+    const last = night.steps.at(-1)!;
+    expect(
+      last.totals
+        .filter((row) => row.elected)
+        .map((row) => row.name)
+        .sort(),
+      `${where}: the board marks everyone the count seated`,
+    ).toEqual([...winners].sort());
+    for (const line of last.lines) {
+      const named = winners.filter((name) => line.text.includes(name));
+      expect(
+        [0, winners.length],
+        `${where}: "${line.text}" names ${named.length} of ${winners.length} winners`,
+      ).toContain(named.length);
+    }
+    process.stdout.write(
+      `election-night: ${where}; ${last.totals.map((row) => `${row.name} ${row.votes}${row.elected ? " elected" : ""}`).join(", ")}; lines "${last.lines.map((l) => l.text).join(" / ")}"\n`,
+    );
     process.stdout.write(
       `election-day-many-names: ${where}; ${standing.size} names on the ballot, lines "${morning.lines.map((l) => l.text).join(" / ")}"; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
     );
