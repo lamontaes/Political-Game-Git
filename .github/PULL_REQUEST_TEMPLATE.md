@@ -18,4 +18,4 @@ Checks (changed files): <eslint, prettier, typecheck, the changed tests, zero-di
 
 **Removed.** <What this replaced and deleted (replace, never layer), or "nothing".>
 
-**OWNER DECISIONS NEEDED.** <Only if a design is the owner's call: the question in one line, the owner-decision stopgap id, and the reading line `Read: OWNER-DECISIONS (<newest ruling date>), DECISION-REGISTER, LAW; searched: <terms>` (`AGENTS.md`, "How to work"). A question without the reading line is sent back. Otherwise delete this section.>
+**OWNER DECISIONS NEEDED.** <Only if a design is the owner's call: the question in one line, the owner-decision stopgap id, and the reading line `Read: OWNER-DECISIONS (<newest ruling date>), DECISION-REGISTER; searched: <terms>` (`AGENTS.md`, "How to work"). A question without the reading line is sent back. Otherwise delete this section.>
