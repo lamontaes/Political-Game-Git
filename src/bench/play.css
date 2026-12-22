@@ -513,18 +513,6 @@ ol {
 .bust-strip .busts-person.quiet .busts-name {
   color: var(--muted);
 }
-/* A speech on television: the speaker's bust on a set, top right over the room, gone with the talk. */
-#tv {
-  position: absolute;
-  top: var(--gutter);
-  right: var(--gutter);
-  z-index: 3;
-  padding: 10px 14px 0;
-  background: rgba(24, 22, 20, 0.78);
-  border: 2px solid var(--gold);
-  border-radius: var(--control-radius);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
 /* The broadcast on a set the room paints: the speaker's bust over its glass, in the picture's own percent. */
 #tv-screen {
   position: absolute;
@@ -540,25 +528,6 @@ ol {
   height: 100%;
 }
 #tv-screen .busts-name {
-  display: none;
-}
-#tv .bust-strip {
-  --bust: 120px;
-}
-#tv .busts-person::before {
-  display: none;
-}
-#tv .tv-live {
-  position: absolute;
-  top: 8px;
-  left: 12px;
-  font: var(--group-font);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-#game:has(#talk[hidden]) #tv,
-#game:has(#person:not([hidden])) #tv {
   display: none;
 }
 /* Who is here: small and packed in the top-right corner of the screen, like mock C
@@ -625,9 +594,6 @@ ol {
 }
 #game:has(#news-surface:not([hidden])) #here {
   right: calc(var(--gutter) + 340px + 16px);
-}
-#game:has(#tv:not([hidden])) #here {
-  top: calc(var(--tv-bottom, 190px) + 12px);
 }
 /* Whoever speaks leaves their place in the corner while the talk lasts. */
 #game:has(#talk:not([hidden])) #here .busts-person.in-talk {
@@ -3760,6 +3726,21 @@ body:not(.dev) .dev-only {
 .roster-screen.patch-notes .roster-page {
   max-height: calc(var(--vh) - 172px);
 }
+/* A town with a long list: the panel takes the window's width, as a full reader does, and the
+   tiles are a little smaller, so forty places still show whole. The chosen place keeps its width. */
+#game.in-play #sheet.fits:has(.travel-screen.many) {
+  max-width: calc(var(--vw) - var(--gutter) - 130px);
+}
+.travel-screen.many {
+  width: var(--vw);
+  grid-template-columns: minmax(0, 1fr) 286px;
+}
+.many :is(.travel-tiles, .travel-grid) {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+#sheet-body .many .travel-tile {
+  height: 72px;
+}
 .travel-left {
   min-height: 0;
 }
@@ -3773,6 +3754,18 @@ body:not(.dev) .dev-only {
 /* Tiles flow into as many columns as the panel holds and are short, so Travel and the campaign
    trail (fifteen or so tiles) fit their panel and nothing scrolls (owner, Nov 23, C14: "the panel
    scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
+.travel-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 10px;
+}
+/* A group of one tile takes one column, so the campaign and the clerk share a row. */
+.travel-block {
+  grid-column: 1 / -1;
+}
+.travel-block.one {
+  grid-column: auto;
+}
 .travel-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -4358,8 +4351,13 @@ body:not(.dev) .dev-only {
 }
 .strip-screen .dotvalue,
 .candidate .dotvalue {
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: lining-nums;
   color: var(--c-f6dfae);
+}
+/* Tabular digits are for figures only (CTO, Nov 24: "Bloomsbury ,  New  Jersey"). */
+.strip-screen .dotvalue.num,
+.candidate .dotvalue.num {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 /* Tabular figures widen a space in the font: a name in a value reads as one word, spaced once. */
 .strip-screen .dotvalue .nm {
@@ -4853,6 +4851,13 @@ body:not(.dev) .dev-only {
 }
 .journal-text.one-column {
   column-count: 1;
+}
+/* The drop cap's type box rises above its first line: its line height (0.85) is under its face's
+   (about 1.33), half the difference above and half below, less its 2px top margin. A chapter's page
+   has no header strip over it, so the words start that far down and the page's top never cuts the
+   letter (ui-look, Ashwood SC, seed 3459324a: the cap's box began 5px above the page). */
+.journal-text:has(> .intro.lead:first-child) {
+  padding-top: calc(var(--t-display) * 0.24 - 2px);
 }
 .journal-text .intro.lead::first-letter {
   float: left;
@@ -5552,8 +5557,16 @@ body.color-blind .meeting-member.vote-abstain {
 }
 
 /* The bill page's budget lines fill the paper's column. */
-/* The bill page's header: the body's room with the bill's number and the body's name over it. */
+/* The bill page's header: the body's room with the bill's number and the body's name over it. The
+   picture and the shade fade out at both ends; the name does not. */
 .bill-band {
+  --band-ends: linear-gradient(
+    90deg,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -5561,25 +5574,20 @@ body.color-blind .meeting-member.vote-abstain {
   height: 168px;
   margin-bottom: 14px;
   overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 5%,
-    black 95%,
-    transparent
-  );
 }
 .bill-band img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
+  mask-image: var(--band-ends);
 }
 .bill-band h2 {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
+  isolation: isolate;
   margin: 0;
   padding: 18px 16px 8px;
   font:
@@ -5587,7 +5595,21 @@ body.color-blind .meeting-member.vote-abstain {
     "Playfair Display",
     serif;
   color: var(--gold);
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+}
+/* The shade under the name grows with it (a long name takes two lines) and fades out above it. From
+   the name's top down it is dark enough to read the gold against even a white picture: 3 to 1 needs
+   0.59 over white. */
+.bill-band h2::before {
+  content: "";
+  position: absolute;
+  inset: -56px 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.64) 56px,
+    rgba(0, 0, 0, 0.82)
+  );
+  mask-image: var(--band-ends);
 }
 .bill-board .sec[hidden] {
   display: none;

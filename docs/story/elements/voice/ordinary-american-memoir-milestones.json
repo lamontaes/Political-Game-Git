@@ -1,0 +1,33 @@
+{
+  "id": "ordinary-american-memoir-milestones",
+  "kind": "voice",
+  "summary": "Ordinary Americans recounting life milestones—turning eighteen, missing pay, family departures, illness, and who raised them—set down the facts plainly in short, direct sentences.",
+  "realLife": "Library of Congress Federal Writers' Project American Life Histories (1936-1940) and StoryCorps oral history interviews. People remembering childhood, missed wages, moves, and family losses speak in plain, unembellished declarative sentences without melodrama.",
+  "sources": [
+    "Library of Congress, American Life Histories: Manuscripts from the Federal Writers' Project, 1936-1940",
+    "StoryCorps Archive, everyday American oral history interviews on family, work, and turning points"
+  ],
+  "inGame": "The player's Journal and life story record turning eighteen, starting school, missed pay, meeting a partner, illness, moves, and family deaths.",
+  "fits": ["journal"],
+  "slots": [
+    "{school}",
+    "{other}",
+    "{place}",
+    "{named}",
+    "{relation}",
+    "{name}",
+    "{after_illness}"
+  ],
+  "gates": ["journal"],
+  "weights": [],
+  "usedBy": ["data/english/parts/journal.json"],
+  "turns": [
+    {
+      "turn": "partial",
+      "what": "The narrator sets down a life event in one plain sentence matching the record.",
+      "pulledBy": "life-story or journal entry built from a world record",
+      "writesBack": "The player's memoir reads with natural variety across lives."
+    }
+  ],
+  "issues": ["none"]
+}

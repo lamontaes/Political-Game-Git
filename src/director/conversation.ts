@@ -32,7 +32,7 @@ import { sharedHoursBetween } from "../core2/closeness";
 import { lastContact, relationFacts } from "./relation-facts";
 import { seriousIllnessOf } from "../core2/modules/health";
 import { familyFactsOf, meetInTalk } from "../core2/modules/people";
-import { jobTitleByKind } from "../core2/person-work";
+import { jobPositionSaid } from "../core2/person-work";
 import { PERSON_MOVED_IN, historyOf, schoolsAttended } from "../core2/past";
 import {
   addDays,
@@ -229,10 +229,8 @@ import WEEKDAYS from "./data/weekdays.json" with { type: "json" };
 import { workSpansOnDateV1 } from "../core2/work-spans-v1";
 import { stopgap, WORDS_STOPGAP_HITS } from "../core2/stopgaps";
 import {
-  clockSaid,
   daysSaid,
   countSaid,
-  hoursSaid,
   lateSaid,
   lengthSaid,
   moneySaid,
@@ -533,9 +531,7 @@ function jobOf(core: Readonly<CoreState>, person: Readonly<PersonState>) {
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
   const org = job ? core.organizations.get(job.organizationId) : undefined;
   // The title as people say it of that kind of government ("town clerk").
-  return job && org
-    ? { job, org, title: jobTitleByKind(job.title, org.name) }
-    : null;
+  return job && org ? { job, org, title: jobPositionSaid(core, job) } : null;
 }
 
 /** A person's job and its employer as said, when the employer can be named. */
@@ -1634,90 +1630,6 @@ function quietDay(
 }
 
 /**
- * The speaker's own work day, told to someone they live with (words composer,
- * talk on ordinary days; owner, Nov 12: "the game says nothing at home"): the
- * work-spans engine's shift for today, before it starts (when they are on and
- * when they are done), after it ends (how long it ran), or none on a day off
- * from a job they hold. Each fact cites the job; the hourly pay cites it too,
- * for an answer about the day. Nothing at all without a clock, without a job,
- * or while the shift is under way (they are not home).
- */
-function workDay(
-  core: Readonly<CoreState>,
-  speaker: Readonly<PersonState>,
-  minuteOfDay: number | undefined,
-): Subject | null {
-  if (minuteOfDay === undefined || !speaker.jobId) return null;
-  const mine = sayJob(core, speaker);
-  if (!mine) return null;
-  let owner;
-  try {
-    owner = workSpansOnDateV1(coreAPI(core as CoreState), {
-      controlledPersonId: speaker.id,
-      date: core.date,
-    }).owners.find((row) => row.job.id === mine.job.id);
-  } catch {
-    // Work terms that cannot be read for the date are no work day to tell.
-    return null;
-  }
-  const cites = [mine.job.id, mine.org.id];
-  const mark = (key: string): Facts => ({
-    [key]: { text: "yes", sourceRecordIds: cites },
-  });
-  const spans = owner?.spans ?? [];
-  // The shift just worked is its own subject: the day ahead and the day
-  // that was are two things to tell.
-  let done = false;
-  const facts: Facts = {
-    employer: { text: mine.employer, sourceRecordIds: cites },
-  };
-  // A day off from a job they hold is no news by itself (a calendar fact).
-  if (!owner || owner.plannedMinutes <= zero || !spans.length) return null;
-  {
-    const start = Math.min(...spans.map((span) => span.startMinute));
-    const end = Math.max(...spans.map((span) => span.endMinute));
-    facts.start = { text: clockSaid(start), sourceRecordIds: cites };
-    facts.end = { text: clockSaid(end), sourceRecordIds: cites };
-    facts.hours = {
-      text: hoursSaid(owner.plannedMinutes),
-      sourceRecordIds: cites,
-    };
-    if (minuteOfDay < start) {
-      // The day ahead is news only when it is not the usual day: longer or
-      // shorter than the job's usual hours (owner, Nov 12: a schedule line
-      // that repeats daily tells nothing).
-      const usual = usualShift(core, speaker.id, mine.job.id);
-      if (usual === undefined) return null;
-      const change = owner.plannedMinutes - usual;
-      if (Math.abs(change) < DAY_TALK.unusualShiftMinutes.value) return null;
-      Object.assign(facts, mark("shift-ahead"));
-      Object.assign(facts, mark(change > zero ? "longer" : "shorter"));
-      facts.usual = { text: hoursSaid(usual), sourceRecordIds: cites };
-    } else if (minuteOfDay >= end) {
-      // The shift just worked is news only when it was not the usual day
-      // (lead, Nov 12: "Done at work for the day, finally." / "Same as
-      // ever." is filler): longer or shorter than the job's usual hours.
-      const usual = usualShift(core, speaker.id, mine.job.id);
-      if (usual === undefined) return null;
-      const change = owner.plannedMinutes - usual;
-      if (Math.abs(change) < DAY_TALK.unusualShiftMinutes.value) return null;
-      Object.assign(facts, mark(change > zero ? "longer" : "shorter"));
-      facts.usual = { text: hoursSaid(usual), sourceRecordIds: cites };
-      done = true;
-    } else return null;
-  }
-  const hourly =
-    mine.job.hourlyMinor ??
-    (mine.job.hoursDaily > zero
-      ? mine.job.wageDailyMinor / mine.job.hoursDaily
-      : undefined);
-  if (hourly && hourly > zero)
-    facts.wage = { text: moneySaid(hourly), sourceRecordIds: [mine.job.id] };
-  const kind = done ? "work-done" : "work-day";
-  return { id: `${kind}:${speaker.id}`, kind, facts };
-}
-
-/**
  * The rent coming due, told by someone who pays it to someone they live with
  * (words composer, talk on ordinary days): the household's lease from the
  * finance engine (its amount and its next due date), in the days before it
@@ -1909,44 +1821,6 @@ function schoolDay(
       [day.today ? "school-today" : "no-school-today"]: fact("yes"),
     },
   };
-}
-
-const usualShifts = new WeakMap<object, Map<string, number | undefined>>();
-/**
- * A job's usual working day, in minutes: the length its work days most often
- * run over the coming week, from the work-spans engine's own terms (the job
- * record's daily hours are a calendar average, days off included). Undefined
- * when the week holds no work day. Kept per job and date.
- */
-function usualShift(
-  core: Readonly<CoreState>,
-  personId: PersonId,
-  jobId: string,
-): number | undefined {
-  const byKey = usualShifts.get(core) ?? new Map<string, number | undefined>();
-  usualShifts.set(core, byKey);
-  const key = `${jobId}:${core.date}`;
-  if (byKey.has(key)) return byKey.get(key);
-  const counts = new Map<number, number>();
-  const api = coreAPI(core as CoreState);
-  for (let ahead = one; ahead <= DAY_TALK.usualWeekDays.value; ahead += one) {
-    try {
-      const minutes = workSpansOnDateV1(api, {
-        controlledPersonId: personId,
-        date: addDays(makeIsoDate(core.date), ahead),
-      }).owners.find((row) => row.job.id === jobId)?.plannedMinutes;
-      if (minutes && minutes > zero)
-        counts.set(minutes, (counts.get(minutes) ?? zero) + one);
-    } catch {
-      // A day whose terms cannot be read is left out of the week.
-    }
-  }
-  const usual = [...counts]
-    .map(([minutes, days]) => ({ minutes, days }))
-    .sort((a, b) => b.days - a.days || b.minutes - a.minutes)
-    .at(zero)?.minutes;
-  byKey.set(key, usual);
-  return usual;
 }
 
 /** A job's hourly pay as people round it, from the job record, as a `wage` fact; none without a rate. */
@@ -2942,7 +2816,7 @@ export function subjectsBetween(
     // What the new job is, from its record, for the listener who asks
     // ("What will you be doing there?"): a question is never left unanswered.
     const position = sayableTitle(startedJob.title)
-      ? withArticle(startedJob.title)
+      ? withArticle(jobPositionSaid(core, startedJob))
       : undefined;
     if (position)
       out.push({
@@ -3611,19 +3485,10 @@ export function subjectsBetween(
       },
     });
   }
-  // At home, the day itself: the weekday, the last time the two spent
-  // together and a work day, from records. Raised last, when
+  // At home, the day itself: the weekday and the last time the two spent
+  // together, from records. Raised last, when
   // nothing else opens the talk.
   if (listener.householdId === speaker.householdId) {
-    // Their own work day, from the shift on record: what people who live
-    // together tell each other every morning and evening.
-    // One thing of their own day a day: a person who told the player about
-    // their morning does not tell the evening too (the next day it is theirs).
-    const toldToday = DAY_TALK.comesBack.some((kind) =>
-      heardNow.has(`${HEARD_SUBJECT}${kind}:${speaker.id}`),
-    );
-    const shift = toldToday ? null : workDay(core, speaker, room.minuteOfDay);
-    if (shift) out.push(shift);
     const rent = rentDue(core, speaker);
     if (rent) out.push(rent);
     const touching = storyTouching(core, speaker);
@@ -5673,8 +5538,6 @@ const DAY_TALK = (
       figures: readonly string[];
       figureAgainDays: { value: number };
       rentDaysBefore: { value: number };
-      unusualShiftMinutes: { value: number };
-      usualWeekDays: { value: number };
       rentCoveredMonths: { value: number };
       evictionJobLostDays: { value: number };
       /** Kinds that may still be asked about, whose telling is answered back. */
@@ -6487,7 +6350,16 @@ function laterMentions(
   conversation: Conversation,
   from: number,
 ): void {
-  employerOnce(conversation, from, publicEmployerFor(core, conversation, from));
+  employerOnce(
+    conversation,
+    from,
+    publicEmployerFor(core, conversation, from),
+    [conversation.playerId, conversation.otherId].flatMap((id) => {
+      const person = core.people.get(id);
+      const job = person && jobOf(core, person);
+      return job ? [job.title] : [];
+    }),
+  );
   presidentOnce(core, conversation, from);
   questionOnce(conversation);
 }
@@ -6600,7 +6472,9 @@ function employerOnce(
   conversation: Conversation,
   from: number,
   /** A government as the talk now says it ("the township"), named once like a business. */
-  spoken: readonly string[] = [],
+  spoken: readonly string[],
+  /** The two people's job titles, which can hold a government's name ("the state auditor"). */
+  titles: readonly string[],
 ): void {
   const names = new Set([
     ...[conversation.topicFacts?.employer, conversation.last?.facts.employer]
@@ -6618,6 +6492,7 @@ function employerOnce(
       name,
       "worker",
       before,
+      titles,
     );
     lines.forEach((line, at) => (line.text = said.texts[at]!));
     for (const choice of [...conversation.choices, ...conversation.lies])
@@ -6626,6 +6501,7 @@ function employerOnce(
         name,
         "worker",
         said.named,
+        titles,
       ).texts[zero]!;
   }
 }

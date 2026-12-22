@@ -1,0 +1,40 @@
+{
+  "id": "residents-and-police-clash-over-government-facial-recognition",
+  "kind": "voice",
+  "summary": "Civil liberties advocates, council members, and police debate restricting government facial recognition software.",
+  "realLife": "Nebraska Legislature Judiciary Committee transcript on LB 1091 (Feb 27, 2020), U.S. House Oversight Committee hearing 'Facial Recognition Technology (Part III)' (Jan 15, 2020), Maui County Council committee testimony on Bills 112 and 113 (Sept 2026), and Colorado Senate Judiciary Committee SB 26-071 SAFE Act debate (Feb 2026). Critics pointed to misidentification errors and warrantless biometric surveillance of ordinary citizens; law enforcement supporters argued careful use helps identify violent suspects and find missing people.",
+  "sources": [
+    "Nebraska Legislature Judiciary Committee transcript on LB 1091 facial recognition limits (Feb 27, 2020)",
+    "U.S. House Committee on Oversight and Reform hearing transcript, 'Facial Recognition Technology (Part III)' (Jan 15, 2020)",
+    "Maui County Council committee public testimony on facial recognition Bills 112 and 113 (Sept 2026)",
+    "Colorado Senate Judiciary Committee record on SB 26-071 SAFE Act (Feb 2026)"
+  ],
+  "inGame": "A governor or candidate takes a stand for or against restricting government use of facial recognition.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent argues facial recognition helps investigators identify violent suspects and locate missing children when used with oversight.",
+      "pulledBy": "stance-against on restrict-government-facial-recognition",
+      "writesBack": "Voters weigh investigative tools against biometric privacy."
+    },
+    {
+      "turn": "partial",
+      "what": "A speaker warns faulty face scans misidentify innocent residents and turn public streets into a warrantless lineup.",
+      "pulledBy": "stance-for on restrict-government-facial-recognition",
+      "writesBack": "Voters weigh strict limits on government surveillance."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:technology-privacy.restrict-government-facial-recognition"
+  ]
+}

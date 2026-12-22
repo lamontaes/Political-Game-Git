@@ -58,7 +58,7 @@ import { addDays, daysBetweenText, makeIsoDate } from "../core2/kernel/dates";
 import { dayAhead, inNextMonth } from "../english/day-words";
 import { P, parameter } from "../core2/parameters";
 import { ENCOUNTERS, meetAtMeeting } from "../core2/modules/people";
-import { dayParts, sceneMinute } from "./day-part";
+import { hourFacts, sceneMinute } from "./day-part";
 import {
   corePlaceByJurisdictionId,
   coreStateKeyOfJurisdictionId,
@@ -218,6 +218,8 @@ function seatPhrase(office: {
 const RALLY_EVENT = "civic.rally";
 /** The disasters engine's record of a damaged home's household told what the aid and repairs came to (`HOME_DAMAGED_EVENT`, disasters.ts). */
 const HOME_DAMAGED_EVENT = "disaster.home-damaged";
+/** A knock on the player's own canvass (doors.ts), as a moment's cause names it. */
+const DOOR_CAUSE = "event:campaign.door";
 import {
   ELECTIONS_MODULE_ID,
   ballot,
@@ -247,6 +249,7 @@ import {
 } from "../core2/modules/press";
 import { relationFacts, tieSide } from "./relation-facts";
 import { outletFacts } from "./conversation";
+import { hearAtDoor, heardAtDoorsBefore } from "./talk-heard";
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
 import { stakeOf } from "./family-stake";
 import { remarkOf } from "./remark";
@@ -1363,7 +1366,7 @@ function composeBinding(
     };
     if (said.favor === "contract")
       facts.contract = {
-        text: contractSaid(said.contractLine ?? ""),
+        text: contractSaid(said.contractLine),
         sourceRecordIds: [moment.causeId, said.contractId ?? moment.causeId],
       };
     const wanted = said.favor === "vote" ? facts.bill : facts.contract;
@@ -1410,10 +1413,10 @@ function composeBinding(
   // the money was for and who paid it.
   if (finding) {
     const cited = [moment.causeId, finding.recordId];
-    if (finding.contractLine)
+    if (finding.contractId)
       facts.contract = {
         text: contractSaid(finding.contractLine),
-        sourceRecordIds: [...cited, finding.contractId ?? finding.recordId],
+        sourceRecordIds: [...cited, finding.contractId],
       };
     if (finding.found === "bribe") {
       const wanted = facts.bill ?? facts.contract;
@@ -2405,18 +2408,21 @@ function composeBinding(
   // The scene's narration opens at the same hour (scene.ts): the player's
   // clock, else the hour of the stop, else the start of the player's day, so
   // a line that fits only the evening never plays under "First thing on...".
-  for (const mark of dayParts(
-    sceneMinute(core, personId) ??
-      options.stopMinute ??
-      core.data.parameters.playerDayStartMinute!.value,
-  ))
-    facts[mark] = { text: "yes", sourceRecordIds: [moment.causeId] };
+  Object.assign(
+    facts,
+    hourFacts(
+      sceneMinute(core, personId) ??
+        options.stopMinute ??
+        core.data.parameters.playerDayStartMinute!.value,
+      moment.causeId,
+    ),
+  );
 
   const wording = options.includeHeld ? { includeHeld: true } : {};
   // A door on the player's own canvass: where the knock left the resident,
   // and the race the player asks them about.
   const door =
-    type.playerAsks && moment.causeKind === "event:campaign.door"
+    type.playerAsks && moment.causeKind === DOOR_CAUSE
       ? doorStanding(core, moment.causeId, askerId, type.purpose ?? "")
       : undefined;
   // Someone the player asked to serve: where the serve-asks engine read them.
@@ -2825,12 +2831,10 @@ function composeBinding(
     variant && variant.purpose !== type.purpose
       ? { ...type, purpose: variant.purpose, family: type.purpose }
       : type;
-  // At a door, the pieces of the player's earlier door scenes (earlier days)
-  // are shown: an unused fitting piece is said first, so the opening and the
-  // rest differ from outing to outing (Words lead, Nov 14, ruling 67).
-  const doorDay = record?.date ?? moment.date;
-  const seenAtDoors = door
-    ? doorPiecesBefore(core, askedId, doorDay, moment.causeId)
+  // At a door, a piece the player has not read on an earlier day is said
+  // first, and once all are read, the one read longest ago.
+  const readAtDoors = door
+    ? heardAtDoorsBefore(core, askedId, record?.date ?? moment.date)
     : undefined;
   const result = composeSceneTalk(
     core,
@@ -2839,14 +2843,9 @@ function composeBinding(
     played,
     facts,
     standing ? { standing } : {},
-    seenAtDoors?.size ? { ...wording, shown: seenAtDoors } : wording,
+    readAtDoors?.size ? { ...wording, lastRead: readAtDoors } : wording,
   );
   if (result.kind !== "composed") return result;
-  if (door)
-    keepDoorPieces(core, askedId, doorDay, moment.causeId, result.talk.tree, [
-      ...result.talk.narration,
-      result.talk.state,
-    ]);
   return {
     kind: "composed",
     scene: {
@@ -3010,21 +3009,9 @@ function serveStanding(
   };
 }
 
-/**
- * A post's title as one title a person can say: the research gives some
- * posts two names ("Revenue / Tax Commissioner", "Agriculture
- * Commissioner/Director"), and a person says the first, with the post's
- * role word where the first name is only its field ("revenue commissioner").
- * A note in parentheses is not said.
- */
-function postTitleSaid(title: string): string {
-  const plain = title.replace(/\s*\([^)]*\)/g, "").trim();
-  const names = plain.split("/").map((name) => name.trim());
-  const first = names[P.zero]!;
-  if (names.length < P.two || /\s/.test(first)) return first;
-  const role = plain.split(/\s+/).at(P.negativeOne)!;
-  return `${first} ${role}`;
-}
+/** A post's title as a person says it: a note in parentheses is not said. */
+const postTitleSaid = (title: string): string =>
+  title.replace(/\s*\([^)]*\)/g, "").trim();
 
 /**
  * An office as a person says it aloud (Words lead, rule 100): "lieutenant
@@ -3685,55 +3672,36 @@ const DESK_ACTS = (
 ).purposes[DESK_VISIT_TYPE]!.acts!;
 
 /**
- * The pieces each door scene said, by the player and the cause, kept the
- * first time the scene is composed (per world, never saved): the doors of
- * earlier days are shown to the next door scene so its pieces differ. A
- * scene composed again (its reply) reads the same earlier days and so the
- * same pieces.
+ * Keeps what the player has just read at a door: the opening and the replies
+ * it offers (an empty path), or what a reply led to and the replies offered
+ * there. A branch the player never opened is not read, so its lines are still
+ * new at the next door.
  */
-const DOOR_PIECES = new WeakMap<
-  object,
-  Map<PersonId, Map<string, { date: string; parts: ReadonlySet<string> }>>
->();
-
-function doorPiecesBefore(
-  core: Readonly<CoreState>,
-  playerId: PersonId,
-  date: string,
-  causeId: string,
-): ReadonlySet<string> {
-  const out = new Set<string>();
-  for (const [id, row] of DOOR_PIECES.get(core)?.get(playerId) ?? [])
-    if (id !== causeId && row.date < date)
-      for (const part of row.parts) out.add(part);
-  return out;
-}
-
-function keepDoorPieces(
-  core: Readonly<CoreState>,
-  playerId: PersonId,
-  date: string,
-  causeId: string,
-  tree: TreeNode,
-  opening: readonly { parts: readonly string[] }[],
+export function readAtDoor(
+  core: CoreState,
+  scene: PurposeScene,
+  path: readonly number[],
 ): void {
-  let byPlayer = DOOR_PIECES.get(core);
-  if (!byPlayer) DOOR_PIECES.set(core, (byPlayer = new Map()));
-  let rows = byPlayer.get(playerId);
-  if (!rows) byPlayer.set(playerId, (rows = new Map()));
-  if (rows.has(causeId)) return;
-  const parts = new Set<string>();
-  for (const line of opening) line.parts.forEach((part) => parts.add(part));
-  const walk = (node: TreeNode) => {
-    for (const line of node.lines)
-      line.parts.forEach((part) => parts.add(part));
-    for (const reply of node.replies) {
-      reply.line.parts.forEach((part) => parts.add(part));
-      if (reply.next) walk(reply.next);
-    }
-  };
-  walk(tree);
-  rows.set(causeId, { date, parts });
+  if (!scene.playerAsks || scene.cause.kind !== DOOR_CAUSE) return;
+  const { talk } = scene;
+  let node: TreeNode | null = talk.tree;
+  for (const index of path)
+    node = node ? (playedNode(node).replies[index]?.next ?? null) : null;
+  const reached = node ? playedNode(node) : null;
+  const lines = [
+    ...(path.length
+      ? []
+      : [...talk.narration, ...(talk.open ? [talk.open] : []), talk.state]),
+    ...(reached?.lines ?? []),
+    ...(reached?.replies.map((reply) => reply.line) ?? []),
+    ...(reached?.end?.close ? [reached.end.close] : []),
+  ];
+  hearAtDoor(
+    core,
+    scene.askedId,
+    lines.flatMap((line) => line.parts),
+    scene.cause.id,
+  );
 }
 
 /** The player's move at a door that asks after the resident (the door arcs' `asks.middle.ask`). */
@@ -3797,6 +3765,7 @@ export function replyInScene(
     if (!reply) return null;
     node = reply.next;
   }
+  readAtDoor(core, scene, path);
   const line = reply!.line;
   // Where the reply leads, as play reaches it (after a lie, the outcome the
   // records give).

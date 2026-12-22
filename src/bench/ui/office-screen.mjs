@@ -8,11 +8,37 @@ import {
   peopleSentence,
 } from "./strips.mjs";
 import { pager } from "./pager.mjs";
-import { moneyWords, dateWords } from "../../english/plain-words.mjs";
+import {
+  moneyWords,
+  dateWords,
+  capitalized,
+} from "../../english/plain-words.mjs";
 import { listRow } from "./list-row.mjs";
 import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { line, labeled } from "./text.mjs";
+
+/**
+ * A department-head meeting's row: the hours the engine kept as a number, said
+ * by count to the nearest half hour, and the head's name from the record
+ * (`withName`, empty when the record holds none). The controls file keeps
+ * the duration as a lowercase phrase; the row's first letter is capitalized here.
+ */
+export function meetRowWords(meet, act) {
+  const m = meet ?? {};
+  const hours = Math.round(Number(act.detail) * 2) / 2;
+  const duration =
+    hours === 0.5
+      ? m.half
+      : hours === 1
+        ? m.one
+        : (m.many ?? "").replace("{hours}", String(hours));
+  const said = (act.withName ? m.withName : m.withoutName)
+    .replace("{duration}", duration)
+    .replace("{name}", act.withName ?? "");
+  // The lines are phrases ("an hour"); the row starts with a capital.
+  return capitalized(said);
+}
 
 /**
  * The name of an act on "What you have done": the English bank's for the acts a mayor or a member
@@ -237,7 +263,9 @@ export async function officeParts(ctx) {
                   `${dateWords(a.date)} · ${actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
                   a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
-                    : `${actValue(a, words)}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
+                    : a.kind === "meet-department-head"
+                      ? meetRowWords(words.meet, a)
+                      : `${actValue(a, words)}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
                 ),
               ),
               {

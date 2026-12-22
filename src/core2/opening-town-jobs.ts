@@ -529,6 +529,7 @@ export function openingTownJobs(
   draft: OpeningDraft,
   town: { readonly id: EntityId; readonly sourceGeoid?: string },
   governments: TownGovernments,
+  targets: TownEmploymentTargets,
   outsideLaborForce: ReadonlySet<string> = new Set(),
 ): void {
   const working = new Set(
@@ -539,7 +540,18 @@ export function openingTownJobs(
       !working.has(resident.personId) &&
       !outsideLaborForce.has(resident.personId),
   );
-  fillTownJobs(draft, town.id, town.sourceGeoid, governments, open);
+  fillTownJobs(draft, town.id, town.sourceGeoid, governments, open, targets);
+}
+
+/**
+ * How many of the town's people the world employs on its first day
+ * (`openingEmploymentCohorts`): in all, and by age cohort with each resident's
+ * cohort. The town's jobs hire toward these and never past them.
+ */
+export interface TownEmploymentTargets {
+  readonly employmentTarget: number;
+  readonly cohortOf: ReadonlyMap<string, string>;
+  readonly cohortTargets: ReadonlyMap<string, number>;
 }
 
 /**
@@ -553,6 +565,7 @@ function fillTownJobs(
   sourceGeoid: string | undefined,
   governments: TownGovernments,
   open: readonly Resident[],
+  targets: TownEmploymentTargets,
 ): void {
   if (open.length === 0) return;
   const today = draft.currentDate;
@@ -768,6 +781,28 @@ function fillTownJobs(
     return id;
   };
 
+  // Who works today in each age cohort, and the jobs the town's mix has to
+  // share out: the world's employment less the jobs held outside it (the
+  // past's own records). A kind of work no employer here can be written for
+  // (the public school district, written later from the town's own pay)
+  // keeps its share open for the pass that writes it.
+  const working = activeWorkers(draft);
+  const inCohort = new Map<string, number>();
+  for (const personId of working) {
+    const cohort = targets.cohortOf.get(personId);
+    if (cohort) inCohort.set(cohort, (inCohort.get(cohort) ?? 0) + 1);
+  }
+  const cohortFull = (personId: EntityId) => {
+    const cohort = targets.cohortOf.get(personId);
+    return (
+      !cohort ||
+      (inCohort.get(cohort) ?? 0) >= (targets.cohortTargets.get(cohort) ?? 0)
+    );
+  };
+  const mixJobs = Math.max(
+    0,
+    targets.employmentTarget - (working.size - counted().total),
+  );
   const jobs: CreateWorkRelationshipInput[] = [];
   const hire = (
     resident: Resident,
@@ -798,6 +833,8 @@ function fillTownJobs(
           partTimeShare(workplace.key) * (staff + p("one")) - p("half"));
     counted().kindOf.set(organizationId, workplace.key);
     countHire(counted(), organizationId, chosen.title, partTime);
+    const cohort = targets.cohortOf.get(resident.personId);
+    if (cohort) inCohort.set(cohort, (inCohort.get(cohort) ?? 0) + 1);
     const [minimumHours, maximumHours] =
       chosen.hours ?? (partTime ? PART_TIME_HOURS : FULL_TIME_HOURS);
     jobs.push({
@@ -869,19 +906,20 @@ function fillTownJobs(
 
   // Everyone else by the town's own mix, nothing drawn. Each resident, the
   // oldest first, tries the kinds of work they have done in town before,
-  // then the kinds furthest below their share of the town's jobs. A kind at
-  // or above its share takes nobody more: a resident no kind takes stays out
-  // of work.
+  // then the kinds furthest below their share of the jobs the world employs
+  // (a share rounds to whole jobs).
+  // A kind at or above its share takes nobody more, and a cohort at its
+  // target takes nobody more: a resident no kind takes stays out of work.
   const totalWeight = weights.reduce((sum, [, weight]) => sum + weight, 0);
   for (const resident of pool) {
+    if (cohortFull(resident.personId)) continue;
     const current = counted();
     const short = (key: string, weight: number) =>
-      (weight / totalWeight) * (current.total + 1) -
-      (current.byKind.get(key) ?? 0);
+      (weight / totalWeight) * mixJobs - (current.byKind.get(key) ?? 0);
     const past = current.pastKinds.get(resident.personId);
     const order = weights
       .map(([key, weight]) => [key, short(key, weight)] as const)
-      .filter(([, gap]) => gap > 0)
+      .filter(([, gap]) => gap >= p("half"))
       .sort(
         (a, b) =>
           Number(past?.has(b[0]) ?? false) - Number(past?.has(a[0]) ?? false) ||

@@ -17,6 +17,30 @@ const HOUSING = "housing";
 export const table = (api: CoreAPI, name: string) =>
   api.moduleState(HOUSING).table(name);
 
+/**
+ * An official took up a household's rent notice at office hours
+ * (constituent-cases.ts `resolve`): the open eviction case carries the
+ * referral, and the rent assistance engine (housing-assistance.ts
+ * `payRentAssistance`) serves a referred household first while its case stays
+ * open. A case already closed takes nothing.
+ */
+export function referRentNotice(
+  api: CoreAPI,
+  evictionCaseId: string,
+  referral: { caseId: string; officialId: string },
+): boolean {
+  if (!api.state.modules.has(HOUSING)) return false;
+  const row = table(api, "cases").get(evictionCaseId);
+  if (!row || row.open !== true) return false;
+  table(api, "cases").put({
+    ...row,
+    referredByCaseId: referral.caseId,
+    referredBy: referral.officialId,
+    referredOn: api.state.date,
+  });
+  return true;
+}
+
 /** A home a household sold that no buyer has taken yet. */
 export interface Listing {
   /** The `home-sale:` (or foreclosure sale) row that put it on the market. */
@@ -206,6 +230,12 @@ export function sellHome(
     readonly weight: number;
     readonly surplusAccountId?: string;
   },
+  /**
+   * Where a named household's surplus goes once the home sells, when it is
+   * not to stay with the payee: the outside account a household that moved
+   * away took its cash to.
+   */
+  leftTownAccountId?: string,
 ): HomeSale | undefined {
   if (!api.state.modules.has(HOUSING)) return undefined;
   const c = api.state as CoreState;
@@ -263,8 +293,8 @@ export function sellHome(
     homes: times,
     homesLeft: times,
     payeeId,
-    ...(counted?.surplusAccountId
-      ? { surplusAccountId: counted.surplusAccountId }
+    ...((counted?.surplusAccountId ?? leftTownAccountId)
+      ? { surplusAccountId: counted?.surplusAccountId ?? leftTownAccountId }
       : {}),
     homeValueMinor: dwelling.valueMinor ?? 0,
     ...(dwelling.priceLevel !== undefined

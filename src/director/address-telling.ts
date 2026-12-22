@@ -10,6 +10,7 @@
  * than an ask of a body (research: 4 of 88 inaugural points end in an ask of
  * a body; docs/research/first-evening-2026-11-24.md).
  */
+import { fullName } from "../english/said-as";
 import { factsMadeWith } from "./life-news";
 import speechOutlines from "./data/speech-outlines.json" with { type: "json" };
 import type { EntityId } from "../core2/kernel/brands";
@@ -159,10 +160,7 @@ export function addressFacts(
     const vice = officialsIn(coreAPI(core), "US:vice-president")[P.zero];
     const vicePerson = vice ? core.people.get(vice.id) : undefined;
     if (vice && vicePerson)
-      facts["vice-president"] = fact(
-        [vicePerson.givenName, vicePerson.familyName].join(" "),
-        [vice.id],
-      );
+      facts["vice-president"] = fact(fullName(vicePerson), [vice.id]);
   }
   if (kind === "inaugural" && official) {
     facts["took-oath"] = fact("yes", [occasionId, official.id]);

@@ -899,12 +899,6 @@ function leave(
       ),
     ]),
   ].sort();
-  // A household that owned its home sells it as the last of its members go:
-  // the lender is paid off from the price, and the surplus leaves with them.
-  const sale = !staying.length
-    ? sellHome(api, person.householdId, "moves.departure")
-    : undefined;
-  if (sale) departure.homeSaleId = sale.id;
   // Their cash leaves the town's books the way a counted mover's does: to the
   // place's outside account, so the town's money isn't left holding it.
   // (The place's own outside market; a leaver living elsewhere uses the world's.)
@@ -914,6 +908,21 @@ function leave(
   const outside = (
     markets.find((row) => row.placeId === fromPlaceId) ?? markets[0]
   )?.id;
+  // A household that owned its home sells it as the last of its members go:
+  // the lender is paid off from the price, and the surplus leaves with them,
+  // to the same outside account their cash went to (the sale closes after
+  // they have gone, so it must not land on a mover the town no longer holds).
+  const sale = !staying.length
+    ? sellHome(
+        api,
+        person.householdId,
+        "moves.departure",
+        undefined,
+        undefined,
+        outside ? api.accounts().main(outside) : undefined,
+      )
+    : undefined;
+  if (sale) departure.homeSaleId = sale.id;
   if (outside) {
     const accounts = api.accounts();
     let left = 0;

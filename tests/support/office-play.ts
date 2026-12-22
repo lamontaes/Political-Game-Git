@@ -1,0 +1,149 @@
+/**
+ * Plays a month (or any stretch) as the holder of an office in a drawn place,
+ * the way the page does: the clock runs a day at a time, each stop is answered
+ * by the test, and each morning's calendar is kept. Shared by the checks of
+ * the officeholder's day.
+ */
+import { drawPlace } from "../../scripts/core2-year/place";
+import { calendarItems, type CalendarItem } from "../../src/bench/calendar";
+import {
+  floorDecide,
+  floorView,
+  leaveHoldsToCharacter,
+  nominationDecide,
+  nominationsView,
+  ordersDecide,
+  ordersView,
+} from "../../src/bench/office";
+import { BenchPlayer } from "../../src/bench/player";
+import { buildBenchWorld } from "../../src/bench/world";
+import { setBookkeeping } from "../../src/core2/bookkeeping";
+import { gameStartDate } from "../../src/core2/game-start";
+import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
+import {
+  isOutsideOffice,
+  officeById,
+  servingTerms,
+} from "../../src/core2/modules/offices";
+import { coreAPI } from "../../src/core2/state";
+import type { CoreState, PersonId } from "../../src/core2/types";
+
+export type OfficeRole =
+  | "mayor"
+  | "council"
+  | "county-board"
+  | "legislator"
+  | "governor"
+  | "president";
+
+const HOLDS: Readonly<Record<OfficeRole, (kind: string) => boolean>> = {
+  mayor: (kind) => kind === "mayor",
+  council: (kind) => kind === "council" || kind === "township-board",
+  "county-board": (kind) => kind === "county-board",
+  legislator: (kind) => kind.startsWith("legislature-"),
+  governor: (kind) => kind === "governor",
+  president: (kind) => kind === "president",
+};
+
+export interface OfficePlay {
+  readonly core: CoreState;
+  readonly personId: string;
+  readonly player: BenchPlayer;
+  readonly where: string;
+}
+
+/** The world of a drawn place played as the first person who holds the office; draws until a place has one, naming those passed over. */
+export function playAs(role: OfficeRole, seed: string): OfficePlay {
+  // As the shipped game runs: with read tracing on, a day can stop on a work
+  // choice whose reads changed after it was prepared (pool item
+  // bench-visits-break-pending-work-choice-under-read-tracing).
+  setBookkeeping(false);
+  const passed: string[] = [];
+  for (let draw = 0; draw < 8; draw += 1) {
+    const place = drawPlace(`${seed}:${draw}`, "office-play");
+    const world = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const core = world.core as CoreState;
+    const api = coreAPI(core);
+    const term = servingTerms(api).find((row) => {
+      const office = officeById(api, row.officeId);
+      return (
+        !!row.personId &&
+        !!office &&
+        HOLDS[role](office.kind) &&
+        !isOutsideOffice(api, office)
+      );
+    });
+    if (!term) {
+      passed.push(place.name);
+      continue;
+    }
+    const player = new BenchPlayer(core, world.director);
+    player.select(term.personId!);
+    return {
+      core,
+      personId: term.personId!,
+      player,
+      where: `${role} of ${place.name} (${place.key}), draw ${seed}, world seed ${place.seed}${passed.length ? `, passed over ${passed.join("; ")}` : ""}`,
+    };
+  }
+  throw new Error(`No ${role} in ${passed.join("; ")}`);
+}
+
+/** Everything holding the player's clock, left to the character. */
+export function leaveAll({ core, personId }: OfficePlay): void {
+  leaveHoldsToCharacter(core, personId);
+  for (const post of nominationsView(core))
+    nominationDecide(core, post.post, undefined, !post.candidates.length);
+  for (const item of ordersView(core))
+    ordersDecide(core, item.entryId, "decline");
+  for (const bill of floorView(core)) floorDecide(core, bill.billId, "own");
+}
+
+/** The office stops open now, by what they stopped for. */
+export const officeStopsOpen = (player: BenchPlayer): string[] =>
+  (
+    (player.packet as { stop?: { modules?: { reasonKey: string }[] } })?.stop
+      ?.modules ?? []
+  )
+    .map((row) => row.reasonKey)
+    .filter((key) => key.startsWith("office-day"));
+
+/** Plays `days` days; `onStop` answers each office stop (left to the character by default). Returns each morning's calendar. */
+export function playDays(
+  play: OfficePlay,
+  days: number,
+  onStop: (stops: readonly string[]) => void = () => leaveAll(play),
+): ReadonlyMap<string, readonly CalendarItem[]> {
+  const { core, player, personId } = play;
+  const end = addDays(makeIsoDate(core.date), days);
+  const mornings = new Map<string, readonly CalendarItem[]>();
+  const step = (): void => {
+    if (!mornings.has(core.date))
+      mornings.set(core.date, calendarItems(core, personId));
+    if (player.pollingPlace) player.leavePolls();
+    const packet = player.packet;
+    if (packet?.kind === "stop") {
+      const stops = officeStopsOpen(player);
+      if (stops.length) onStop(stops);
+      player.resume({ kind: "stop", pauseId: packet.pauseId });
+    } else if (packet?.kind === "choice")
+      player.resume({ kind: "own-choice", pauseId: packet.pauseId });
+    else player.advance("day");
+  };
+  // A failure in the played world names the place, seed and day it can be replayed from.
+  for (let steps = 0; core.date < end; steps += 1)
+    try {
+      if (steps > 5_000) throw new Error("The days did not pass");
+      step();
+    } catch (cause) {
+      // The holder died: their play is over (the game hands on to someone else).
+      if (!core.people.get(personId as PersonId)?.alive) break;
+      throw new Error(`${play.where}, on ${core.date}: ${String(cause)}`, {
+        cause,
+      });
+    }
+  return mornings;
+}

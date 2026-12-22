@@ -71,7 +71,7 @@ import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
 import { bustStrip } from "./ui/bust-strip.mjs";
-import { tvGlass, tvSet } from "./ui/tv-set.mjs";
+import { tvGlass } from "./ui/tv-set.mjs";
 import { calendarScreen } from "./ui/calendar.mjs";
 import {
   dateWords,
@@ -326,6 +326,9 @@ const screenContext = {
   get volunteerCount() {
     return volunteerCount;
   },
+  get endorsementCount() {
+    return endorsementCount;
+  },
   get voteWords() {
     return voteWords;
   },
@@ -506,18 +509,6 @@ function drawTalkStrip() {
   $("talk-strip").replaceChildren(node);
 }
 
-/**
- * A speech heard on television (the speech's own record says its station and
- * medium): the speaker's bust on a set over the room, with the station under
- * their name and Live over it. Anything else clears it.
- */
-/** The television set holds the corner's top right; the room's people stand just below it. */
-new ResizeObserver(() =>
-  $("game").style.setProperty(
-    "--tv-bottom",
-    `${Math.round($("tv").getBoundingClientRect().bottom)}px`,
-  ),
-).observe($("tv"));
 let tvRequest = 0;
 /** The glass of the television the shown picture paints, when it paints one. */
 let backdropScreen;
@@ -525,35 +516,25 @@ function setBackdrop(backdrop) {
   $("backdrop").src = backdrop.url;
   backdropScreen = backdrop.screen;
 }
+/**
+ * A speech heard on television, in a room that paints its own set: the speaker is on its glass,
+ * not a blank or static screen (C18, Nov 23), placed by the picture's own row. Anywhere else the
+ * speaker is on the talk box alone (owner, Nov 23). Anything else clears the glass.
+ */
 async function drawTv(speech, name, on) {
   const request = ++tvRequest;
-  const set = $("tv");
-  set.hidden = true;
-  set.replaceChildren();
   $("tv-screen")?.remove();
-  if (!on || on.medium !== "television") return;
+  if (on?.medium !== "television" || !backdropScreen) return;
   const c = await api(
     `/api/known?${new URLSearchParams({ id: me.id, other: speech.speakerId })}`,
   ).catch(() => undefined);
   if (!c?.face || request !== tvRequest) return;
-  set.replaceChildren(
-    ...tvSet({
-      live: controls.tv.live,
+  $("stage").append(
+    tvGlass({
+      rect: backdropScreen,
       speaker: { personId: speech.speakerId, name, face: c.face },
-      station: on.station,
-      onClick: (person) => showPerson({ personId: person.personId }),
     }),
   );
-  set.hidden = false;
-  // A room that paints its own set shows the broadcast on it, not a blank or
-  // static screen (C18, Nov 23): the glass is the picture's own row.
-  if (backdropScreen)
-    $("stage").append(
-      tvGlass({
-        rect: backdropScreen,
-        speaker: { personId: speech.speakerId, name, face: c.face },
-      }),
-    );
 }
 
 // Each Continue clears the set before the next part draws its own, so the
@@ -2211,6 +2192,12 @@ function stackRight(columns) {
 }
 
 /** The campaign record's count of volunteers, worded (one count for every line that shows it). */
+/** The campaign record's count of endorsements, worded (as the volunteers' is). */
+function endorsementCount(n) {
+  return n === 1
+    ? controls.campaignEndorsements.one
+    : controls.campaignEndorsements.other.replace("{n}", String(n));
+}
 function volunteerCount(n) {
   return n === 1
     ? controls.campaignVolunteers.one
@@ -2235,7 +2222,10 @@ let speechState = null;
  * the last the total in the narrator's voice. An evening of donor calls and a
  * volunteer shift are this.
  */
-function playAsks({ asked, summary, scene }) {
+function playAsks({ asked: answers, summary, scene, said = [] }) {
+  // Someone with nothing worded to say is not drawn as an empty speech; the count after them
+  // is the record's.
+  const asked = answers.filter((answer) => answer.line);
   closeSheet();
   renderTalk(undefined);
   if (scene) {
@@ -2257,8 +2247,11 @@ function playAsks({ asked, summary, scene }) {
       return;
     }
     setWho(null, null);
+    // Who said yes, then the campaign's count.
     fillTalk({
-      lines: [talkLine({ kind: "speech narration", text: summary })],
+      lines: [...said, summary].map((text) =>
+        talkLine({ kind: "speech narration", text }),
+      ),
       replies: [],
     });
   };
@@ -2460,7 +2453,7 @@ async function showStory(momentId) {
       // tiny radio/TV icon, the station, and the line").
       const on = story.speech.heardOn;
       // The address cuts away from the chamber to the country and to homes:
-      // there it is heard on a set, the speaker on it with Live over them.
+      // a room that paints a set shows the speaker on it.
       drawTv(
         story.speech,
         story.names[story.speech.speakerId],
@@ -2664,7 +2657,32 @@ function fitLifeStory(facts) {
  */
 function endStoryOnWholeLine(facts) {
   const body = facts.querySelector('[data-life="1"] .secbody');
-  if (!body) return;
+  if (body) endOnWholeLine(body);
+}
+/**
+ * A page of running text that scrolls in its own box (a journal chapter, the patch notes) ends on its
+ * last whole line too, measured as the story's is; the box is measured again when the page changes
+ * and once its faces and pictures are in.
+ */
+function endPagesOnWholeLine(root) {
+  const pages = () =>
+    root.querySelectorAll(
+      ".roster-screen:is(.journal, .patch-notes) > .roster-page",
+    );
+  const fit = () => {
+    for (const page of pages()) endOnWholeLine(page);
+  };
+  document.fonts?.ready.then(() => requestAnimationFrame(fit));
+  for (const page of pages())
+    for (const image of page.querySelectorAll("img"))
+      if (!image.complete)
+        image.addEventListener("load", () => requestAnimationFrame(fit), {
+          once: true,
+        });
+  requestAnimationFrame(fit);
+}
+/** A box that scrolls is cut back to the foot of the last line it shows whole. */
+function endOnWholeLine(body) {
   body.style.maxHeight = "";
   body.scrollTop = 0;
   const layoutRoom = body.clientHeight;
@@ -3591,6 +3609,8 @@ const sheets = {
                 columns: 1,
                 rowHeight: 52,
                 gap: 2,
+                growRows: true,
+                wholeRows: true,
                 className: "bsdepts",
               }),
             ),
@@ -3631,19 +3651,7 @@ const sheets = {
               ),
               ...sinceLast(latest.totals?.balance, { short: true }),
               ...(books
-                ? [
-                    typedRow(
-                      words.savings,
-                      // The opening's estimate until play has replaced it, said
-                      // on the row itself (no note under a figure).
-                      gov.savingsEstimated
-                        ? words.savingsEstimated.replace(
-                            "{amount}",
-                            roundedMoney(books.cashMinor),
-                          )
-                        : roundedMoney(books.cashMinor),
-                    ),
-                  ]
+                ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
                 : []),
             ),
             ...(gov.executive?.title
@@ -5942,6 +5950,7 @@ async function openSheet(tab) {
   show("sheet", true);
   $("game").classList.add("sheet-open");
   fitPagers($("sheet-body"));
+  endPagesOnWholeLine($("sheet-body"));
 }
 /**
  * No menu scrolls (owner, Oct 29; Lane 4, path 11): once a sheet is on
@@ -6110,9 +6119,10 @@ function closeSheet() {
 }
 $("sheet-close").addEventListener("click", closeSheet);
 // A roster screen's next page is fitted like a sheet just opened (its lists, the panel's height).
-$("sheet-body").addEventListener("roster-page", (event) =>
-  fitPagers(event.target),
-);
+$("sheet-body").addEventListener("roster-page", (event) => {
+  fitPagers(event.target);
+  endPagesOnWholeLine($("sheet-body"));
+});
 document.addEventListener("fullscreenchange", () => {
   const checkbox = document.querySelector('[data-testid="options-fullscreen"]');
   if (checkbox) checkbox.checked = Boolean(document.fullscreenElement);
@@ -6122,6 +6132,7 @@ fitUiScale();
 window.addEventListener("resize", fitUiScale);
 window.addEventListener("resize", () => {
   if (!$("person").hidden) endStoryOnWholeLine($("person-facts"));
+  if (!$("sheet").hidden) endPagesOnWholeLine($("sheet-body"));
 });
 
 // A dock that comes into view under a resting pointer (the click that began the
@@ -7174,14 +7185,11 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
       date: life.date,
       names: life.names,
     };
-    show("front", false);
     if (opening?.home) me.minuteOfDay = opening.home.minuteOfDay;
-    // Home that evening (the server's rule for the opening day), with the
-    // night's news to pick up, then the first choices pointed out.
-    for (const id of ["rings", "card"]) show(id, true);
-    $("game").classList.add("in-play");
+    // Home that evening (the server's rule for the opening day), made ready behind
+    // the loading card.
     renderPacket(life.packet);
-    await refresh({ keepBackdrop: Boolean(life.sceneMomentId) });
+    await refresh({ keepBackdrop: true });
     const news = await nightsNews(life.personId);
     // The scene the director staged for the evening (the address) plays first
     // and sets the one backdrop the opening loads. The night's news pops up
@@ -7189,7 +7197,11 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     // "News pop-ups wait until the scene ends").
     // The address scene says its own arrival; nothing lands the player twice
     // (owner, Nov 23, P7 and P19: "I thought I was sitting at the kitchen table").
-    if (life.sceneMomentId) await showStory(life.sceneMomentId);
+    await showStory(life.sceneMomentId);
+    // The first box is drawn: the loading card goes, and the game is on screen with it.
+    show("front", false);
+    for (const id of ["rings", "card"]) show(id, true);
+    $("game").classList.add("in-play");
     showNewsSurface(news);
   } catch (error) {
     bar.hidden = true;

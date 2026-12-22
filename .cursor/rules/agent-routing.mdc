@@ -5,12 +5,12 @@ alwaysApply: true
 
 # Agent routing (Cursor)
 
-`AGENTS.md` is the router; `CLAUDE.md` is the Claude bridge only. Read `.agents/rules/repository-reference.md` only when the task needs commands, art constraints or a preserved technical rule.
+`AGENTS.md` is the router; `CLAUDE.md` is the Claude bridge only. Open a skill only when the task fits its description.
 
 ## Session start
 
 1. `npm run agent:preflight`: record workspace, branch, local and upstream SHA.
-2. Take work from the pool like any agent: read `docs/pool/README.md`, claim the top of Next up with `npm run pool -- claim <id> --branch <branch>`, and follow `.agents/skills/session-start/SKILL.md`.
+2. Take your work as `AGENTS.md` says: the CTO's brief, or with no brief the next pool item (`docs/pool/START-A-BUILDER.md`).
 
 ## During edits
 

@@ -208,9 +208,14 @@ it("keeps a past change's weight when its counted worker is filled in as a full 
       personId: string;
       heads?: number;
     }[];
-    // A change made for a counted worker who stood for several people.
+    // A change made for a counted worker who stood for several people, on a
+    // job that stood for several heads (a job kept for a filled-in record
+    // stands for one head, whatever its holder's household weighs).
     const row = rows.find(
-      (r) => !core.jobs.has(r.jobId) && countedHeadsOf(core, r.personId) > 1,
+      (r) =>
+        !core.jobs.has(r.jobId) &&
+        (r.heads ?? 1) > 1 &&
+        countedHeadsOf(core, r.personId) > 1,
     );
     if (!row) {
       tried.push(`${where}: no weighted change in 60 days`);

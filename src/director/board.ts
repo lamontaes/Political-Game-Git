@@ -187,6 +187,12 @@ export function scheduleMoment(
      * kind), set by dev mode's force-scene; the type's own order follows.
      */
     preferredSettings?: ReadonlyMap<string, string>;
+    /**
+     * The game starts with this moment's scene (the President's address): it
+     * is no pick of the day. It never waits on the board or spends the
+     * life's room, and it owes the clock no stop.
+     */
+    opensTheGame?: boolean;
   },
   library: SituationLibrary = SITUATION_LIBRARY,
 ): ScheduleEntry {
@@ -511,6 +517,7 @@ export function scheduleMoment(
     );
   const stops =
     bindings.length > zero &&
+    !options.opensTheGame &&
     !away &&
     (moment.impact >= options.interruptImpact ||
       familyNews ||
@@ -555,14 +562,17 @@ export function scheduleMoment(
         : { factor: one, reads: {}, recordIds: [] as string[] },
     );
   // Bound and not stopped by a rule: the moment waits on the day's board.
-  const pending = bindings.length > zero && !away && !stops;
+  // The scene the game starts with is staged as it is weighed.
+  const opens = bindings.length > zero && !!options.opensTheGame;
+  const pending = bindings.length > zero && !away && !stops && !opens;
   return {
     momentId: moment.id,
     date: moment.date,
-    outcome: stops ? "scene-now" : "journal-line",
+    outcome: stops || opens ? "scene-now" : "journal-line",
     mode: options.mode,
     interrupt: stops,
     ...(stopsBecause.length ? { stopsBecause } : {}),
+    ...(opens ? { opensTheGame: true as const } : {}),
     stopsSkip: !live && stops,
     rank,
     pace,

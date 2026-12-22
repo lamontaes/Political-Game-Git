@@ -1,6 +1,6 @@
 {
   "name": "political-life-rpg",
-  "version": "0.115.2",
+  "version": "0.116.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -24,7 +24,7 @@
     "test:maps": "vitest run src/maps",
     "export:college-kinds": "node --import tsx scripts/source/export-college-kinds.ts",
     "test": "vitest run",
-    "test:skill-ops": "vitest run scripts/skill-ops/skill-ops.test.ts scripts/prose-eval/grounding.test.ts scripts/prose-eval/portability.test.ts scripts/prose-eval/american-english.test.ts scripts/report-check/report-check.test.ts scripts/agent-run-receipt.test.ts scripts/agent-test-cadence.test.ts",
+    "test:skill-ops": "vitest run scripts/skill-ops/skill-ops.test.ts scripts/prose-eval/american-english.test.ts scripts/report-check/report-check.test.ts scripts/agent-run-receipt.test.ts scripts/agent-test-cadence.test.ts",
     "test:calibration": "OCD_CALIBRATION=1 vitest run tests/src/core2/campaign-platform-played.test.ts tests/src/core2/record-rival-turn.test.ts tests/src/core2/counted-moves-balance-dc.test.ts --testTimeout=1800000",
     "test:watch": "vitest",
     "lint": "eslint .",
@@ -59,7 +59,6 @@
     "storage": "node scripts/storage/cli.mjs",
     "agent:test-cadence": "node scripts/agent-test-cadence.mjs",
     "dev:identified": "node scripts/dev-identified.mjs",
-    "prose:eval": "node --import tsx scripts/prose-eval/cli.ts",
     "spelling": "node --import tsx scripts/prose-eval/spelling.ts",
     "dialogue:report": "node --max-old-space-size=8192 --expose-gc --import tsx scripts/dialogue-report/report.ts",
     "scene-pictures": "node --import tsx scripts/scene-pictures/build.ts",

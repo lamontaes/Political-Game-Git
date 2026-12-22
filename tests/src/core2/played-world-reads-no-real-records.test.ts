@@ -31,6 +31,9 @@ const seed = process.env.CENTURY_READS_SEED ?? randomBytes(8).toString("hex");
 /** Labels a reader would write if it read a real 2024 or 2026 table. */
 const TODAY_LABELS = [
   "unrecorded-holder-parties-2026",
+  "legislature-party-counts-2026",
+  "statewide-executive-parties-2026",
+  "federal-executive-2026",
   "the party that carried the state in 2024",
   "2024 House vote (Clerk)",
   "2024 state legislative vote in the district",

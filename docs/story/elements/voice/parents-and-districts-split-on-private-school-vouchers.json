@@ -1,0 +1,35 @@
+{
+  "id": "parents-and-districts-split-on-private-school-vouchers",
+  "kind": "voice",
+  "summary": "Supporters frame public money for private schools as a lifeline for parents whose kids struggle in their assigned school; opponents warn private schools can turn students away while draining public budgets.",
+  "realLife": "During Texas legislative hearings and House floor debate on school vouchers (Jan.–Apr. 2025), supporters argued that working parents whose children face bullying or falling grades deserve the same choice wealthier families already have. Opponents—including rural lawmakers and retired teachers—countered that private schools are not required to admit students with disabilities, that a voucher still leaves families short of full tuition, and that the program creates an open-ended bill for taxpayers.",
+  "sources": [
+    "Houston Landing, 'In historic first, Texas House approves private school voucher program', Apr. 17, 2025: https://www.houstonlanding.org/in-historic-first-texas-house-approves-private-school-voucher-program/",
+    "The Texas Observer, 'Marathon Hearing on School Vouchers Features Intense Bipartisan Opposition', Mar. 12, 2025: https://www.texasobserver.org/house-hearing-2025-school-vouchers/",
+    "The Texas Tribune, 'Texas senators fast-track school voucher bill for full vote', Jan. 28, 2025: https://www.texastribune.org/2025/01/28/texas-senate-education-hearing-school-vouchers/"
+  ],
+  "fits": ["speeches", "campaign", "office", "news"],
+  "slots": ["realm-name"],
+  "gates": ["stance-for", "stance-against"],
+  "weights": {
+    "state-of-the-state": 0.6,
+    "campaign-speech": 0.6
+  },
+  "usedBy": [],
+  "inGame": "policy:question:us-policy-positions:education.public-funds-for-private-schooling in state and campaign speeches",
+  "turns": [
+    {
+      "way": "The speaker backs public money for private schooling so a child's future is not locked to a zip code.",
+      "pulledBy": "stance-for",
+      "writes": "parental choice and letting families leave a struggling school"
+    },
+    {
+      "way": "The speaker opposes vouchers, arguing public tax dollars belong in neighborhood schools that take every child.",
+      "pulledBy": "stance-against",
+      "writes": "protecting neighborhood public schools and taxpayer accountability"
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:education.public-funds-for-private-schooling"
+  ]
+}

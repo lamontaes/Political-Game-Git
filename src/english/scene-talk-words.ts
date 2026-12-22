@@ -103,8 +103,7 @@ export interface BankPart {
   bearing?: string;
   uses: PartUse[];
   /**
-   * A piece of a sentence the engine joins (the `words-engine` skill, "How a
-   * joined piece says so"): `of` names the sentence, `part` which part of it
+   * A piece of a sentence the engine joins: `of` names the sentence, `part` which part of it
    * this is, and `required` whether every such sentence has that part.
    */
   piece?: { of: string; part: LinePart; required?: boolean };
@@ -187,6 +186,8 @@ export interface SceneWordingOptions {
   strict?: boolean;
   /** Pieces seen on earlier pages, preferred unseen. */
   shown?: ReadonlySet<string>;
+  /** Pieces the player read on earlier days, with the last day: an unread one is said first, then the one read longest ago. */
+  lastRead?: ReadonlyMap<string, string>;
   /** Seen pieces are never said (a review page shows only new wording). */
   freshOnly?: boolean;
   /**
@@ -610,6 +611,7 @@ export function wordSceneMove(input: {
   const unseen = parts.filter((part) => !options.shown?.has(part.key));
   if (unseen.length || options.freshOnly) parts = unseen;
   if (!parts.length) return null;
+  parts = longestUnread(parts, options.lastRead);
   if (
     options.usage &&
     !strictSetup &&
@@ -660,6 +662,17 @@ export function wordSceneMove(input: {
   };
 }
 
+/** Of the pieces that fit, the ones not read on an earlier day, or the ones read longest ago when all have been. */
+function longestUnread(
+  parts: BankPart[],
+  lastRead: ReadonlyMap<string, string> | undefined,
+): BankPart[] {
+  if (!lastRead?.size) return parts;
+  const on = (part: BankPart) => lastRead.get(part.key) ?? "";
+  const first = parts.map(on).reduce((a, b) => (a < b ? a : b));
+  return parts.filter((part) => on(part) === first);
+}
+
 /**
  * A joined sentence as it may be said on this branch: within each part, the
  * pieces not already said while another remains, not naming the other person
@@ -690,7 +703,7 @@ function unsaidSentence(
       if (row.required.has(name)) return [];
       continue;
     }
-    parts[name] = pieces;
+    parts[name] = longestUnread(pieces, options.lastRead);
   }
   return [{ ...row, parts }];
 }

@@ -5,7 +5,7 @@ area: world
 kind: bug
 priority: 1
 size: S
-status: open
+status: done
 standard: 2
 claimed-by: claude-places-and-names
 blocked-on:
@@ -34,3 +34,5 @@ source: Owner, Nov 16, 2026 playtest ("Grano, North Dakota retirement-income pay
 **Files.** src/bench/places.ts, tests/src/bench/travel-biggest-workplaces.test.ts
 
 **Notes.** The owner's example is one payer record; the rule covers every payer record the funding data names.
+
+Dec 11 (Backlog, main at d97b8f43af): Already fixed on main: src/bench/places.ts line 196 skips payer records by `PAYER_RECORD_CLASSIFICATIONS` (line 30).

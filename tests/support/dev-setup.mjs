@@ -1,4 +1,4 @@
-/* global document, URL */
+/* global document, fetch, URL */
 // Browser-check helpers that set a campaign up through dev mode's controls on the game's own screens
 // (Options, then the Calendar): a seat the player may file for, money in a campaign, volunteers who
 // say yes. Each click drives the game's own code (the world's days, the campaign day's raise-money
@@ -62,9 +62,11 @@ export async function devDonorsGive(page) {
 export async function devEveryoneSaysYes(page) {
   await calendar(page);
   await page.locator('[data-testid="dev-volunteer-yes"]').waitFor();
-  const people = await page.evaluate(() =>
-    [...document.querySelectorAll(".dev-campaign select")[1].options].map(
-      (o) => o.value,
+  // The panel's person pick is the game's choice menu, which shows only part of a long list:
+  // the people are the panel's own source, the first campaign's (the one the panel opens on).
+  const people = await page.evaluate(async () =>
+    (await (await fetch("/api/dev/campaign-setup")).json())[0].people.map(
+      (p) => p.personId,
     ),
   );
   for (const person of people) {
@@ -72,7 +74,7 @@ export async function devEveryoneSaysYes(page) {
     const panel = await page.locator(".dev-campaign").elementHandle();
     const done = page.waitForResponse(route("volunteer-cast"));
     await page.evaluate((id) => {
-      const pick = document.querySelectorAll(".dev-campaign select")[1];
+      const pick = document.querySelectorAll(".dev-campaign .choice-menu")[1];
       pick.value = id;
       document.querySelector('[data-testid="dev-volunteer-yes"]').click();
     }, person);

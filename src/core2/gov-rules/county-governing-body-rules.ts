@@ -2,10 +2,11 @@
  * Ported from the old engine's `nationwide-world/county-governing-body-rules.ts`.
  */
 import readings from "../../../data/research/local-government/county-governing-bodies.json" with { type: "json" };
-import acsPlaces from "../../../data/research/money/place-population-acs-2024.json" with { type: "json" };
 import budgetBases from "../../../data/research/money/public-budget-bases.json" with { type: "json" };
 import type { GovernmentUnitIdentity } from "../reference/government-units";
 import { municipioUnit } from "../reference/government-units";
+import { placeCountyGeoids } from "../place-map";
+import { countyCentury } from "../town-century";
 
 export { municipioUnit } from "../reference/government-units";
 
@@ -171,24 +172,19 @@ const MUNICIPAL_CODES = readings.municipalCodes as Readonly<
   Record<string, MunicipalCode>
 >;
 
-/** Each place's residents by county area, largest first: ACS 2020-2024. */
-const PLACE_COUNTIES = acsPlaces.placeCounties as unknown as Readonly<
-  Record<string, readonly (readonly [string, number])[]>
->;
-
-/** Puerto Rico's municipios by GEOID: ACS 2020-2024 residents. */
-// stopgapId: SG-PEOPLE-municipio-population-real
-const MUNICIPIO_POPULATION = acsPlaces.puertoRicoMunicipios as Readonly<
-  Record<string, number>
->;
-
-/** The body that governs one county, at the size its law sets. */
+/**
+ * The body that governs one county, at the size its law sets. A law that
+ * sizes the body by its people reads them from the world's own century
+ * (`seed`); a caller with no world asks only whether and how the county is
+ * governed, and a municipio's seats are then its code's smallest.
+ */
 export function countyGoverningBodyRules(
   unit: GovernmentUnitIdentity,
+  seed?: string,
 ): CountyGoverningBodyRules | null {
   if (unit.unitType !== "county" || !unit.functionalActive) return null;
   const code = MUNICIPAL_CODES[unit.stateUsps];
-  if (code) return municipioRules(code, unit.countyGeoid);
+  if (code) return municipioRules(code, unit.countyGeoid, seed);
   const state = STATES[unit.stateUsps];
   const read = state ? stateSeats(state, unit.countyGeoid) : null;
   const reading = read === null ? AVERAGE : state!;
@@ -256,22 +252,26 @@ function countyExecutive(
 }
 
 /**
- * A municipio's legislature by Article 1.020 of the Municipal Code. The
- * article counts residents at the last decennial census; the game holds the
- * ACS 2020-2024 count, so a municipio within a few hundred residents of
- * 20,000 or 40,000 may sit in the neighboring band (a known gap).
+ * A municipio's legislature by Article 1.020 of the Municipal Code, by the
+ * municipio's people in this world's century (its towns summed).
  */
 function municipioRules(
   code: MunicipalCode,
   countyGeoid: string | null,
+  seed: string | undefined,
 ): CountyGoverningBodyRules | null {
   if (!countyGeoid) return null;
-  const population = MUNICIPIO_POPULATION[countyGeoid];
+  const population =
+    seed === undefined ? undefined : countyCentury(countyGeoid, seed);
+  const smallest = code.bands.reduce((low, band) =>
+    band.atLeast < low.atLeast ? band : low,
+  );
   const seats =
     code.exceptions[countyGeoid]?.seats ??
     (population === undefined
-      ? null
-      : (code.bands.find((band) => population >= band.atLeast)?.seats ?? null));
+      ? smallest.seats
+      : (code.bands.find((band) => population >= band.atLeast)?.seats ??
+        smallest.seats));
   if (seats === null) return null;
   return {
     seats,
@@ -294,15 +294,14 @@ function municipioRules(
 }
 
 /**
- * The municipios a place lies in, the one holding most of its residents
- * first (ACS 2020-2024; the 2020 place-within-county files hold no Puerto
- * Rico place). Empty outside a place governed by municipios.
+ * The municipio a place lies in: its county on the map. Empty outside a
+ * place governed by municipios.
  */
 export function municipiosForPlace(
   placeGeoid: string,
 ): readonly GovernmentUnitIdentity[] {
-  return (PLACE_COUNTIES[placeGeoid] ?? []).flatMap(
-    ([countyGeoid]) => municipioUnit(countyGeoid) ?? [],
+  return placeCountyGeoids(placeGeoid).flatMap(
+    (countyGeoid) => municipioUnit(countyGeoid) ?? [],
   );
 }
 

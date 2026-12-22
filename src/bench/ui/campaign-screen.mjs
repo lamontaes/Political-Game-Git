@@ -156,22 +156,18 @@ export async function campaignParts(ctx, keep = null) {
         typeof result.line === "string" && result.setAsideMinor !== undefined
           ? result.line
           : result.volunteers !== undefined
-            ? ctx.controls.campaignVolunteers.asked
-                .replace("{asked}", String(result.answers.length))
-                .replace(
-                  "{yes}",
-                  String(result.answers.filter((a) => a.yes).length),
-                )
-                .replace("{volunteers}", ctx.volunteerCount(result.volunteers))
-            : result.contacted !== undefined
-              ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
-                  result.answers,
-                )
-                  .map(([k, n]) => `${ctx.plain(k) ?? ""} ${n}`)
-                  .join(" · ")}`
-              : result.reached !== undefined
-                ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.reached} · +${result.warmer} · −${result.cooler}`
-                : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
+            ? ctx.volunteerCount(result.volunteers)
+            : result.endorsements !== undefined
+              ? ctx.endorsementCount(result.endorsements)
+              : result.contacted !== undefined
+                ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.contacted} · ${Object.entries(
+                    result.answers,
+                  )
+                    .map(([k, n]) => `${ctx.plain(k) ?? ""} ${n}`)
+                    .join(" · ")}`
+                : result.reached !== undefined
+                  ? `${ctx.controls.campaignActs[kind] ?? ""}: ${result.reached} · +${result.warmer} · −${result.cooler}`
+                  : `${ctx.controls.campaignActs[kind] ?? ""}: ${result.answers.filter((a) => a.yes || a.givenMinor > 0).length} / ${result.answers.length}${result.answers.some((a) => a.givenMinor) ? ` · ${moneyWords(result.answers.reduce((t, a) => t + (a.givenMinor ?? 0), 0))}` : ""}`;
       // A volunteer shift is a scene: each person asked is the next Continue.
       if (kind === "ad" && result.scene) {
         ctx.playAsks({ asked: [], summary: result.line, scene: result.scene });
@@ -185,6 +181,7 @@ export async function campaignParts(ctx, keep = null) {
           asked: result.answers,
           summary: ctx.campaignResult,
           scene: result.scene,
+          said: result.answers.map((a) => a.said).filter(Boolean),
         });
         return;
       }

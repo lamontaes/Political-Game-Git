@@ -164,6 +164,9 @@ const ORDERABLE: Readonly<Record<string, string>> = {
     "us-policy-positions:labor-workforce.public-sector-collective-bargaining",
 };
 
+/** Every order a governor can issue, by its key. */
+export const GOVERNOR_ORDERS: readonly string[] = Object.keys(ORDERABLE);
+
 /** The policy question an executive order answers, by the order's key (for a screen to name it). */
 export const orderQuestionOf = (order: string): string | undefined =>
   ORDERABLE[order];
@@ -697,11 +700,15 @@ function townPostInput(
   const pool = shown.length ? shown : adults;
   // The whole town can supply a head: three residents of the wider population drawn for the post
   // (as for a cabinet), scored by the one rule; only the one named is admitted and filled in.
+  // Drawn for this vacancy: a post opened again the same day by a new head's going draws others,
+  // never the people already in the town's counts from the first search.
+  const left = appointmentsIn(api, town).find((a) => a.post === spec.key);
+  const vacancy = left ? `${date}:${left.holderId}` : date;
   const residents = drawn
     ? [0, 1, 2].flatMap((n) => {
         const record = drawnAdult(
           api,
-          `town:${town}:${spec.key}:${date}:${n}`,
+          `town:${town}:${spec.key}:${vacancy}:${n}`,
           CABINET_AGE,
           town,
         );
@@ -767,6 +774,16 @@ export function headCandidates(
   }).reasons;
 }
 
+/** The first five reasons, and the nominee's own when it ranked below them. */
+function keptReasons(
+  reasons: readonly NominationReasons[],
+  nomineeId: string,
+): NominationReasons[] {
+  const kept = reasons.slice(0, 5);
+  const nominee = reasons.find((r) => r.candidateId === nomineeId);
+  return nominee && !kept.includes(nominee) ? [...kept, nominee] : kept;
+}
+
 /**
  * Fill one town post: the appointer's choice among the town's adults (or the
  * player's own choice, when the player is the appointer), confirmed by the
@@ -809,7 +826,10 @@ function fillTownPost(
     identity: null,
     appointedBy: appointer ? memberKey(appointer) : spec.appointedBy,
     confirmation: appointment.confirmation,
-    reasons: appointment.reasons.slice(0, 5),
+    // The first five the appointer weighed, and the one who holds the post
+    // where the council turned down the five before them: the record always
+    // says why its holder was chosen.
+    reasons: keptReasons(appointment.reasons, appointment.nomineeId),
     since: date,
   };
   table(api, "appointments").put(row as unknown as ModuleRow);

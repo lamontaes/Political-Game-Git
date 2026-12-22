@@ -7,7 +7,7 @@
  */
 import { advanceToFilingOpen } from "../../support/gov-test-clock";
 import { createHash } from "node:crypto";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
@@ -30,6 +30,7 @@ import {
   CAMPAIGN_MONEY_KINDS,
   campaignFor,
   openCampaigns,
+  townShareOfRace,
   unitPrice,
   type CauseRow,
 } from "../../../src/core2/modules/campaigns";
@@ -42,6 +43,7 @@ import {
 } from "../../../src/bench/campaign";
 import {
   FOLDED_AT_POST,
+  ID_PARTS_ENGINE,
   findRecord,
   traceNode,
 } from "../../../src/bench/dev-trace";
@@ -53,6 +55,15 @@ const START = "2026-01-05";
 const runSeed =
   process.env.GOLDEN_PATH_SEED ??
   createHash("sha256").update(`campaign-mail:${Date.now()}`).digest("hex");
+
+/**
+ * Each test's own limit. Alone on a four-core machine the file's two tests take
+ * 16 to 22 s together (Thomasville, Georgia; Satsop, Washington;
+ * Bellair-Meadowbrook Terrace, Florida). With four files sharing GitHub's
+ * machine the first took 34.7 s, past the default 30 s. Twice that leaves room
+ * for a bigger town.
+ */
+vi.setConfig({ testTimeout: 70_000 });
 
 interface CampaignPayment {
   readonly kind: string;
@@ -79,6 +90,9 @@ function campaignPayments<T>(act: () => T): [T, CampaignPayment[]] {
 
 function world() {
   const place = drawPlace(runSeed, "campaign-mail");
+  const where = `${place.name}, ${place.state} (${place.key}), run seed ${runSeed}, place seed ${place.seed}`;
+  // Said before the town is built, so a run cut off by its limit names it.
+  process.stdout.write(`campaign mail: ${where}\n`);
   const core = createLifeCore(
     buildPopulation({
       seed: place.seed,
@@ -104,7 +118,6 @@ function world() {
       .table("town")
       .get("town") as unknown as { townPlaceId: string }
   ).townPlaceId;
-  const where = `${place.name}, ${place.state} (${place.key}), run seed ${runSeed}, place seed ${place.seed}`;
   // A resident old enough to file, with the most cash: they can fund mail.
   const residents = townResidentsByCash(core, coreAPI(core)).filter(
     (p) =>
@@ -117,9 +130,11 @@ function world() {
     core.playerId = candidate.id;
     // A local seat, or what a place with none (a territory's towns) has.
     const open = openContests(api);
-    const local = open.filter(
-      (c) => c.level !== "federal" && c.level !== "state",
-    );
+    // The race most of whose voters live here first: a district's mail
+    // reaches the town only by its share of the voters.
+    const local = open
+      .filter((c) => c.level !== "federal" && c.level !== "state")
+      .sort((a, b) => townShareOfRace(api, b.id) - townShareOfRace(api, a.id));
     for (const contest of local.length ? local : open) {
       const filed = fileCandidacy(api, {
         personId: candidate.id,
@@ -156,8 +171,9 @@ it("mail spends what the player set on mailers and reaches the households it buy
   expect(empty.reached, where).toBe(0);
 
   // The player puts in their own money, then sends mail with part of it.
+  const share = townShareOfRace(api, filing!.contestId);
   const put = Math.min(
-    100 * perPiece,
+    Math.ceil((100 * perPiece) / share),
     Math.floor((core.people.get(personId)?.liquidMinor ?? 0) / 2),
   );
   const [, gifts] = campaignPayments(() =>
@@ -178,7 +194,8 @@ it("mail spends what the player set on mailers and reaches the households it buy
     (r) => r.sourceRef.id === gifts[0]!.id,
   );
   expect(receipt, `the player's receipt is kept: ${where}`).toBeDefined();
-  expect(findRecord(core, gifts[0]!.id), where).toBeUndefined();
+  // No store keeps the gift: its id is known only by the ids it is made of.
+  expect(findRecord(core, gifts[0]!.id)?.engine, where).toBe(ID_PARTS_ENGINE);
   const folded = traceNode(core, undefined, receipt!.id).children.find(
     (c) => c.id === gifts[0]!.id,
   );
@@ -189,7 +206,10 @@ it("mail spends what the player set on mailers and reaches the households it buy
   expect(held, `the candidate's own money is in: ${where}`).toBeGreaterThan(
     perPiece,
   );
-  const amount = Math.min(held, 20 * perPiece + perPiece - 1);
+  const amount = Math.min(
+    held,
+    Math.ceil((20 * perPiece) / share) + perPiece - 1,
+  );
   const before = campaignFor(api, id);
   const [sent, payments] = campaignPayments(
     () =>
@@ -200,11 +220,11 @@ it("mail spends what the player set on mailers and reaches the households it buy
       }) as { reached: number; spentMinor: number; causes: CauseRow[] },
   );
   const after = campaignFor(api, id);
-  // Whole mailers, as many as the amount buys: never more than it.
+  // Whole mailers, as many as the town's share of the amount buys: never more.
   expect(sent.spentMinor, where).toBeGreaterThan(0);
   expect(sent.spentMinor % perPiece, where).toBe(0);
-  expect(sent.spentMinor, where).toBeLessThanOrEqual(amount);
-  expect(amount - sent.spentMinor, where).toBeLessThan(perPiece);
+  expect(sent.spentMinor, where).toBeLessThanOrEqual(amount * share);
+  expect(amount * share - sent.spentMinor, where).toBeLessThan(perPiece);
   expect(after.spentMinor - before.spentMinor, where).toBe(sent.spentMinor);
   expect(
     (after.spentByKind?.mail ?? 0) - (before.spentByKind?.mail ?? 0),

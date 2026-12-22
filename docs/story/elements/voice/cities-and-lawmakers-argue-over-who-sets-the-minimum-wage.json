@@ -1,0 +1,41 @@
+{
+  "id": "cities-and-lawmakers-argue-over-who-sets-the-minimum-wage",
+  "kind": "voice",
+  "summary": "Supporters of letting cities set a higher minimum wage say living costs differ from place to place, that a state shouldn't overrule its own cities any more than Washington should overrule the state, and that low pay shifts the cost to taxpayers; opponents say one statewide wage is simpler, that shops at a city line lose workers and customers to the next town, and that a patchwork hits the smallest employers hardest.",
+  "realLife": "A Minnesota bill to bar local labor rules (MPR News, Feb 3, 2017) heard a bar owner say city wage laws pick winners and losers and that businesses at a city line lose out, and a retail worker call it an attack on local democracy. An Iowa hearing (Radio Iowa, Mar 6, 2017) heard a restaurant manager call county-by-county rates the wild west, and a student ask how taking power from towns is small government. Missouri House debate (St. Louis Public Radio, Mar 9, 2017) set pay as a matter between a boss and a worker against lawmakers who resent Washington overruling the state doing the same to cities. Birmingham fast-food workers (NPR, Feb 23, 2016) said low pay leaves taxpayers to cover the gap. A New Mexico panel (NM Political Report, Feb 9, 2016) heard owners say a patchwork inside one state is hard to follow.",
+  "sources": [
+    "MPR News, \"Bill to quash local labor regulations advances at Capitol\" (Feb 3, 2017)",
+    "Radio Iowa, \"Pre-empting local minimum wage ordinances gets public hearing\" (Mar 6, 2017)",
+    "St. Louis Public Radio, \"Missouri House approves bill to quash ability of St. Louis, other cities to raise minimum wage\" (Mar 9, 2017)",
+    "NPR, \"Alabama Fast-Food Workers Rally To Defend City's Wage Hike\" (Feb 23, 2016)",
+    "NM Political Report, \"Bill to preempt local government on labor decisions advances\" (Feb 9, 2016)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against letting local governments set a higher minimum wage, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says one minimum wage across the state keeps the rule simple for workers and owners.",
+      "pulledBy": "stance-against on local-minimum-wage-authority",
+      "writesBack": "Voters weigh local choice against one rule for the whole state."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that living costs differ, so one number doesn't fit every place.",
+      "pulledBy": "stance-for on local-minimum-wage-authority",
+      "writesBack": "Voters weigh whether their own place costs more to live in."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:labor-workforce.local-minimum-wage-authority"
+  ]
+}

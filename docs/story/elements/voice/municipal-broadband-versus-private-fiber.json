@@ -1,0 +1,34 @@
+{
+  "id": "municipal-broadband-versus-private-fiber",
+  "kind": "voice",
+  "summary": "Officials and residents weigh whether a city or state should build its own public fiber network or step back when private internet providers enter the market.",
+  "realLife": "At a municipal technology committee and city council session in Quincy, Massachusetts (Oct. 2026), officials paused a seven-year municipal broadband plan after spending roughly half a million dollars on feasibility and design studies, noting that private fiber and fixed wireless competitors were now building out. Earlier in Novi, Michigan (Mar. 2021), council members formed a broadband task force over lack of competition and high monthly bills for families and local shops.",
+  "sources": [
+    "Quincy City Council and Municipal Technology Committee summary, Oct. 19, 2026: https://opentowns.org/towns/quincy-ma/98fb2e78-ce7e-4fc9-876b-e44150c4ca0a/summary/",
+    "City of Novi, Michigan, City Council Meeting Matter 5 (Resolution to create a Municipal Broadband Committee), Mar. 22, 2021: https://www.cityofnovi.org/media/izobsqws/3222021_matter5.pdf"
+  ],
+  "fits": ["speeches", "campaign", "office", "news"],
+  "slots": ["realm-name"],
+  "gates": ["stance-for", "stance-against"],
+  "weights": {
+    "state-of-the-state": 0.6,
+    "campaign-speech": 0.6
+  },
+  "usedBy": [],
+  "inGame": "policy:question:us-policy-positions:transportation-infrastructure.public-broadband in speeches, campaigns and council floor debates",
+  "turns": [
+    {
+      "way": "The speaker pushes for public broadband because families and small shops are stuck with one expensive cable provider.",
+      "pulledBy": "stance-for",
+      "writes": "internet treated as basic infrastructure alongside roads and water"
+    },
+    {
+      "way": "The speaker argues against building a public network when private fiber is already expanding and taxpayers carry the debt risk.",
+      "pulledBy": "stance-against",
+      "writes": "taxpayer debt risk and private competition instead of public fiber"
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:transportation-infrastructure.public-broadband"
+  ]
+}
