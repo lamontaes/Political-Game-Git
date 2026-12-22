@@ -1,0 +1,307 @@
+{
+  "id": "campaign-behind-the-cans",
+  "title": "I've got a route",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "B12 Not one of us, and the one who sees it first is your kid",
+  "place": "The side of your house, by the trash cans, after dark",
+  "people": [
+    {
+      "id": "wyatt",
+      "role": "your son, who's fifteen",
+      "example": "Wyatt Marsh",
+      "age": 15,
+      "knows_you": "All his life",
+      "wants": "To get the sign behind the cans before you see it",
+      "knows": "What's been written on your signs, and who's writing it",
+      "has_wrong": "Thinks you'd have been hurt by it more than he is"
+    },
+    {
+      "id": "brody",
+      "role": "a boy in his grade",
+      "example": "Brody Keene",
+      "age": 15,
+      "offstage": true
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "You have a child of fourteen or fifteen who lives with you",
+    "Somebody's been writing on your campaign signs (no record of it yet)"
+  ],
+  "fills": [
+    "Your child is whichever one is the right age; a daughter says it the same way, and the friend she lost is a girl",
+    "What's on the sign is never said"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC035. Shape taken: a kid gives you the small true thing first and hopes you'll stop there.",
+    "I looked for candidates' children talking about signs and found nothing on it, so the rest is made up."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're taking out the trash. Behind the cans there's a stack of your own campaign signs, nine or ten of them, turned to face the wall. Then your son, Wyatt, comes up the side of the house on his bike with another one under his arm.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "wyatt",
+      "text": "I can explain that.",
+      "replies": [
+        {
+          "text": "Are those mine?",
+          "next": "a3"
+        },
+        {
+          "text": "All right. Go ahead.",
+          "next": "a4"
+        },
+        {
+          "text": "I've been blaming the other side for this.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "wyatt",
+      "text": "They've got your name on them. So, yeah.",
+      "next": "b0"
+    },
+    {
+      "id": "a4",
+      "who": "wyatt",
+      "text": "Okay. I didn't think you'd be out here. I didn't get any further than that.",
+      "next": "b0"
+    },
+    {
+      "id": "a5",
+      "who": "wyatt",
+      "text": "I know. I heard you on the phone. I felt kind of bad.",
+      "next": "b0"
+    },
+    {
+      "id": "b0",
+      "who": "narrator",
+      "text": "He gets off the bike. He's holding the sign flat against his leg, and when you move, he turns so you can't see the front of it.",
+      "replies": [
+        {
+          "text": "If you don't want me to run, you could say so.",
+          "next": "b1"
+        },
+        {
+          "text": "Are you embarrassed?",
+          "next": "b2"
+        },
+        {
+          "text": "What's on the front of it?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "wyatt",
+      "text": "I don't care if you run. I told you that. You asked me, and I said okay.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "wyatt",
+      "text": "No. I mean, yes, but not about this. You wore that hat at the parade.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "wyatt",
+      "text": "Can you just let me do this? I always put a new one back. There's a box of them in the garage.",
+      "replies": [
+        {
+          "text": "Let me see the sign, Wyatt.",
+          "next": "c1"
+        },
+        {
+          "text": "Why would you need to put a new one back?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "He thinks about it. Then he turns it around. Somebody's gone over your name with a black marker. It's one word, in big letters, and it goes all the way across.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "wyatt",
+      "text": "They're not all that one. There's one with a drawing.",
+      "replies": [
+        {
+          "text": "How long have you been doing this?",
+          "next": "d1"
+        },
+        {
+          "text": "Do you know who it is?",
+          "next": "f1"
+        },
+        {
+          "text": "I've been called that before.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "wyatt",
+      "text": "Since you put them up, pretty much. I go around before you're awake. I've kind of got a route.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "wyatt",
+      "text": "I know you have. I just didn't want you to have to see it on the way to work.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "wyatt",
+      "text": "There was one on Elm. You were out there saying hi to everybody, and it was right behind you, in the grass. You didn't see it. They were all looking at it.",
+      "replies": [
+        {
+          "text": "Who's doing it?",
+          "next": "f1"
+        },
+        {
+          "text": "You should have told me.",
+          "next": "d6"
+        },
+        {
+          "text": "Thank you.",
+          "next": "d7"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "wyatt",
+      "text": "And then what? You'd be upset, and I'd still have to go get them.",
+      "replies": [
+        {
+          "text": "Do you know who it is?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "who": "wyatt",
+      "text": "Don't make it a thing. I'm just picking up signs.",
+      "replies": [
+        {
+          "text": "Do you know who's doing it?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "wyatt",
+      "text": "It's this kid Brody. He's in my grade. I saw him. He put the marker in his back pocket with the cap off, and it went all over his pants.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "wyatt",
+      "text": "He's not even for the other person. I don't think he knows who the other person is. It's about me. We used to be friends, till about October.",
+      "replies": [
+        {
+          "text": "What happened in October?",
+          "next": "g1"
+        },
+        {
+          "text": "I'm calling his parents.",
+          "next": "g2"
+        },
+        {
+          "text": "What do you want me to do?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "wyatt",
+      "text": "Nothing. I ate lunch someplace else. It was, like, two times.",
+      "next": "h1"
+    },
+    {
+      "id": "g2",
+      "who": "wyatt",
+      "text": "His mom likes you. She's got one of your signs. He did that one first.",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "wyatt",
+      "text": "Nothing. I've got it. It only takes me about forty minutes.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "He leans the sign up against the others, with its face to the wall, and he lines up the edges.",
+      "replies": [
+        {
+          "text": "I'm coming with you in the morning.",
+          "next": "e1"
+        },
+        {
+          "text": "No more. Leave them up, and let people see it.",
+          "next": "e2"
+        },
+        {
+          "text": "You need to talk to Brody. You, not me.",
+          "next": "e3"
+        },
+        {
+          "text": "I'm going to go call his mother.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "wyatt",
+      "text": "You'd have to ride a bike.",
+      "end": "You do the whole route before anybody's up. He goes ahead, and he tells you which yards have dogs.",
+      "records": ["You and Wyatt put out clean signs together"]
+    },
+    {
+      "id": "e2",
+      "who": "wyatt",
+      "text": "All of them? Even the one with the drawing?",
+      "end": "You put one out that night, in your own front yard, right under the light. In the morning Wyatt goes out through the garage.",
+      "records": [
+        "You left a sign up with a word written across your name",
+        "Wyatt had been hiding the marked signs so you wouldn't see them"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "wyatt",
+      "text": "And say what? He's not going to talk to me. That's the whole thing.",
+      "end": "He puts his bike away. He doesn't say that he will, and he doesn't say that he won't. He asks if there's any more trash.",
+      "records": ["You told Wyatt to talk to Brody Keene himself"]
+    },
+    {
+      "id": "e4",
+      "who": "wyatt",
+      "text": "Then I'm not telling you stuff anymore. I'm not being mean. That's just what's going to happen.",
+      "end": "You call. She cries, and she sends Brody over to say that he's sorry. He says it to you. Wyatt's upstairs, and he won't come down.",
+      "records": ["You called Brody Keene's mother about the signs"]
+    }
+  ]
+}

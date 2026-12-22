@@ -1,0 +1,308 @@
+{
+  "id": "in-office-number-six",
+  "title": "Mrs. Anderson",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "B37 Home, with the job on you, by telephone",
+  "place": "The front counter at city hall",
+  "people": [
+    {
+      "id": "roz",
+      "role": "answers the phones at city hall",
+      "example": "Roz Tully",
+      "age": 44,
+      "knows_you": "Works for you",
+      "wants": "Somebody else to take this one",
+      "knows": "Mrs. Anderson calls twice a week",
+      "has_wrong": "Thinks Mrs. Anderson is a stranger",
+      "label": "The woman at the phones"
+    },
+    {
+      "id": "mother",
+      "role": "your mother",
+      "example": "Ellen Marsh",
+      "age": 66,
+      "knows_you": "All your life",
+      "wants": "To know how you are, without asking you",
+      "knows": "What's in the paper",
+      "has_wrong": "Thinks you didn't know her voice",
+      "label": "The woman on the phone"
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "Your mother's living, and she lives in town by herself",
+    "She's seen a doctor lately (health.hospital-visits)"
+  ],
+  "fills": [
+    "What she saw the doctor for comes from her record, and nobody says it",
+    "The light is what she says about it",
+    "\"They\" for you, when she's talking about the mayor, follows your own record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC028. Shape taken: a phone call where the reason nobody called gets said halfway through.",
+    "I looked for mayors whose mothers called city hall and found nothing on it, so the rest is made up."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're on your way past the front counter at city hall when Roz, who answers the phones, snaps her fingers at you. She's got her hand over the receiver.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "roz",
+      "text": "It's Mrs. Anderson again. She says the streetlight's out, and somebody down here ought to be ashamed.",
+      "replies": [
+        {
+          "text": "Who's Mrs. Anderson?",
+          "next": "a3"
+        },
+        {
+          "text": "Put it on the list.",
+          "next": "a4"
+        },
+        {
+          "text": "Let me talk to her.",
+          "next": "b0"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "roz",
+      "text": "Tuesdays and Thursdays, you could set your watch. She knows everything. She knew it when you had a cold.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "roz",
+      "text": "It's on the list. She calls up to ask me where it is on the list.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "Roz holds the receiver out so you can hear. \"And another thing,\" it's saying. \"That mayor's too thin. I saw it in the paper.\" You know the voice. It's your mother.",
+      "replies": [
+        {
+          "text": "(Take the phone.) Mom?",
+          "next": "b1"
+        },
+        {
+          "text": "(Take the phone.) This is the mayor.",
+          "next": "b2"
+        },
+        {
+          "text": "(Shake your head at Roz, and listen.)",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "who": "roz",
+      "text": "Yes, ma'am. No, I don't know if they're sleeping. I just do the phones.",
+      "replies": [
+        {
+          "text": "(Take the phone.) Mom?",
+          "next": "b1"
+        },
+        {
+          "text": "(Take the phone.) This is the mayor.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b0",
+      "who": "narrator",
+      "text": "Roz gives you the phone. \"And another thing,\" it's saying. \"That mayor's too thin. I saw it in the paper.\" You know the voice. It's your mother.",
+      "replies": [
+        {
+          "text": "Mom?",
+          "next": "b1"
+        },
+        {
+          "text": "This is the mayor.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "mother",
+      "text": "There's no Mom here. This is Mrs. Anderson.",
+      "replies": [
+        {
+          "text": "Mom. I know your voice.",
+          "next": "c1"
+        },
+        {
+          "text": "All right, Mrs. Anderson. What can I do for you?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "mother",
+      "text": "Well! It's about time. I want to report a light.",
+      "replies": [
+        {
+          "text": "Which light is it?",
+          "next": "c2"
+        },
+        {
+          "text": "Mom, why didn't you call me?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "mother",
+      "text": "It's in front of my house. It goes on and off, on and off. I have to go up to bed by it.",
+      "replies": [
+        {
+          "text": "That's your house, Mom. I know which light it is.",
+          "next": "c1"
+        },
+        {
+          "text": "And how are you otherwise, Mrs. Anderson?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "mother",
+      "text": "I'm fine. I've got a child who works for the city. I don't see them too much. You know how that is.",
+      "replies": [
+        {
+          "text": "They ought to call you.",
+          "next": "d2"
+        },
+        {
+          "text": "Maybe they're busy.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "mother",
+      "text": "Oh, they call. They call from the car. I can hear the blinker going.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "mother",
+      "text": "Oh, they're busy. I know it. I read all about it.",
+      "next": "f1"
+    },
+    {
+      "id": "c1",
+      "who": "mother",
+      "text": "I did call you. I called you Sunday, and I got the machine. So I called down here, and a girl picked it up, and she said, \"How can I help you?\" I don't know when anybody asked me that.",
+      "replies": [
+        {
+          "text": "You could have told her it was you.",
+          "next": "c4"
+        },
+        {
+          "text": "What do you need help with?",
+          "next": "f1"
+        },
+        {
+          "text": "She's got a lot of people to talk to, Mom.",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "mother",
+      "text": "Then she'd have put me through. I didn't want to get put through. I wanted to get the light fixed.",
+      "next": "f1"
+    },
+    {
+      "id": "c5",
+      "who": "mother",
+      "text": "She doesn't mind. She told me all about her wedding.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "mother",
+      "text": "I don't need anything. It's only the light.",
+      "swaps": [
+        {
+          "when": "chose:c4",
+          "text": "I don't need anything else. It's only the light."
+        }
+      ],
+      "next": "g0"
+    },
+    {
+      "id": "g0",
+      "who": "narrator",
+      "text": "Roz has gotten very busy with a stapler. There's a man at the counter with a parking ticket, and the other line's ringing.",
+      "replies": [
+        {
+          "text": "I'll come by tonight and see it blink.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll have a truck out there tomorrow.",
+          "next": "e2"
+        },
+        {
+          "text": "There are people on that list ahead of you, Mom.",
+          "next": "e3"
+        },
+        {
+          "text": "You keep calling Roz.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "mother",
+      "text": "It doesn't do it till after supper. So you'd have to eat.",
+      "end": "It doesn't blink once the whole time you're there. She says it must have heard you were coming.",
+      "records": [
+        "You went to your mother's for supper because Mrs. Anderson called city hall"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "mother",
+      "text": "Tomorrow? Oh. I didn't know it would be tomorrow.",
+      "end": "She doesn't call on Thursday. Roz comes and asks you if Mrs. Anderson's all right.",
+      "records": ["You moved your mother's streetlight to the top of the list"]
+    },
+    {
+      "id": "e3",
+      "who": "mother",
+      "text": "Good. That's what you ought to say. I'd say it a little nicer.",
+      "end": "She hangs up. A minute later Roz's phone rings. \"It's Mrs. Anderson,\" Roz says. \"She'd like to know what number she is.\"",
+      "records": [
+        "You told your mother that her streetlight had to wait its turn"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "mother",
+      "text": "I wouldn't want to be a bother.",
+      "end": "Roz takes the phone back. \"Mrs. Anderson?\" she says. \"So what did the doctor say?\" You didn't know there was a doctor.",
+      "records": [
+        "Your mother calls city hall as Mrs. Anderson, and you know it's her",
+        "You found out from Roz Tully that your mother had been to a doctor"
+      ]
+    }
+  ]
+}

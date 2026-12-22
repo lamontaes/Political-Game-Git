@@ -1,0 +1,324 @@
+{
+  "id": "morning-after-mirrors",
+  "title": "Mirrors",
+  "stage": "morning-after",
+  "tone": "warm",
+  "pattern": "B40 The morning after a loss, with the one who drove you",
+  "place": "The front seat of your own car, in an empty lot at the fairgrounds",
+  "people": [
+    {
+      "id": "dix",
+      "role": "the state trooper who's driven you since you were sworn in, with two sons",
+      "example": "Trooper Renata Dix",
+      "age": 41,
+      "knows_you": "Four years, from the front seat",
+      "wants": "To send you off so you don't hit anybody",
+      "knows": "She starts with the new one on Monday, and you don't know it yet",
+      "has_wrong": "Thought it'd be easier to tell you while you were busy"
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "You lost the election for another term",
+    "Your term isn't over yet"
+  ],
+  "fills": [
+    "How long you were governor comes from your record; in the lines it's four years",
+    "Who drives you comes from the state's payroll",
+    "\"They\" for the winner follows the winner's own record"
+  ],
+  "sources": [
+    "Northwest News Network, on a governor who planned to take driving lessons from the State Patrol after eight years in the back seat (nwnewsnetwork.org). Taken from it: that it happens, and that it's the troopers who teach it.",
+    "Santa Barbara Corpus of Spoken American English, SBC041. Shape taken: somebody teaching one person one thing, going back over it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You lost the election, and in January you'll be driving yourself. So you're behind the wheel in an empty lot at the fairgrounds, for the first time in four years. Trooper Renata Dix has driven you everywhere since the day you were sworn in. She's in the other seat, with a thermos between her knees.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "dix",
+      "text": "Okay, Governor. What do we do first?",
+      "replies": [
+        {
+          "text": "Start the car.",
+          "next": "a3"
+        },
+        {
+          "text": "Seat belt.",
+          "next": "a4"
+        },
+        {
+          "text": "Renata, I know how to drive.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "dix",
+      "text": "Seat belt.",
+      "next": "a6"
+    },
+    {
+      "id": "a4",
+      "who": "dix",
+      "text": "Good. Now the button. No, that's the radio.",
+      "next": "a6"
+    },
+    {
+      "id": "a5",
+      "who": "dix",
+      "text": "You said that on the phone. And then you asked me where the key goes. There's a button.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "narrator",
+      "text": "You put your foot down. It goes a lot faster than you remember. When it stops, there were six orange cones in front of you, and now there are five.",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "dix",
+      "text": "That's all right. That's what he's for.",
+      "replies": [
+        {
+          "text": "Do you have to write that down?",
+          "next": "b1"
+        },
+        {
+          "text": "Has it always done that?",
+          "next": "b2"
+        },
+        {
+          "text": "(Back up off the cone.)",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "dix",
+      "text": "There's a form. I'm going to put \"light contact.\"",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "dix",
+      "text": "It's done that the whole time. You were in the back, eating.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "It makes a noise, and then it makes the noise again, and then you're off it.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "dix",
+      "text": "Mirrors. Go on, nice and slow, all the way around. I start with the new one Monday.",
+      "replies": [
+        {
+          "text": "You didn't tell me that.",
+          "next": "c2"
+        },
+        {
+          "text": "What are they like?",
+          "next": "c3"
+        },
+        {
+          "text": "(Keep driving.)",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "dix",
+      "text": "I'm telling you now. I thought it'd go better if you had something to do with your hands.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "dix",
+      "text": "Quiet. They want to sit up front. I told them that's not how we do it, and they said, \"I get carsick.\"",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "You go all the way around the lot and back. You don't hit anything. She's watching the side of your face.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "dix",
+      "text": "I don't get to pick. It goes with the job. The one before you, I left him the same week. He gave me a watch, and I had to turn it in.",
+      "replies": [
+        {
+          "text": "Did you vote for me?",
+          "next": "d2"
+        },
+        {
+          "text": "Four years, and I don't know if you've got kids.",
+          "next": "d3"
+        },
+        {
+          "text": "I'm going to miss you.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "dix",
+      "text": "I'm not allowed to say. Watch the pole.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "dix",
+      "text": "Two boys. You asked me that twice. You said, \"That's great,\" both times.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "dix",
+      "text": "Both hands, please.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "dix",
+      "text": "Now take it back to the gate, in reverse. I want you turned around and looking. Don't use the screen.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "You turn around to look. There's the back seat, where you've been sitting all this time. There's a ring on the armrest from your coffee, and somebody's folded up your blanket.",
+      "replies": [
+        {
+          "text": "Did I talk too much back there?",
+          "next": "g1"
+        },
+        {
+          "text": "What did you hear, all that time?",
+          "next": "g2"
+        },
+        {
+          "text": "(Back up.)",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "dix",
+      "text": "You practiced. I know every speech you ever gave. I know the one you had for if you won.",
+      "replies": [
+        {
+          "text": "Was it any good?",
+          "next": "g4"
+        },
+        {
+          "text": "(Back up.)",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "who": "dix",
+      "text": "It was a little long. Straighten your wheel.",
+      "next": "g3"
+    },
+    {
+      "id": "g2",
+      "who": "dix",
+      "text": "I don't hear anything. That's the job. If anybody asks me, I'm going to say you were always on time.",
+      "replies": [
+        {
+          "text": "I was never on time.",
+          "next": "g5"
+        },
+        {
+          "text": "(Back up.)",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "dix",
+      "text": "I know. I was the one driving.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "You get it to the gate. It isn't straight, but it's there. She opens her door and looks down at the line, and she shuts it again.",
+      "next": "h1"
+    },
+    {
+      "id": "h1",
+      "who": "dix",
+      "text": "That's it. That's all there is. Do you want to take it out on the road?",
+      "replies": [
+        {
+          "text": "With you?",
+          "next": "e1"
+        },
+        {
+          "text": "Not yet. Let me go around again.",
+          "next": "e2"
+        },
+        {
+          "text": "Let me drive you home.",
+          "next": "e3"
+        },
+        {
+          "text": "What don't I know? What are you not telling me?",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dix",
+      "text": "You've got me till Sunday.",
+      "end": "You go as far as the feed store and back. Two people honk. She says one of them was being friendly.",
+      "records": ["Renata Dix taught you to drive again"]
+    },
+    {
+      "id": "e2",
+      "who": "dix",
+      "text": "Take your time. I've got the whole thermos.",
+      "end": "You go around until you can't see the cones. The last time, you park it right between the lines, and she writes that down on the form, too.",
+      "records": ["Renata Dix taught you to drive again"]
+    },
+    {
+      "id": "e3",
+      "who": "dix",
+      "text": "That isn't how we do it.",
+      "end": "You do it anyhow. She tells you left, and right, and then she gets out at a brick house with two bikes lying in the yard. In four years you've never seen it.",
+      "records": [
+        "Renata Dix taught you to drive again",
+        "You drove Renata Dix home"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "dix",
+      "text": "You have to put gas in it. I don't know if anybody's told you that.",
+      "end": "She shows you which side it goes in on.",
+      "records": ["Renata Dix taught you to drive again"]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "id": "campaign-get-well",
+  "title": "The card",
+  "stage": "campaign",
+  "tone": "comic",
+  "pattern": "A secret you didn't know you were keeping: they think you're sick",
+  "place": "The break room at work, with the door shut",
+  "people": [
+    {
+      "id": "jackie",
+      "role": "your boss, who has a sister",
+      "example": "Jackie Bauer",
+      "age": 52,
+      "knows_you": "You work for her",
+      "wants": "To do this right, and not to cry",
+      "knows": "You've been taking days off, and somebody saw you asleep in your car",
+      "has_wrong": "Thinks you're sick"
+    },
+    {
+      "id": "terry",
+      "role": "works with you",
+      "example": "Terry Voigt",
+      "age": 39,
+      "knows_you": "Eats lunch across from you",
+      "wants": "To know if you're dying",
+      "knows": "He put in twenty",
+      "has_wrong": "Thinks you're sick",
+      "label": "The man in the doorway"
+    }
+  ],
+  "needs": [
+    "You're running for something (candidacy.announce)",
+    "You have a job, and you work for somebody",
+    "You've taken time off from it since you announced (jobs.absence)"
+  ],
+  "fills": [
+    "Your boss hasn't heard that you're running; that's the scene's own",
+    "\"He\" for Terry and \"she\" for Jackie come from their records"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC047. Shape taken: somebody at work gets stopped by the boss and has to find out what it's about."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your boss, Jackie, has asked you to come into the break room. She shuts the door behind you, and then she checks to see that it's shut.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "jackie",
+      "text": "Sit down. Do you want to sit down? You ought to sit down.",
+      "replies": [
+        {
+          "text": "What did I do?",
+          "next": "a3"
+        },
+        {
+          "text": "Jackie, are you all right?",
+          "next": "a4"
+        },
+        {
+          "text": "(Sit down.)",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "jackie",
+      "text": "Nothing! Nothing. Nobody's mad at you. I should have said that first.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "jackie",
+      "text": "Me? I'm fine. See, that's just like you. Don't you worry about me.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "She's got a big yellow envelope under her arm. She lays it on the table, and she keeps her hand on it.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "jackie",
+      "text": "Three Tuesdays, and that Friday. You said you had an appointment. And I didn't ask, because I don't ask. And then Terry saw you out in your car at lunch with your head on the wheel.",
+      "replies": [
+        {
+          "text": "I was tired. I'd been out half the night knocking on doors.",
+          "next": "c1"
+        },
+        {
+          "text": "What's in the envelope?",
+          "next": "b2"
+        },
+        {
+          "text": "What do you think is the matter with me?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "jackie",
+      "text": "It's a card. I was going to mail it to you, for when you're at home, but Terry said you'd want it now.",
+      "next": "b4"
+    },
+    {
+      "id": "b3",
+      "who": "jackie",
+      "text": "I'm not going to say it out loud. My sister had it. She's fine! She's fine now. She has a boat.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "She lets go of the envelope. It's a card with a duck on the front, and the duck has a thermometer in its mouth. Everybody you work with has signed it, and some of them have written a lot.",
+      "replies": [
+        {
+          "text": "Jackie, I'm not sick.",
+          "next": "c2"
+        },
+        {
+          "text": "(Read it.)",
+          "next": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "A man who's never said a word to you has written, \"My wife's church did you on Wednesday, by name.\" There's a hundred and sixty dollars folded up in there, all fives and tens and ones.",
+      "replies": [
+        {
+          "text": "I'm not sick.",
+          "next": "c2"
+        },
+        {
+          "text": "I can't take this.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "jackie",
+      "text": "What doors?",
+      "replies": [
+        {
+          "text": "I'm running for office.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "jackie",
+      "text": "You don't have to tell me what it is. I told them, \"Nobody asks.\"",
+      "replies": [
+        {
+          "text": "No, I mean it. I've been knocking on doors. I'm running for office.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "jackie",
+      "text": "You have to. I didn't write down who gave what. I can't give it back.",
+      "replies": [
+        {
+          "text": "Jackie, there's nothing wrong with me. I'm running for office.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "She looks at you, and then she looks at the envelope, and then at you again.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "jackie",
+      "text": "Running for office. Like with signs?",
+      "replies": [
+        {
+          "text": "With signs.",
+          "next": "d3"
+        },
+        {
+          "text": "I should have told you. I'm sorry.",
+          "next": "d4"
+        },
+        {
+          "text": "I said I had an appointment. You did the rest.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "jackie",
+      "text": "I saw one. I went by one on Sunday! I thought, \"Oh, the same name. That poor thing, as if they didn't have enough going on.\"",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "jackie",
+      "text": "I cried in the supply closet. I'm not saying that to make you feel bad. It was only the once.",
+      "next": "f1"
+    },
+    {
+      "id": "d5",
+      "who": "jackie",
+      "text": "We did. Okay. No, that's true. I guess we all got to talking.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "jackie",
+      "text": "So what do I tell them? There's a hundred and sixty dollars in there, and there's a church that's been praying for you.",
+      "swaps": [
+        {
+          "when": "chose:b5",
+          "text": "So what do I tell them? They were all so nice about it. Terry put in twenty, and Terry never puts in for anything."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I'll tell them. Get everybody in here.",
+          "next": "g1"
+        },
+        {
+          "text": "Tell them I got better.",
+          "next": "g3",
+          "lie": "You were never sick."
+        },
+        {
+          "text": "Would they want it to go to the campaign?",
+          "next": "g4"
+        },
+        {
+          "text": "Hang on to it. Somebody's going to need it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "She opens the door, and she doesn't have to call anybody. They're all out there already, nine of them, and every one of them has the face on.",
+      "replies": [
+        {
+          "text": "I'm not sick. I never was. I'm running for office, and I should have said so.",
+          "next": "e1"
+        },
+        {
+          "text": "Thank you for the card. Who wants their money back?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "terry",
+      "text": "So you're not dying?",
+      "end": "A couple of them laugh, and somebody hugs you anyway. Then the man whose wife's church did you on Wednesday asks which party, and it gets quiet again.",
+      "records": ["You told the people you work with that you're running"]
+    },
+    {
+      "id": "e2",
+      "who": "terry",
+      "text": "It was twenty. I'm only saying it because you asked.",
+      "end": "You hand it all back across the table. When everybody's done there's nine dollars left, and nobody will say it's theirs.",
+      "records": [
+        "You told the people you work with that you're running",
+        "You gave the get-well money back"
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "jackie",
+      "text": "From what?",
+      "replies": [
+        {
+          "text": "You said nobody asks.",
+          "next": "g5"
+        },
+        {
+          "text": "No, you're right. I'll tell them myself.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "who": "jackie",
+      "text": "All right. But you'd better quit falling asleep in your car.",
+      "next": "e4"
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "She opens the door. \"It was nothing!\" she tells everybody. \"They're fine!\"",
+      "end": "Terry comes in and holds on to you for a long time. He smells like the copier.",
+      "records": ["The people you work with think you were sick and got better"]
+    },
+    {
+      "id": "g4",
+      "who": "jackie",
+      "text": "They gave it to somebody who was sick. You can't be healthy and keep it.",
+      "replies": [
+        {
+          "text": "Then I'll ask them.",
+          "next": "e5"
+        },
+        {
+          "text": "No. You're right. I'll tell them, and they can have it back.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "jackie",
+      "text": "You ask them. I'll stand there.",
+      "end": "Most of them say to keep it. Terry wants his twenty back, and he wants a yard sign, for his ex-wife's yard.",
+      "records": [
+        "You told the people you work with that you're running",
+        "The people you work with gave you their get-well money for the campaign"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "jackie",
+      "text": "Somebody always does. All right. But I'm not going to be the one who tells them.",
+      "end": "She puts it in the drawer with the batteries. On Monday there's a pillow on your chair, and nobody will say who left it.",
+      "records": [
+        "The people you work with think you're sick, and your boss knows you're not"
+      ]
+    }
+  ]
+}

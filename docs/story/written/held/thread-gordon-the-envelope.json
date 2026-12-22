@@ -1,0 +1,276 @@
+{
+  "id": "thread-gordon-the-envelope",
+  "title": "I get him weekends",
+  "stage": "the-work",
+  "tone": "warm",
+  "pattern": "Thread: his wife wants to thank you for something he did",
+  "place": "The front steps of the statehouse, on the last day of the session",
+  "people": [
+    {
+      "id": "gordon",
+      "role": "a legislator from the other party who shares an apartment with you, married",
+      "example": "Rep. Gordon Lisk",
+      "age": 58,
+      "knows_you": "You split the rent",
+      "wants": "You to keep your mouth shut",
+      "knows": "What he told her",
+      "has_wrong": "Thinks he can get to you before she does",
+      "label": "Gordon"
+    },
+    {
+      "id": "nan",
+      "role": "Gordon's wife, who works",
+      "example": "Nan Lisk",
+      "age": 56,
+      "knows_you": "From what he says on weekends",
+      "wants": "To pay back what they owe you",
+      "knows": "To the dollar, how much it is",
+      "has_wrong": "Thinks you've been paying it",
+      "label": "The woman with Gordon"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You found out that Gordon Lisk has been covering your part of the rent",
+    "Not: Gordon Lisk moved out of the apartment over the count",
+    "It's the last day of the session"
+  ],
+  "fills": [
+    "How much the rent went up is what they say; in the lines it's forty dollars a month, for four months",
+    "\"She\" for Nan and \"he\" for Gordon come from their records"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: a couple who each say half of a thing."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "It's the last day of the session, and everybody's family has come to the statehouse to have their picture taken. Gordon Lisk, who you've been sharing an apartment with, is on the steps. There's a woman with him, and she's walking a good deal faster than he is.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "nan",
+      "text": "You're Casey! I'm Nan. I'm the one who gets him weekends. I'm going to hug you.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "nan",
+      "text": "I told him, \"The first time I see that Casey, I'm going to say thank you to their face.\" For the rent.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "Behind her, Gordon's shaking his head at you, very small and very fast. The rent went up in the winter. It was your part that went up, and he's been paying it out of his own pocket, and he's never told you.",
+      "replies": [
+        {
+          "text": "For the rent?",
+          "next": "b1"
+        },
+        {
+          "text": "You're welcome.",
+          "next": "b2",
+          "lie": "It was Gordon who paid it."
+        },
+        {
+          "text": "I think you've got that backward.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "nan",
+      "text": "When it went up! He told me, \"Casey's got it. Casey won't hear a word about it.\"",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "nan",
+      "text": "Forty dollars a month! I said, \"Gordon, we can't let them do that.\" And he said you wouldn't hear a word about it.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "nan",
+      "text": "So I've been putting it by. It's four months. It's a hundred and sixty dollars, and you're going to take it.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "gordon",
+      "text": "Nan, put that away. Not out here.",
+      "next": "b5"
+    },
+    {
+      "id": "b5",
+      "who": "narrator",
+      "text": "She's got an envelope, and she's got your hand, and she's folding your fingers shut around it.",
+      "replies": [
+        {
+          "text": "(Take it.)",
+          "next": "d1"
+        },
+        {
+          "text": "I can't take this.",
+          "next": "d2"
+        },
+        {
+          "text": "Nan, it was Gordon who paid it.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "nan",
+      "text": "Who paid what?",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "gordon",
+      "text": "Casey, don't.",
+      "replies": [
+        {
+          "text": "He's been paying my part. He never told me.",
+          "next": "c4"
+        },
+        {
+          "text": "I found out when he said it in his sleep.",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "nan",
+      "text": "No, he wouldn't. You have to go through his pockets.",
+      "next": "c6"
+    },
+    {
+      "id": "c5",
+      "who": "nan",
+      "text": "Oh, he does the whole roll! I've been up with it for thirty years. I put my foot on him, and it stops.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "nan",
+      "text": "Gordon. You told me Casey had it.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "gordon",
+      "text": "I told you somebody had it.",
+      "replies": [
+        {
+          "text": "Here. Let me pay it back.",
+          "next": "e1"
+        },
+        {
+          "text": "Don't be mad at him.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "You put it in your pocket. Nan goes off to find somebody who'll take the picture. Gordon waits until she's down at the bottom of the steps.",
+      "next": "d1b"
+    },
+    {
+      "id": "d1b",
+      "who": "gordon",
+      "text": "All right. Give me that.",
+      "replies": [
+        {
+          "text": "Here.",
+          "next": "e3"
+        },
+        {
+          "text": "Tell her, Gordon.",
+          "next": "e4"
+        },
+        {
+          "text": "Why'd you tell her it was me?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "gordon",
+      "text": "Because we haven't got it, either. She'd have asked me what I was thinking of. Quick, she's coming.",
+      "replies": [
+        {
+          "text": "Here.",
+          "next": "e3"
+        },
+        {
+          "text": "Tell her, Gordon.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "nan",
+      "text": "You're as bad as he is. Then it's going in the plate at church, and I'm putting your name on it.",
+      "replies": [
+        {
+          "text": "That'd be fine.",
+          "next": "e5"
+        },
+        {
+          "text": "Put Gordon's name on it. He's the one who paid the rent.",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "nan",
+      "text": "You'd better. I packed lunches for this.",
+      "end": "You pay it. She counts it, and she gives you back a five, because she says one of those months was short.",
+      "records": [
+        "You paid Gordon Lisk back for the rent",
+        "Nan Lisk knows that Gordon was paying your part"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "nan",
+      "text": "I'm not mad. I'm going to be mad in the car.",
+      "end": "In the picture all three of you are smiling, and she's got hold of the back of his jacket.",
+      "records": ["Nan Lisk knows that Gordon was paying your part"]
+    },
+    {
+      "id": "e3",
+      "who": "gordon",
+      "text": "I'll put it back a little at a time. She keeps it in the flour.",
+      "end": "He gets about half of it down his sock before she turns around.",
+      "records": ["You helped Gordon Lisk hide the rent money from Nan"]
+    },
+    {
+      "id": "e4",
+      "who": "gordon",
+      "text": "Let her have her picture first.",
+      "end": "They take the picture. You see him start to tell her over by the car, and you see her put down her purse.",
+      "records": ["You told Gordon Lisk to tell Nan about the rent"]
+    },
+    {
+      "id": "e5",
+      "who": "nan",
+      "text": "I will, too.",
+      "end": "She does. It's in the church bulletin, between the flowers and the furnace, and Gordon sends it to you.",
+      "records": ["Nan Lisk gave the rent money to her church in your name"]
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "id": "campaign-the-one-with-the-face",
+  "title": "The one with the face",
+  "stage": "campaign",
+  "tone": "tense",
+  "pattern": "B14 Your past comes out, and it's your friend who's carrying it",
+  "place": "The counter of a copy shop",
+  "people": [
+    {
+      "id": "kip",
+      "role": "your friend, who works for the one you're running against",
+      "example": "Kip Lang",
+      "age": 35,
+      "knows_you": "Close; you agreed not to talk about it till it's over",
+      "wants": "You to walk out without seeing the box",
+      "knows": "What's on the mailer, and where the picture came from",
+      "has_wrong": "Thinks if he doesn't tell you, he hasn't done anything"
+    },
+    {
+      "id": "clerk",
+      "role": "runs the copy shop",
+      "example": "",
+      "age": 47,
+      "knows_you": "You're a customer",
+      "wants": "To know who's paying for what",
+      "knows": "Whose face it is",
+      "has_wrong": "Thought you were together",
+      "label": "The woman behind the counter"
+    }
+  ],
+  "needs": [
+    "You're running for something",
+    "A close friend of yours works for the one you're running against (the campaign's staff)",
+    "The other side's about to go after you over who's given you money (campaign.attacked)"
+  ],
+  "fills": [
+    "What the mailer goes after you for comes from the attack on record; in the lines it's the one who's given you the most",
+    "\"He\" for Kip and \"she\" for the one you're running against come from their records"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC052. Shape taken: two people who know what they're not talking about, and one who doesn't."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've come to pick up your flyers. There are two boxes on the counter of the copy shop, and Kip's standing there with his whole arm across one of them. He's a good friend of yours. He also works for the one you're running against.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "kip",
+      "text": "Hey. Don't look at that.",
+      "replies": [
+        {
+          "text": "Is it about me?",
+          "next": "a3"
+        },
+        {
+          "text": "Hi, Kip.",
+          "next": "a4"
+        },
+        {
+          "text": "(Look.)",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "kip",
+      "text": "It's a mailer. I'm only picking it up.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "kip",
+      "text": "Hi. Hi. You look good. You look tired. I'm not supposed to be talking to you.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "He puts his other arm on it, too.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "kip",
+      "text": "We said we weren't going to do this. We said that we'd go to the lake when it was over, and until then we'd just not talk about it.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "clerk",
+      "text": "Okay, I've got two. Which one of you's got the one with the face?",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "Kip shuts his eyes.",
+      "replies": [
+        {
+          "text": "Whose face?",
+          "next": "c1"
+        },
+        {
+          "text": "That'd be his.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "clerk",
+      "text": "Yours. I figured it was yours. I thought, \"That's not a very good picture. Why'd they pick that one?\"",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "clerk",
+      "text": "No, hon, it's your face.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "kip",
+      "text": "I told them not to use that one. I told them to use the one from the fair.",
+      "replies": [
+        {
+          "text": "What does it say?",
+          "next": "d1"
+        },
+        {
+          "text": "Did you write it?",
+          "next": "d2"
+        },
+        {
+          "text": "Where'd they get the picture?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "kip",
+      "text": "It's from my birthday. I took it. I'm in it, they cut me off. That's my ear.",
+      "replies": [
+        {
+          "text": "You gave them that?",
+          "next": "d5"
+        },
+        {
+          "text": "What does it say?",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "kip",
+      "text": "No! It was up on my page. I came in one day, and it was on the wall. And I didn't say anything. I went and got a coffee.",
+      "replies": [
+        {
+          "text": "What does it say, Kip?",
+          "next": "d1"
+        },
+        {
+          "text": "(Move his arm.)",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "kip",
+      "text": "I can't tell you. I signed a thing.",
+      "replies": [
+        {
+          "text": "Then only tell me if it's true.",
+          "next": "d7"
+        },
+        {
+          "text": "(Move his arm.)",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "kip",
+      "text": "I fixed the commas.",
+      "replies": [
+        {
+          "text": "Is it true?",
+          "next": "d7"
+        },
+        {
+          "text": "(Move his arm.)",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "who": "kip",
+      "text": "It's true. It just makes it sound worse than it is.",
+      "replies": [
+        {
+          "text": "That's all I wanted to know.",
+          "next": "h1"
+        },
+        {
+          "text": "If it was the other way around, I'd have told you.",
+          "next": "h2"
+        },
+        {
+          "text": "(Move his arm.)",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "kip",
+      "text": "Would you? No, really. If it was my face on there, you'd have called me up?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "h3"
+        },
+        {
+          "text": "I don't know.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "kip",
+      "text": "Okay. Then I'm worse than you are. I kind of figured that.",
+      "next": "h1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "He could stop you, and he doesn't. It's you with your mouth open. Over it, in red, it says WHO'S PAYING FOR CASEY? Then there's the name of the one who's given you the most, and how much.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "kip",
+      "text": "Okay. So now you've seen it. If she finds out I was standing here, I'm fired.",
+      "replies": [
+        {
+          "text": "I won't tell anybody where I saw it.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm calling the paper before this goes out.",
+          "next": "e2"
+        },
+        {
+          "text": "Well, it's true. I took the money.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "The woman slides a bill across to each of you. Neither one of you picks up the pen.",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "kip",
+      "text": "Are we all right?",
+      "replies": [
+        {
+          "text": "Ask me when it's over.",
+          "next": "e4"
+        },
+        {
+          "text": "We're all right.",
+          "next": "e3"
+        },
+        {
+          "text": "You could quit.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "kip",
+      "text": "You'll have an answer ready, and she'll want to know how you got it ready so fast.",
+      "end": "He pays, and he picks up his box, and the bottom comes open. You both get down on the floor and help.",
+      "records": [
+        "You saw the mailer about you before it went out, and Kip Lang let you",
+        "You told Kip Lang you wouldn't say where you saw it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "kip",
+      "text": "Then she'll know it was me. There's only her and me and the printer.",
+      "end": "You make the call from your car. You can see him in there through the window. He's reading one of your flyers.",
+      "records": [
+        "You told the paper about the mailer before it went out",
+        "Kip Lang could lose his job for letting you see it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "kip",
+      "text": "Could you be a little mad? I've felt sick since Monday.",
+      "end": "You tell him that it's a terrible picture. He says he knows. When he carries your box out for you, he sets it down on the wrong car.",
+      "records": ["Kip Lang told you he was sorry about the mailer"]
+    },
+    {
+      "id": "e4",
+      "who": "kip",
+      "text": "That's not a yes.",
+      "end": "He gets the door for you, because you've got the box. Then you both have to walk the same way.",
+      "records": ["You and Kip Lang left it for after the election"]
+    },
+    {
+      "id": "e5",
+      "who": "kip",
+      "text": "I don't want to. I like it. I'm good at it. I've never been good at one before.",
+      "end": "The woman asks if either of you wants a bag.",
+      "records": ["You asked Kip Lang to quit the other side's campaign"]
+    }
+  ]
+}

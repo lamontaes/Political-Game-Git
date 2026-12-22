@@ -1,0 +1,379 @@
+{
+  "id": "the-work-from-here-up",
+  "title": "From here up",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "B21 One vote, and the person who'd beat you needs a ride",
+  "place": "The third level of a hospital parking garage",
+  "people": [
+    {
+      "id": "judith",
+      "role": "a councilwoman who votes against you on nearly everything",
+      "example": "Judith Perl",
+      "age": 54,
+      "knows_you": "Nine years of sitting across from you, or as long as you've both been there",
+      "wants": "To vote tonight, and to be back before anybody notices",
+      "knows": "Without her it's a tie, and a tie fails",
+      "has_wrong": "Thinks she can stand up that long"
+    },
+    {
+      "id": "booth",
+      "role": "takes the tickets at the hospital garage",
+      "example": "",
+      "age": 61,
+      "knows_you": "Not at all",
+      "wants": "Your ticket",
+      "knows": "What somebody looks like when they ought to be upstairs",
+      "has_wrong": "",
+      "label": "The man in the booth"
+    }
+  ],
+  "needs": [
+    "You're on the council, and so is Judith Perl",
+    "Judith Perl is in the hospital (residents.member-fell-ill)",
+    "The council's about to vote on a bill, she's for it, you're against it, and without her it's a tie"
+  ],
+  "fills": [
+    "What's wrong with her comes from her record; nobody says it",
+    "How the council splits, and that a tie fails, come from the count and the rules there",
+    "How the vote comes out isn't said here",
+    "\"She\" for Judith Perl comes from her record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC033. Shape taken: the two who don't get along are the only ones being honest.",
+    "Two members on opposite sides agreeing to both sit out a vote is an old custom in legislatures, called a pair. That's from general knowledge; I didn't look it up."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Councilwoman Judith Perl votes against you on almost everything. She's been in the hospital since last week, and she called and asked you to come and get her, on the third level of the garage. She comes off the elevator in a good jacket and hospital socks.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "judith",
+      "text": "Don't get out. Keep it running. Do I look all right from here up?",
+      "replies": [
+        {
+          "text": "You look fine.",
+          "next": "a3"
+        },
+        {
+          "text": "You look terrible.",
+          "next": "a4"
+        },
+        {
+          "text": "Did they let you out?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "judith",
+      "text": "You can't lie at all. I've always said that for you.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "judith",
+      "text": "Well, I only have to look like this for twenty minutes.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "judith",
+      "text": "They let me go to the gift shop.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "judith",
+      "text": "They're voting tonight, and it's a tie without me. A tie's a no. I can go in, and vote, and be back up there before they bring the trays around.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "She has hold of the door handle, but she hasn't opened it. There's a piece of tape on the back of her hand, and a little tube coming out from under it.",
+      "replies": [
+        {
+          "text": "What did the doctor say?",
+          "next": "c1"
+        },
+        {
+          "text": "You know I'm on the other side of this one.",
+          "next": "c2"
+        },
+        {
+          "text": "Get in.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "judith",
+      "text": "He said absolutely not. I told him I'd think about it.",
+      "replies": [
+        {
+          "text": "You shouldn't go, Judith.",
+          "next": "c4"
+        },
+        {
+          "text": "You know I'm on the other side of this one.",
+          "next": "c2"
+        },
+        {
+          "text": "Get in.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "judith",
+      "text": "I know you are. That's why I called you. Anybody on my side would have told me I looked great.",
+      "replies": [
+        {
+          "text": "You shouldn't go, Judith.",
+          "next": "c4"
+        },
+        {
+          "text": "If you go, I lose.",
+          "next": "c5"
+        },
+        {
+          "text": "Get in.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "judith",
+      "text": "I haven't missed one yet. I voted with a broken tooth. Are you going to take me, or do I have to call somebody?",
+      "replies": [
+        {
+          "text": "Get in.",
+          "next": "d1"
+        },
+        {
+          "text": "I'm not taking you.",
+          "next": "g1"
+        },
+        {
+          "text": "What if I don't vote, either?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "who": "judith",
+      "text": "That's right, you do. I wondered if you'd say it.",
+      "replies": [
+        {
+          "text": "Get in.",
+          "next": "d1"
+        },
+        {
+          "text": "I'm not taking you.",
+          "next": "g1"
+        },
+        {
+          "text": "What if I don't vote, either?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "She gets in. It takes her a while, and she won't let you help. You go down one level, around and around, and when you look over she's got her eyes shut. Her face is wet.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "judith",
+      "text": "Keep going. I'm only resting my eyes.",
+      "replies": [
+        {
+          "text": "(Keep going.)",
+          "next": "d3"
+        },
+        {
+          "text": "(Turn around.)",
+          "next": "d5"
+        },
+        {
+          "text": "We could both stay here. What if I don't vote, either?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "You find a place to turn around. She feels it, and she opens her eyes.",
+      "replies": [
+        {
+          "text": "I'm taking you back up.",
+          "next": "g1"
+        },
+        {
+          "text": "What if I don't vote, either?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "booth",
+      "text": "Ticket. Is she all right?",
+      "replies": [
+        {
+          "text": "She's fine.",
+          "next": "e1",
+          "lie": "She isn't."
+        },
+        {
+          "text": "No.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "judith",
+      "text": "Then I'll get a cab.",
+      "replies": [
+        {
+          "text": "In your socks?",
+          "next": "g2"
+        },
+        {
+          "text": "What if I don't vote, either?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "She looks down at them. They've got the little rubber dots on the bottom, so you don't slip.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "judith",
+      "text": "Nobody looks at your feet. You're behind a table.",
+      "replies": [
+        {
+          "text": "Write down what you'd say. I'll read it to them.",
+          "next": "e3"
+        },
+        {
+          "text": "Go back to bed, Judith.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "judith",
+      "text": "What do you mean, you don't vote?",
+      "replies": [
+        {
+          "text": "There's one of you and one of me. If we both sit it out, it comes out like we'd both gone.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "judith",
+      "text": "Then it passes. You know that? You'd be giving it to me.",
+      "replies": [
+        {
+          "text": "It'd pass if you weren't sick.",
+          "next": "h3"
+        },
+        {
+          "text": "I know it.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "judith",
+      "text": "And I'm supposed to go back upstairs and just believe you.",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "e6",
+          "records": [
+            "You promised Judith Perl you'd sit out a vote because she was sick"
+          ]
+        },
+        {
+          "text": "I'll come up and sit with you. You can watch me not do it.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "judith",
+      "text": "See? I'm fine.",
+      "end": "She walks in by herself. When they call her name she says it so quietly that the clerk has to ask her again. You drive her back with the heat all the way up.",
+      "records": [
+        "You drove Judith Perl from the hospital to a vote, and you were on the other side"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "judith",
+      "text": "Oh, for heaven's sake.",
+      "end": "He lifts the gate, and you go around and come back in the other side. She lets you take her arm as far as the elevator.",
+      "records": [
+        "You took Judith Perl back up to the hospital before a vote she'd have won"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "judith",
+      "text": "Have you got a pen that works?",
+      "end": "She writes it on the back of your parking ticket, and she fills up the whole thing. You can't get out of the garage without it. She has to write it all over again on a napkin.",
+      "records": [
+        "You told Judith Perl you'd read out what she had to say about the bill"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "judith",
+      "text": "You'll win, then.",
+      "end": "You tell her you know. She stands there with her hand on the elevator door until it starts to buzz.",
+      "records": [
+        "You left Judith Perl at the hospital and went to vote without her"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "judith",
+      "text": "There's only the one chair.",
+      "end": "You sit on the end of the bed. She's got the meeting on her phone with the sound off, and when they get to your name the two of you watch them wait.",
+      "records": ["You sat out a vote with Judith Perl in her hospital room"]
+    },
+    {
+      "id": "e6",
+      "who": "judith",
+      "text": "All right. Shake on it. No, not that hand. It's got a tube in it.",
+      "end": "You shake the other one. Your side calls you four times that night, and you let it ring.",
+      "records": ["You sat out a vote because Judith Perl was in the hospital"]
+    }
+  ]
+}

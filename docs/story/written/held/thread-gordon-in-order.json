@@ -1,0 +1,282 @@
+{
+  "id": "thread-gordon-in-order",
+  "title": "In order",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "Thread: somebody else gets blamed for what you wrote down",
+  "place": "The laundry room in the basement of your building",
+  "people": [
+    {
+      "id": "gordon",
+      "role": "a legislator from the other party who shares an apartment with you, married",
+      "example": "Rep. Gordon Lisk",
+      "age": 58,
+      "knows_you": "You split the rent",
+      "wants": "To know who did it",
+      "knows": "He never wrote the count down",
+      "has_wrong": "Thinks somebody on his side gave it away"
+    },
+    {
+      "id": "mara",
+      "role": "a new legislator on Gordon's side",
+      "example": "Rep. Mara Renfro",
+      "age": 31,
+      "knows_you": "From the other side of the room",
+      "wants": "Her committee back",
+      "knows": "She had a sandwich with one of yours",
+      "has_wrong": "Thinks it might really have been the sandwich",
+      "label": "The woman on the washer"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You wrote down how Gordon Lisk's side would vote while he was asleep",
+    "The vote on the bridge bill is over"
+  ],
+  "fills": [
+    "The bill is the one from the night he talked; in the lines it's bridges",
+    "That your side used the count, and that Mara Renfro lost her committee over it, are what they say",
+    "\"She\" for Mara Renfro and \"he\" for Gordon come from their records"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008. Shape taken: somebody going back over what was said, and when, and who was there."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've brought your wash down to the basement. Gordon Lisk, who you share the apartment with, is feeding quarters into a dryer. There's a young woman in a suit sitting up on the washer next to it with her shoes off, and she's been crying.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gordon",
+      "text": "Casey, this is Mara Renfro. She's on my side. She lives up on four.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "mara",
+      "text": "I didn't do it!",
+      "replies": [
+        {
+          "text": "Do what?",
+          "next": "b1"
+        },
+        {
+          "text": "It's nice to meet you.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "gordon",
+      "text": "Somebody gave you people our count on the bridges. The whole thing, everybody's name. And in order!",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "mara",
+      "text": "Is it? I'm the one who gave you our count.",
+      "next": "b1"
+    },
+    {
+      "id": "b3",
+      "who": "mara",
+      "text": "I had a sandwich with one of you. That's all I did. We talked about his boat.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "gordon",
+      "text": "So they took her off Transportation. She's got a bridge at home that you can see the river through.",
+      "replies": [
+        {
+          "text": "Did you tell them it wasn't her?",
+          "next": "c1"
+        },
+        {
+          "text": "Who had the count?",
+          "next": "c2"
+        },
+        {
+          "text": "(Put your wash in.)",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "gordon",
+      "text": "I told them. And they said, \"Then who was it, Gordon?\"",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "gordon",
+      "text": "Me. That's what gets me. I had it up here, and I never write it down.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "You put it in one sock at a time. Neither of them is looking at you.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "gordon",
+      "text": "I went over it and over it. I wasn't on the phone. I didn't have a drink. I came home, and you'd had a pizza, and I went to bed.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "mara",
+      "text": "You sit with them. Did anybody say where they got it?",
+      "replies": [
+        {
+          "text": "It was me.",
+          "next": "f1"
+        },
+        {
+          "text": "Gordon, you talk in your sleep.",
+          "next": "f2"
+        },
+        {
+          "text": "Maybe they guessed.",
+          "next": "g1",
+          "lie": "You wrote it down yourself."
+        },
+        {
+          "text": "Nobody said.",
+          "next": "g2",
+          "lie": "You know where they got it."
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "gordon",
+      "text": "What was you?",
+      "replies": [
+        {
+          "text": "I wrote it down. You say it in your sleep.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "gordon",
+      "text": "I do not.",
+      "replies": [
+        {
+          "text": "You call the roll. I wrote it down.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "gordon",
+      "text": "On what?",
+      "replies": [
+        {
+          "text": "The pizza box.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "gordon",
+      "text": "I looked for that box! I looked under the sink!",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "mara",
+      "text": "Wait. So you've known this whole time that it wasn't me?",
+      "replies": [
+        {
+          "text": "I didn't know they'd blamed you. I'll go tell them.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm sorry.",
+          "next": "e2"
+        },
+        {
+          "text": "He said it out loud. I didn't steal it.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "gordon",
+      "text": "All those names? In a row? I couldn't guess it, and they're my own people.",
+      "next": "g3"
+    },
+    {
+      "id": "g2",
+      "who": "mara",
+      "text": "No. They were all laughing about it, but nobody'd say.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "narrator",
+      "text": "She gets down off the washer and puts her shoes on, and she has to hold on to the dryer to do it. She asks if either of you has a quarter.",
+      "replies": [
+        {
+          "text": "(Give her a quarter.)",
+          "next": "e4"
+        },
+        {
+          "text": "Mara, wait. It was me.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "gordon",
+      "text": "They'll have to give it back to her. They're going to be sick about it.",
+      "end": "He goes along with you. He makes you both wait until his shirts are done.",
+      "records": [
+        "You told Gordon Lisk's side that you were the one who had the count",
+        "Gordon Lisk knows you wrote down his count"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "mara",
+      "text": "Okay. Could you go and say that to somebody besides me?",
+      "end": "She takes her wash upstairs wet. Gordon folds a towel, and he folds it again. \"What did I say about Ebner?\" he asks you.",
+      "records": [
+        "You told Mara Renfro that you were the one who had the count",
+        "Gordon Lisk knows you wrote down his count"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "gordon",
+      "text": "I was asleep. I was in my own living room.",
+      "end": "He takes his shirts out, and they aren't dry, and he puts them on the hangers anyway. That night the couch is folded up, and there's a note that says he's at the motel.",
+      "records": [
+        "Gordon Lisk moved out of the apartment over the count",
+        "Gordon Lisk knows you wrote down his count"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "mara",
+      "text": "Thanks. You're the first one of you who's been nice to me.",
+      "end": "Gordon's still standing in front of the dryer. \"In order,\" he says.",
+      "records": ["You let Mara Renfro take the blame for the count"]
+    }
+  ]
+}

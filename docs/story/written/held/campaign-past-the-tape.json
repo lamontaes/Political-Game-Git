@@ -1,0 +1,359 @@
+{
+  "id": "campaign-past-the-tape",
+  "title": "Past the tape",
+  "stage": "campaign",
+  "tone": "comic",
+  "pattern": "B31 Election Day, from inside the line",
+  "place": "The line to vote, on the wrong side of some blue tape",
+  "people": [
+    {
+      "id": "man",
+      "role": "a man who moved to town this year, married, with a child starting school",
+      "example": "",
+      "age": 36,
+      "knows_you": "Not at all",
+      "wants": "Somebody to tell him who these people are",
+      "knows": "There's a hole in his road",
+      "has_wrong": "Thinks you're just somebody in line",
+      "label": "The man in front of you"
+    },
+    {
+      "id": "audrey",
+      "role": "in charge of the line at the polls",
+      "example": "Audrey Niles",
+      "age": 57,
+      "knows_you": "Your name's in her book, twice",
+      "wants": "Nobody campaigning past the tape",
+      "knows": "The rule",
+      "has_wrong": "",
+      "label": "The woman at the table"
+    }
+  ],
+  "needs": [
+    "It's Election Day, and your name's on the ballot",
+    "You haven't voted yet",
+    "Somebody who votes where you do moved to town this year (person.moved-in)"
+  ],
+  "fills": [
+    "How far from the polls you can't campaign comes from the law there; the tape is an example",
+    "What's wrong with the road is what he says"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: a talk that keeps getting stopped by the line moving.",
+    "That states keep campaigning away from the polls is general knowledge; the page I tried didn't open."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're in line to vote, and your own name's on the ballot. There's blue tape across the floor with a sign next to it that says NO CAMPAIGNING PAST THIS LINE. You're past it. The man in front of you has taken the sample ballot off the wall.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "man",
+      "text": "Do you know anything about these people?",
+      "replies": [
+        {
+          "text": "Some of them.",
+          "next": "a3"
+        },
+        {
+          "text": "Not much.",
+          "next": "a4",
+          "lie": "One of them's you."
+        },
+        {
+          "text": "I can't really talk about it in here.",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "man",
+      "text": "Oh, good. I just moved here. I don't know anybody.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "man",
+      "text": "Me neither. I just moved here.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "man",
+      "text": "Oh. Okay. I just moved here. I don't know what you can do.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "man",
+      "text": "My wife told me to read up on it, and I said I would, and then I was painting a ceiling. What about this one? Is this one any good?",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "His thumb's right next to your name.",
+      "replies": [
+        {
+          "text": "That one's supposed to be pretty good.",
+          "next": "c1"
+        },
+        {
+          "text": "That's me.",
+          "next": "c2"
+        },
+        {
+          "text": "I've heard that one can't say no to anybody.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "audrey",
+      "text": "No campaigning past the tape, please!",
+      "replies": [
+        {
+          "text": "Yes, ma'am.",
+          "next": "c1b"
+        },
+        {
+          "text": "We're only reading it.",
+          "next": "c1b"
+        }
+      ]
+    },
+    {
+      "id": "c1b",
+      "who": "man",
+      "text": "Is she talking to us?",
+      "next": "d0"
+    },
+    {
+      "id": "c2",
+      "who": "man",
+      "text": "That's funny. No, but really.",
+      "replies": [
+        {
+          "text": "It really is me.",
+          "next": "c4"
+        },
+        {
+          "text": "(Show him your driver's license.)",
+          "next": "c5"
+        },
+        {
+          "text": "Never mind.",
+          "next": "d0"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "audrey",
+      "text": "No campaigning past the tape! That's both of you!",
+      "next": "d0b"
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "He looks at the license, and then at the ballot, and then at you. It takes him a while.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "audrey",
+      "text": "What's he got there? Is that literature?",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "man",
+      "text": "It's a driver's license!",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "man",
+      "text": "My brother's like that. He's got four dogs.",
+      "next": "d0"
+    },
+    {
+      "id": "d0",
+      "who": "man",
+      "text": "So what would you do, if you were me?",
+      "replies": [
+        {
+          "text": "Skip the ones you don't know.",
+          "next": "e1"
+        },
+        {
+          "text": "Vote for that one.",
+          "next": "f2",
+          "records": ["You asked a man for his vote past the tape"]
+        },
+        {
+          "text": "What do you care about?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d0b",
+      "who": "man",
+      "text": "See, now you've got her mad. So what would you do, if you were me?",
+      "replies": [
+        {
+          "text": "Skip the ones you don't know.",
+          "next": "e1"
+        },
+        {
+          "text": "Vote for that one. I'm not kidding.",
+          "next": "f2",
+          "records": ["You asked a man for his vote past the tape"]
+        },
+        {
+          "text": "What do you care about?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "man",
+      "text": "Well, this is weird. I've got to go in there and pick, and you're going to be standing right behind me.",
+      "replies": [
+        {
+          "text": "Pick whoever you want.",
+          "next": "e2"
+        },
+        {
+          "text": "What do you care about?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "man",
+      "text": "There's this hole in the road by us. The school bus has to come all the way over in the other lane to get around it. My kid's going to be on that bus in the fall.",
+      "replies": [
+        {
+          "text": "I'd fix that road.",
+          "next": "f2",
+          "records": ["You told a man in line to vote that you'd fix his road"]
+        },
+        {
+          "text": "I can't tell you anything in here. Find me outside, after.",
+          "next": "e3"
+        },
+        {
+          "text": "Call the town. They've got a list.",
+          "next": "e6"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "audrey",
+      "text": "That's it. You, in the back. I know who you are. I've got you right here.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "man",
+      "text": "What did they do?",
+      "swaps": [
+        {
+          "when": "chose:c5",
+          "text": "They showed me their license. I asked them to."
+        }
+      ],
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "audrey",
+      "text": "They're on it! They're on the ballot!",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "narrator",
+      "text": "Everybody in line has turned around. The man's looking at his thumb.",
+      "swaps": [
+        {
+          "when": "chose:c5",
+          "text": "Everybody in line has turned around."
+        }
+      ],
+      "replies": [
+        {
+          "text": "I'm sorry. I'll go back outside.",
+          "next": "e4"
+        },
+        {
+          "text": "We were only talking about a road.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "man",
+      "text": "You can skip them? Nobody told me you could skip them.",
+      "end": "He's done before you've got the cap off your pen. He gives you a thumbs-up on his way out.",
+      "records": [
+        "You told a man in line that he could skip the races he didn't know"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "man",
+      "text": "What if it isn't you?",
+      "end": "You tell him that's all right. He's in there a very long time. When he comes out he says, \"Good luck,\" and he doesn't look at you.",
+      "records": ["You told a man in line to pick whoever he wanted"]
+    },
+    {
+      "id": "e3",
+      "who": "man",
+      "text": "You'd stand out there? It's freezing.",
+      "end": "You wait on the other side of the tape until he comes out. \"There's a hole in the middle, too,\" he says. \"You can't see it when it's full of water.\" He still hasn't asked you who you are.",
+      "endSwaps": [
+        {
+          "when": "chose:c5",
+          "text": "You wait on the other side of the tape until he comes out. \"There's a hole in the middle, too,\" he says. \"You can't see it when it's full of water.\" He tells you he left it blank, and he says he's sorry."
+        }
+      ],
+      "records": ["You went outside the tape to hear a man out about his road"]
+    },
+    {
+      "id": "e4",
+      "who": "audrey",
+      "text": "You'll lose your place.",
+      "end": "You do. When you get back in there are fourteen people ahead of you, and every one of them knows who you are.",
+      "records": [
+        "You left the line on Election Day when you were told you'd broken the rule"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "audrey",
+      "text": "You can talk about it at home.",
+      "end": "She writes something down. She makes you stand right next to her table until it's your turn.",
+      "records": ["You were written up for campaigning past the tape"]
+    },
+    {
+      "id": "e6",
+      "who": "man",
+      "text": "I did. I'm on it. I'm number two hundred and six.",
+      "end": "He's in there for a while. On his way out he tells you there was a blank line on one of them, so he wrote in the road.",
+      "records": ["You told a man in line to call the town about his road"]
+    }
+  ]
+}

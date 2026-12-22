@@ -1,0 +1,351 @@
+{
+  "id": "thread-gordon-the-roll",
+  "title": "Here",
+  "stage": "the-work",
+  "tone": "comic",
+  "pattern": "Thread: the member from the other side who shares your apartment",
+  "place": "The apartment you share near the statehouse, at night",
+  "people": [
+    {
+      "id": "gordon",
+      "role": "a legislator from the other party who shares an apartment with you, married",
+      "example": "Rep. Gordon Lisk",
+      "age": 58,
+      "knows_you": "You split the rent",
+      "wants": "To sleep",
+      "knows": "How every one of his side is going to vote",
+      "has_wrong": "Thinks he only snores",
+      "label": "Gordon"
+    },
+    {
+      "id": "ebner",
+      "role": "a member on Gordon's side",
+      "example": "Rep. Carl Ebner",
+      "age": 60,
+      "offstage": true
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You share an apartment near the statehouse with Gordon Lisk, who's in the other party (no record keeps who shares one)",
+    "A bill to fix the state's bridges is about to come up for a vote, and it's close"
+  ],
+  "fills": [
+    "The bill is any close one; in the lines it's bridges",
+    "The names he says are the members on his side, and how they mean to vote is the game's own count",
+    "That he talks in his sleep, and that the rent went up, are the scene's own",
+    "\"He\" for Gordon comes from his record"
+  ],
+  "sources": [
+    "Seven Days, on legislators who share houses during the session, some of them across party lines (sevendaysvt.com, \"Legislative Roomies Share Boxed Wine and Political Strategies\"). Taken from it: that they do, and what they say about the kitchen.",
+    "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: two tired people, and whoever does the next practical thing."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "During the session you share an apartment near the statehouse with Representative Gordon Lisk. He's in the other party. He's asleep on the couch that folds out, and you've come through in the dark for a glass of water.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "gordon",
+      "text": "Aye.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "You stop. He's flat on his back, with his eyes shut and his mouth open.",
+      "replies": [
+        {
+          "text": "Gordon?",
+          "next": "a4"
+        },
+        {
+          "text": "(Listen.)",
+          "next": "a5"
+        },
+        {
+          "text": "(Get your water.)",
+          "next": "a6"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "gordon",
+      "text": "Here.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "gordon",
+      "text": "Aye. Aye. No.",
+      "next": "b1"
+    },
+    {
+      "id": "a6",
+      "who": "narrator",
+      "text": "You run the tap as quietly as you can. \"Mr. Speaker,\" he says, \"the pipes.\"",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "gordon",
+      "text": "Dahl, no. Ebner, no. Fuller, aye.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "You know those names. They're all on his side, and he's the one who counts them. The bridge bill's coming up in the morning. It's close, and nobody on your side knows what his side's going to do.",
+      "replies": [
+        {
+          "text": "(Get a pen.)",
+          "next": "c1"
+        },
+        {
+          "text": "What about Ebner, Gordon?",
+          "next": "c2"
+        },
+        {
+          "text": "(Wake him up.)",
+          "next": "d1"
+        },
+        {
+          "text": "(Go back to bed.)",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "All you can find to write on is a pizza box. He gives you nineteen of them, in order. In between the M's and the N's, he stops and scratches his ear.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "gordon",
+      "text": "Ebner wants a bridge.",
+      "replies": [
+        {
+          "text": "What kind of a bridge?",
+          "next": "c2b"
+        },
+        {
+          "text": "(Wake him up.)",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c2b",
+      "who": "gordon",
+      "text": "A little one.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "gordon",
+      "text": "Don't tell Casey.",
+      "replies": [
+        {
+          "text": "Don't tell Casey what?",
+          "next": "c4",
+          "records": [
+            "You found out that Gordon Lisk has been covering your part of the rent"
+          ]
+        },
+        {
+          "when": "chose:c1",
+          "text": "(Take the box back to your room.)",
+          "next": "e1"
+        },
+        {
+          "text": "(Wake him up.)",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "gordon",
+      "text": "It went up. I've got it. Don't say anything.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "You've been leaving him the same check on the counter since the session started. He's never said a word about it.",
+      "replies": [
+        {
+          "text": "(Wake him up.)",
+          "next": "d1"
+        },
+        {
+          "when": "chose:c1",
+          "text": "(Take the box back to your room.)",
+          "next": "e1"
+        },
+        {
+          "when": "chose:c1",
+          "text": "(Tear up the box.)",
+          "next": "e2"
+        },
+        {
+          "text": "(Go back to bed.)",
+          "next": "x1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "gordon",
+      "text": "What? What is it? Is it the alarm?",
+      "replies": [
+        {
+          "text": "You were talking in your sleep.",
+          "next": "d2"
+        },
+        {
+          "text": "You were snoring.",
+          "next": "e4",
+          "lie": "He was counting votes."
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "gordon",
+      "text": "What'd I say?",
+      "replies": [
+        {
+          "text": "You were calling the roll.",
+          "next": "d3"
+        },
+        {
+          "when": "chose:c4",
+          "text": "You said the rent went up.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "gordon",
+      "text": "How far did I get?",
+      "replies": [
+        {
+          "when": "chose:c1",
+          "text": "All the way.",
+          "next": "d4"
+        },
+        {
+          "text": "Far enough.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "gordon",
+      "text": "Oh, no. Oh, no, no. Are you going to use it?",
+      "replies": [
+        {
+          "text": "I don't know.",
+          "next": "e5"
+        },
+        {
+          "text": "No.",
+          "next": "e6"
+        },
+        {
+          "text": "Wouldn't you?",
+          "next": "e7"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "gordon",
+      "text": "It's forty dollars. Go to bed.",
+      "end": "He pulls the blanket up over his head. In the morning there's a check on the counter, and it's yours, and he's put it back.",
+      "records": [
+        "You found out that Gordon Lisk has been covering your part of the rent",
+        "Gordon Lisk knows he talks in his sleep"
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "You shut your door. You can still hear him through it. \"Yates,\" he says. \"No.\"",
+      "end": "In the morning he's made the coffee. He wants to know where the pizza box went.",
+      "records": [
+        "You wrote down how Gordon Lisk's side would vote while he was asleep"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "It's cardboard, so it's loud. He doesn't wake up.",
+      "end": "You push the pieces down to the bottom of the trash, and you put the coffee grounds on top.",
+      "records": [
+        "You tore up the count you'd gotten from Gordon Lisk in his sleep"
+      ]
+    },
+    {
+      "id": "x1",
+      "who": "narrator",
+      "text": "You put the pillow over your head, and you can hear him anyway.",
+      "swaps": [
+        {
+          "when": "chose:c1",
+          "text": "You leave the box on the counter with the writing down. You put the pillow over your head, and you can hear him anyway."
+        }
+      ],
+      "end": "He gets all the way to the Y's.",
+      "endSwaps": [
+        {
+          "when": "chose:c1",
+          "text": "He gets all the way to the Y's. In the morning the box is still there, right where you left it, and he's eating the last piece out of it."
+        }
+      ],
+      "records": [
+        "You heard Gordon Lisk count his side's votes in his sleep, and you didn't tell him"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "gordon",
+      "text": "Nan says that. She says it's like a truck.",
+      "end": "He turns over on his side, and that stops it.",
+      "records": ["You told Gordon Lisk that he was only snoring"]
+    },
+    {
+      "id": "e5",
+      "who": "gordon",
+      "text": "Well, at least you said so.",
+      "end": "Neither of you goes back to sleep. He makes eggs, and you both sit there and look at the stove until it's time to go.",
+      "records": ["Gordon Lisk knows you heard his count"]
+    },
+    {
+      "id": "e6",
+      "who": "gordon",
+      "text": "I would. I'd have it on the phone by now.",
+      "end": "He drags the mattress into the bathroom, and he shuts the door. In the morning you have to wake him up so you can brush your teeth.",
+      "records": [
+        "You told Gordon Lisk you wouldn't use what he said in his sleep"
+      ]
+    },
+    {
+      "id": "e7",
+      "who": "gordon",
+      "text": "Don't ask me that. I'm in my underwear.",
+      "end": "He lies there with his eyes open. So do you. You can tell, because every time the couch creaks one of you says, \"What?\"",
+      "records": ["Gordon Lisk knows you heard his count"]
+    }
+  ]
+}
