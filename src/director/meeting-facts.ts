@@ -34,6 +34,7 @@ import {
   partyTie,
 } from "../core2/modules/elections";
 import { attendedSchool, sharedHistory } from "../core2/past";
+import { jobPositionSaid } from "../core2/person-work";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { withArticle } from "../english/journal-words";
@@ -121,7 +122,7 @@ export function meetingFacts(
     flag(
       "position",
       [askerJob.id, shared.recordId],
-      withArticle(askerJob.title),
+      withArticle(jobPositionSaid(core, askerJob)),
     );
   if (
     shared &&

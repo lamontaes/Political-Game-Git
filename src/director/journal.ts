@@ -7,7 +7,7 @@ import { familyFactsOf, FAMILY_PARTNERED } from "../core2/modules/people";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import { OFFICES_MODULE_ID } from "../core2/modules/offices";
-import { jobTitleSaid, personWorkOf } from "../core2/person-work";
+import { jobPositionSaid, personWorkOf } from "../core2/person-work";
 import {
   LEGISLATURE_MODULE_ID,
   type BillRow,
@@ -363,7 +363,7 @@ function earnerMoments(
           ...(job
             ? {
                 job: {
-                  text: withArticle(jobTitleSaid(core, job)),
+                  text: withArticle(jobPositionSaid(core, job)),
                   sourceRecordIds: [job.id],
                 },
                 ...(side ? { workplace: side } : {}),
@@ -415,7 +415,7 @@ function earnerMoments(
       beat: "work",
       actFacts: {
         job: {
-          text: withArticle(jobTitleSaid(core, job)),
+          text: withArticle(jobPositionSaid(core, job)),
           sourceRecordIds: [job.id],
         },
         ...(employer ? { employer } : {}),

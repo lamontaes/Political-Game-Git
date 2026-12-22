@@ -10,7 +10,7 @@
  * never play.
  */
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
-import { jobTitleByKind } from "../core2/person-work";
+import { jobPositionSaid } from "../core2/person-work";
 import { FAMILY_MARRIED } from "../core2/modules/partnerships";
 import type { CoreState, PersonId } from "../core2/types";
 import { withArticle } from "../english/journal-words";
@@ -81,7 +81,7 @@ export function celebrationFacts(
     facts.employer = { text: organizationName(org), sourceRecordIds: cited };
     if (job.title)
       facts.position = {
-        text: withArticle(jobTitleByKind(job.title, org.name)),
+        text: withArticle(jobPositionSaid(core, job)),
         sourceRecordIds: [job.id],
       };
   }

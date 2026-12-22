@@ -265,6 +265,93 @@ export const GUARDS: readonly Guard[] = [
     command: vitest("tests/guards/game-only.test.ts"),
   },
   {
+    id: "no-native-pop-ups",
+    rule: "No pop-up the system draws on any player screen: no select list, date or color field, and no browser alert, confirm or prompt.",
+    readMore: "tests/guards/no-native-pop-ups.test.ts, its header",
+    command: vitest("tests/guards/no-native-pop-ups.test.ts"),
+  },
+  {
+    id: "panel-look",
+    rule: "Every menu wears the one approved panel.",
+    readMore: "tests/guards/panel-look.test.ts, its header",
+    command: vitest("tests/guards/panel-look.test.ts"),
+  },
+  {
+    id: "real-tables-in-play",
+    rule: "No real table is read in play unless a ruling keeps it.",
+    readMore: "tests/guards/real-tables-in-play.test.ts, its header",
+    command: vitest("tests/guards/real-tables-in-play.test.ts"),
+  },
+  {
+    id: "current-pointers",
+    rule: "The page of current files names files that exist, and nothing points at one that was replaced.",
+    readMore:
+      "tests/guards/current-pointers.test.ts, its header; docs/CURRENT.md",
+    command: vitest("tests/guards/current-pointers.test.ts"),
+  },
+  {
+    id: "place-map",
+    rule: "Every place has its parents, its chain of law, its budget, its offices and its election days: one rule for all 56 places.",
+    readMore: "scripts/core2/tooling/place-map-check.ts, its header",
+    command: [
+      "node",
+      "--import",
+      "tsx",
+      "scripts/core2/tooling/place-map-check.ts",
+      "--strict",
+    ],
+  },
+  {
+    id: "law-tables",
+    rule: "The statute tables the core reads cover every one of the 56 places, and every band recomputes from its rows.",
+    readMore: "scripts/research/check-core-research.ts, its header",
+    command: [
+      "node",
+      "--import",
+      "tsx",
+      "scripts/research/check-core-research.ts",
+    ],
+  },
+  {
+    id: "order-and-vacancy-tables",
+    rule: "The tables of executive orders and vacancies are whole and agree with themselves.",
+    readMore: "scripts/research/check-orders-and-vacancies.ts, its header",
+    command: [
+      "node",
+      "--import",
+      "tsx",
+      "scripts/research/check-orders-and-vacancies.ts",
+    ],
+  },
+  {
+    id: "stance-tables",
+    rule: "Every row that ties a view to a trait names a question the game asks and sits inside its own interval.",
+    readMore: "scripts/research/check-stance-loadings.ts, its header",
+    command: [
+      "node",
+      "--import",
+      "tsx",
+      "scripts/research/check-stance-loadings.ts",
+    ],
+  },
+  {
+    id: "housing-tables",
+    rule: "The housing law tables match what the engine reads.",
+    readMore: "scripts/research/housing-check.ts, its header",
+    command: ["node", "--import", "tsx", "scripts/research/housing-check.ts"],
+  },
+  {
+    id: "local-rules-tables",
+    rule: "Every place's rules for its local body are whole.",
+    readMore: "scripts/research/legislature-local-rules-check.ts, its header",
+    command: [
+      "node",
+      "--import",
+      "tsx",
+      "scripts/research/legislature-local-rules-check.ts",
+    ],
+  },
+  {
     id: "check-changes",
     rule: "No session edits the checks that judge it: a change adds no expected-failure, skip, only or todo mark, no known-red row, no test pinned to a named town or seed and no larger baseline, and drops no test file, case or assertion, without the CTO's line on the crew issue.",
     readMore:

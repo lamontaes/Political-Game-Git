@@ -88,6 +88,12 @@ describe("the opening story", () => {
   it("plays as the director's address scene at home, in the President's words", () => {
     const here = `${place.name} (${place.key}), seed ${seed}`;
     new BenchPlayer(core, director).select(playerId);
+    // The director's board picks the day's scenes when the day closes
+    // (#11285, `pickTheDay` on the day's end): the opening day is played
+    // to its close before its scenes are read.
+    const next = new Date(`${core.date}T00:00:00Z`);
+    next.setUTCDate(next.getUTCDate() + 1);
+    advanceCore(core, next.toISOString().slice(0, 10));
     const book = director.ledger.people.get(playerId)!;
     const entry = book.schedule.find((row) =>
       row.bindings.some((binding) => binding.typeKey === "address"),

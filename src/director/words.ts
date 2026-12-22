@@ -133,13 +133,15 @@ export const numberWord = (count: number): string =>
 /**
  * A business's or an outlet's name as people say it: an outlet's (a newspaper,
  * a station) as its record has it, since call letters are capitals by nature
- * ("KZBY"); any other by `properName`. The one place that says it, for every
+ * ("KZBY"), and a government whose treasury the world doesn't keep as its
+ * record has it ("US"); any other by `properName`. The one place that says it, for every
  * line that names where someone works.
  */
 export function businessNameSaid(org: {
   readonly name: string;
   readonly kind?: string;
 }): string {
+  if (org.kind === "government-outside") return stateInSentence(org.name);
   return org.kind === "media" ? org.name : properName(org.name);
 }
 
