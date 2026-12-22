@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { actHours } from "../../../src/core2/act-hours";
 import { advanceDate } from "../../../src/core2/calendar";
 import { chooseAct } from "../../../src/core2/choice";
 import { closenessAfter, temperedHours } from "../../../src/core2/closeness";
@@ -731,7 +732,12 @@ describe("saved actual relationship change causes", () => {
     // P15: a contact's change is its hours of time together.
     const hours =
       decision.selected!.effortHours ??
-      parameter(decision.selected!.definition.effortParameter);
+      actHours(
+        api,
+        core.people.get(actorId),
+        decision.selected!.definition,
+        otherId,
+      );
     expect(evidence.requestedChange).toBe(hours);
     expect(evidence.before).toEqual({ level: parameter("zero") });
     expect(evidence.after).toEqual({
