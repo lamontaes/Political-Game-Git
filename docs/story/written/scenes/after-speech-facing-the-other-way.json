@@ -14,7 +14,7 @@
       "knows_you": "All his life",
       "wants": "To talk to somebody while his feet warm up",
       "knows": "What the crowd looked like. He stood facing it all morning.",
-      "has_wrong": "Thinks he ought to have a feeling about it by now"
+      "has_wrong": "Thinks everybody else already knows how they feel about it"
     }
   ],
   "needs": [
@@ -184,14 +184,14 @@
     {
       "id": "b9",
       "who": "nate",
-      "text": "Huh. And how do you feel about it? Him being in there.",
+      "text": "Huh. So are you glad it's him?",
       "replies": [
         {
-          "text": "I'm glad it's him.",
+          "text": "I am. Yeah.",
           "next": "c1"
         },
         {
-          "text": "I'm not happy about it.",
+          "text": "No. I'm not.",
           "next": "d1"
         },
         {
@@ -203,103 +203,287 @@
     {
       "id": "c1",
       "who": "nate",
-      "text": "Okay. I think I am, too. I don't know. There's a guy by the window who's been saying all night we just helped put a crook in there. And I didn't say anything back.",
+      "text": "I think I am, too. I don't know. There's a guy over by the window who's been saying all night that we just helped put a crook in there. And I didn't say anything.",
       "replies": [
         {
-          "text": "You don't have to say anything back. You did your job.",
+          "text": "You don't have to. You did your job.",
           "next": "c2"
         },
         {
           "text": "Why didn't you?",
           "next": "c3"
+        },
+        {
+          "text": "Go tell him to knock it off.",
+          "next": "c4"
         }
       ]
     },
     {
       "id": "c2",
       "who": "nate",
-      "text": "I guess. It's easier when it's a flood.",
+      "text": "I guess. I like it better when it's sandbags. When you show up with sandbags, everybody's just glad to see you.",
       "next": "e1"
     },
     {
       "id": "c3",
       "who": "nate",
-      "text": "Because I've got to stand next to him tomorrow.",
-      "next": "e1"
+      "text": "Because I've got to stand next to him again tomorrow.",
+      "replies": [
+        {
+          "text": "Then let it go. He's tired, too.",
+          "next": "c2"
+        },
+        {
+          "text": "Then tell him tonight. You're going to lie there and think about it anyway.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "nate",
+      "text": "Really? Okay. Hang on.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "You hear him put the phone down. Then you can hear him talking, and then somebody else, a lot louder. It goes on for a while before he picks up again.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "nate",
+      "text": "So that didn't go great. He wants to know if I'm on the phone with my mommy.",
+      "replies": [
+        {
+          "text": "I'm sorry. I shouldn't have told you to do that.",
+          "next": "c7"
+        },
+        {
+          "text": "I'm proud of you.",
+          "next": "c8"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "who": "nate",
+      "text": "No, I wanted to. I just figured I'd be better at it.",
+      "next": "e5"
+    },
+    {
+      "id": "c8",
+      "who": "nate",
+      "text": "Yeah? You're not the one who's got to sleep in here.",
+      "next": "e5"
     },
     {
       "id": "d1",
       "who": "nate",
-      "text": "Okay. There were people out there who were mad about it, too. They wouldn't look at me.",
+      "text": "You're not the only one. There were some people across the street with signs, and they yelled the whole time. He was way too far off to hear them. So they were pretty much yelling at us.",
       "replies": [
         {
-          "text": "I'd have looked at you.",
+          "text": "I'd never yell at you.",
           "next": "d2"
         },
         {
-          "text": "They weren't mad at you, Nate.",
+          "text": "They weren't mad at you. They were mad at the uniform.",
           "next": "d3"
+        },
+        {
+          "text": "I might have been out there with them.",
+          "next": "d4"
         }
       ]
     },
     {
       "id": "d2",
       "who": "nate",
-      "text": "Yeah. Okay. I know you would.",
+      "text": "I know. I kept looking for you, though. I knew you were at home, and I still looked.",
       "next": "e2"
     },
     {
       "id": "d3",
       "who": "nate",
-      "text": "I know. It felt like it.",
+      "text": "I was in it, though.",
+      "replies": [
+        {
+          "text": "I know. I'm sorry. That sounds awful.",
+          "next": "e2"
+        },
+        {
+          "text": "You don't have to stay in it forever.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "nate",
+      "text": "I'm not trying to get out. I like it. I just didn't like today.",
+      "next": "e6"
+    },
+    {
+      "id": "d4",
+      "who": "nate",
+      "text": "With me standing there?",
+      "replies": [
+        {
+          "text": "Not yelling at you. At him.",
+          "next": "d6"
+        },
+        {
+          "text": "Somebody's got to say it, Nate.",
+          "next": "d7"
+        },
+        {
+          "text": "No. I'd have seen you and gone home.",
+          "next": "d2b"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "nate",
+      "text": "I just told you, he couldn't hear it. We could.",
+      "next": "e4"
+    },
+    {
+      "id": "d7",
+      "who": "nate",
+      "text": "Okay. Well, they said it.",
+      "next": "e4"
+    },
+    {
+      "id": "d2b",
+      "who": "nate",
+      "text": "Okay. Good. I kept looking for you, is the thing. I knew you were at home, and I still looked.",
       "next": "e2"
     },
     {
       "id": "f1",
       "who": "nate",
-      "text": "Me neither. Everybody here's got it all figured out, and I'm too tired.",
+      "text": "Me neither. Everybody in here's got it all figured out, and they keep asking me.",
       "replies": [
         {
-          "text": "Then go to sleep.",
+          "text": "What do you tell them?",
+          "next": "f2"
+        },
+        {
+          "text": "You don't have to know tonight. Go to sleep.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "nate",
+      "text": "That I'm tired. I am, too. But I don't know when you're supposed to know. Will you tell me what you think, when you've got it figured out?",
+      "replies": [
+        {
+          "text": "I'll call you and tell you.",
           "next": "e3"
         },
         {
-          "text": "You don't have to figure it out tonight.",
-          "next": "e3"
+          "text": "No. You're going to have to work that out yourself.",
+          "next": "e7"
         }
       ]
+    },
+    {
+      "id": "f3",
+      "who": "nate",
+      "text": "I'm trying. There's a guy in here who snores like a truck.",
+      "next": "e8"
     },
     {
       "id": "e1",
       "who": "nate",
       "text": "They're turning the lights off on us. Don't tell Mom I sounded weird.",
+      "end": "He's home on Sunday.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you're glad about the President"
+      ],
       "swaps": [
         {
           "when": "your mother has died",
           "text": "They're turning the lights off on us. I'll call you when I'm home."
         }
-      ],
-      "end": "He's home on Sunday.",
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "nate",
+      "text": "They're turning the lights off. I've got to find someplace else to put my stuff.",
+      "end": "He moves his blanket to the other side of the copy machine.",
       "records": [
         "Nate stood guard at the inauguration",
-        "You told Nate you're glad about the President"
+        "You told Nate you're glad about the President",
+        "You told Nate to stand up to a man in his unit about the President, and he did"
       ]
     },
     {
       "id": "e2",
       "who": "nate",
       "text": "They're turning the lights off on us. I'll call you when I'm home, okay?",
-      "end": "He's home on Sunday, and he calls.",
+      "end": "He calls on Sunday, from home.",
       "records": [
         "Nate stood guard at the inauguration",
         "You told Nate you're not happy about the President"
       ]
     },
     {
+      "id": "e6",
+      "who": "nate",
+      "text": "I've got to go. They want everybody off the phone.",
+      "end": "He hangs up before you can say anything else.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you're not happy about the President",
+        "You told Nate he could get out of the National Guard, and he doesn't want to"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "nate",
+      "text": "I'm going to go to sleep. They get us up early.",
+      "end": "He doesn't tell you when he'll be home, and you don't ask.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you're not happy about the President",
+        "You told Nate you might have been in the crowd that was yelling",
+        "Nate is hurt"
+      ]
+    },
+    {
       "id": "e3",
       "who": "nate",
-      "text": "Okay. They're turning the lights off on us anyway. Good night.",
+      "text": "Okay. Don't forget. Everybody says they'll call me.",
+      "end": "Somebody near him tells him to shut up, and then he's gone.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you hadn't made up your mind",
+        "You told Nate you'd call and tell him what you think of the President"
+      ]
+    },
+    {
+      "id": "e7",
+      "who": "nate",
+      "text": "I was afraid you'd say that. Okay. Good night.",
       "end": "He's home on Sunday.",
+      "records": [
+        "Nate stood guard at the inauguration",
+        "You told Nate you hadn't made up your mind"
+      ]
+    },
+    {
+      "id": "e8",
+      "who": "nate",
+      "text": "Good night. Hey, thanks for picking up.",
+      "end": "He hangs up.",
       "records": [
         "Nate stood guard at the inauguration",
         "You told Nate you hadn't made up your mind"

@@ -12,7 +12,7 @@
       "example": "Omar Said",
       "age": 33,
       "knows_you": "Since the summer",
-      "wants": "Something to put in the empty box",
+      "wants": "A third word to put under your name before the print shop closes",
       "knows": "The printer closes in ten minutes",
       "has_wrong": "Believes whatever you say next"
     }
@@ -32,21 +32,17 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Omar, who runs your campaign, has the flyer up against the steering wheel. There's your picture, and \"Neighbor,\" and \"Worker,\" and then a box with nothing in it.",
+      "text": "Omar, who runs your campaign, has your first flyer up against the steering wheel. There's your picture and your name, and under your name it says \"Neighbor\" and \"Worker.\" There's a blank space where a third word goes.",
       "next": "a2"
     },
     {
       "id": "a2",
       "who": "omar",
-      "text": "He closes at six. I need one more. What have you ever won?",
+      "text": "The print shop closes in ten minutes, and I've only got two words. It looks like we ran out of things to say about you. What have you ever won?",
       "replies": [
         {
-          "text": "A spelling bee, in fifth grade.",
+          "text": "Nothing. I don't think I've ever won anything.",
           "next": "b1"
-        },
-        {
-          "text": "Nothing. Leave it blank.",
-          "next": "b2"
         },
         {
           "text": "I was on the softball team that won state.",
@@ -57,22 +53,52 @@
           ]
         },
         {
-          "text": "I kept the book for the softball team that won state.",
+          "text": "I kept score for the softball team that won state.",
           "next": "b4"
+        },
+        {
+          "text": "Does it have to be something I won?",
+          "next": "b2"
         }
       ]
     },
     {
       "id": "b1",
       "who": "omar",
-      "text": "I can't put \"Speller.\" Can I? \"Speller.\"",
-      "next": "c1"
+      "text": "Everybody's won something. A raffle. I don't care. If you don't give me anything, I'm putting \"Fighter,\" and everybody's got \"Fighter.\"",
+      "replies": [
+        {
+          "text": "I was on a softball team once. We won state.",
+          "next": "b3",
+          "lie": "You kept the scorebook for a few games. You weren't on the team.",
+          "records": [
+            "You told Omar Said you were on the softball team that won state, and you weren't"
+          ]
+        },
+        {
+          "text": "I won a spelling bee in fifth grade.",
+          "next": "c1"
+        },
+        {
+          "text": "I haven't fought anybody.",
+          "next": "c2"
+        }
+      ]
     },
     {
       "id": "b2",
       "who": "omar",
-      "text": "I can't leave it blank, it looks like it fell off.",
-      "next": "c1"
+      "text": "No. It has to be something people can read on their way to the trash can. What do you do that other people don't?",
+      "replies": [
+        {
+          "text": "I call people back.",
+          "next": "d1"
+        },
+        {
+          "text": "I don't know. I show up.",
+          "next": "c3"
+        }
+      ]
     },
     {
       "id": "b3",
@@ -84,7 +110,7 @@
           "next": "e1"
         },
         {
-          "text": "Wait. Take that out. I only kept the book.",
+          "text": "Wait. Don't put that. I wasn't on the team. I kept score.",
           "next": "b4"
         }
       ]
@@ -92,21 +118,63 @@
     {
       "id": "b4",
       "who": "omar",
-      "text": "Like, the scores? That's kind of great. That's kind of sad. I don't know which one it is.",
-      "next": "c1"
+      "text": "Like, in the book? With the pencil? Huh. I kind of like it. I don't know what anybody's going to do with it, but I like it.",
+      "replies": [
+        {
+          "text": "Then put it on there. \"Kept Score.\"",
+          "next": "e3"
+        },
+        {
+          "text": "It's not enough. Just put \"Fighter.\"",
+          "next": "e2"
+        }
+      ]
     },
     {
       "id": "c1",
       "who": "omar",
-      "text": "Okay. \"Fighter.\" Everybody's got \"Fighter.\" Nobody ever asks who you fought.",
+      "text": "I can't put \"Speller.\" Can I? No. I can't put that.",
+      "next": "c4"
+    },
+    {
+      "id": "c2",
+      "who": "omar",
+      "text": "Nobody's ever going to ask you who you fought.",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "omar",
+      "text": "I love you, but that's what you say about a plumber.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "A man in the print shop comes to the door and looks out at the car.",
       "replies": [
         {
-          "text": "Fine. Go. He's turning the sign around.",
+          "text": "Okay. Put \"Fighter.\" Go.",
           "next": "e2"
         },
         {
-          "text": "No. Put \"Kept Score.\"",
-          "next": "e3"
+          "text": "Put that I call people back. I do.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "omar",
+      "text": "Do you? Because if I print that, they're going to call.",
+      "replies": [
+        {
+          "text": "Then I'll call them back. Print it.",
+          "next": "e4"
+        },
+        {
+          "text": "You're right. Put \"Fighter.\"",
+          "next": "e2"
         }
       ]
     },
@@ -123,16 +191,32 @@
     {
       "id": "e2",
       "who": "omar",
-      "text": "Stay in the car. If anybody comes, say you're waiting on somebody.",
-      "end": "He gets his foot in the door.",
-      "records": ["Your first flyer is at the printer"]
+      "text": "\"Neighbor, Worker, Fighter.\" Okay. Nobody's going to read it, but nobody's going to be mad about it.",
+      "end": "He runs in with it.",
+      "records": [
+        "Your first flyer is at the printer",
+        "Your flyer calls you a fighter, and you told Omar Said to put it there"
+      ]
     },
     {
       "id": "e3",
       "who": "omar",
       "text": "You're going to have to explain that at every single door.",
-      "end": "He goes in with it anyway.",
-      "records": ["Your first flyer is at the printer"]
+      "end": "He runs in with it anyway.",
+      "records": [
+        "Your first flyer is at the printer",
+        "Your flyer says you kept score, and you did"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "omar",
+      "text": "Then I'm putting your phone number on it. Your real one.",
+      "end": "He writes it across the bottom and runs in.",
+      "records": [
+        "Your first flyer is at the printer",
+        "Your flyer says you call people back, and it has your own phone number on it"
+      ]
     }
   ]
 }

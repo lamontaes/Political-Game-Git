@@ -12,18 +12,18 @@
       "age": 54,
       "knows_you": "Has worked in the same building as you for a while; likes you fine",
       "wants": "To pay out the money and be done before the shift starts",
-      "knows": "Exactly how long the speech ran. She timed it.",
-      "has_wrong": "Nothing. She has it in writing."
+      "knows": "Exactly how long the speech ran, and where she stopped the clock",
+      "has_wrong": "Thinks it'll go faster if you and Hector settle it"
     },
     {
       "id": "hector",
-      "role": "another coworker",
+      "role": "another coworker, married",
       "example": "Hector Ruiz",
       "age": 38,
       "knows_you": "Says hello",
       "wants": "The money, and somebody to agree with him about the speech",
-      "knows": "What the speech said; he watched it with his wife",
-      "has_wrong": "Thinks the blessing at the end doesn't count"
+      "knows": "When the President said \"God bless you.\" He watched the clock, too.",
+      "has_wrong": "Thinks you're with him, because you nodded once while he was talking"
     }
   ],
   "needs": [
@@ -35,7 +35,7 @@
   },
   "fills": [
     "Casey stands in for the player's own first name",
-    "The length is the speech's real running time in this world, with the two guesses on either side of it",
+    "The length is the speech's real running time in this world, stopped at the last \"thank you.\" The two guesses are on either side of it, and the seconds of clapping before it decide which one is closer.",
     "\"He\", \"him\" and \"his\" for the President follow the President's own record, and so do everybody else's"
   ],
   "sources": [
@@ -47,26 +47,26 @@
     {
       "id": "p1",
       "who": "narrator",
-      "text": "Lorraine, who runs all the pools at work, is waiting for you by the time clock. She's got an envelope in one hand and a legal pad in the other.",
+      "text": "Everybody at work put two dollars in a pool on how long the President would talk. You guessed twelve minutes. Lorraine, who runs it, is waiting for you by the time clock with an envelope.",
+      "next": "p2",
       "swaps": [
         {
           "when": "met",
-          "text": "Lorraine is waiting for you by the time clock. She's got an envelope in one hand and a legal pad in the other."
+          "text": "Everybody at work put two dollars in Lorraine's pool on how long the President would talk. You guessed twelve minutes. She's waiting for you by the time clock with an envelope."
         }
-      ],
-      "next": "p2"
+      ]
     },
     {
       "id": "p2",
       "who": "lorraine",
-      "text": "The President talked for eleven minutes and forty seconds. I stood there and timed it. I put you down for twelve, because you never got around to it, and I paid your two dollars. So that's you.",
+      "text": "Eleven minutes and forty seconds. You had twelve, and nobody got any closer than that. It's forty-four dollars, and two of it was yours to start with.",
       "replies": [
         {
-          "text": "I won? How much?",
+          "text": "Are you serious? I never win anything.",
           "next": "p3a"
         },
         {
-          "text": "Did you count the part where he stood there waiting for people to sit down?",
+          "text": "How did you time it?",
           "next": "p3b"
         }
       ]
@@ -74,227 +74,360 @@
     {
       "id": "p3a",
       "who": "lorraine",
-      "text": "Forty-four dollars. And you owe me two. Don't wave it around. Hector had eleven, and he's been after me since I got out of my car.",
+      "text": "Well, you won this. Put it away before Hector gets here. He had eleven, and he's been after me about it since the parking lot.",
       "next": "p4"
     },
     {
       "id": "p3b",
       "who": "lorraine",
-      "text": "I started when he opened his mouth. It's right here on the top line. Why are you arguing? You won. Hector had eleven, and he's the one who ought to be arguing.",
+      "text": "On my phone, standing up in my own living room. I stopped it when he said thank you. Hector had eleven, and he's been after me about it since the parking lot.",
       "next": "p4"
     },
     {
       "id": "p4",
       "who": "narrator",
-      "text": "Hector, who loads trucks on your shift, comes around the corner, eating an egg sandwich out of the paper. He sees the envelope.",
+      "text": "Hector comes around the corner, eating an egg sandwich out of the paper. He sees the envelope.",
       "next": "p5"
     },
     {
       "id": "p5",
       "who": "hector",
-      "text": "Did she tell you about the God bless you? Because the speech was over, and then he said God bless you. That's not the speech. That's after.",
-      "replies": [
-        {
-          "text": "He was still talking. It counts.",
-          "next": "f1"
-        },
-        {
-          "text": "Forget the clock. What about what he said?",
-          "next": "g1"
-        },
-        {
-          "text": "You want to split it?",
-          "next": "h1"
-        }
-      ]
+      "text": "No. Come on. He was done at eleven twenty. He said, \"God bless you,\" and that's the end, everybody knows that's the end. After that he just stood there while they clapped, and she let the clock run.",
+      "next": "p6"
     },
     {
-      "id": "f1",
-      "who": "hector",
-      "text": "You would say that. I'd say it too, if I had twelve.",
-      "next": "f2"
-    },
-    {
-      "id": "f2",
+      "id": "p6",
       "who": "lorraine",
-      "text": "It takes five seconds to say God bless you, Hector. You're still off by half a minute.",
+      "text": "And then he said thank you. That's talking. I stopped it when he quit talking.",
+      "next": "p7"
+    },
+    {
+      "id": "p7",
+      "who": "hector",
+      "text": "Eleven twenty is closer to me. Eleven forty is closer to Casey. So it matters, Lorraine.",
+      "next": "p8"
+    },
+    {
+      "id": "p8",
+      "who": "lorraine",
+      "text": "I'm not going to stand here and do this all morning. Casey, it's your money. What do you want me to do with it?",
       "replies": [
         {
-          "text": "Did either of you listen to it, or just time it?",
-          "next": "g1"
+          "text": "I want you to give it to me. He was still talking.",
+          "next": "a1"
         },
         {
-          "text": "Thanks, Lorraine.",
-          "next": "e1"
+          "text": "Give it to Hector. It was over at \"God bless you.\"",
+          "next": "b1"
+        },
+        {
+          "text": "Split it. Half for him and half for me.",
+          "next": "c1"
         }
       ]
+    },
+    {
+      "id": "a1",
+      "who": "hector",
+      "text": "Okay. Fine. Take it. I hope you have a great time with it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "lorraine",
+      "text": "Here. Sign my list, so nobody says I kept it.",
+      "next": "g0"
+    },
+    {
+      "id": "b1",
+      "who": "lorraine",
+      "text": "You don't have to do that. You won it fair.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "hector",
+      "text": "Lorraine! Let people be nice!",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "She gives him the envelope. He looks in it, and then he looks a little embarrassed, and he puts it in his back pocket.",
+      "next": "g0"
+    },
+    {
+      "id": "c1",
+      "who": "hector",
+      "text": "Wait, really? Half?",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "lorraine",
+      "text": "Twenty-two and twenty-two. And you're both going to sign for it, so I don't have to hear about this again.",
+      "next": "g0"
+    },
+    {
+      "id": "g0",
+      "who": "hector",
+      "text": "You know she didn't even listen to it? She just timed it.",
+      "next": "g1"
     },
     {
       "id": "g1",
-      "who": "hector",
-      "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
-      "heard": "liked",
-      "next": "g1b"
-    },
-    {
-      "id": "g1b",
-      "who": "hector",
-      "text": "He wants to break up the big companies and keep a tighter hand on whatever's left.",
-      "heard": "stand",
-      "version": 2,
+      "who": "lorraine",
+      "text": "I can do both. I heard him fine.",
       "next": "g2"
     },
     {
       "id": "g2",
       "who": "lorraine",
       "text": "He's going to pick a fight with every big company in the country, and I don't see how that gets anybody a job.",
-      "heard": "doubted",
-      "next": "g2b"
-    },
-    {
-      "id": "g2b",
-      "who": "hector",
-      "text": "Well, that's two against one, Lorraine. Casey's with me.",
-      "next": "g3"
+      "next": "g3",
+      "heard": "doubted"
     },
     {
       "id": "g3",
+      "who": "hector",
+      "text": "I liked it. Somebody finally said out loud who's been doing this to people.",
+      "next": "g4",
+      "heard": "liked"
+    },
+    {
+      "id": "g4",
+      "who": "hector",
+      "text": "And Casey's with me. So that's two against one.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
       "who": "narrator",
-      "text": "He hasn't asked you. Lorraine looks at you over the legal pad.",
+      "text": "You never told him that. Lorraine looks at you.",
       "replies": [
         {
           "text": "(Let him say it.)",
-          "next": "g4a"
+          "next": "h1"
         },
         {
           "text": "When did I say that?",
-          "next": "g4b"
+          "next": "i1"
         },
         {
-          "text": "I'm with the forty-four dollars.",
-          "next": "g4c"
-        }
-      ]
-    },
-    {
-      "id": "g4a",
-      "who": "hector",
-      "text": "See? And my wife makes three.",
-      "replies": [
-        {
-          "text": "What did your wife like about it?",
-          "next": "g5a"
+          "text": "I did like some of it.",
+          "next": "j1"
         },
         {
-          "text": "We'd better clock in.",
-          "next": "e2"
+          "text": "I'm not doing this at work.",
+          "next": "k1"
         }
       ]
-    },
-    {
-      "id": "g5a",
-      "who": "hector",
-      "text": "She got one look at him and said, \"That one had a strict mother.\" I don't know. She just says things like that. But she shut off the stove and sat down for it, and she doesn't sit down.",
-      "next": "e2"
-    },
-    {
-      "id": "g4b",
-      "who": "lorraine",
-      "text": "He never did, Hector. You just heard it. I'm not saying the President's a bad person. I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me.",
-      "swaps": [
-        {
-          "when": "you're a woman",
-          "text": "She never did, Hector. You just heard it. I'm not saying the President's a bad person. I've been here a long time, and I've heard a lot of them say it. I had one of them shake my hand, right out there by the trucks, and he said this place would always be here for me."
-        }
-      ],
-      "replies": [
-        {
-          "text": "It is still here.",
-          "next": "g5b"
-        },
-        {
-          "text": "Which one was that?",
-          "next": "g5b"
-        }
-      ]
-    },
-    {
-      "id": "g5b",
-      "who": "lorraine",
-      "text": "Half of it is. You never saw it with the second shift running.",
-      "next": "e3"
-    },
-    {
-      "id": "g4c",
-      "who": "lorraine",
-      "text": "Smart. That's how I've lasted.",
-      "next": "e1"
     },
     {
       "id": "h1",
-      "who": "hector",
-      "text": "Wait, seriously?",
+      "who": "lorraine",
+      "text": "Huh. I wouldn't have guessed that. You never said.",
       "replies": [
         {
-          "text": "Sure. You were closer than anybody else.",
+          "text": "You never asked me.",
           "next": "h2"
         },
         {
-          "text": "Half. And then I don't hear about it again.",
-          "next": "h3"
+          "text": "I don't know where he got it, Lorraine.",
+          "next": "i1"
         }
       ]
     },
     {
       "id": "h2",
-      "who": "lorraine",
-      "text": "He was not. The girl in the office had eleven fifteen. Don't tell her I said so, I already threw out her slip.",
-      "next": "e4"
+      "who": "hector",
+      "text": "I've got to tell the guys at my table. They had you down for the other side.",
+      "next": "e1"
     },
     {
-      "id": "h3",
+      "id": "i1",
       "who": "hector",
-      "text": "You won't hear one word. I'll tell everybody else, but you won't hear it.",
-      "next": "e4"
+      "text": "You were nodding! Yesterday, when I was talking about him. You stood right there and nodded.",
+      "replies": [
+        {
+          "text": "I was being polite.",
+          "next": "i2"
+        },
+        {
+          "text": "That doesn't mean I agree with you.",
+          "next": "i3"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "who": "lorraine",
+      "text": "We all do it, Hector. It's how you get to go to lunch.",
+      "next": "e2"
+    },
+    {
+      "id": "i3",
+      "who": "hector",
+      "text": "Then what does it mean? I'm talking, and you're going like this.",
+      "next": "i2"
+    },
+    {
+      "id": "j1",
+      "who": "hector",
+      "text": "See? Tell her which part.",
+      "replies": [
+        {
+          "text": "That letter from the insurance company, with the tape on it. I keep thinking about that.",
+          "next": "j2",
+          "heard": "picture"
+        },
+        {
+          "text": "I'd have to think about it. I just didn't hate it.",
+          "next": "j3"
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "who": "hector",
+      "text": "That's the part my wife liked. She turned off the stove and sat down for it.",
+      "next": "e3"
+    },
+    {
+      "id": "j3",
+      "who": "lorraine",
+      "text": "That's not two against one, Hector. That's one and a half.",
+      "next": "e3"
+    },
+    {
+      "id": "k1",
+      "who": "hector",
+      "text": "We're not at work yet. I haven't clocked in.",
+      "replies": [
+        {
+          "text": "Well, I'm about to.",
+          "next": "e4"
+        },
+        {
+          "text": "All right. I liked some of it. Is that what you want?",
+          "next": "j1"
+        }
+      ]
     },
     {
       "id": "e1",
-      "who": "hector",
-      "text": "Go ahead, take it. You can buy the doughnuts.",
-      "end": "You're forty-two dollars ahead.",
+      "who": "narrator",
+      "text": "He's telling somebody before you've even clocked in. Lorraine doesn't say anything else to you.",
+      "end": "By lunch, somebody you've never talked to has shaken your hand.",
       "records": [
-        "You came out 42 dollars ahead in the pool at work",
-        "You didn't say what you thought of the speech"
+        "Hector tells people you're with the President, and you let him",
+        {
+          "when": "chose:a1",
+          "text": "You came out 42 dollars ahead in the pool at work"
+        },
+        {
+          "when": "chose:b1",
+          "text": "You gave Hector the money you won in the pool at work"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You split your winnings with Hector"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You came out 20 dollars ahead in the pool at work"
+        }
       ]
     },
     {
       "id": "e2",
       "who": "narrator",
-      "text": "The horn goes. Hector folds the last of the sandwich into his mouth and holds the door for you with his foot.",
-      "end": "You're forty-two dollars ahead. Hector counts you as somebody who agrees with him.",
+      "text": "Hector looks at her, and he looks at you. He takes the rest of his sandwich to the other end of the room.",
+      "end": "He walks past you the next morning without saying hello.",
+      "endSwaps": [
+        {
+          "when": "chose:b1",
+          "text": "He takes your forty-four dollars with him."
+        },
+        {
+          "when": "chose:c1",
+          "text": "He takes his half with him."
+        }
+      ],
       "records": [
-        "You came out 42 dollars ahead in the pool at work",
-        "Hector tells people you're with the President, and you let him"
+        "You wouldn't let Hector say you were with the President",
+        {
+          "when": "chose:a1",
+          "text": "You came out 42 dollars ahead in the pool at work"
+        },
+        {
+          "when": "chose:b1",
+          "text": "You gave Hector the money you won in the pool at work"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You split your winnings with Hector"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You came out 20 dollars ahead in the pool at work"
+        }
       ]
     },
     {
       "id": "e3",
       "who": "lorraine",
-      "text": "Anyway. That's your money. Go on, before they dock you.",
-      "end": "You're forty-two dollars ahead. Lorraine tells you more than she used to.",
+      "text": "All right. I'm outnumbered. Go clock in, the both of you.",
+      "swaps": [
+        {
+          "when": "chose:j3",
+          "text": "Go clock in, the both of you."
+        }
+      ],
+      "end": "Hector saves you a seat at lunch.",
       "records": [
-        "You came out 42 dollars ahead in the pool at work",
-        "You wouldn't let Hector say you were with the President"
+        "You told Hector and Lorraine that you liked some of what the President said",
+        {
+          "when": "chose:a1",
+          "text": "You came out 42 dollars ahead in the pool at work"
+        },
+        {
+          "when": "chose:b1",
+          "text": "You gave Hector the money you won in the pool at work"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You split your winnings with Hector"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You came out 20 dollars ahead in the pool at work"
+        }
       ]
     },
     {
       "id": "e4",
-      "who": "narrator",
-      "text": "Lorraine counts it out twice, twenty-two and twenty-two, and makes you both sign the pad.",
-      "end": "You and Hector each come out twenty dollars ahead.",
+      "who": "lorraine",
+      "text": "Smart. That's how I've lasted.",
+      "end": "You clock in four minutes early.",
       "records": [
-        "You split your winnings with Hector",
-        "You came out 20 dollars ahead in the pool at work"
+        "You didn't say what you thought of the speech",
+        {
+          "when": "chose:a1",
+          "text": "You came out 42 dollars ahead in the pool at work"
+        },
+        {
+          "when": "chose:b1",
+          "text": "You gave Hector the money you won in the pool at work"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You split your winnings with Hector"
+        },
+        {
+          "when": "chose:c1",
+          "text": "You came out 20 dollars ahead in the pool at work"
+        }
       ]
     }
   ]

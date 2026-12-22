@@ -8,13 +8,13 @@
   "people": [
     {
       "id": "doug",
-      "role": "a friend from down the street",
+      "role": "a friend from down the street, who's run the picnic by himself every summer",
       "example": "Doug Pellar",
       "age": 49,
       "knows_you": "You carpooled for ten years",
-      "wants": "To run the picnic, which he's never said out loud",
+      "wants": "To run the picnic again, and to have people want him to",
       "knows": "Everything about the grills",
-      "has_wrong": "Thinks you put them up to it"
+      "has_wrong": "Thinks nobody ever offered to help"
     },
     {
       "id": "bea",
@@ -22,8 +22,8 @@
       "example": "Bea Lowry",
       "age": 71,
       "knows_you": "Your mother's friend",
-      "wants": "To go home",
-      "knows": "Who voted for who. It was folded paper, but she knows handwriting.",
+      "wants": "To get one name on the form and go home",
+      "knows": "She offered to help Doug three years in a row, and he said no",
       "has_wrong": ""
     }
   ],
@@ -32,7 +32,8 @@
     "You're not in office"
   ],
   "fills": [
-    "The committee is any group you belong to; the picnic is an example"
+    "The committee is any group you belong to; the picnic is an example",
+    "Casey stands in for the player's own first name"
   ],
   "sources": [
     "docs/story/scene-patterns.json, A08, the branch where somebody else is nominated, too, and you see them every week.",
@@ -43,36 +44,36 @@
     {
       "id": "a1",
       "who": "narrator",
-      "text": "Bea Lowry, who's running the meeting, has unfolded the last piece of paper. She makes two stacks and squares them up with her thumbs.",
+      "text": "You're on the committee for the Labor Day picnic, and tonight you're all picking somebody to run it. Bea, who runs the meetings, has unfolded the last piece of paper. There are two stacks on the table in front of her.",
       "next": "a2"
     },
     {
       "id": "a2",
       "who": "bea",
-      "text": "Nine for Doug. Nine for Casey.",
+      "text": "That's nine for Doug and nine for Casey.",
       "next": "a3"
     },
     {
       "id": "a3",
       "who": "narrator",
-      "text": "Doug, who drove you to work for ten years, laughs. Nobody else does, and he stops.",
+      "text": "Your friend Doug has run the picnic by himself every summer. He turns around in his chair and looks at you.",
       "next": "a4"
     },
     {
       "id": "a4",
       "who": "doug",
-      "text": "I didn't even know you wanted it.",
+      "text": "You didn't tell me you wanted it.",
       "replies": [
         {
-          "text": "I don't.",
+          "text": "I don't. Somebody else put my name in.",
           "next": "b1"
         },
         {
-          "text": "I didn't know you did.",
+          "text": "I was going to tell you.",
           "next": "b2"
         },
         {
-          "text": "Neither did I. Who put me up?",
+          "text": "I didn't know if you wanted to do it again.",
           "next": "b3"
         }
       ]
@@ -80,32 +81,32 @@
     {
       "id": "b1",
       "who": "doug",
-      "text": "Then why'd nine people think you did?",
+      "text": "Well, nine people think you do.",
       "next": "c1"
     },
     {
       "id": "b2",
       "who": "doug",
-      "text": "I don't. I don't want it. I've done the grills for twelve years, is all.",
+      "text": "When? I saw you this morning.",
       "next": "c1"
     },
     {
       "id": "b3",
-      "who": "bea",
-      "text": "It's folded paper, honey. That's the point of folding it.",
+      "who": "doug",
+      "text": "Why wouldn't I? Who said I didn't?",
       "next": "c1"
     },
     {
       "id": "c1",
       "who": "bea",
-      "text": "There's nineteen of us. Somebody didn't put one in.",
+      "text": "There's nineteen of us here, and I've got eighteen votes. Who didn't put one in?",
       "replies": [
         {
-          "text": "That was me.",
+          "text": "Me. I didn't feel right about it.",
           "next": "d1"
         },
         {
-          "text": "(Say nothing.)",
+          "text": "(Don't say anything.)",
           "next": "d2"
         }
       ]
@@ -113,125 +114,125 @@
     {
       "id": "d1",
       "who": "doug",
-      "text": "You didn't vote?",
-      "replies": [
-        {
-          "text": "I figured you had it.",
-          "next": "d3"
-        },
-        {
-          "text": "I didn't want to vote for myself, and I didn't want to vote against you.",
-          "next": "d3"
-        }
-      ]
+      "text": "So now it's up to you. That's great.",
+      "next": "d3"
     },
     {
       "id": "d2",
       "who": "narrator",
-      "text": "Bea looks at you, and then at your hand, which has a piece of folded paper in it.",
+      "text": "It's quiet. Then a man in the back says, \"I don't think Casey did.\"",
       "next": "d2b"
     },
     {
       "id": "d2b",
       "who": "doug",
-      "text": "What's it say?",
-      "replies": [
-        {
-          "text": "It's blank.",
-          "next": "d3"
-        },
-        {
-          "text": "It says Doug.",
-          "next": "f1"
-        },
-        {
-          "text": "It says Casey.",
-          "next": "g1"
-        }
-      ]
+      "text": "And you were just going to sit there?",
+      "next": "d3"
     },
     {
       "id": "d3",
       "who": "bea",
-      "text": "Well, vote now. I've got a roast in.",
+      "text": "Well, somebody has to have it, and I want to go home. Casey, just say it out loud. Who's it going to be?",
       "replies": [
         {
           "text": "Doug.",
           "next": "f1"
         },
         {
-          "text": "Me.",
+          "text": "I'll vote for me.",
           "next": "g1"
         },
         {
-          "text": "Flip a coin.",
+          "text": "Why did nine of you want me? I've never done this.",
           "next": "h1"
         },
         {
-          "text": "Let's both do it.",
+          "text": "What if we both did it?",
+          "next": "i1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "Nobody wants to go first. Then a woman with a baby on her lap says, \"Doug does the whole thing himself, and then he's mad all day because nobody helped.\"",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "doug",
+      "text": "Nobody ever offered!",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "bea",
+      "text": "I offered, Doug. I offered three years in a row. You said it was easier if you did it.",
+      "replies": [
+        {
+          "text": "Then I vote for Doug, if he lets people help.",
+          "next": "f3"
+        },
+        {
+          "text": "Then I'll do it. I vote for me.",
+          "next": "g1"
+        },
+        {
+          "text": "What if Doug and I both did it?",
           "next": "i1"
         }
       ]
     },
     {
       "id": "f1",
-      "who": "narrator",
-      "text": "Doug puts his hands in his pockets. He takes them out again.",
-      "next": "f2"
-    },
-    {
-      "id": "f2",
       "who": "doug",
       "text": "You don't have to do that.",
       "replies": [
         {
-          "text": "You know the grills.",
-          "next": "e1"
+          "text": "I know. But you want it, and I don't.",
+          "next": "f2"
         },
         {
-          "text": "I think you'd be better at it.",
+          "text": "I'll do it if you let people help you this time.",
           "next": "f3"
         }
       ]
     },
     {
+      "id": "f2",
+      "who": "bea",
+      "text": "Ten to nine. It's Doug. Thank you, everybody.",
+      "next": "e1"
+    },
+    {
       "id": "f3",
       "who": "doug",
-      "text": "Nine people don't think so.",
-      "replies": [
-        {
-          "text": "Which nine? You'll never know. Go run the picnic.",
-          "next": "e1"
-        },
-        {
-          "text": "Then ask them what they didn't like.",
-          "next": "f4"
-        }
-      ]
+      "text": "Help me with what?",
+      "next": "f4"
     },
     {
       "id": "f4",
-      "who": "narrator",
-      "text": "Somebody in back says, \"It's the horseshoes, Doug.\" There's a pause. \"You always win the horseshoes.\"",
-      "next": "e1"
+      "who": "bea",
+      "text": "With all of it, Doug. That's ten to nine. Who wants to do the potato salad?",
+      "next": "e2"
     },
     {
       "id": "g1",
       "who": "narrator",
-      "text": "Somebody claps, once, and thinks better of it.",
+      "text": "Somebody starts to clap, and then they stop.",
       "next": "g2"
     },
     {
       "id": "g2",
       "who": "doug",
-      "text": "No, that's fair. That's fine. That's how it works.",
+      "text": "Okay. No, that's how it works. You won.",
       "replies": [
         {
-          "text": "Would you still do the grills?",
+          "text": "Will you still do the grills?",
           "next": "g3"
         },
         {
-          "text": "I'm sorry, Doug.",
+          "text": "I should have told you before tonight. I'm sorry.",
           "next": "g4"
         }
       ]
@@ -239,100 +240,142 @@
     {
       "id": "g3",
       "who": "doug",
-      "text": "I'd have to look at my calendar.",
-      "next": "e2"
+      "text": "No. I don't think so. You go ahead and do it however you want.",
+      "next": "e3"
     },
     {
       "id": "g4",
       "who": "doug",
-      "text": "What for? You won. You ought to be happy. I'd be happy.",
-      "next": "e2"
-    },
-    {
-      "id": "h1",
-      "who": "bea",
-      "text": "I haven't got a coin. I've got a button.",
-      "next": "h2"
-    },
-    {
-      "id": "h2",
-      "who": "narrator",
-      "text": "It's a brown button with four holes. There's some discussion of which side is heads. Doug says the side with the thread. It comes down and rolls under the pop machine.",
-      "next": "h3"
-    },
-    {
-      "id": "h3",
-      "who": "doug",
-      "text": "I'm not moving that machine.",
-      "replies": [
-        {
-          "text": "Then you take it. You'd have won, I heard it land.",
-          "next": "e1"
-        },
-        {
-          "text": "Then let's both do it.",
-          "next": "i1"
-        }
-      ]
+      "text": "Yeah. You should have.",
+      "next": "e4"
     },
     {
       "id": "i1",
       "who": "bea",
-      "text": "There's no both. It's one line on the form for the county.",
+      "text": "The county wants one name on the form. I can't put two. So who's it going to be?",
       "replies": [
         {
-          "text": "Put his name on it. I'll do the work nobody sees.",
-          "next": "e1"
+          "text": "Put Doug. I'll get people to help him.",
+          "next": "i2"
         },
         {
-          "text": "Put mine on it. He tells me what to do.",
-          "next": "i2"
+          "text": "Put me. Doug can do the grills.",
+          "next": "i3"
         }
       ]
     },
     {
       "id": "i2",
       "who": "doug",
-      "text": "Would you do it, if I told you?",
+      "text": "You'd really do that? You wouldn't just say it and then go on vacation?",
       "replies": [
         {
-          "text": "Mostly.",
-          "next": "e3"
+          "text": "I'd really do it.",
+          "next": "e5"
         },
         {
-          "text": "No. But I'd listen first.",
-          "next": "e3"
+          "text": "I can't promise you every weekend.",
+          "next": "i5"
         }
       ]
     },
     {
-      "id": "e1",
+      "id": "i5",
       "who": "doug",
-      "text": "I'd want you on the pie table. I'd want somebody on there who can count.",
-      "end": "He wins the horseshoes again. In September he tells everybody that you're the one who ought to be running things, and he says it loud enough that people start asking you what he means.",
+      "text": "That's all right. That's still more than I ever had.",
+      "next": "e5"
+    },
+    {
+      "id": "i3",
+      "who": "doug",
+      "text": "So I'd do all the cooking, and you'd be in charge of me.",
+      "replies": [
+        {
+          "text": "You know more about it than I do. You'd be telling me what to do.",
+          "next": "i4"
+        },
+        {
+          "text": "If you don't want to, I'll find somebody else.",
+          "next": "g3b"
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "who": "doug",
+      "text": "All right. But nobody touches the grills except me.",
+      "next": "e6"
+    },
+    {
+      "id": "g3b",
+      "who": "doug",
+      "text": "You do that.",
+      "next": "e3"
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "People get up and find their coats. A man stops next to your chair. \"I'm the one who put your name in,\" he says. \"You'd have been good at it. I wish you'd said something.\"",
+      "end": "Doug is already telling Bea about the grills.",
       "records": [
         "Doug Pellar runs the Labor Day picnic, because you let him",
-        "Doug tells people you ought to run for something"
+        "Somebody on the committee told you you'd be good at running things"
       ]
     },
     {
       "id": "e2",
-      "who": "bea",
-      "text": "Meeting's over. Somebody help me with these chairs.",
-      "end": "You run the picnic. Doug doesn't come.",
+      "who": "narrator",
+      "text": "Four hands go up. Doug looks at them for a second. Then he asks Bea if he can borrow her pen.",
+      "end": "He writes down all four names.",
       "records": [
-        "You run the Labor Day picnic",
-        "Doug Pellar isn't speaking to you, and he drives by your house slowly"
+        "Doug Pellar runs the Labor Day picnic, because you let him",
+        "You got Doug Pellar to let people help with the picnic"
       ]
     },
     {
       "id": "e3",
       "who": "bea",
-      "text": "Fine. Casey's on the form. Doug can stand there. I'm turning off the lights.",
-      "end": "It's the biggest one they've ever had.",
+      "text": "Then it's Casey, ten to nine. Here's the folder. There's not much in it.",
+      "end": "Doug walks home ahead of you. You live on the same street.",
+      "swaps": [
+        {
+          "when": "chose:i3",
+          "text": "Then it's Casey. Here's the folder. There's not much in it."
+        }
+      ],
       "records": [
-        "You and Doug Pellar ran the picnic together",
-        "People at the picnic know your name"
+        "You run the Labor Day picnic",
+        "Doug Pellar isn't speaking to you"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "doug",
+      "text": "I've got the key to the shed at home. I'll put it in your mailbox.",
+      "end": "It's there in the morning, without a note.",
+      "records": [
+        "You run the Labor Day picnic",
+        "You told Doug Pellar you were sorry you hadn't told him first"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "bea",
+      "text": "Good. That's Doug on the form, and Casey gets the people. Somebody help me with these chairs.",
+      "end": "Doug walks home with you. He talks about charcoal the whole way.",
+      "records": [
+        "Doug Pellar runs the Labor Day picnic, because you let him",
+        "You told Doug Pellar you'd find people to help him with the picnic"
+      ]
+    },
+    {
+      "id": "e6",
+      "who": "bea",
+      "text": "Fine. Casey on the form, and Doug on the grills. Can we go home?",
+      "end": "Doug calls you that night with a list of what to buy.",
+      "records": [
+        "You run the Labor Day picnic",
+        "Doug Pellar is doing the grills at your picnic"
       ]
     }
   ]
