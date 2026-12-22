@@ -2069,6 +2069,16 @@ export function weeklyWorkOf(state: CoreState, personId: string): number {
   return minutes;
 }
 
+/**
+ * A counted resident's week of work, in town and away, as a met person's
+ * commitments hold both (`weeklyWorkOf`).
+ */
+function workWeekOf(
+  voter: Pick<CountedVoter, "weeklyMinutes" | "awayMinutes">,
+): number {
+  return voter.weeklyMinutes + (voter.awayMinutes ?? 0);
+}
+
 /** One voter on the roll the election laws are applied to: a named person, or a counted group. */
 export interface RollVoter {
   readonly id: string;
@@ -2107,7 +2117,7 @@ export function electorateRoll(api: CoreAPI): readonly RollVoter[] {
         count: v.weight * scale,
         birthDate: v.birthDate,
         traits: v.traits,
-        weeklyMinutes: v.weeklyMinutes,
+        weeklyMinutes: workWeekOf(v),
       });
   return rows;
 }
@@ -2823,7 +2833,7 @@ function countPrimary(
         extraCost,
         contacts: reached,
         pledged: heldPledge(appeal) / Math.max(1, voter.weight),
-        recordedWeeklyMinutes: voter.weeklyMinutes,
+        recordedWeeklyMinutes: workWeekOf(voter),
         local: localDay,
       });
       // A record stands for `weight` real voters like it, who divide by the
@@ -3602,7 +3612,7 @@ function registrationRoll(api: CoreAPI): readonly RollEntry[] {
         age,
         weight: v.weight * scale,
         inputs: {
-          duty: turnoutReasons(api, v, v.weeklyMinutes, 0, true).duty,
+          duty: turnoutReasons(api, v, workWeekOf(v), 0, true).duty,
           yearsInPlace: v.yearsInPlace,
           yearsAdult: age - adultAge,
           moveRate:
@@ -3656,7 +3666,7 @@ export function registeredShareOfRoll(api: CoreAPI): number {
     registered = 0;
   for (const v of electorateRoll(api)) {
     const voter = api.state.people.get(v.id) ?? counted.get(v.id)!;
-    const { duty } = turnoutReasons(api, voter, v.weeklyMinutes, 0, true);
+    const { duty } = turnoutReasons(api, voter, workWeekOf(v), 0, true);
     const reading = registrationReading(api, voter, date, duty);
     people += v.count;
     registered += v.count * reading.share;
@@ -4287,7 +4297,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
       voter,
       contest.electionDate,
       cycleCost,
-      voter.weeklyMinutes,
+      workWeekOf(voter),
     );
     // The record's voters divide by the race's rule; a door reached one of
     // the households it stands for, whose word holds for that one
@@ -4981,28 +4991,37 @@ export function electorateSample(
     id: string;
     traits: Readonly<Record<string, number>>;
     birthDate: string;
-    weeklyMinutes?: number;
+    placeId: string;
+    householdId: string;
+    workWeek?: number;
     weight?: number;
   }[] = [
     // The counted list is a day's: someone met since stands as themselves.
-    ...countedVoters(api).filter(
-      (v) =>
-        v.placeId === townPlaceId &&
-        ageOn(v, today) >= adultAge &&
-        !api.state.people.has(v.id),
-    ),
+    ...countedVoters(api)
+      .filter(
+        (v) =>
+          v.placeId === townPlaceId &&
+          ageOn(v, today) >= adultAge &&
+          !api.state.people.has(v.id),
+      )
+      .map((v) => ({
+        id: v.id,
+        traits: v.traits,
+        birthDate: v.birthDate,
+        placeId: v.placeId,
+        householdId: v.householdId,
+        workWeek: workWeekOf(v),
+        weight: v.weight,
+      })),
     ...townAdults(api),
   ];
   const lean0 = townLean(api);
-  // A counted household's outside workers are a number, not a name.
-  if (voters.some((v) => v.weeklyMinutes === 0))
-    api.stopgap("SG-GOV-counted-commuter-has-no-hours");
   const rows = voters
     .map((voter) => {
       const t = turnoutReasons(
         api,
         voter,
-        voter.weeklyMinutes,
+        voter.workWeek,
         extraCost,
         false,
         true,

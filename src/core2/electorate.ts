@@ -55,6 +55,12 @@ export interface CountedVoter {
   readonly traits: Readonly<Record<string, number>>;
   /** Scheduled weekly work, from their recorded commitments. */
   readonly weeklyMinutes: number;
+  /**
+   * Weekly minutes of work outside the town, on top of `weeklyMinutes`: their
+   * household's record says how many of its members work away, not which, so
+   * each member free to holds an equal part of those hours (absent at none).
+   */
+  readonly awayMinutes?: number;
   /** The highest hourly pay of their open work commitments; zero with no work. */
   readonly hourlyMinor: number;
   /** Real voters this record stands for (its household's weight; one where the town opened at its own count). */

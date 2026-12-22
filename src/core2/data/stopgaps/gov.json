@@ -2250,17 +2250,5 @@
     "addedAt": "2026-12-21",
     "replacement": "The cabinet draw (cabinetCandidate in src/core2/modules/executive.ts) hands over the birth date, home and household the person is filled in with, so the lean weighed is the one they will have.",
     "status": "open"
-  },
-  {
-    "id": "SG-GOV-counted-commuter-has-no-hours",
-    "kind": "missing-record",
-    "file": "src/core2/modules/voting.ts",
-    "line": 4990,
-    "whatItFakes": "A counted resident who works outside the town is read as working no hours when their cost of voting is worked out, because the household record keeps how many of its members work outside the town and not which. Met, that person has the job and its hours, so they are a little less ready to vote than the day before.",
-    "why": "Other engines read the same hours (candidacy, the labor panel, public action), and the labor panel already adds the household's outside workers itself, so putting the hours on the member here alone would count them twice there.",
-    "addedBy": "campaign reach builder",
-    "addedAt": "2026-12-21",
-    "replacement": "The residents engine records which member of a counted household holds its outside work, and countedResidents reads their hours; the readers that add the household's figure stop doing so.",
-    "status": "open"
   }
 ]
