@@ -164,19 +164,33 @@ it("weighs movers in real people: the monthly pull is the unscaled pull times th
     id.startsWith(`group:${base.town}:`),
   );
   expect(townGroups.length, draw.name).toBeGreaterThan(0);
-  const after = pulls(openTown(draw.seed, draw.key, SCALE));
+  const scaled = openTown(draw.seed, draw.key, SCALE);
+  const after = pulls(scaled);
+  const homesOf = (world: typeof base, id: string) =>
+    world.store.groups.find((group) => group.id === id)?.households.size ?? 0;
   let peopleBefore = 0,
     peopleAfter = 0,
     moversBefore = 0,
     moversAfter = 0;
   for (const [id, row] of townGroups) {
-    const scaled = after.get(id)!;
-    expect(scaled.people).toBeGreaterThan(row.people);
     peopleBefore += row.people;
-    peopleAfter += scaled.people;
     moversBefore += row.moversPerMonth;
-    moversAfter += scaled.moversPerMonth;
+    // The two openings do not meet quite the same residents by name, so a
+    // group of a few homes can keep different ones, or none, at the scale.
+    const homes = homesOf(base, id);
+    const homesAfter = homesOf(scaled, id);
+    expect(homes, id).toBeGreaterThan(0);
+    expect(after.has(id), `${id}: ${homesAfter} homes counted`).toBe(
+      homesAfter > 0,
+    );
+    if (homesAfter === homes)
+      expect(after.get(id)!.people, id).toBeGreaterThan(row.people);
   }
+  for (const [id, row] of after)
+    if (id.startsWith(`group:${scaled.town}:`)) {
+      peopleAfter += row.people;
+      moversAfter += row.moversPerMonth;
+    }
   // Fitted weights run near the scale, so the town's real people and its
   // movers rise by about the scale, and movers per real person stay put.
   expect(peopleAfter / peopleBefore).toBeGreaterThan(SCALE * (1 - FIT_BAND));
