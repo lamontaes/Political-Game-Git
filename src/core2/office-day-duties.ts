@@ -319,7 +319,7 @@ function colleaguesToSee(
   api: CoreAPI,
   host: OfficeActHost,
   personId: string,
-): string[] {
+): { readonly targetId: string; readonly dealt: boolean }[] {
   const out = new Set<string>();
   // Someone they set a deal for is seen again, even after a first talk.
   const deals = host.prepared(api, personId, "talk-to-colleague")?.deals ?? {};
@@ -339,10 +339,12 @@ function colleaguesToSee(
         out.add(key);
     }
   // Someone a deal is set for comes first: the week may not hold them all.
-  return [...out].sort(
-    (a, b) =>
-      Number(!!deals[b]) - Number(!!deals[a]) || (a < b ? -1 : a > b ? 1 : 0),
-  );
+  return [...out]
+    .sort(
+      (a, b) =>
+        Number(!!deals[b]) - Number(!!deals[a]) || (a < b ? -1 : a > b ? 1 : 0),
+    )
+    .map((targetId) => ({ targetId, dealt: !!deals[targetId] }));
 }
 
 /**
@@ -384,7 +386,8 @@ function roomAfterWork(
  * clock has open (`from`): each the next of its kind, on its day or the next
  * free working day, one a day. Talks with colleagues about a bill take the
  * days of the coming week the rest leave free. One that finds no day is kept
- * with the reason, for the calendar to tell the player.
+ * with the reason, for the calendar to tell the player; a colleague they set
+ * no deal for was never promised a talk, and is seen in a later week.
  */
 export function dutyPlan(
   api: CoreAPI,
@@ -410,6 +413,7 @@ export function dutyPlan(
     first: string,
     last: string | undefined,
     past: NoDayReason,
+    promised = true,
   ): void => {
     const duty = (date: string): Duty => ({
       id: `duty:${personId}:${row.kind}:${row.targetId}`,
@@ -426,14 +430,14 @@ export function dutyPlan(
         day(week, at),
       ).filter((on) => roomOn(on, row.kind));
       if (!open.length) {
-        noDay.push({ ...duty(first), why: "work" });
+        if (promised) noDay.push({ ...duty(first), why: "work" });
         return;
       }
       const weekdays = open.filter(workingDay);
       date = (weekdays.length ? weekdays : open).find((on) => !taken.has(on));
     }
     if (last !== undefined && date > last) {
-      noDay.push({ ...duty(last), why: past });
+      if (promised) noDay.push({ ...duty(last), why: past });
       return;
     }
     taken.add(date);
@@ -462,10 +466,10 @@ export function dutyPlan(
   for (const row of rows)
     book(row, row.due > start ? row.due : start, row.by, "late");
   const week = day(start, daysPerWeek - 1);
-  for (const targetId of colleaguesToSee(api, host, personId)) {
+  for (const { targetId, dealt } of colleaguesToSee(api, host, personId)) {
     const row: Due = { kind: "talk-to-colleague", targetId, due: start };
     // One let go by this week is due next week, and has no day to miss before.
-    if (dueOn(row) <= week) book(row, dueOn(row), week, "full");
+    if (dueOn(row) <= week) book(row, dueOn(row), week, "full", dealt);
   }
   return { booked: out.sort((a, b) => a.date.localeCompare(b.date)), noDay };
 }
