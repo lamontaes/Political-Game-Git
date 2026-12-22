@@ -245,5 +245,17 @@
     "addedBy": "OFFICE-LOCAL",
     "addedAt": "2026-12-22",
     "status": "open"
+  },
+  {
+    "id": "SG-OFFICE-duty-facts-local",
+    "kind": "missing-mechanic",
+    "file": "src/bench/office.ts",
+    "line": 830,
+    "whatItFakes": "What a waiting duty is about, why it comes now and what a yes changes are gathered for a town's and a county's duties and for a bill on the desk. A governor's, a legislator's, a member of Congress's and the President's duties carry only their line and their buttons.",
+    "why": "The player's path starts with a town's office, so its duties came first.",
+    "replacement": "The same facts, gathered from the state and federal office days' records in office-day-facts.ts.",
+    "addedBy": "OFFICE-LOCAL",
+    "addedAt": "2026-12-22",
+    "status": "open"
   }
 ]

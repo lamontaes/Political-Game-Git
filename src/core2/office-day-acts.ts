@@ -730,6 +730,30 @@ function talkToColleagueAct(host: OfficeActHost) {
   };
 }
 
+/** What a speaker argues for in the yearly address when they prepared nothing: their own strongest view. */
+export function addressTopic(api: CoreAPI, person: Readonly<PersonState>) {
+  const lean = personLean(api.state.people, person, 0);
+  const best = Object.keys(POLICY_QUESTIONS)
+    .filter((q) => questionAxis(q) !== 0)
+    .map((q) => ({ q, s: personStance(lean, q) }))
+    .sort((a, b) => Math.abs(b.s) - Math.abs(a.s) || a.q.localeCompare(b.q))[0];
+  if (!best || best.s === 0) return undefined;
+  return {
+    question: best.q,
+    desiredChange: best.s > 0 ? ("enact" as const) : ("repeal" as const),
+    strength: best.s,
+  };
+}
+
+/** Who hears the yearly address: everyone who follows one of the town's outlets. */
+export function addressListeners(api: CoreAPI, speakerId: string): string[] {
+  const audience = new Set<string>();
+  for (const outlet of outletsHere(api))
+    for (const id of followersOf(api, outlet.id))
+      if (id !== speakerId) audience.add(id);
+  return [...audience].sort();
+}
+
 /**
  * The annual address: the speaker argues for the change prepared, else
  * for their own strongest view, to everyone who follows the town's
@@ -743,24 +767,12 @@ function stateOfTheCityAct(host: OfficeActHost) {
     let topic = prepared?.topic;
     let strength: number | null = null;
     if (!topic) {
-      const lean = personLean(api.state.people, person, 0);
-      const best = Object.keys(POLICY_QUESTIONS)
-        .filter((q) => questionAxis(q) !== 0)
-        .map((q) => ({ q, s: personStance(lean, q) }))
-        .sort(
-          (a, b) => Math.abs(b.s) - Math.abs(a.s) || a.q.localeCompare(b.q),
-        )[0];
-      if (!best || best.s === 0) return;
-      strength = best.s;
-      topic = {
-        question: best.q,
-        desiredChange: best.s > 0 ? "enact" : "repeal",
-      };
+      const own = addressTopic(api, person);
+      if (!own) return;
+      strength = own.strength;
+      topic = own;
     }
-    const audience = new Set<string>();
-    for (const outlet of outletsHere(api))
-      for (const id of followersOf(api, outlet.id))
-        if (id !== actorId) audience.add(id);
+    const audience = addressListeners(api, actorId);
     const id = `state-of-the-city:${actorId}:${api.state.date}`;
     deliverSpeech(api, {
       groupUnwatched: true,
@@ -769,7 +781,7 @@ function stateOfTheCityAct(host: OfficeActHost) {
       placeId: lawChain(api).townPlaceId,
       topic: topic.question,
       desiredChange: topic.desiredChange,
-      audienceIds: [...audience].sort(),
+      audienceIds: audience,
       occasion: { recordId: id, kind: "state-of-the-city" },
     });
     host.keep(api, {
@@ -778,7 +790,7 @@ function stateOfTheCityAct(host: OfficeActHost) {
       how: prepared ? "did" : "own-choice",
       recordId: id,
       position: strength,
-      detail: `${topic.desiredChange} ${topic.question}; ${audience.size} heard it`,
+      detail: `${topic.desiredChange} ${topic.question}; ${audience.length} heard it`,
     });
     host.clearPrepared(api, actorId, "state-of-the-city");
   };

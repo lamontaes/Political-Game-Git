@@ -65,6 +65,7 @@ import {
   adjourn,
   attendMeeting,
   decideDesk,
+  deskFacts,
   deskWaiting,
   leaveDeskToCharacter,
   leaveMeeting,
@@ -72,6 +73,7 @@ import {
   meetingOf,
   officeActsOf,
   OPENING_ACT,
+  factsOf,
   officeHost,
   officeJobsOf,
   prepareAct,
@@ -99,6 +101,7 @@ import {
 } from "../core2/modules/executive";
 import {
   budgetSeason,
+  type DutyFacts,
   dutiesWaiting,
   officeYearFrom,
   holdDuties,
@@ -346,6 +349,7 @@ export function deskView(core: CoreState) {
   return deskWaiting(api).map((bill) => ({
     ...billItem(core, bill),
     signBy: (bill as BillRow & { signBy?: string }).signBy ?? null,
+    facts: deskFacts(api, bill),
     // The reasons the record supports for a veto, the player's to give.
     vetoReasons: deskVetoReasons(api, bill.id).map((row) => row.key),
   }));
@@ -823,6 +827,8 @@ export function ordersView(core: CoreState) {
     name: null as string | null,
     governmentId: null as string | null,
     candidates: null as ReturnType<typeof postCandidates> | null,
+    // What is on record about it; a state's and a federal office's duties are not gathered yet (SG-OFFICE-duty-facts-local).
+    facts: null as DutyFacts | null,
   };
   // The president's day: the budget request and the address to Congress.
   const federal = heldFederal(api).flatMap((key) =>
@@ -856,6 +862,7 @@ export function ordersView(core: CoreState) {
           null)
         : null,
     answers: answersFor(duty.kind),
+    facts: factsOf(api, duty),
   }));
   if (!api.state.modules.has(OFFICE_DAY_STATE_MODULE_ID))
     return [...federal, ...local];

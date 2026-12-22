@@ -9,30 +9,19 @@ import { officeInSentence } from "../core2/person-work";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { townNameOf } from "../core2/place-lookup";
 import { capitalized, dateWords } from "../english/plain-words.mjs";
+import { orderQuestionOf, statePostsToFill } from "../core2/modules/executive";
+import { billOf, bodyOf, type BillRow } from "../core2/modules/legislature";
 import {
-  orderQuestionOf,
-  postsToFill,
-  statePostsToFill,
-} from "../core2/modules/executive";
-import {
-  bodyOf,
-  memberKey,
-  members,
-  type BillRow,
-} from "../core2/modules/legislature";
-import {
-  budgetSeason,
   cabinetOf,
   cabinetTitle,
   deskWaiting,
   dutyPlan,
+  dutySubject,
   federalDaysAhead,
   firstOpenDay,
-  interviewOutlet,
   legislativeLeaders,
   OFFICE_DAY_MODULE_ID,
   officeHost,
-  pendingBillsOf,
   stateDaysAhead,
   stateOfficeOf,
   type Duty,
@@ -41,9 +30,7 @@ import {
   type NoDay,
   type StateDayEntry,
 } from "../core2/modules/office-day";
-import { officeById } from "../core2/modules/offices";
 import { custodyPersonOf } from "../core2/modules/justice";
-import { ribbonsToCut } from "../core2/budgets-treasury";
 import { outletTelling } from "../core2/modules/press";
 import { partyName } from "../core2/party-sides";
 import { coreAPI } from "../core2/state";
@@ -52,7 +39,7 @@ import type { EntityId } from "../core2/kernel/brands";
 import controls from "./data/controls.json" with { type: "json" };
 import { lineName } from "./budget";
 import { personName } from "./legislature";
-import { officeCases } from "./office-cases";
+import { residentName } from "./office-cases";
 import { nameList } from "./race-words";
 import { policyNames } from "./words";
 
@@ -124,55 +111,36 @@ export function outletSaid(
 
 /** What a local duty is, in the words of the record it comes from. */
 export function dutyLine(core: CoreState, duty: Duty): string {
-  const api = coreAPI(core);
-  const { personId, kind, targetId } = duty;
+  const { kind, targetId } = duty;
+  const subject = dutySubject(coreAPI(core), officeHost, duty);
+  const first = subject[0];
   switch (kind) {
     case "office-hours": {
-      const names = [
-        ...new Map(
-          officeCases(core, personId).map((row) => [row.personId, row.name]),
-        ).values(),
-      ];
-      return names.length
-        ? say("office-hours-with", { names: namesSaid(names) })
+      // Someone who has died or gone isn't coming back about their case.
+      const names = new Set(
+        subject.flatMap((row) => residentName(core, row.personId!) ?? []),
+      );
+      return names.size
+        ? say("office-hours-with", { names: namesSaid([...names]) })
         : say(kind);
     }
     case "town-hall":
       return say(kind, { place: townNameOf(core) });
-    case "interview": {
-      const outlet = interviewOutlet(api, personId);
-      return say(kind, {
-        outlet: outlet && outletSaid(core, outlet.organizationId),
-      });
-    }
+    case "interview":
+      return say(kind, { outlet: first && outletSaid(core, first.name!) });
     case "talk-to-colleague":
       return say(kind, {
         name: personName(core, targetId),
         bill: billWith(core, duty),
       });
-    case "cut-ribbon": {
-      const project = ribbonsToCut(api).find((row) => row.id === targetId);
-      return say(kind, {
-        work: project && lineName(project.line)?.toLowerCase(),
-      });
-    }
+    case "cut-ribbon":
+      return say(kind, { work: first && lineName(first.name!)?.toLowerCase() });
     case "name-department-head":
-      return say(kind, {
-        title: titleOf(postsToFill(api, personId), targetId),
-      });
-    case "state-of-the-city": {
-      const office = officeById(api, targetId);
-      return say(kind, {
-        place:
-          office?.level === "county" ? office.governmentName : townNameOf(core),
-      });
-    }
-    case "propose-budget": {
-      const season = budgetSeason(api, officeHost, personId, duty.date);
-      return say(kind, {
-        date: season ? dateWords(season.fiscalYearStarts) : undefined,
-      });
-    }
+      return say(kind, { title: first && officeInSentence(first.name!) });
+    case "state-of-the-city":
+      return say(kind, { place: first?.name ?? townNameOf(core) });
+    case "propose-budget":
+      return say(kind, { date: first && dateWords(first.date!) });
   }
 }
 
@@ -209,12 +177,11 @@ function noDayItems(core: CoreState, rows: readonly NoDay[]): DutyItem[] {
 }
 
 /** The holder's bill a colleague votes on, as a clerk reads its number. */
-function billWith(core: CoreState, { personId, targetId }: Duty): string {
+function billWith(core: CoreState, duty: Duty): string {
   const api = coreAPI(core);
-  const bill = pendingBillsOf(api, personId).find((row) =>
-    members(api, row.bodyOfficeId).some((term) => memberKey(term) === targetId),
-  );
-  if (!bill) throw new Error(`No bill to talk to ${targetId} about`);
+  const row = dutySubject(api, officeHost, duty).find((r) => r.billId);
+  const bill = row && billOf(api, row.billId!);
+  if (!bill) throw new Error(`No bill to talk to ${duty.targetId} about`);
   return spokenDesignation(bill.number, bill.form.kind);
 }
 

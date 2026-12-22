@@ -10,7 +10,10 @@ import { fullName } from "../english/said-as";
  * has died or gone; an id no record ever held is a fault. Reading it makes
  * nobody a full person.
  */
-function residentName(core: CoreState, personId: string): string | undefined {
+export function residentName(
+  core: CoreState,
+  personId: string,
+): string | undefined {
   const person = core.people.get(personId);
   if (person) return person.alive ? fullName(person) : undefined;
   // Someone in the town's count can also be kept as somebody's relative; only

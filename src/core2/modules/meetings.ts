@@ -846,6 +846,30 @@ export function townHallId(hostId: string, date: string): string {
 }
 
 /**
+ * Who comes to a host's town hall held today, and what they ask: each about the
+ * question they feel most strongly about, the commonest first. The meeting and
+ * the facts of the coming duty read this one list.
+ */
+export function townHallAsks(api: CoreAPI, hostId: string, filingId?: string) {
+  const drives = takePart(
+    townHallDrives(api, hostId, filingId),
+    meetingParameter("townHallSize"),
+  );
+  const attendees = drives.map((row) => row.p);
+  const asked = drives.flatMap((row) =>
+    row.question ? [{ askedBy: row.p.id, question: row.question }] : [],
+  );
+  const counts = new Map<string, number>();
+  for (const q of asked)
+    counts.set(q.question, (counts.get(q.question) ?? 0) + 1);
+  const taken = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, meetingParameter("questionsPerTownHall"))
+    .map(([q]) => asked.find((a) => a.question === q)!);
+  return { attendees, taken, counts };
+}
+
+/**
  * Hold a town hall. The town's most civic-minded adults come; each asks about
  * the question they feel most strongly about, and the host takes the
  * commonest. The host answers (the player's own answers where given; a
@@ -865,21 +889,7 @@ export function holdTownHall(
     readonly calledFor?: TownHallRow["calledFor"];
   },
 ): TownHallRow {
-  const drives = takePart(
-    townHallDrives(api, input.hostId, input.filingId),
-    meetingParameter("townHallSize"),
-  );
-  const attendees = drives.map((row) => row.p);
-  const asked = drives.flatMap((row) =>
-    row.question ? [{ askedBy: row.p.id, question: row.question }] : [],
-  );
-  const counts = new Map<string, number>();
-  for (const q of asked)
-    counts.set(q.question, (counts.get(q.question) ?? 0) + 1);
-  const taken = [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, meetingParameter("questionsPerTownHall"))
-    .map(([q]) => asked.find((a) => a.question === q)!);
+  const { attendees, taken } = townHallAsks(api, input.hostId, input.filingId);
   const answers: readonly InterviewAnswer[] = input.answers
     ? taken.map(({ question }) => {
         const p = input.answers![question];

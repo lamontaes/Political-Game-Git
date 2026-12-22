@@ -54,6 +54,7 @@ export { LOCAL_SEAT_PAY_SERIES } from "../office-day-pay";
 import { startPublicJob } from "../public-payroll";
 import { chargeOfficeHours } from "./work";
 import { campaignParameter } from "../campaign-data";
+import { dutyFacts, type DutyFacts } from "../office-day-facts";
 import { seatPay, localSeatPaySeries, seatPayRow } from "../office-day-pay";
 import {
   localOfficeFields,
@@ -2327,6 +2328,11 @@ export {
   waitingEntries,
 } from "../office-day-state";
 export { budgetProposalDue } from "../office-day-acts";
+/** Everything on record about one duty (office-day-facts). */
+export const factsOf = (api: CoreAPI, duty: Duty): DutyFacts =>
+  dutyFacts(api, { ...officeHost, meetsOn: nextMeetingDate }, duty);
+export { deskFacts, dutySubject } from "../office-day-facts";
+export type { DutyFact, DutyFacts, FactKey } from "../office-day-facts";
 export {
   addressSeason,
   budgetSeason,
