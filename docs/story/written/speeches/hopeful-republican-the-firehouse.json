@@ -2,30 +2,37 @@
   "id": "hopeful-republican-the-firehouse",
   "kind": "hopeful",
   "party": "Republican",
-  "who": "Sixty or so, raised in a small town over a hardware store. Easygoing, a storyteller, slow to anger, a little funny without trying to be. Trusts neighbors more than offices.",
+  "who": "Sixty or so, raised in a small town. Easygoing, a storyteller, slow to anger, a little funny without trying to be. Trusts neighbors more than offices. Doesn't talk long.",
   "about": "The country runs on people who show up for each other, and Washington should help them or get out of their way.",
-  "world": "A first term, in a fair or quiet year, with no war and no disaster still fresh. The swaps cover a hard storm and a war.",
+  "world": "A fair or quiet year, with no war and no disaster still fresh. The swaps cover a hard storm and a war.",
+  "order": "thanks, Vice President, a story from the speaker's childhood, the country now, what went wrong, governors and Congress in one breath, what a nation is for, the world, a job for the people, back to the first picture",
   "needs": [
     "This is the President's first inauguration",
-    "The outgoing President is alive, on the platform, and has been decent about the handover",
-    "The President grew up in a small town",
+    "The President is easygoing and wants fewer federal rules on local work",
+    "The President grew up in a small town"
+  ],
+  "writes": [
     "The President's father kept a hardware store and was a volunteer firefighter",
-    "The President has gone back to that town in the past year",
-    "The President met a man who waited two winters for a permit to fix a footbridge (a story of the President's own; it needs nobody the player can meet)",
-    "The President wants fewer federal rules on local work",
-    "Box 4's swap: a named storm or flood in the past year, with its real name in the world put in where the brackets are, and the President visited afterward",
-    "Box 8's swap: the President used to be a governor",
-    "Box 10's swap: American troops are fighting somewhere now",
-    "\"Mr. President\" and \"Mr. Chief Justice\" become \"Madam\" when that person is a woman"
+    "The President went back to that town in the past year and stopped in at the firehouse",
+    "The President once met a man who waited two winters for a permit to fix a footbridge",
+    "Box 5's swap: the President visited the place the named storm hit"
+  ],
+  "fills": [
+    "\"Mr.\" becomes \"Madam\" when the Chief Justice or the outgoing President is a woman",
+    "The storm in box 5's swap is one this world has had, by its own name"
   ],
   "boxes": [
     {
       "to": "occasion",
-      "text": "Mr. Chief Justice, Mr. President, and everybody who got up in the dark to come and stand in this cold: thank you. This morning one person held all the power of this office. Then another person raised a hand and said a few words out loud, and now the first one gets to go home. Mr. President, you did that with real kindness to my family, and I won't forget it. In most of history, and in a good part of the world today, that isn't how it goes."
+      "text": "Mr. Chief Justice, Mr. President, and everybody who got up in the dark to come and stand out here: thank you. This morning one person held all the power of this office. Then somebody else raised a hand and said a few words out loud, and now the first one gets to go home. In most of history, that isn't how it goes."
+    },
+    {
+      "to": "vice-president",
+      "text": "I want you to meet the Vice President, if you haven't. A lot of people told me who I ought to pick, and there were some good names on the list. But I've known a certain kind of person all my life, and I wanted one of those down the hall from me. When something breaks, they walk over and start picking up the pieces. They ask whose job it was later on, if they remember to. I grew up around people like that."
     },
     {
       "to": "people",
-      "text": "I learned what a country is in a firehouse. It was a cinder-block building with room for two trucks, and nobody who worked there got paid. My father ran the hardware store. He kept his boots by the back door, and when the siren went off he'd leave a customer standing at the register with a box of nails in his hand. Usually the customer put down the nails and went with him."
+      "text": "My father ran the hardware store, and he was a volunteer fireman. We had a cinder-block firehouse with room for two trucks, and nobody who worked there got paid. He kept his boots by the back door of the store. When the siren went off he'd leave a customer standing at the register with a box of nails in his hand, and a lot of times the customer put down the nails and went with him."
     },
     {
       "to": "families",
@@ -33,67 +40,53 @@
     },
     {
       "to": "country",
-      "text": "I've been a lot of places since then, and I believe most of this country still runs on that answer. When the river comes up, the first boat on the water belongs to somebody who lives there. When a farmer gets sick at harvest, the neighbors' combines are in his field before he's thought to ask. There's a woman somewhere right now unlocking a church basement so she can hand out groceries. She's missing this speech, and that's fine, because she has a line.",
+      "text": "I believe most of this country still runs on that. When the river comes up, the first boat on the water belongs to somebody who lives there. When a farmer gets sick at harvest, the neighbors' combines are in his field before he's thought to ask. There's a woman somewhere right now unlocking a church basement so she can hand out groceries, and there are people waiting on the steps for her.",
       "swaps": [
         {
           "when": "a named storm or flood did great damage in the past year",
-          "text": "I've been a lot of places since then, and I believe most of this country still runs on that answer. We all saw it when [the storm's name] came through. Before there was a single truck from Washington on the road, there were people out in their own fishing boats, in the dark, going house to house and calling out to see who was still in there. Some of them had already lost their own homes. I met a few. They were embarrassed that I wanted to shake their hands."
+          "text": "I believe most of this country still runs on that. We all saw it when [the storm's name] came through. Before there was a single truck from Washington on the road, there were people out in their own fishing boats, in the dark, going house to house and calling out to see who was still in there. Some of them had already lost their own homes. I met a few of them afterward, and they were embarrassed that I wanted to shake their hands."
         }
       ]
     },
     {
       "to": "country",
-      "text": "But somewhere along the way, this city stopped trusting those people. We opened offices to do what neighbors had been doing, and then we wrote rules so the neighbors had to ask the office first. I met a man who wanted to fix a footbridge his grandfather had built, so the kids on his road could get across the creek to the school bus. He was told to wait for a permit. He waited two winters. He'd already bought the lumber, and it was sitting there in his barn."
-    },
-    {
-      "to": "people",
-      "text": "Now, I didn't come here to tear this government down. There are things only a nation can do. We keep an army. We keep our word to the old and the sick. We go to the worst fires, the ones no town could ever put out alone. But when a government tries to do everything, it leaves people with nothing to do for one another. And I've seen what happens then. They stop knowing each other's names. I've lived in a place where everybody knows whose truck that is. I'd like more people to have that, not fewer."
-    },
-    {
-      "to": "congress",
-      "text": "The members of Congress sitting behind me can help with that. Before we write a law, let's go find whoever is already doing the job, and ask them what's in their way. Some of them are going to say they need money, and we should listen. But an awful lot of them are going to look at us and say, \"You are.\" When that happens, I hope both parties will have the decency to move."
+      "text": "But we haven't made it easy on them. I met a man who wanted to fix a footbridge his grandfather had built, so the kids on his road could get across the creek to the school bus. He was told he'd need a permit from Washington. He waited two winters for it, with the lumber sitting in his barn, and the kids went on walking the long way around by the highway."
     },
     {
       "to": "states",
-      "text": "So can the governors. They're the ones who get the phone call when the bridge is out, and then they have to call here, and then they wait. I think a governor ought to be able to pick up the phone and get a yes or a no while it still matters. You know your own roads. You know your own people. I'd rather trust you and be wrong once in a while than make every one of you stand in line.",
-      "swaps": [
-        {
-          "when": "the President used to be a governor",
-          "text": "I see the governors over there, and I used to sit with you. I know what it is to have a bridge out, and people in your office who can't get to work, and to be on the phone with somebody in this city who says they'll have to look into it. I'm not going to do that to you. When you call, you'll get a yes or you'll get a no, and you'll get it while it still matters. I'd rather trust you and be wrong once in a while than make every one of you stand in line."
-        }
-      ]
+      "text": "The governors here could each tell you ten stories like his, and I'd guess the members of Congress get them in the mail. So I'd like us to start the same way, all of us. Before we write a rule, let's go find whoever's already doing the job and ask them what's in their way. Some of them will say it's money, and we should listen to that."
     },
     {
-      "to": "vice-president",
-      "text": "I'll need help keeping that promise, because Washington loves to say it'll look into things. That's a big part of why I asked the Vice President to do this with me. I didn't want somebody who'd agree with me all day. I wanted the person who, when something breaks, walks over to it and starts picking up the pieces, and only then gets around to asking whose job it was. I'm glad you said yes."
-    },
-    {
-      "to": "country",
-      "text": "Other countries watch a day like this, and I hope they'll take home what I learned from my father. We don't want anybody's land, and we aren't out looking for a fight. But we have friends, and we've made them promises. If the siren goes off at their house some night, I don't want them lying there wondering whether we heard it. They'll hear us coming.",
-      "swaps": [
-        {
-          "when": "American troops are fighting overseas",
-          "text": "There are young Americans a long way from home this morning who understand what my father told me better than I do. Somebody's house was on fire, and they went. Some of them have their phones propped up on a cot right now, trying to get this to come in. I want you to know that I'll think about every one of you before I ask you for one more day, and that when you come home, this country is going to be standing at the door."
-        }
-      ]
+      "to": "congress",
+      "text": "And some of them will tell us it's us. When that happens, I'd ask Congress to help me move out of the road, and I'd ask the governors to call me when we're slow about it."
     },
     {
       "to": "people",
-      "text": "I know some of you didn't want it to be me up here. That's all right. You had your reasons, and you don't have to give them up. But in all the years I hung around that firehouse, I never once heard anybody ask how a family had voted before they hooked up the hose. That's the kind of President I'd like to be, for every house on the road."
+      "text": "I didn't come here to tear the government down. We keep an army. We keep our word to the old and the sick. We go to the fires that are too big for any one town. But when a government tries to do everything, after a while people quit doing for each other, and then they quit knowing each other. I'd be sorry to see that happen anywhere, because I know what it's like to live in a place where it hasn't."
+    },
+    {
+      "to": "country",
+      "text": "It's not so different with our friends overseas. We don't want anybody's land, and we aren't out looking for a fight. But we've made some promises. If there's trouble at their house some night, I don't want them lying there wondering whether we're coming.",
+      "swaps": [
+        {
+          "when": "American troops are fighting overseas",
+          "text": "There are young Americans a long way from home this morning because somebody else's house was on fire. Some of them have a radio propped up on a cot right now, trying to get this to come in. I want you to know that I'll think about every one of you before I ask you for one more day, and that we'll be there to meet you when you come home."
+        }
+      ]
     },
     {
       "to": "families",
-      "text": "In a little while this will all be over, the bands and the flags, and you'll be back in your own kitchen. When you are, I'd like you to think of one thing close to home that needs doing, and nobody's doing it. Maybe there's a team with no coach. Maybe there's an old man up the road, and nobody has shoveled his steps. I don't have to tell you what it is. I think you already know."
+      "text": "In a little while the bands will quit and you'll go home. When you get there, I'd like you to think of one thing close by that needs doing and nobody's doing it. Maybe there's a team with no coach. Maybe there's an old man up the road, and nobody has cleared his steps."
     },
     {
       "to": "close",
-      "text": "That firehouse is still there. Along one wall there's a row of hooks where the coats hang, and there's a name over every hook. I went back this past year, and I counted the ones with no name. There were more than I remembered. They aren't going to be filled from here. No President can do it, and no Congress can. But you can. Go home and put your name up. God bless you, and God bless the United States of America."
+      "text": "I went back to that firehouse this past year. Along one wall there's a row of hooks where the coats hang, with a name over every hook, and I counted the ones that had no name. There were more than I remembered. No President can fill those, and no Congress can. I'm asking you to. God bless you, and God bless the United States of America."
     }
   ],
   "sources": [
-    "Reagan 1981 (presidency.ucsb.edu/documents/inaugural-address-11): the whole address narrows to one ordinary man at the end. Here the ordinary man comes first, and the speech widens out from him and comes back to his building.",
-    "George H. W. Bush 1989 (inaugural-address): turns to the older man and the mother watching at home before the close, not only to the crowd.",
-    "Carter 1977 (inaugural-address-0): opens small, thanks the outgoing President first, and lets one remembered person from childhood carry the idea.",
-    "George W. Bush 2001 (inaugural-address-52): says what government is for before saying what it can't do, and ends on what citizens do."
+    "Reagan 1981 (presidency.ucsb.edu/documents/inaugural-address-11): the whole address narrows to one ordinary man at the end. Here the ordinary man comes first, and the speech widens out from him.",
+    "George H. W. Bush 1989 (inaugural-address): speaks across to people on the platform as if they were in the room, and thinks of the ones watching at home.",
+    "Carter 1977 (inaugural-address-0): short, modest, and lets one remembered person from childhood carry the idea.",
+    "George W. Bush 2001 (inaugural-address-52): says what government is for beside what it can't do, and ends on what citizens do."
   ]
 }

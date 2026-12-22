@@ -1,0 +1,229 @@
+{
+  "id": "after-speech-hold-the-cake",
+  "title": "Hold the cake",
+  "stage": "first-talk",
+  "pattern": "A47 The first word on the address",
+  "place": "A bus stop, seven the next morning",
+  "people": [
+    {
+      "id": "woman",
+      "role": "a stranger waiting for the same bus, just off the night shift; her name never comes up",
+      "example": "",
+      "age": 62,
+      "knows_you": "Never seen you before",
+      "wants": "Her bus pass, and then somebody to tell her what to do about the cake",
+      "knows": "What was on the break room TV last night, with no sound",
+      "has_wrong": "Thinks somebody at work lost the remote. It's in her purse. She never heard a word of the speech and guesses what it was about."
+    }
+  ],
+  "needs": [
+    "You're out early the day after the speech and you take a bus",
+    "The town has a hospital and a bus",
+    "The President's pronouns, and the parent in the firehouse swaps, follow the record",
+    "The news showed the speech again overnight",
+    "The unswapped lines work after any speech",
+    "Curtis is a coworker of hers; the player never meets him",
+    "Bernice and Janice are names on a cake; nobody by either name has to exist where the player can meet them"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC032, neighbors at a block party, and SBC011, three retired women before lunch. Shape taken: the talk jumps from politics to something in front of them and never comes back, and people say a thing twice when they're pleased by it.",
+    "Howard Berkes in Coalgate, Oklahoma, inauguration day 2009 (npr.org/transcripts/99634396): a man at a diner kept eating through the ceremony and had one worry about it. Shape taken: for most people the speech was on in the background of something else."
+  ],
+  "start": "w1",
+  "nodes": [
+    {
+      "id": "w1",
+      "who": "narrator",
+      "text": "The bus is late. The only other person at the stop is a woman in her sixties with a hospital badge clipped to her coat. She's holding a big white bakery box, and her purse is sliding down her arm.",
+      "next": "w2"
+    },
+    {
+      "id": "w2",
+      "who": "woman",
+      "text": "Hon, could you take this a minute? Keep it flat, it's a cake. My pass is way down at the bottom of this thing somewhere.",
+      "replies": [
+        {
+          "text": "Sure. I've got it.",
+          "next": "w4"
+        },
+        {
+          "text": "Give me the purse instead. I drop things.",
+          "next": "w3"
+        },
+        {
+          "text": "What kind of cake?",
+          "next": "w3b"
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "who": "woman",
+      "text": "No, you don't want to put your hand in there. Here. Just hold it out in front of you and don't do anything.",
+      "next": "w4"
+    },
+    {
+      "id": "w3b",
+      "who": "woman",
+      "text": "Yellow. She doesn't care for chocolate. Here, put your hand under the middle, or it'll bend on you.",
+      "next": "w4"
+    },
+    {
+      "id": "w4",
+      "who": "narrator",
+      "text": "She digs. Out come her keys, a pair of rolled-up socks, half a sandwich in foil and a TV remote. She stops and looks at the remote.",
+      "next": "w5"
+    },
+    {
+      "id": "w5",
+      "who": "woman",
+      "text": "Oh, no. Oh, they were looking for this all night. We had the President's speech on in the break room, they were showing it over again, and nobody could get the sound to come up. We had three people down on the floor looking under the couch.",
+      "replies": [
+        {
+          "text": "So nobody heard any of it?",
+          "next": "w6"
+        },
+        {
+          "text": "You've got to put that back before anybody sees you.",
+          "next": "w7"
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "who": "woman",
+      "text": "Not a word. I was folding sheets, so I'd look up now and then. I thought it was about somebody's mother.",
+      "next": "w8",
+      "swaps": [
+        {
+          "when": "the President's father comes up in the speech",
+          "text": "Not a word. I was folding sheets, so I'd look up now and then. I thought it was about somebody's father."
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "who": "woman",
+      "text": "I'm on again tonight. I'll stick it down in the couch and let Curtis find it. He was so sure it was in that couch. I'll tell you, though, with no sound on, I thought the whole speech was about somebody's mother.",
+      "next": "w8",
+      "swaps": [
+        {
+          "when": "the President's father comes up in the speech",
+          "text": "I'm on again tonight. I'll stick it down in the couch and let Curtis find it. He was so sure it was in that couch. I'll tell you, though, with no sound on, I thought the whole speech was about somebody's father."
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "who": "woman",
+      "text": "They get this look on their face when it's about family. Did you hear it? Was that what it was about?",
+      "replies": [
+        {
+          "text": "No. It was mostly about the country, and how we ought to act.",
+          "next": "w9a",
+          "swaps": [
+            {
+              "when": "the speech was hopeful-republican-the-firehouse",
+              "text": "You got it, actually. It was his dad. He was a volunteer fireman, and he used to run out in the middle of supper."
+            },
+            {
+              "when": "the speech was combative-democrat-one-railroad",
+              "text": "No, it was about big companies pushing everybody around. And farmers, a long time ago."
+            }
+          ]
+        },
+        {
+          "text": "Don't go by me. I'd be guessing, same as you.",
+          "next": "w9b"
+        },
+        {
+          "text": "I heard it. I didn't think much of it.",
+          "next": "w9c"
+        }
+      ]
+    },
+    {
+      "id": "w9a",
+      "who": "woman",
+      "text": "Is that right. I'd have bet you money on that one.",
+      "next": "w10",
+      "swaps": [
+        {
+          "when": "the speech was hopeful-republican-the-firehouse",
+          "text": "I knew it! I said so to Curtis. I said, that's somebody's father, and he said I was crazy."
+        },
+        {
+          "when": "the speech was combative-democrat-one-railroad",
+          "text": "Farmers! I never would've got that."
+        }
+      ]
+    },
+    {
+      "id": "w9b",
+      "who": "woman",
+      "text": "Well, I'll get it from my sister. She'll have watched it twice.",
+      "next": "w10"
+    },
+    {
+      "id": "w9c",
+      "who": "woman",
+      "text": "No? I'll have to see it with the sound on. I didn't vote for either one of them, if you want to know. I was on a double, and then I was asleep.",
+      "next": "w10"
+    },
+    {
+      "id": "w10",
+      "who": "narrator",
+      "text": "She finds the pass and sticks it between her teeth. Then she lifts the lid of the box to check on the cake. She takes the pass out of her mouth.",
+      "next": "w11"
+    },
+    {
+      "id": "w11",
+      "who": "woman",
+      "text": "Who's Janice?",
+      "next": "w12"
+    },
+    {
+      "id": "w12",
+      "who": "narrator",
+      "text": "You look. In blue icing, it says HAPPY RETIREMENT JANICE.",
+      "next": "w13"
+    },
+    {
+      "id": "w13",
+      "who": "woman",
+      "text": "It's Bernice. Thirty-one years in that laundry, and it's Bernice. I wrote it down for the girl and everything. What am I going to do? The party's at noon, and I haven't even been to bed.",
+      "replies": [
+        {
+          "text": "Bring it like that. She'll be telling people about it for years.",
+          "next": "e1"
+        },
+        {
+          "text": "Scrape the first part off with a knife. You can say it got bumped.",
+          "next": "e2"
+        },
+        {
+          "text": "Take it back and make them fix it. There's probably a Janice out there with yours.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "woman",
+      "text": "You think so? She does like to tell a story. Oh, here it comes. Watch the step with that. You can sit with me, somebody's got to hold it.",
+      "end": "You ride six stops with a stranger's cake on your lap."
+    },
+    {
+      "id": "e2",
+      "who": "woman",
+      "text": "Then it'd just say Happy Retirement. That's not bad. That's what they should've put to begin with. Here's the bus. You keep hold of it, you're doing fine.",
+      "end": "You ride six stops with a stranger's cake on your lap, and she borrows a plastic knife from the driver."
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "She takes the box out of your hands and looks back up the street. The bus pulls in and the doors open. She waves it on, tells you thank you, and starts walking.",
+      "end": "She misses the bus and goes back for a Bernice. You get a seat."
+    }
+  ]
+}

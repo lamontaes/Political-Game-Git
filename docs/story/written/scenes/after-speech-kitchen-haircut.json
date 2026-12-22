@@ -1,0 +1,304 @@
+{
+  "id": "after-speech-kitchen-haircut",
+  "title": "Kitchen haircut",
+  "stage": "first-talk",
+  "pattern": "A47 The first word on the address",
+  "place": "Your kitchen, the evening of January 20",
+  "people": [
+    {
+      "id": "dani",
+      "role": "your girlfriend, boyfriend or partner; you live together",
+      "example": "Dani Reyes",
+      "age": 31,
+      "knows_you": "Lives with you and cuts your hair to save the money",
+      "wants": "To tell you about standing up at work today, and to not have you notice the left side yet",
+      "knows": "Saw the whole speech at work, live. Voted for somebody else.",
+      "has_wrong": "Thinks you'll be mad about the haircut"
+    }
+  ],
+  "needs": [
+    "You live with a partner",
+    "The partner voted against this President, or didn't vote for them; the oath story works either way, but box h12a needs it",
+    "The partner's father raised them and cared about ceremony; he's living and in another town, or use the swap for a father who has died",
+    "The partner has a brother, and a coworker called Pete here",
+    "The partner was at work at noon and saw the speech there",
+    "The news shows the speech again that evening",
+    "The unswapped lines work after any speech",
+    "Pronouns for the partner, the coworker and the President follow their records; \"he\" stands in here"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034, a couple in their twenties winding down after a late shift. Shape taken: one tells the day out of order with who said what, the other puts in a few words, and the thing in their hands keeps cutting in.",
+    "Same corpus, SBC019, a family at the kitchen table in Michigan. Shape taken: politics comes up as a story about a grandfather, not as an argument about politics."
+  ],
+  "start": "h1",
+  "nodes": [
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "You're on a kitchen chair with a towel around your neck. Dani, who you live with, is standing behind you with the scissors. The TV's on in the next room, and they're showing the President's speech again.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "dani",
+      "text": "Oh, wait. This is the oath. Don't move.",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "The scissors stop. She leans over sideways to see the TV through the doorway.",
+      "replies": [
+        {
+          "text": "Didn't you already watch this at work?",
+          "next": "h4a"
+        },
+        {
+          "text": "Are you looking at the TV or at my head?",
+          "next": "h4b"
+        },
+        {
+          "text": "Go sit down and watch it. My hair can wait.",
+          "next": "h4c"
+        }
+      ]
+    },
+    {
+      "id": "h4a",
+      "who": "dani",
+      "text": "Yeah, we had it on up front, by the phones. Everybody was sort of half watching. And I stood up.",
+      "next": "h5"
+    },
+    {
+      "id": "h4b",
+      "who": "dani",
+      "text": "I'm not cutting. See? I'm not even touching you. I have to tell you what I did, though. I stood up for this today. At work.",
+      "next": "h5"
+    },
+    {
+      "id": "h4c",
+      "who": "dani",
+      "text": "No, no, I saw it. We had it on at work. That's what I was going to tell you, I stood up. Right in the middle of the front office.",
+      "next": "h5"
+    },
+    {
+      "id": "h5",
+      "who": "dani",
+      "text": "I didn't decide to. They said raise your right hand, and I was on my feet, and Pete's sitting there looking at me like I'd seen a mouse.",
+      "replies": [
+        {
+          "text": "Did Pete stand up?",
+          "next": "h6a"
+        },
+        {
+          "text": "You didn't even vote for him.",
+          "next": "h6b"
+        },
+        {
+          "text": "Why'd you stand up?",
+          "next": "h7"
+        }
+      ]
+    },
+    {
+      "id": "h6a",
+      "who": "dani",
+      "text": "He did, after a while. He was on the phone with somebody, so he stood up and kept talking.",
+      "next": "h7"
+    },
+    {
+      "id": "h6b",
+      "who": "dani",
+      "text": "I know I didn't! That's what Pete said. He said, I thought you couldn't stand him.",
+      "next": "h7"
+    },
+    {
+      "id": "h7",
+      "who": "dani",
+      "text": "It's because of my dad. He always made us stand up for it, when we were kids. It didn't matter who it was. There was one of them he hated so much he'd walk out of the room when the man came on, and he still got us all up off the couch for the oath. My brother had a broken foot one year, and he had to stand there holding on to the TV.",
+      "replies": [
+        {
+          "text": "I'd have stayed on the couch.",
+          "next": "h8a"
+        },
+        {
+          "text": "Why, if he hated the guy?",
+          "next": "h8b"
+        },
+        {
+          "text": "I like your dad.",
+          "next": "h8c",
+          "swaps": [
+            {
+              "when": "Dani's father died before you two met",
+              "text": "I wish I'd met your dad."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h8a",
+      "who": "dani",
+      "text": "Not with him looking at you, you wouldn't.",
+      "next": "h10"
+    },
+    {
+      "id": "h8b",
+      "who": "dani",
+      "text": "I asked him that. He said it wasn't for him, it was for the job. I think he just liked having all of us in a row for once.",
+      "next": "h10"
+    },
+    {
+      "id": "h8c",
+      "who": "dani",
+      "text": "He likes you too. He thinks you should eat more. I ought to call him tonight. He's probably had that TV on since breakfast.",
+      "next": "h10",
+      "swaps": [
+        {
+          "when": "Dani's father died before you two met",
+          "text": "Yeah. He would've had you up off that couch in about two seconds."
+        },
+        {
+          "when": "Dani's father has died, and you knew him",
+          "text": "He liked you. I kept thinking today that I should call him. I had the phone in my hand."
+        }
+      ]
+    },
+    {
+      "id": "h10",
+      "who": "narrator",
+      "text": "The scissors start up again. In the other room, the oath is over and the speech is starting.",
+      "next": "h11"
+    },
+    {
+      "id": "h11",
+      "who": "dani",
+      "text": "What'd you think of it? The speech.",
+      "replies": [
+        {
+          "text": "I thought it was pretty good.",
+          "next": "h12a",
+          "swaps": [
+            {
+              "when": "the speech was hopeful-republican-the-firehouse",
+              "text": "It was pretty good. I liked the part about going out the door in the middle of supper."
+            },
+            {
+              "when": "the speech was combative-democrat-one-railroad",
+              "text": "It was pretty good. Somebody ought to go after those insurance companies."
+            }
+          ]
+        },
+        {
+          "text": "I don't know. They all sound good on the first day.",
+          "next": "h12b"
+        },
+        {
+          "text": "I'll tell you when I can see my ear.",
+          "next": "h12c"
+        }
+      ]
+    },
+    {
+      "id": "h12a",
+      "who": "dani",
+      "text": "I thought so too. I was kind of mad about it. I had my mind all made up, and then I'm sitting there nodding.",
+      "next": "h13"
+    },
+    {
+      "id": "h12b",
+      "who": "dani",
+      "text": "Yeah, that's what Pete says. I don't know. I'd like it if one of them turned out okay. I'd take it from anybody at this point.",
+      "next": "h13"
+    },
+    {
+      "id": "h12c",
+      "who": "dani",
+      "text": "Your ear's fine. I'm nowhere near your ear.",
+      "next": "h13"
+    },
+    {
+      "id": "h13",
+      "who": "narrator",
+      "text": "Snip. Snip. Then nothing for a while.",
+      "next": "h14"
+    },
+    {
+      "id": "h14",
+      "who": "dani",
+      "text": "Okay. Don't get mad.",
+      "replies": [
+        {
+          "text": "What did you do?",
+          "next": "h15a"
+        },
+        {
+          "text": "Give me the mirror.",
+          "next": "h15b"
+        }
+      ]
+    },
+    {
+      "id": "h15a",
+      "who": "dani",
+      "text": "Nothing. It's just a little shorter on this side. It's not bad. It's sort of a lot shorter.",
+      "next": "h16"
+    },
+    {
+      "id": "h15b",
+      "who": "dani",
+      "text": "You don't need the mirror. It's this side, over here, it's kind of short. I was looking at the TV. I know, I know I said I wasn't.",
+      "next": "h16"
+    },
+    {
+      "id": "h16",
+      "who": "narrator",
+      "text": "You put your hand up and feel it. There's a place over your left ear where there used to be more hair.",
+      "replies": [
+        {
+          "text": "So make the other side short.",
+          "next": "e1"
+        },
+        {
+          "text": "Leave it. I'll wear a hat until it grows.",
+          "next": "e2"
+        },
+        {
+          "text": "You can tell your dad this was his fault.",
+          "next": "e3",
+          "swaps": [
+            {
+              "when": "Dani's father has died",
+              "text": "Your dad's getting the blame for this one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dani",
+      "text": "You sure? Okay. Hold still. I'm going to turn that thing off first.",
+      "end": "Short hair, both sides. It's even by the time she's done."
+    },
+    {
+      "id": "e2",
+      "who": "dani",
+      "text": "It's not that bad! Come here, let me just fix the edge. No? Okay. I'll find you the good hat.",
+      "end": "One side is short and one isn't. People will ask about it for a week or so."
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "She laughs, and she has to put the scissors down. Then she goes to find her phone, and you can hear her in the other room saying, \"Dad? Were you watching?\"",
+      "swaps": [
+        {
+          "when": "Dani's father has died",
+          "text": "She laughs, and then she's quiet, and she keeps her hand on top of your head a minute. \"He'd love that,\" she says."
+        }
+      ],
+      "end": "You still have half a haircut. She doesn't come back to it until almost ten."
+    }
+  ]
+}
