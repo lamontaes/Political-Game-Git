@@ -1,0 +1,285 @@
+{
+  "id": "thread-rick-the-pinata",
+  "title": "Just have them look at it",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: your brother needs a job",
+  "place": "Your brother's back yard, at a birthday party",
+  "people": [
+    {
+      "id": "denise",
+      "role": "your brother's wife",
+      "example": "Denise Marsh",
+      "age": 41,
+      "knows_you": "Fifteen years",
+      "wants": "You to get him on at the town garage",
+      "knows": "What they owe, to the dollar",
+      "has_wrong": "Thinks it's a small thing to you"
+    },
+    {
+      "id": "kid",
+      "role": "their daughter, who's turning seven",
+      "example": "Pearl Marsh",
+      "age": 7,
+      "knows_you": "You're the one who does the voice",
+      "wants": "To hit it",
+      "knows": "There's gum in it",
+      "has_wrong": "",
+      "label": "Their little girl"
+    },
+    {
+      "id": "brother",
+      "offstage": true,
+      "role": "your brother",
+      "example": "Rick Marsh",
+      "age": 44,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "Rick lost his job in October",
+    "The town has an opening at its garage"
+  ],
+  "fills": [
+    "What the opening is, and what it pays, come from the town's payroll",
+    "Whether you can speak up for family comes from the law there"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC013, a birthday party. Shape taken: a serious thing said in pieces, in between the party."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're holding the rope for the piñata. Rick's inside looking for a bigger stick. Denise, his wife, has come over to stand next to you, with a stack of paper plates against her chest.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "denise",
+      "text": "Don't look at me. Keep looking at the donkey. He doesn't know I'm asking you this.",
+      "replies": [
+        {
+          "text": "Asking me what?",
+          "next": "a3"
+        },
+        {
+          "text": "Okay. I'm looking at the donkey.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "denise",
+      "text": "There's a job at the town garage. It's plows, and it's the fire trucks. It's got insurance. He could do that in his sleep.",
+      "replies": [
+        {
+          "text": "Has he put in for it?",
+          "next": "b1"
+        },
+        {
+          "text": "Why isn't he asking me?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "denise",
+      "text": "He's got the form. It's in the truck, under the seat. He filled out his name.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "denise",
+      "text": "Because it's you! He'd eat glass first. He told me, \"I'm not going to be somebody's brother.\"",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "kid",
+      "text": "Higher! You have to make it go higher!",
+      "replies": [
+        {
+          "text": "(Pull the rope.)",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "Pearl, who's seven today, swings and gets the fence. Eight or nine other kids are screaming at her which way to go.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "denise",
+      "text": "I'm not saying give it to him. I'm saying tell them to look at it. That's all. Just have them look at it.",
+      "replies": [
+        {
+          "text": "If I tell them to look at it, that's telling them to give it to him.",
+          "next": "d1"
+        },
+        {
+          "text": "He'd be good at it.",
+          "next": "d2"
+        },
+        {
+          "text": "How bad is it, Denise?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "denise",
+      "text": "Is it? Even if he's the best one?",
+      "replies": [
+        {
+          "text": "They'd never know if he was. Neither would he.",
+          "next": "f1"
+        },
+        {
+          "text": "I don't know. Maybe not.",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "denise",
+      "text": "He'd be so good at it. He fixed that fire truck, that time, at the parade. In a suit.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "denise",
+      "text": "This party's on my sister. The donkey's from the dollar store. We're two behind on the house, and I've been telling the kids that we're saving up.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "kid",
+      "text": "Mom! Mom! Ruby hit Tyler!",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "denise",
+      "text": "Is he bleeding?",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "kid",
+      "text": "No!",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "denise",
+      "text": "Then he's fine. You're up, honey, go ahead. So what do I do?",
+      "replies": [
+        {
+          "text": "I'll call down there on Monday.",
+          "next": "g1"
+        },
+        {
+          "text": "Tell him to put in for it like anybody else, and I'll stay out of it.",
+          "next": "g2"
+        },
+        {
+          "text": "Tell him not to. Not while I'm in there.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "denise",
+      "text": "You don't have to say you're his family. You could just say the name.",
+      "replies": [
+        {
+          "text": "It's my name, too.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll say he's good, because he is.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "denise",
+      "text": "You'll stay out of it.",
+      "replies": [
+        {
+          "text": "All the way out.",
+          "next": "e2"
+        },
+        {
+          "text": "I won't even ask who else is up for it.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "denise",
+      "text": "So he's the one person in town who can't have it.",
+      "replies": [
+        {
+          "text": "Him and Mom.",
+          "next": "e3",
+          "swaps": [
+            {
+              "when": "your mother has died",
+              "text": "Pretty much. -> e3"
+            }
+          ]
+        },
+        {
+          "text": "I know it isn't fair.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "It breaks. There's candy all over the grass, and every kid in the yard is on the ground. Denise is crying a little, and holding the plates up so nobody will see.",
+      "end": "Rick comes out with a shovel handle. \"Aw, I missed it,\" he says.",
+      "records": [
+        "Rick Marsh has put in for a job at the town garage",
+        "You told the garage to look at your brother's application"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "denise",
+      "text": "Okay. That's fair. I hate it, but it's fair.",
+      "end": "Pearl breaks it on her next turn. You find gum in your shoe that night.",
+      "records": [
+        "Rick Marsh has put in for a job at the town garage",
+        "You told Denise you'd stay out of it"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "denise",
+      "text": "Let go of the rope.",
+      "end": "She takes it from you. She's better at it. She can make it drop right when they swing.",
+      "records": [
+        "You told Denise that Rick can't work for the town while you're in office"
+      ]
+    }
+  ]
+}

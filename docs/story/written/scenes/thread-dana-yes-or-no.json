@@ -1,0 +1,251 @@
+{
+  "id": "thread-dana-yes-or-no",
+  "title": "Yes or no",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Dana Whitlock, who beat you",
+  "place": "A hearing room with a microphone in front of you",
+  "people": [
+    {
+      "id": "dana",
+      "role": "the one who beat you",
+      "example": "Dana Whitlock",
+      "age": 49,
+      "knows_you": "Beat you, and works with you",
+      "wants": "You to say you knew",
+      "knows": "She put it off, and then it was too late to say so",
+      "has_wrong": "Thinks you'd enjoy it"
+    },
+    {
+      "id": "lawyer",
+      "role": "the lawyer for the state",
+      "example": "Mr. Philip Renner",
+      "age": 44,
+      "knows_you": "Your name's on his list",
+      "wants": "One word",
+      "knows": "There were two counts, and the council saw one",
+      "has_wrong": "Thinks you can't stand each other",
+      "label": "The lawyer"
+    }
+  ],
+  "needs": [
+    "You conceded to Dana Whitlock on election night",
+    "You and Dana Whitlock went to the statehouse together about the bridge",
+    "Dana Whitlock kept something from the council, and the state's asking about it"
+  ],
+  "fills": [
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "What she kept back comes from the record; in the lines it's a second report on the bridge",
+    "What happens to her comes from the state"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008, for how a yes-or-no question gets asked, and what people do to get out from under it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You've sworn to tell the truth, and there's a glass of water. Dana Whitlock is at the next table with her hands folded. She caught you in the hall before this, and she didn't get to say all of it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "lawyer",
+      "text": "You drove with her to the statehouse that day. Four hours. Did the subject of the bridge come up?",
+      "replies": [
+        {
+          "text": "It was the whole reason we went.",
+          "next": "b1"
+        },
+        {
+          "text": "A tire came up, mostly.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "lawyer",
+      "text": "And did she say anything about a second report?",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "lawyer",
+      "text": "I'm sure. And did she say anything about a second report?",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "There was one. It said to close the bridge that week, and it had been in her desk since the month before. She'd told you about it in the hall, twenty minutes ago. \"I was going to,\" she said. \"I had the money coming, and I thought, two more weeks.\" Then somebody called your name.",
+      "replies": [
+        {
+          "text": "Not in the car.",
+          "next": "c1"
+        },
+        {
+          "text": "Could you ask me that again?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "lawyer",
+      "text": "Did she ever tell the council?",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "lawyer",
+      "text": "I'll make it easier. Did she tell the council? Before the vote?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "You were at that vote. You were in the front row. Dana's looking at you, and she isn't asking you for anything with her face. She's holding on to the edge of the table.",
+      "replies": [
+        {
+          "text": "She told us there was a problem. She told us that a lot.",
+          "next": "d1"
+        },
+        {
+          "text": "I'd like to say something about how it was.",
+          "next": "d2"
+        },
+        {
+          "text": "(Drink some water.)",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "lawyer",
+      "text": "That isn't what I asked.",
+      "next": "d4"
+    },
+    {
+      "id": "d2",
+      "who": "lawyer",
+      "text": "You'll have a chance to. I'd like the answer first.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "It's warm. Somebody coughs. The woman who's typing has stopped, and she's waiting with her hands up.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "lawyer",
+      "text": "Yes or no. Did Dana Whitlock tell the council about the second report, before it voted?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "e1"
+        },
+        {
+          "text": "Yes.",
+          "next": "f1",
+          "lie": "She didn't. You found out twenty minutes ago.",
+          "records": [
+            "You said under oath that Dana Whitlock had told the council about the second report, and she hadn't"
+          ]
+        },
+        {
+          "text": "No. And I'd like to say the rest of it.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "It goes down on the machine. It's only three letters. Dana's face does something, and it isn't relief.",
+      "replies": [
+        {
+          "text": "(Leave it there.)",
+          "next": "e2"
+        },
+        {
+          "text": "I want to change that. No. She didn't.",
+          "next": "g2",
+          "records": [
+            "You took it back under oath, about Dana Whitlock's second report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "lawyer",
+      "text": "Which is it?",
+      "replies": [
+        {
+          "text": "It's no. I like her, and I wanted to say yes.",
+          "next": "g1b"
+        }
+      ]
+    },
+    {
+      "id": "g1b",
+      "who": "dana",
+      "text": "It's all right. It's no, sir. I didn't tell them.",
+      "next": "e3"
+    },
+    {
+      "id": "g1",
+      "who": "lawyer",
+      "text": "Briefly.",
+      "replies": [
+        {
+          "text": "She holds her breath when she drives over that bridge. She drove over it every day she had that report.",
+          "next": "e4"
+        },
+        {
+          "text": "She was trying to get it fixed before she scared everybody. It was wrong. I've done one just like it.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "lawyer",
+      "text": "Thank you. That's all I have.",
+      "end": "You have to walk past her table to get out. She moves her chair in for you.",
+      "records": ["You told the state the truth about Dana Whitlock"]
+    },
+    {
+      "id": "e2",
+      "who": "lawyer",
+      "text": "You're certain.",
+      "end": "You say you are. She doesn't wait for you in the hall. That night she leaves you a message, and it's a long one, and all it says is that she wishes you hadn't.",
+      "records": ["You lied under oath for Dana Whitlock, and she knows it"]
+    },
+    {
+      "id": "e3",
+      "who": "lawyer",
+      "text": "Well. That saves us an hour.",
+      "end": "You both end up on the front steps. She's got the tooth in her purse, and she shows you that she's got it.",
+      "records": [
+        "Dana Whitlock told the state herself",
+        "You and Dana Whitlock are friends"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "narrator",
+      "text": "Renner lets you finish. He writes down one word of it. Dana's looking at the table, and she's nodding, a little, like somebody hearing the directions to her own house.",
+      "end": "She drives you home. She takes the long way, around by the other bridge.",
+      "records": [
+        "You told the state the truth about Dana Whitlock",
+        "You and Dana Whitlock are friends"
+      ]
+    }
+  ]
+}

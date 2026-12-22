@@ -1,0 +1,107 @@
+{
+  "id": "thread-kyle-since-may",
+  "title": "The big house",
+  "stage": "campaign",
+  "tone": "light",
+  "pattern": "Thread: Kyle Brannigan, and what it cost him",
+  "place": "The driveway of a very large house",
+  "people": [
+    {
+      "id": "kyle",
+      "role": "the man who lost his job when the plant closed",
+      "example": "Kyle Brannigan",
+      "age": 32,
+      "knows_you": "You gave him this address",
+      "wants": "To say it to somebody's face",
+      "knows": "What he's going to say, he's got it down to a minute",
+      "has_wrong": "Thinks they still live here"
+    },
+    {
+      "id": "woman",
+      "role": "the woman who lives there now",
+      "example": "Meg Ashby",
+      "age": 34,
+      "knows_you": "Not at all",
+      "wants": "To know if they're selling something",
+      "knows": "They bought it in May",
+      "has_wrong": "Thinks you're the roofers",
+      "label": "The woman in the doorway"
+    }
+  ],
+  "needs": [
+    "Kyle Brannigan knows where the owners of the plant live, because of you",
+    "Kyle Brannigan's asked you to go up there with him"
+  ],
+  "fills": ["Where the owners went comes from the record"],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC033, for a man who's practiced one speech and meets the wrong person."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You gave Kyle Brannigan this address, and he wanted you standing next to him. He's rung the bell. He's got his work jacket on, from the plant, and he's moving his lips.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "woman",
+      "text": "Hi! Are you the roof?",
+      "replies": [
+        {
+          "text": "No, ma'am.",
+          "next": "a3"
+        },
+        {
+          "text": "(Look at Kyle.)",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "kyle",
+      "text": "\"My name is Kyle Brannigan, and I gave you nine years.\" Are you them? Are you the Aldens?",
+      "replies": [
+        {
+          "text": "I don't think it's her, Kyle.",
+          "next": "b1"
+        },
+        {
+          "text": "(Let him go on.)",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "woman",
+      "text": "Oh. No. We bought it in May. They went to Arizona, I think? We still get their magazines. Do you want them?",
+      "replies": [
+        {
+          "text": "Did they leave an address?",
+          "next": "e1"
+        },
+        {
+          "text": "We're sorry we bothered you.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "woman",
+      "text": "Only a lawyer's. I'll write it down. Do you guys want some water? It's really good up here, it's from a spring.",
+      "end": "He drinks two glasses. He says thank you. He doesn't get mad until you're almost home.",
+      "records": ["Kyle Brannigan never got to say it to the owners"]
+    },
+    {
+      "id": "e2",
+      "who": "kyle",
+      "text": "I want the magazines.",
+      "end": "He takes the whole stack. It's mostly boats. He's still going through them when you drop him off.",
+      "records": ["Kyle Brannigan never got to say it to the owners"]
+    }
+  ]
+}

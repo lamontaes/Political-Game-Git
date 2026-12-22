@@ -1,0 +1,270 @@
+{
+  "id": "thread-dana-the-front-row",
+  "title": "They sigh",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Thread: Dana Whitlock, who beat you",
+  "place": "The hall outside the council chamber, by the drinking fountain",
+  "people": [
+    {
+      "id": "dana",
+      "role": "the one who beat you",
+      "example": "Dana Whitlock",
+      "age": 48,
+      "knows_you": "Ran against you",
+      "wants": "You to make them stop",
+      "knows": "She's got a vote she can't get through",
+      "has_wrong": "Thinks you're doing it on purpose"
+    },
+    {
+      "id": "kid",
+      "role": "the girl who folded your letters",
+      "example": "Mina Park",
+      "age": 16,
+      "knows_you": "Folded six thousand letters for you",
+      "wants": "To be let back in",
+      "knows": "What everybody in the row is there about",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You lost to Dana Whitlock, and Dana Whitlock runs the council's meetings now",
+    "You and nine of your people said you'd go to the council's meetings"
+  ],
+  "fills": [
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "What she's trying to pass comes from the council's calendar"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026, for what the front row does at a public meeting, and SBC016."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You and your nine people have been to every meeting since you lost. You sit in the front row. Dana Whitlock, who beat you, has called a break, and she's followed you out to the drinking fountain.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "dana",
+      "text": "They sigh.",
+      "replies": [
+        {
+          "text": "Who does?",
+          "next": "a3"
+        },
+        {
+          "text": "It's a public meeting, Dana.",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "dana",
+      "text": "All of them! I say, \"Moving on to item six,\" and the whole row goes, \"Hhhh.\" It's like running a meeting in front of a bus.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "dana",
+      "text": "I know it is. I'm not saying they can't come. I'm saying they sigh. All together.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "dana",
+      "text": "And the one with the knitting. What is that? It was a sock in January. It's got arms now.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "Mina Park, who's sixteen and folded all your letters, has come out behind you. She's holding the door open with her foot.",
+      "replies": [
+        {
+          "text": "Mina, are we sighing?",
+          "next": "b3"
+        },
+        {
+          "text": "What do you want me to do about it?",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "kid",
+      "text": "I'm not. I've got a cold.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "dana",
+      "text": "Can you just tell them to quit? You've got them trained. I look out there, and it's you, and it's nine of them, and I forget what I'm saying. I called the budget \"the bucket.\"",
+      "replies": [
+        {
+          "text": "I don't tell them anything. They've all got their own thing.",
+          "next": "c2"
+        },
+        {
+          "text": "They've all got their own thing, Dana. We liked the bucket.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "dana",
+      "text": "What thing? What have they got?",
+      "replies": [
+        {
+          "text": "Tell her, Mina.",
+          "next": "d1"
+        },
+        {
+          "text": "You could ask them.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "kid",
+      "text": "Mr. Oakes is the light on Fourth. Bev and Bev are the bus. The knitting lady is the library, because they turned the heat down, that's why it's got arms. The big guy just likes it. And I'm the bus.",
+      "replies": [
+        {
+          "text": "And I'm here because I said I would be.",
+          "next": "f1"
+        },
+        {
+          "text": "That's nine votes you could get, right there.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "dana",
+      "text": "I can't ask them. I'd have to go over there.",
+      "replies": [
+        {
+          "text": "It's twelve feet.",
+          "next": "d1"
+        },
+        {
+          "text": "Mina, tell her.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "dana",
+      "text": "Yeah. I know you did. My husband keeps saying, \"Are they still coming?\" He thought you'd be good for about a month.",
+      "replies": [
+        {
+          "text": "So did I.",
+          "next": "g0"
+        },
+        {
+          "text": "I like it. I get to sit.",
+          "next": "g0"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "dana",
+      "text": "They don't live in one place. It isn't nine votes, it's nine people.",
+      "replies": [
+        {
+          "text": "That's how I always lost count, too.",
+          "next": "g0"
+        },
+        {
+          "text": "Then it's nine people.",
+          "next": "g0"
+        }
+      ]
+    },
+    {
+      "id": "g0",
+      "who": "dana",
+      "text": "I'm one short on the library. The heat. I'm trying to turn it back on, and Tolliver won't budge. He says nobody's asked.",
+      "replies": [
+        {
+          "text": "Nobody's asked. She's been knitting at him since January.",
+          "next": "g1"
+        },
+        {
+          "text": "How many would he need to hear from?",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "kid",
+      "text": "We could ask.",
+      "replies": [
+        {
+          "text": "All of us?",
+          "next": "h1"
+        },
+        {
+          "text": "At the microphone?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "dana",
+      "text": "You'd do that? For my thing?",
+      "replies": [
+        {
+          "text": "For the lady's thing.",
+          "next": "e1"
+        },
+        {
+          "text": "If you ask them yourself. Go on. They don't bite.",
+          "next": "e2"
+        },
+        {
+          "text": "What about the bus?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dana",
+      "text": "And nobody'd sigh.",
+      "end": "All ten of you line up at the microphone. The knitting lady goes last, and she's got it on.",
+      "records": [
+        "You and your nine people got up and asked for something Dana Whitlock wanted",
+        "Dana Whitlock owes you one"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She does it. She goes in and stands in front of the row, with her hands in front of her, like somebody at a wedding who doesn't know anybody. \"Hi,\" she says. \"I'm Dana.\"",
+      "end": "They move over. She sits down with them till the break's done, and Tolliver has to come and get her.",
+      "records": [
+        "Dana Whitlock sat down with your nine people",
+        "Dana Whitlock owes you one"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "dana",
+      "text": "Don't push it.",
+      "end": "You go back in. She gets as far as item seven, and she looks at the row, and waits. Nobody makes a sound. She starts to laugh, and she can't get through item seven.",
+      "records": ["You and Dana Whitlock are talking about the bus"]
+    }
+  ]
+}

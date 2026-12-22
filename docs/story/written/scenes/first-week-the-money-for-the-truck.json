@@ -296,11 +296,15 @@
     {
       "id": "e1",
       "who": "brother",
-      "text": "You're a good brother. I mean it. I'll get it back to you.",
+      "text": "You're good to me. I mean it. I'll get it back to you.",
       "end": "He backs out at the regular time. On Monday morning you see the truck go by, headed for the lake.",
       "records": [
         "Six hundred dollars of your money is lent to Rick",
-        "You know something about Rick that Denise doesn't, if he told you"
+        "You know something about Rick that Denise doesn't, if he told you",
+        {
+          "when": "chose:d7",
+          "text": "Rick lost his job in October"
+        }
       ]
     },
     {
@@ -310,6 +314,7 @@
       "end": "Denise is quiet for a long time. Then she asks him what he's been doing for lunch.",
       "records": [
         "You went with Rick when he told his wife he'd lost his job",
+        "Rick lost his job in October",
         "Denise knows you were there"
       ]
     },
@@ -320,6 +325,7 @@
       "end": "He tells her before supper. She calls you afterward and asks how long you knew. You can tell her the truth.",
       "records": [
         "You helped Rick tell his wife he'd lost his job",
+        "Rick lost his job in October",
         "You didn't lend him the money"
       ]
     }

@@ -1,0 +1,301 @@
+{
+  "id": "thread-kyle-the-gate",
+  "title": "You've had yours",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Kyle Brannigan, and what it cost him",
+  "place": "The gate of the closed plant",
+  "people": [
+    {
+      "id": "kyle",
+      "role": "the man who lost his job when the plant closed",
+      "example": "Kyle Brannigan",
+      "age": 32,
+      "knows_you": "You came to his door",
+      "wants": "To get hired to clean it up",
+      "knows": "Where everything's buried",
+      "has_wrong": "Thinks one word from you would do it",
+      "label": "The man at the fence"
+    },
+    {
+      "id": "boss",
+      "role": "the woman who runs the cleanup",
+      "example": "Andrea Stroud",
+      "age": 39,
+      "knows_you": "By name",
+      "wants": "The gate clear by seven",
+      "knows": "Why they can't take the old crew",
+      "has_wrong": "Thinks they've been told",
+      "label": "The woman with the badge"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "Kyle Brannigan hasn't decided about you",
+    "The plant's being cleaned up by an outside company"
+  ],
+  "fills": [
+    "Why the company won't take the men who worked there comes from its contract and their health records; in the lines it's how much of the stuff is already in them"
+  ],
+  "sources": [
+    "Former workers at the Ford plant in Hazelwood, Missouri (St. Louis Beacon, July 2008). Shape taken: what a man knew how to do there, said in order, like a list of rooms.",
+    "Santa Barbara Corpus of Spoken American English, SBC033. Shape taken: he answers the thing before last."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There are trucks going into the plant again, with somebody else's name on the doors. Twenty or so men are standing at the fence with their lunches. They used to work there. One of them's Kyle Brannigan, whose door you knocked on once, and he comes over to you before you've shut the car.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "kyle",
+      "text": "You came to the gate. I didn't think you'd come to the gate.",
+      "replies": [
+        {
+          "text": "What's going on?",
+          "next": "a3"
+        },
+        {
+          "text": "I was driving by, and I saw the trucks.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "kyle",
+      "text": "They're cleaning it up. They need sixty people, and they've got them coming in from three states. They're at the motel. We put in for it, all of us, and nobody's called one of us.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "kyle",
+      "text": "I know where it's all at. There's a tank under the number four press that isn't on any drawing. I was there when they poured the floor on it. Those guys are going to put a drill right through it.",
+      "replies": [
+        {
+          "text": "Have you told anybody that?",
+          "next": "b2"
+        },
+        {
+          "text": "Let's go and ask her.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "kyle",
+      "text": "I told the guy at the gate. He said, \"There's a website.\"",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "narrator",
+      "text": "A woman with a badge has been watching from the other side. She comes to the fence. She doesn't open it.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "boss",
+      "text": "Can I help you folks? We've really got to keep this clear for the trucks.",
+      "replies": [
+        {
+          "text": "I'm Casey Marsh. Why aren't you hiring these men?",
+          "next": "c1"
+        },
+        {
+          "text": "This man knows where there's a tank.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "boss",
+      "text": "We can't. It isn't up to me. Did nobody send them the letter?",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "boss",
+      "text": "Is it the one under the four press? We found that on Tuesday. Not in a good way. I'd hire you tomorrow if I could. Didn't you all get the letter?",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "kyle",
+      "text": "What letter?",
+      "replies": [
+        {
+          "text": "(Wait.)",
+          "next": "c4"
+        },
+        {
+          "text": "Tell him.",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "boss",
+      "text": "You all had your blood done when it closed. Everybody who works in there gets so much of it, in their life, and then they can't get any more. There's a number. And all of you are over the number.",
+      "replies": [
+        {
+          "text": "Over it by how much?",
+          "next": "d1"
+        },
+        {
+          "text": "When were you going to tell them?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "boss",
+      "text": "I can't say that out here. It's private. Some of them are over it by a lot.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "boss",
+      "text": "I thought they knew. They've had it since spring. The company had it. The old company.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "narrator",
+      "text": "The men behind you have stopped talking. Kyle's looking at the trucks and not at her.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "kyle",
+      "text": "So I can't have the job, because I had the job.",
+      "replies": [
+        {
+          "text": "(Say nothing.)",
+          "next": "f1"
+        },
+        {
+          "text": "Kyle.",
+          "next": "f1"
+        },
+        {
+          "text": "Has anybody here seen a doctor about it?",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "kyle",
+      "text": "My dad did thirty-one years in there.",
+      "replies": [
+        {
+          "text": "Then he's got a letter, too.",
+          "next": "f2"
+        },
+        {
+          "text": "Who's got the letters? Right now, who's got them?",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "boss",
+      "text": "I can get you the name at the old company. I shouldn't. I'll write it down.",
+      "replies": [
+        {
+          "text": "Write it down. And I want every one of them seen by somebody this week.",
+          "next": "g1"
+        },
+        {
+          "text": "You could use them, and not in there. Out here, on the drawings.",
+          "next": "g2"
+        },
+        {
+          "text": "I said the water was bad, Kyle. I didn't know this.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "kyle",
+      "text": "Seen by who? With what? We had the insurance from in there.",
+      "replies": [
+        {
+          "text": "By the county. I'll find it, or I'll stand in somebody's door until I do.",
+          "next": "e1"
+        },
+        {
+          "text": "I don't know yet.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "boss",
+      "text": "I could use one. I could use somebody who was there when they poured it. It'd be in the trailer. It'd be on paper.",
+      "replies": [
+        {
+          "text": "There he is.",
+          "next": "e2"
+        },
+        {
+          "text": "How about four?",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "kyle",
+      "text": "You held up a jar. You had one jar.",
+      "replies": [
+        {
+          "text": "I should have asked what was in you.",
+          "next": "e3"
+        },
+        {
+          "text": "I didn't know.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "kyle",
+      "text": "Put my dad down first. He won't go. You'll have to tell him it's for his fishing license.",
+      "end": "You write down twenty-three names on the back of her clipboard. He spells his father's for you, and it's the same as his.",
+      "records": [
+        "You told the men from the plant you'd get them seen by a doctor",
+        "Kyle Brannigan knows what's in his blood"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She opens the gate about a foot. Kyle looks back at the others. \"Go on,\" one of them says. \"Ask if there's a chair.\"",
+      "end": "He goes in sideways. He's wearing his old badge, and she has him take it off.",
+      "records": [
+        "Kyle Brannigan works in the trailer at the plant, because you spoke up",
+        "Kyle Brannigan knows what's in his blood"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "kyle",
+      "text": "I've got to go home and tell Jenna. I've got to go home and pick up my kid. Can I pick up my kid?",
+      "end": "She says yes. She says it's not like that. He asks her twice more.",
+      "records": ["Kyle Brannigan knows what's in his blood"]
+    }
+  ]
+}

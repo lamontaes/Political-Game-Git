@@ -1,0 +1,274 @@
+{
+  "id": "thread-kyle-jenna",
+  "title": "Don't write my name on it",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Kyle Brannigan, and what it cost him",
+  "place": "The room with the snack machines at the hospital, at night",
+  "people": [
+    {
+      "id": "jenna",
+      "role": "the wife of the man who blamed you",
+      "example": "Jenna Brannigan",
+      "age": 30,
+      "knows_you": "Heard you through a door once",
+      "wants": "To know how you got your water tested",
+      "knows": "What the baby's number was",
+      "has_wrong": "Thinks Kyle would never forgive her for asking you",
+      "label": "The woman in the blue scrubs"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "You've been to Kyle Brannigan's door",
+    "The water near the closed plant is still bad"
+  ],
+  "fills": [
+    "What's in the water, and what's in the baby's blood, come from the record",
+    "Who tests water for free comes from the county"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC029. Shape taken: somebody asking for herself and saying it's for somebody else."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're at the hospital to see somebody, and you've got change for the snack machine. The woman ahead of you has let it eat her dollar twice. She works here. Her badge has been turned around so you can't read it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "jenna",
+      "text": "You've got to hit it. Low, on the side. No, lower.",
+      "replies": [
+        {
+          "text": "(Hit it.)",
+          "next": "a3"
+        },
+        {
+          "text": "Is it always like this?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "Something falls down, and it's two of something. She doesn't pick them up.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "jenna",
+      "text": "Can I ask you a thing? It's for a friend. That jar you had. When you did that talk about the plant. Where'd you send it to?",
+      "replies": [
+        {
+          "text": "The county lab. It takes about a week.",
+          "next": "b1"
+        },
+        {
+          "text": "Why does your friend want to know?",
+          "next": "b2"
+        },
+        {
+          "text": "Have we met?",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "jenna",
+      "text": "Do you have to put your name on it?",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "jenna",
+      "text": "She's got a baby.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "jenna",
+      "text": "You were on my porch. I was in the back. I said, \"Who is it?\" and he said, \"It's the jar.\" I'm Jenna.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "jenna",
+      "text": "They did his blood at the checkup. My friend's baby. They do everybody's. And the doctor came back in, and she'd shut the door, and she had a chair.",
+      "next": "c2",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "They did his blood at the checkup, my little boy. They do everybody's. And the doctor came back in, and she'd shut the door, and she had a chair."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "narrator",
+      "text": "She's got a hand on the machine, on the side, where you hit it.",
+      "replies": [
+        {
+          "text": "What did the doctor say?",
+          "next": "d1"
+        },
+        {
+          "text": "Is it your baby?",
+          "next": "d2",
+          "swaps": [
+            {
+              "when": "chose:b3",
+              "text": "Is he all right?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "jenna",
+      "text": "A number. And it's supposed to be a lot smaller than that. And she says it could still be fine! And then she asked me what we make his bottles with.",
+      "next": "d1b"
+    },
+    {
+      "id": "d2",
+      "who": "jenna",
+      "text": "Yeah. There's no friend. I'm Jenna. You were on my porch once, talking to my husband.",
+      "next": "d1",
+      "swaps": [
+        {
+          "when": "chose:b3",
+          "text": "I don't know."
+        }
+      ]
+    },
+    {
+      "id": "d1b",
+      "who": "narrator",
+      "text": "She turns her badge around, and looks at it herself, and lets it go.",
+      "replies": [
+        {
+          "text": "Does your husband know?",
+          "next": "d2b"
+        },
+        {
+          "text": "Is this Kyle's boy?",
+          "next": "d2b"
+        }
+      ]
+    },
+    {
+      "id": "d2b",
+      "who": "jenna",
+      "text": "I can't say it at home. Kyle says it himself, he says, \"I know it was bad, I drank it.\" But he says it like it's a thing about him. If I go in there and I say it's in the baby, then he worked for them. You know? He carried their lunch box.",
+      "replies": [
+        {
+          "text": "He'd want to know.",
+          "next": "f1"
+        },
+        {
+          "text": "Stop using the tap tonight. For all of it. Bottles, everything.",
+          "next": "f2"
+        },
+        {
+          "text": "I can come and get the water myself.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "jenna",
+      "text": "I know he would. He'd go through the wall. I need one more week of him not going through the wall.",
+      "next": "g1"
+    },
+    {
+      "id": "f2",
+      "who": "jenna",
+      "text": "I did. I've been carrying it home from here, in the big soap jugs. I washed them. I told him it was a coupon.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "jenna",
+      "text": "No. God, no. You can't come to my house. He'd know in a minute.",
+      "next": "g1",
+      "swaps": [
+        {
+          "when": "Kyle Brannigan is against you, and so is most of his street",
+          "text": "No. God, no. You can't come to my house. You've seen my street."
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "jenna",
+      "text": "Were you right? About all of it? Because I hated you. I had a whole face for you, for in the store.",
+      "replies": [
+        {
+          "text": "I was right about the water. I didn't think enough about the rest.",
+          "next": "h1"
+        },
+        {
+          "text": "I wish I hadn't been.",
+          "next": "h1"
+        },
+        {
+          "text": "You can keep the face.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "They're calling somebody on the speaker, and it's her. She finally picks up the two things, and she gives you one.",
+      "replies": [
+        {
+          "text": "Bring me a jar tomorrow. Put my name on it.",
+          "next": "e1"
+        },
+        {
+          "text": "I'll have the county test the whole street. Nobody'll know who asked.",
+          "next": "e2"
+        },
+        {
+          "text": "Tell him. I can't do this behind his back.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "jenna",
+      "text": "Yours?",
+      "end": "It's on your chair the next day, in a sock. The jar still smells like pickles.",
+      "records": [
+        "You sent in Jenna Brannigan's water with your name on it, and Kyle doesn't know"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "jenna",
+      "text": "They'll all know. They'll think it was you.",
+      "end": "Two people from the county go down the whole block with a box of bottles. Kyle won't let them in. She fills it from the hose.",
+      "records": [
+        "The county's testing the water on Kyle Brannigan's street, because Jenna asked you"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "jenna",
+      "text": "Yeah. I knew you'd say that. I'd kind of hoped you were worse.",
+      "end": "She eats the whole thing standing there, and she goes back up.",
+      "records": [
+        "Jenna Brannigan asked you for help, and you told her to go to her husband"
+      ]
+    }
+  ]
+}

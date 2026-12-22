@@ -1,0 +1,152 @@
+{
+  "id": "thread-dana-number-six",
+  "title": "Exact change",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: Dana Whitlock, who beat you",
+  "place": "The Number 6 bus",
+  "people": [
+    {
+      "id": "dana",
+      "role": "the one who beat you",
+      "example": "Dana Whitlock",
+      "age": 48,
+      "knows_you": "You asked her for one thing",
+      "wants": "To have done it without you seeing",
+      "knows": "She's on the wrong side of town",
+      "has_wrong": "Thought there'd be nobody on it"
+    },
+    {
+      "id": "driver",
+      "role": "the driver",
+      "example": "Curtis Bell",
+      "age": 62,
+      "knows_you": "Rides you to work",
+      "wants": "Her to sit down",
+      "knows": "She's been around twice",
+      "has_wrong": "",
+      "label": "The bus driver"
+    }
+  ],
+  "needs": [
+    "You lost to Dana Whitlock",
+    "You asked Dana Whitlock to ride the Number 6 once before she cut it"
+  ],
+  "fills": [
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "The bus is the one you asked about"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC029. Shape taken: a stop-and-start talk with other people going past."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "driver",
+      "text": "You know this lady? She's been around with me twice. She didn't have the change, so I let her on.",
+      "replies": [
+        {
+          "text": "That's Dana Whitlock, Curtis.",
+          "next": "a2"
+        },
+        {
+          "text": "Hi, Dana.",
+          "next": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "She's in the seat behind him, with her bag on her lap, and a man asleep on her shoulder. She doesn't dare move. You'd asked her to do this, the night she beat you.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "dana",
+      "text": "I told you I would. I got on at eight. I had a meeting at nine.",
+      "replies": [
+        {
+          "text": "Who's your friend?",
+          "next": "b1"
+        },
+        {
+          "text": "You were supposed to get off at the clinic.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "dana",
+      "text": "He cleans the hospital. He told me the whole thing, and then he went like that.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "dana",
+      "text": "I know! I couldn't get up.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "dana",
+      "text": "There's a girl who does her homework on here because it's warm. I counted. I had a number in my head, and I was so sure of it.",
+      "replies": [
+        {
+          "text": "What was the number?",
+          "next": "c1"
+        },
+        {
+          "text": "So what are you going to do?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "dana",
+      "text": "Four.",
+      "replies": [
+        {
+          "text": "There's more than that standing up.",
+          "next": "e1"
+        },
+        {
+          "text": "And him.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "dana",
+      "text": "I don't know. I said I'd ride it. I didn't say I'd be any smarter.",
+      "replies": [
+        {
+          "text": "That's his stop, by the way. The next one.",
+          "next": "e2"
+        },
+        {
+          "text": "Okay. You did what you said.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dana",
+      "text": "Shh. He's got two more stops.",
+      "end": "You stand next to her and hold the bar. She's very late for her meeting.",
+      "records": ["Dana Whitlock rode the Number 6 the way you asked her to"]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "She has to wake him up. She does it by saying \"Sir\" about nine times, each one a little louder than the last.",
+      "end": "He shakes her hand. He calls her \"Diane.\"",
+      "records": ["Dana Whitlock rode the Number 6 the way you asked her to"]
+    }
+  ]
+}

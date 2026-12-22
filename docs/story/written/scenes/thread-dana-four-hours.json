@@ -1,0 +1,334 @@
+{
+  "id": "thread-dana-four-hours",
+  "title": "Four hours in Dana's car",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Thread: Dana Whitlock, who beat you",
+  "place": "Dana's car, on the way to the statehouse",
+  "people": [
+    {
+      "id": "dana",
+      "role": "the one who beat you",
+      "example": "Dana Whitlock",
+      "age": 49,
+      "knows_you": "Beat you",
+      "wants": "Company, and for you to do the talking when you get there",
+      "knows": "What she said about you, and that it worked",
+      "has_wrong": "Thinks you've forgotten it",
+      "label": "The driver"
+    }
+  ],
+  "needs": [
+    "You conceded to Dana Whitlock on election night",
+    "Dana Whitlock has asked you to come and speak for the town at the statehouse"
+  ],
+  "fills": [
+    "The opponent's name, and 'she' and 'her' for them, come from that person's record",
+    "What they're asking the state for comes from the town's record; in the lines it's the bridge",
+    "How far the statehouse is comes from the map"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC002 and SBC019. Shape taken: a long ride where nothing comes up in order.",
+    "Mayors of two towns on asking the state for money (Menasha, July 2026, and Mayfield, December 2021), for what gets said once they're there."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "dana",
+      "text": "You can move the seat. It's my son's. It's sticky, I don't know what that is. Do you want the radio on? I can't talk and pass.",
+      "replies": [
+        {
+          "text": "The radio's fine.",
+          "next": "a2"
+        },
+        {
+          "text": "Why'd you ask me?",
+          "next": "a3"
+        },
+        {
+          "text": "Can you see, with that on the mirror?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "It's a ball game, in Spanish. She says she doesn't speak it, she just likes how he does the home runs.",
+      "next": "b1"
+    },
+    {
+      "id": "a3",
+      "who": "dana",
+      "text": "Because you're good at it. I get up there, and I sound like I'm returning something. The bridge is going to fall in the river, and I say, \"We'd appreciate your attention.\"",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "dana",
+      "text": "It's a tooth. It's my daughter's. She said to hang it up so I'd remember her on the road. I've only been gone since breakfast.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "You ran against each other for a whole summer, and she won. Now you've been in her car for an hour, and you've had two of her crackers. A truck goes by, and she holds her breath until it's past.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "dana",
+      "text": "I hate those. I hit one once. A parked one.",
+      "replies": [
+        {
+          "text": "Do you want me to drive?",
+          "next": "c1"
+        },
+        {
+          "text": "How's the job?",
+          "next": "c2"
+        },
+        {
+          "text": "You said I'd say anything to anybody. On the radio.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "dana",
+      "text": "No. I throw up if I don't drive.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "dana",
+      "text": "I got a letter about a goose. That's what I did yesterday, all day. It's one goose. You'd have been better at the goose.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "dana",
+      "text": "Oh. So we're doing it now. Okay.",
+      "replies": [
+        {
+          "text": "We've got three more hours.",
+          "next": "c4"
+        },
+        {
+          "text": "I only wondered if you still thought so.",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "dana",
+      "text": "I thought it'd be on the way back.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "dana",
+      "text": "I had a guy who wrote that. He said, \"It's sticky.\" I said, \"Is it fair?\" and he goes, \"It's sticky.\" And then I said it. I said it all week, I heard them, they ran it during the news. My mother told me I sounded like a cat.",
+      "replies": [
+        {
+          "text": "It worked.",
+          "next": "c6"
+        },
+        {
+          "text": "Was it fair?",
+          "next": "c7"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "who": "dana",
+      "text": "I know it did. That's what I think about. If it didn't work, I could just be sorry.",
+      "next": "d1"
+    },
+    {
+      "id": "c7",
+      "who": "dana",
+      "text": "You told them what they wanted at that church. Then you told them something different at the plant. I was at both of them, I had a hat on.",
+      "replies": [
+        {
+          "text": "I did do that.",
+          "next": "d1"
+        },
+        {
+          "text": "It wasn't different. It was in a different order.",
+          "next": "d1"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "There's a noise. It's a flapping kind of a noise, and then it's a thump, and she's pulling over with both hands and saying \"Okay, okay, okay.\"",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "dana",
+      "text": "Is that the tire? That's the tire. We're supposed to be there at two.",
+      "replies": [
+        {
+          "text": "Have you got a spare?",
+          "next": "f1"
+        },
+        {
+          "text": "I'll do it. Have you got a jack?",
+          "next": "f1"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "She's got a spare, and under it there's a box with the rest of your signs. There are about forty. Nobody says anything for a second.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "dana",
+      "text": "They were on the way to the dump. I kept thinking I'd give them back to you. It never seemed like the right time.",
+      "replies": [
+        {
+          "text": "Put one under my knees.",
+          "next": "g1"
+        },
+        {
+          "text": "You've been driving me around in your trunk all year?",
+          "next": "g2"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "It says \"Casey Marsh Works.\" You kneel on it. The nuts are rusted, and you both stand on the wrench.",
+      "next": "g3"
+    },
+    {
+      "id": "g2",
+      "who": "dana",
+      "text": "You'd have done the same thing.",
+      "next": "g1b"
+    },
+    {
+      "id": "g1b",
+      "who": "narrator",
+      "text": "You lay one down in the dirt, and kneel on your own name. The nuts are rusted, and you both stand on the wrench.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "dana",
+      "text": "Did you hate me?",
+      "replies": [
+        {
+          "text": "Yes. For about a month.",
+          "next": "h1"
+        },
+        {
+          "text": "I hated you at the store. In the store I'd see you, and I'd go down another aisle.",
+          "next": "h2"
+        },
+        {
+          "text": "No. I wanted to be you.",
+          "next": "h3"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "dana",
+      "text": "That's all? I'd have gone longer.",
+      "next": "i1"
+    },
+    {
+      "id": "h2",
+      "who": "dana",
+      "text": "I did that! I was hiding from you! I went home without milk!",
+      "next": "i1"
+    },
+    {
+      "id": "h3",
+      "who": "dana",
+      "text": "There's nothing to it. You'd get a lot of mail.",
+      "next": "i1",
+      "swaps": [
+        {
+          "when": "chose:c2",
+          "text": "There's nothing to it. It's just geese."
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "who": "narrator",
+      "text": "The tire's on. You've both got black up to the elbows, and there's a line of it across her forehead, and you're going to have to stand up in front of a committee.",
+      "replies": [
+        {
+          "text": "You say the bridge part. You've been under it.",
+          "next": "j1"
+        },
+        {
+          "text": "I'll talk. You stand there and look like that.",
+          "next": "j2"
+        }
+      ]
+    },
+    {
+      "id": "j1",
+      "who": "dana",
+      "text": "I'll say, \"We'd appreciate your attention.\"",
+      "replies": [
+        {
+          "text": "Say what you said about the truck. Say you hold your breath.",
+          "next": "e1"
+        },
+        {
+          "text": "Don't say that. Say what you do when you drive over it.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "who": "dana",
+      "text": "Like what?",
+      "replies": [
+        {
+          "text": "Like somebody who had to drive over it to get here.",
+          "next": "e2"
+        },
+        {
+          "text": "Don't wipe it off.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "dana",
+      "text": "I do, on that bridge. I hold it the whole way across. I tell my kids to.",
+      "end": "She says it. A man on the committee asks her how long that is. She does it for him, right there, with everybody watching. It takes her most of a minute, and nobody in the room breathes, either.",
+      "records": [
+        "You and Dana Whitlock went to the statehouse together about the bridge"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "dana",
+      "text": "I'll just hold the tire iron.",
+      "end": "She does, too. She forgets she's got it. You do nine minutes, and nobody on the committee takes his eyes off her.",
+      "records": [
+        "You and Dana Whitlock went to the statehouse together about the bridge"
+      ]
+    }
+  ]
+}

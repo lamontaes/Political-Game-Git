@@ -1,0 +1,314 @@
+{
+  "id": "thread-kyle-box-nine",
+  "title": "Box nine",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "Thread: Kyle Brannigan, and what it cost him",
+  "place": "The clerk's counter, where people sign up to run",
+  "people": [
+    {
+      "id": "kyle",
+      "role": "the man who lost his job when the plant closed",
+      "example": "Kyle Brannigan",
+      "age": 35,
+      "knows_you": "You came to his door",
+      "wants": "Your seat",
+      "knows": "What it's like to be on the other side of the door",
+      "has_wrong": "Thinks you like it",
+      "label": "The man next to you"
+    },
+    {
+      "id": "clerk",
+      "role": "the clerk",
+      "example": "Joyce Amato",
+      "age": 58,
+      "knows_you": "Swore you in",
+      "wants": "Both forms before she closes the window",
+      "knows": "You're the only two",
+      "has_wrong": "",
+      "label": "The clerk"
+    },
+    {
+      "id": "boy",
+      "role": "his son",
+      "example": "Davey Brannigan",
+      "age": 4,
+      "knows_you": "Not at all",
+      "wants": "The pen on the chain",
+      "knows": "",
+      "has_wrong": "",
+      "label": "His little boy"
+    }
+  ],
+  "needs": [
+    "You're running again",
+    "You've been to Kyle Brannigan's door",
+    "Kyle Brannigan is signing up to run against you"
+  ],
+  "fills": [
+    "Whether he runs comes from what's happened to him and who's asked him",
+    "What the form asks is that state's own"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016, three people at a counter.",
+    "docs/story/scene-patterns.json, B12, Not one of us."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're at the clerk's counter, signing up to run again. The man next to you has the same form, and a little boy standing on his boots. You've been on his porch. He sees who you are at about the same time.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "kyle",
+      "text": "I was going to call you. No, I wasn't.",
+      "replies": [
+        {
+          "text": "Kyle. What are you up for?",
+          "next": "a3"
+        },
+        {
+          "text": "Is that the same form I've got?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "kyle",
+      "text": "Yours.",
+      "replies": [
+        {
+          "text": "My seat?",
+          "next": "b1"
+        },
+        {
+          "text": "All right.",
+          "next": "b2"
+        },
+        {
+          "text": "(Look at the form.)",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "clerk",
+      "text": "He is. I told him you were in here. I said, \"You could come back at two.\"",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "kyle",
+      "text": "That's it? \"All right\"? I had a whole thing for if you got mad.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "boy",
+      "text": "Daddy, they tied up the pen.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "kyle",
+      "text": "That's so nobody takes it, bud. What's this one? Box nine. \"Occupation.\"",
+      "replies": [
+        {
+          "text": "What do you do now?",
+          "next": "c1"
+        },
+        {
+          "text": "Leave it blank. They only want to know if you're a lawyer.",
+          "next": "c2"
+        },
+        {
+          "text": "(Fill out your own.)",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "kyle",
+      "text": "Driveways. Some roofs. I had a thing at the feed store, but he sold it.",
+      "next": "c4",
+      "swaps": [
+        {
+          "when": "Kyle Brannigan works in the trailer at the plant, because you spoke up",
+          "text": "I was in the trailer up there, till they finished. I found them two more tanks. Now it's done, and it's grass. So it's driveways."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "clerk",
+      "text": "You can't leave it blank.",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "narrator",
+      "text": "You put \"Council member\" in yours. He looks over, and sees it, and looks back at his.",
+      "next": "c4",
+      "swaps": [
+        {
+          "when": "you're the mayor",
+          "text": "You put \"Mayor\" in yours. He looks over, and sees it, and looks back at his."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "kyle",
+      "text": "How do you do it? I went to four doors last night, to practice. I don't mean what do you say. I mean, how do you go up there? This one guy looked at me like I was there to take his dog.",
+      "replies": [
+        {
+          "text": "You go up there, and you find out what they want to yell at.",
+          "next": "d1"
+        },
+        {
+          "text": "You had a dish towel, and you had him on your shoulder. I think about that door more than all the others.",
+          "next": "d2"
+        },
+        {
+          "text": "You're asking me?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "kyle",
+      "text": "That's what you were doing? On my porch?",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "Neither of you says anything. The boy has gotten the pen all the way around his wrist.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "kyle",
+      "text": "Who else am I going to ask? You're the only one I know who's done it.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "kyle",
+      "text": "I'm not doing this to be mean. I want you to know that. You do a pretty good job. You just never had to sit there and wait for somebody to call you back.",
+      "replies": [
+        {
+          "text": "What would you do, if you got it?",
+          "next": "f2"
+        },
+        {
+          "text": "No. I haven't.",
+          "next": "f3"
+        },
+        {
+          "text": "That's a good line. Use that.",
+          "next": "f4"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "kyle",
+      "text": "I'd go to the gate. Whatever it is. I'd go before.",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "kyle",
+      "text": "See, I thought you'd fight me on that.",
+      "next": "g1"
+    },
+    {
+      "id": "f4",
+      "who": "kyle",
+      "text": "It isn't a line.",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "clerk",
+      "text": "It needs a witness. Somebody who isn't kin to him. I can't do it, I'm the clerk. And it's ten of.",
+      "replies": [
+        {
+          "text": "(Take the pen.)",
+          "next": "h1"
+        },
+        {
+          "text": "There's a man on the bench out there.",
+          "next": "e2"
+        },
+        {
+          "text": "Come back tomorrow, Kyle.",
+          "next": "h2"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "narrator",
+      "text": "It's still tied to the boy. He holds up his arm for you so that it will reach.",
+      "replies": [
+        {
+          "text": "(Sign it.)",
+          "next": "e1"
+        },
+        {
+          "text": "Good luck, Kyle. (Sign it.)",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "clerk",
+      "text": "Tomorrow's too late. It's today.",
+      "replies": [
+        {
+          "text": "Oh. Then here. (Sign it.)",
+          "next": "e1"
+        },
+        {
+          "text": "I know it is.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "kyle",
+      "text": "You've got nice handwriting.",
+      "end": "She stamps yours, and then she stamps his. He carries the boy out on his shoulders, and ducks for the door.",
+      "records": [
+        "Kyle Brannigan is running against you, and your name's on his form"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He goes and gets him. It's a man waiting on a fishing license. He signs without reading it, and then he reads it. \"Against who?\" he says. \"This one?\"",
+      "end": "He shakes both your hands. Kyle's in with four minutes to spare.",
+      "records": ["Kyle Brannigan is running against you"]
+    },
+    {
+      "id": "e3",
+      "who": "kyle",
+      "text": "You knew that. You stood there, and you knew that.",
+      "end": "He runs out into the hall with the form in one hand and the boy in the other, asking everybody he sees. You can hear him all the way down the stairs. He finds somebody.",
+      "records": [
+        "Kyle Brannigan is running against you, and he tells people what you did at the counter"
+      ]
+    }
+  ]
+}

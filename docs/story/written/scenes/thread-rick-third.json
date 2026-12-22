@@ -1,0 +1,335 @@
+{
+  "id": "thread-rick-third",
+  "title": "He's third",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: your brother needs a job",
+  "place": "The basement of the town hall, where they do the hiring",
+  "people": [
+    {
+      "id": "clerk",
+      "role": "the woman who does the town's hiring",
+      "example": "Colleen Baird",
+      "age": 33,
+      "knows_you": "You could fire her",
+      "wants": "You to say it plainly, whatever it is",
+      "knows": "The scores",
+      "has_wrong": "Thinks you've come down to lean on her"
+    },
+    {
+      "id": "nadine",
+      "offstage": true,
+      "role": "the one with the best score",
+      "example": "Nadine Cobb",
+      "age": 36,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    },
+    {
+      "id": "brother",
+      "offstage": true,
+      "role": "your brother",
+      "example": "Rick Marsh",
+      "age": 44,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "Rick Marsh has put in for a job at the town garage"
+  ],
+  "fills": [
+    "How people are scored, and who's ahead, come from who put in and what they can do",
+    "Whether you can speak up for family comes from the law there"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC010, two people talking around what one of them wants. Shape taken: nobody finishes the sentence that matters."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Colleen Baird does the hiring for the town, down in the basement, next to the boiler. She stands up when you come in. She has two folders on the desk, and she puts her hand flat on top of one of them.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "clerk",
+      "text": "I was going to come up. I didn't know if I should come up.",
+      "replies": [
+        {
+          "text": "Sit down, Colleen.",
+          "next": "a3"
+        },
+        {
+          "text": "Is this about the garage?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "clerk",
+      "text": "So there's a Marsh in here. And I thought, well, there are lots of Marshes. And then I saw who he put down to call in case of an accident.",
+      "swaps": [
+        {
+          "when": "you told the garage to look at your brother's application",
+          "text": "So they told me you called. They said, \"Take a look at this one.\" And I did, I took a look at it."
+        }
+      ],
+      "replies": [
+        {
+          "text": "He's my brother.",
+          "next": "b1"
+        },
+        {
+          "text": "I'm not down here about that.",
+          "next": "b2"
+        },
+        {
+          "text": "And?",
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "clerk",
+      "text": "Okay. Then what are you down here about?",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "clerk",
+      "text": "He's good. I want to say that. He did the test on the fire pump, and he found something the man giving the test didn't know was broken.",
+      "replies": [
+        {
+          "text": "But.",
+          "next": "c1"
+        },
+        {
+          "text": "So hire him.",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "clerk",
+      "text": "He's third.",
+      "next": "c3"
+    },
+    {
+      "id": "c2",
+      "who": "clerk",
+      "text": "He's third. That's what I'm saying.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "clerk",
+      "text": "There's a Nadine Cobb. She did eight years on trucks in the army, she had the pump apart and back together while your brother was still taking his coat off. And a man named Sosa. And then it's him.",
+      "replies": [
+        {
+          "text": "Then it's Nadine Cobb.",
+          "next": "d1"
+        },
+        {
+          "text": "How far apart are they?",
+          "next": "d2"
+        },
+        {
+          "text": "Who's seen the scores?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "clerk",
+      "text": "You're sure?",
+      "replies": [
+        {
+          "text": "Why do you keep asking me?",
+          "next": "d4"
+        },
+        {
+          "text": "I'm sure.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "clerk",
+      "text": "Not that far. You could say it was close. I mean, if somebody asked me, I'd have to say it wasn't.",
+      "next": "d4"
+    },
+    {
+      "id": "d3",
+      "who": "clerk",
+      "text": "Me. The man who gave the test. You, if you want to turn around the folder.",
+      "replies": [
+        {
+          "text": "(Turn it around.)",
+          "next": "d5"
+        },
+        {
+          "text": "(Leave it.)",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "who": "narrator",
+      "text": "There's Rick's handwriting. Under \"Why do you want this job?\" he's put \"I like to be where the thing is broken.\" He's crossed something out before that, hard enough to go through the paper.",
+      "next": "d4"
+    },
+    {
+      "id": "d4",
+      "who": "clerk",
+      "text": "The last one, when he wanted somebody, he'd come down here and he'd say, \"I hear So-and-so's a nice fella.\" And that's how you knew. And if you didn't do it, your chair went missing. So I need you to just say it. I don't care which. Only, if it's a hint, I'm not good at hints.",
+      "replies": [
+        {
+          "text": "Hire Nadine Cobb. That isn't a hint.",
+          "next": "f3"
+        },
+        {
+          "text": "I want you to hire my brother.",
+          "next": "f1"
+        },
+        {
+          "text": "It's your job, Colleen. You decide. I was never down here.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "clerk",
+      "text": "Okay. Would you write that down for me?",
+      "replies": [
+        {
+          "text": "Write it down?",
+          "next": "f4"
+        },
+        {
+          "text": "No.",
+          "next": "f5"
+        },
+        {
+          "text": "Give me the pen.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "clerk",
+      "text": "So it's got your name on it, and not only mine.",
+      "replies": [
+        {
+          "text": "Give me the pen.",
+          "next": "e1"
+        },
+        {
+          "text": "Then no. Hire her.",
+          "next": "f3"
+        },
+        {
+          "text": "You know what I want. Do what you think's right.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "clerk",
+      "text": "Then I didn't hear it.",
+      "replies": [
+        {
+          "text": "All right. Hire her.",
+          "next": "f3"
+        },
+        {
+          "text": "You heard it.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "She waits for you to say something else. You can hear the boiler. You see her look at the ceiling, about where your office would be.",
+      "replies": [
+        {
+          "text": "I mean it. You decide.",
+          "next": "e2"
+        },
+        {
+          "text": "No. That's not fair to you. Hire her.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "clerk",
+      "text": "Who tells him?",
+      "replies": [
+        {
+          "text": "I will.",
+          "next": "e3"
+        },
+        {
+          "text": "You do. The same as you'd tell Mr. Sosa.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "narrator",
+      "text": "It takes one line. You sign it. She reads it over, and puts it in the folder, and puts the folder in a drawer that locks.",
+      "end": "Rick calls at suppertime, so loud that you have to hold the phone away. He got it. He did it himself, he says, and he never said one word to you about it.",
+      "records": [
+        "Rick Marsh got the job at the garage that Nadine Cobb came in first for",
+        "Colleen Baird has it in your handwriting"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "clerk",
+      "text": "Yes. All right. I understand.",
+      "end": "She's hired him by lunch. She sends you a note, and it says, \"He's a nice fella.\"",
+      "records": [
+        "Rick Marsh got the job at the garage that Nadine Cobb came in first for",
+        "Colleen Baird thinks you told her to"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "clerk",
+      "text": "Do you want his coffee cup? He left it here.",
+      "end": "You take it over there. He's in the driveway. He sees the cup, and he says, \"Third? Out of how many?\"",
+      "records": [
+        "The garage hired Nadine Cobb, and Rick came in third",
+        "You told Rick yourself"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "clerk",
+      "text": "I can do that. I'm good at that part, I've got a letter.",
+      "end": "He gets the letter. He calls and reads it to you, all of it, down to \"sincerely.\"",
+      "records": ["The garage hired Nadine Cobb, and Rick came in third"]
+    }
+  ]
+}

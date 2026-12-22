@@ -1,0 +1,272 @@
+{
+  "id": "thread-rick-casey-isnt-up",
+  "title": "I told him you weren't up",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Thread: your brother needs a job",
+  "place": "Your kitchen, early",
+  "people": [
+    {
+      "id": "brother",
+      "role": "your brother, who's living at your place",
+      "example": "Rick Marsh",
+      "age": 45,
+      "knows_you": "All your life",
+      "wants": "To be some use",
+      "knows": "Everybody who's come to your door this week",
+      "has_wrong": "Thinks you like it"
+    },
+    {
+      "id": "kid",
+      "role": "his daughter",
+      "example": "Pearl Marsh",
+      "age": 7,
+      "knows_you": "Sleeps in your closet, which she likes",
+      "wants": "The good spoon",
+      "knows": "Who was here",
+      "has_wrong": ""
+    },
+    {
+      "id": "fitch",
+      "role": "a man who's come about his ditch",
+      "example": "Orrin Fitch",
+      "age": 49,
+      "knows_you": "Has never met you",
+      "wants": "The ditch",
+      "knows": "Rick, by now",
+      "has_wrong": "Thinks Rick works for you",
+      "label": "The man at your table"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "The garage hired Nadine Cobb, and Rick came in third",
+    "Rick and his family are living at your place"
+  ],
+  "fills": [
+    "Why they moved in comes from their house and what they owe",
+    "The ditch comes from the town's record of what's broken"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC031 and SBC002. Shape taken: several people at a table and more than one talk going on."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a man you don't know at your kitchen table, eating your eggs. Rick's at the stove in your bathrobe. He and Denise and Pearl have been staying with you since they lost the house. Pearl has a clipboard.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "brother",
+      "text": "You're up! I told him you weren't up. This is Orrin. He's got a ditch.",
+      "replies": [
+        {
+          "text": "Good morning.",
+          "next": "a3"
+        },
+        {
+          "text": "Is that my robe?",
+          "next": "a4"
+        },
+        {
+          "text": "Why is he here?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "fitch",
+      "text": "Good morning. Your brother says you'll want to see the pictures.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "brother",
+      "text": "It was on the hook.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "brother",
+      "text": "He was in his car out front. He's been out there since six. I couldn't let him just sit there and look at the house.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "kid",
+      "text": "Name?",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "brother",
+      "text": "She's doing the list. Go ahead, hon, they live here.",
+      "replies": [
+        {
+          "text": "What list?",
+          "next": "c1"
+        },
+        {
+          "text": "Rick, can I see you in the other room?",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "kid",
+      "text": "Yesterday was a lady with a bird. Then it was a man about his taxes, and Dad said, \"Don't look at me.\" Then it was the bird again.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "brother",
+      "text": "What other room? Denise is in the bathtub, and Pearl's got the closet.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "fitch",
+      "text": "He's been a big help. I've been calling down there since March. I never got a person. And I pull up here, and there's a fella in a robe who says, \"Do you want them scrambled?\"",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "brother",
+      "text": "It was the culvert. It's packed solid. I went over and looked at it with him, day before yesterday, I went in up to here.",
+      "replies": [
+        {
+          "text": "You went and looked at it?",
+          "next": "d3"
+        },
+        {
+          "text": "Rick, you don't work for me.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "brother",
+      "text": "What else am I doing? I took the truck over. We got a shopping cart out of there.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "brother",
+      "text": "I know I don't. I came in third.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "It gets quiet, except for the eggs. Orrin Fitch looks into his coffee. Somebody knocks at the front door, and Pearl has already gone to get it.",
+      "replies": [
+        {
+          "text": "You can't do this out of my kitchen.",
+          "next": "g1"
+        },
+        {
+          "text": "How many people have you done this for?",
+          "next": "g2"
+        },
+        {
+          "text": "Was it really a shopping cart?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "brother",
+      "text": "Where should I do it?",
+      "replies": [
+        {
+          "text": "Nowhere! There's an office. There's a phone.",
+          "next": "g4"
+        },
+        {
+          "text": "I don't know. The porch?",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "brother",
+      "text": "Nine? I can't do the taxes ones. But if it's a pipe, or if it's stuck.",
+      "next": "h1"
+    },
+    {
+      "id": "g3",
+      "who": "fitch",
+      "text": "Two of them. And a crib.",
+      "next": "h1"
+    },
+    {
+      "id": "g4",
+      "who": "fitch",
+      "text": "I've called that phone.",
+      "replies": [
+        {
+          "text": "(Sit down.)",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "kid",
+      "text": "It's the bird lady! Is it okay if she brings in the bird?",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "brother",
+      "text": "I can tell them all to quit coming. If it's making trouble for you. I know it looks funny. I just thought, I'm eating your food.",
+      "replies": [
+        {
+          "text": "Tell them eight to nine, on the porch. And get your own robe.",
+          "next": "e1"
+        },
+        {
+          "text": "It's got to stop, Rick. People will say I'm running the town out of the house.",
+          "next": "e2"
+        },
+        {
+          "text": "Are there any eggs left?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "brother",
+      "text": "Eight to nine. Pearl, put that on the list.",
+      "end": "She makes a sign. It has a bird on it. Orrin Fitch waves whenever he sees you now, from across anything.",
+      "records": [
+        "Rick sees people on your porch from eight to nine, and he isn't paid for it"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "brother",
+      "text": "Yeah. No, you're right. I'll tell her about the bird.",
+      "end": "He tells every one of them himself, out on the walk. He gives Orrin the shopping carts.",
+      "records": ["You made Rick quit helping people out of your house"]
+    },
+    {
+      "id": "e3",
+      "who": "narrator",
+      "text": "There are two. You sit down across from Orrin Fitch, and he turns the pictures around so they're facing you.",
+      "end": "It's a very bad ditch. The bird's name is Senator.",
+      "records": [
+        "Rick sees people at your kitchen table, and he isn't paid for it"
+      ]
+    }
+  ]
+}

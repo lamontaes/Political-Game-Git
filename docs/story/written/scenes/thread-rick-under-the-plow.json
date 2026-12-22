@@ -1,0 +1,371 @@
+{
+  "id": "thread-rick-under-the-plow",
+  "title": "The mayor's brother",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: your brother needs a job",
+  "place": "The town garage",
+  "people": [
+    {
+      "id": "brother",
+      "role": "your brother",
+      "example": "Rick Marsh",
+      "age": 45,
+      "knows_you": "All your life",
+      "wants": "You to quit coming by",
+      "knows": "What they call him",
+      "has_wrong": "Thinks he got it on his own"
+    },
+    {
+      "id": "lou",
+      "role": "the man who runs the garage",
+      "example": "Lou Tedesco",
+      "age": 57,
+      "knows_you": "You can cut his budget",
+      "wants": "A new lift",
+      "knows": "Nobody'll eat with Rick",
+      "has_wrong": "Thinks he can ask you through him",
+      "label": "The man in the clean coat"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "Rick Marsh got the job at the garage that Nadine Cobb came in first for"
+  ],
+  "fills": ["If you're not the mayor, they call him by whatever you are"],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: a talk with somebody whose head you can't see.",
+    "Former workers at the Ford plant in Hazelwood, Missouri (St. Louis Beacon, July 2008), for what it's like to have a job again."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "When you walk into the garage, a radio goes off. There are four men at a table with cards in their hands, and they all start looking for something to pick up. Your brother's feet are sticking out from under a plow, all the way over by the other wall.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "lou",
+      "text": "Good morning! Good morning. We were just on our break. Your brother's back there. He doesn't take one, he's a machine.",
+      "replies": [
+        {
+          "text": "Don't get up. I was only going by.",
+          "next": "b1"
+        },
+        {
+          "text": "Why's he all the way over there?",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "lou",
+      "text": "He likes the light.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "lou",
+      "text": "While I've got you. I told Rick about the lift. Did he say anything about the lift? The one's got a crack in it.",
+      "replies": [
+        {
+          "text": "He never mentioned it.",
+          "next": "b2"
+        },
+        {
+          "text": "Put it in writing, Lou. Send it to the council.",
+          "next": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "lou",
+      "text": "Huh. Okay. I figured he'd mention it.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "lou",
+      "text": "Sure. Sure, I can do that. I just thought, you know. Since he's right here.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "You go over to the feet. One of them's tapping. There's a lunch box on the floor, and one chair.",
+      "replies": [
+        {
+          "text": "Rick.",
+          "next": "c2"
+        },
+        {
+          "text": "(Kick his boot.)",
+          "next": "c2"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "brother",
+      "text": "Is that you? Don't be here.",
+      "replies": [
+        {
+          "text": "I brought you a coffee.",
+          "next": "c3"
+        },
+        {
+          "text": "It's my garage. I mean, it's the town's.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "brother",
+      "text": "Every time you come in here, it costs me a month. They'd just started leaving the radio on.",
+      "replies": [
+        {
+          "text": "What do they call you?",
+          "next": "d1"
+        },
+        {
+          "text": "They won't talk to you?",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "brother",
+      "text": "\"Your Honor.\" The one with the beard bows. It was pretty funny, the first day.",
+      "next": "d3"
+    },
+    {
+      "id": "d2",
+      "who": "brother",
+      "text": "They talk. They say, \"Can you ask about our overtime?\" They say, \"Tell them the coffee machine's broken.\" Then I say I don't talk to you about that stuff, and they go, \"Uh-huh.\"",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "brother",
+      "text": "Hand me the long one. No. The long one.",
+      "replies": [
+        {
+          "text": "(Hand it to him.)",
+          "next": "d4"
+        },
+        {
+          "text": "Do you want to come out from under there?",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "brother",
+      "text": "I love it, is the stupid part. I got here, and I had my hands in that thing, and I slept. I slept the whole night. Denise thought I was dead. And I got it by myself, and there's not one person in here who thinks so.",
+      "replies": [
+        {
+          "text": "You did get it by yourself, Rick.",
+          "next": "f1",
+          "lie": "You had a hand in it, and he was third.",
+          "records": ["You told Rick he'd gotten the garage job on his own"]
+        },
+        {
+          "text": "Rick, there's something I ought to tell you.",
+          "next": "f2"
+        },
+        {
+          "text": "Give them time.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "narrator",
+      "text": "The foot stops. \"Yeah?\" he says. \"Because I heard there was a woman.\"",
+      "replies": [
+        {
+          "text": "There were a few people. You were the best one.",
+          "next": "f4",
+          "lie": "He was third.",
+          "records": [
+            "You told Rick he was the best one who'd put in, and he was third"
+          ]
+        },
+        {
+          "text": "There was. She was first. You were third.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "brother",
+      "text": "Don't. If it's what I think it is, don't.",
+      "replies": [
+        {
+          "text": "Okay.",
+          "next": "f3"
+        },
+        {
+          "text": "You were third.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "brother",
+      "text": "How much time? I'm forty-five.",
+      "next": "h1"
+    },
+    {
+      "id": "f4",
+      "who": "brother",
+      "text": "Okay. Good. Then they can all go to hell.",
+      "next": "h1"
+    },
+    {
+      "id": "f5",
+      "who": "narrator",
+      "text": "He comes out. He comes out slowly, on his back, on the little board with the wheels, and he lies there and looks up at you. There's grease on his glasses.",
+      "next": "f6"
+    },
+    {
+      "id": "f6",
+      "who": "brother",
+      "text": "Third.",
+      "replies": [
+        {
+          "text": "Colleen asked me, and I didn't stop it.",
+          "next": "f7"
+        },
+        {
+          "text": "You found the thing in the pump. The rest of it was me.",
+          "next": "f7"
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "who": "brother",
+      "text": "Did I ask you to do that?",
+      "replies": [
+        {
+          "text": "No. Denise did.",
+          "next": "f8"
+        },
+        {
+          "text": "No.",
+          "next": "f9"
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "who": "brother",
+      "text": "Denise.",
+      "next": "f9"
+    },
+    {
+      "id": "f9",
+      "who": "brother",
+      "text": "So I've got to go around in here thinking that they're right.",
+      "replies": [
+        {
+          "text": "You could quit.",
+          "next": "g1"
+        },
+        {
+          "text": "Or you could stay, and be good at it.",
+          "next": "g2"
+        },
+        {
+          "text": "What do you want me to do?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "brother",
+      "text": "And tell Pearl what? She's got my name tag on her bear.",
+      "replies": [
+        {
+          "text": "I don't know.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll find you something that hasn't got me in it.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "brother",
+      "text": "I am good at it. That's what makes me so mad.",
+      "next": "e2"
+    },
+    {
+      "id": "g3",
+      "who": "brother",
+      "text": "Leave. By the front. And don't wave.",
+      "replies": [
+        {
+          "text": "All right.",
+          "next": "e2"
+        },
+        {
+          "text": "I'm sorry, Rick.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "brother",
+      "text": "Now go on. Go talk to Lou about his lift. And don't come back here unless something's on fire.",
+      "replies": [
+        {
+          "text": "Come for supper on Sunday.",
+          "next": "e3"
+        },
+        {
+          "text": "(Leave the coffee.)",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "brother",
+      "text": "Like what? Where in this county are you not?",
+      "end": "He finishes the plow first. He quits on Friday. Lou has him sign for the glasses.",
+      "records": [
+        "Rick quit the town garage when he found out he'd come in third"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "He lies back down and rolls himself under. You can hear him in there, but he's not hitting anything.",
+      "end": "He stays. He doesn't tell Denise that he knows. She tells you that he's gotten quiet.",
+      "records": ["Rick knows he came in third, and he's still at the garage"]
+    },
+    {
+      "id": "e3",
+      "who": "brother",
+      "text": "I can't. I'm working Sunday. Nobody else wanted it.",
+      "end": "On your way past, one of the men at the table gets up and bows.",
+      "records": ["Rick still thinks he got the garage job on his own"]
+    }
+  ]
+}

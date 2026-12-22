@@ -1,0 +1,241 @@
+{
+  "id": "thread-lyle-the-shirts",
+  "title": "Third base",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "Thread: Lyle Fenster, and the tie",
+  "place": "A ball field that's mostly mud",
+  "people": [
+    {
+      "id": "opp",
+      "role": "the one you tied with, who lost the toss",
+      "example": "Lyle Fenster",
+      "age": 36,
+      "knows_you": "Lost to you on a quarter",
+      "wants": "To be left alone with his team, and to be asked",
+      "knows": "Where the drain is",
+      "has_wrong": "Thinks you've come to be nice"
+    },
+    {
+      "id": "kid",
+      "role": "his son",
+      "example": "Owen Fenster",
+      "age": 8,
+      "knows_you": "Stole your sign once",
+      "wants": "To play",
+      "knows": "",
+      "has_wrong": "",
+      "label": "A boy in a big helmet"
+    }
+  ],
+  "needs": [
+    "You're on the council",
+    "You and Lyle Fenster settled it with his wedding quarter",
+    "You won the toss"
+  ],
+  "fills": [
+    "The field, and what's wrong with it, come from the town's record",
+    "Who else is up for the empty place on the parks committee comes from who's asked"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034. Shape taken: somebody who keeps working while he's being asked something."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "kid",
+      "text": "You can't stand there. That's third base.",
+      "replies": [
+        {
+          "text": "Where?",
+          "next": "a2"
+        },
+        {
+          "text": "Is your dad around?",
+          "next": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "It's a puddle. Lyle Fenster's out in the middle of it, in boots, with a rake. He's wearing one of the shirts his wife made for his campaign. It says \"Fenster,\" and he's turned it inside out, so you have to read it backward.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "opp",
+      "text": "Hey! Council! Don't come out here in those shoes.",
+      "replies": [
+        {
+          "text": "I wanted to ask you something.",
+          "next": "b1"
+        },
+        {
+          "text": "How are you, Lyle?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "opp",
+      "text": "Is it about the signs? We've still got nine. He uses them for a fort.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "opp",
+      "text": "I'm good! I'm coaching. I told you I'd coach. We've had one game, and it was mostly looking for the ball.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "kid",
+      "text": "We lost by nineteen!",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "opp",
+      "text": "There's a drain. Right there, under second. Somebody put the bag on top of it, twenty years ago, and that's where the whole thing goes when it rains. I called the town. I've called them five times.",
+      "replies": [
+        {
+          "text": "I know. It's in my folder. There's nobody to go look at it.",
+          "next": "d1"
+        },
+        {
+          "text": "There's an empty place on the parks committee.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "opp",
+      "text": "I just looked at it. I'm looking at it right now.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2",
+      "who": "opp",
+      "text": "Is this because you feel bad? You don't have to feel bad. I felt great. I went home and slept till noon.",
+      "replies": [
+        {
+          "text": "A little. Mostly it's the drain.",
+          "next": "d3"
+        },
+        {
+          "text": "You ran a whole race against me, and you never once called me a name. I've got to sit with people every week who do.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d2b",
+      "who": "narrator",
+      "text": "He leans on the rake. The boy has started digging with a bat.",
+      "replies": [
+        {
+          "text": "There's an empty place on the parks committee, Lyle.",
+          "next": "d2"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "opp",
+      "text": "It's a really simple drain.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "opp",
+      "text": "I had one. I had a name for you. My wife made me take it out.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "opp",
+      "text": "I spent our whole vacation on that quarter. I told her I was done. I said it in front of her mother.",
+      "replies": [
+        {
+          "text": "It's one night a month. There's no money in it.",
+          "next": "g1"
+        },
+        {
+          "text": "Then forget I asked. I'll get somebody.",
+          "next": "g2"
+        },
+        {
+          "text": "What was the name?",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "opp",
+      "text": "You're terrible at this. Has anybody ever told you that?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "e1"
+        },
+        {
+          "text": "It worked on exactly half the people.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "opp",
+      "text": "Who? Who are you going to get?",
+      "replies": [
+        {
+          "text": "Whoever says yes.",
+          "next": "e2"
+        },
+        {
+          "text": "A man named Pruitt. He wants to put in a snack bar.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "who": "opp",
+      "text": "\"Slippery.\" I don't know. It doesn't even fit. You're not very slippery.",
+      "replies": [
+        {
+          "text": "That's the nicest thing you could've said.",
+          "next": "e1"
+        },
+        {
+          "text": "It's one night a month, Lyle.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "opp",
+      "text": "Would I get a key? To the shed? They've got a shed over there with chalk in it, and nobody'll tell me who has the key.",
+      "end": "He gets the key. He holds it up to show the boy, and the boy puts out his hand for it.",
+      "records": [
+        "Lyle Fenster's on the parks committee, because you asked him"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "opp",
+      "text": "A snack bar? Where?",
+      "end": "He shows you where, with the rake. It'd be right on top of the drain. He calls you before you've gotten back to your car.",
+      "records": [
+        "Lyle Fenster's on the parks committee, because you asked him"
+      ]
+    }
+  ]
+}

@@ -237,7 +237,10 @@
         },
         {
           "text": "Do one thing for me. Ride the Number 6 once before you cut it.",
-          "next": "d3"
+          "next": "d3",
+          "records": [
+            "You asked Dana Whitlock to ride the Number 6 once before she cut it"
+          ]
         },
         {
           "text": "Take care of it.",

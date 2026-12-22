@@ -347,7 +347,10 @@
       "who": "narrator",
       "text": "The door closes. You can hear him tell her who it was, and then you can hear her say, \"Why'd you even open it?\"",
       "end": "Priscilla doesn't say anything for two houses. Then she asks if they're all like that.",
-      "records": ["Kyle Brannigan is against you, and he tells people why"]
+      "records": [
+        "You've been to Kyle Brannigan's door",
+        "Kyle Brannigan is against you, and he tells people why"
+      ]
     },
     {
       "id": "e2",
@@ -355,6 +358,7 @@
       "text": "You write down the name of the town, and the street. He takes the paper with two fingers.",
       "end": "He drives up there by himself on a Sunday. He sits across from a big house for an hour, and nobody comes out.",
       "records": [
+        "You've been to Kyle Brannigan's door",
         "Kyle Brannigan knows where the owners of the plant live, because of you",
         "Kyle Brannigan hasn't decided about you"
       ]
@@ -364,7 +368,10 @@
       "who": "man",
       "text": "Good.",
       "end": "He puts up a sign for the other side that afternoon. By the weekend there are nine of them on the block.",
-      "records": ["Kyle Brannigan is against you, and so is most of his street"]
+      "records": [
+        "You've been to Kyle Brannigan's door",
+        "Kyle Brannigan is against you, and so is most of his street"
+      ]
     },
     {
       "id": "e4",
@@ -372,6 +379,7 @@
       "text": "Put down that I was home.",
       "end": "That's what Priscilla puts. You see it on the sheet that night, in her handwriting, \"Home.\"",
       "records": [
+        "You've been to Kyle Brannigan's door",
         "You talked to Kyle Brannigan about the plant, and you didn't argue",
         "Kyle Brannigan hasn't decided about you"
       ]
@@ -382,6 +390,7 @@
       "text": "It just comes out of you. It's what you've said at every door since nine o'clock.",
       "end": "He tells that part more than any of the rest of it.",
       "records": [
+        "You've been to Kyle Brannigan's door",
         "You asked Kyle Brannigan for his vote after he told you to leave, and people have heard about it"
       ]
     }

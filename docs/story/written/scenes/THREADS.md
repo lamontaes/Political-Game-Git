@@ -67,4 +67,51 @@ She'd do anything for you except put you in charge. She ends up asking you to us
 | 4     | I'd lie to the cops for you (`thread-renee-the-desk`) | You and Renee Castillo are still friends                    | I love you, and no; In your socks; State your name |
 | 5     | Aisle six (`thread-renee-the-other-mother`)           | You didn't say anything for DeShawn Pratt                   | I'd lie to the cops for you                        |
 
-Records written by all scenes: 454. Records a later scene uses: 34.
+## Your brother needs a job
+
+Rick wants to be where the thing is broken, and not to be somebody's brother. His wife asks for him, and somebody else was first.
+
+| Order | Scene                                                      | Opened by                                                               | Which comes from          |
+| ----- | ---------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------- |
+| 1     | Money for the truck (`first-week-the-money-for-the-truck`) |                                                                         |                           |
+| 2     | Just have them look at it (`thread-rick-the-pinata`)       | Rick lost his job in October                                            | Money for the truck       |
+| 3     | He's third (`thread-rick-third`)                           | Rick Marsh has put in for a job at the town garage                      | Just have them look at it |
+| 4     | The mayor's brother (`thread-rick-under-the-plow`)         | Rick Marsh got the job at the garage that Nadine Cobb came in first for | He's third                |
+| 5     | I told him you weren't up (`thread-rick-casey-isnt-up`)    | The garage hired Nadine Cobb, and Rick came in third                    | He's third                |
+| 6     | Pop the hood (`thread-rick-nadine`)                        | Rick Marsh got the job at the garage that Nadine Cobb came in first for | He's third                |
+
+## Kyle Brannigan, and what it cost him
+
+You were right about the water, and he lost his job. At first he wants you to say it was wrong. By the end he wants your seat, and he asks you how it's done.
+
+| Order | Scene                                                              | Opened by                                                               | Which comes from           |
+| ----- | ------------------------------------------------------------------ | ----------------------------------------------------------------------- | -------------------------- |
+| 1     | The door with the stroller (`campaign-the-door-with-the-stroller`) |                                                                         |                            |
+| 2     | The big house (`thread-kyle-since-may`)                            | Kyle Brannigan knows where the owners of the plant live, because of you | The door with the stroller |
+| 3     | You've had yours (`thread-kyle-the-gate`)                          | Kyle Brannigan hasn't decided about you                                 | The door with the stroller |
+| 4     | Don't write my name on it (`thread-kyle-jenna`)                    | You've been to Kyle Brannigan's door                                    | The door with the stroller |
+| 5     | Box nine (`thread-kyle-box-nine`)                                  | You've been to Kyle Brannigan's door                                    | The door with the stroller |
+
+## Dana Whitlock, who beat you
+
+She wants you out of her front row, and then she wants you in her car, and then she needs one word from you, and it's the word she once asked you for.
+
+| Order | Scene                                               | Opened by                                                                                                                 | Which comes from                   |
+| ----- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 1     | You lost (`election-night-the-carpet-store`)        |                                                                                                                           |                                    |
+| 2     | They sigh (`thread-dana-the-front-row`)             | You and nine of your people said you'd go to the council's meetings                                                       | You lost                           |
+| 3     | Exact change (`thread-dana-number-six`)             | You asked Dana Whitlock to ride the Number 6 once before she cut it                                                       | You lost                           |
+| 4     | Four hours in Dana's car (`thread-dana-four-hours`) | You conceded to Dana Whitlock on election night                                                                           | You lost                           |
+| 5     | Yes or no (`thread-dana-yes-or-no`)                 | You conceded to Dana Whitlock on election night<br>You and Dana Whitlock went to the statehouse together about the bridge | Four hours in Dana's car; You lost |
+
+## Lyle Fenster, and the tie
+
+A short one. He never wanted it as much as you did, and he's better at some of it.
+
+| Order | Scene                                      | Opened by                                                | Which comes from     |
+| ----- | ------------------------------------------ | -------------------------------------------------------- | -------------------- |
+| 1     | You go first (`election-night-you-first`)  |                                                          |                      |
+| 2     | Whose quarter is it? (`thread-lyle-heads`) | You and Lyle Fenster watched the recount together        | You go first         |
+| 3     | Third base (`thread-lyle-the-shirts`)      | You and Lyle Fenster settled it with his wedding quarter | Whose quarter is it? |
+
+Records written by all scenes: 499. Records a later scene uses: 50.

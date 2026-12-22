@@ -1,0 +1,133 @@
+{
+  "id": "thread-rick-nadine",
+  "title": "Pop the hood",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: your brother needs a job",
+  "place": "The side of the highway",
+  "people": [
+    {
+      "id": "nadine",
+      "role": "the woman who came in first for the garage job",
+      "example": "Nadine Cobb",
+      "age": 36,
+      "knows_you": "Your name's on the letter she got",
+      "wants": "To see if you know who she is",
+      "knows": "Who got it",
+      "has_wrong": "",
+      "label": "The woman with the flashlight"
+    }
+  ],
+  "needs": [
+    "You're in office",
+    "Rick Marsh got the job at the garage that Nadine Cobb came in first for"
+  ],
+  "fills": [
+    "What's wrong with the car, and what she does now, come from the record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC034, two people and a job to do with their hands."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're on the side of the highway with your lights blinking. A woman has pulled in behind you, in a tow truck from the next county. She has your hood up and a flashlight between her teeth.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "nadine",
+      "text": "Try it now.",
+      "replies": [
+        {
+          "text": "(Turn the key.)",
+          "next": "b1"
+        },
+        {
+          "text": "What's wrong with it?",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "nadine",
+      "text": "Stop. Okay. Stop. It's your belt. I can get you home on something.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "nadine",
+      "text": "Your belt's in about four pieces. I can get you home on something.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "She does it in the time it'd take you to find the flashlight. She wipes off your battery with her sleeve, too, and nobody asked her to.",
+      "replies": [
+        {
+          "text": "You're good at that.",
+          "next": "d1"
+        },
+        {
+          "text": "What do I owe you?",
+          "next": "d2"
+        },
+        {
+          "text": "You ought to come and work for the town.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "nadine",
+      "text": "I know it.",
+      "next": "f1"
+    },
+    {
+      "id": "d2",
+      "who": "nadine",
+      "text": "It's sixty. I've got to charge you the mileage. I drive forty minutes each way.",
+      "next": "f1"
+    },
+    {
+      "id": "d3",
+      "who": "nadine",
+      "text": "I put in for that.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "nadine",
+      "text": "I got a real nice letter. It had your name on the bottom. \"Nadine Cobb.\" That's me.",
+      "replies": [
+        {
+          "text": "I know who you are. You were first.",
+          "next": "e1"
+        },
+        {
+          "text": "I'm sorry it didn't work out.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "nadine",
+      "text": "You knew that? I thought maybe they didn't tell you.",
+      "end": "She writes you a receipt. She presses so hard that it goes through to the next one.",
+      "records": ["Nadine Cobb knows that you knew"]
+    },
+    {
+      "id": "e2",
+      "who": "nadine",
+      "text": "Get a new belt. That one's a pair of stockings.",
+      "end": "It gets you home. It gets you to work and back for a week, too.",
+      "records": ["Nadine Cobb fixed your car on the highway"]
+    }
+  ]
+}
