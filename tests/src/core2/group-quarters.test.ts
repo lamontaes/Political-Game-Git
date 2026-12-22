@@ -337,7 +337,7 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
       .table("moves")
       .rows() as unknown as {
       id: string;
-      direction: "in" | "out";
+      direction: "in" | "out" | "discharged";
       householdId: string;
     }[];
     for (const [id, type] of opening) {
@@ -364,6 +364,19 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
     for (const row of moves) {
       if (row.direction === "out") {
         expect(opening.has(row.householdId), row.id).toBe(false);
+        continue;
+      }
+      // An institution let them go on its own calendar: nobody lives in that
+      // room any more, counted or met.
+      if (row.direction === "discharged") {
+        expect(store.liveHousehold(row.householdId), row.id).toBeUndefined();
+        const still = core.households
+          .get(row.householdId as never)
+          ?.memberIds.filter((id) => {
+            const person = core.people.get(id);
+            return person?.alive && !isDemoted(person);
+          });
+        expect(still ?? [], row.id).toEqual([]);
         continue;
       }
       // A household admitted and since filled in (met, or hired) keeps its room as a full one.
