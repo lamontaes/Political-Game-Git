@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
+import partGrades from "../../../data/english/part-grades.json";
 import baseline from "./line-inserts-baseline.json";
 
 /**
@@ -25,6 +26,11 @@ import baseline from "./line-inserts-baseline.json";
  *    `required` whether every such sentence has that part. The pieces of a
  *    sentence are excused when one of its required parts carries an insert
  *    in every wording, since then no joined sentence can lack one;
+ *  - a line he graded good (CURRENT-RULINGS.md: one stock line picked whole
+ *    may not play, "except the lines he liked"). The grade is read from the
+ *    line's own row in data/english/part-grades.json, so a line he later turns
+ *    down is counted again, and so is one whose words were changed after he
+ *    read them.
  *
  * What is NOT excused any more: a line "the world places". From Nov 14 to
  * Nov 16, 2026 a fixed line whose every use carried a condition on a fact, a
@@ -112,20 +118,49 @@ export function sentencesWithAnInsert(
   return out;
 }
 
+/** A line's own row of his grades (data/english/part-grades.json). */
+export interface GradeRow {
+  readonly good: number;
+  readonly bad: number;
+  readonly fix: number;
+}
+
+/**
+ * Whether he graded the line good as it stands: its row holds a good grade and
+ * no bad or fix, and its key still spells its words, since a grade is given
+ * under the key of the words he read.
+ */
+export function gradedGood(
+  part: BankPart,
+  grades: Readonly<Record<string, GradeRow>>,
+): boolean {
+  const row = grades[part.key ?? ""];
+  if (!row || row.good === 0 || row.bad > 0 || row.fix > 0) return false;
+  const letters = (text: string) =>
+    text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const spelled = letters(part.key!.slice(part.key!.lastIndexOf(".") + 1));
+  return spelled !== "" && letters(part.text ?? "").startsWith(spelled);
+}
+
 /** Why a line with no insert may stay fixed under the owner's ruling, or null when it may not. */
 export function excusedAs(
   bank: string,
   part: BankPart,
   composed: ReadonlySet<string>,
-): "short" | "action-name" | "joined" | null {
+  grades: Readonly<Record<string, GradeRow>> = {},
+): "short" | "action-name" | "joined" | "graded-good" | null {
   if (ACTION_NAME_BANKS.includes(bank)) return "action-name";
   if (wordsIn(part.text ?? "") <= SHORT_WORDS) return "short";
   if (part.piece && composed.has(part.piece.of)) return "joined";
+  if (gradedGood(part, grades)) return "graded-good";
   return null;
 }
 
 /** For each bank, the keys of its lines that carry no insert and are not excused. */
-export function linesWithNoInsert(dir: string): Record<string, string[]> {
+export function linesWithNoInsert(
+  dir: string,
+  grades: Readonly<Record<string, GradeRow>>,
+): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   for (const file of readdirSync(dir).sort()) {
     if (!file.endsWith(".json")) continue;
@@ -140,7 +175,8 @@ export function linesWithNoInsert(dir: string): Record<string, string[]> {
     out[name] = parts
       .filter(
         (part) =>
-          !hasInsert(part.text ?? "") && !excusedAs(name, part, composed),
+          !hasInsert(part.text ?? "") &&
+          !excusedAs(name, part, composed, grades),
       )
       .map((part) => part.key ?? part.text ?? "");
   }
@@ -148,7 +184,7 @@ export function linesWithNoInsert(dir: string): Record<string, string[]> {
 }
 
 describe("every bank line carries an insert from the world's records", () => {
-  const found = linesWithNoInsert(path.join(ROOT, BANK_DIR));
+  const found = linesWithNoInsert(path.join(ROOT, BANK_DIR), partGrades.parts);
   const known = baseline.banks as Record<string, number>;
 
   it("adds no line without an insert to any bank", () => {
@@ -179,6 +215,28 @@ describe("every bank line carries an insert from the world's records", () => {
     // Braces around nothing, or around words with spaces, are not a slot.
     expect(hasInsert("An empty pair {} is not a slot.")).toBe(false);
     expect(hasInsert("Nor is {two words}.")).toBe(false);
+  });
+
+  it("lets a line he graded good play whole, and counts it again when he turns it down", () => {
+    const none = new Set<string>();
+    const part = {
+      key: "scene-talk.reply-refuse.not-for-any-price",
+      text: "Not for any price.",
+    };
+    const under = (row?: GradeRow, line: BankPart = part) =>
+      excusedAs("scene-talk", line, none, row ? { [part.key]: row } : {});
+    expect(under({ good: 1, bad: 0, fix: 0 })).toBe("graded-good");
+    // Never graded, turned down later, or sent back to be fixed: it counts.
+    expect(under()).toBeNull();
+    expect(under({ good: 1, bad: 1, fix: 0 })).toBeNull();
+    expect(under({ good: 1, bad: 0, fix: 1 })).toBeNull();
+    // Other words under the graded key are not the line he read.
+    expect(
+      under(
+        { good: 1, bad: 0, fix: 0 },
+        { ...part, text: "I don't take money from anybody." },
+      ),
+    ).toBeNull();
   });
 
   it("excuses what the owner ruled may stay fixed, and nothing else", () => {

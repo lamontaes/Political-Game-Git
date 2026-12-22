@@ -15967,6 +15967,17 @@
           "key": "favor-asked",
           "requiresFacts": ["favor-vote", "bill", "bribe-weight"],
           "setsFacts": ["turned-down"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "bribe-offer.small",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-vote", "bill"],
+          "setsFacts": ["turned-down"],
+          "after": "scene-talk.state-offer.it-s-only-bribe-weight-before-bill-a-thank-you-no-strings"
         }
       ],
       "bearing": "braced",
@@ -16019,6 +16030,17 @@
           "key": "favor-asked",
           "requiresFacts": ["favor-contract", "contract"],
           "setsFacts": ["turned-down"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "bribe-offer.small",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-contract", "contract"],
+          "setsFacts": ["turned-down"],
+          "after": "scene-talk.state-offer.while-the-bids-are-being-read-i-wanted-you-to-have-a-small-thank-you-n"
         }
       ],
       "bearing": "calm",
@@ -117269,6 +117291,231 @@
         "key": "routine"
       },
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-threaten.then-i-ll-find-a-candidate-who-listens",
+      "move": "follow-threaten",
+      "kind": "spoken",
+      "text": "Then I'll find a candidate who listens.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "threaten",
+          "role": "asker",
+          "purpose": "donor-ask.large",
+          "key": "favor-asked",
+          "requiresFacts": ["place", "gift-biggest"],
+          "after": "decline"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "threaten",
+        "key": "favor-asked"
+      }
+    },
+    {
+      "key": "scene-talk.reply-refuse.not-for-any-price",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Not for any price.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "bribe-offer",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-vote", "bill", "bribe-weight"],
+          "setsFacts": ["turned-down"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "bribe-offer",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-contract", "contract"],
+          "setsFacts": ["turned-down"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "refuse",
+        "key": "favor-asked"
+      }
+    },
+    {
+      "key": "scene-talk.reply-refuse.a-thank-you-is-a-card-this-is-not-a-card",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "A thank-you is a card. This is not a card.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "bribe-offer.small",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-vote", "bill"],
+          "setsFacts": ["turned-down"],
+          "after": "scene-talk.state-offer.it-s-only-bribe-weight-before-bill-a-thank-you-no-strings"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "bribe-offer.small",
+          "key": "favor-asked",
+          "requiresFacts": ["favor-contract", "contract"],
+          "setsFacts": ["turned-down"],
+          "after": "scene-talk.state-offer.while-the-bids-are-being-read-i-wanted-you-to-have-a-small-thank-you-n"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "refuse",
+        "key": "favor-asked"
+      }
+    },
+    {
+      "key": "scene-talk.reply-bargain.this-is-a-two-way-street-i-ll-need-your-vote-on-mine",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "This is a two-way street. I'll need your vote on mine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-vote",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "bargain",
+        "key": "vote-wanted"
+      }
+    },
+    {
+      "key": "scene-talk.reply-withdraw.i-m-really-worried-about-this-vote-i-can-t-do-it",
+      "move": "reply-withdraw",
+      "kind": "spoken",
+      "text": "I'm really worried about this vote. I can't do it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "withdraw",
+          "role": "asked",
+          "purpose": "confirm-vote",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "withdraw",
+        "key": "vote-wanted"
+      }
+    },
+    {
+      "key": "scene-talk.reply-withdraw.i-know-what-i-said-but-circumstances-have-changed-i-cant-im-sorry",
+      "move": "reply-withdraw",
+      "kind": "spoken",
+      "text": "I know what I said, but circumstances have changed. I can't. I'm sorry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "withdraw",
+          "role": "asked",
+          "purpose": "confirm-vote",
+          "key": "vote-wanted",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "withdraw",
+        "key": "vote-wanted"
+      }
+    },
+    {
+      "key": "scene-talk.reply-request.i-cant-do-this-alone-i-need-help-with-phones-and-door-knocking-and-hon",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "I can't do this alone. I need help with phones and door knocking. And honestly, I need someone to keep me honest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      }
+    },
+    {
+      "key": "scene-talk.state-ask.can-we-even-afford-this-its-not-like-we-have-a-ton-of-savings-right-ho",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "Can we even afford this? It's not like we have a ton of savings, right? How much does this even cost?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "requiresFacts": ["office", "stake-money"]
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story (a line Lamontae graded good, back)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      }
     }
   ]
 }
