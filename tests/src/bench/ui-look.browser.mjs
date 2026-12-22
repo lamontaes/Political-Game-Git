@@ -191,24 +191,39 @@ const tally = (kind, menu, key, count = 1) => {
 
 /**
  * The share of the pixels behind a title that fall under 3:1 against the title's letters (large
- * text, WCAG AA): the title's own text is hidden, its box photographed as drawn (the picture and
- * its scrim), and each pixel is set against the letters' color.
+ * text, WCAG AA): the title's text is hidden, its box photographed as drawn (the picture and
+ * its scrim), and each pixel is set against the letters' color. A word inside the title with a
+ * color of its own (a term the glossary underlines) is hidden with the rest: left showing, its
+ * letters and its line were measured as the background (Childress, Texas, seed f6d9af7f).
  */
 async function titleShare(row, on = page) {
   const mark = `[data-ui-look-title="${row.mark}"]`;
   await on.evaluate((m) => {
     const node = document.querySelector(m);
-    node.dataset.uiLookStyle = node.getAttribute("style") ?? "";
-    node.style.setProperty("color", "transparent", "important");
-    node.style.setProperty("text-shadow", "none", "important");
+    for (const part of [node, ...node.querySelectorAll("*")]) {
+      part.dataset.uiLookStyle = part.getAttribute("style") ?? "";
+      part.style.setProperty("transition", "none", "important");
+      part.style.setProperty("color", "transparent", "important");
+      part.style.setProperty("text-shadow", "none", "important");
+      // The title's own border is part of the page behind the letters; a linked word's is its underline.
+      if (part !== node)
+        part.style.setProperty("border-color", "transparent", "important");
+      part.style.setProperty(
+        "text-decoration-color",
+        "transparent",
+        "important",
+      );
+    }
   }, mark);
   const png = await on.screenshot({
     clip: { x: row.x, y: row.y, width: row.width, height: row.height },
   });
   await on.evaluate((m) => {
     const node = document.querySelector(m);
-    node.setAttribute("style", node.dataset.uiLookStyle);
-    delete node.dataset.uiLookStyle;
+    for (const part of [node, ...node.querySelectorAll("*")]) {
+      part.setAttribute("style", part.dataset.uiLookStyle);
+      delete part.dataset.uiLookStyle;
+    }
   }, mark);
   return on.evaluate(
     async ({ b64, color }) => {
@@ -252,7 +267,7 @@ async function selfTest() {
   const picture = (fill) =>
     `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Crect width='300' height='60' fill='%23${fill}'/%3E%3C/svg%3E`;
   const own = await (
-    await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    await browser.newContext({ viewport: { width: 1440, height: 1200 } })
   ).newPage();
   await own.setContent(`<body style="margin:0;font:16px/1.4 sans-serif">
 <section id="bad">
@@ -260,12 +275,14 @@ async function selfTest() {
   <p>Filed June 21, 2026</p><p>Jun 21, 2026 filing opens</p><p>HB 2</p><p>HB 2 in the House</p>
   <h2 style="width:140px;font-size:28px;line-height:1.1">A long headline that wraps</h2>
   <div style="position:relative;width:300px;height:60px"><img src="${picture("f2efe6")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title</h2></div>
+  <div style="position:relative;width:300px;height:60px"><img src="${picture("f2efe6")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title with <button style="all:unset;color:#d6bd84;border-bottom:1px solid #d6bd84">a linked word</button></h2></div>
 </section>
 <section id="ok">
   <div style="height:60px;overflow:auto"><p style="margin:0;height:30px">one line</p><p style="margin:0;height:30px">second line</p></div>
   <p>Filed June 21, 2026</p><p>Filing closes June 22, 2026</p><p>HB 2</p><p>HB 3 in the House</p>
   <h2 style="width:140px;font-size:28px;line-height:1.4">A long headline that wraps</h2>
   <div style="position:relative;width:300px;height:60px"><img src="${picture("1c1a17")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title</h2></div>
+  <div style="position:relative;width:300px;height:60px"><img src="${picture("1c1a17")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title with <button style="all:unset;color:#d6bd84;border-bottom:1px solid #d6bd84">a linked word</button></h2></div>
 </section>
 <section id="short" style="max-height:300px;height:200px;overflow:hidden">
   <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
@@ -329,8 +346,8 @@ async function selfTest() {
   );
   assert.equal(bad.leading, 1, "the planted tight headline is not found");
   assert.ok(
-    bad.title.length === 1 && bad.title[0] > TITLE_SHARE,
-    `the planted title on a light picture is not found (${bad.title})`,
+    bad.title.length === 2 && bad.title.every((share) => share > TITLE_SHARE),
+    `a planted title on a light picture, plain or with a linked word, is not found (${bad.title})`,
   );
   assert.deepEqual(
     { clipped: ok.clipped, repeated: ok.repeated, leading: ok.leading },
@@ -338,8 +355,8 @@ async function selfTest() {
     "a plain twin fails a rule",
   );
   assert.ok(
-    ok.title.length === 1 && ok.title[0] <= TITLE_SHARE,
-    `a title on a dark picture fails (${ok.title})`,
+    ok.title.length === 2 && ok.title.every((share) => share <= TITLE_SHARE),
+    `a title on a dark picture, plain or with a linked word, fails (${ok.title})`,
   );
   const tries = [
     await tryOpen(
@@ -529,7 +546,7 @@ try {
   await page.context().close();
   page = await open();
 
-  const life = await startLife(page, { fresh: true });
+  const life = await startLife(page, { url: `${base}/play`, fresh: true });
   console.log("Seed:", life.seed, "Place:", life.placeName);
   await throughTalk();
   const rings = await page
