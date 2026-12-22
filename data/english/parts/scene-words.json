@@ -2904,26 +2904,6 @@
       }
     },
     {
-      "key": "scene-words.lead-layoff-other.other-asks-you-to-step-into-the-office",
-      "move": "lead-layoff-other",
-      "kind": "spoken",
-      "text": "{other} asks you to step into the office.",
-      "uses": [
-        {
-          "move": "lead-layoff-other",
-          "subject": "lead",
-          "role": "layoff",
-          "choice": "other"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story line writer (Sonnet 5.5), for the Story lead (Fable)",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "narrate"
-      }
-    },
-    {
       "key": "scene-words.lead-race-won-any.the-results-for-office-are-posted-with-your-name-on-top",
       "move": "lead-race-won-any",
       "kind": "spoken",
@@ -3234,46 +3214,6 @@
           "subject": "lead",
           "role": "scandal",
           "choice": "any"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story line writer (Sonnet 5.5), for the Story lead (Fable)",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "narrate"
-      }
-    },
-    {
-      "key": "scene-words.lead-party-recruit-other.other-from-the-party-sits-down-across-from-you",
-      "move": "lead-party-recruit-other",
-      "kind": "spoken",
-      "text": "{other} from the {party} sits down across from you.",
-      "uses": [
-        {
-          "move": "lead-party-recruit-other",
-          "subject": "lead",
-          "role": "party-recruit",
-          "choice": "other"
-        }
-      ],
-      "origin": "authored",
-      "author": "Story line writer (Sonnet 5.5), for the Story lead (Fable)",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "narrate"
-      }
-    },
-    {
-      "key": "scene-words.lead-party-welcome-other.other-greets-you-at-the-party-table",
-      "move": "lead-party-welcome-other",
-      "kind": "spoken",
-      "text": "{other} greets you at the {party} table.",
-      "uses": [
-        {
-          "move": "lead-party-welcome-other",
-          "subject": "lead",
-          "role": "party-welcome",
-          "choice": "other"
         }
       ],
       "origin": "authored",
@@ -3839,6 +3779,707 @@
       "origin": "authored",
       "author": "Story line writer (Sonnet 5.5), for the Story lead (Fable)",
       "date": "2026-11-18",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-swearing-in-any.you-re-here-to-be-sworn-in-for-office",
+      "move": "lead-swearing-in-any",
+      "kind": "spoken",
+      "text": "You're here to be sworn in for {office}.",
+      "uses": [
+        {
+          "move": "lead-swearing-in-any",
+          "subject": "lead",
+          "role": "swearing-in",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-swearing-in-any.it-s-time-to-take-the-oath-for-office",
+      "move": "lead-swearing-in-any",
+      "kind": "spoken",
+      "text": "It's time to take the oath for {office}.",
+      "uses": [
+        {
+          "move": "lead-swearing-in-any",
+          "subject": "lead",
+          "role": "swearing-in",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-swearing-in-any.this-is-your-swearing-in-for-office",
+      "move": "lead-swearing-in-any",
+      "kind": "spoken",
+      "text": "This is your swearing-in for {office}.",
+      "uses": [
+        {
+          "move": "lead-swearing-in-any",
+          "subject": "lead",
+          "role": "swearing-in",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-debate-sitting-any.this-is-the-debate-in-the-race-for-office",
+      "move": "lead-debate-sitting-any",
+      "kind": "spoken",
+      "text": "This is the debate in the race for {office}.",
+      "uses": [
+        {
+          "move": "lead-debate-sitting-any",
+          "subject": "lead",
+          "role": "debate-sitting",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-debate-sitting-any.you-agreed-to-debate-for-office-and-it-s-time",
+      "move": "lead-debate-sitting-any",
+      "kind": "spoken",
+      "text": "You agreed to debate for {office}, and it's time.",
+      "uses": [
+        {
+          "move": "lead-debate-sitting-any",
+          "subject": "lead",
+          "role": "debate-sitting",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-debate-sitting-other.other-is-running-the-debate-for-office",
+      "move": "lead-debate-sitting-other",
+      "kind": "spoken",
+      "text": "{other} is running the debate for {office}.",
+      "uses": [
+        {
+          "move": "lead-debate-sitting-other",
+          "subject": "lead",
+          "role": "debate-sitting",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-endorsement-ask-any.this-is-about-who-you-ll-endorse-for-office",
+      "move": "lead-endorsement-ask-any",
+      "kind": "spoken",
+      "text": "This is about who you'll endorse for {office}.",
+      "uses": [
+        {
+          "move": "lead-endorsement-ask-any",
+          "subject": "lead",
+          "role": "endorsement-ask",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-endorsement-ask-any.a-candidate-for-office-wants-your-endorsement",
+      "move": "lead-endorsement-ask-any",
+      "kind": "spoken",
+      "text": "A candidate for {office} wants your endorsement.",
+      "uses": [
+        {
+          "move": "lead-endorsement-ask-any",
+          "subject": "lead",
+          "role": "endorsement-ask",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-endorsement-ask-other.other-is-running-for-office-and-wants-your-endorsement",
+      "move": "lead-endorsement-ask-other",
+      "kind": "spoken",
+      "text": "{other} is running for {office} and wants your endorsement.",
+      "uses": [
+        {
+          "move": "lead-endorsement-ask-other",
+          "subject": "lead",
+          "role": "endorsement-ask",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-manager-offer-any.you-need-to-decide-who-runs-your-campaign-for-office",
+      "move": "lead-manager-offer-any",
+      "kind": "spoken",
+      "text": "You need to decide who runs your campaign for {office}.",
+      "uses": [
+        {
+          "move": "lead-manager-offer-any",
+          "subject": "lead",
+          "role": "manager-offer",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-manager-offer-any.you-have-an-offer-to-manage-your-campaign-for-office",
+      "move": "lead-manager-offer-any",
+      "kind": "spoken",
+      "text": "You have an offer to manage your campaign for {office}.",
+      "uses": [
+        {
+          "move": "lead-manager-offer-any",
+          "subject": "lead",
+          "role": "manager-offer",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-manager-offer-other.other-wants-to-manage-your-campaign-for-office",
+      "move": "lead-manager-offer-other",
+      "kind": "spoken",
+      "text": "{other} wants to manage your campaign for {office}.",
+      "uses": [
+        {
+          "move": "lead-manager-offer-other",
+          "subject": "lead",
+          "role": "manager-offer",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-volunteer-offer-any.someone-wants-to-help-with-your-campaign-for-office",
+      "move": "lead-volunteer-offer-any",
+      "kind": "spoken",
+      "text": "Someone wants to help with your campaign for {office}.",
+      "uses": [
+        {
+          "move": "lead-volunteer-offer-any",
+          "subject": "lead",
+          "role": "volunteer-offer",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-volunteer-offer-any.this-is-about-helping-your-campaign-for-office",
+      "move": "lead-volunteer-offer-any",
+      "kind": "spoken",
+      "text": "This is about helping your campaign for {office}.",
+      "uses": [
+        {
+          "move": "lead-volunteer-offer-any",
+          "subject": "lead",
+          "role": "volunteer-offer",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-volunteer-offer-other.other-wants-to-volunteer-for-your-campaign-for-office",
+      "move": "lead-volunteer-offer-other",
+      "kind": "spoken",
+      "text": "{other} wants to volunteer for your campaign for {office}.",
+      "uses": [
+        {
+          "move": "lead-volunteer-offer-other",
+          "subject": "lead",
+          "role": "volunteer-offer",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-party-recruit-any.the-party-party-wants-you-to-run-for-office",
+      "move": "lead-party-recruit-any",
+      "kind": "spoken",
+      "text": "The {party} Party wants you to run for {office}.",
+      "uses": [
+        {
+          "move": "lead-party-recruit-any",
+          "subject": "lead",
+          "role": "party-recruit",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-party-recruit-any.the-party-party-needs-a-candidate-for-office",
+      "move": "lead-party-recruit-any",
+      "kind": "spoken",
+      "text": "The {party} Party needs a candidate for {office}.",
+      "uses": [
+        {
+          "move": "lead-party-recruit-any",
+          "subject": "lead",
+          "role": "party-recruit",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-party-recruit-other.other-is-here-to-ask-if-you-ll-run-for-office",
+      "move": "lead-party-recruit-other",
+      "kind": "spoken",
+      "text": "{other} is here to ask if you'll run for {office}.",
+      "uses": [
+        {
+          "move": "lead-party-recruit-other",
+          "subject": "lead",
+          "role": "party-recruit",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-party-welcome-any.you-ve-joined-the-party-party",
+      "move": "lead-party-welcome-any",
+      "kind": "spoken",
+      "text": "You've joined the {party} Party.",
+      "uses": [
+        {
+          "move": "lead-party-welcome-any",
+          "subject": "lead",
+          "role": "party-welcome",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-party-welcome-any.you-re-a-new-member-of-the-party-party",
+      "move": "lead-party-welcome-any",
+      "kind": "spoken",
+      "text": "You're a new member of the {party} Party.",
+      "uses": [
+        {
+          "move": "lead-party-welcome-any",
+          "subject": "lead",
+          "role": "party-welcome",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-party-welcome-other.other-speaks-for-the-party-party-which-you-just-joined",
+      "move": "lead-party-welcome-other",
+      "kind": "spoken",
+      "text": "{other} speaks for the {party} Party, which you just joined.",
+      "uses": [
+        {
+          "move": "lead-party-welcome-other",
+          "subject": "lead",
+          "role": "party-welcome",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-celebration-any.you-re-celebrating-the-new-job-at-org",
+      "move": "lead-celebration-any",
+      "kind": "spoken",
+      "text": "You're celebrating the new job at {org}.",
+      "uses": [
+        {
+          "move": "lead-celebration-any",
+          "subject": "lead",
+          "role": "celebration",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-celebration-any.the-new-job-at-org-calls-for-a-celebration",
+      "move": "lead-celebration-any",
+      "kind": "spoken",
+      "text": "The new job at {org} calls for a celebration.",
+      "uses": [
+        {
+          "move": "lead-celebration-any",
+          "subject": "lead",
+          "role": "celebration",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-celebration-any.you-re-newly-married",
+      "move": "lead-celebration-any",
+      "kind": "spoken",
+      "text": "You're newly married.",
+      "uses": [
+        {
+          "move": "lead-celebration-any",
+          "subject": "lead",
+          "role": "celebration",
+          "choice": "any",
+          "excludesFacts": ["org"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-rival-word-any.rival-is-running-against-you-for-office",
+      "move": "lead-rival-word-any",
+      "kind": "spoken",
+      "text": "{rival} is running against you for {office}.",
+      "uses": [
+        {
+          "move": "lead-rival-word-any",
+          "subject": "lead",
+          "role": "rival-word",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-rival-word-any.this-is-about-rival-your-opponent-in-the-race-for-office",
+      "move": "lead-rival-word-any",
+      "kind": "spoken",
+      "text": "This is about {rival}, your opponent in the race for {office}.",
+      "uses": [
+        {
+          "move": "lead-rival-word-any",
+          "subject": "lead",
+          "role": "rival-word",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-rival-word-other.other-has-news-about-rival-and-the-race-for-office",
+      "move": "lead-rival-word-other",
+      "kind": "spoken",
+      "text": "{other} has news about {rival} and the race for {office}.",
+      "uses": [
+        {
+          "move": "lead-rival-word-other",
+          "subject": "lead",
+          "role": "rival-word",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-speech-afterward-any.you-ve-been-to-hear-speaker-speak",
+      "move": "lead-speech-afterward-any",
+      "kind": "spoken",
+      "text": "You've been to hear {speaker} speak.",
+      "uses": [
+        {
+          "move": "lead-speech-afterward-any",
+          "subject": "lead",
+          "role": "speech-afterward",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-speech-afterward-any.you-listened-to-speaker-s-whole-speech",
+      "move": "lead-speech-afterward-any",
+      "kind": "spoken",
+      "text": "You listened to {speaker}'s whole speech.",
+      "uses": [
+        {
+          "move": "lead-speech-afterward-any",
+          "subject": "lead",
+          "role": "speech-afterward",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-speech-afterward-any.speaker-has-given-a-speech-and-now-wants-your-vote",
+      "move": "lead-speech-afterward-any",
+      "kind": "spoken",
+      "text": "{speaker} has given a speech and now wants your vote.",
+      "uses": [
+        {
+          "move": "lead-speech-afterward-any",
+          "subject": "lead",
+          "role": "speech-afterward",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-appointment-other.other-chose-you-for-a-public-post",
+      "move": "lead-appointment-other",
+      "kind": "spoken",
+      "text": "{other} chose you for a public post.",
+      "uses": [
+        {
+          "move": "lead-appointment-other",
+          "subject": "lead",
+          "role": "appointment",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-appointment-other.it-was-other-who-appointed-you-to-a-public-post",
+      "move": "lead-appointment-other",
+      "kind": "spoken",
+      "text": "It was {other} who appointed you to a public post.",
+      "uses": [
+        {
+          "move": "lead-appointment-other",
+          "subject": "lead",
+          "role": "appointment",
+          "choice": "other"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-appointment-alone.you-ve-been-appointed",
+      "move": "lead-appointment-alone",
+      "kind": "spoken",
+      "text": "You've been appointed.",
+      "uses": [
+        {
+          "move": "lead-appointment-alone",
+          "subject": "lead",
+          "role": "appointment",
+          "choice": "alone"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-address-any.your-address-begins",
+      "move": "lead-address-any",
+      "kind": "spoken",
+      "text": "Your address begins.",
+      "uses": [
+        {
+          "move": "lead-address-any",
+          "subject": "lead",
+          "role": "address",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "narrate"
+      }
+    },
+    {
+      "key": "scene-words.lead-address-any.it-s-your-address",
+      "move": "lead-address-any",
+      "kind": "spoken",
+      "text": "It's your address.",
+      "uses": [
+        {
+          "move": "lead-address-any",
+          "subject": "lead",
+          "role": "address",
+          "choice": "any"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead (Dec 22: a scene says what the occasion is)",
+      "date": "2026-12-22",
       "tag": {
         "move": "narrate"
       }
