@@ -3,23 +3,19 @@ import spending from "../../../src/core2/data/budgets/treasury-spending.json" wi
 import { contractSaid } from "../../../src/english/contract-words";
 
 // Every line a government buys work on (the treasury's providers, which the
-// contracts engine awards) is said by its own word, never by a budget
-// heading; a line with no word is "the contract".
+// contracts engine awards) is said by its own word, never by a budget heading
+// and never as only "the contract".
 describe("contract words", () => {
   it("has a word for every line the contracts engine awards", () => {
-    const lines = Object.keys(
-      (spending as unknown as { providers: { lines: Record<string, unknown> } })
-        .providers.lines,
-    );
+    const lines = Object.keys(spending.providers.lines);
     expect(lines.length).toBeGreaterThan(0);
-    const missing = lines.filter(
-      (line) => contractSaid(line) === "the contract",
-    );
-    expect(missing).toEqual([]);
+    for (const line of lines)
+      expect(contractSaid(line)).toMatch(/^the \S.* contract$/);
   });
 
-  it("says a line it has no word for as the contract", () => {
+  it("fails on a line with no word", () => {
     expect(contractSaid("schools")).toBe("the school contract");
-    expect(contractSaid("no-such-line")).toBe("the contract");
+    expect(() => contractSaid("no-such-line")).toThrow("no-such-line");
+    expect(() => contractSaid(undefined)).toThrow("No word for a contract");
   });
 });

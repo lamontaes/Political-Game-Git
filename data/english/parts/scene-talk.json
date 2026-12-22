@@ -8113,6 +8113,16 @@
           "role": "asker",
           "after": "scene-talk.reply-ask.what-hours-would-i-work-at-employer",
           "requiresFacts": ["hours"]
+        },
+        {
+          "subject": "scene",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "scene-talk.reply-ask.what-would-a-normal-week-as-at-look-like",
+          "requiresFacts": ["hours"]
         }
       ],
       "bearing": "calm",
@@ -8139,6 +8149,16 @@
           "role": "asker",
           "after": "scene-talk.reply-ask.what-hours-would-i-work-at-employer",
           "requiresFacts": ["hours"]
+        },
+        {
+          "subject": "scene",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "scene-talk.reply-ask.what-would-a-normal-week-as-at-look-like",
+          "requiresFacts": ["hours"]
         }
       ],
       "bearing": "calm",
@@ -8164,6 +8184,16 @@
           "move": "answer",
           "role": "asker",
           "after": "scene-talk.reply-ask.what-hours-would-i-work-at-employer",
+          "requiresFacts": ["crew", "hours"]
+        },
+        {
+          "subject": "scene",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "scene-talk.reply-ask.what-would-a-normal-week-as-at-look-like",
           "requiresFacts": ["crew", "hours"]
         }
       ],
@@ -57168,7 +57198,8 @@
           "move": "ask",
           "role": "asked",
           "purpose": "job-offer",
-          "key": "favor-asked"
+          "key": "favor-asked",
+          "excludesFacts": ["hours", "crew", "replaced"]
         }
       ],
       "bearing": "curious",
@@ -57192,7 +57223,8 @@
           "move": "ask",
           "role": "asked",
           "purpose": "job-offer",
-          "key": "favor-asked"
+          "key": "favor-asked",
+          "excludesFacts": ["hours", "crew", "replaced"]
         }
       ],
       "bearing": "curious",
@@ -57216,7 +57248,8 @@
           "move": "ask",
           "role": "asked",
           "purpose": "job-offer",
-          "key": "favor-asked"
+          "key": "favor-asked",
+          "excludesFacts": ["hours", "crew", "replaced"]
         }
       ],
       "bearing": "curious",
@@ -58092,7 +58125,7 @@
           "role": "asked",
           "purpose": "job-offer",
           "key": "favor-asked",
-          "requiresFacts": ["employer", "position"]
+          "requiresFacts": ["employer", "hours", "position"]
         }
       ],
       "bearing": "curious",
@@ -58103,59 +58136,6 @@
         "move": "ask",
         "key": "favor-asked"
       }
-    },
-    {
-      "key": "scene-talk.reply-ask.is-the-an-hour-the-whole-offer-or-is-there-more-to-it-at",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Is the {pay} an hour the whole offer, or is there more to it at {employer}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "requiresFacts": ["employer", "pay"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "ask",
-        "key": "favor-asked"
-      },
-      "elements": ["pattern-b5-08-the-call-with-an-offer"]
-    },
-    {
-      "key": "scene-talk.follow-answer.you-came-across-as-someone-who-shows-up-and-needs-that-more-than-a-perfect",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "You came across as someone who shows up, and {employer} needs that more than a perfect résumé.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "ask",
-          "requiresFacts": ["employer"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "answer",
-        "key": "favor-asked"
-      },
-      "elements": ["an-employer-picks-the-one-who-shows-up"]
     },
     {
       "key": "scene-talk.follow-thank.that-s-the-answer-i-was-hoping-for-welcome-to",
@@ -58288,85 +58268,6 @@
         "key": "favor-asked"
       },
       "elements": ["offer-deadline-one-to-two-days-fair"]
-    },
-    {
-      "key": "scene-talk.reply-ask.could-i-get-the-offer-for-in-writing-with-the-an-hour-on-it",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Could I get the offer for {position} in writing, with the {pay} an hour on it?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "requiresFacts": ["pay", "position"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "ask",
-        "key": "favor-asked"
-      },
-      "elements": ["acceptance-restates-the-terms"]
-    },
-    {
-      "key": "scene-talk.reply-ask.is-there-any-room-above-an-hour-for",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Is there any room above {pay} an hour for {position}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "requiresFacts": ["pay", "position"]
-        }
-      ],
-      "bearing": "nervous",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "ask",
-        "key": "favor-asked"
-      },
-      "elements": ["counter-pay-above-or-near-average"]
-    },
-    {
-      "key": "scene-talk.follow-answer.there-s-a-little-room-on-tell-me-the-number-you-had-in-mind-for",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "There's a little room on {pay}. Tell me the number you had in mind for {position}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "ask",
-          "requiresFacts": ["pay", "position"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "answer",
-        "key": "favor-asked"
-      },
-      "elements": ["counter-pay-above-or-near-average"]
     },
     {
       "key": "scene-talk.follow-thank.good-i-ll-write-it-up-for-an-hour-and-the-start-date",
@@ -58503,57 +58404,6 @@
       "elements": ["a-rival-offer-or-low-pay-makes-an-employer-lose-its-pick"]
     },
     {
-      "key": "scene-talk.reply-ask.what-would-my-hours-be-as-i-have-things-at-home-i-can-t-move",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "What would my hours be as {position}? I have things at home I can't move.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "requiresFacts": ["position"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "ask",
-        "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.reply-offer.i-ll-take-if-i-can-start-after-the-first-of-the-month",
-      "move": "reply-offer",
-      "kind": "spoken",
-      "text": "I'll take {position} if I can start after the first of the month.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "offer",
-          "role": "asked",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "requiresFacts": ["position"]
-        }
-      ],
-      "bearing": "plain",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "offer",
-        "key": "favor-asked"
-      },
-      "elements": ["start-date-is-negotiable"]
-    },
-    {
       "key": "scene-talk.follow-accept.good-i-ll-send-the-paperwork-to-your-house-this-week",
       "move": "follow-accept",
       "kind": "spoken",
@@ -58609,59 +58459,6 @@
         "offer-call-ask-for-days-to-decide",
         "offer-deadline-one-to-two-days-fair"
       ]
-    },
-    {
-      "key": "scene-talk.follow-answer.mostly-days-at-and-i-ll-put-your-limits-in-writing-before-you-sign",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Mostly days at {employer}, and I'll put your limits in writing before you sign.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "ask",
-          "requiresFacts": ["employer"]
-        }
-      ],
-      "bearing": "plain",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "answer",
-        "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.follow-accept.that-works-for-we-ll-set-the-start-date-around-you",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That works for {employer}. We'll set the start date around you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "offer",
-          "requiresFacts": ["employer"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "elements": ["start-date-is-negotiable"]
     },
     {
       "key": "scene-talk.reply-agree.count-me-in",
@@ -106488,7 +106285,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["place", "where", "name"]
+          "requiresFacts": ["place", "where", "name"],
+          "excludesFacts": ["afternoon", "evening"]
         }
       ],
       "origin": "authored",
@@ -106748,7 +106546,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["place", "where"]
+          "requiresFacts": ["place", "where"],
+          "excludesFacts": ["afternoon", "evening"]
         }
       ],
       "origin": "authored",
@@ -106852,7 +106651,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place"],
+          "excludesFacts": ["afternoon", "evening"]
         }
       ],
       "origin": "authored",
@@ -108947,6 +108747,162 @@
         "key": "routine"
       },
       "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-office-per-ballot.the-law-here-won-t-put-you-on-one-ballot-for-seat-and-the-office-you-re-already",
+      "move": "state-rule-one-office-per-ballot",
+      "kind": "spoken",
+      "text": "The law here won't put you on one ballot for {seat} and the office you're already running for. I can't file you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-office-per-ballot",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-office-per-ballot",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-office-per-ballot.you-re-already-running-for-something-else-this-election-and-the-law-here-won-t-let",
+      "move": "state-rule-one-office-per-ballot",
+      "kind": "spoken",
+      "text": "You're already running for something else this election, and the law here won't let you run for {seat} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-office-per-ballot",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-office-per-ballot",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-office-per-ballot.i-d-take-it-if-i-could-you-re-in-another-race-on-the-same-ballot-and-the-law-her",
+      "move": "state-rule-one-office-per-ballot",
+      "kind": "spoken",
+      "text": "I'd take it if I could. You're in another race on the same ballot, and the law here says one at a time. That rules out {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-office-per-ballot",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-office-per-ballot",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-race-per-body.you-re-already-running-for-another-seat-on-the-body-nobody-runs-for-two-at-once",
+      "move": "state-rule-one-race-per-body",
+      "kind": "spoken",
+      "text": "You're already running for another seat on the {body}. Nobody runs for two at once, so I can't file you for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-race-per-body",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "body"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-race-per-body",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-race-per-body.you-re-down-for-another-seat-on-the-body-this-election-and-you-can-only-run-for",
+      "move": "state-rule-one-race-per-body",
+      "kind": "spoken",
+      "text": "You're down for another seat on the {body} this election, and you can only run for one of them. That rules out {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-race-per-body",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "body"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-race-per-body",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-one-race-per-body.you-ve-already-filed-for-one-seat-there-and-you-can-only-run-for-one-i-can-t-fil",
+      "move": "state-rule-one-race-per-body",
+      "kind": "spoken",
+      "text": "You've already filed for one seat there, and you can only run for one. I can't file you for {seat}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-one-race-per-body",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (the filing counter)",
+      "date": "2026-12-22",
+      "tag": {
+        "move": "rule-one-race-per-body",
+        "key": "routine"
+      },
+      "bearing": "calm",
       "elements": ["filing-at-the-clerks-counter"]
     },
     {

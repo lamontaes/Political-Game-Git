@@ -25,6 +25,7 @@ import {
   type PurposeType,
   type TreeNode,
 } from "./scene-talk";
+import { hourFacts } from "./day-part";
 import { spoken, spokenDate, spokenWhen, stateInSentence } from "./words";
 import {
   pieceText,
@@ -104,6 +105,8 @@ export type FilingAction =
 export interface FilingVisit {
   playerId: PersonId;
   clerkId?: PersonId;
+  /** The hour the player is at the counter, for a line that names it. */
+  minuteOfDay: number;
   contests: readonly FilingContest[];
   /**
    * The race the player named, with the facts the clerk speaks from, and the
@@ -139,6 +142,8 @@ export function openFilingVisit(
   core: Readonly<CoreState>,
   playerId: PersonId,
   contests: readonly FilingContest[],
+  /** The hour the player is at the counter. */
+  minuteOfDay: number,
   clerkId?: PersonId,
   /** The office that takes these filings, as its record names it. */
   filedWith?: string,
@@ -157,6 +162,7 @@ export function openFilingVisit(
   const visit: FilingVisit = {
     playerId,
     ...(clerkId ? { clerkId } : {}),
+    minuteOfDay,
     contests,
     lines: [],
     choices: [],
@@ -358,9 +364,11 @@ export function pickContest(
         ? { "no-actual": { text: "yes", sourceRecordIds: [visit.playerId] } }
         : { actual: { text: actual, sourceRecordIds: [visit.playerId] } }),
     });
+    // A refusal always says why: a rule with no words stops here, never at
+    // the counter as a clerk who turns the player away in silence.
     if (!line)
       throw new Error(
-        `The clerk has no line for a filing refused by ${check.rule} (${contestId})`,
+        `The clerk has no line for the rule ${check.rule} (${contest.title}).`,
       );
     visit.lines.push({ speaker: "clerk", ...line });
   }
@@ -696,16 +704,21 @@ function visitLine(
   /** The move this line answers, for a clerk's answer to a question. */
   after?: string,
 ): { text: string; sourceRecordIds: readonly string[] } | null {
+  // A line that names the hour ("Morning. Which office?") is said only at it.
+  const known = {
+    ...facts,
+    ...hourFacts(visit.minuteOfDay, visit.playerId),
+  };
   const speakerId =
     speaker === "clerk" ? (visit.clerkId ?? visit.playerId) : visit.playerId;
   // An office or seat said in full at the counter is said short after
   // (scene-talk.ts shortAfterSaid), unless the piece names something longer
   // with it ("the {seat} race").
   const short = shortAfterSaid(
-    facts,
+    known,
     visit.lines.map((line) => line.text),
   );
-  const wordWith = (known: Readonly<Record<string, Fact>>) =>
+  const wordWith = (slots: Readonly<Record<string, Fact>>) =>
     wordSceneMove({
       move: {
         step,
@@ -720,7 +733,7 @@ function visitLine(
         key: "routine",
         ...(after ? { after } : {}),
       },
-      facts: known,
+      facts: slots,
       seed: core.seed,
       speakerId,
       traits:
@@ -730,14 +743,14 @@ function visitLine(
     });
   let worded = wordWith(short);
   if (
-    short !== facts &&
+    short !== known &&
     worded &&
     "pieceKey" in worded &&
     [worded.pieceKey, ...(worded.pieceKeys ?? [])].some((key) =>
-      saysAttributively(pieceText(key), short, facts),
+      saysAttributively(pieceText(key), short, known),
     )
   )
-    worded = wordWith(facts);
+    worded = wordWith(known);
   if (!worded || !("text" in worded)) return null;
   said.add(worded.pieceKey);
   return {

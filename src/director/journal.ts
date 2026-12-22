@@ -55,7 +55,7 @@ import { raceMargin } from "./race-margin";
 import {
   organizationName,
   properName,
-  spokenDate,
+  writtenDate,
   stateInSentence,
 } from "./words";
 import { graduationResults, schoolResult } from "./school";
@@ -1583,9 +1583,9 @@ function journalTold(
             : spec.format === "count"
               ? Number(value).toLocaleString("en-US")
               : spec.format === "date"
-                ? // As people say a date, from the day the line tells:
-                  // the year only when it differs.
-                  spokenDate(String(value), moment.date)
+                ? // Written, so it keeps the year where the bare day would
+                  // be read as another one, from the day the line tells.
+                  writtenDate(String(value), moment.date)
                 : value,
         sourceRecordIds:
           spec.format === "organization"

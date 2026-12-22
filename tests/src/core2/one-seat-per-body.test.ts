@@ -1,6 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import {
+  chooseAtCounter,
+  openBenchFilingVisit,
+} from "../../../src/bench/filing";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -13,8 +17,10 @@ import {
   ELECTIONS_MODULE_ID,
   fileCandidacy,
   filingsInContest,
+  filingOfficeFor,
   filingsOfPerson,
   holdsAnotherSeatOnBody,
+  playerContests,
   playerFilingBar,
   racesOpenTo,
   type ContestRow,
@@ -252,11 +258,11 @@ it(`nobody stands for two seats of one body on one day (seed ${seed})`, () => {
 }, 1_200_000);
 
 // The same at a state's counter: a district that elects two members to one
-// chamber. A person who has filed for the first seat is offered neither the
-// second nor, by asking for it, its papers. Drawn only from places whose own
-// district elects two together and whose law lets one person stand for two
-// offices on a ballot, so this rule alone leaves the second race out.
-it(`whoever files for one of their state district's seats is not offered the other (seed ${seed})`, () => {
+// chamber. A person who has filed for the first seat finds the second at the
+// counter, and the clerk says why she can't take it. Drawn only from places
+// whose own district elects two together and whose law lets one person stand
+// for two offices on a ballot, so this rule alone is the reason.
+it(`whoever files for one of their state district's seats is told why not the other (seed ${seed})`, () => {
   setBookkeeping(false);
   const passedOver: string[] = [];
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
@@ -325,17 +331,40 @@ it(`whoever files for one of their state district's seats is not offered the oth
         .map((c) => c.rule),
       `${where}: the clerk's answer for ${second.id}`,
     ).toEqual(["one-race-per-body"]);
-    expect(
-      offered(person.id),
-      `${where}: ${second.id} is offered though its papers would be refused`,
-    ).not.toContain(second.id);
-    // The player's own screens read one bar, and it gives the same answer.
+    // As the player: their screens give the reason, no list of races they may
+    // run in holds it, and at the counter it is still there to ask about. The
+    // clerk says why she can't take it, and nothing is left to file.
     const playerId = core.playerId;
     core.playerId = person.id;
     expect(playerFilingBar(api, second.id), where).toBe("filed-elsewhere");
+    expect(
+      playerContests(api).map((c) => c.id),
+      where,
+    ).not.toContain(second.id);
+    expect(
+      offered(person.id),
+      `${where}: ${second.id} is missing at the counter`,
+    ).toContain(second.id);
+    const counter = openBenchFilingVisit(
+      core,
+      person.id,
+      filingOfficeFor(api, second.id).filedWith,
+      10 * 60,
+    );
+    const before = counter.visit.lines.length;
+    const after = chooseAtCounter(core, counter, `pick:${second.id}`);
+    const why = after.visit.lines
+      .slice(before)
+      .filter((line) => line.speaker === "clerk")
+      .at(-1);
+    expect(why?.text, where).toMatch(/another seat|one seat/i);
+    expect(
+      after.visit.choices.map((choice) => choice.action.kind),
+      where,
+    ).toEqual(["done"]);
     core.playerId = playerId;
     process.stdout.write(
-      `one seat of a district: ${where}, ${first.title} ${first.district}, ${race.length} seats; passed over ${passedOver.join("; ") || "none"}\n`,
+      `one seat of a district: ${where}, ${first.title} ${first.district}, ${race.length} seats, the clerk: ${why!.text}; passed over ${passedOver.join("; ") || "none"}\n`,
     );
     return;
   }

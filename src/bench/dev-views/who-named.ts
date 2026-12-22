@@ -18,13 +18,14 @@ import { whyNamed } from "../../director/who-they-are";
 /**
  * The day a scene is said: the day its stop opened it (`stop`, written when the clock stops for
  * it); a scene still waiting to open, today, since it is composed when it opens; a scene to play
- * now with no stop, the morning after it was staged, as the ledger opens one with no clock
+ * now with no stop, the day itself when the game opens on it, else the morning after it was staged, as the ledger opens one with no clock
  * frontier (ledger.ts, `openedAt`); else the day it was staged (a journal line).
  */
 function sceneDay(entry: ScheduleEntry, today: string): string {
   if (entry.stop) return entry.stop.at.date;
   if (entry.closed) return entry.date;
   if (entry.outcome === "scene-waiting") return today;
+  if (entry.opensTheGame) return entry.date;
   if (entry.outcome === "scene-now") return addDays(makeIsoDate(entry.date), 1);
   return entry.date;
 }

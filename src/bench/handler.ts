@@ -40,7 +40,7 @@ import {
 } from "./world";
 import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
-import { openingArrivalMinute, openingFrames } from "./opening";
+import { openingFrames } from "./opening";
 import { loadingStory } from "./loading";
 import { faceOf, scenePlace } from "./scene";
 import { TITLE_ROTATE_SECONDS, titleRotation } from "./title";
@@ -214,27 +214,6 @@ const ROUTES: readonly Route[] = [
         await breathe();
         drawAheadNow();
         state.buildProgress = { stage: "done", done: 0, total: 0 };
-        // A scene the director already staged for today (the address the
-        // household watches that evening) plays first.
-        const staged = world.director.ledger.people
-          .get(entrant.personId)
-          ?.schedule.find(
-            (row) =>
-              row.date === world.core.date &&
-              row.outcome.startsWith("scene") &&
-              row.bindings.length > 0,
-          );
-        // Shown now, it is opened: the director's waiting list does not stop
-        // the clock for it again tomorrow.
-        if (staged?.outcome === "scene-waiting")
-          world.director.openWaiting(
-            entrant.personId as PersonId,
-            staged.momentId,
-            {
-              date: makeIsoDate(world.core.date),
-              minuteOfDay: openingArrivalMinute(world.core, entrant.personId),
-            },
-          );
         send(200, {
           personId: entrant.personId,
           placeName: world.place.displayName,
@@ -243,7 +222,10 @@ const ROUTES: readonly Route[] = [
           date: state.core.date,
           packet: state.player.packet,
           names: {},
-          ...(staged ? { sceneMomentId: staged.momentId } : {}),
+          // The game opens on the President's address, before the player does anything.
+          sceneMomentId: world.director.openingScene(
+            entrant.personId as PersonId,
+          ).momentId,
         });
       } finally {
         state.building = false;

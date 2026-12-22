@@ -1423,6 +1423,11 @@ export function playerFilingBar(
    * seats not yet closed.
    */
   announcing = false,
+  /**
+   * Whether what the player has already filed for counts. The clerk's counter
+   * leaves it out: she offers the race and says why she can't take it.
+   */
+  ownFilings = true,
 ): PlayerFilingBar | null {
   const contest = table(api, "contests").get(contestId) as unknown as
     ContestRow | undefined;
@@ -1445,7 +1450,7 @@ export function playerFilingBar(
   // One seat of a body at a time, at every level: a state house district's
   // two seats and a town council's alike.
   const playerId = (api.state as CoreState).playerId;
-  if (playerId && filedForAnotherSeat(api, contest, playerId))
+  if (ownFilings && playerId && filedForAnotherSeat(api, contest, playerId))
     return "filed-elsewhere";
   if (!office || !LOCAL_LEVELS.has(office.level ?? "")) return null;
   // The body's other races on the same day: its seats up together.
@@ -1665,8 +1670,8 @@ function seatsUpTogether(api: CoreAPI, contest: ContestRow): ContestRow[] {
 /**
  * Whether a person already stands for another of the body's seats up that day.
  * One person seeks one seat on a body, whoever they are and at every level:
- * the second race is not offered (`playerFilingBar`, `racesOpenTo`), and
- * nobody's papers for it are taken (`checkEligibility`).
+ * the player is told why not (`playerFilingBar`), and nobody's papers for a
+ * second race are taken (`checkEligibility`).
  */
 export function filedForAnotherSeat(
   api: CoreAPI,
@@ -1683,14 +1688,15 @@ export function filedForAnotherSeat(
 
 /**
  * The races a person may file for today, the filing counter's choices: the
- * contests open for filing that the player-offices rule offers (`playerContests`),
+ * contests open for filing that the player-offices rule offers (`playerFilingBar`),
  * less any race the person already stands in (a filing petitioning or on the
  * ballot, so a race filed in is never offered again). With `filedWith`, only
  * the races whose filings that office takes. A sitting member is not offered
- * another seat of their own body (`holdsAnotherSeatOnBody`), nor a candidate
- * a second of a body's seats up that day (`filedForAnotherSeat`). The other
- * eligibility checks are not made here; `checkEligibility` answers them for
- * each race.
+ * another seat of their own body (`holdsAnotherSeatOnBody`). A race barred
+ * only by another the player has filed for stays on the list: hidden, it would
+ * look as if there were no such race, and the clerk has words for why not. Only
+ * the counter reads this. `checkEligibility` answers for each race, and nobody
+ * files past it.
  */
 export function racesOpenTo(
   api: CoreAPI,
@@ -1702,13 +1708,12 @@ export function racesOpenTo(
       .filter(standing)
       .map((row) => row.contestId),
   );
-  return playerContests(api).filter(
+  const localKinds = townLocalKinds(api);
+  return openContests(api).filter(
     (row) =>
+      playerFilingBar(api, row.id, localKinds, false, false) === null &&
       !standingIn.has(row.id) &&
       !holdsAnotherSeatOnBody(api, row, personId) &&
-      !filedForAnotherSeat(api, row, personId) &&
-      // Where the place's law bars standing for two offices, the second is not offered.
-      !otherRaceOnBallot(api, personId, row) &&
       (filedWith === undefined ||
         filingOfficeFor(api, row.id).filedWith === filedWith),
   );
