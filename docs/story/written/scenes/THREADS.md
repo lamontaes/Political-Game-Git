@@ -202,4 +202,4 @@ He stood there with a mop when you turned the party down, and he put up your sig
 | 2     | I've got a dentist now (`thread-luis-the-counter`)     | Luis Ortega offered to put up signs for you            | Closing sale           |
 | 3     | Are you using the stakes? (`thread-luis-sixty-stakes`) | You told Luis Ortega you wouldn't do anything about it | I've got a dentist now |
 
-Records written by all scenes: 637. Records a later scene uses: 93.
+Records written by all scenes: 654. Records a later scene uses: 93.

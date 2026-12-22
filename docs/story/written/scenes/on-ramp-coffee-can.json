@@ -1,0 +1,299 @@
+{
+  "id": "on-ramp-coffee-can",
+  "title": "I got robbed by a dryer",
+  "stage": "on-ramp",
+  "tone": "light",
+  "pattern": "A09 Somebody signs you up",
+  "place": "The laundromat",
+  "people": [
+    {
+      "id": "inez",
+      "role": "your neighbor from down the hall, who has a sister living",
+      "example": "Inez Robles",
+      "age": 68,
+      "knows_you": "Same floor for six years, and the same laundry night",
+      "wants": "Somebody to sit next to her at the county meeting",
+      "knows": "What the board's paper says, page and line",
+      "has_wrong": "Thinks you talk to people for a living",
+      "label": "Inez"
+    },
+    {
+      "id": "sister",
+      "offstage": true,
+      "role": "Inez's sister",
+      "example": "Lupe Robles",
+      "age": 74,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're not in office",
+    "The county's spending is on the board's next calendar, and it cuts what goes to buses",
+    "You know somebody in your building"
+  ],
+  "fills": [
+    "Which spending gets cut comes from the bill on the calendar; in the lines it's the bus"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC016 and SBC026. Shape taken: a favor that starts as a trade, and people at a public meeting who've brought the one page that's about them."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "Your dryer has stopped, and it's got your last four quarters. Inez, from down the hall, has the one next to it. She keeps a coffee can of quarters on top.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "inez",
+      "text": "Did you hit it? You've got to hit it low. No, not there. By the hinge.",
+      "replies": [
+        {
+          "text": "(Hit it by the hinge.)",
+          "next": "a3"
+        },
+        {
+          "text": "Could I buy some quarters from you?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "narrator",
+      "text": "It turns over twice and quits again. A sock goes by the window and lies down.",
+      "next": "a5"
+    },
+    {
+      "id": "a4",
+      "who": "inez",
+      "text": "I don't sell them. My sister saves them up for me. She'd ask me what I got for them.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "inez",
+      "text": "What are you doing Thursday?",
+      "replies": [
+        {
+          "text": "Working, and then nothing. Why?",
+          "next": "b1"
+        },
+        {
+          "text": "That depends on what you're going to say next.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "inez",
+      "text": "Good. Don't make any nothing.",
+      "next": "b3"
+    },
+    {
+      "id": "b2",
+      "who": "inez",
+      "text": "See, that. You're quick. That's why I'm asking you and not my nephew.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "inez",
+      "text": "The county's got a meeting. They want to stop the Number 4. I heard it from the driver, and I didn't believe him, so I went down there and got the paper. It's page thirty. It just says \"Route 4, eliminate.\"",
+      "replies": [
+        {
+          "text": "I didn't know they were doing that.",
+          "next": "c1"
+        },
+        {
+          "text": "Who even rides the 4?",
+          "next": "c2"
+        },
+        {
+          "text": "What do you want me to do about it?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "inez",
+      "text": "Nobody knows! I told the girl at the pharmacy, and she takes it to work.",
+      "next": "d1"
+    },
+    {
+      "id": "c2",
+      "who": "inez",
+      "text": "I do. Every day. Lupe can't do her own hair anymore, since the stroke, so I go over there and I do it. She likes it up.",
+      "next": "d1"
+    },
+    {
+      "id": "c3",
+      "who": "inez",
+      "text": "I'm getting to it. Hand me that sheet. No, the other end. Walk toward me.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "narrator",
+      "text": "You've each got two corners of a sheet. She folds the way they do it in a hotel, and you're a step behind.",
+      "replies": [
+        {
+          "text": "Did you say anything to them? To the county?",
+          "next": "d2"
+        },
+        {
+          "text": "Couldn't somebody drive you?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "inez",
+      "text": "I went last month. I wrote it all out. I got up there, and I looked at them, and I said, \"Thank you for your time,\" and I sat down. That was the whole thing. I had two pages.",
+      "replies": [
+        {
+          "text": "What was on the two pages?",
+          "next": "d4"
+        },
+        {
+          "text": "That happens to people.",
+          "next": "d5"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "inez",
+      "text": "Every day? You're a nice person, and I wouldn't ask you that. Who would I ask?",
+      "replies": [
+        {
+          "text": "Did you tell the county that?",
+          "next": "d2"
+        },
+        {
+          "text": "I could do Sundays.",
+          "next": "d6"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "who": "inez",
+      "text": "Could you? I'm going to hold you to that. But it's got seven days in it.",
+      "next": "f1"
+    },
+    {
+      "id": "d4",
+      "who": "inez",
+      "text": "Her hair, mostly. I didn't want to say about her hair to seven men with water bottles.",
+      "next": "f1"
+    },
+    {
+      "id": "d5",
+      "who": "inez",
+      "text": "Well, it never happened to me. I raised three boys. I can yell across a parking lot.",
+      "next": "f1"
+    },
+    {
+      "id": "f1",
+      "who": "inez",
+      "text": "So I want you to sit next to me. And if I do it again, if I say thank you for your time, you poke me.",
+      "replies": [
+        {
+          "text": "I'll poke you.",
+          "next": "e1"
+        },
+        {
+          "text": "Give me the two pages. If you can't, I'll read them.",
+          "next": "e2"
+        },
+        {
+          "text": "I'll go up there and say something myself. I ride it, too.",
+          "next": "e3"
+        },
+        {
+          "text": "I can't, Inez. Not Thursday.",
+          "next": "g1"
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "who": "inez",
+      "text": "So what is it, on Thursday?",
+      "swaps": [
+        {
+          "when": "chose:b1",
+          "text": "You said nothing. You said, \"Working, and then nothing.\""
+        }
+      ],
+      "replies": [
+        {
+          "text": "I don't like those things. I wouldn't be any use to you.",
+          "next": "e4"
+        },
+        {
+          "text": "It isn't anything. All right. I'll come.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "inez",
+      "text": "Hard. I've got a coat.",
+      "end": "She gives you six quarters out of the can, and she watches you hit it by the hinge until you get it right.",
+      "records": [
+        "You told Inez Robles you'd sit with her at the county meeting"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "inez",
+      "text": "Out loud? The hair and everything?",
+      "end": "She gets them out of her purse right there. They've been folded so many times that they're soft. Your clothes are dry before you've gotten to the end.",
+      "records": [
+        "You told Inez Robles you'd read her two pages to the county if she couldn't"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "inez",
+      "text": "You do not. I've never seen you on it.",
+      "replies": [
+        {
+          "text": "I'm on the early one.",
+          "next": "e5"
+        },
+        {
+          "text": "No. But I'd say it for you.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "inez",
+      "text": "Then I'll put us down together. They've got a sheet. You sign it, and they've got to call you.",
+      "end": "She counts out six quarters. On Friday there's a note under your door with a time on it, and it says, \"Eat first.\"",
+      "records": ["You told Inez Robles you'd speak at the county meeting"]
+    },
+    {
+      "id": "e4",
+      "who": "inez",
+      "text": "Okay. No, that's okay. Some people don't.",
+      "end": "She leaves you four quarters on the lid of the machine. You hear her down at the other end, asking the man with the baby what he's doing Thursday.",
+      "records": [
+        "You told Inez Robles you wouldn't come to the county meeting"
+      ]
+    }
+  ]
+}

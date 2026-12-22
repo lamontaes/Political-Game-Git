@@ -1,0 +1,312 @@
+{
+  "id": "the-work-line-two-twelve",
+  "title": "Don't go around that corner",
+  "stage": "the-work",
+  "tone": "serious",
+  "pattern": "B21 One vote, two promises",
+  "place": "A hallway in the Capitol, a few minutes before a vote",
+  "people": [
+    {
+      "id": "denise",
+      "role": "runs your office",
+      "example": "Denise Aubrey",
+      "age": 39,
+      "knows_you": "Since your first campaign",
+      "wants": "You to hear it from her",
+      "knows": "What's on line 212",
+      "has_wrong": "Thinks you've got time",
+      "label": "Denise"
+    },
+    {
+      "id": "will",
+      "role": "a reporter from home",
+      "example": "Will Tran",
+      "age": 33,
+      "knows_you": "Covers you, and grew up a mile from the base",
+      "wants": "One answer he can print",
+      "knows": "His mother works in the base laundry",
+      "has_wrong": "",
+      "label": "Will"
+    },
+    {
+      "id": "marian",
+      "role": "the head of the committee that wrote the bill",
+      "example": "Rep. Marian Shaw",
+      "age": 67,
+      "knows_you": "Two elevators and a funeral",
+      "wants": "Your yes",
+      "knows": "She's short of votes",
+      "has_wrong": "",
+      "label": "Marian Shaw"
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "A defense bill is on the floor, it's short of votes, and it cuts the base near your home",
+    "You've said you'd vote against it"
+  ],
+  "fills": [
+    "The base, how many work there and what the bill does to it come from the bill and the county's jobs",
+    "How a change gets into a bill this late follows the House's rules",
+    "Why you said you'd vote no comes from your record; in the lines it's what it takes from school lunches"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC008 and SBC014. Shape taken: people who work with papers all day telling somebody a number, and the somebody asking about a person."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "You're on your way to vote. Denise, who runs your office, comes around the corner the other way, walking fast in her socks. She's got her shoes in her hand.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "denise",
+      "text": "Stop. Don't go around there yet. Will Tran's by the elevator, and he's got it already, and I wanted you to have it from me.",
+      "replies": [
+        {
+          "text": "Have what?",
+          "next": "a3"
+        },
+        {
+          "text": "Where are your shoes?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "denise",
+      "text": "Page two hundred. There's a line. I read it three times, I thought I had the wrong bill.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "denise",
+      "text": "They're loud. I ran. There's a line in the bill, on page two hundred. I read it three times.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "denise",
+      "text": "It takes the money out of Fort Laird. It doesn't say \"close.\" It says \"reduce to caretaker status.\" I called somebody. That's one man with a flashlight.",
+      "replies": [
+        {
+          "text": "How many people is that?",
+          "next": "b2"
+        },
+        {
+          "text": "Who put it in there?",
+          "next": "b3"
+        },
+        {
+          "text": "I'm voting against this bill anyhow.",
+          "next": "b4"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "denise",
+      "text": "Nineteen hundred. My cousin's husband. The whole softball team. The lady who does your hair, her husband.",
+      "next": "c1"
+    },
+    {
+      "id": "b3",
+      "who": "denise",
+      "text": "Nobody'll say. It wasn't there on Monday. I'd have seen it on Monday.",
+      "next": "c1"
+    },
+    {
+      "id": "b4",
+      "who": "denise",
+      "text": "I know. That's good. But it might pass without you, and then you voted no and it's gone anyhow.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Will Tran, from the paper back home, has gotten tired of the elevator. He's standing at the corner with his notebook against his chest. He isn't writing in it.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "will",
+      "text": "I'm not going to jump out at you. My mom's in the laundry down there. She's been in the laundry for twenty-two years. I'm just going to ask it, and then I've got to print it. Did you know?",
+      "replies": [
+        {
+          "text": "No. I found out about a minute ago.",
+          "next": "c3"
+        },
+        {
+          "text": "I'm not ready to talk about it, Will.",
+          "next": "c4"
+        },
+        {
+          "text": "Does your mother know?",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "will",
+      "text": "From Denise? In the hall? Okay. I believe you. I don't know if that's better.",
+      "next": "d1"
+    },
+    {
+      "id": "c4",
+      "who": "will",
+      "text": "Okay. I'll put that you weren't ready.",
+      "next": "d1"
+    },
+    {
+      "id": "c5",
+      "who": "will",
+      "text": "I haven't called her. I'm supposed to call you first. That's how it goes. I don't like it much today.",
+      "next": "d1"
+    },
+    {
+      "id": "d1",
+      "who": "marian",
+      "text": "There you are. I've been up and down two sets of stairs.",
+      "next": "d2"
+    },
+    {
+      "id": "d2",
+      "who": "narrator",
+      "text": "It's Marian Shaw. It's her committee, and it's her bill. She looks at Will until he goes and gets a drink of water.",
+      "next": "d3"
+    },
+    {
+      "id": "d3",
+      "who": "marian",
+      "text": "I need two votes. I can take line two-twelve out. There's a last change going to the desk before they vote on the whole thing, and I've got the pen. But I'd have to know that you're with me on the rest of it.",
+      "replies": [
+        {
+          "text": "You put it in there so you could take it out.",
+          "next": "d4"
+        },
+        {
+          "text": "I told people I'd vote no. It takes the lunches.",
+          "next": "d5"
+        },
+        {
+          "text": "Take the lunches out, too.",
+          "next": "d6"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "who": "marian",
+      "text": "I didn't. I'd tell you if I did, I've done it before. Some fellow in an office did it with a ruler.",
+      "next": "d7"
+    },
+    {
+      "id": "d5",
+      "who": "marian",
+      "text": "I know what you told them. I read your letter. I thought it was a good letter.",
+      "next": "d7"
+    },
+    {
+      "id": "d6",
+      "who": "marian",
+      "text": "I can't. That's the other two votes.",
+      "next": "d7"
+    },
+    {
+      "id": "d7",
+      "who": "marian",
+      "text": "You've got till I get to that door. I don't walk very fast.",
+      "replies": [
+        {
+          "text": "All right. Take it out, and I'm a yes.",
+          "next": "e1"
+        },
+        {
+          "text": "No. I said what I said.",
+          "next": "e2"
+        },
+        {
+          "text": "Show me the change first. On paper.",
+          "next": "f1"
+        },
+        {
+          "text": "Will. Come here a second. I want you to hear this.",
+          "next": "f2"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "marian",
+      "text": "It's in my shoe. I'm not joking. I've got no pockets in this thing.",
+      "replies": [
+        {
+          "text": "(Read it.)",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "It's one sentence, in pencil. It says, \"Strike line 212.\" It doesn't say anything else, and it's a little damp.",
+      "replies": [
+        {
+          "text": "I'm a yes.",
+          "next": "e1"
+        },
+        {
+          "text": "I can't do it, Marian.",
+          "next": "e2"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "marian",
+      "text": "Now, why would you do that?",
+      "replies": [
+        {
+          "text": "Because his mother works there. Tell him what you told me.",
+          "next": "e3"
+        },
+        {
+          "text": "Never mind. I'm a yes.",
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "marian",
+      "text": "Good. Now go vote before you think about it.",
+      "end": "Will has come back with his water. \"So you're a yes,\" he says. He writes it down, and the word \"lunches,\" and puts a line between them.",
+      "records": [
+        "You told Marian Shaw you'd vote for the defense bill if she took out the cut to the base at home"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "marian",
+      "text": "Well. I had to ask.",
+      "end": "She goes on down the hall. Denise sits on the floor and puts her shoes back on. \"I'll call my cousin,\" she says.",
+      "records": [
+        "You turned down Marian Shaw's offer to save the base at home"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "marian",
+      "text": "I said I'd take out the line. And I said what I'd want for it. You can print that, young man, I'm sixty-seven years old.",
+      "end": "He does print it. He asks her how to spell \"caretaker.\" Then he goes and stands by the window, and you hear him say, \"Mom? Are you sitting down?\"",
+      "records": [
+        "You had Marian Shaw say her offer about the base in front of Will Tran"
+      ]
+    }
+  ]
+}

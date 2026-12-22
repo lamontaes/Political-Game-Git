@@ -1,0 +1,331 @@
+{
+  "id": "campaign-do-you-know-him",
+  "title": "Do you know him?",
+  "stage": "campaign",
+  "tone": "serious",
+  "pattern": "B14 A lie in front of the person it's about",
+  "place": "A question night at the grange hall, with folding chairs",
+  "people": [
+    {
+      "id": "priya",
+      "role": "the one you beat for council",
+      "example": "Priya Raman",
+      "age": 45,
+      "knows_you": "Ran against you, and lost",
+      "wants": "A yes or a no",
+      "knows": "Who signed the contract, and that somebody said he's family",
+      "has_wrong": "Thinks you'll admit it",
+      "label": "A woman at the microphone"
+    },
+    {
+      "id": "tom",
+      "role": "your sister's husband, who owns a pipe company",
+      "example": "Tom Vance",
+      "age": 47,
+      "knows_you": "Christmas, and one time in your attic",
+      "wants": "For somebody to say he does good work",
+      "knows": "He bid it low, and he's losing money on it",
+      "has_wrong": "Thought you'd told everybody",
+      "label": "The man in the last row"
+    },
+    {
+      "id": "ed",
+      "role": "the man running the night",
+      "example": "Ed Colburn",
+      "age": 70,
+      "knows_you": "Set out your water",
+      "wants": "To be out by nine",
+      "knows": "",
+      "has_wrong": "",
+      "label": "The man with the cards"
+    }
+  ],
+  "needs": [
+    "You're on the council, and you're running again",
+    "The town hired your sister's husband's company, and you voted for it",
+    "You never told the council he's family"
+  ],
+  "fills": [
+    "The job and what it paid come from the town's books; the water pipe is an example",
+    "What a council member has to tell before a vote like that follows the law where you live",
+    "The one asking is whoever you beat, or anybody who came"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC026 and SBC008. Shape taken: a question asked twice in the same words, because it wasn't answered."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "It's question night. You're on a stool, with a glass of water. The woman at the microphone is Priya Raman, and she ran against you the last time. She's got a sheet of paper, and she's put on her glasses to read it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "priya",
+      "text": "Hi. Hello. I'm not going to talk about the election. I lost, I've been over it with my husband, we're all done. I want to ask about the pipe.",
+      "replies": [
+        {
+          "text": "Go ahead.",
+          "next": "a3"
+        },
+        {
+          "text": "It's good to see you, Priya.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "priya",
+      "text": "It says here the town paid Vance and Sons to put in the water pipe on Mill Street, and that you voted for it. My street's still got a plate on it. My car goes \"bang\" every morning. So I looked up who they are. Do you know him? Tom Vance?",
+      "replies": [
+        {
+          "text": "He's my sister's husband.",
+          "next": "t1"
+        },
+        {
+          "text": "He had the lowest price.",
+          "next": "b1"
+        },
+        {
+          "text": "I know the company. I don't know him.",
+          "next": "q1",
+          "lie": "He's married to your sister.",
+          "records": [
+            "You told a room full of people that you didn't know Tom Vance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "priya",
+      "text": "Okay. That's not what I asked you, though. Do you know him?",
+      "replies": [
+        {
+          "text": "Yes. He's married to my sister. He's here.",
+          "next": "t1"
+        },
+        {
+          "text": "No.",
+          "next": "q1",
+          "lie": "He's married to your sister.",
+          "records": [
+            "You told a room full of people that you didn't know Tom Vance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "who": "narrator",
+      "text": "A man in the last row starts to put his hand up, like he's been called on. It's Tom. He came straight from work. He gets it about as high as his ear.",
+      "next": "t2"
+    },
+    {
+      "id": "t2",
+      "who": "priya",
+      "text": "Did you tell them that? The council, before you voted?",
+      "replies": [
+        {
+          "text": "No. I should have, and I didn't.",
+          "next": "t3"
+        },
+        {
+          "text": "Nobody asked me.",
+          "next": "t4"
+        },
+        {
+          "text": "I thought everybody knew.",
+          "next": "t5"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "who": "priya",
+      "text": "Well. Okay. I had a whole second page for if you said something else.",
+      "next": "t6"
+    },
+    {
+      "id": "t4",
+      "who": "priya",
+      "text": "I'm asking you. That's what this is. It's Tuesday, and I drove over here with a plate banging, and I'm asking.",
+      "next": "t6"
+    },
+    {
+      "id": "t5",
+      "who": "priya",
+      "text": "I didn't. I ran against you, and I didn't know it. I think I'd have brought it up!",
+      "next": "t6"
+    },
+    {
+      "id": "t6",
+      "who": "tom",
+      "text": "Can I say something? I'm losing money on that job. We hit rock. I just want people to know that. I'd have been better off if they'd given it to the other guy.",
+      "replies": [
+        {
+          "text": "Sit down, Tom.",
+          "next": "e2"
+        },
+        {
+          "text": "Let him talk. He can tell you when the plate's coming off.",
+          "next": "e1"
+        },
+        {
+          "text": "They ought to vote on it again, and I'll leave the room.",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "who": "narrator",
+      "text": "In the last row there's a man with mud on his boots, eating a cookie off a napkin. It's Tom. He stops chewing.",
+      "next": "q2"
+    },
+    {
+      "id": "q2",
+      "who": "priya",
+      "text": "You're sure? Because a lady at the bank told me you were related.",
+      "replies": [
+        {
+          "text": "People say all kinds of things.",
+          "next": "q3"
+        },
+        {
+          "text": "Wait. No. I do know him.",
+          "next": "q4"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "who": "narrator",
+      "text": "Tom gets up. He's in the middle of the row, and he's a big man, and everybody has to turn their knees to let him by. \"Sorry,\" he says. \"Sorry. Excuse me.\" He doesn't go to the door. He gets in line behind Priya.",
+      "next": "q5"
+    },
+    {
+      "id": "q4",
+      "who": "priya",
+      "text": "You do know him, or you don't? I'm writing it down.",
+      "replies": [
+        {
+          "text": "He's my sister's husband. I got scared, and I said no.",
+          "next": "q6"
+        },
+        {
+          "text": "I've met him.",
+          "next": "q3"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "who": "narrator",
+      "text": "You can see Tom from up there. He's folding the napkin around the rest of his cookie.",
+      "next": "e4"
+    },
+    {
+      "id": "q5",
+      "who": "ed",
+      "text": "Sir, if you could just give us your name.",
+      "next": "q7"
+    },
+    {
+      "id": "q7",
+      "who": "tom",
+      "text": "Tom Vance. I'm nobody. I just wanted to ask how my wife's birthday was. You were there. You did the candles.",
+      "replies": [
+        {
+          "text": "It was nice, Tom.",
+          "next": "q8"
+        },
+        {
+          "text": "Tom. I'm sorry.",
+          "next": "q9"
+        },
+        {
+          "text": "Can we do this outside?",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "who": "tom",
+      "text": "It was nice! I thought so. You had two pieces.",
+      "replies": [
+        {
+          "text": "He's my brother-in-law. I shouldn't have said I didn't know him.",
+          "next": "e4"
+        },
+        {
+          "text": "Can we do this outside?",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "who": "tom",
+      "text": "I'd have been fine with it. You could've said, \"He's my brother-in-law, and he talks too much.\" I say that about you.",
+      "replies": [
+        {
+          "text": "He's my brother-in-law. I shouldn't have said I didn't know him.",
+          "next": "e4"
+        },
+        {
+          "text": "I was trying to keep you out of it.",
+          "next": "e4"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "tom",
+      "text": "Thursday. If it doesn't rain. Which street are you, the green house? I'll get you a rubber thing to go under it.",
+      "end": "They end up over by the coffee, with her drawing it for him on the back of page two.",
+      "records": [
+        "You said in public that Tom Vance is family, and that you hadn't told the council"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "priya",
+      "text": "No, I'd like to hear about the rock.",
+      "end": "He tells it. It takes a while. Ed has put his cards back in his pocket.",
+      "records": [
+        "You said in public that Tom Vance is family, and that you hadn't told the council"
+      ]
+    },
+    {
+      "id": "e3",
+      "who": "priya",
+      "text": "You'd do that? Out loud, at a meeting?",
+      "end": "She writes it on her sheet, with the date, and holds it up so you can see that she did.",
+      "records": [
+        "You said in public that Tom Vance is family, and that you hadn't told the council",
+        "You said you'd ask the council to vote on the pipe job again and stay out of it"
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "tom",
+      "text": "Well, there. Is there any more of those cookies?",
+      "end": "Nobody laughs. He takes one for the road. Your sister calls before you've got your coat on.",
+      "records": [
+        "You said in front of everybody that Tom Vance is family, after you'd said he wasn't"
+      ]
+    },
+    {
+      "id": "e5",
+      "who": "tom",
+      "text": "I'm parked outside. I'll be there.",
+      "end": "He isn't. When you come out there's a dry place where the truck was. Your sister doesn't pick up.",
+      "records": ["Tom Vance heard you say you didn't know him"]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "id": "in-office-pot-roast",
+  "title": "It's your plane",
+  "stage": "in-office",
+  "tone": "warm",
+  "pattern": "B37 Home, with the job on you",
+  "place": "Behind the curtain at the high school you went to, on graduation day",
+  "people": [
+    {
+      "id": "luke",
+      "role": "your brother, married",
+      "example": "Luke Marsh",
+      "age": 41,
+      "knows_you": "All your life",
+      "wants": "You at his table for one meal",
+      "knows": "How long it's been. His wife counted.",
+      "has_wrong": "Thinks you can tell a plane what to do",
+      "label": "Your brother Luke"
+    },
+    {
+      "id": "kid",
+      "role": "a graduate who's supposed to introduce you",
+      "example": "Tessa Boyle",
+      "age": 18,
+      "knows_you": "Read about you off a card",
+      "wants": "To get through the card",
+      "knows": "Two of the things on it are wrong",
+      "has_wrong": "",
+      "label": "A girl in a cap"
+    }
+  ],
+  "needs": [
+    "You're in Congress, or you're the governor",
+    "You have a brother who lives where you grew up",
+    "You haven't been to his house in two years"
+  ],
+  "fills": [
+    "A sister says it the same way",
+    "What's wrong on the card comes from your record"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC002 and SBC035. Shape taken: family who fix your clothes while they're telling you something."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There are four hundred folding chairs on the other side of the curtain, and a band. Your brother Luke has come back here to find you. He licks his thumb and goes after a spot on your collar.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "luke",
+      "text": "Hold still. What is that, egg? You've got egg on you. Come to supper tonight.",
+      "replies": [
+        {
+          "text": "I can't. The plane's at six.",
+          "next": "a3"
+        },
+        {
+          "text": "It's mustard. What are you having?",
+          "next": "a4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "luke",
+      "text": "So tell them seven.",
+      "next": "b1"
+    },
+    {
+      "id": "a4",
+      "who": "luke",
+      "text": "Pot roast. She's had it on since this morning. I told her not to, I said you'd say no, and she put in extra carrots.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "kid",
+      "text": "Excuse me. I'm Tessa. I'm supposed to do you. I mean, introduce you. Is it true that you played the tuba?",
+      "replies": [
+        {
+          "text": "No. Who said that?",
+          "next": "b2"
+        },
+        {
+          "text": "For about a week.",
+          "next": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "luke",
+      "text": "That was me! That was me, I played the tuba. Put me in there.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "kid",
+      "text": "And it says you come home every chance you get.",
+      "replies": [
+        {
+          "text": "(Look at Luke.)",
+          "next": "b4"
+        },
+        {
+          "text": "Leave that one out.",
+          "next": "b5"
+        },
+        {
+          "text": "That's right.",
+          "next": "b6",
+          "lie": "You haven't been home in two years.",
+          "records": ["You let them say you come home every chance you get"]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "who": "narrator",
+      "text": "He's found something else on your collar to look at.",
+      "next": "b7"
+    },
+    {
+      "id": "b5",
+      "who": "kid",
+      "text": "Okay. That's good, it was hard to say. \"Every chance.\" I kept saying \"chants.\"",
+      "next": "b7"
+    },
+    {
+      "id": "b6",
+      "who": "luke",
+      "text": "Sure. That's how come the dog bit you.",
+      "next": "b7"
+    },
+    {
+      "id": "b7",
+      "who": "luke",
+      "text": "Two years in August. I'm not mad about it. I just know it because she put it on the calendar. She put, \"Two years.\"",
+      "replies": [
+        {
+          "text": "You could've called me.",
+          "next": "c1"
+        },
+        {
+          "text": "What did I miss?",
+          "next": "c2"
+        },
+        {
+          "text": "I'm sorry, Luke.",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "luke",
+      "text": "I do call you. I get a fellow named Brent. He's very nice. He knows all about my knee.",
+      "next": "c4"
+    },
+    {
+      "id": "c2",
+      "who": "luke",
+      "text": "The porch. I built a porch. I had the knee done. We got a dog, and he went blind, and we got another dog to show him around.",
+      "next": "c4"
+    },
+    {
+      "id": "c3",
+      "who": "luke",
+      "text": "Don't be sorry, be hungry.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "The band stops in the middle of something. Tessa puts her eye to the gap in the curtain, and says a word that isn't on the card.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "luke",
+      "text": "So is it yes or no? I've got to call her. She's standing there with the plates.",
+      "replies": [
+        {
+          "text": "Yes. I'll tell them to go without me.",
+          "next": "e1"
+        },
+        {
+          "text": "I can come for an hour. Can we eat at four?",
+          "next": "e2"
+        },
+        {
+          "text": "I can't, Luke. There's a vote in the morning.",
+          "next": "d1"
+        },
+        {
+          "text": "Could she put some in a dish for me?",
+          "next": "e3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "luke",
+      "text": "Is it a big one?",
+      "replies": [
+        {
+          "text": "No.",
+          "next": "d2"
+        },
+        {
+          "text": "Yes. It's close, and they need me there.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "luke",
+      "text": "Well, then.",
+      "replies": [
+        {
+          "text": "All right. Call her. I'll stay.",
+          "next": "e1"
+        },
+        {
+          "text": "They still count who's there.",
+          "next": "d4"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "who": "luke",
+      "text": "Okay. Then you've got to go. I'd be mad if you didn't. I'd be mad either way, that's what's so good about it.",
+      "next": "e4"
+    },
+    {
+      "id": "d4",
+      "who": "luke",
+      "text": "Yeah. So does she.",
+      "next": "e4"
+    },
+    {
+      "id": "e1",
+      "who": "luke",
+      "text": "Really? No, really? Don't tell me yes if it's Brent that's going to call.",
+      "end": "There's a plate at the end with no chair, because she hadn't believed it either. You sit on the piano bench. The blind dog puts his whole head in your lap.",
+      "records": [
+        "You stayed for supper at Luke Marsh's house, and missed your plane"
+      ]
+    },
+    {
+      "id": "e2",
+      "who": "luke",
+      "text": "Four? Who eats at four?",
+      "end": "You all do. The carrots aren't done. Luke drives you to the plane with a foil package on the dashboard, and he doesn't slow down for anything.",
+      "records": ["You had an hour at Luke Marsh's house before your plane"]
+    },
+    {
+      "id": "e3",
+      "who": "luke",
+      "text": "In a dish.",
+      "end": "It's on your seat when you get on the plane. It's her good dish, with her name on tape on the bottom, so you'll have to bring it back.",
+      "records": ["You've got Luke Marsh's wife's good dish"]
+    },
+    {
+      "id": "e4",
+      "who": "kid",
+      "text": "They're waving at me. Is it \"the Honorable\"? Do I say that, or is that only for judges?",
+      "end": "She leaves out the part about coming home. From where you're standing you can see Luke in the back, by the doors, on his phone, shaking his head no.",
+      "records": ["You told Luke Marsh you couldn't come to supper"]
+    }
+  ]
+}
