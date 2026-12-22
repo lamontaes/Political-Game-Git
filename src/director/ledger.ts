@@ -1574,10 +1574,10 @@ export function createDirector(
       interruptImpact: param("directorInterruptImpact"),
       ...(filter ? { allowedKinds: new Set(filter.allowedKinds) } : {}),
       ...(preferredSettings.size ? { preferredSettings } : {}),
-      // The opening's own record, met by the player it was made for.
+      // The opening's own record, met by the person the game opens on.
       opensTheGame:
         moment.causeId === ledger.opening?.id &&
-        moment.personId === core.playerId,
+        moment.personId === ledger.opening?.home.personId,
     });
     book.schedule.push(entry);
     if (entry.interrupt) interrupts.push({ moment, entry });

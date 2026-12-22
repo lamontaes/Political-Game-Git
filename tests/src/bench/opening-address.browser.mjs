@@ -2,10 +2,11 @@
 // The opening (wire-opening-and-home, engine map line 1): a new life opens on
 // the President's address in the talk box, staged by the director as the
 // `address` scene at home, in the President's own recorded words, before the
-// player does anything. Every box of it, at two sizes, shows the President once:
+// player does anything. Both ways in are played: New game, and Play as the town's
+// mayor (the CTO, Dec 22). Every box of it, at two sizes, shows the President once:
 // on the talk box, never in the corner as well (owner, Nov 23). A television a
 // room paints is part of the picture and is not counted. Then Skip scene ends it.
-// Run against a fresh bench; the page draws the place (GOLDEN_PATH_SEED pins one):
+// Run against a fresh bench; the page draws the places (GOLDEN_PATH_SEED pins one):
 // node --import tsx tests/src/bench/opening-address.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -16,6 +17,8 @@ const SIZES = [
   [1440, 900],
   [960, 640],
 ];
+/** Most towns with a government have a mayor; a run this long without one is a fault. Engineering value. */
+const DRAWS = 12;
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? undefined,
 });
@@ -59,130 +62,175 @@ try {
       });
     });
   });
-  const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
-  await page.goto(`${base}/play`);
-  await ready;
-  const made = page.waitForResponse(
-    (r) => new URL(r.url()).pathname === "/api/newlife",
-    { timeout: 420_000 },
-  );
-  await page.locator("#new-life").click();
-  if (await page.locator("#new-advanced").isVisible())
-    await page.locator("#new-advanced").click();
-  await page.locator("#new-world").click();
-  const life = await (await made).json();
-  const seed = new URL((await made).url()).searchParams.get("seed");
-  const where = `${life.placeName}, seed ${seed}`;
-  console.log(`Place: ${where}; scene: ${life.sceneMomentId}`);
-  assert.match(
-    life.sceneMomentId ?? "none",
-    /president\.address/,
-    `${where}: the game does not open on the President's address`,
-  );
-  const story = await (
-    await page.request.get(
-      `${base}/api/story?momentId=${encodeURIComponent(life.sceneMomentId)}`,
-    )
-  ).json();
-  const speaker = story.speech.speakerId;
-  assert.ok(
-    story.beats.some((beat) => !beat.inRoom),
-    `${where}: the address never cuts away, so the corner was not tested`,
-  );
-  await page.locator("#talk").waitFor({ state: "visible" });
-  // A narration lead comes first, with only Continue. Press it until Skip
-  // scene shows, at most five times, so a lead that never ends fails here.
-  const skip = page.locator("#talk-skip");
-  for (let step = 0; step < 5 && !(await skip.isVisible()); step++) {
-    await page.locator("#talk-next").click();
-    await page.waitForTimeout(300);
-  }
-  const line = () => page.locator("#talk-lines").innerText();
-  const parts = story.beats.length;
-  for (let part = 0; part < parts; part++) {
-    const said = await line();
-    const name = await page.locator("#talk-name").innerText();
-    assert.ok(said.trim(), `${where}, box ${part + 1}: nothing is said`);
-    assert.ok(name, `${where}, box ${part + 1}: the speaker is not named`);
-    await page.waitForLoadState("networkidle");
-    for (const [width, height] of SIZES) {
-      await page.setViewportSize({ width, height });
-      // Fully on screen: faded all the way in, the face drawn, inside the window.
-      await page
-        .waitForFunction((who) => {
-          const speaker = document.querySelector(
-            `#talk-strip .busts-person[data-person="${who}"]`,
-          );
-          if (!speaker?.checkVisibility()) return false;
-          for (let at = speaker; at; at = at.parentElement)
-            if (getComputedStyle(at).opacity !== "1") return false;
-          const faces = [...speaker.querySelectorAll("img")];
-          const box = speaker.getBoundingClientRect();
-          return (
-            faces.length > 0 &&
-            faces.every((img) => img.complete && img.naturalWidth > 0) &&
-            box.width > 0 &&
-            box.left >= 0 &&
-            box.top >= 0 &&
-            box.right <= innerWidth &&
-            box.bottom <= innerHeight
-          );
-        }, speaker)
-        .catch(() => {
-          throw new Error(
-            `${where}, box ${part + 1} at ${width}x${height}: ${name} is never fully on screen on the talk box`,
-          );
-        });
-      const shown = await page.evaluate(
-        (who) =>
-          [...document.querySelectorAll(".busts-person")]
-            .filter(
-              (row) => row.checkVisibility() && !row.closest("#tv-screen"),
-            )
-            .filter((row) => row.dataset.person === who)
-            .map((row) => row.closest("[id]")?.id),
-        speaker,
+  const title = async () => {
+    const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
+    await page.goto(`${base}/play`);
+    await ready;
+  };
+  const answered = (path) =>
+    page.waitForResponse((r) => new URL(r.url()).pathname === path, {
+      timeout: 420_000,
+    });
+  const seedOf = (response) => new URL(response.url()).searchParams.get("seed");
+  /** The way in most games take: New game, and the person the world makes. */
+  const newGame = async () => {
+    const made = answered("/api/newlife");
+    await page.locator("#new-life").click();
+    if (await page.locator("#new-advanced").isVisible())
+      await page.locator("#new-advanced").click();
+    await page.locator("#new-world").click();
+    const life = await (await made).json();
+    const seed = seedOf(await made);
+    return { ...life, where: `New game, ${life.placeName}, seed ${seed}` };
+  };
+  /** Play as: a built world, and its town's mayor. A town with no mayor gets another draw. */
+  const playAsMayor = async () => {
+    for (let draw = 1; draw <= DRAWS; draw++) {
+      const made = answered("/api/newlife");
+      const listed = answered("/api/advanced/officeholders");
+      await page.locator("#new-life").click();
+      await page.locator("#new-advanced").click();
+      await page.locator("#advanced-build").click();
+      const world = await (await made).json();
+      const seed = seedOf(await made);
+      const at = (await (await listed).json()).findIndex(
+        (holder) => holder.title === "Mayor",
       );
-      if (shots)
-        await page.screenshot({
-          path: `${shots}/opening-address-${width}x${height}-${part + 1}.png`,
-        });
-      assert.deepEqual(
-        shown,
-        ["talk-strip"],
-        `${where}, box ${part + 1} at ${width}x${height}: ${name} is on screen in ${shown.join(" and ")}`,
+      if (at < 0) {
+        const none = `Play as: ${world.placeName}, seed ${seed}, has no mayor`;
+        if (pinned) throw new Error(none);
+        console.log(`${none}; drawing again`);
+        await title();
+        continue;
+      }
+      const played = answered("/api/play");
+      await page.locator("#pick-list button").nth(at).click();
+      await page.locator("#pick-play").click();
+      const life = await (await played).json();
+      return {
+        ...life,
+        where: `Play as the mayor, ${world.placeName}, seed ${seed}`,
+      };
+    }
+    throw new Error(`no town with a mayor in ${DRAWS} draws`);
+  };
+  /** The game this way in opens on the address, whole, and nothing is open before it. */
+  const opensOnTheAddress = async (enter) => {
+    await title();
+    const { where, ...life } = await enter();
+    console.log(`${where}; scene: ${life.sceneMomentId}`);
+    assert.match(
+      life.sceneMomentId ?? "none",
+      /president\.address/,
+      `${where}: the game does not open on the President's address`,
+    );
+    const story = await (
+      await page.request.get(
+        `${base}/api/story?momentId=${encodeURIComponent(life.sceneMomentId)}`,
+      )
+    ).json();
+    const speaker = story.speech.speakerId;
+    assert.ok(
+      story.beats.some((beat) => !beat.inRoom),
+      `${where}: the address never cuts away, so the corner was not tested`,
+    );
+    await page.locator("#talk").waitFor({ state: "visible" });
+    // A narration lead comes first, with only Continue. Press it until Skip
+    // scene shows, at most five times, so a lead that never ends fails here.
+    const skip = page.locator("#talk-skip");
+    for (let step = 0; step < 5 && !(await skip.isVisible()); step++) {
+      await page.locator("#talk-next").click();
+      await page.waitForTimeout(300);
+    }
+    const line = () => page.locator("#talk-lines").innerText();
+    const parts = story.beats.length;
+    for (let part = 0; part < parts; part++) {
+      const said = await line();
+      const name = await page.locator("#talk-name").innerText();
+      assert.ok(said.trim(), `${where}, box ${part + 1}: nothing is said`);
+      assert.ok(name, `${where}, box ${part + 1}: the speaker is not named`);
+      await page.waitForLoadState("networkidle");
+      for (const [width, height] of SIZES) {
+        await page.setViewportSize({ width, height });
+        // Fully on screen: faded all the way in, the face drawn, inside the window.
+        await page
+          .waitForFunction((who) => {
+            const speaker = document.querySelector(
+              `#talk-strip .busts-person[data-person="${who}"]`,
+            );
+            if (!speaker?.checkVisibility()) return false;
+            for (let at = speaker; at; at = at.parentElement)
+              if (getComputedStyle(at).opacity !== "1") return false;
+            const faces = [...speaker.querySelectorAll("img")];
+            const box = speaker.getBoundingClientRect();
+            return (
+              faces.length > 0 &&
+              faces.every((img) => img.complete && img.naturalWidth > 0) &&
+              box.width > 0 &&
+              box.left >= 0 &&
+              box.top >= 0 &&
+              box.right <= innerWidth &&
+              box.bottom <= innerHeight
+            );
+          }, speaker)
+          .catch(() => {
+            throw new Error(
+              `${where}, box ${part + 1} at ${width}x${height}: ${name} is never fully on screen on the talk box`,
+            );
+          });
+        const shown = await page.evaluate(
+          (who) =>
+            [...document.querySelectorAll(".busts-person")]
+              .filter(
+                (row) => row.checkVisibility() && !row.closest("#tv-screen"),
+              )
+              .filter((row) => row.dataset.person === who)
+              .map((row) => row.closest("[id]")?.id),
+          speaker,
+        );
+        if (shots)
+          await page.screenshot({
+            path: `${shots}/${enter === newGame ? "new-game" : "play-as"}-${width}x${height}-${part + 1}.png`,
+          });
+        assert.deepEqual(
+          shown,
+          ["talk-strip"],
+          `${where}, box ${part + 1} at ${width}x${height}: ${name} is on screen in ${shown.join(" and ")}`,
+        );
+      }
+      assert.ok(await skip.isVisible(), "the address offers Skip scene");
+      assert.equal((await skip.innerText()).trim(), "Skip scene");
+      if (part === parts - 1) break;
+      await page.locator("#talk-next").click();
+      await page.waitForFunction(
+        (was) => document.getElementById("talk-lines").innerText !== was,
+        said,
       );
     }
-    assert.ok(await skip.isVisible(), "the address offers Skip scene");
-    assert.equal((await skip.innerText()).trim(), "Skip scene");
-    if (part === parts - 1) break;
-    await page.locator("#talk-next").click();
-    await page.waitForFunction(
-      (was) => document.getElementById("talk-lines").innerText !== was,
-      said,
+    assert.deepEqual(
+      await page.evaluate(() => {
+        window.speechOver = true;
+        return [...window.openTooSoon];
+      }),
+      [],
+      `${where}: open to the player before the President has spoken`,
     );
-  }
-  assert.deepEqual(
-    await page.evaluate(() => {
-      window.speechOver = true;
-      return [...window.openTooSoon];
-    }),
-    [],
-    `${where}: open to the player before the President has spoken`,
-  );
-  const last = await line();
-  await skip.click();
-  await skip.waitFor({ state: "hidden" });
-  assert.ok(
-    await page.locator("#week").isEnabled(),
-    `${where}: time still can't be moved once the speech is over`,
-  );
-  assert.ok(
-    !(await page.locator("#talk").isVisible()) || (await line()) !== last,
-    "Skip scene ended the address",
-  );
-  assert.deepEqual(errors, []);
-  console.log(`opening address: ${parts} boxes at two sizes, pass`);
+    const last = await line();
+    await skip.click();
+    await skip.waitFor({ state: "hidden" });
+    assert.ok(
+      await page.locator("#week").isEnabled(),
+      `${where}: time still can't be moved once the speech is over`,
+    );
+    assert.ok(
+      !(await page.locator("#talk").isVisible()) || (await line()) !== last,
+      "Skip scene ended the address",
+    );
+    assert.deepEqual(errors, []);
+    console.log(`${where}: ${parts} boxes at two sizes, pass`);
+  };
+  await opensOnTheAddress(newGame);
+  await opensOnTheAddress(playAsMayor);
 } finally {
   await browser.close();
 }
