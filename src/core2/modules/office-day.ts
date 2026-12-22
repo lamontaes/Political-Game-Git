@@ -116,9 +116,11 @@ import {
   dutiesAhead,
   firstOpenDay,
   putOffToday,
+  settleDays,
   workEndsOn,
   type Duty,
   type PutOffRow,
+  type SettledRow,
 } from "../office-day-duties";
 import { casesFor } from "./constituent-cases";
 export { openSuccession } from "./succession";
@@ -311,6 +313,10 @@ export const officeHost: OfficeActHost = {
   keepPutOff: (api, row) =>
     table(api, "putOff").put(row as unknown as ModuleRow),
   held: (api, duty) => !!tokens.get(api.state)?.has(dutyStopId(duty)),
+  settled: (api, personId) =>
+    table(api, "settled").get(personId) as unknown as SettledRow | undefined,
+  keepSettled: (api, row) =>
+    table(api, "settled").put(row as unknown as ModuleRow),
   clearPrepared: (api, personId, actId) =>
     table(api, "prepared").remove(`${personId}|${actId}`),
   given: (api, personId, kind, year) => gaveInYear(api, personId, kind, year),
@@ -384,6 +390,8 @@ export const OFFICE_DAY_MODULE: CoreModule = {
       prepared: {},
       /** The last day the player's character let each duty go by, which puts it off (office-day-duties.ts). */
       putOff: { indexes: { byPerson: { fields: ["personId"] } } },
+      /** What the next days were settled to hold for the player's office, by person. */
+      settled: {},
       /** Words to come to a meeting not yet posted (a friend's ask): merged into it when it is. */
       pledges: {},
     },
@@ -393,6 +401,7 @@ export const OFFICE_DAY_MODULE: CoreModule = {
     const player = playerOf(api);
     if (player !== undefined) {
       putOffToday(api, officeHost, player);
+      settleDays(api, officeHost, player);
       holdDuties(api, dayOffset(api.state.date, 1));
     }
     for (const module of carriersOf(api.state as CoreState, "onOfficeAfterDay"))

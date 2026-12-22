@@ -32,6 +32,7 @@ import {
   prioritiesSetBy,
   type Duty,
   type PutOffRow,
+  type SettledRow,
 } from "./office-day-duties";
 import { reanswerLeaderRequest } from "./office-day-state";
 import { snapshotExplicitControlV1 } from "./player-control-state-v1";
@@ -380,6 +381,9 @@ export interface OfficeActHost {
   keepPutOff(api: CoreAPI, row: PutOffRow): void;
   /** Whether the duty stops the player and still waits for their answer. */
   held(api: CoreAPI, duty: Duty): boolean;
+  /** The days already settled for the person, and keeping them. */
+  settled(api: CoreAPI, personId: string): SettledRow | undefined;
+  keepSettled(api: CoreAPI, row: SettledRow): void;
   /** The prepared content is used once. */
   clearPrepared(api: CoreAPI, personId: string, actId: string): void;
   /** Whether the person already took this act in the year given. */

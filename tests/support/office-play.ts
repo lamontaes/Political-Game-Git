@@ -26,7 +26,7 @@ import {
   servingTerms,
 } from "../../src/core2/modules/offices";
 import { coreAPI } from "../../src/core2/state";
-import type { CoreState } from "../../src/core2/types";
+import type { CoreState, PersonId } from "../../src/core2/types";
 
 export type OfficeRole =
   | "mayor"
@@ -143,6 +143,8 @@ export function playDays(
       if (steps > 5_000) throw new Error("The days did not pass");
       step();
     } catch (cause) {
+      // The holder died: their play is over (the game hands on to someone else).
+      if (!core.people.get(personId as PersonId)?.alive) break;
       throw new Error(`${play.where}, on ${core.date}: ${String(cause)}`, {
         cause,
       });

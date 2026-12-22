@@ -4,7 +4,10 @@
  * time it was done and its interval, the season of the yearly address, the
  * budget's lead time, the bill or post that is waiting), one local duty a
  * working day, so the calendar, the stop that offers it and the character's
- * own day all read the one plan and nothing is stored twice. A duty the
+ * own day all read the one plan and nothing is stored twice. Each evening
+ * settles the next two days (`settleDays`), so a duty that comes up since, or
+ * moves up because another fell through, never lands on a day the calendar
+ * had not shown it on. A duty the
  * character lets go by on its day is put off a week (`putOffToday`); one with
  * a last day, or a post that stands open, is taken up again the next working day.
  */
@@ -117,6 +120,36 @@ const PRESSING: ReadonlySet<DutyKind> = new Set([
   "name-department-head",
   "cut-ribbon",
 ]);
+
+/** What each of the holder's settled days holds, by date: the ids of its duties. */
+export interface SettledRow {
+  readonly id: string;
+  readonly days: Readonly<Record<string, readonly string[]>>;
+}
+
+/**
+ * As a day closes, settle the next two as the plan has them: the morning's
+ * calendar then shows a tomorrow that holds what it says.
+ */
+export function settleDays(
+  api: CoreAPI,
+  host: OfficeActHost,
+  personId: string,
+): void {
+  const next = day(api.state.date, 1);
+  const plan = dutiesAhead(api, host, personId, next);
+  const days = host.settled(api, personId)?.days ?? {};
+  host.keepSettled(api, {
+    id: personId,
+    days: Object.fromEntries(
+      [next, day(next, 1)].map((date) => [
+        date,
+        days[date] ??
+          plan.filter((duty) => duty.date === date).map((duty) => duty.id),
+      ]),
+    ),
+  });
+}
 
 /** At the day's close, whatever was on the day's plan and was not done is put off, on the record. */
 export function putOffToday(
@@ -302,11 +335,14 @@ function comingDue(
       by: budget.closes,
     });
   // Each department head in turn: the first round is spread over the interval, one after another.
-  const heads = appointmentsIn(api, lawChain(api).townPlaceId).filter(
-    (row) =>
-      row.holderId !== personId && api.state.people.get(row.holderId)?.alive,
+  // One who has gone keeps their turn, so the others' days stand.
+  const town = lawChain(api).townPlaceId;
+  const heads = appointmentsIn(api, town).filter(
+    (row) => row.holderId !== personId,
   );
   heads.forEach((row, at) => {
+    const holder = api.state.people.get(row.holderId);
+    if (!holder?.alive || holder.placeId !== town) return;
     const kind = "meet-department-head";
     const interval = dutyInterval(api, kind)!;
     const last = host.lastGiven(api, personId, kind, row.holderId);
@@ -421,6 +457,7 @@ export function dutyPlan(
   const taken = new Set<string>();
   const daysPerWeek = api.parameter("daysPerWeek");
   const roomOn = roomAfterWork(api, personId);
+  const settled = host.settled(api, personId)?.days ?? {};
   const book = (
     row: Due,
     first: string,
@@ -435,6 +472,10 @@ export function dutyPlan(
       targetId: row.targetId,
       date,
     });
+    // A day already settled holds what it was settled with, and takes nothing new.
+    const { id } = duty(first);
+    const free = (on: string): boolean =>
+      !taken.has(on) && (!settled[on] || settled[on].includes(id));
     // A weekday their own job leaves time on; in a week whose weekdays it
     // fills to the end, a day off. A week with no time at all has no day.
     let date: string | undefined;
@@ -447,7 +488,7 @@ export function dutyPlan(
         return;
       }
       const weekdays = open.filter(workingDay);
-      date = (weekdays.length ? weekdays : open).find((on) => !taken.has(on));
+      date = (weekdays.length ? weekdays : open).find(free);
     }
     if (last !== undefined && date > last) {
       if (promised) noDay.push({ ...duty(last), why: past });
