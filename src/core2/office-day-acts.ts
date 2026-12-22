@@ -23,6 +23,15 @@ import type {
 import type { ModuleRow } from "./module-data";
 import { extendData } from "./data";
 import { daysBetweenText } from "./kernel/dates";
+import {
+  budgetSeason,
+  dutiesToday,
+  dutyInterval,
+  interviewOutlet,
+  pendingBillsOf,
+  type PutOffRow,
+  type SettledRow,
+} from "./office-day-duties";
 import { reanswerLeaderRequest } from "./office-day-state";
 import { snapshotExplicitControlV1 } from "./player-control-state-v1";
 import {
@@ -39,23 +48,17 @@ import {
   answerInterview,
   candidateAnswers,
   followersOf,
-  interviewsFor,
   officeholderSpeaker,
   outletsHere,
   requestInterview,
 } from "./modules/press";
-import { appoint, appointmentsIn, postsToFill } from "./modules/executive";
-import { officeById, townSeats } from "./modules/offices";
+import { appoint } from "./modules/executive";
+import { townSeats } from "./modules/offices";
 import { leanedYesWithTerm } from "./trait-decisions";
 import { lawChain } from "./modules/laws";
-import {
-  BUDGETS_MODULE_ID,
-  budgetPriorities,
-  governments,
-  setBudgetPriorities,
-} from "./modules/budgets";
+import { setBudgetPriorities } from "./modules/budgets";
 import { deliverSpeech } from "./modules/people";
-import { cutRibbon, ribbonsToCut } from "./budgets-treasury";
+import { cutRibbon } from "./budgets-treasury";
 import { personLean, questionAxis } from "./modules/campaigns";
 import { personStance } from "./modules/elections";
 import { POLICY_QUESTIONS } from "./modules/laws";
@@ -66,10 +69,9 @@ import {
   memberKey,
   members,
   offerDeal,
-  type BillRow,
 } from "./modules/legislature";
-import { headsLocalExecutive, executiveRow } from "./offices-executives";
-import { allBills, townHallById } from "./modules/bodies-reads";
+import { headsLocalExecutive } from "./offices-executives";
+import { townHallById } from "./modules/bodies-reads";
 
 export const OFFICE_DUTY = "office-duty";
 /**
@@ -245,6 +247,14 @@ const LOCAL_PARAMETERS = {
     estimatedFrom: "The season most annual addresses fall in.",
     spread: [2, 6],
   },
+  stateOfCityFirstDay: {
+    value: 15,
+    tag: "ESTIMATED",
+    citation:
+      "The day of the month a mayor or county executive gives a first yearly address, in the season's middle month (stateOfCityLastMonth): published addresses fall on every part of the month, so the month's middle is taken. From then on the day of their last address is their custom.",
+    estimatedFrom: "The middle of the season's middle month.",
+    spread: [1, 28],
+  },
   proposeBudgetActHours: HOURS(
     2,
     "A mayor or county executive sending the budget to the council or board: the signing and transmittal take about two hours once the departments' requests are in.",
@@ -355,6 +365,19 @@ export interface OfficeActHost {
   ): void;
   /** What the player prepared for an act, if anything. */
   prepared(api: CoreAPI, personId: string, actId: string): Prepared | null;
+  /** Keep what the player prepared for an act. */
+  prepare(
+    api: CoreAPI,
+    personId: string,
+    actId: string,
+    prepared: Prepared,
+  ): void;
+  /** The duties the person let go by, and keeping one more. */
+  putOffs(api: CoreAPI, personId: string): readonly PutOffRow[];
+  keepPutOff(api: CoreAPI, row: PutOffRow): void;
+  /** The days already settled for the person, and keeping them. */
+  settled(api: CoreAPI, personId: string): SettledRow | undefined;
+  keepSettled(api: CoreAPI, row: SettledRow): void;
   /** The prepared content is used once. */
   clearPrepared(api: CoreAPI, personId: string, actId: string): void;
   /** Whether the person already took this act in the year given. */
@@ -399,14 +422,6 @@ export interface Prepared {
  */
 const DUTY_KINDS: readonly string[] = ["office-hours", "town-hall"];
 
-/** The days between acts of each kind that come round on a schedule. */
-const DUE_INTERVALS: Readonly<Record<string, string>> = {
-  "office-hours": "officeHoursIntervalDays",
-  "town-hall": "townHallIntervalDays",
-  interview: "interviewIntervalDays",
-  "meet-department-head": "meetHeadIntervalDays",
-};
-
 /** How much an act on a schedule has come due: the days since the holder last took it over its interval, one if never. */
 function dueOf(
   host: OfficeActHost,
@@ -415,14 +430,11 @@ function dueOf(
   kind: string,
   targetId?: string,
 ): number {
-  const interval = DUE_INTERVALS[kind];
+  const interval = dutyInterval(api, kind);
   const last = host.lastGiven(api, personId, kind, targetId);
   return !interval || !last
     ? 1
-    : Math.min(
-        1,
-        daysBetweenText(last, api.state.date) / api.parameter(interval),
-      );
+    : Math.min(1, daysBetweenText(last, api.state.date) / interval);
 }
 
 /**
@@ -453,104 +465,35 @@ export function officeActReasons(host: OfficeActHost) {
   };
 }
 
+/**
+ * The local acts offered to the officeholder the player controls: each on the
+ * day the plan of their duties puts it (`dutiesAhead`, the one their calendar
+ * shows), never before and never unannounced.
+ */
 export function officeActProviders(host: OfficeActHost) {
-  const holds = (api: CoreAPI, actor: Readonly<PersonState>) =>
-    actor.id === controlled(api) && host.officesOf(api, actor.id).length > 0;
+  const offers = (
+    api: CoreAPI,
+    actor: Readonly<PersonState>,
+    action: ActionDefinition,
+  ): ActOffer[] =>
+    actor.id === controlled(api) &&
+    (action.id !== "town-hall" || townHallDue(api, host, actor.id))
+      ? dutiesToday(api, host, actor.id)
+          .filter((duty) => duty.kind === action.id)
+          .map((duty) => ({
+            definition: action,
+            targetId: duty.targetId,
+            availableHours: api.parameter(action.effortParameter),
+          }))
+      : [];
   return {
-    [OFFICE_DUTY]: (
-      api: CoreAPI,
-      actor: Readonly<PersonState>,
-      action: ActionDefinition,
-    ): ActOffer[] =>
-      holds(api, actor) &&
-      (action.id !== "state-of-the-city" || addressDue(api, host, actor.id)) &&
-      (action.id !== "town-hall" || townHallDue(api, host, actor.id)) &&
-      // Acts on a schedule are offered when their interval has come due,
-      // as the town hall and the address are.
-      (!(action.id in DUE_INTERVALS) ||
-        action.id === "town-hall" ||
-        dueOf(host, api, actor.id, action.id) >= 1) &&
-      (action.id !== "propose-budget" ||
-        budgetProposalDue(api, host, actor.id) !== null)
-        ? [
-            {
-              definition: action,
-              targetId: host.officesOf(api, actor.id)[0]!,
-              availableHours: api.parameter(action.effortParameter),
-            },
-          ]
-        : [],
-    [DEPARTMENT_HEAD]: (
-      api: CoreAPI,
-      actor: Readonly<PersonState>,
-      action: ActionDefinition,
-    ): ActOffer[] =>
-      holds(api, actor)
-        ? appointmentsIn(api, lawChain(api).townPlaceId)
-            .filter(
-              (row) =>
-                row.holderId !== actor.id &&
-                api.state.people.get(row.holderId)?.alive &&
-                // A head is offered when their own meeting has come due.
-                dueOf(
-                  host,
-                  api,
-                  actor.id,
-                  "meet-department-head",
-                  row.holderId,
-                ) >= 1,
-            )
-            .map((row) => ({
-              definition: action,
-              targetId: row.holderId,
-              availableHours: api.parameter(action.effortParameter),
-            }))
-        : [],
-    // Each town post the actor appoints that nobody holds yet.
-    [TOWN_POST]: (
-      api: CoreAPI,
-      actor: Readonly<PersonState>,
-      action: ActionDefinition,
-    ): ActOffer[] =>
-      holds(api, actor)
-        ? postsToFill(api, actor.id).map((post) => ({
-            definition: action,
-            targetId: post.key,
-            availableHours: api.parameter(action.effortParameter),
-          }))
-        : [],
+    [OFFICE_DUTY]: offers,
+    [DEPARTMENT_HEAD]: offers,
+    [TOWN_POST]: offers,
     // Each finished public work of the town's governments whose ribbon is still open.
-    [PUBLIC_PROJECT]: (
-      api: CoreAPI,
-      actor: Readonly<PersonState>,
-      action: ActionDefinition,
-    ): ActOffer[] =>
-      holds(api, actor)
-        ? ribbonsToCut(api).map((project) => ({
-            definition: action,
-            targetId: project.id,
-            availableHours: api.parameter(action.effortParameter),
-          }))
-        : [],
+    [PUBLIC_PROJECT]: offers,
     // Each fellow member of a body where the actor's own bill waits for a vote.
-    [COLLEAGUE]: (
-      api: CoreAPI,
-      actor: Readonly<PersonState>,
-      action: ActionDefinition,
-    ): ActOffer[] => {
-      if (!holds(api, actor)) return [];
-      const others = new Set<string>();
-      for (const bill of pendingBillsOf(api, actor.id))
-        for (const term of members(api, bill.bodyOfficeId)) {
-          const key = memberKey(term);
-          if (key !== actor.id) others.add(key);
-        }
-      return [...others].sort().map((targetId) => ({
-        definition: action,
-        targetId,
-        availableHours: api.parameter(action.effortParameter),
-      }));
-    },
+    [COLLEAGUE]: offers,
   };
 }
 
@@ -597,67 +540,23 @@ export function worldAddresses(host: OfficeActHost) {
   };
 }
 
-/** A mayor or county executive in the address's season who has not given it this year. */
-function addressDue(
-  api: CoreAPI,
-  host: OfficeActHost,
-  personId: string,
-): boolean {
-  if (
-    Number(api.state.date.slice(5, 7)) > api.parameter("stateOfCityLastMonth")
-  )
-    return false;
-  const executive = host
-    .officesOf(api, personId)
-    .some((id) => headsLocalExecutive(officeById(api, id)?.kind ?? ""));
-  return (
-    executive &&
-    !host.given(api, personId, "state-of-the-city", api.state.date.slice(0, 4))
-  );
-}
-
 /**
  * The government whose budget a mayor or county executive sends, while the
- * season is open: within the lead time before its fiscal year starts, with no
- * proposal from them in that year. Null when it is not their season.
+ * season is open. Null when it is not their season.
  */
 export function budgetProposalDue(
   api: CoreAPI,
   host: OfficeActHost,
   personId: string,
 ): { governmentId: string; fiscalYearStarts: string } | null {
-  if (!api.state.modules.has(BUDGETS_MODULE_ID)) return null;
-  const kind = host
-    .officesOf(api, personId)
-    .map((id) => officeById(api, id)?.kind ?? "")
-    .find((k) => headsLocalExecutive(k));
-  if (!kind) return null;
-  const level = executiveRow(kind)!.level;
-  const gov = governments(api).find((g) => g.level === level);
-  if (!gov) return null;
-  const year = Number(api.state.date.slice(0, 4));
-  const starts =
-    `${year}-${gov.fiscalYearStart}` > api.state.date
-      ? `${year}-${gov.fiscalYearStart}`
-      : `${year + 1}-${gov.fiscalYearStart}`;
-  const days = daysBetweenText(api.state.date, starts);
-  // The season runs from the proposal's lead time to the body's hearing; a
-  // budget sent after the hearing would not have been heard.
-  if (
-    days <= api.parameter("budgetHearingLeadDays") ||
-    days > api.parameter("budgetProposalLeadDays")
-  )
-    return null;
-  // Sent already this season (the lead time is the season's length).
-  const last = host.lastGiven(api, personId, "propose-budget");
-  if (
-    last &&
-    daysBetweenText(last, api.state.date) <=
-      api.parameter("budgetProposalLeadDays")
-  )
-    return null;
-  if (budgetPriorities(api, gov.id)?.setBy === personId) return null;
-  return { governmentId: gov.id, fiscalYearStarts: starts };
+  const today = api.state.date;
+  const season = budgetSeason(api, host, personId, today);
+  return season && season.opens <= today
+    ? {
+        governmentId: season.governmentId,
+        fiscalYearStarts: season.fiscalYearStarts,
+      }
+    : null;
 }
 
 /** Whether the person already hosted a town hall today (a candidate's forum among them): one a day, read by its id. */
@@ -685,13 +584,6 @@ export function townHallDue(
     daysBetweenText(last, api.state.date) >=
       api.parameter("townHallIntervalDays")
   );
-}
-
-/** The actor's own bills drafted and waiting for a vote. */
-function pendingBillsOf(api: CoreAPI, personId: string): BillRow[] {
-  return (allBills(api) as unknown as BillRow[])
-    .filter((b) => b.sponsorId === personId && b.status === "drafted")
-    .sort((a, b) => a.id.localeCompare(b.id));
 }
 
 // ---- What they do --------------------------------------------------------
@@ -770,17 +662,8 @@ function townHallAct(host: OfficeActHost) {
  */
 function interviewAct(host: OfficeActHost) {
   return (api: CoreAPI, actorId: string) => {
-    // The outlets that have not had them on yet, widest reach first.
-    const had = new Set(interviewsFor(api, actorId).map((row) => row.outletId));
     const prepared = host.prepared(api, actorId, "interview");
-    const open = [...outletsHere(api)].filter((o) => !had.has(o.id));
-    // The player's pick where they made one; else the character's.
-    const outlet =
-      open.find((o) => o.id === prepared?.outletId) ??
-      open
-        .map((o) => ({ o, reach: followersOf(api, o.id).length }))
-        .sort((a, b) => b.reach - a.reach || a.o.id.localeCompare(b.o.id))[0]
-        ?.o;
+    const outlet = interviewOutlet(api, actorId, prepared?.outletId);
     if (!outlet) return;
     const asked = requestInterview(api, {
       outletId: outlet.id,
@@ -831,9 +714,10 @@ function interviewAct(host: OfficeActHost) {
  */
 function talkToColleagueAct(host: OfficeActHost) {
   return (api: CoreAPI, actorId: string, offer: ActOffer) => {
-    const deal = host.prepared(api, actorId, "talk-to-colleague")?.deals?.[
-      offer.targetId
-    ];
+    const deals = {
+      ...host.prepared(api, actorId, "talk-to-colleague")?.deals,
+    };
+    const deal = deals[offer.targetId];
     for (const bill of pendingBillsOf(api, actorId)) {
       if (
         !members(api, bill.bodyOfficeId).some(
@@ -862,6 +746,11 @@ function talkToColleagueAct(host: OfficeActHost) {
           ? `${deal}: ${dealt.accepted ? "accepted" : "declined"}`
           : "asked",
       });
+    }
+    // A deal is offered once: the next talk with them needs a new one.
+    if (deal) {
+      delete deals[offer.targetId];
+      host.prepare(api, actorId, "talk-to-colleague", { deals });
     }
   };
 }
