@@ -15,7 +15,6 @@ import { ordersDecide, ordersView } from "../../../src/bench/office";
 import { officeTold } from "../../../src/bench/office-told";
 import {
   leaveAll,
-  officeStopsOpen,
   playAs,
   playDays,
   type OfficePlay,

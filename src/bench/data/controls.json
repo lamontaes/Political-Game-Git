@@ -859,7 +859,7 @@
       "state-of-the-city:missed": "yearly address let go by for this year",
       "propose-budget": "budget sent",
       "propose-budget:passed": "budget let go by",
-      "propose-budget:missed": "budget let go by, the one your staff wrote goes to a vote",
+      "propose-budget:missed": "budget let go by, one drawn from your views goes to a vote",
       "clemency:yes": "clemency granted to {name}",
       "clemency:no": "clemency turned down for {name}",
       "attend:yes:committee": "went to the committee",
