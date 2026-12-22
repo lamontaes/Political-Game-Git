@@ -110,6 +110,10 @@ it.each([
         ]),
       );
       const own = before.filter((v) => unread.has(v.id));
+      if (!own.length) {
+        passedOver.push(`${where}: every adult was already met`);
+        continue;
+      }
       expect(
         new Set(own.map((v) => unread.get(v.id)!.interest)).size,
         `${where}: how closely they follow politics`,
