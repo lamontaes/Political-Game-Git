@@ -473,7 +473,6 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
     caucus: state === "legislator",
     cases: local || state === "legislator",
     "town-hall": local,
-    heads: local,
     // Anyone who can sponsor a bill has colleagues to see about it.
     colleagues:
       local ||

@@ -146,12 +146,21 @@ describe("a council member's acts at places drawn from all 56", () => {
         kind: string;
         detail: string;
         how: string;
+        line?: string;
       }>;
       if (!acts.length) {
         passedOver.push(`${place.name}: no acts in 12 weeks`);
         continue;
       }
       for (const act of acts) {
+        // A duty let go by is one whole line, in the words the note told it in.
+        if (act.line !== undefined) {
+          expect(act.line, `${place.name} (${place.seed})`).toMatch(
+            /^[A-Z][^:{}]+$/,
+          );
+          seen.add("let go by");
+          continue;
+        }
         const note = `${place.name} (${place.seed}): ${act.kind} ${act.detail}`;
         const heading = actHeading(
           act.kind,

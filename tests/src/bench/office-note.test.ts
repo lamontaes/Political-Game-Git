@@ -13,7 +13,12 @@ import {
 } from "../../../src/core2/modules/office-day";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
-import { leaveAll, playAs, playDays } from "../../support/office-play";
+import {
+  fileABill,
+  leaveAll,
+  playAs,
+  playDays,
+} from "../../support/office-play";
 
 // Two months played in one go gave the player every line at once, down the
 // middle of the room (CTO, Dec 22). The note takes five and says how many more;
@@ -96,12 +101,13 @@ describe("the note of what the office came to", () => {
     ).toBe(true);
     for (const id of holders)
       expect(officeView(core, id).acts, `${where}: ${id}`).toEqual([]);
+    fileABill(play);
     playDays(play, 60);
     let told = officeTold(core, personId, from);
     // A small town's mayor has a duty or so a week: on until the note is full.
     for (
       let more = 0;
-      more < 12 && noteLines(told).lines.length < SHOWN;
+      more < 6 && noteLines(told).lines.length < SHOWN;
       more += 1
     ) {
       playDays(play, 10);
@@ -118,7 +124,7 @@ describe("the note of what the office came to", () => {
     stopFor(true);
     const goneBy = () =>
       officeHost.putOffs(api, personId).filter((r) => r.date >= from);
-    for (let more = 0; more < 9 && (!more || !goneBy().length); more += 1)
+    for (let more = 0; more < 6 && (!more || !goneBy().length); more += 1)
       playDays(play, 10, (stops) => {
         if (!stops.includes("office-day.duty")) leaveAll(play);
       });

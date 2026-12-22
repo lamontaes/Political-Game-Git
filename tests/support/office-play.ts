@@ -15,11 +15,13 @@ import {
   ordersDecide,
   ordersView,
 } from "../../src/bench/office";
+import { seatView } from "../../src/bench/legislature";
 import { BenchPlayer } from "../../src/bench/player";
 import { buildBenchWorld } from "../../src/bench/world";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
+import { draftBill } from "../../src/core2/modules/legislature";
 import {
   isOutsideOffice,
   officeById,
@@ -90,6 +92,23 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
     };
   }
   throw new Error(`No ${role} in ${passed.join("; ")}`);
+}
+
+/** The player files a bill of theirs with their body, as Draft a bill does: its members are then theirs to talk to. False where they may file none. */
+export function fileABill({ core, personId }: OfficePlay): boolean {
+  const { bodies, questions } = seatView(core, personId);
+  const body = bodies.find((row) => row.members.length > 1);
+  return (
+    !!body &&
+    questions.some(
+      (question) =>
+        draftBill(coreAPI(core), {
+          bodyOfficeId: body.officeId,
+          sponsorId: personId,
+          provisions: [{ kind: "policy-question", question, value: 1 }],
+        }).status === "drafted",
+    )
+  );
 }
 
 /** The answer that leaves a duty: let it pass where that is offered, else set it aside. */

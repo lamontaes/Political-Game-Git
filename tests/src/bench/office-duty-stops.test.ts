@@ -15,6 +15,7 @@ import { coreAPI } from "../../../src/core2/state";
 import { ordersDecide, ordersView } from "../../../src/bench/office";
 import { officeTold } from "../../../src/bench/office-told";
 import {
+  fileABill,
   leaveAll,
   playAs,
   playDays,
@@ -80,24 +81,33 @@ function answering(play: OfficePlay, days: number, how: "issue" | "pass") {
   return offered;
 }
 
-/** Four duties answered `how`, or half a year's worth: a quiet town's mayor is asked two or three times in eight weeks. */
-function untilFour(play: OfficePlay, how: "issue" | "pass") {
-  const offered = answering(play, 14, how);
-  for (let more = 0; more < 24 && offered.length <= 3; more += 1)
-    offered.push(...answering(play, 7, how));
-  return offered;
+/**
+ * A mayor with a bill of their own before the council, played until four duties
+ * were answered `how`. A quiet town's mayor is asked two or three times in eight
+ * weeks, so six weeks without four draws the next one.
+ */
+function askedFour(draw: string, how: "issue" | "pass") {
+  const passed: string[] = [];
+  for (let at = 0; at < 3; at += 1) {
+    const play = playAs("mayor", at ? `${draw}:${at}` : draw);
+    const from = play.core.date;
+    stopFor(play, true);
+    fileABill(play);
+    const offered = answering(play, 14, how);
+    for (let more = 0; more < 4 && offered.length <= 3; more += 1)
+      offered.push(...answering(play, 7, how));
+    if (offered.length > 3) return { play, from, offered };
+    passed.push(`${play.where}: ${offered.length} asked`);
+  }
+  throw new Error(`No mayor was asked four times: ${passed.join("; ")}`);
 }
 
 describe("a duty that needs the player", () => {
   it(
     `stops them on its day, after any shift, and is theirs when they do it (draw ${seed})`,
     () => {
-      const play = playAs("mayor", `${seed}:does`);
+      const { play, from, offered } = askedFour(`${seed}:does`, "issue");
       const { core, where } = play;
-      const from = core.date;
-      stopFor(play, true);
-      const offered = untilFour(play, "issue");
-      expect(offered.length, where).toBeGreaterThan(3);
       // The first day of play stops for its duty like any other day.
       expect(offered[0]!.date, where).toBe(
         [...offered].map((row) => row.date).sort()[0],
@@ -133,12 +143,8 @@ describe("a duty that needs the player", () => {
   it(
     `let pass, is the character's own to weigh, and the player hears which (draw ${seed})`,
     () => {
-      const play = playAs("mayor", `${seed}:passes`);
+      const { play, from, offered } = askedFour(`${seed}:passes`, "pass");
       const { core, personId, where } = play;
-      const from = core.date;
-      stopFor(play, true);
-      const offered = untilFour(play, "pass");
-      expect(offered.length, where).toBeGreaterThan(3);
       const letGo = officeHost.putOffs(coreAPI(core), personId);
       const lines = officeTold(core, personId, from);
       for (const { kind, date, title } of offered) {
