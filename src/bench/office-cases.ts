@@ -5,18 +5,22 @@ import { residentPerson, residentsRuntime } from "../core2/residents-reads";
 import { fullName } from "../english/said-as";
 
 /**
- * A living resident's name from whichever record keeps them: their own, a
- * relative's kept apart, or the counted population's. Nothing for someone who
+ * A living resident's name from whichever record keeps them: their own, the
+ * counted population's, or a relative's kept apart. Nothing for someone who
  * has died or gone; an id no record ever held is a fault. Reading it makes
  * nobody a full person.
  */
 function residentName(core: CoreState, personId: string): string | undefined {
   const person = core.people.get(personId);
   if (person) return person.alive ? fullName(person) : undefined;
-  const kept = core.husks.get(personId) ?? residentPerson(core, personId);
+  // Someone in the town's count can also be kept as somebody's relative; only
+  // the count knows whether they are still alive and here.
+  const counted = residentsRuntime(core)?.store.memberOf.has(personId);
+  const kept = counted
+    ? residentPerson(core, personId)
+    : core.husks.get(personId);
   if (kept) return fullName(kept);
-  if (!residentsRuntime(core)?.store.memberOf.has(personId))
-    throw new Error(`No record holds the resident ${personId}`);
+  if (!counted) throw new Error(`No record holds the resident ${personId}`);
   return undefined;
 }
 
