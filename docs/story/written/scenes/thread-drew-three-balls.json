@@ -1,0 +1,367 @@
+{
+  "id": "thread-drew-three-balls",
+  "title": "Three balls for a dollar",
+  "stage": "in-office",
+  "tone": "comic",
+  "pattern": "Thread: Drew, and the teachers",
+  "place": "A school fair, on the seat over the dunk tank",
+  "people": [
+    {
+      "id": "kid",
+      "role": "a boy who's running the dunk tank",
+      "example": "Eli",
+      "age": 13,
+      "knows_you": "Not at all",
+      "wants": "More people in line",
+      "knows": "The rules",
+      "has_wrong": "",
+      "label": "The boy with the bullhorn"
+    },
+    {
+      "id": "coach",
+      "role": "the gym teacher",
+      "example": "Coach Paulsen",
+      "age": 46,
+      "knows_you": "From the news",
+      "wants": "One throw",
+      "knows": "",
+      "has_wrong": "",
+      "label": "The gym teacher"
+    },
+    {
+      "id": "kiersten",
+      "role": "the teacher from the party",
+      "example": "Kiersten Lau",
+      "age": 24,
+      "knows_you": "Found you on the floor behind a bed",
+      "wants": "An answer",
+      "knows": "The bill's coming back",
+      "has_wrong": ""
+    },
+    {
+      "id": "drew",
+      "role": "your partner, who teaches",
+      "example": "Drew",
+      "age": 38,
+      "knows_you": "Lives with you",
+      "wants": "To hear it from you first, for once",
+      "knows": "",
+      "has_wrong": "",
+      "label": "Your partner"
+    }
+  ],
+  "needs": [
+    "You're in the state legislature",
+    "You and Kiersten Lau have met",
+    "Kiersten Lau still teaches there",
+    "You live with a partner",
+    "Your partner teaches",
+    "You voted against raising what teachers make",
+    "The bill to raise what teachers make is coming up for a vote again"
+  ],
+  "fills": [
+    "Your partner's name comes from the record; in the lines it's Drew, and nobody says 'he' or 'she' for them",
+    "'She' and 'her' for Kiersten, and 'he' for the coach, come from their records",
+    "What it costs to throw is the fair's own",
+    "'State representative' is 'state senator' if that's the seat you hold"
+  ],
+  "sources": [
+    "Pleasanton Weekly, 'Dunking for schools' (August 8, 2009), read through a summary. The mayor, the superintendent and the principals take turns in the tank to raise money after the state's cuts, and teachers and children throw. Shape taken: who's on the seat, and who's in line."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "kid",
+      "text": "Three balls for a dollar! Who wants to dunk the... What are you, again?",
+      "replies": [
+        {
+          "text": "A state representative.",
+          "next": "a2"
+        },
+        {
+          "text": "Cold.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "kid",
+      "text": "It's a state representative! It's not even the principal!",
+      "next": "a4"
+    },
+    {
+      "id": "a3",
+      "who": "kid",
+      "text": "Who wants to dunk somebody cold!",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "You said yes to this back when it was only for band uniforms. You're sitting on a little board over a tank of water, and there's a line, and it goes back past the bounce house. It's all teachers. You voted against their raise, and it's coming around again.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "coach",
+      "text": "Nothing personal.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "The gym teacher only needs one. It's a lot colder than it looked. When you come up, he's giving his other two balls to a lady in a cardigan.",
+      "swaps": [
+        {
+          "when": "You came out and stood in the room with the teachers",
+          "text": "The gym teacher only needs one. It's a lot colder than it looked. When you come up, you see that he has a gray ponytail, and he's the one who gave you the cracker. He's giving his other two balls to a lady in a cardigan."
+        }
+      ],
+      "replies": [
+        {
+          "text": "Good arm!",
+          "next": "b3"
+        },
+        {
+          "text": "(Climb back up.)",
+          "next": "c1"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "who": "coach",
+      "text": "Thank you. I've been saving it.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "Kiersten Lau's next. She holds the ball like somebody handed her an egg.",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "kiersten",
+      "text": "Hi. I wrote you another letter. I haven't mailed it yet.",
+      "swaps": [
+        {
+          "when": "You told Kiersten Lau you were in sales",
+          "text": "Hi. How's sales?"
+        }
+      ],
+      "replies": [
+        {
+          "text": "Hi, Kiersten. I should have told you.",
+          "next": "c3",
+          "when": "You told Kiersten Lau you were in sales"
+        },
+        {
+          "text": "What's it say?",
+          "next": "c4",
+          "when": "You told Kiersten Lau who you are"
+        },
+        {
+          "text": "Go ahead and throw it.",
+          "next": "c5"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "kiersten",
+      "text": "I told you about my uncle!",
+      "next": "c5"
+    },
+    {
+      "id": "c4",
+      "who": "kiersten",
+      "text": "It's shorter.",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "narrator",
+      "text": "She throws it. It goes over the tank, and over the fence, and somebody yells at the cakewalk.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "kid",
+      "text": "You get two more! You can stand closer! Little kids stand closer!",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "kiersten",
+      "text": "I don't want to stand closer. Can I ask something instead? Is that allowed?",
+      "next": "c8"
+    },
+    {
+      "id": "c8",
+      "who": "kid",
+      "text": "It's your dollar.",
+      "next": "c9"
+    },
+    {
+      "id": "c9",
+      "who": "kiersten",
+      "text": "It's coming up again. The raise. Are you going to vote for it?",
+      "next": "c10"
+    },
+    {
+      "id": "c10",
+      "who": "narrator",
+      "text": "Nobody in line is talking now. You can hear the motor on the bounce house.",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "e1",
+          "records": [
+            "You told a line of teachers you'd vote for the raise"
+          ]
+        },
+        {
+          "text": "No.",
+          "next": "f1",
+          "records": [
+            "You told a line of teachers you'd vote against the raise"
+          ]
+        },
+        {
+          "text": "Not until they say where the money's coming from.",
+          "next": "g1",
+          "records": [
+            "You told a line of teachers you'd want to know where the money's coming from"
+          ]
+        },
+        {
+          "text": "Throw the ball, Kiersten.",
+          "next": "h1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "who": "kiersten",
+      "text": "Really? Okay! Then I don't... Okay! Somebody else can have these.",
+      "next": "e2"
+    },
+    {
+      "id": "e2",
+      "who": "narrator",
+      "text": "Drew's next. Drew has a whole strip of tickets.",
+      "next": "e3"
+    },
+    {
+      "id": "e3",
+      "who": "drew",
+      "text": "You didn't tell me that.",
+      "replies": [
+        {
+          "text": "I only just decided.",
+          "next": "e4"
+        },
+        {
+          "text": "You didn't ask.",
+          "next": "e5"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "who": "drew",
+      "text": "In there?",
+      "end": "Drew puts the ball down, and walks around to the side of the tank, and pushes the target in with one hand."
+    },
+    {
+      "id": "e5",
+      "who": "drew",
+      "text": "I've been not asking since the party!",
+      "end": "Drew throws all three, and buys three more."
+    },
+    {
+      "id": "f1",
+      "who": "kiersten",
+      "text": "Okay. Thanks for saying.",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "narrator",
+      "text": "She gives her two balls back to the boy, and she doesn't ask for her dollar. A few people get out of line. Then it's Drew, with a whole strip of tickets.",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "drew",
+      "text": "I'm not going to do it.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "kid",
+      "text": "You paid for it!",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "drew",
+      "text": "I know I did.",
+      "end": "Drew gives the ball to the next one in line, who takes her glasses off, and has a very good arm."
+    },
+    {
+      "id": "g1",
+      "who": "kiersten",
+      "text": "That's fair. I mean, I'd like to know that, too.",
+      "swaps": [
+        {
+          "when": "You told Kiersten Lau who you are",
+          "text": "That's better than \"the environment.\""
+        }
+      ],
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "narrator",
+      "text": "Drew's next. Drew has a whole strip of tickets.",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "drew",
+      "text": "You work there! Go ask them!",
+      "end": "Drew only needs one, too. When you come up, Drew's got your towel, and is standing just a little too far away with it."
+    },
+    {
+      "id": "h1",
+      "who": "kiersten",
+      "text": "That's not an answer.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "kid",
+      "text": "That's not an answer!",
+      "next": "h3"
+    },
+    {
+      "id": "h3",
+      "who": "narrator",
+      "text": "He says it through the bullhorn. The whole fair hears it. Drew steps up next to Kiersten.",
+      "next": "h4"
+    },
+    {
+      "id": "h4",
+      "who": "drew",
+      "text": "Give me yours.",
+      "end": "Drew misses with the first one, and the second one. Then the lady in the cardigan hands Drew hers.",
+      "records": [
+        "You wouldn't tell a line of teachers how you'd vote on the raise"
+      ]
+    }
+  ]
+}

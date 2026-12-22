@@ -1,0 +1,462 @@
+{
+  "id": "thread-odette-the-couch-is-gray",
+  "title": "The couch is gray",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Odette, and the couch",
+  "place": "The radio station, on the air",
+  "people": [
+    {
+      "id": "rhonda",
+      "role": "the host of the call-in hour",
+      "example": "Rhonda Skaggs",
+      "age": 44,
+      "knows_you": "Has you on the air",
+      "wants": "A good hour",
+      "knows": "Everybody who calls in",
+      "has_wrong": "",
+      "label": "The host"
+    },
+    {
+      "id": "alvin",
+      "role": "a man whose grown children have moved away for work",
+      "example": "Alvin Moss",
+      "age": 63,
+      "knows_you": "Not at all",
+      "wants": "To sell a freezer",
+      "knows": "Who it was for",
+      "has_wrong": "",
+      "label": "The man on line one"
+    },
+    {
+      "id": "odette",
+      "role": "a mother whose household is moving away for her husband's work",
+      "example": "Odette Freeman",
+      "age": 31,
+      "knows_you": "Not at all",
+      "wants": "To sell the couch",
+      "knows": "The truck's coming Thursday",
+      "has_wrong": "Thinks Swap Shop's still on",
+      "label": "The woman on line two"
+    },
+    {
+      "id": "priya",
+      "offstage": true,
+      "role": "your aide, on the other side of the glass",
+      "example": "Priya Nair",
+      "age": 26,
+      "knows_you": "Works for you",
+      "wants": "For you not to promise anything",
+      "knows": "What's coming to town, and it's nothing",
+      "has_wrong": ""
+    },
+    {
+      "id": "phil",
+      "offstage": true,
+      "role": "a man who called in before you got there, with a canoe",
+      "example": "Phil",
+      "age": 58,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "You have an aide",
+    "There's a radio station in town",
+    "A household in town is about to move away for work, after somebody in it lost a job",
+    "No new employer is on its way to town"
+  ],
+  "fills": [
+    "Where they're going, and what the work is, come from the record of their move; in the lines it's Tulsa",
+    "'She' and 'her' for Odette, and 'he' for her husband, come from their records",
+    "Where Alvin's children went comes from his family's record; in the lines it's Denver",
+    "Odette's son and the crib, and Alvin's children, come from their families' records",
+    "If something really is on its way to town, box c8's first reply is the true one, and this scene waits"
+  ],
+  "sources": [
+    "Marketplace, on a radio swap show in a Texas hill town (December 13, 2018), read through a summary. A radio swap show: what it is, what size, what they want for it, and the host says it over again; a widow of 85 sells her husband's boots. Shape taken: people selling things on the air, and what it is they're really selling.",
+    "Flatwater Free Press, 'Lexington in limbo' (Nebraska), read through a summary. Families going to Kansas after the plant closed, and people saying somebody might come and take it over. Shape taken: the family that's going, and the promise nobody can back up.",
+    "Minnesota Public Radio, Kim MiLee's essay on leaving (September 21, 2010), read through a summary. A family with no work sells its good glasses for ten dollars before the drive. Shape taken: what gets sold."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "rhonda",
+      "text": "Okay! That was Swap Shop. If you want the canoe, call Phil. Don't call me about the canoe. And now I've got the mayor in here for a whole hour, God help us all. Say hi, Mayor.",
+      "replies": [
+        {
+          "text": "Hi, everybody.",
+          "next": "a2"
+        },
+        {
+          "text": "What's the matter with the canoe?",
+          "next": "a1b"
+        }
+      ]
+    },
+    {
+      "id": "a1b",
+      "who": "rhonda",
+      "text": "It has a hole in it. He was very up front about it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "It's a little room with two microphones and a window. Rhonda Skaggs has you on, and people call in. Priya Nair came down with you from the office, and she's on the other side of the glass with a legal pad. She's written SMILE on it.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "rhonda",
+      "text": "Line one! You're on with the mayor.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "alvin",
+      "text": "Yeah, I've got a chest freezer.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "rhonda",
+      "text": "Swap Shop's over, hon. You're on with the mayor.",
+      "next": "b4"
+    },
+    {
+      "id": "b4",
+      "who": "alvin",
+      "text": "Does the mayor want a freezer?",
+      "replies": [
+        {
+          "text": "How big is it?",
+          "next": "b5"
+        },
+        {
+          "text": "Does it work?",
+          "next": "b6"
+        },
+        {
+          "text": "Is there anything about the town you wanted to ask me?",
+          "next": "b7"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "who": "alvin",
+      "text": "You could get a deer in it. You'd have to fold it.",
+      "next": "b8"
+    },
+    {
+      "id": "b6",
+      "who": "alvin",
+      "text": "It did when I unplugged it.",
+      "next": "b8"
+    },
+    {
+      "id": "b7",
+      "who": "alvin",
+      "text": "No, you're all right. It's just the freezer.",
+      "next": "b8"
+    },
+    {
+      "id": "b8",
+      "who": "rhonda",
+      "text": "That's Alvin, everybody, and he has a freezer. Line two! Swap Shop's over. You're on with the mayor.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "odette",
+      "text": "Oh, no, is it over? I've been on hold since the canoe. Can I do it really fast?",
+      "next": "c2"
+    },
+    {
+      "id": "c2",
+      "who": "rhonda",
+      "text": "Go. Go, go.",
+      "next": "c3"
+    },
+    {
+      "id": "c3",
+      "who": "odette",
+      "text": "Okay. A couch, it's gray, it's a good couch. A kitchen table. Two twin beds, and a crib. A fish tank with the fish in it. And it all has to be gone by Thursday.",
+      "next": "c4"
+    },
+    {
+      "id": "c4",
+      "who": "rhonda",
+      "text": "Hon, that's a whole house! Who is this?",
+      "next": "c5"
+    },
+    {
+      "id": "c5",
+      "who": "odette",
+      "text": "It's Odette Freeman. We're going to Tulsa. My husband got on at a place out there. He's been looking here since they let him go, so.",
+      "next": "c6"
+    },
+    {
+      "id": "c6",
+      "who": "narrator",
+      "text": "For a second, nobody says anything. On the radio, that's a long time. Priya has quit writing.",
+      "next": "c7"
+    },
+    {
+      "id": "c7",
+      "who": "odette",
+      "text": "Am I still on? Okay. Well. The couch is gray.",
+      "next": "c8"
+    },
+    {
+      "id": "c8",
+      "who": "rhonda",
+      "text": "Mayor? You want to say something to her?",
+      "replies": [
+        {
+          "text": "Hang on to that couch. There's something coming. I can't say what yet.",
+          "next": "f1",
+          "lie": "Nothing's coming that you know of.",
+          "records": [
+            "You told Odette Freeman on the radio that something was coming"
+          ]
+        },
+        {
+          "text": "If he's got work in Tulsa, I'd go.",
+          "next": "g1",
+          "records": [
+            "You said on the radio that if there was work in Tulsa, you'd go"
+          ]
+        },
+        {
+          "text": "What would it take to keep you here?",
+          "next": "d1"
+        },
+        {
+          "text": "I'll buy the fish tank.",
+          "next": "d2",
+          "records": [
+            "You said on the radio you'd buy the Freemans' fish tank"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "odette",
+      "text": "The same thing, but here. Is there one?",
+      "replies": [
+        {
+          "text": "There's something coming. I can't say what yet.",
+          "next": "f1",
+          "lie": "Nothing's coming that you know of.",
+          "records": [
+            "You told Odette Freeman on the radio that something was coming"
+          ]
+        },
+        {
+          "text": "No. If he's got one in Tulsa, I'd go.",
+          "next": "g1",
+          "records": [
+            "You said on the radio that if there was work in Tulsa, you'd go"
+          ]
+        },
+        {
+          "text": "No. There isn't. I'm sorry.",
+          "next": "h1",
+          "records": [
+            "You told Odette Freeman on the radio you were sorry there was no work for her husband"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "who": "odette",
+      "text": "You will? It has two angelfish, and one we don't know what it is. You have to talk to him. My son does.",
+      "next": "d2b"
+    },
+    {
+      "id": "d2b",
+      "who": "rhonda",
+      "text": "That's it? They're leaving town, and you're getting the fish?",
+      "replies": [
+        {
+          "text": "No. Odette, hang on. There's something coming. I can't say what yet.",
+          "next": "f1",
+          "lie": "Nothing's coming that you know of.",
+          "records": [
+            "You told Odette Freeman on the radio that something was coming"
+          ]
+        },
+        {
+          "text": "If he's got work, Rhonda, they ought to go. I would.",
+          "next": "g1",
+          "records": [
+            "You said on the radio that if there was work in Tulsa, you'd go"
+          ]
+        },
+        {
+          "text": "I'm sorry there wasn't something here for him, Odette.",
+          "next": "h1",
+          "records": [
+            "You told Odette Freeman on the radio you were sorry there was no work for her husband"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "odette",
+      "text": "Are you serious? Here?",
+      "next": "f2"
+    },
+    {
+      "id": "f2",
+      "who": "rhonda",
+      "text": "You heard it here first!",
+      "next": "f3"
+    },
+    {
+      "id": "f3",
+      "who": "narrator",
+      "text": "She hits a button, and a whole crowd cheers. It's the one she uses for the high school scores.",
+      "next": "f4"
+    },
+    {
+      "id": "f4",
+      "who": "odette",
+      "text": "Oh, my gosh. Okay. I have to go tell him, he's got the beds apart. Okay! Never mind on the couch! Never mind, everybody!",
+      "next": "f5"
+    },
+    {
+      "id": "f5",
+      "who": "rhonda",
+      "text": "She hung up on us! Come on, then. What is it? Is it a plant?",
+      "replies": [
+        {
+          "text": "I can't say yet, Rhonda.",
+          "next": "f6"
+        },
+        {
+          "text": "Get her back on. I shouldn't have said that.",
+          "next": "f7",
+          "records": [
+            "You took it back on the radio the same hour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "who": "narrator",
+      "text": "Every light on the phone is on. Priya's got the legal pad pressed flat against the glass.",
+      "end": "It says, WHAT'S COMING?"
+    },
+    {
+      "id": "f7",
+      "who": "rhonda",
+      "text": "On the air?",
+      "next": "f7b"
+    },
+    {
+      "id": "f7b",
+      "who": "narrator",
+      "text": "She dials it three times, and everybody listens to the busy signal. Odette Freeman's calling everybody she knows.",
+      "end": "\"Well, she'll hear about it,\" Rhonda says, and she goes to line three."
+    },
+    {
+      "id": "g1",
+      "who": "rhonda",
+      "text": "Whoa! Did you just tell her to leave town?",
+      "replies": [
+        {
+          "text": "I told her to go where the work is.",
+          "next": "g2"
+        },
+        {
+          "text": "I wish they'd stay. I don't have anything for him.",
+          "next": "g3"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "who": "odette",
+      "text": "No, it's okay. That's what I said. He's the one I had to talk into it.",
+      "next": "g4"
+    },
+    {
+      "id": "g3",
+      "who": "odette",
+      "text": "I know you don't. He went everyplace there is. He went to some of them twice.",
+      "next": "g4"
+    },
+    {
+      "id": "g4",
+      "who": "rhonda",
+      "text": "Thank you, hon. The couch is gray, everybody. Line three! You're on with the mayor.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
+      "who": "alvin",
+      "text": "Yeah, it's Alvin again. I was going to let that go by. You don't tell people to go to Tulsa. You're the mayor. What do you think's going to be left here?",
+      "replies": [
+        {
+          "text": "They have kids, Alvin.",
+          "next": "g6"
+        },
+        {
+          "text": "You're right to be mad.",
+          "next": "g7"
+        },
+        {
+          "text": "I'd still tell them to go.",
+          "next": "g8"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "who": "alvin",
+      "text": "So do I! They're in Denver! Who do you think the freezer was for?",
+      "end": "He hangs up. Rhonda looks at line four for a while before she pushes it."
+    },
+    {
+      "id": "g7",
+      "who": "alvin",
+      "text": "I'm not mad. I just didn't like hearing it on the radio.",
+      "next": "g7b"
+    },
+    {
+      "id": "g7b",
+      "who": "alvin",
+      "text": "What does she want for the couch?",
+      "end": "Rhonda looks through the glass at Priya, and Priya puts the legal pad down."
+    },
+    {
+      "id": "g8",
+      "who": "alvin",
+      "text": "Well, that's a hell of a thing.",
+      "end": "He's not the last one. It's most of the hour. One woman calls up only to say she's from Tulsa, and it's very nice."
+    },
+    {
+      "id": "h1",
+      "who": "odette",
+      "text": "Yeah. Me, too. Thanks for just saying it. Everybody goes, \"Oh, don't go,\" and then they buy a lamp.",
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "who": "rhonda",
+      "text": "Well, somebody buy this girl's couch. It's gray. Hon, stay on, I'll get your number.",
+      "end": "Four people call about the couch before the hour's up. One of them's Alvin."
+    }
+  ]
+}

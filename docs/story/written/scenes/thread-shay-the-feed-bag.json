@@ -1,0 +1,456 @@
+{
+  "id": "thread-shay-the-feed-bag",
+  "title": "The back of a feed bag",
+  "stage": "in-office",
+  "tone": "tense",
+  "pattern": "Thread: Shay, and the sixth person",
+  "place": "The coat room, before a bill signing",
+  "people": [
+    {
+      "id": "shay",
+      "role": "a dog washer at a kennel who'd get the raise, and who spoke for the bill",
+      "example": "Shay Burdette",
+      "age": 27,
+      "knows_you": "Shook your hand at the capitol",
+      "wants": "To stand in the right place",
+      "knows": "What it's like to live on what she makes",
+      "has_wrong": "Thinks her boss is only there for the ride"
+    },
+    {
+      "id": "trish",
+      "role": "the owner of the kennel, who hired her last",
+      "example": "Trish Overby",
+      "age": 41,
+      "knows_you": "Not at all",
+      "wants": "For somebody to know it besides her",
+      "knows": "What the raise does to her books",
+      "has_wrong": "She's not sure she did the numbers right"
+    },
+    {
+      "id": "wes",
+      "role": "your aide, who runs the signing",
+      "example": "Wes Kimball",
+      "age": 29,
+      "knows_you": "Works for you",
+      "wants": "To start on time",
+      "knows": "How many pens there are",
+      "has_wrong": "",
+      "label": "Your aide"
+    },
+    {
+      "id": "denny",
+      "offstage": true,
+      "role": "another of the six at the kennel, who has three children",
+      "example": "Denny",
+      "age": 38,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "You have an aide",
+    "The bill to raise the minimum wage is on your desk, and you've said you'll sign it",
+    "Somebody who'd get the raise spoke for it at a hearing, and their mother is living",
+    "They work for a small place that can't cover the raise for everybody it has"
+  ],
+  "fills": [
+    "Who spoke for the bill comes from the hearing's record; in the lines it's Shay Burdette, who washes dogs",
+    "How many people the kennel has, and how many it could pay, come from its own books; in the lines it's six and five",
+    "Who was hired last comes from the kennel's record",
+    "When the raise starts comes from the bill",
+    "Whether the bill gets signed is the player's own act, afterward; the scene stops at the door",
+    "'She' and 'her' for Shay and Trish come from their records",
+    "Denny is somebody else who works at the kennel and has children; his name, his other job and how many he has come from his record",
+    "Shay's mother comes from her family's record"
+  ],
+  "sources": [
+    "CT Mirror, 'Lamont discovers the power of the pen' (July 9, 2019), read through a summary. A governor signs his name a few letters at a time so there are enough pens to give away, and one goes to somebody who spoke for the bill. Shape taken: the pens, and the person the bill is for standing next to them.",
+    "Remarks of the First Lady and Mrs. Lilly Ledbetter after a bill signing (White House archives). Shape taken: the one who's thanked is the one who won't get anything from it.",
+    "ABC15 and Connecticut Public, on small owners and the minimum wage (2024), read through summaries. Owners who are for their people, and are cutting their own pay, lunch hours or shifts to cover it. Shape taken: Trish, who isn't against it."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "narrator",
+      "text": "There's a bill on a table in the next room, and a lot of cameras pointed at it. You're in the room before that one, where everybody left their coats. Shay Burdette washes dogs at a kennel, and she got up and talked for this bill every time they'd let her, so she's going to stand next to you when you sign it.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "shay",
+      "text": "Do I look at you, or do I look at them? Somebody told me to look at the paper. I'm just going to look at the paper.",
+      "replies": [
+        {
+          "text": "Look at me if you get nervous.",
+          "next": "a3"
+        },
+        {
+          "text": "The paper's good.",
+          "next": "a4"
+        },
+        {
+          "text": "How does everybody at work feel about it?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "who": "shay",
+      "text": "That's worse! No offense.",
+      "next": "a6"
+    },
+    {
+      "id": "a4",
+      "who": "shay",
+      "text": "Okay. The paper. Good.",
+      "next": "a6"
+    },
+    {
+      "id": "a5",
+      "who": "shay",
+      "text": "They made a sign! It's got real paw prints on it. It took forever, the beagle wouldn't do it. And Trish closed for the whole day and drove me. She never closes.",
+      "next": "a6"
+    },
+    {
+      "id": "a6",
+      "who": "shay",
+      "text": "I have to pee. Do I have time to pee?",
+      "next": "a7"
+    },
+    {
+      "id": "a7",
+      "who": "wes",
+      "text": "You have four minutes. It's down on the left.",
+      "next": "a8"
+    },
+    {
+      "id": "a8",
+      "who": "narrator",
+      "text": "She runs. That leaves you with Wes Kimball, who's counting your pens, and with Shay's boss, Trish Overby. She's got two coats over her arm. One's hers, and one's Shay's.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "trish",
+      "text": "Hi. It's my kennel. I'm just the ride. Can I tell you something before she gets back? And then you can forget I said it.",
+      "replies": [
+        {
+          "text": "Sure.",
+          "next": "b3"
+        },
+        {
+          "text": "I'd rather she heard it, too.",
+          "next": "b2"
+        },
+        {
+          "text": "How long is it going to take?",
+          "next": "b2b"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "who": "trish",
+      "text": "No. You wouldn't.",
+      "next": "b3"
+    },
+    {
+      "id": "b2b",
+      "who": "wes",
+      "text": "We have three and a half.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "trish",
+      "text": "I have six people. I did it on the back of a feed bag, and I didn't like it, so I did it again on the computer. When this comes in, I can pay five.",
+      "replies": [
+        {
+          "text": "Who's the sixth?",
+          "next": "c1"
+        },
+        {
+          "text": "Are you asking me not to sign it?",
+          "next": "c2"
+        },
+        {
+          "text": "Why did you bring her here, then?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "narrator",
+      "text": "She looks down at the coats.",
+      "next": "c1b"
+    },
+    {
+      "id": "c1b",
+      "who": "trish",
+      "text": "I always go by who came last. She came last.",
+      "next": "d0"
+    },
+    {
+      "id": "c2",
+      "who": "trish",
+      "text": "No! God, no. They ought to get it. Denny washes trucks all night and then he comes to me. I'm not asking you for anything. It's just that it's her. Shay was the last one I hired.",
+      "next": "d0"
+    },
+    {
+      "id": "c3",
+      "who": "trish",
+      "text": "She'd already painted the sign! What was I going to say? It's her. She was the last one I hired, and I always go by that.",
+      "next": "d0"
+    },
+    {
+      "id": "d0",
+      "who": "narrator",
+      "text": "Down the hall, the hand dryer comes on.",
+      "replies": [
+        {
+          "text": "Does she know?",
+          "next": "d1"
+        },
+        {
+          "text": "Is there any way you could keep six?",
+          "next": "d2"
+        },
+        {
+          "text": "You have to tell her. Now.",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "trish",
+      "text": "I was going to do it after. In a week or two. I thought she could have today.",
+      "next": "e0"
+    },
+    {
+      "id": "d2",
+      "who": "trish",
+      "text": "If nobody's dog gets sick, and nobody cancels, and the van starts? I don't know. I'm not that good on the computer. I might have it wrong.",
+      "next": "e0"
+    },
+    {
+      "id": "d3",
+      "who": "trish",
+      "text": "Here? With the pens?",
+      "next": "e0"
+    },
+    {
+      "id": "e0",
+      "who": "shay",
+      "text": "There aren't any towels, there's just the blower. What? What's the matter? Did I miss it?",
+      "replies": [
+        {
+          "text": "Nothing's the matter. You're right on time.",
+          "next": "f1",
+          "lie": "Her boss just told you she's the one who'll be let go.",
+          "records": [
+            "You told Shay Burdette nothing was the matter"
+          ]
+        },
+        {
+          "text": "Trish has something to tell you.",
+          "next": "f2"
+        },
+        {
+          "text": "Trish thinks she can only keep five of you after this.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "wes",
+      "text": "You sign a few letters with each one, so there's enough to go around. She gets the first one.",
+      "next": "f1b"
+    },
+    {
+      "id": "f1b",
+      "who": "shay",
+      "text": "Do I get to keep it? Trish! I get to keep it!",
+      "next": "f1c"
+    },
+    {
+      "id": "f1c",
+      "who": "trish",
+      "text": "That's great, honey.",
+      "replies": [
+        {
+          "text": "(Go on in.)",
+          "next": "f1d"
+        },
+        {
+          "text": "Shay, hold on. Trish can only keep five of you after this.",
+          "next": "f3"
+        }
+      ]
+    },
+    {
+      "id": "f1d",
+      "who": "narrator",
+      "text": "Wes opens the door, and it's very bright in there, and people are already clapping. There's a big sheet of cardboard with paw prints all over it.",
+      "end": "Shay looks at the paper.",
+      "records": [
+        "Shay Burdette doesn't know what Trish told you"
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "trish",
+      "text": "It's nothing. It's numbers. We'll talk about it in the car.",
+      "next": "f2b"
+    },
+    {
+      "id": "f2b",
+      "who": "shay",
+      "text": "What numbers?",
+      "next": "g1"
+    },
+    {
+      "id": "f3",
+      "who": "trish",
+      "text": "Oh, don't. Not like that.",
+      "next": "f3b"
+    },
+    {
+      "id": "f3b",
+      "who": "shay",
+      "text": "Five out of who?",
+      "next": "g1"
+    },
+    {
+      "id": "g1",
+      "who": "narrator",
+      "text": "Trish is still holding both coats. She holds one of them out, and then she takes it back.",
+      "next": "g2"
+    },
+    {
+      "id": "g2",
+      "who": "shay",
+      "text": "Is it me?",
+      "next": "g3"
+    },
+    {
+      "id": "g3",
+      "who": "trish",
+      "text": "You were last, honey.",
+      "next": "g4"
+    },
+    {
+      "id": "g4",
+      "who": "shay",
+      "text": "Did you count Wednesdays, though? I don't work Wednesdays.",
+      "next": "g5"
+    },
+    {
+      "id": "g5",
+      "who": "trish",
+      "text": "I counted everything.",
+      "next": "g6"
+    },
+    {
+      "id": "g6",
+      "who": "wes",
+      "text": "Governor? They're asking if we're close.",
+      "next": "g7"
+    },
+    {
+      "id": "g7",
+      "who": "shay",
+      "text": "So are you still going to sign it?",
+      "replies": [
+        {
+          "text": "Yes.",
+          "next": "h1",
+          "records": [
+            "You told Shay Burdette you'd sign the raise anyway"
+          ]
+        },
+        {
+          "text": "What do you want me to do?",
+          "next": "h2"
+        },
+        {
+          "text": "Not today.",
+          "next": "h3",
+          "records": [
+            "You told Shay Burdette you wouldn't sign the raise that day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "who": "shay",
+      "text": "Okay. Good. No, that's good. This guy Denny at work has three kids.",
+      "next": "h1b"
+    },
+    {
+      "id": "h1b",
+      "who": "narrator",
+      "text": "She wipes her hands on her dress. They were dry already. Then she goes and stands by the door, where Wes showed her.",
+      "next": "h1c"
+    },
+    {
+      "id": "h1c",
+      "who": "shay",
+      "text": "Do I still get a pen?",
+      "end": "Wes gives her two.",
+      "records": [
+        "You told Shay Burdette the truth before the signing"
+      ]
+    },
+    {
+      "id": "h2",
+      "who": "shay",
+      "text": "Don't ask me that! I wash dogs! You're the governor!",
+      "replies": [
+        {
+          "text": "Then I'm signing it.",
+          "next": "h1",
+          "records": [
+            "You told Shay Burdette you'd sign the raise anyway"
+          ]
+        },
+        {
+          "text": "Then I'm not. Not today.",
+          "next": "h3",
+          "records": [
+            "You told Shay Burdette you wouldn't sign the raise that day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "who": "trish",
+      "text": "No. No, no, no. I didn't ask for that! I said I wasn't asking!",
+      "next": "h3b"
+    },
+    {
+      "id": "h3b",
+      "who": "wes",
+      "text": "There are people out there with a sign.",
+      "next": "h3c"
+    },
+    {
+      "id": "h3c",
+      "who": "shay",
+      "text": "My mom took two buses. What do I tell my mom? What do I tell everybody at work?",
+      "end": "Nobody's opened the door yet. You can hear it getting quiet in there.",
+      "records": [
+        "You told Shay Burdette the truth before the signing"
+      ]
+    }
+  ]
+}

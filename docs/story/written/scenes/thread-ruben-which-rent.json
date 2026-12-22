@@ -1,0 +1,249 @@
+{
+  "id": "thread-ruben-which-rent",
+  "title": "Which rent",
+  "stage": "in-office",
+  "tone": "serious",
+  "pattern": "Thread: Ruben, and the ticket",
+  "place": "A hotel ballroom, before a dinner",
+  "people": [
+    {
+      "id": "yesenia",
+      "role": "Ruben Salcedo's wife, who sets tables for a banquet company",
+      "example": "Yesenia Salcedo",
+      "age": 31,
+      "knows_you": "From what her husband told her, and from your speech",
+      "wants": "To get her tables done, and to tell somebody about Ruben's trip",
+      "knows": "There was a program that flew him to Washington",
+      "has_wrong": "There wasn't",
+      "label": "The woman with the forks"
+    },
+    {
+      "id": "ruben",
+      "offstage": true,
+      "role": "the man from the plane",
+      "example": "Ruben Salcedo",
+      "age": 33,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're in Congress",
+    "You told Lindsay Tran to put Ruben Salcedo's rent money in a speech",
+    "You've given a speech for the rent bill, or against it, since then",
+    "The Salcedos' rent notice is still open"
+  ],
+  "fills": [
+    "What she does for a living comes from her own record; the scene needs a job with other people's tables in it",
+    "'She' and 'her' for her, and 'he' for her husband, come from their records",
+    "How many people the hotel let go comes from its record; in the lines it's a whole bunch",
+    "Who the dinner is for comes from the calendar"
+  ],
+  "sources": [
+    "Santa Barbara Corpus of Spoken American English, SBC052 (University of California, Santa Barbara), read through a summary. A family passes a phone around. Shape taken: she goes on about something else while she's working it out."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "yesenia",
+      "text": "Not there! I haven't done the forks on that one.",
+      "next": "a1b"
+    },
+    {
+      "id": "a1b",
+      "who": "narrator",
+      "text": "You're the speaker, and you're an hour early, and nobody's here yet but the woman setting the tables. She's about thirty, in a white shirt and a black vest, with a whole fistful of forks.",
+      "replies": [
+        {
+          "text": "Where should I be?",
+          "next": "a2"
+        },
+        {
+          "text": "I can stand.",
+          "next": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "who": "yesenia",
+      "text": "Are you talking tonight? Then you're at one. Everybody who talks is at one.",
+      "next": "a4"
+    },
+    {
+      "id": "a3",
+      "who": "yesenia",
+      "text": "You'd be standing for an hour. Sit, sit. I'll go around you.",
+      "next": "a4"
+    },
+    {
+      "id": "a4",
+      "who": "narrator",
+      "text": "Then she gets a better look at you, and she puts her other hand flat on her chest. The tag on her vest says YESENIA.",
+      "next": "a5"
+    },
+    {
+      "id": "a5",
+      "who": "yesenia",
+      "text": "It's you! You met my husband! Ruben Salcedo? He flew out there, he had all those cards? He fixed your chairs?",
+      "replies": [
+        {
+          "text": "I remember him. How is he?",
+          "next": "b1"
+        },
+        {
+          "text": "I'm sorry. I meet so many people.",
+          "next": "b2",
+          "lie": "You remember him.",
+          "records": [
+            "You told Yesenia Salcedo you didn't remember her husband"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "who": "yesenia",
+      "text": "He's good. He talks about you like you're his cousin. I said, \"Did you get a picture?\" No! They fly him across the country for free, and he doesn't get one picture.",
+      "next": "c1"
+    },
+    {
+      "id": "b2",
+      "who": "yesenia",
+      "text": "No, I'll bet you do. Well, he remembers you. They flew him out there for free, he'd never been on a plane. I had to hear about the ginger ale.",
+      "next": "c1"
+    },
+    {
+      "id": "c1",
+      "who": "yesenia",
+      "text": "And I saw your speech, somebody sent it to me. The one with the man who spent the rent on a plane ticket and never told his wife? I was so mad. I said to Ruben, \"Who does that?\" I felt so bad for her.",
+      "replies": [
+        {
+          "text": "What did Ruben say?",
+          "next": "d1"
+        },
+        {
+          "text": "That's just something somebody told me.",
+          "next": "d2"
+        },
+        {
+          "text": "Is there any coffee back there?",
+          "next": "d3"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "who": "yesenia",
+      "text": "He said, \"Huh.\" He took the trash out.",
+      "next": "e0"
+    },
+    {
+      "id": "d2",
+      "who": "yesenia",
+      "text": "No, I know. You change it around, so nobody knows who it is.",
+      "next": "e0"
+    },
+    {
+      "id": "d3",
+      "who": "yesenia",
+      "text": "There will be. They don't bring it out until...",
+      "next": "e0"
+    },
+    {
+      "id": "e0",
+      "who": "narrator",
+      "text": "She does a fork, and a fork, and a fork. Then she's got one in her hand, and the place where it goes is right in front of her, and she doesn't put it down.",
+      "next": "e1"
+    },
+    {
+      "id": "e1",
+      "who": "yesenia",
+      "text": "What's it called? The program. That flew him out.",
+      "replies": [
+        {
+          "text": "You ought to ask Ruben.",
+          "next": "f1"
+        },
+        {
+          "text": "I'd have to look it up.",
+          "next": "f2",
+          "lie": "There isn't any program.",
+          "records": [
+            "You told Yesenia Salcedo you'd look up the program that flew Ruben out"
+          ]
+        },
+        {
+          "text": "There isn't one.",
+          "next": "f3",
+          "records": [
+            "You told Yesenia Salcedo there wasn't any program"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "who": "yesenia",
+      "text": "I'm asking you, though.",
+      "end": "She waits a little longer than she has to. Then she goes on to the next table, and you hear the forks go down, one at a time, all the way across the room.",
+      "records": [
+        "You wouldn't tell Yesenia Salcedo about the program"
+      ]
+    },
+    {
+      "id": "f2",
+      "who": "yesenia",
+      "text": "Would you? Because they let a whole bunch of them go at that hotel, and they'd all go.",
+      "end": "She prints three names on the back of a place card, with a number next to each one, so you can find them.",
+      "records": [
+        "Three people from the hotel are waiting to hear from you about the program"
+      ]
+    },
+    {
+      "id": "f3",
+      "who": "yesenia",
+      "text": "So which rent was it?",
+      "next": "f3b"
+    },
+    {
+      "id": "f3b",
+      "who": "narrator",
+      "text": "The doors open at the far end, and the first people come in with their drinks.",
+      "replies": [
+        {
+          "text": "It was yours.",
+          "next": "f4",
+          "records": [
+            "You told Yesenia Salcedo it was her rent"
+          ]
+        },
+        {
+          "text": "He was trying to help you both.",
+          "next": "f5"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "who": "yesenia",
+      "text": "You're at one. It's up front.",
+      "end": "Somebody else brings your plate, and somebody else takes it away.",
+      "records": [
+        "Yesenia Salcedo knows what the ticket was bought with"
+      ]
+    },
+    {
+      "id": "f5",
+      "who": "yesenia",
+      "text": "I know what he was trying to do. He does that. What were you trying to do?",
+      "end": "A man with a name tag pulls out the chair next to yours, and asks her if there's a vegetarian plate.",
+      "records": [
+        "Yesenia Salcedo knows what the ticket was bought with"
+      ]
+    }
+  ]
+}

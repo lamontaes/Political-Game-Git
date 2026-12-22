@@ -1,0 +1,140 @@
+{
+  "id": "thread-shay-wednesdays",
+  "title": "Wednesdays",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: Shay, and the sixth person",
+  "place": "The kennel",
+  "people": [
+    {
+      "id": "shay",
+      "role": "the dog washer who stood next to you when you signed the raise",
+      "example": "Shay Burdette",
+      "age": 27,
+      "knows_you": "You told her the truth when you didn't have to",
+      "wants": "For you to see the place",
+      "knows": "She still has a job",
+      "has_wrong": "Why"
+    },
+    {
+      "id": "trish",
+      "role": "the owner of the kennel",
+      "example": "Trish Overby",
+      "age": 41,
+      "knows_you": "She told you something in a coat room once",
+      "wants": "To say it to somebody",
+      "knows": "What's really paying for the sixth person",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the governor",
+    "You signed the raise in the minimum wage",
+    "You told Shay Burdette the truth before the signing",
+    "Shay Burdette still works at the kennel",
+    "Trish Overby has quit taking any money out of the kennel for herself"
+  ],
+  "fills": [
+    "How many people the kennel has comes from its own record; in the lines it's six",
+    "'She' and 'her' for Shay and Trish come from their records",
+    "Trish's husband, and that he's working, come from her family's record"
+  ],
+  "sources": [
+    "ABC15, on the minimum wage going up in 22 states, read through a summary. A restaurant owner who has let nobody go, and takes less herself so she can pay them. Shape taken: Trish.",
+    "Connecticut Public, on small owners and the state's minimum wage (June 10, 2024), read through a summary. An owner who hasn't taken a paycheck since she opened. Shape taken: the same."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "shay",
+      "text": "WHAT?",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "Shay Burdette wrote and asked you to come and see the kennel, so you came. It's one long room full of dogs, and they've all noticed you.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "shay",
+      "text": "I SAID, IT WAS WEDNESDAYS! I TOLD HER! I DON'T WORK WEDNESDAYS! SHE WENT BACK AND COUNTED IT AGAIN, AND SHE CAN KEEP ALL SIX OF US!",
+      "replies": [
+        {
+          "text": "THAT'S GREAT!",
+          "next": "a4"
+        },
+        {
+          "text": "WHAT?",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "shay",
+      "text": "I KNOW! HANG ON, HE'S EATING THE HOSE!",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "shay",
+      "text": "WEDNESDAYS! HANG ON, HE'S EATING THE HOSE!",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "narrator",
+      "text": "Trish Overby pulls you into the office and shuts the door, and that cuts the noise about in half. She has on rubber boots, and she's got a leash around her neck that she seems to have forgotten.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "trish",
+      "text": "There weren't any Wednesdays. I took those out the first time. I just quit paying me.",
+      "replies": [
+        {
+          "text": "How long can you do that?",
+          "next": "c1"
+        },
+        {
+          "text": "You have to tell her.",
+          "next": "c2"
+        },
+        {
+          "text": "Why are you telling me?",
+          "next": "c3"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "trish",
+      "text": "My husband's working. So, until he does our taxes.",
+      "end": "Shay bangs on the glass. She's got the beagle in one arm, and she makes him wave.",
+      "records": [
+        "Trish Overby told you she isn't paying herself"
+      ]
+    },
+    {
+      "id": "c2",
+      "who": "trish",
+      "text": "You tell her. Look at her.",
+      "end": "Shay's soaked to the elbows, and she's singing something. You can't hear what it is.",
+      "records": [
+        "Trish Overby told you she isn't paying herself"
+      ]
+    },
+    {
+      "id": "c3",
+      "who": "trish",
+      "text": "I don't know! I see you, and it comes out.",
+      "end": "Then she opens the door, and nobody can hear anybody after that.",
+      "records": [
+        "Trish Overby told you she isn't paying herself"
+      ]
+    }
+  ]
+}

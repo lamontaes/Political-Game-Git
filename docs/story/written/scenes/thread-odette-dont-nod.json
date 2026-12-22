@@ -1,0 +1,176 @@
+{
+  "id": "thread-odette-dont-nod",
+  "title": "Don't nod",
+  "stage": "in-office",
+  "tone": "light",
+  "pattern": "Thread: Odette, and the couch",
+  "place": "The dentist's chair",
+  "people": [
+    {
+      "id": "joelle",
+      "role": "a hygienist who cleans your teeth, with a sister in another state",
+      "example": "Joelle Ruddock",
+      "age": 36,
+      "knows_you": "She's cleaned your teeth for years",
+      "wants": "To be told yes or no",
+      "knows": "They need hygienists where her sister lives",
+      "has_wrong": "Thinks you know",
+      "label": "The hygienist"
+    },
+    {
+      "id": "odette",
+      "offstage": true,
+      "role": "the woman who had the couch",
+      "example": "Odette Freeman",
+      "age": 31,
+      "knows_you": "",
+      "wants": "",
+      "knows": "",
+      "has_wrong": ""
+    }
+  ],
+  "needs": [
+    "You're the mayor",
+    "You said on the radio that if there was work in Tulsa, you'd go",
+    "The Freemans have moved away"
+  ],
+  "fills": [
+    "Where the Freemans went comes from the record of their move; in the lines it's Tulsa",
+    "Her sister and her children, and where the sister lives, come from her family's record; in the lines it's Knoxville; if there's no sister, it's a cousin"
+  ],
+  "sources": [
+    "RDH magazine, 'Misery loves company,' a column for hygienists, read through a summary. What gets said over the chair between a hygienist and a patient, and who has to sit there and take it. Shape taken: turned around, so the one in the chair is the one who can't answer.",
+    "Flatwater Free Press, 'Lexington in limbo' (Nebraska), read through a summary. People working out one at a time whether to go where a sister or a cousin is. Shape taken: Knoxville."
+  ],
+  "start": "a1",
+  "nodes": [
+    {
+      "id": "a1",
+      "who": "joelle",
+      "text": "Open. Wider. Turn toward me a little. You've been flossing! No, you haven't.",
+      "next": "a2"
+    },
+    {
+      "id": "a2",
+      "who": "narrator",
+      "text": "Joelle Ruddock's cleaning your teeth, and she talks the whole time. She's got both hands in there, and a mirror, and a hook.",
+      "next": "a3"
+    },
+    {
+      "id": "a3",
+      "who": "joelle",
+      "text": "So the Freemans got there okay. Odette sent me a picture. They have a hill! The kids were lying down on it. She said to say hi, if I saw you.",
+      "swaps": [
+        {
+          "when": "You said on the radio you'd buy the Freemans' fish tank",
+          "text": "So the Freemans got there okay. Odette sent me a picture. They have a hill! The kids were lying down on it. She said to say hi, if I saw you, and her son wants to know how the fish is."
+        }
+      ],
+      "replies": [
+        {
+          "text": "(Nod.)",
+          "next": "a4"
+        },
+        {
+          "text": "(Say, \"That's good.\")",
+          "next": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "who": "joelle",
+      "text": "Don't nod! I've got a hook in there.",
+      "next": "b1"
+    },
+    {
+      "id": "a5",
+      "who": "narrator",
+      "text": "It comes out, \"Ahs goo.\"",
+      "next": "a5b"
+    },
+    {
+      "id": "a5b",
+      "who": "joelle",
+      "text": "It is good. I know.",
+      "next": "b1"
+    },
+    {
+      "id": "b1",
+      "who": "joelle",
+      "text": "I was at a red light when I heard you say it. I was so mad! I yelled at the radio. I said, \"You can't tell people to go! You're the mayor!\" This man in the next car was looking at me. And then I got home, and I was still mad, and I looked at my house.",
+      "next": "b2"
+    },
+    {
+      "id": "b2",
+      "who": "narrator",
+      "text": "She's quit scraping. The hook's still in there.",
+      "next": "b3"
+    },
+    {
+      "id": "b3",
+      "who": "joelle",
+      "text": "My sister's in Knoxville. They can't get hygienists down there, they're begging for them. I've got the thing all filled out, it's on my refrigerator, the kids keep putting magnets on it. So would you say it to me? If it was me? Would you say go?",
+      "replies": [
+        {
+          "text": "(Nod.)",
+          "next": "c1",
+          "records": [
+            "You nodded when Joelle Ruddock asked if she should leave town"
+          ]
+        },
+        {
+          "text": "(Shake your head.)",
+          "next": "c2",
+          "records": [
+            "You shook your head when Joelle Ruddock asked if she should leave town"
+          ]
+        },
+        {
+          "text": "(Hold still.)",
+          "next": "c3"
+        },
+        {
+          "text": "(Try to tell her.)",
+          "next": "c4"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "who": "joelle",
+      "text": "Don't nod! Wait. Was that a yes? Okay. Okay. Wow.",
+      "end": "She doesn't talk for the rest of it. At the end, she writes your next cleaning on a little card. \"Somebody'll see you then,\" she says."
+    },
+    {
+      "id": "c2",
+      "who": "joelle",
+      "text": "No? You told Odette to! Is that because of me, or because of your teeth?",
+      "end": "You can't tell her that, either. She writes your next cleaning on a little card. \"I'll see you then,\" she says. \"I guess.\""
+    },
+    {
+      "id": "c3",
+      "who": "joelle",
+      "text": "Is that you not saying? Or are you holding still because I told you to?",
+      "end": "She waits a second, and then she goes back in on the other side.",
+      "records": [
+        "Joelle Ruddock asked if she should leave town, and you held still"
+      ]
+    },
+    {
+      "id": "c4",
+      "who": "narrator",
+      "text": "You say all of it. It's a pretty good answer, and it's nothing but vowels.",
+      "next": "c4b"
+    },
+    {
+      "id": "c4b",
+      "who": "joelle",
+      "text": "Uh-huh. Uh-huh. No, you're right. That's what my sister said.",
+      "end": "She looks a lot better. She gives you a new toothbrush, and she never does say what it was you told her.",
+      "records": [
+        "Joelle Ruddock thinks you told her to do what her sister said"
+      ]
+    }
+  ]
+}
