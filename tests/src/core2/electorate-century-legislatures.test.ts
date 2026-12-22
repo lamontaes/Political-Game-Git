@@ -11,10 +11,10 @@ import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { partySide } from "../../../src/core2/appointments";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
 import {
   centuryLegislatures,
   centuryOf,
-  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import {
   choosesPresident,

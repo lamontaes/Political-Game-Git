@@ -153,13 +153,13 @@ export {
   presidencyPartyTerms,
   runCentury,
   runLegislatures,
-  setCenturyOpening,
   type Century,
   type CenturyCongress,
   type CenturyPresidency,
   type CenturySeat,
   type CenturySeatRace,
 } from "../electorate-century";
+export { setCenturyOpening } from "../century-opening";
 export { partyKeyIssues } from "../electorate-century-laws";
 export type { PartyPositions, PartyStand } from "../electorate-century-laws";
 

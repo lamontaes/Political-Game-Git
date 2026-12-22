@@ -57,6 +57,7 @@ import {
   lawInForceToday,
   yesLevels,
 } from "./laws";
+import { centuryWorldKey } from "../century-opening";
 import { worldOffsetUnit } from "../world-draw";
 import lawParameters from "../data/laws/reach-group-b-parameters.json" with { type: "json" };
 import salesTaxBase from "../data/laws/sales-tax-base.json" with { type: "json" };
@@ -2190,7 +2191,7 @@ const residenceLaw = new Map<
   { chain: LawChain; rows: readonly LawRowInput[] } | null
 >();
 function residenceLawFor(seed: string, startedAt: string, placeId: string) {
-  const key = `${seed}|${startedAt}|${placeId}`;
+  const key = `${centuryWorldKey(seed)}|${startedAt}|${placeId}`;
   if (residenceLaw.has(key)) return residenceLaw.get(key)!;
   let found: { chain: LawChain; rows: readonly LawRowInput[] } | null = null;
   const place = corePlaceByJurisdictionId(placeId as never);

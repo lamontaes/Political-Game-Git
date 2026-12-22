@@ -8,10 +8,10 @@
  */
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
 import {
   centuryOf,
   centuryStateVote,
-  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { partyKeyIssues } from "../../../src/core2/electorate-century-laws";
 import { gameStartDate } from "../../../src/core2/game-start";

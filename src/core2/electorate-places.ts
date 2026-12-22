@@ -37,6 +37,7 @@ import { districtIdentityCatalog } from "../districts/catalog";
 import { placeCountyPopulationShares, placeStateKey } from "./place-map";
 import { lazyValue, readJsonData } from "./reference/lazy-data";
 import { worldOffsetUnit } from "./world-draw";
+import { centuryWorldKey } from "./century-opening";
 import {
   centuryCongressRoster,
   centuryDistrictLean,
@@ -766,16 +767,18 @@ const rosters = new Map<string, WorldRoster>();
 /**
  * This world's roster of the legislatures and Congress, as its century from 1925 left them on
  * day one (electorate-century.ts): the chambers it elects on party ballots and every seat in
- * Congress. A chamber elected without party labels has no party count. Built once per world.
+ * Congress. A chamber elected without party labels has no party count. Built once per world: two
+ * towns on one seed have their own legislatures.
  */
 export function worldRoster(seed: string): WorldRoster {
-  const known = rosters.get(seed);
+  const key = centuryWorldKey(seed);
+  const known = rosters.get(key);
   if (known) return known;
   const world = {
     places: centuryLegislatureRoster(seed),
     congress: centuryCongressRoster(seed),
   };
-  rosters.set(seed, world);
+  rosters.set(key, world);
   return world;
 }
 

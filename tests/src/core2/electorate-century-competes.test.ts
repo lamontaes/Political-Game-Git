@@ -12,10 +12,10 @@ import type {
   CandidateInputs,
   RaceConditions,
 } from "../../../src/core2/electorate-inputs";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
 import {
   centuryOf,
   centuryParameter,
-  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { gameStartDate } from "../../../src/core2/game-start";
 

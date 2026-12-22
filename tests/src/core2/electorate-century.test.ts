@@ -13,10 +13,10 @@ import {
   candidateReasons,
   electorateParameter,
 } from "../../../src/core2/electorate-inputs";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
 import {
   centuryOf,
   centuryPresidency,
-  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { presidentElection } from "../../../src/core2/modules/national-opinion";

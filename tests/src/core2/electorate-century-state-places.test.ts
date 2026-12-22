@@ -8,10 +8,8 @@
  */
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import {
-  centuryOf,
-  setCenturyOpening,
-} from "../../../src/core2/electorate-century";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
+import { centuryOf } from "../../../src/core2/electorate-century";
 import {
   publishedStatePlaces,
   statePlaces,

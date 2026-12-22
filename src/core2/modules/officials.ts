@@ -79,6 +79,7 @@ import {
   vacateUnheldSeat,
 } from "./offices";
 import { filingRequirements, minimumAgeForOffice } from "./elections";
+import { registerDerivedCache } from "../snapshot";
 import { VIEWS_DATA, stanceOn } from "./views";
 
 export const OFFICIALS_MODULE_ID = "core2-officials-v1";
@@ -1460,8 +1461,12 @@ interface BodyRead {
   readonly wings: Map<string, number>;
 }
 
-let readDate = "";
-const reads = new Map<string, BodyRead>();
+/** Today's reads, by world: two worlds open at once can stand on one date. */
+const bodyReads = new WeakMap<
+  CoreAPI["state"],
+  { readonly date: string; readonly reads: Map<string, BodyRead> }
+>();
+registerDerivedCache(bodyReads);
 
 type Stances = readonly { question: string; position: number }[];
 
@@ -1474,10 +1479,13 @@ const stanceOf = (row: OfficialRow, stances: Stances) =>
 
 /** What a body's parties and wings make of a bill (read once per bill a day). */
 function bodyRead(api: CoreAPI, body: string, stances: Stances): BodyRead {
-  if (readDate !== api.state.date) {
-    reads.clear();
-    readDate = api.state.date;
-  }
+  let today = bodyReads.get(api.state);
+  if (today?.date !== api.state.date)
+    bodyReads.set(
+      api.state,
+      (today = { date: api.state.date, reads: new Map() }),
+    );
+  const { reads } = today;
   const key = `${body}|${JSON.stringify(stances)}`;
   const held = reads.get(key);
   if (held) return held;

@@ -7,10 +7,8 @@
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import {
-  centurySeatRace,
-  setCenturyOpening,
-} from "../../../src/core2/electorate-century";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
+import { centurySeatRace } from "../../../src/core2/electorate-century";
 import { buildPopulation } from "../../../src/core2/population";
 import { createLifeCore } from "../../../src/core2/life";
 import { gameStartDate } from "../../../src/core2/game-start";

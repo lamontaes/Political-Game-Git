@@ -24,7 +24,7 @@ import jobsData from "../../../src/core2/data/jobs/jobs.json" with { type: "json
 import { macroCoreData } from "../../../src/core2/modules/macro";
 import { parameter } from "../../../src/core2/parameters";
 import { stateOpeningLawRows } from "../../../src/core2/modules/laws";
-import { setCenturyOpening } from "../../../src/core2/electorate-century";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { placeStateKeys } from "../../../src/core2/places";
 import { startPublicJob } from "../../../src/core2/public-payroll";

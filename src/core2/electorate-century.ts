@@ -27,6 +27,13 @@
  * steps.
  */
 import {
+  centuryWorldKey,
+  openingOf,
+  townPlaceOf,
+  townSittingOf,
+  townStateOf,
+} from "./century-opening";
+import {
   setCenturyAmountReader,
   setCenturyQuestionReader,
 } from "./laws-starting";
@@ -62,7 +69,6 @@ import { worldLevel } from "./world-draw";
 import { pastParameter } from "./past-reads";
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import { readinessOf } from "./turnout";
-import { gameStartDate } from "./game-start";
 import {
   localOfficesForPlace,
   partisanBallot,
@@ -98,44 +104,6 @@ const ELECTORS = electorsData as unknown as {
   toWin: number;
   states: Record<string, number>;
 };
-
-const openings = new Map<string, string>();
-
-/**
- * Records what a world's century runs up to, by its seed: the day the world opens on and the
- * played town's state, sitting and place, before anything reads the offices.
- */
-const townStates = new Map<string, string>();
-/** The played state's last regular sitting before day one, named by the build (`tooling/past-sessions.ts`). */
-const townSittings = new Map<
-  string,
-  { year: number; conveneAt: string; adjournAt: string }
->();
-
-/** The played town's place key: its own and its county's offices are counted seat by seat. */
-const townPlaces = new Map<string, { key: string; geoid: string }>();
-
-export function setCenturyOpening(
-  seed: string,
-  startDate?: string,
-  /** The played town's state (`US-XX`): its legislature is counted seat by seat. */
-  townState?: string,
-  /** The played state's last regular sitting before day one, which the real bill engine runs. */
-  sitting?: { year: number; conveneAt: string; adjournAt: string },
-  /** The played town's place key and geoid: its mayor, council and county offices are run from 1925. */
-  townPlace?: { key: string; geoid: string },
-): void {
-  if (startDate) openings.set(seed, startDate);
-  if (townState) townStates.set(seed, townState);
-  if (townPlace) townPlaces.set(seed, townPlace);
-  if (sitting) townSittings.set(seed, sitting);
-  else townSittings.delete(seed);
-}
-
-/** The day a world's century runs up to: the one its build recorded, else the game's start. */
-function openingOf(seed: string): string {
-  return openings.get(seed) ?? gameStartDate();
-}
 
 /** One state's popular vote for President in a century election. */
 export interface CenturyStateVote {
@@ -1166,7 +1134,7 @@ function openingLegislatures(
 ): Map<string, CenturySeat> {
   const first = centuryParameter("centuryFirstYear");
   const seats = new Map<string, CenturySeat>();
-  const townState = townStates.get(seed);
+  const townState = townStateOf(seed);
   for (const stateKey of Object.keys(STATE_OFFICES).sort()) {
     if (only && stateKey !== only) continue;
     for (const entry of stateOffices(stateKey, "", startDate)) {
@@ -2002,8 +1970,17 @@ export function* runCentury(
   return century;
 }
 
-const legislatureRuns = new Map<string, Map<string, CenturySeat>>();
-const localRuns = new Map<string, ReadonlyMap<string, CenturySeat>>();
+/** What a full pass left, kept whole: a second town on the same seed has its own. */
+interface LegislatureRun {
+  readonly seats: ReadonlyMap<string, CenturySeat>;
+  /** The played town's own offices, which ran beside the legislatures. */
+  readonly local: ReadonlyMap<string, CenturySeat>;
+  readonly laws: ReadonlyMap<string, CenturyLaw>;
+  readonly amounts: ReadonlyMap<string, CenturyAmount>;
+  readonly districtLeans: Readonly<Record<string, number>>;
+  readonly pastPlan?: PastSessionPlan;
+}
+const legislatureRuns = new Map<string, LegislatureRun>();
 
 /**
  * The played state's last regular sitting before day one, the one the real bill engine runs in a
@@ -2025,8 +2002,6 @@ export interface PastSessionPlan {
   >;
 }
 
-const pastPlans = new Map<string, PastSessionPlan>();
-
 /**
  * The century's state legislatures, a pass of their own after the century's other offices: no
  * President, member of Congress or statewide officer reads a legislature's count, so it is run on
@@ -2042,16 +2017,14 @@ export function* runLegislatures(
   ReadonlyMap<string, CenturySeat>
 > {
   const years = centuryYears(startDate);
-  const key = `${seed}|${years.at(-1) ?? ""}`;
+  const key = centuryWorldKey(seed, startDate);
   const known = legislatureRuns.get(key);
   if (known) {
     yield { year: years.at(-1) ?? 0, done: years.length, total: years.length };
-    return known;
+    return known.seats;
   }
-  const { seats, laws, amounts, pastRoster } = yield* legislaturePass(
-    seed,
-    startDate,
-  );
+  const { seats, laws, amounts, districtLeans, pastRoster } =
+    yield* legislaturePass(seed, startDate);
   // The played town's own offices ran beside the legislatures; they are read apart from them.
   const local = new Map<string, CenturySeat>();
   for (const [seatKey, seat] of [...seats])
@@ -2059,21 +2032,27 @@ export function* runLegislatures(
       local.set(seatKey, seat);
       seats.delete(seatKey);
     }
-  localRuns.set(key, local);
-  legislatureRuns.set(key, seats);
-  legislatureLaws.set(key, laws);
-  legislatureAmounts.set(key, amounts);
-  const townState = townStates.get(seed);
-  const pastSitting = townState ? townSittings.get(seed) : undefined;
-  if (townState && pastSitting && pastRoster)
-    pastPlans.set(key, {
-      stateKey: townState,
-      sittingYear: pastSitting.year,
-      conveneAt: pastSitting.conveneAt,
-      adjournAt: pastSitting.adjournAt,
-      rosterYear: pastRoster.year,
-      roster: pastRoster.roster,
-    });
+  const townState = townStateOf(seed);
+  const pastSitting = townState ? townSittingOf(seed) : undefined;
+  legislatureRuns.set(key, {
+    seats,
+    local,
+    laws,
+    amounts,
+    districtLeans,
+    ...(townState && pastSitting && pastRoster
+      ? {
+          pastPlan: {
+            stateKey: townState,
+            sittingYear: pastSitting.year,
+            conveneAt: pastSitting.conveneAt,
+            adjournAt: pastSitting.adjournAt,
+            rosterYear: pastRoster.year,
+            roster: pastRoster.roster,
+          },
+        }
+      : {}),
+  });
   return seats;
 }
 
@@ -2082,6 +2061,8 @@ interface LegislaturePass {
   readonly seats: Map<string, CenturySeat>;
   readonly laws: ReadonlyMap<string, CenturyLaw>;
   readonly amounts: ReadonlyMap<string, CenturyAmount>;
+  /** Where the pass left every district. */
+  readonly districtLeans: Readonly<Record<string, number>>;
   readonly pastRoster?: {
     readonly year: number;
     readonly roster: ReadonlyMap<
@@ -2095,8 +2076,8 @@ interface LegislaturePass {
  * The legislatures' pass from 1925, every state's (`runLegislatures`) or one state's alone
  * (`stateLegislature`). A district is counted in its own place and carries only its own results,
  * and a state's sessions read only its own chambers and governor, so one state's pass leaves that
- * state exactly as the full pass does; it works on its own copy of the district leans, so the
- * century's one record of them is moved only by the full pass.
+ * state exactly as the full pass does. Each pass works on its own copy of the district leans, so
+ * the century's own stay as it left them for the next town opened on the seed.
  */
 function* legislaturePass(
   seed: string,
@@ -2105,10 +2086,7 @@ function* legislaturePass(
 ): Generator<{ year: number; done: number; total: number }, LegislaturePass> {
   const years = centuryYears(startDate);
   const century = centuryOf(seed, startDate);
-  // The century's district leans are the one record of where every district stands.
-  const districtLeans = only
-    ? { ...(century.districtLeans as Record<string, number>) }
-    : (century.districtLeans as Record<string, number>);
+  const districtLeans: Record<string, number> = { ...century.districtLeans };
   const seats = openingLegislatures(
     seed,
     century.opening.leans,
@@ -2116,8 +2094,8 @@ function* legislaturePass(
     startDate,
     only,
   );
-  const townPlace = townPlaces.get(seed);
-  const townState = townStates.get(seed);
+  const townPlace = townPlaceOf(seed);
+  const townState = townStateOf(seed);
   // The played town's own offices run beside the legislatures, on the same yearly count.
   if (townPlace && townState && !only)
     for (const [key, seat] of openingLocal(
@@ -2132,7 +2110,7 @@ function* legislaturePass(
   const voters = centuryVoters();
   const stateLaws = new Map<string, CenturyLaw>();
   const stateAmounts = new Map<string, CenturyAmount>();
-  const pastSitting = townState ? townSittings.get(seed) : undefined;
+  const pastSitting = townState ? townSittingOf(seed) : undefined;
   let pastRoster: LegislaturePass["pastRoster"];
   const hiddenVoters = centuryVoters(centuryParameter("centuryHiddenVoters"));
   // Each question's support line, read once for the pass's sessions.
@@ -2211,6 +2189,7 @@ function* legislaturePass(
     seats,
     laws: stateLaws,
     amounts: stateAmounts,
+    districtLeans,
     ...(pastRoster ? { pastRoster } : {}),
   };
 }
@@ -2230,17 +2209,18 @@ function stateLegislature(
   start: string,
   stateKey: string,
 ): Pick<LegislaturePass, "laws" | "amounts"> & { readonly elected: boolean } {
-  const lastYear = centuryYears(start).at(-1) ?? "";
-  const key = `${seed}|${lastYear}`;
+  // The pass reads the played town, its state and its sitting, so a change to any is another pass.
+  const key = centuryWorldKey(seed, start);
   const full = legislatureRuns.get(key);
   if (full)
     return {
-      laws: legislatureLaws.get(key)!,
-      amounts: legislatureAmounts.get(key)!,
-      elected: [...full.values()].some((seat) => seat.stateKey === stateKey),
+      laws: full.laws,
+      amounts: full.amounts,
+      elected: [...full.seats.values()].some(
+        (seat) => seat.stateKey === stateKey,
+      ),
     };
-  // The pass reads the played state and its sitting, so a change to either is another pass.
-  const oneKey = `${key}|${stateKey}|${townStates.get(seed) ?? ""}|${townSittings.get(seed)?.year ?? ""}`;
+  const oneKey = `${key}|${stateKey}`;
   const known = stateLegislatures.get(oneKey);
   if (known) return known;
   const run = legislaturePass(seed, start, stateKey);
@@ -2257,12 +2237,6 @@ function stateLegislature(
     }
   }
 }
-
-const legislatureLaws = new Map<string, ReadonlyMap<string, CenturyLaw>>();
-const legislatureAmounts = new Map<
-  string,
-  ReadonlyMap<string, CenturyAmount>
->();
 
 /** Congress at a session: the senators and the voting House members (of places with senators). */
 function congressChambers(
@@ -2418,7 +2392,7 @@ setCenturyQuestionReader((seed, place, question) => {
 export function pastSessionPlan(seed: string): PastSessionPlan | undefined {
   const start = openingOf(seed);
   centuryLegislatures(seed, start);
-  return pastPlans.get(`${seed}|${centuryYears(start).at(-1) ?? ""}`);
+  return legislatureRuns.get(centuryWorldKey(seed, start))?.pastPlan;
 }
 
 /** The century's state legislative seats by the offices engine's seat id, run on first read. */
@@ -2442,8 +2416,7 @@ export function centuryLocalSeats(
   startDate: string,
 ): ReadonlyMap<string, CenturySeat> {
   centuryLegislatures(seed, startDate);
-  const years = centuryYears(startDate);
-  return localRuns.get(`${seed}|${years.at(-1) ?? ""}`) ?? new Map();
+  return legislatureRuns.get(centuryWorldKey(seed, startDate))!.local;
 }
 
 /** A world's century, run once per seed and start year. */
@@ -2505,10 +2478,14 @@ export function centuryDistrictLean(
     | { readonly usps: string; readonly houseCode: string }
     | { readonly seatId: string },
 ): number | undefined {
-  if ("seatId" in district)
-    return centuryLegislatures(seed, openingOf(seed)).has(district.seatId)
-      ? centuryOf(seed, openingOf(seed)).districtLeans[district.seatId]
-      : undefined;
+  if ("seatId" in district) {
+    const start = openingOf(seed);
+    if (!centuryLegislatures(seed, start).has(district.seatId))
+      return undefined;
+    return legislatureRuns.get(centuryWorldKey(seed, start))!.districtLeans[
+      district.seatId
+    ];
+  }
   const leans = centuryOf(seed, openingOf(seed)).districtLeans;
   const stateKey = `US-${district.usps}`;
   const code = Number(district.houseCode);

@@ -10,10 +10,10 @@ import { describe, expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { setCenturyOpening } from "../../../src/core2/century-opening";
 import {
   centuryLaw,
   centuryLegislatures,
-  setCenturyOpening,
 } from "../../../src/core2/electorate-century";
 import { sessionQuestions } from "../../../src/core2/electorate-century-laws";
 import { campaignParameter } from "../../../src/core2/campaign-data";

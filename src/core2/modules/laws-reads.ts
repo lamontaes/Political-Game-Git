@@ -6,6 +6,7 @@ import { type LawChain, startingLawRows } from "../laws-starting";
 import type { CoreState } from "../types";
 import { POLICY_SERIES_BY_LEVEL, POLICY_QUESTIONS } from "../policy-answers";
 import type { LawInForceAnswer, EnactedAuthority } from "../laws-in-force";
+import { centuryWorldKey } from "../century-opening";
 import { tableTraceOn } from "../module-state";
 import {
   rowsCarriedToStart,
@@ -180,7 +181,7 @@ export function lawInForce(
   return answer;
 }
 
-/** The starting law of each state outside the town's chain, built once per world. */
+/** The starting law of each state outside the town's chain, built once per world (`centuryWorldKey`). */
 const outsideStartingRows = new Map<string, readonly LawRowInput[]>();
 
 /**
@@ -230,7 +231,7 @@ export function stateOpeningLawRows(
   startedAt: string,
   seed: string,
 ): readonly LawRowInput[] {
-  const kept = `${stateKey}|${startedAt}|${seed}`;
+  const kept = `${stateKey}|${startedAt}|${centuryWorldKey(seed)}`;
   let rows = outsideStartingRows.get(kept);
   if (!rows) {
     const chain = outsideChain(stateKey);
