@@ -26,6 +26,7 @@ import { lawChain } from "./modules/laws";
 import { ribbonsToCut } from "./budgets-treasury";
 import { federalHoliday } from "./office-day-federal-calendar";
 import { officeDayParameter } from "./office-day-calendar";
+import { workSpansOnDateV1 } from "./work-spans-v1";
 import { playerClockFrontierV1 } from "./player-stops-v1";
 import type { OfficeActHost } from "./office-day-acts";
 
@@ -327,6 +328,40 @@ function colleaguesToSee(
 }
 
 /**
+ * Whether a date leaves the holder time for an act of the office: the hours
+ * between the end of their own job's last shift that day and midnight, since
+ * the clock gives them their own time once the day's work is done.
+ */
+function roomAfterWork(
+  api: CoreAPI,
+  personId: string,
+): (date: string, kind: DutyKind) => boolean {
+  const left = new Map<string, number>();
+  const minutesLeft = (date: string): number => {
+    let minutes = left.get(date);
+    if (minutes === undefined) {
+      const { owners, dayMinutes } = workSpansOnDateV1(api, {
+        controlledPersonId: personId,
+        date,
+      });
+      minutes =
+        dayMinutes -
+        Math.max(0, ...owners.flatMap((o) => o.spans.map((s) => s.endMinute)));
+      left.set(date, minutes);
+    }
+    return minutes;
+  };
+  return (date, kind) => {
+    const act = api.state.data.actions.find((row) => row.id === kind);
+    if (!act) throw new Error(`No act of office for the duty ${kind}`);
+    return (
+      minutesLeft(date) >=
+      api.parameter(act.effortParameter) * api.parameter("minutesPerHour")
+    );
+  };
+}
+
+/**
  * The holder's coming local duties in date order, from the first day their
  * clock has open (`from`): each the next of its kind, on its day or the next
  * free working day, one a day. Talks with colleagues about a bill take the
@@ -347,9 +382,19 @@ export function dutiesAhead(
     : from;
   const out: Duty[] = [];
   const taken = new Set<string>();
+  const daysPerWeek = api.parameter("daysPerWeek");
+  const roomOn = roomAfterWork(api, personId);
   const book = (row: Due, first: string, last?: string): void => {
+    // A weekday their own job leaves time on; someone whose shifts fill every
+    // weekday to its end keeps their office on their days off.
+    const week = Array.from({ length: daysPerWeek }, (_, at) => day(first, at));
+    const open = (date: string) => roomOn(date, row.kind);
+    const weekdays = week.some((date) => workingDay(date) && open(date));
+    // No day of the week has the time: no day is promised.
+    if (!weekdays && !week.some(open)) return;
     let date = first;
-    while (!workingDay(date) || taken.has(date)) date = day(date, 1);
+    while (taken.has(date) || !open(date) || (weekdays && !workingDay(date)))
+      date = day(date, 1);
     if (last !== undefined && date > last) return;
     taken.add(date);
     out.push({
@@ -360,7 +405,6 @@ export function dutiesAhead(
       date,
     });
   };
-  const daysPerWeek = api.parameter("daysPerWeek");
   const passed = new Map(
     host
       .putOffs(api, personId)
