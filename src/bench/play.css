@@ -5324,6 +5324,7 @@ body:not(.dev) .dev-only {
 #ballot {
   top: 50%;
   transform: translate(-50%, -50%);
+  width: min(1232px, calc(var(--vw) - 2 * var(--gutter)));
   max-height: var(--ballot-max-h);
   padding: 26px 30px;
 }
@@ -5359,7 +5360,7 @@ body:not(.dev) .dev-only {
 }
 .ballot-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   gap: 8px;
   min-height: 368px;
 }
@@ -5451,6 +5452,8 @@ body:not(.dev) .dev-only {
   font: 600 var(--t-h3) var(--ui);
 }
 .ballot-person span:last-child {
+  font-size: var(--t-ui);
+  text-wrap: balance;
   color: var(--gold);
 }
 .ballot-know h3 {
@@ -5458,6 +5461,8 @@ body:not(.dev) .dev-only {
 }
 .ballot-know p {
   margin: 6px 0 0;
+  font-size: var(--t-ui);
+  text-wrap: balance;
 }
 .ballot-foot > div {
   display: flex;

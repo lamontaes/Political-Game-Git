@@ -1,4 +1,4 @@
-/* global process, URLSearchParams, console, document, fetch, innerHeight, URL */
+/* global process, URLSearchParams, console, document, fetch, URL */
 // Election day and night in the bench (npm run bench): a grown player in a
 // place drawn from all 56 files for the soonest race they may enter, jumps
 // the calendar to the week before, and plays Day by Day. Election morning
@@ -10,6 +10,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
+import { checkBallotPages } from "../../support/ballot-pages.mjs";
 import { devModeOn, devRunUntilMayFile } from "../../support/dev-setup.mjs";
 
 // Pinned: without EDAY_SEED the check plays the place the polling check plays
@@ -31,71 +32,6 @@ page.on("pageerror", (e) => errors.push(e.message));
 const shot = async (name) => {
   if (shots) await page.screenshot({ path: `${shots}/${name}.png` });
 };
-// The ballot at the polls, the player's or a household member's: every page of it fits the window
-// with nothing to scroll, the person pointed at is beside it, and a mark keeps the voter's page.
-async function checkBallotFits() {
-  await page.locator("#ballot .ballot-know .ballot-person").first().waitFor();
-  const more = page.locator("#ballot-more");
-  const seen = new Set();
-  for (let turn = 0; ; turn += 1) {
-    const fit = await page.evaluate(() => {
-      const box = (s) =>
-        document.querySelector(s).getBoundingClientRect().toJSON();
-      const sheet = document.querySelector("#ballot .ballot-sheet");
-      const side = document.querySelector("#ballot .ballot-know");
-      const edge = sheet.getBoundingClientRect();
-      const names = [...sheet.querySelectorAll(".ballot-choice")]
-        .map((node) => ({
-          id: node.dataset.person,
-          at: node.getBoundingClientRect(),
-        }))
-        .filter(({ at }) => at.left >= edge.left && at.left < edge.right);
-      return {
-        panel: box("#ballot").bottom,
-        leave: box("#ballot-leave").bottom,
-        side: box("#ballot .ballot-know").bottom,
-        height: innerHeight,
-        cut:
-          side.scrollHeight > side.clientHeight + 1 ||
-          names.some(({ at }) => at.bottom > edge.bottom + 1),
-        names: names.map(({ id }) => id),
-      };
-    });
-    console.log("BALLOT FIT:", turn + 1, JSON.stringify(fit));
-    for (const key of ["panel", "leave", "side"])
-      assert.ok(fit[key] <= fit.height, `the ballot's ${key} runs off screen`);
-    assert.ok(!fit.cut, "a name, or what I know, is cut off");
-    assert.ok(fit.names.length, "a page of the ballot has no names");
-    for (const id of fit.names) {
-      assert.ok(!seen.has(id), "a candidate is on two pages of the ballot");
-      seen.add(id);
-    }
-    if (!(await more.isVisible())) break;
-    await more.click();
-  }
-  const all = await page
-    .locator("#ballot .ballot-choice")
-    .evaluateAll((nodes) => nodes.map((node) => node.dataset.person));
-  assert.deepEqual(
-    all.filter((id) => !seen.has(id)),
-    [],
-    "a candidate is on no page",
-  );
-  // A mark on the last page keeps the voter there, and pressed again it comes off.
-  const last = page.locator('#ballot .ballot-choice[tabindex="0"]').last();
-  for (const pressed of ["true", "false"]) {
-    const redrawn = page.waitForResponse(
-      (r) => new URL(r.url()).pathname === "/api/polling-place/mark",
-    );
-    await last.click();
-    await redrawn;
-    await page.waitForTimeout(300);
-    assert.equal(await last.getAttribute("aria-pressed"), pressed);
-    assert.ok(await page.locator("#ballot-cast").isVisible(), "page was lost");
-  }
-  while (await page.locator("#ballot-back").isVisible())
-    await page.locator("#ballot-back").click();
-}
 /** The first name in every race, one mark at a time, then Cast my ballot. */
 async function markAndCast() {
   const races = await page.locator("#ballot .ballot-race").count();
@@ -353,7 +289,7 @@ try {
       "the player is not on the ballot",
     );
     await shot("eday-3-ballot");
-    await checkBallotFits();
+    await checkBallotPages(page);
   }
   // Mark each race for its first candidate, as a voter might (a race below the
   // first page is marked the same way), then cast.
@@ -378,7 +314,7 @@ try {
         .locator("#ballot:not([hidden])")
         .waitFor()
         .catch(() => {});
-      await checkBallotFits();
+      await checkBallotPages(page);
       await shot("eday-3b-ballot-household");
       await markAndCast();
       continue;

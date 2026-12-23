@@ -1,0 +1,79 @@
+/* global document, innerHeight, console, URL */
+import assert from "node:assert/strict";
+
+// The ballot at the polls, the player's or a household member's: every page of it fits the window
+// with nothing to scroll, the person pointed at is beside it, no name is on two
+// pages, and a mark keeps the voter's page. Returns how many pages there were.
+export async function checkBallotPages(page) {
+  await page.locator("#ballot .ballot-know .ballot-person").first().waitFor();
+  const more = page.locator("#ballot-more");
+  const seen = new Set();
+  let turned = 1;
+  for (let turn = 0; ; turn += 1) {
+    const fit = await page.evaluate(() => {
+      const box = (s) =>
+        document.querySelector(s).getBoundingClientRect().toJSON();
+      const sheet = document.querySelector("#ballot .ballot-sheet");
+      const side = document.querySelector("#ballot .ballot-know");
+      const edge = sheet.getBoundingClientRect();
+      const names = [...sheet.querySelectorAll(".ballot-choice")]
+        .map((node) => ({
+          id: node.dataset.person,
+          at: node.getBoundingClientRect(),
+        }))
+        .filter(({ at }) => at.left >= edge.left && at.left < edge.right);
+      return {
+        panel: box("#ballot").bottom,
+        leave: box("#ballot-leave").bottom,
+        side: box("#ballot .ballot-know").bottom,
+        height: innerHeight,
+        cut:
+          side.scrollHeight > side.clientHeight + 1 ||
+          names.some(({ at }) => at.bottom > edge.bottom + 1),
+        names: names.map(({ id }) => id),
+      };
+    });
+    assert.equal(
+      await page
+        .locator("#ballot button", { hasText: /^\s*(Continue|Back)\s*$/ })
+        .count(),
+      0,
+      "the ballot shows Continue or Back (owner, Oct 29)",
+    );
+    console.log("BALLOT FIT:", turn + 1, JSON.stringify(fit));
+    for (const key of ["panel", "leave", "side"])
+      assert.ok(fit[key] <= fit.height, `the ballot's ${key} runs off screen`);
+    assert.ok(!fit.cut, "a name, or what I know, is cut off");
+    assert.ok(fit.names.length, "a page of the ballot has no names");
+    for (const id of fit.names) {
+      assert.ok(!seen.has(id), "a candidate is on two pages of the ballot");
+      seen.add(id);
+    }
+    if (!(await more.isVisible())) break;
+    await more.click();
+    turned += 1;
+  }
+  const all = await page
+    .locator("#ballot .ballot-choice")
+    .evaluateAll((nodes) => nodes.map((node) => node.dataset.person));
+  assert.deepEqual(
+    all.filter((id) => !seen.has(id)),
+    [],
+    "a candidate is on no page",
+  );
+  // A mark on the last page keeps the voter there, and pressed again it comes off.
+  const last = page.locator('#ballot .ballot-choice[tabindex="0"]').last();
+  for (const pressed of ["true", "false"]) {
+    const redrawn = page.waitForResponse(
+      (r) => new URL(r.url()).pathname === "/api/polling-place/mark",
+    );
+    await last.click();
+    await redrawn;
+    await page.waitForTimeout(300);
+    assert.equal(await last.getAttribute("aria-pressed"), pressed);
+    assert.ok(await page.locator("#ballot-cast").isVisible(), "page was lost");
+  }
+  while (await page.locator("#ballot-back").isVisible())
+    await page.locator("#ballot-back").click();
+  return turned;
+}

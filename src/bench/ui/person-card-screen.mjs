@@ -2,6 +2,7 @@
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: personCardNode takes the page's context first.
 import {
   introText,
+  sharedSaid,
   peopleSentence,
   stripSection,
   perkList,
@@ -14,13 +15,6 @@ import { devMemorySection } from "./dev-memory.mjs";
 import { devRecordsSection } from "./dev-records.mjs";
 import { devPersonSection } from "./dev-person.mjs";
 import { devViewNodes } from "./dev-views.mjs";
-
-/** What two people did or share, a line each, with the employer or the school by name: the card and the ballot say it the same. */
-export function sharedSaid(shared, words) {
-  return (shared ?? [])
-    .filter((s) => words?.[s.kind])
-    .map((s) => (s.name ? `${words[s.kind]} · ${s.name}` : words[s.kind]));
-}
 
 export async function personCardNode(
   ctx,

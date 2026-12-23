@@ -118,6 +118,13 @@ export function introText(...parts) {
   return el("p", { className: "intro" }, ...parts);
 }
 
+/** What two people did or share, a line each, with the employer or the school by name: the card and the ballot say it the same. */
+export function sharedSaid(shared, words) {
+  return (shared ?? [])
+    .filter((s) => words?.[s.kind])
+    .map((s) => (s.name ? `${words[s.kind]} · ${s.name}` : words[s.kind]));
+}
+
 /**
  * A life's lines as paragraphs, in the order they were lived (Fable A, Nov 13,
  * rule 17: "A life is told in order everywhere it is told"): the card's lines

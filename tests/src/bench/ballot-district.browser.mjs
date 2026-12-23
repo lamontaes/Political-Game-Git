@@ -6,13 +6,15 @@
 // scene the server sends and the headings the ballot draws:
 //   - no two papers on one ballot carry the same title: an office with several districts names
 //     each paper's district ("Commissioner (District 3)"), as the Government page does;
-//   - the ballot screen's own module heads each race with that title.
+//   - the ballot screen's own module heads each race with that title;
+//   - at the polls, every name is on one page of the ballot and only one (tests/support/ballot-pages.mjs).
 // A world whose ballot repeats no office is passed over and named. BALLOT_PLACE=<place key> with
 // BALLOT_SEED=<the whole seed> replays one world exactly. Worlds are drawn one after another until
 // BALLOT_READ (default 2) had a repeated office to read, at most BALLOT_WORLDS (default 6); the
 // run names every world it passed over and how many it read.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { checkBallotPages } from "../../support/ballot-pages.mjs";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -113,6 +115,7 @@ const headings = (page, contests) =>
 const seen = [];
 const failures = [];
 let read = 0;
+let paged = 0;
 try {
   for (let w = 0; w < worlds && read < wanted; w += 1) {
     const seed = replay ? runSeed : `${runSeed}:${w}`;
@@ -132,6 +135,17 @@ try {
       await page.close();
       continue;
     }
+    // The same ballot on the page: the player goes to the polls when they open and turns its pages.
+    await page.reload();
+    await page.locator("#front-continue").click();
+    const goVote = page.locator("#election-day button", { hasText: "Go vote" });
+    for (let hour = 0; hour < 24 && !(await goVote.isVisible()); hour += 1) {
+      await page.getByRole("button", { name: "Hour", exact: true }).click();
+      await goVote.waitFor({ timeout: 5000 }).catch(() => {});
+    }
+    await goVote.click();
+    const pages = await checkBallotPages(page);
+    paged = Math.max(paged, pages);
     const titles = scene.contests.map((c) => c.title);
     // The ballot repeats an office when two papers share the office a district would tell apart:
     // read as the papers' titles with a district's words taken off.
@@ -163,6 +177,7 @@ try {
   console.log(seen.join("\n"));
   console.log(`${read} world(s) had a repeated office and were read`);
   assert.deepEqual(failures, [], `\n${failures.join("\n")}`);
+  assert.ok(paged > 1, "no ballot here was long enough for a second page");
   console.log("ok: each race on the ballot paper names its district");
 } finally {
   await browser.close();
