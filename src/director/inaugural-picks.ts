@@ -143,20 +143,43 @@ export function best<T>(
   return top?.row;
 }
 
-/** The voice the President's temperament gives them. */
+/** Whether a voice has words for a stand on its side; it speaks on the ones it does. */
+export function hasWords(voice: Voice, row: SpokenStand): boolean {
+  const same = (part: { question?: string; side?: StandSide }) =>
+    part.question === row.question && part.side === row.side;
+  return RULES.voices[voice].formal
+    ? INAUGURAL_WORDS.bigPoints.some(
+        (point) => point.voice === voice && same(point),
+      )
+    : INAUGURAL_WORDS.parts.some(
+        (part) =>
+          part.kind === "aim" &&
+          same(part) &&
+          (part.fits?.includes(voice) || part.borrows?.includes(voice)),
+      );
+}
+
+/** Whether a voice can give this President's speech: nothing true bars it, and it has a stand of theirs to open on. */
+export const canSpeak = (voice: Voice, facts: InauguralFacts): boolean =>
+  !RULES.voices[voice].bars?.some((key) => facts.holds.has(key)) &&
+  facts.stands.some(
+    (row) => !RULES.neverOpens.includes(row.question) && hasWords(voice, row),
+  );
+
+/** The voice the President's temperament gives them, of those that can give their speech. */
 export function voiceOf(facts: InauguralFacts, seed: string): Voice {
   const voices = Object.keys(RULES.voices) as Voice[];
-  return best(
-    voices.filter(
-      (voice) => !RULES.voices[voice].bars?.some((key) => facts.holds.has(key)),
-    ),
+  const voice = best(
+    voices.filter((voice) => canSpeak(voice, facts)),
     (voice) =>
       RULES.voices[voice].facets.reduce(
         (sum, key) => sum + (facts.traits[key] ?? P.zero),
         P.zero,
       ) / Math.sqrt(RULES.voices[voice].facets.length),
     (voice) => tieOf(seed, `voice/${voice}`),
-  )!;
+  );
+  if (!voice) throw new Error("No voice has words for this President's stands");
+  return voice;
 }
 
 /** Whether everything a part needs is so. */

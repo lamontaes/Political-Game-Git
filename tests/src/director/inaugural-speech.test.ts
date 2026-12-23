@@ -14,7 +14,7 @@ import {
 } from "../../../src/director/inaugural-facts";
 import { buildEveryday } from "../../../src/director/inaugural-everyday";
 import { buildFormal } from "../../../src/director/inaugural-formal";
-import { RULES, tieOf } from "../../../src/director/inaugural-picks";
+import { canSpeak, RULES, tieOf } from "../../../src/director/inaugural-picks";
 import { inauguralSpeech } from "../../../src/director/inaugural-speech";
 import { composeOpeningStory } from "../../../src/director/opening-story";
 import { standsAt } from "../../../src/director/speech-outline";
@@ -208,6 +208,7 @@ describe("every President there could be", () => {
       ]),
     ];
     const silent = new Map<string, string>();
+    let spoken = 0;
     for (let n = 0; n < TRIES; n += 1) {
       const at = (key: string) => `${n}/${key}`;
       const year = one(at("year"), ["jobs", "prices", "both", "good", "calm"]);
@@ -278,8 +279,12 @@ describe("every President there could be", () => {
         fills: {},
         hazard: null,
       } as unknown as InauguralFacts;
-      for (const [voice, row] of Object.entries(RULES.voices)) {
-        if (row.bars?.some((key) => facts.holds.has(key))) continue;
+      const voices = Object.entries(RULES.voices).filter(([voice]) =>
+        canSpeak(voice as Voice, facts),
+      );
+      if (!voices.length) silent.set("no voice can speak", keys.join(" "));
+      spoken += voices.length;
+      for (const [voice, row] of voices) {
         const speaker = {
           facts,
           voice: voice as Voice,
@@ -293,5 +298,7 @@ describe("every President there could be", () => {
       }
     }
     expect(Object.fromEntries(silent), SEED).toEqual({});
+    // Hardly anyone loses a voice this way: seven of the eight, on average.
+    expect(spoken / TRIES, SEED).toBeGreaterThan(7);
   });
 });

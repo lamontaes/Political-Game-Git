@@ -19,6 +19,7 @@ import {
   best,
   clashes,
   firstTermWins,
+  hasWords,
   holdsAll,
   kindFor,
   orderOf,
@@ -54,16 +55,6 @@ const wordCount = (text: string) => text.split(/\s+/).filter(Boolean).length;
 const landsShort = (part: SpeechPart) =>
   wordCount((part.text.at(-P.one) ?? "").replace("{bless}", "")) <=
   speechNumber("shortTail");
-
-/** Whether this voice has words for a stand on its side; it speaks on the ones it does. */
-const hasWords = (voice: Speaker["voice"], row: SpokenStand): boolean =>
-  INAUGURAL_WORDS.parts.some(
-    (part) =>
-      part.kind === "aim" &&
-      part.question === row.question &&
-      part.side === row.side &&
-      (part.fits?.includes(voice) || part.borrows?.includes(voice)),
-  );
 
 /** The order's places, with what this President and this month put in or take out. */
 function placesOf(

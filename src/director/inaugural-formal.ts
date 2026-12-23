@@ -13,6 +13,7 @@ import {
   best,
   clashes,
   firstTermWins,
+  hasWords,
   holdsAll,
   kindFor,
   orderOf,
@@ -75,7 +76,7 @@ function placesOf(
 /** The stands a formal speech is built on: no two about the same kind of thing. */
 function chosenStands(speaker: Speaker, need: number): SpokenStand[] {
   const ranked = rankedStands(speaker).filter((row) =>
-    pointOf(speaker.voice, row),
+    hasWords(speaker.voice, row),
   );
   const first = answerFirst(ranked, speaker.facts);
   const chosen = first ? [first] : [];
