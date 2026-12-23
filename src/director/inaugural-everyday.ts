@@ -19,6 +19,7 @@ import {
   best,
   clashes,
   firstTermWins,
+  hasOpener,
   hasWords,
   holdsAll,
   kindFor,
@@ -182,8 +183,13 @@ function inOrder(
 /** The speech, built once to a kind with some places dropped or added. */
 export function buildEveryday(
   speaker: Speaker,
-  kind = kindFor(speaker, RULES.kinds, (key) =>
-    RULES.voices[speaker.voice].kinds!.includes(key),
+  kind = kindFor(
+    speaker,
+    RULES.kinds,
+    (key) =>
+      RULES.voices[speaker.voice].kinds!.includes(key) &&
+      // A speech about one thing needs one it may open on.
+      (key !== "one" || hasOpener(speaker.voice, speaker.facts)),
   ),
   dropped: readonly string[] = [],
   added: readonly string[] = [],
@@ -209,11 +215,10 @@ export function buildEveryday(
       continue;
     if (!chosen.includes(stand) && !clashes(stand, chosen)) chosen.push(stand);
   }
-  if (!chosen.length) throw new Error("The President has no stand to speak on");
   if (first && !isNo(first.side)) holds.add("answer");
   const answered = holds.has("answer");
-  const left = inOrder(chosen, answered);
-  if (isNo(left[P.zero]!.side)) holds.add("firstno");
+  const left = chosen.length ? inOrder(chosen, answered) : [];
+  if (left.length && isNo(left[P.zero]!.side)) holds.add("firstno");
   const wins = firstTermWins(speaker, chosen);
   if (wins.length) holds.add("wins");
   if (wins.length > P.one) holds.add("wins2");
@@ -343,8 +348,17 @@ export function buildEveryday(
   };
 
   const sayPoint = () => {
-    if (!left.length) return;
     const opens = points === P.zero;
+    if (!left.length) {
+      if (!opens) return;
+      // A President with nothing to ask for says so, once, where the first stand goes.
+      const part = pick("nolist");
+      if (!part)
+        throw new Error(`The ${voice} has no words for having no stand`);
+      say(part);
+      points += P.one;
+      return;
+    }
     const pair =
       paired || left.length < P.two
         ? undefined

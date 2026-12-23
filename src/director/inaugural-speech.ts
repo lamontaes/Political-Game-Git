@@ -206,7 +206,7 @@ const boxesOf = (sentences: readonly OpeningSentence[]) =>
   new Set(sentences.map((row) => row.part)).size;
 
 /** The speech at the length one runs to: too long, and the least needed part goes; too short, and it says one more true thing. */
-function fitted(speaker: Speaker, official: OfficialRow) {
+export function fitted(speaker: Speaker, official: OfficialRow) {
   const formal = RULES.voices[speaker.voice].formal;
   const build = formal ? buildFormal : buildEveryday;
   const told = (speech: PickedSpeech) => ({

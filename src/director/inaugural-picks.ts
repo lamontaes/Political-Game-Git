@@ -159,12 +159,22 @@ export function hasWords(voice: Voice, row: SpokenStand): boolean {
       );
 }
 
-/** Whether a voice can give this President's speech: nothing true bars it, and it has a stand of theirs to open on. */
+/** A stand a speech may open on: any but the debt, the capital and Congress's stocks. */
+const isOpener = (voice: Voice, row: SpokenStand): boolean =>
+  !RULES.neverOpens.includes(row.question) && hasWords(voice, row);
+
+/** Whether some stand of the President's is one this voice may open on. */
+export const hasOpener = (voice: Voice, facts: InauguralFacts): boolean =>
+  facts.stands.some((row) => isOpener(voice, row));
+
+/**
+ * Whether a voice can give this President's speech. A formal speech is built
+ * around a stand, so it needs one to open on; the everyday voices can also
+ * speak on a small cause alone, or say plainly that they brought no list.
+ */
 export const canSpeak = (voice: Voice, facts: InauguralFacts): boolean =>
   !RULES.voices[voice].bars?.some((key) => facts.holds.has(key)) &&
-  facts.stands.some(
-    (row) => !RULES.neverOpens.includes(row.question) && hasWords(voice, row),
-  );
+  (!RULES.voices[voice].formal || hasOpener(voice, facts));
 
 /** The voice the President's temperament gives them, of those that can give their speech. */
 export function voiceOf(facts: InauguralFacts, seed: string): Voice {

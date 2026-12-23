@@ -917,10 +917,10 @@
       "id": "rec.nothing.prices",
       "kind": "record",
       "text": [
-        "I don't have a long list from my first term to read you.",
-        "Prices went up faster than your pay did, and most of what I wanted to change is still waiting to be changed.",
-        "You could've picked somebody else over that.",
-        "You gave me four more years, and I know what they're for."
+        "Prices went up faster than your pay these last four years.",
+        "I was President for all four of them, so I'm not going to point at anybody else.",
+        "Most of what I came here to change is still waiting to be changed.",
+        "That's where I want to start."
       ],
       "voices": ["explainer"],
       "fits": ["blunt one", "explainer", "neighbor", "fighter"],
@@ -6425,6 +6425,17 @@
       "side": "undo",
       "answers": ["jobs"],
       "quote": 2
+    },
+    {
+      "id": "nolist.desk",
+      "kind": "nolist",
+      "text": [
+        "I'm not going to read you a list of laws today.",
+        "Every bill that gets through Congress ends up on my desk, so you'll find out where I stand soon enough.",
+        "When one does, I'll say yes or I'll say no, and I'll tell you why."
+      ],
+      "voices": ["explainer"],
+      "fits": ["blunt one", "explainer", "neighbor", "fighter"]
     },
     {
       "id": "case.wage.for",

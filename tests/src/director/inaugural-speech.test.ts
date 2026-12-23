@@ -8,6 +8,7 @@ import { officialsIn } from "../../../src/core2/modules/officials";
 import { coreAPI } from "../../../src/core2/state";
 import { partsOf } from "../../../src/director/address-render";
 import {
+  inauguralFacts,
   lean,
   type InauguralFacts,
   type SpokenStand,
@@ -15,7 +16,10 @@ import {
 import { buildEveryday } from "../../../src/director/inaugural-everyday";
 import { buildFormal } from "../../../src/director/inaugural-formal";
 import { canSpeak, RULES, tieOf } from "../../../src/director/inaugural-picks";
-import { inauguralSpeech } from "../../../src/director/inaugural-speech";
+import {
+  fitted,
+  inauguralSpeech,
+} from "../../../src/director/inaugural-speech";
 import { composeOpeningStory } from "../../../src/director/opening-story";
 import { standsAt } from "../../../src/director/speech-outline";
 import {
@@ -39,6 +43,8 @@ interface Heard {
   readonly parts: readonly string[];
 }
 const heard: Heard[] = [];
+/** The same worlds' facts, with a President who holds no view on any law. */
+const quiet: { where: string; stands: number; parts: readonly string[] }[] = [];
 const opened: { where: string; ok: boolean; kind: string | undefined }[] = [];
 const recorded = new Map<string, ReadonlyMap<string, number>>();
 
@@ -68,6 +74,25 @@ beforeAll(() => {
         ]),
       ),
     );
+    const none = {
+      ...inauguralFacts(core, president, official),
+      stands: [],
+      firstTerm: [],
+    };
+    for (const voice of Object.keys(RULES.voices) as Voice[]) {
+      if (!canSpeak(voice, none)) continue;
+      const speaker = {
+        facts: none,
+        voice,
+        tie: (key: string) => tieOf(core.seed, key),
+      };
+      const { speech, sentences } = fitted(speaker, official);
+      quiet.push({
+        where: `${town}, no views, ${voice}/${speech.kind}`,
+        stands: speech.stands.length,
+        parts: partsOf(sentences, true),
+      });
+    }
     for (let n = 0; n < PEOPLE; n += 1) {
       const traits = Object.fromEntries(
         Object.keys(president.traits).map((facet) => [
@@ -94,6 +119,18 @@ describe("the President's opening speech", () => {
     for (const row of opened) {
       expect(row.kind, row.where).toBe("inaugural");
       expect(row.ok, row.where).toBe(true);
+    }
+  });
+
+  it("is whole when the President holds no view on any law", () => {
+    // The four everyday voices; a formal speech is built around a stand.
+    expect(quiet).toHaveLength(WORLDS * 4);
+    for (const { where, stands, parts } of quiet) {
+      expect(stands, where).toBe(0);
+      const text = parts.join(" ");
+      expect(text, where).toContain("I'm not going to read you a list of laws");
+      expect(text, where).not.toMatch(/[{}]|undefined|\s{2}|\s[.,]/);
+      expect(parts.length, where).toBeGreaterThan(5);
     }
   });
 
@@ -271,9 +308,18 @@ describe("every President there could be", () => {
         ),
         holds: new Map(keys.map((key) => [key, ["record"]])),
         trouble,
-        stands: restless
-          ? stands.filter((row) => row.side === "want" || row.side === "undo")
-          : stands,
+        // Every seed also tries a President with no cause at all, and one whose
+        // only causes are too small to open on (seed 34a4d5ec43fd87fd).
+        stands:
+          n % 50 === 0
+            ? []
+            : n % 50 === 1
+              ? stands.filter((row) => RULES.neverOpens.includes(row.question))
+              : restless
+                ? stands.filter(
+                    (row) => row.side === "want" || row.side === "undo",
+                  )
+                : stands,
         pull: new Map(),
         firstTerm: [],
         fills: {},
