@@ -20,6 +20,7 @@ import { townOutsideOf } from "./opening-outside-market";
 import { placeStateKey } from "./place-map";
 import { worldPropertyTaxShare } from "./laws-starting";
 import { transferCash } from "./budgets-treasury";
+import { playerHomeCovers } from "./player-home";
 import type { CoreAPI, CoreState, Source } from "./types";
 import { terms } from "./housing-reads";
 export { propertyTaxRateInForce } from "./housing-reads";
@@ -161,7 +162,8 @@ export function billPropertyTax(
     unpaid: number,
   ) => {
     const prior = owedRow(id);
-    if (unpaid <= 0) {
+    // Tax the player's home can't cover isn't owed (player-home.ts).
+    if (unpaid <= 0 || playerHomeCovers(c, id, "property-tax")) {
       if (prior) arrears.remove(ARREARS_PREFIX + id);
       return;
     }

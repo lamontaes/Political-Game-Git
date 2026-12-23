@@ -20,6 +20,7 @@
  * unbought; it is never a debt. Each seller's sale goes through the sales tax
  * at the seller's place, so sales-tax laws still collect.
  */
+import { isPlayerHomeBill } from "./player-home";
 import { transfer } from "./accounts";
 import { daysBetween, makeIsoDate, lastDayOfMonth } from "./kernel/dates";
 import type { FinanceContractInput } from "./modules/finance";
@@ -271,7 +272,27 @@ export function housingKeptBack(
   const payIn =
     dailyPayMinor *
     Math.max(0, daysBetween(makeIsoDate(core.date), makeIsoDate(until)));
-  return Math.max(0, owed - payIn);
+  return Math.max(0, owed - payIn, heldForPlayerHome(core, householdId));
+}
+
+/**
+ * The player's home pays for itself before anything else (player-home.ts), so
+ * its next rent or mortgage is held back all month, not only on the last days
+ * before it falls due, less the pay that comes in by its due date.
+ */
+export function heldForPlayerHome(
+  core: CoreState,
+  householdId: string,
+): number {
+  let held = 0;
+  for (const id of core.finance.obligationsByHousehold.get(householdId) ?? []) {
+    const row = core.finance.contracts.get(id);
+    if (!row || row.endedAt || !isPlayerHomeBill(core, row)) continue;
+    const days = daysBetween(makeIsoDate(core.date), makeIsoDate(row.dueAt));
+    const pay = dailyPay(core, core.households.get(householdId)!.memberIds);
+    held += Math.max(0, row.amountMinor - pay * Math.max(0, days));
+  }
+  return held;
 }
 
 function settle(

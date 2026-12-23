@@ -742,6 +742,8 @@ interface HouseholdMonthRow {
   paidMinor: number;
   /** What the household's cash didn't cover: everyday living it went without, rent or loan payments it owes. */
   unpaidMinor: number;
+  /** What the player's home couldn't cover and doesn't owe (player-home.ts). */
+  letGoMinor?: number;
   /** Why everyday living went short: what the members held on its day, and what they kept back for their home. */
   livingHeldMinor?: number;
   keptBackMinor?: number;
@@ -791,7 +793,9 @@ function householdMonths(api: CoreAPI): HouseholdMonthRow[] {
       row.housingMinor += receipt.requestedMinor;
       row.billsMinor += receipt.requestedMinor;
       row.paidMinor += receipt.paidMinor;
-      row.unpaidMinor += receipt.requestedMinor - receipt.paidMinor;
+      const letGo = receipt.letGoMinor ?? 0;
+      row.unpaidMinor += receipt.requestedMinor - receipt.paidMinor - letGo;
+      if (letGo) row.letGoMinor = (row.letGoMinor ?? 0) + letGo;
     }
   for (const plan of c.finance.livingPlans.values()) {
     if (!plan.lastAt || plan.lastAt < since) continue;

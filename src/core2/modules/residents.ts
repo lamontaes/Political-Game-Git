@@ -3,6 +3,7 @@
  * retirement income from outside, and household purchases at local firms.
  * Each occurrence is one balanced journal entry; nothing scans the world.
  */
+import { heldForPlayerHome } from "../cost-of-living";
 import { addDays, dateAtAge, makeIsoDate } from "../kernel/dates";
 import {
   advanceCadence,
@@ -766,7 +767,8 @@ function spendableWithCredit(
 /**
  * What a household's living cost takes from each member who can pay it: the
  * bill's payer first, then the others living there in id order, each from what
- * they hold, until the amount is met.
+ * they hold, until the amount is met. The player's home keeps its next rent or
+ * mortgage back first (player-home.ts).
  */
 function livingLegs(
   core: CoreState,
@@ -778,8 +780,18 @@ function livingLegs(
     .filter((id) => id !== payerId && core.people.get(id)?.alive)
     .sort();
   const legs: { payerId: string; amount: number }[] = [];
-  let left = amount;
-  for (const id of [payerId, ...members]) {
+  const payers = [payerId, ...members];
+  const rent = heldForPlayerHome(core, householdId);
+  let left = rent
+    ? Math.min(
+        amount,
+        Math.max(
+          0,
+          payers.reduce((n, id) => n + spendable(core, id), 0) - rent,
+        ),
+      )
+    : amount;
+  for (const id of payers) {
     if (left <= 0) break;
     const pay = Math.min(left, spendable(core, id));
     if (pay <= 0) continue;

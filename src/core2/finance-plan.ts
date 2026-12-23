@@ -1,3 +1,4 @@
+import { isPlayerHomeBill } from "./player-home";
 import { bookkeeping } from "./bookkeeping";
 /** Internal read-only preparation. It grants no source authority and never writes cash. */
 import { makeIsoDate, daysBetweenText } from "./kernel/dates";
@@ -1500,7 +1501,9 @@ export function prepareFinanceContract(
   }
   minor(base, zero, "current due amount");
   const priorArrears = m.field(row, "arrearsMinor"),
-    accruesArrears = r.field(row, "accruesArrears");
+    // A shortfall on the player's home isn't owed (player-home.ts).
+    letsGo = isPlayerHomeBill(session.core, row),
+    accruesArrears = r.field(row, "accruesArrears") && !letsGo;
   minor(priorArrears, zero, "prior arrears");
   const requested = exact(
       BigInt(base) + BigInt(accruesArrears ? priorArrears : zero),
@@ -1602,6 +1605,7 @@ export function prepareFinanceContract(
     paidMinor: paid,
     unfundedMinor: remaining,
     arrearsMinor: arrears,
+    ...(letsGo && remaining > zero ? { letGoMinor: remaining } : {}),
     payments,
     payeeBeforeMinor: before,
     payeeAfterMinor: session.cash.balance(payeeId),

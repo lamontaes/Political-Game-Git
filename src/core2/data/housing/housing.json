@@ -12,6 +12,9 @@
     "gracePeriodDays": 0
   },
   "landlordNamePattern": "{place} Rentals",
+  "playerHome": {
+    "billsNeverBehind": ["lease", "mortgage", "property-tax"]
+  },
   "reasons": {
     "notice": "rent-past-grace",
     "cured": "paid-within-notice",
@@ -21,7 +24,8 @@
     "settled": "counsel-negotiated-payment-plan",
     "planPaid": "payment-plan-completed",
     "planMissed": "payment-plan-missed",
-    "vacated": "tenancy-ended-before-removal"
+    "vacated": "tenancy-ended-before-removal",
+    "letGo": "player-home-never-behind"
   },
   "actions": {
     "buy": {
