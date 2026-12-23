@@ -1096,7 +1096,8 @@ async function playOn(path, press) {
     // A Continue already spent the stop that brought the day here, so sending it again
     // is refused as stale (every election morning reached by Continue, the second
     // request of the recorded replays): take back what the server holds instead.
-    if (path.startsWith("/api/resume")) {
+    // An hour is spent once: it isn't asked for again after the vote.
+    if (path.startsWith("/api/resume") || path.startsWith("/api/wait")) {
       if (!(await resyncOpenStop())) await refresh();
       return;
     }
