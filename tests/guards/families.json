@@ -817,6 +817,7 @@
         "src/core2/town-labor-pay.ts",
         "src/core2/modules/macro-constants.ts",
         "src/core2/jobs-reads.ts",
+        "src/core2/jobs-writes.ts",
         "src/core2/business-reads.ts",
         "src/core2/macro-reads.ts",
         "src/core2/world-opening-scale.ts",

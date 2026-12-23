@@ -11,7 +11,7 @@
  */
 import exempt from "./data/laws/minimum-wage-exempt.json" with { type: "json" };
 import { lawApplied } from "./law-reach/applied";
-import { raiseOpeningsToFloor } from "./modules/jobs";
+import { raiseOpeningsToFloor } from "./jobs-writes";
 import { LAWS_MODULE_ID, lawInForce, stateLawInForce } from "./modules/laws";
 import { placeStateKey } from "./place-map";
 import { residentsRuntime } from "./residents-reads";
@@ -55,9 +55,12 @@ export function raiseToFloor(
   const act = cause ?? (governing ? actOf(api, governing) : undefined);
   for (const commitment of [...core.work.commitments.values()])
     raiseOne(api, commitment.id, source, act);
-  raiseOpeningsToFloor(api);
-  // The counted residents' jobs in town rise too (two-level population).
   const floor = lawInForce(api, "minimum-wage").value;
+  if (floor !== null)
+    raiseOpeningsToFloor(api, floor, (jobId, employerId) =>
+      minimumWageExempt(core, jobId, employerId),
+    );
+  // The counted residents' jobs in town rise too (two-level population).
   const rt = residentsRuntime(core);
   if (floor === null || !rt) return;
   // Each employer's wage flow is recomputed once; a counted job no wage flow
