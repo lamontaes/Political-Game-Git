@@ -1,7 +1,7 @@
 /**
  * What a person did about a law or a bill, read from the records themselves:
  * the bill behind a law, and whether someone wrote it, signed on to it, voted
- * on it, signed or vetoed it, or sits in the government that made it. The
+ * on it, signed or vetoed it, or holds a governing seat of their own. The
  * street stops read it to choose who may stop the player as a resident who
  * only heard the news (circumstance.ts), and the scene reads it to find the
  * vote it speaks of (purpose-scene.ts, vote-stand-facts.ts).
@@ -10,19 +10,13 @@ import { LAWS_MODULE_ID } from "../core2/modules/laws";
 import { lawRowById } from "../core2/modules/laws-reads";
 import { billById } from "../core2/modules/bodies-reads";
 import {
-  billJurisdiction,
-  bodyJurisdiction,
   bodyRow,
   LEGISLATURE_MODULE_ID,
   votesOn,
   type BillRow,
 } from "../core2/modules/legislature";
 import { headsExecutive } from "../core2/offices-executives";
-import {
-  officeById,
-  OFFICES_MODULE_ID,
-  termsOfPerson,
-} from "../core2/modules/offices";
+import { officeById, termsOfPerson } from "../core2/modules/offices";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 
@@ -33,7 +27,7 @@ type Named = Readonly<Record<string, string>>;
 const PAST_LAW = /^law-history:/;
 
 /** The law row a record's `lawId` names, or undefined where it names none. */
-export function lawNamed(core: Readonly<CoreState>, facts: Named) {
+function lawNamed(core: Readonly<CoreState>, facts: Named) {
   if (!facts.lawId || !core.modules.has(LAWS_MODULE_ID)) return undefined;
   return lawRowById(
     coreAPI(core as CoreState),
@@ -64,45 +58,39 @@ export function billBehind(
 }
 
 /**
- * Whether a person had a part in the bill or law a record names: they wrote
- * it, signed on, voted on it (whichever way, or missed the vote), signed or
- * vetoed it, or hold a seat today on a body of the government that made it
- * or its executive's office. Such a person never comes to the player as
- * someone who read about it.
+ * Whether a person had a part in the bill or law a record names, or in
+ * governing at all: they wrote it, signed on, voted on it (whichever way, or
+ * missed the vote), signed or vetoed it, or hold a seat today on a body that
+ * makes laws or in an executive's office. Such a person never comes to the
+ * player as a resident who read about it ("Nobody asked people like me").
  */
 export function hadPartIn(
   core: Readonly<CoreState>,
   facts: Named,
   personId: PersonId,
 ): boolean {
-  if (!core.modules.has(OFFICES_MODULE_ID)) return false;
   const api = coreAPI(core as CoreState);
-  const bill = billBehind(core, facts);
-  const government = bill
-    ? billJurisdiction(api, bill)
-    : lawNamed(core, facts)?.jurisdiction;
-  if (!government) return false;
   const terms = termsOfPerson(api, personId);
-  if (bill) {
-    // A roll taken before a named official was opened as a person keeps them
-    // by their term.
-    const keys = new Set<string>([
-      personId,
-      ...terms.map((term) => `official:${term.id}`),
-    ]);
-    if (
-      keys.has(bill.sponsorId) ||
-      bill.cosponsors?.some((id) => keys.has(id)) ||
-      votesOn(api, bill.id).some((row) => keys.has(row.memberId))
-    )
-      return true;
-  }
-  return terms.some((term) => {
-    if (term.status !== "serving") return false;
-    const kind = officeById(api, term.officeId)?.kind ?? "";
-    return (
-      (!!bodyRow(kind) || headsExecutive(kind)) &&
-      bodyJurisdiction(api, term.officeId) === government
-    );
-  });
+  if (
+    terms.some((term) => {
+      const kind = officeById(api, term.officeId)?.kind ?? "";
+      return (
+        term.status === "serving" && (!!bodyRow(kind) || headsExecutive(kind))
+      );
+    })
+  )
+    return true;
+  const bill = billBehind(core, facts);
+  if (!bill) return false;
+  // A roll taken before a named official was opened as a person keeps them by
+  // their term.
+  const keys = new Set<string>([
+    personId,
+    ...terms.map((term) => `official:${term.id}`),
+  ]);
+  return (
+    keys.has(bill.sponsorId) ||
+    !!bill.cosponsors?.some((id) => keys.has(id)) ||
+    votesOn(api, bill.id).some((row) => keys.has(row.memberId))
+  );
 }

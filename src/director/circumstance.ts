@@ -125,8 +125,8 @@ export interface CircumstanceRow extends CardFields {
   before?: boolean;
   /**
    * The cast comes as someone who only heard about the bill or law the record
-   * names: nobody who wrote it, signed on, voted on it or sits in the
-   * government that made it is cast (law-part.ts `hadPartIn`).
+   * names: nobody who wrote it, signed on, voted on it or holds a governing
+   * seat is cast (law-part.ts `hadPartIn`).
    */
   outsider?: boolean;
   /** The kind of place it happens at: the situation type's setting. */

@@ -35,6 +35,10 @@ import {
 } from "../../../src/director/circumstance";
 import { billBehind, hadPartIn } from "../../../src/director/law-part";
 import type { Director } from "../../../src/director/ledger";
+import { purposeScene } from "../../../src/director/purpose-scene";
+import type { TreeNode } from "../../../src/director/scene-talk";
+import type { ScheduleEntry } from "../../../src/director/scheduling";
+import type { Moment } from "../../../src/director/types";
 import { voteStandFacts } from "../../../src/director/vote-stand-facts";
 import type { Fact } from "../../../src/english/scene-talk-words";
 
@@ -47,6 +51,9 @@ const ADULT = 18;
 const STREET = CIRCUMSTANCES.rows
   .filter((row) => row.typeKey === "constituent-stop")
   .map((row) => row.id);
+
+/** What only someone with no part in it could hear or say. */
+const NOT_MINE = /Nobody asked people like me|I didn't vote on/;
 
 /** Who the street rows cast for a record when only `may` can be cast. */
 function castFor(
@@ -75,6 +82,62 @@ function castFor(
       castDue: may,
     },
   ).filter((pick) => STREET.includes(pick.row.id));
+}
+
+/** Every line of the stop `castId` makes about the record, played as the street scene. */
+function stopLines(
+  core: CoreState,
+  director: Director,
+  me: PersonId,
+  recordId: string,
+  rowId: string,
+  castId: PersonId,
+): string[] {
+  const moment = {
+    id: `law-part:${recordId}`,
+    personId: me,
+    date: core.date,
+    label: `circumstance:${rowId}`,
+    causeId: recordId,
+    causeKind: `event:${NEWS_READ}`,
+    counterpartIds: [castId],
+    impact: 1,
+    channels: [],
+    hindsight: 1,
+    hindsightAt: core.date,
+  } as unknown as Moment;
+  const entry = {
+    momentId: moment.id,
+    bindings: [
+      {
+        typeKey: "constituent-stop",
+        setting: { kind: "public" },
+        roles: [
+          { role: "constituent", personIds: [castId] },
+          { role: "you", personIds: [me] },
+        ],
+      },
+    ],
+  } as unknown as ScheduleEntry;
+  const played = purposeScene(core, director, me, entry, {
+    includeHeld: true,
+    look: true,
+    moment,
+  });
+  if (played?.kind !== "composed")
+    throw new Error(`the stop has nothing to say: ${JSON.stringify(played)}`);
+  const talk = played.scene.talk;
+  const said = talk.lines.map((line) => line.text);
+  const walk = (node: TreeNode): void => {
+    for (const reply of node.replies) {
+      said.push(reply.line.text);
+      if (!reply.next) continue;
+      said.push(...reply.next.lines.map((line) => line.text));
+      walk(reply.next);
+    }
+  };
+  walk(talk.tree);
+  return said;
 }
 
 it(`a member who voted never stops you as someone who read about it, and your vote is found (seed ${seed})`, () => {
@@ -165,6 +228,26 @@ it(`a member who voted never stops you as someone who read about it, and your vo
         // "didn't vote".
         const votes = api.moduleState(LEGISLATURE_MODULE_ID).table("votes");
         const row = votes.get(`vote:${billId}:${me}`)!;
+        const stop = () =>
+          stopLines(
+            core,
+            director,
+            me,
+            record.id,
+            outsider[0]!.row.id,
+            outsider[0]!.castId,
+          );
+        const lines = stop();
+        expect(lines.join("\n"), told).not.toMatch(NOT_MINE);
+        expect(
+          lines.some((line) => /\bvoted for\b|\bI wrote\b/.test(line)),
+          `${told}: ${lines.join(" / ")}`,
+        ).toBe(true);
+        // Having written it and missed the vote, the player still can't say so.
+        votes.put({ ...row, vote: "absent" });
+        expect(stop().join("\n"), `${told}: absent author`).not.toMatch(
+          /I didn't vote on/,
+        );
         votes.remove(row.id);
         expect(
           () => voteStandFacts(core, {}, billId, me, record.id),

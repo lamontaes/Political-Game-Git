@@ -827,20 +827,21 @@ function composeBinding(
     facts,
     lawFactsOfCause(core, said, moment.causeId, asker.placeId, askerId),
   );
-  // A law in force that a bill enacted (a story that it took effect): the
-  // bill by its number, cited to the law and the bill.
-  const madeLaw = said.lawId ? billBehind(core, said) : undefined;
-  if (!said.number && said.lawId && madeLaw?.number)
-    facts.bill = {
-      text: spokenDesignation(madeLaw.number, madeLaw.form.kind),
-      sourceRecordIds: [madeLaw.id, said.lawId, moment.causeId],
-    };
   // What the asked person did on the cause's bill (or the bill that enacted
   // its law) and why, from their row of the roll (vote-stand-facts.ts), so no
   // line says the opposite of the vote and a "why" is answered by a reason
   // the record holds.
+  const madeLaw = said.lawId ? billBehind(core, said) : undefined;
   const votedOn = billId ?? madeLaw?.id;
   if (votedOn) voteStandFacts(core, facts, votedOn, askedId, moment.causeId);
+  // A law the asked person wrote or voted on goes by its bill's number, cited
+  // to the law and the bill. Any other law goes by what it is about: a town's
+  // and its county's ordinances can carry the same number.
+  if (!facts.bill && madeLaw && (facts.acted || facts["wrote-bill"]))
+    facts.bill = {
+      text: spokenDesignation(madeLaw.number, madeLaw.form.kind),
+      sourceRecordIds: [madeLaw.id, said.lawId!, moment.causeId],
+    };
   // The chair a committee's hold names, for a member who is asked to press them.
   const chair = said.chair
     ? core.people.get(said.chair as PersonId)
