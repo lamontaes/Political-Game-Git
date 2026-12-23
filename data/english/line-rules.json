@@ -413,6 +413,37 @@
       "spares": ["Yes. Put me down for it."]
     },
     {
+      "id": "no-bare-not-this-time",
+      "says": "Nobody turns an ask down with only \"Not this time.\" or \"Sorry, I can't.\"; a no says something about the person or the ask.",
+      "judges": "line",
+      "from": [
+        {
+          "date": "2026-12-10",
+          "words": "Okay, not at this time, and sorry, I can't. Hopefully you know those are absolutely not allowed. I don't know why these are being allowed in the game again.",
+          "via": "OWNER-DECISIONS.md"
+        }
+      ],
+      "status": "enforced",
+      "failsBuild": true,
+      "test": {
+        "kind": "patterns",
+        "patterns": [
+          "\\bnot (?:at )?this time[.!]?$",
+          "^sorry,? (?:but )?I can(?:'|’)t[.!]?$"
+        ]
+      },
+      "catches": [
+        "Not this time.",
+        "Not at this time.",
+        "Sorry, I can't.",
+        "I can't run for {office}. Not this time."
+      ],
+      "spares": [
+        "Sorry, I can't help with a job after {workplace}.",
+        "I can't this time. I'm sorry, and I'm not leaving {school} behind on purpose."
+      ]
+    },
+    {
       "id": "no-placing-narration",
       "says": "No line says only where the player is or who is with them (\"You're in {place}\", \"{person} is with you\"); the screen shows both.",
       "judges": "line",
