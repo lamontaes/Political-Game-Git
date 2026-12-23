@@ -28,8 +28,10 @@ import {
 } from "../../../src/core2/modules/legislature";
 import {
   OFFICES_MODULE_ID,
+  officeById,
   termsOfPerson,
 } from "../../../src/core2/modules/offices";
+import { headsLocalExecutive } from "../../../src/core2/offices-executives";
 import { NEWS_READ } from "../../../src/core2/modules/news";
 import { coreAPI } from "../../../src/core2/state";
 import type { ModuleRow } from "../../../src/core2/module-data";
@@ -320,4 +322,64 @@ it(`a member who voted never stops you as someone who read about it, and your vo
       passed.push(`${where}: met ${[...met].join(", ") || "neither"}`);
   }
   expect([...met].sort(), passed.join("; ")).toEqual(["law", "lost"]);
+}, 900_000);
+
+it(`a mayor never stops you as someone nobody asked about a law (seed ${seed})`, () => {
+  setBookkeeping(false);
+  const tried: string[] = [];
+  for (let draw = 0; draw < DRAWS; draw += 1) {
+    const place = drawPlace(`${seed}:${draw}`, "law-part-mayor");
+    const key = process.env.GOLDEN_PATH_PLACE ?? place.key;
+    const where = `${key}, seed ${seed}:${draw}`;
+    const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: key,
+    });
+    const serves = (id: PersonId) =>
+      termsOfPerson(coreAPI(core), id).some(
+        (term) =>
+          term.status === "serving" &&
+          headsLocalExecutive(
+            officeById(coreAPI(core), term.officeId)?.kind ?? "",
+          ),
+      );
+    // The player sits on the board, since only a public figure is stopped.
+    const me = [...core.people.values()]
+      .filter((p) => p.alive && p.id.startsWith("person_"))
+      .map((p) => p.id as PersonId)
+      .sort()
+      .find((id) => !serves(id) && seatView(core, id).bodies.length > 0);
+    if (!me) {
+      tried.push(`${where}: nobody here sits on a body`);
+      continue;
+    }
+    core.playerId = me;
+    core.focusPersonIds.add(me);
+    director.watch(core, me);
+    for (let day = 0; day < DAYS; day += 1) {
+      advanceCore(core, addDays(makeIsoDate(core.date), 1));
+      for (const record of core.durableLog.values()) {
+        if (record.kind !== NEWS_READ || record.date !== core.date) continue;
+        const lawId = (record.facts as Record<string, string>)?.lawId;
+        const mayor = (record.witnessIds ?? []).find(
+          (id) => id !== me && core.people.get(id)?.alive && serves(id),
+        );
+        if (!lawId || !mayor) continue;
+        // The same story brings a resident, so it is the office that is refused.
+        const others = castFor(core, director, me, record.id, (id) => {
+          return !hadPartIn(core, { lawId }, id);
+        });
+        if (!others.length) continue;
+        const told = `${where}: ${core.date}, ${lawId}, ${mayor}`;
+        expect(
+          castFor(core, director, me, record.id, (id) => id === mayor),
+          told,
+        ).toEqual([]);
+        process.stdout.write(`LAW PART MAYOR ${told}\n`);
+        return;
+      }
+    }
+    tried.push(where);
+  }
+  throw new Error(`no mayor read a law's story: ${tried.join("; ")}`);
 }, 900_000);
