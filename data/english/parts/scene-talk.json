@@ -65760,10 +65760,10 @@
       }
     },
     {
-      "key": "scene-talk.open-greet.this-is-first-i-m-calling-about-a-debate",
+      "key": "scene-talk.open-greet.this-is-name-i-m-calling-about-a-debate",
       "move": "open-greet",
       "kind": "spoken",
-      "text": "This is {first}. I'm calling about a debate.",
+      "text": "This is {name}. I'm calling about a debate.",
       "uses": [
         {
           "subject": "scene",
@@ -65772,7 +65772,7 @@
           "step": "open",
           "move": "greet",
           "role": "asker",
-          "requiresFacts": ["first"]
+          "requiresFacts": ["name"]
         }
       ],
       "bearing": "calm",
@@ -79836,81 +79836,6 @@
           "requiresFacts": ["place"]
         }
       ]
-    },
-    {
-      "key": "scene-talk.follow-press.think-about-it-name-a-race-is-a-lot-to-carry-alone",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "Think about it, {name}. A race is a lot to carry alone.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "offer-to-run",
-          "key": "favor-asked",
-          "requiresFacts": ["name"]
-        }
-      ],
-      "bearing": "hopeful",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "press",
-        "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.follow-press.please-think-again-name-the-race-is-a-lot-of-work",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "Please think again, {name}. The race is a lot of work.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "offer-to-run",
-          "key": "favor-asked",
-          "requiresFacts": ["name"]
-        }
-      ],
-      "bearing": "anxious",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "press",
-        "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.follow-press.it-s-a-lot-running-by-yourself-name",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "It's a lot, running by yourself, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "offer-to-run",
-          "key": "favor-asked",
-          "requiresFacts": ["name"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "press",
-        "key": "favor-asked"
-      }
     },
     {
       "key": "scene-talk.reply-ask.what-does-outlet-want-out-of-a-debate",
