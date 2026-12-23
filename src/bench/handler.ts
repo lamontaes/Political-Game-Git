@@ -60,8 +60,7 @@ import type { CoreState, PersonId } from "../core2/types";
 import { recordOpeningStory } from "../director/opening-story";
 import { benchProgress } from "./progress";
 import { handleDev } from "./dev-api";
-import { loadingStepLines } from "../english/loading-step-words";
-import { spoken, stateInSentence } from "../director/words";
+import { loadingLines } from "../english/loading-step-words";
 /** What the server holds before any life, for a replay to start from. */
 const EMPTY_STATE: ServerState = { ...state };
 export const serialize = (value: unknown) =>
@@ -168,7 +167,6 @@ const ROUTES: readonly Route[] = [
         const chosen = url.searchParams.get("person")
           ? readChosenPerson(url.searchParams.get("person")!)
           : undefined;
-        state.loadingLines = null;
         // Advanced: whom to play is picked once the world is built (/api/play).
         const pick = url.searchParams.get("pick") === "1";
         // Every game opens on the one start date (owner, Oct 14, 2026).
@@ -179,15 +177,6 @@ const ROUTES: readonly Route[] = [
             twoLevel: true,
             warmUpDays: OPENING_WARMUP_DAYS,
             opensLater: true,
-            // The loading card's dry lines name the place being built.
-            onPlace: (place) => {
-              state.loadingLines = loadingStepLines({
-                place: spoken(place),
-                ...(place.withinName
-                  ? { state: stateInSentence(place.withinName) }
-                  : {}),
-              });
-            },
             // Who the player is, chosen before the world's first weeks run.
             ...(chosen
               ? {
@@ -195,6 +184,16 @@ const ROUTES: readonly Route[] = [
                     applyChosenPerson(core, playerId, chosen),
                 }
               : {}),
+            // The years before this one play while the first weeks still run.
+            onPast: (built, id) => {
+              if (pick) return;
+              const thisYear = Number(built.date.slice(0, 4));
+              const { years, map } = loadingStory(built, id);
+              state.loadingPeek = {
+                years: years.filter((row) => row.year < thisYear),
+                map,
+              };
+            },
             onWorld: (built, id) => {
               // The years told while it loads are the player's, who isn't picked yet in Advanced.
               if (id && !pick) state.loadingPeek = loadingStory(built, id);
@@ -318,10 +317,19 @@ const ROUTES: readonly Route[] = [
     run: async ({ send }) => {
       send(200, {
         ...state.buildProgress,
-        story: state.loadingPeek !== null,
-        // The dry line pool of each step, with the start place said in it.
-        lines: state.loadingLines ?? {},
+        // The years known so far ride on this answer: a second request would
+        // wait behind the world's first weeks.
+        years: state.loadingPeek?.years ?? [],
       });
+      return;
+    },
+  },
+  // One load's lines, in that load's order.
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/loading-lines",
+    run: async ({ send }) => {
+      send(200, { lines: loadingLines(Math.random) });
       return;
     },
   },

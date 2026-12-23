@@ -1,645 +1,1481 @@
 {
   "schema": "english-parts/1",
   "register": "loading-steps",
-  "description": "The dry line under the lit step on the loading card while the world builds (owner, Nov 24, via the CTO 7140490160: the sarcasm belongs in the progress messages). One bank for the thirteen build steps (BuildStage in src/bench/world.ts): the move is the step's key. Each line says, drily, what the game is really doing at that step. Nothing here is about the player's life; no element stands behind these lines.",
-  "slots": {
-    "place": "The start place as the loading card says it, from the place the build resolves.",
-    "state": "That place's state, as a sentence says it (stateInSentence)."
-  },
+  "description": "The loading screen's lines (owner, Dec 1 and Dec 23, 2026): a running log of short dry jokes about government. No step names, no places and no slots. Lines that share a move are one run: they show together and in this order. The runs are shuffled for each load (loadingLines in src/english/loading-step-words.ts).",
+  "slots": {},
   "maxWords": 30,
   "parts": [
     {
-      "key": "loading-steps.people.putting-people-in-houses-in-place-the-houses-were-already-there",
-      "move": "people",
+      "key": "loading-steps.handing-out-names",
+      "move": "run-01",
       "kind": "written",
-      "text": "Putting people in houses in {place}. The houses were already there.",
+      "text": "Handing out names.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "people",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["average-household-size-is-two-and-a-half"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.people.handing-out-names-in-place",
-      "move": "people",
+      "key": "loading-steps.putting-people-in-houses",
+      "move": "run-02",
       "kind": "written",
-      "text": "Handing out names in {place}.",
+      "text": "Putting people in houses.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "people",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["birth-is-a-form-the-state-keeps"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.past.back-dating-place-so-everyone-has-been-there-a-while",
-      "move": "past",
+      "key": "loading-steps.introducing-neighbors-who-already-dont-get-along",
+      "move": "run-03",
       "kind": "written",
-      "text": "Back-dating {place} so everyone has been there a while.",
+      "text": "Introducing neighbors who already don't get along.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "past",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["hometown-question-has-one-factual-answer"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.past.writing-up-the-layoffs-that-brought-people-to-place",
-      "move": "past",
+      "key": "loading-steps.losing-everyones-birth-certificates",
+      "move": "run-04",
       "kind": "written",
-      "text": "Writing up the layoffs that brought people to {place}.",
+      "text": "Losing everyone's birth certificates.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "past",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["a-plant-closing-needs-advance-notice-under-the-warn-act"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.economy.pricing-groceries-rent-and-gas-in-place",
-      "move": "economy",
+      "key": "loading-steps.buying-data-from-data-brokers",
+      "move": "run-05",
       "kind": "written",
-      "text": "Pricing groceries, rent and gas in {place}.",
+      "text": "Buying data from data brokers.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "economy",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["a-price-index-follows-a-basket-of-what-people-buy"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.economy.printing-money-for-state",
-      "move": "economy",
+      "key": "loading-steps.selling-it-back-to-them",
+      "move": "run-05",
       "kind": "written",
-      "text": "Printing money for {state}.",
+      "text": "Selling it back to them.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "economy",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["currency-is-ordered-from-the-treasurys-printer-each-year"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.economy.printing-more-money-for-state",
-      "move": "economy",
+      "key": "loading-steps.inventing-grudges",
+      "move": "run-06",
       "kind": "written",
-      "text": "Printing more money for {state}.",
+      "text": "Inventing grudges.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "economy",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["currency-is-ordered-from-the-treasurys-printer-each-year"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.economy.printing-even-more-money-for-state",
-      "move": "economy",
+      "key": "loading-steps.giving-everyone-a-past-theyd-rather-not-discuss",
+      "move": "run-07",
       "kind": "written",
-      "text": "Printing even more money for {state}.",
+      "text": "Giving everyone a past they'd rather not discuss.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "economy",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["currency-is-ordered-from-the-treasurys-printer-each-year"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.government.deciding-who-holds-which-office-in-place-and-since-when",
-      "move": "government",
+      "key": "loading-steps.checking-if-it-really-was-harder-back-in-their-day",
+      "move": "run-08",
       "kind": "written",
-      "text": "Deciding who holds which office in {place}, and since when.",
+      "text": "Checking if it really was harder back in their day.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "government",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["served-out-the-term-and-the-years-named"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.government.swearing-in-the-officials-of-place",
-      "move": "government",
+      "key": "loading-steps.it-was-about-the-same",
+      "move": "run-08",
       "kind": "written",
-      "text": "Swearing in the officials of {place}.",
+      "text": "It was about the same.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "government",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["introduce-the-official-who-administers-the-oath"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.government.handing-out-government-contracts-in-state",
-      "move": "government",
+      "key": "loading-steps.taking-the-census",
+      "move": "run-09",
       "kind": "written",
-      "text": "Handing out government contracts in {state}.",
+      "text": "Taking the census.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "government",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["a-federal-contract-is-let-by-full-and-open-competition"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.elections.setting-the-election-dates-for-place-so-someone-can-be-disappointed-on-time",
-      "move": "elections",
+      "key": "loading-steps.taking-the-census-again",
+      "move": "run-09",
       "kind": "written",
-      "text": "Setting the election dates for {place}, so someone can be disappointed on time.",
+      "text": "Taking the census again.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "elections",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["federal-election-day-falls-on-a-fixed-tuesday"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.elections.registering-the-voters-of-place-some-of-them-will-read-the-form",
-      "move": "elections",
+      "key": "loading-steps.printing-money",
+      "move": "run-10",
       "kind": "written",
-      "text": "Registering the voters of {place}. Some of them will read the form.",
+      "text": "Printing money.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "elections",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["registering-is-a-form-at-the-motor-vehicle-office"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.budgets.writing-the-budget-for-place",
-      "move": "budgets",
+      "key": "loading-steps.printing-more-money",
+      "move": "run-10",
       "kind": "written",
-      "text": "Writing the budget for {place}.",
+      "text": "Printing more money.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "budgets",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["school-nurse-in-health-budget"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.cabinet.appointing-the-cabinet-of-state",
-      "move": "cabinet",
+      "key": "loading-steps.printing-even-more-money",
+      "move": "run-10",
       "kind": "written",
-      "text": "Appointing the cabinet of {state}.",
+      "text": "Printing even more money.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "cabinet",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a18-the-appointment-with-a-string-on-it"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.workings.sending-reporters-to-the-town-hall-in-place-they-will-wait",
-      "move": "workings",
+      "key": "loading-steps.skimming-a-little-off-the-top",
+      "move": "run-11",
       "kind": "written",
-      "text": "Sending reporters to the town hall in {place}. They will wait.",
+      "text": "Skimming a little off the top.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "workings",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["fact-sheet-after-presidents-statement"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.opening.finding-your-house-in-place-your-household-and-your-first-problem",
-      "move": "opening",
+      "key": "loading-steps.building-fast-food-restaurants",
+      "move": "run-12",
       "kind": "written",
-      "text": "Finding your house in {place}, your household and your first problem.",
+      "text": "Building fast food restaurants.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "opening",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["average-household-size-is-two-and-a-half"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.elections.drawing-district-lines-in-state-somebody-will-complain-about-them",
-      "move": "elections",
+      "key": "loading-steps.putting-a-mattress-store-across-from-each-one",
+      "move": "run-12",
       "kind": "written",
-      "text": "Drawing district lines in {state}. Somebody will complain about them.",
+      "text": "Putting a mattress store across from each one.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "elections",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": [
-        "the-census-hands-each-state-its-population-for-redrawing-districts"
-      ]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.history.taking-the-census-in-state-again",
-      "move": "history",
+      "key": "loading-steps.pricing-eggs",
+      "move": "run-13",
       "kind": "written",
-      "text": "Taking the census in {state}, again.",
+      "text": "Pricing eggs.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "history",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["the-constitution-orders-a-head-count-every-ten-years"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.history.redrawing-the-districts-in-state-after-each-census",
-      "move": "history",
+      "key": "loading-steps.repricing-eggs",
+      "move": "run-13",
       "kind": "written",
-      "text": "Redrawing the districts in {state} after each census.",
+      "text": "Repricing eggs.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "history",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": [
-        "the-census-hands-each-state-its-population-for-redrawing-districts"
-      ]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.core.opening-place-s-fiscal-year-on-the-state-s-date",
-      "move": "core",
+      "key": "loading-steps.raising-the-price-of-movie-popcorn",
+      "move": "run-14",
       "kind": "written",
-      "text": "Opening {place}'s fiscal year on the state's date.",
+      "text": "Raising the price of movie popcorn.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "core",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["most-states-start-their-fiscal-year-on-the-first-of-july"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.core.counting-up-the-people-of-place-for-the-first-time",
-      "move": "core",
+      "key": "loading-steps.fudging-some-numbers",
+      "move": "run-15",
       "kind": "written",
-      "text": "Counting up the people of {place} for the first time.",
+      "text": "Fudging some numbers.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "core",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["the-constitution-orders-a-head-count-every-ten-years"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.budgets.opening-the-books-for-the-new-fiscal-year-in-state",
-      "move": "budgets",
+      "key": "loading-steps.moving-a-couple-zeros",
+      "move": "run-16",
       "kind": "written",
-      "text": "Opening the books for the new fiscal year in {state}.",
+      "text": "Moving a couple zeros.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "budgets",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["most-states-start-their-fiscal-year-on-the-first-of-july"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.budgets.putting-the-money-for-the-nurse-under-the-right-department-in-place",
-      "move": "budgets",
+      "key": "loading-steps.adding-zeros",
+      "move": "run-16",
       "kind": "written",
-      "text": "Putting the money for the nurse under the right department in {place}.",
+      "text": "Adding zeros.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "budgets",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["school-nurse-in-health-budget"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.budgets.finding-room-in-the-budget-for-place-s-child-care",
-      "move": "budgets",
+      "key": "loading-steps.adding-more-zeros",
+      "move": "run-16",
       "kind": "written",
-      "text": "Finding room in the budget for {place}'s child care.",
+      "text": "Adding more zeros.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "budgets",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["child-care-seat-between-programs"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.warmup.withholding-income-tax-from-the-first-paychecks-in-place",
-      "move": "warmup",
+      "key": "loading-steps.adding-a-few-more-zeros",
+      "move": "run-16",
       "kind": "written",
-      "text": "Withholding income tax from the first paychecks in {place}.",
+      "text": "Adding a few more zeros.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "warmup",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["a-first-paycheck-has-income-tax-taken-out"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.warmup.letting-the-electric-bills-pile-up-in-place",
-      "move": "warmup",
+      "key": "loading-steps.swearing-in-officials",
+      "move": "run-17",
       "kind": "written",
-      "text": "Letting the electric bills pile up in {place}.",
+      "text": "Swearing in officials.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "warmup",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["lights-out-before-the-evening-is-over"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.legislature.sending-bills-through-committee-in-state",
-      "move": "legislature",
+      "key": "loading-steps.checking-whether-anyone-read-the-oath",
+      "move": "run-17",
       "kind": "written",
-      "text": "Sending bills through committee in {state}.",
+      "text": "Checking whether anyone read the oath.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "legislature",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["unopposed-through-committee-and-floor"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.legislature.holding-the-leadership-ballots-in-state-before-anyone-is-sworn-in",
-      "move": "legislature",
+      "key": "loading-steps.handing-out-government-contracts",
+      "move": "run-18",
       "kind": "written",
-      "text": "Holding the leadership ballots in {state} before anyone is sworn in.",
+      "text": "Handing out government contracts.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "legislature",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["oath-waits-for-speaker"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.cabinet.filling-vacancies-in-state-by-appointment",
-      "move": "cabinet",
+      "key": "loading-steps.handing-one-to-somebodys-cousin",
+      "move": "run-18",
       "kind": "written",
-      "text": "Filling vacancies in {state} by appointment.",
+      "text": "Handing one to somebody's cousin.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "cabinet",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["vacancy-rules-stated-flat"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.cabinet.naming-a-committee-to-pick-a-replacement-in-state",
-      "move": "cabinet",
+      "key": "loading-steps.legislating-bureaucracy",
+      "move": "run-19",
       "kind": "written",
-      "text": "Naming a committee to pick a replacement in {state}.",
+      "text": "Legislating bureaucracy.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "cabinet",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["a-nominating-committee-picks-a-replacement"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.workings.posting-the-agenda-in-place-before-the-meeting",
-      "move": "workings",
+      "key": "loading-steps.forming-a-committee-to-form-a-committee",
+      "move": "run-20",
       "kind": "written",
-      "text": "Posting the agenda in {place} before the meeting.",
+      "text": "Forming a committee to form a committee.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "workings",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["not-on-the-agenda-as-a-checkable-hook"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.workings.setting-the-next-meeting-date-in-place",
-      "move": "workings",
+      "key": "loading-steps.paving-one-road",
+      "move": "run-21",
       "kind": "written",
-      "text": "Setting the next meeting date in {place}.",
+      "text": "Paving one road.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "workings",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["next-meeting-date"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.workings.recording-who-was-absent-in-place",
-      "move": "workings",
+      "key": "loading-steps.closing-it-for-repairs",
+      "move": "run-21",
       "kind": "written",
-      "text": "Recording who was absent in {place}.",
+      "text": "Closing it for repairs.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "workings",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["kicker-says-who-was-absent"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.opening.leaving-the-lights-on-in-place",
-      "move": "opening",
+      "key": "loading-steps.filling-a-pothole",
+      "move": "run-22",
       "kind": "written",
-      "text": "Leaving the lights on in {place}.",
+      "text": "Filling a pothole.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "opening",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["lights-out-before-the-evening-is-over"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.opening.counting-who-is-home-in-place",
-      "move": "opening",
+      "key": "loading-steps.holding-a-ribbon-cutting-for-the-pothole",
+      "move": "run-22",
       "kind": "written",
-      "text": "Counting who is home in {place}.",
+      "text": "Holding a ribbon cutting for the pothole.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "opening",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["three-in-ten-households-are-one-person"]
+      "author": "Tiro",
+      "date": "2026-12-23"
     },
     {
-      "key": "loading-steps.elections.checking-the-ballot-boxes-in-place-one-more-time",
-      "move": "elections",
+      "key": "loading-steps.drawing-district-lines",
+      "move": "run-23",
       "kind": "written",
-      "text": "Checking the ballot boxes in {place} one more time.",
+      "text": "Drawing district lines.",
       "uses": [
         {
           "subject": "loading-step",
-          "role": "elections",
+          "role": "line",
           "tie": "frame"
         }
       ],
       "origin": "authored",
-      "author": "the loading and history writer",
-      "date": "2026-11-24",
-      "elements": ["ballot-box-seal-numbers-are-written-down"]
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.drawing-them-again-but-weirder",
+      "move": "run-23",
+      "kind": "written",
+      "text": "Drawing them again, but weirder.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.registering-voters",
+      "move": "run-24",
+      "kind": "written",
+      "text": "Registering voters.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.deciding-who-owns-office",
+      "move": "run-25",
+      "kind": "written",
+      "text": "Deciding who owns office.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.checking-the-ballot-boxes-one-more-time",
+      "move": "run-26",
+      "kind": "written",
+      "text": "Checking the ballot boxes one more time.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.ordering-yard-signs-nobody-asked-for",
+      "move": "run-27",
+      "kind": "written",
+      "text": "Ordering yard signs nobody asked for.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.printing-the-wrong-candidates-name",
+      "move": "run-27",
+      "kind": "written",
+      "text": "Printing the wrong candidate's name.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.shaking-hands",
+      "move": "run-28",
+      "kind": "written",
+      "text": "Shaking hands.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.washing-hands",
+      "move": "run-28",
+      "kind": "written",
+      "text": "Washing hands.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.kissing-babies",
+      "move": "run-29",
+      "kind": "written",
+      "text": "Kissing babies.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.apologizing-to-the-babies",
+      "move": "run-29",
+      "kind": "written",
+      "text": "Apologizing to the babies.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.balancing-the-budget",
+      "move": "run-30",
+      "kind": "written",
+      "text": "Balancing the budget.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.pretending-to-balance-the-budget",
+      "move": "run-30",
+      "kind": "written",
+      "text": "Pretending to balance the budget.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.finding-four-dollars-for-the-library",
+      "move": "run-31",
+      "kind": "written",
+      "text": "Finding four dollars for the library.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.moving-the-deficit-where-nobody-looks",
+      "move": "run-32",
+      "kind": "written",
+      "text": "Moving the deficit where nobody looks.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.seating-the-legislature",
+      "move": "run-33",
+      "kind": "written",
+      "text": "Seating the legislature.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.waking-the-legislature",
+      "move": "run-33",
+      "kind": "written",
+      "text": "Waking the legislature.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.lobbying-for-better-representatives",
+      "move": "run-34",
+      "kind": "written",
+      "text": "Lobbying for better representatives.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.bribing-congress",
+      "move": "run-35",
+      "kind": "written",
+      "text": "Bribing Congress.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.asking-congress-for-a-receipt",
+      "move": "run-35",
+      "kind": "written",
+      "text": "Asking Congress for a receipt.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.sending-bills-to-die-in-committee",
+      "move": "run-36",
+      "kind": "written",
+      "text": "Sending bills to die in committee.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.naming-a-post-office",
+      "move": "run-37",
+      "kind": "written",
+      "text": "Naming a post office.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.arguing-about-the-name-of-the-post-office",
+      "move": "run-37",
+      "kind": "written",
+      "text": "Arguing about the name of the post office.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.adding-page-900-to-a-bill",
+      "move": "run-38",
+      "kind": "written",
+      "text": "Adding page 900 to a bill.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.hoping-nobody-reads-page-900",
+      "move": "run-38",
+      "kind": "written",
+      "text": "Hoping nobody reads page 900.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.appointing-the-cabinet",
+      "move": "run-39",
+      "kind": "written",
+      "text": "Appointing the cabinet.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.explaining-the-cabinet-to-the-cabinet",
+      "move": "run-39",
+      "kind": "written",
+      "text": "Explaining the cabinet to the cabinet.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.closing-alphabet-agencies",
+      "move": "run-40",
+      "kind": "written",
+      "text": "Closing alphabet agencies.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.opening-new-ones-with-longer-names",
+      "move": "run-40",
+      "kind": "written",
+      "text": "Opening new ones with longer names.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.raising-taxes",
+      "move": "run-41",
+      "kind": "written",
+      "text": "Raising taxes.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.calling-it-something-else",
+      "move": "run-41",
+      "kind": "written",
+      "text": "Calling it something else.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.leaking-the-memo",
+      "move": "run-42",
+      "kind": "written",
+      "text": "Leaking the memo.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.denying-the-memo",
+      "move": "run-42",
+      "kind": "written",
+      "text": "Denying the memo.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.declining-to-comment",
+      "move": "run-43",
+      "kind": "written",
+      "text": "Declining to comment.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.commenting-anonymously",
+      "move": "run-43",
+      "kind": "written",
+      "text": "Commenting anonymously.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.scheduling-the-meeting-for-when-youre-at-work",
+      "move": "run-44",
+      "kind": "written",
+      "text": "Scheduling the meeting for when you're at work.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.losing-the-minutes",
+      "move": "run-44",
+      "kind": "written",
+      "text": "Losing the minutes.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.letting-everyone-speak-for-three-minutes",
+      "move": "run-45",
+      "kind": "written",
+      "text": "Letting everyone speak for three minutes.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.turning-off-the-microphone-at-two",
+      "move": "run-45",
+      "kind": "written",
+      "text": "Turning off the microphone at two.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.fixing-the-school-curriculum",
+      "move": "run-46",
+      "kind": "written",
+      "text": "Fixing the school curriculum.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.saluting-the-flag",
+      "move": "run-47",
+      "kind": "written",
+      "text": "Saluting the flag.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.writing-the-history-books",
+      "move": "run-48",
+      "kind": "written",
+      "text": "Writing the history books.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.leaving-a-few-things-out",
+      "move": "run-48",
+      "kind": "written",
+      "text": "Leaving a few things out.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.conducting-a-poll",
+      "move": "run-49",
+      "kind": "written",
+      "text": "Conducting a poll.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.conducting-it-again-until-we-like-it",
+      "move": "run-49",
+      "kind": "written",
+      "text": "Conducting it again until we like it.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.thoughts-and-prayers",
+      "move": "run-50",
+      "kind": "written",
+      "text": "Thoughts and prayers.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.just-the-thoughts-budgets-tight",
+      "move": "run-50",
+      "kind": "written",
+      "text": "Just the thoughts, budget's tight.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.recycling-last-years-promises",
+      "move": "run-51",
+      "kind": "written",
+      "text": "Recycling last year's promises.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.falling-behind",
+      "move": "run-52",
+      "kind": "written",
+      "text": "Falling behind.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.falling-even-further-behind",
+      "move": "run-52",
+      "kind": "written",
+      "text": "Falling even further behind.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.blaming-the-last-guy",
+      "move": "run-53",
+      "kind": "written",
+      "text": "Blaming the last guy.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.becoming-the-last-guy",
+      "move": "run-53",
+      "kind": "written",
+      "text": "Becoming the last guy.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.turning-on-the-lights",
+      "move": "run-54",
+      "kind": "written",
+      "text": "Turning on the lights.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.billing-you-for-the-lights",
+      "move": "run-54",
+      "kind": "written",
+      "text": "Billing you for the lights.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.testing-the-microphone",
+      "move": "run-55",
+      "kind": "written",
+      "text": "Testing the microphone.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
+    },
+    {
+      "key": "loading-steps.clearing-the-presidents-throat",
+      "move": "run-55",
+      "kind": "written",
+      "text": "Clearing the President's throat.",
+      "uses": [
+        {
+          "subject": "loading-step",
+          "role": "line",
+          "tie": "frame"
+        }
+      ],
+      "origin": "authored",
+      "author": "Tiro",
+      "date": "2026-12-23"
     }
   ]
 }

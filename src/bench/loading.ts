@@ -5,6 +5,7 @@ import type { GroundedEnglishFact } from "../english/grounded-english";
 import { tell, type TellingInput } from "../english/outline-planner";
 import type { CoreState, PersonId } from "../core2/types";
 import { governmentMap } from "./map";
+import { faceOf } from "./scene";
 import { coreAPI } from "../core2/state";
 import { townSeats } from "../core2/modules/offices";
 import { ageOnDate } from "../core2/kernel/dates";
@@ -313,6 +314,28 @@ function toldLife(
   }));
 }
 
+/** How many faces one year of the story has room for. Layout value. */
+const FACES = 4;
+
+/** The player and the people they live with, each with a picture and a first name. */
+function householdFaces(core: CoreState, playerId: string) {
+  const person = core.people.get(playerId);
+  const household = person && core.households.get(person.householdId);
+  const ids = [
+    playerId,
+    ...(household?.memberIds ?? []).filter((id) => id !== playerId),
+  ];
+  return ids
+    .flatMap((id) => {
+      const row = core.people.get(id);
+      if (!row || row.alive === false) return [];
+      // No face for a child (faceOf).
+      const face = faceOf(core, id, "home");
+      return face ? [{ name: row.givenName, face }] : [];
+    })
+    .slice(0, FACES);
+}
+
 /**
  * What the loading screen plays while the first scene is drawn: the years of
  * the player's life, each with the sentences of their own story told that
@@ -329,7 +352,14 @@ export function loadingStory(core: CoreState, playerId: string) {
   for (let year = first; year <= start; year += 1) {
     const lines = life.filter((line) => line.year === year);
     // A year with nothing to tell is counted past, not shown.
-    if (lines.length || year === start) years.push({ year, lines });
+    if (lines.length || year === start)
+      years.push({
+        year,
+        lines,
+        // Faces only on this year: the pictures show people at the age they
+        // are now, so an earlier year has none (CTO, Dec 23, 2026).
+        faces: year === start ? householdFaces(core, playerId) : [],
+      });
   }
   return { years, map: governmentMap(core) };
 }

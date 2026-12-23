@@ -1445,18 +1445,6 @@ input[type="range"]::-moz-range-thumb {
 #front-status:empty {
   display: none;
 }
-/* The loading messages: every step the build has passed, the current one lit. */
-#front-status span {
-  display: block;
-  opacity: 0.55;
-}
-#front-status span.now {
-  opacity: 1;
-}
-#front-status span.quip {
-  opacity: 0.8;
-  font-style: italic;
-}
 /* One header treatment for every title-side panel: the gold name, a thin
    gold rule, then room before the first control. */
 #front .title {
@@ -1477,17 +1465,67 @@ input[type="range"]::-moz-range-thumb {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+/* The loading screen, as drawn (owner, Dec 23): one card under the monument with
+   the town's name, the lines on the left, the player's life on the right and the
+   bar along the foot. */
 #front.loading {
-  top: 56px;
-  transform: none;
-  /* The place's name ("Jericho Center, Vermont") sits on one line: the card grows to it
-     (owner, Nov 23, P31). */
-  width: max-content;
-  min-width: 400px;
-  max-width: calc(var(--vw) * 0.9);
+  top: auto;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1228px, calc(var(--vw) - 2 * var(--gutter)));
+  max-height: calc(var(--vh) - 2 * var(--gutter));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto min(460px, calc(var(--vh) - 250px)) auto;
+  gap: 0 8px;
 }
 #front.loading > .title {
+  grid-column: 1 / -1;
   white-space: nowrap;
+  text-align: left;
+}
+#front.loading > #front-status,
+#front.loading > #loading-story {
+  min-height: 0;
+  margin: 0;
+  padding: 20px 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: left;
+}
+/* The log: the newest line at the foot and lit, the ones before it dimmer. */
+#front.loading > #front-status {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+#front.loading:has(> #loading-story:not([hidden])) > #front-status {
+  grid-column: 1;
+}
+#front-status span {
+  opacity: 0.72;
+}
+#front-status span:last-child {
+  opacity: 1;
+  font-size: 1.2em;
+}
+#front.loading > #loading-story {
+  grid-row: 2;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+#front.loading > .progress {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  height: 10px;
+  margin: 24px 0 0;
 }
 #front-main .item b {
   display: inline;
@@ -4117,26 +4155,9 @@ body:not(.dev) .dev-only {
     var(--raised);
   border-color: rgba(214, 189, 132, 0.55);
 }
-/* ---- Loading worth watching (Lane 4, path 3) ----
-   The built world's past while the first scene is drawn: a year counter
-   over a map that fills in and the journal writing itself. Never a scroll:
-   the journal keeps its newest lines at the foot and lets the oldest go. */
-#loading-story {
-  position: fixed;
-  /* Under the loading card at the top left, centered across the window. */
-  bottom: var(--gutter);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 7;
-  width: min(640px, calc(var(--vw) - 2 * var(--gutter)));
-  /* The panel grows with its lines up to the cap, so a short story never
-     leaves the top half empty (the CTO, Nov 24). */
-  max-height: min(420px, calc(var(--vh) - 2 * var(--gutter) - 230px));
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  cursor: pointer;
+/* ---- The player's life on the loading screen, one year at a time. ---- */
+#loading-story[hidden] {
+  display: none !important;
 }
 .loading-year {
   font: 600 var(--t-name)/1 var(--name);
@@ -4144,28 +4165,27 @@ body:not(.dev) .dev-only {
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
-.loading-body {
+.loading-journal {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 24px;
-  margin-top: 14px;
-}
-.loading-journal {
-  min-height: 0;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  margin-top: 16px;
+  font-family: var(--speech);
+  font-size: 1.15em;
+  line-height: 1.55;
 }
 .loading-journal p {
   margin: 0 0 8px;
   animation: loading-write 0.6s ease both;
 }
-.loading-journal.written p {
-  animation: none;
+.loading-faces {
+  display: flex;
+  gap: 32px;
+}
+.loading-faces figure {
+  width: 120px;
+  margin: 0;
+  text-align: center;
 }
 @keyframes loading-write {
   from {

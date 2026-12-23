@@ -385,22 +385,15 @@
           role="status"
           data-testid="loading-line"
         ></p>
-      </section>
-
-      <!-- Loading worth watching: the built world's past (playLoadingStory). -->
-      <section
-        id="loading-story"
-        class="panel"
-        data-testid="loading-story"
-        hidden
-      >
-        <div id="loading-year" class="loading-year"></div>
-        <div class="loading-body">
+        <!-- The player's life so far, beside the loading lines (loadingStoryPlayer). -->
+        <div id="loading-story" data-testid="loading-story" hidden>
+          <div id="loading-year" class="loading-year"></div>
           <div
             id="loading-journal"
             class="loading-journal"
             aria-live="polite"
           ></div>
+          <div id="loading-faces" class="loading-faces"></div>
         </div>
       </section>
 

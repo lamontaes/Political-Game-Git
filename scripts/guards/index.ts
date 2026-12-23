@@ -66,6 +66,12 @@ export const GUARDS: readonly Guard[] = [
     command: vitest("tests/guards/register-duplicate-keys.test.ts"),
   },
   {
+    id: "loading-places",
+    rule: "A loading line never names a place: no slot, no state or territory, no town.",
+    readMore: "docs/design/guards.md; tests/guards/loading-lines-place.test.ts",
+    command: vitest("tests/guards/loading-lines-place.test.ts"),
+  },
+  {
     id: "families",
     rule: "One engine per mechanic: every file is in one engine family, and reaches another family only through its entry files; the deep imports only shrink.",
     readMore:

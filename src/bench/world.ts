@@ -355,8 +355,11 @@ export type BuildStage =
   | "done";
 type BuildOptions = {
   placeKey?: string;
-  /** Told the start place the moment the build settles on it (the loading card says where it is). */
-  onPlace?: (place: { displayName: string; withinName: string | null }) => void;
+  /**
+   * Told once who the player is and their past is written, before the world's
+   * first weeks run: the loading screen starts their story here.
+   */
+  onPast?: (core: CoreState, playerId: string) => void;
   /**
    * Places a new game's draw already found no player in (every adult in group
    * quarters), each with its reason: the draw passes them over and takes the
@@ -556,7 +559,6 @@ function* benchWorldStages(
         ),
       );
   if (!place) throw new Error(`Unknown place key: ${options.placeKey}`);
-  options.onPlace?.(place);
   const settings = options.settings ?? {};
   checkWorldSettings(settings);
   // Day one is what the century from 1925 left (owner, Dec 7: "It's all simulated by the game").
@@ -887,6 +889,7 @@ function* benchWorldStages(
   // rows (the player's and the brothers' and sisters' the identity call moves)
   // are written from the chosen birthday, not from the resident drawn for it.
   if (playerId) options.chooseIdentity?.(core, playerId);
+  if (playerId) options.onPast?.(core, playerId);
   const preStart = defaultPreStart(core);
   if (preStart)
     runPreStart(core, preStartWindow(core, preStart.from, preStart.step));

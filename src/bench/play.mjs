@@ -15,7 +15,6 @@ import {
 } from "./ui/talk-box.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
 import { noteLines } from "./ui/office-note.mjs";
-import { loadingLines } from "./ui/loading-lines.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
@@ -67,7 +66,7 @@ import { lookRow } from "./ui/look-row.mjs";
 import { setChoiceWords } from "./ui/choice-menu.mjs";
 import { datePicker } from "./ui/date-picker.mjs";
 import { lockLabel, lockToggle } from "./ui/lock.mjs";
-import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
+import { el, fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
 import { clockLines } from "./ui/room.mjs";
@@ -7216,76 +7215,112 @@ async function openLife(life) {
   showNewsSurface(news);
 }
 
-/**
- * Loading worth watching (Lane 4, path 3): while the first scene is drawn,
- * the world just built tells its past. A year counter runs through the
- * years of your life; each year writes its lines of your story into the
- * journal. Everything comes from the
- * built world's records (/api/newlife/story, loading.ts). A click, or the
- * end of the years, finishes it. Resolves when it is done.
- */
-/** How long the loading story's last line stays before the card closes (ms). Engineering value, not a game number. */
-const LAST_LINE_MS = 2500;
-function playLoadingStory(story) {
-  const panel = $("loading-story");
-  const years = story?.years ?? [];
-  if (!years.length) return Promise.resolve();
-  const journal = $("loading-journal");
-  journal.replaceChildren();
-  show("loading-story", true);
-  // About six seconds in all, at most seven tenths of a second a year.
-  const step = Math.min(700, 6000 / years.length);
-  return new Promise((resolve) => {
-    let at = 0;
-    let shown = years[0].year;
-    let timer;
-    const finish = () => {
-      window.clearTimeout(timer);
-      panel.removeEventListener("click", finish);
-      // Every line shows whole once the story ends: a line still being
-      // written when the years run out or the player clicks is never left
-      // cut mid-word (the CTO, Nov 24: "Utah has its usual prob").
-      journal.classList.add("written");
-      $("loading-year").textContent = String(years.at(-1).year);
-      resolve();
-    };
-    panel.addEventListener("click", finish);
-    const next = () => {
-      // The last line is written whole and stays long enough to read before
-      // the card closes (pre-grade round 5, Nov 24: the card closed while
-      // "It's January 2025..." was still fading in).
-      if (at >= years.length) {
-        journal.classList.add("written");
-        timer = window.setTimeout(finish, LAST_LINE_MS);
-        return;
-      }
-      const year = years[at];
-      // The counter runs up to the year, a year at a time.
-      if (shown < year.year) {
-        shown += 1;
-        $("loading-year").textContent = String(shown);
-        timer = window.setTimeout(next, Math.min(80, step / 4));
-        return;
-      }
-      $("loading-year").textContent = String(year.year);
-      journal.append(
-        ...year.lines.map((row) => prose(row.text, "loading-line")),
-      );
-      at += 1;
-      timer = window.setTimeout(next, step);
-    };
-    next();
-  });
-}
+/** How long one year of the story stays up while the world builds (ms). Engineering value, not a game number. */
+const YEAR_MS = 4500;
+/** The most the years still unread may add once the world is built, and the least one stays (ms). Engineering values. */
+const AFTER_MS = 10000;
+const YEAR_LEAST_MS = 1500;
+/** How long this year stays before the card closes (ms). Engineering value. */
+const LAST_YEAR_MS = 2500;
 
 /**
- * The loading card's bar and line follow the server's build (/api/newlife/progress): a new
- * life's, or a saved life's while it loads. The server builds the world in twelve steps
- * (BuildStage in world.ts); a step is named while it runs and the bar fills one twelfth for
- * each step finished. `onStory` runs once the built world has its story to play.
+ * The player's life beside the loading lines, one year at a time, from the
+ * built world's records (/api/newlife/story, loading.ts). The years before
+ * this one arrive while the world still builds; this one once it is built.
+ * A click finishes it.
  */
-/** How long a dry loading line stays before the next one (ms). Engineering value, not a game number. */
-const QUIP_MS = 3000;
+function loadingStoryPlayer() {
+  const panel = $("loading-story");
+  const journal = $("loading-journal");
+  const faces = $("loading-faces");
+  journal.replaceChildren();
+  faces.replaceChildren();
+  $("loading-year").textContent = "";
+  let years = [];
+  let at = 0;
+  let timer;
+  let done = null;
+  let after = null;
+  const paint = (year) => {
+    $("loading-year").textContent = String(year.year);
+    journal.replaceChildren(
+      ...year.lines.map((row) => prose(row.text, "loading-line")),
+    );
+    faces.replaceChildren(
+      ...(year.faces ?? []).map((row) =>
+        el(
+          "figure",
+          {},
+          drawFace(row.face, { shape: "bust-small" }),
+          el("figcaption", { textContent: row.name }),
+        ),
+      ),
+    );
+  };
+  const finish = () => {
+    window.clearTimeout(timer);
+    panel.removeEventListener("click", skip);
+    done?.();
+    done = null;
+  };
+  // A click reads no further: the last year shows whole and the card closes.
+  const skip = () => {
+    if (!done) return;
+    if (years.length) paint(years.at(-1));
+    finish();
+  };
+  const next = () => {
+    timer = undefined;
+    if (at >= years.length) {
+      // Nothing more to tell yet: the next years arrive with the built world.
+      if (done) timer = window.setTimeout(finish, LAST_YEAR_MS);
+      return;
+    }
+    paint(years[at]);
+    at += 1;
+    timer = window.setTimeout(next, after ?? YEAR_MS);
+  };
+  const fill = (story) => {
+    years = story?.years ?? [];
+    if (!years.length) return;
+    show("loading-story", true);
+    if (timer === undefined) next();
+  };
+  panel.addEventListener("click", skip);
+  return {
+    /** The years known while the world is still building. */
+    early: fill,
+    /** The whole story; resolves when its last year has had its time. */
+    end(story) {
+      const all = story?.years ?? [];
+      if (!all.length) return Promise.resolve();
+      return new Promise((resolve) => {
+        done = resolve;
+        after = Math.max(
+          YEAR_LEAST_MS,
+          Math.min(YEAR_MS, AFTER_MS / Math.max(1, all.length - at)),
+        );
+        panel.addEventListener("click", skip);
+        fill(story);
+        // Every year was already up: the last one keeps its time.
+        if (at >= all.length) {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(finish, LAST_YEAR_MS);
+        }
+      });
+    },
+  };
+}
+
+/** How long one loading line stands alone before the next (ms). Engineering value, not a game number. */
+const LINE_MS = 1500;
+/**
+ * The loading card while the server builds a new life, or replays a saved one:
+ * a running log of short lines about government (/api/loading-lines), newest at
+ * the foot, and a bar. The server builds the world in twelve steps (BuildStage
+ * in world.ts) and the bar fills one twelfth for each step finished; no step is
+ * named. `onStory` runs once, when the past of the player's story is ready.
+ */
 function followBuild(bar, onStory) {
   const STEPS = [
     "people",
@@ -7302,74 +7337,53 @@ function followBuild(bar, onStory) {
     "warmup",
     "opening",
   ];
+  const log = $("front-status");
+  log.replaceChildren();
   show("front-status", true);
   bar.hidden = false;
   bar.firstElementChild.style.width = "0";
-  // A poll still in flight when the build ends leaves the line alone.
   let built = false;
-  // The step's own dry lines (from the build's progress), one at a time, a new one every few seconds,
-  // never the same line twice in one load. Each load starts at the next place in the pool, so
-  // two loads in a row do not open on the same line.
-  let quip = { stage: "", text: "" };
-  // The pools come with the build's progress, said for the place being built.
-  let lines = {};
-  const used = new Set();
-  let started = 0;
-  try {
-    started = Number(localStorage.getItem("loading-quip-start") ?? 0) || 0;
-    localStorage.setItem("loading-quip-start", String(started + 1));
-  } catch {
-    // Private windows and blocked storage just start at the top of each pool.
-  }
-  const nextQuip = (stage) => {
-    const pool = lines[stage] ?? [];
-    const fresh = pool.filter((line) => !used.has(line));
-    if (!fresh.length) return quip.stage === stage ? quip.text : "";
-    const text = fresh[started % fresh.length];
-    used.add(text);
-    return text;
+  let told = false;
+  let lines = [];
+  let at = 0;
+  let turn;
+  const add = () => {
+    if (at >= lines.length) return;
+    log.append(el("span", { textContent: lines[at] }));
+    at += 1;
+    // The log never scrolls: the oldest line leaves as the newest needs room.
+    while (log.scrollHeight > log.clientHeight && log.childElementCount > 1)
+      log.firstElementChild.remove();
   };
-  let lit = "";
-  const render = (stage, last) => {
-    const now = stage === "done" ? -1 : last - 1;
-    $("front-status").replaceChildren(
-      ...loadingLines(
-        STEPS.slice(0, last).map((step) => controls.loading?.[step] ?? ""),
-        now,
-        now >= 0 ? quip.text : "",
-      ),
-    );
-  };
-  const turn = setInterval(() => {
-    if (built || !lit) return;
-    quip = { stage: lit, text: nextQuip(lit) };
-    render(lit, STEPS.indexOf(lit) + 1);
-  }, QUIP_MS);
+  void api("/api/loading-lines").then((body) => {
+    if (built) return;
+    lines = body.lines;
+    add();
+    turn = setInterval(add, LINE_MS);
+  });
   const poll = setInterval(async () => {
     const p = await api("/api/newlife/progress").catch(() => undefined);
-    if (p?.story) onStory?.();
-    if (p?.lines) lines = p.lines;
     if (!p || built) return;
-    // The step in plain words, and a bar that shows how many steps are done; no counts.
+    if (p.years?.length && !told) {
+      told = true;
+      onStory?.(p);
+    }
     const at =
       p.stage === "done" ? STEPS.length : Math.max(STEPS.indexOf(p.stage), 0);
     bar.firstElementChild.style.width = `${Math.round((at / STEPS.length) * 100)}%`;
-    // Every step's line stays: each one the build has passed is listed in order, including any
-    // that finished between two polls, so the card reads as the loading messages, not one line.
-    const last = p.stage === "done" ? STEPS.length : at + 1;
-    lit = p.stage === "done" ? "" : p.stage;
-    // A new step opens on a new line at once.
-    if (lit && quip.stage !== lit) quip = { stage: lit, text: nextQuip(lit) };
-    render(p.stage, last);
   }, 400);
   return {
+    /** The world is built: the bar is full. The lines go on until the card closes. */
+    built() {
+      clearInterval(poll);
+      built = true;
+      bar.firstElementChild.style.width = "100%";
+    },
     stop() {
       clearInterval(poll);
       clearInterval(turn);
       built = true;
-      // Built: the bar is full and no "Ready" line is left behind.
-      bar.firstElementChild.style.width = "100%";
-      $("front-status").replaceChildren();
+      log.replaceChildren();
     },
   };
 }
@@ -7391,13 +7405,10 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
   document.querySelector("#front > .title").textContent =
     chosenName || GAME_TITLE;
   const bar = document.querySelector("#front .progress");
-  // The world's story plays once the world exists (playLoadingStory).
-  let playback = null;
-  const playStory = () =>
-    (playback ??= api("/api/newlife/story")
-      .catch(() => null)
-      .then((story) => playLoadingStory(story)));
-  const progress = followBuild(bar, playStory);
+  // The player's story plays beside the lines (none in Advanced).
+  const story = loadingStoryPlayer();
+  const readStory = () => api("/api/newlife/story").catch(() => null);
+  const progress = followBuild(bar, story.early);
   try {
     const settings = custom ? worldSettings() : undefined;
     // Outside Custom world, a fresh seed draws the world.
@@ -7409,9 +7420,11 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
       life = await post(
         `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}), ...(pick ? { pick: "1" } : {}) })}`,
       );
-    } finally {
+    } catch (error) {
       progress.stop();
+      throw error;
     }
+    progress.built();
     // The loading card is named for the place the world is built around (fr-loading).
     const loadingTitle = document.querySelector("#front > .title");
     if (loadingTitle && life.placeName)
@@ -7419,7 +7432,8 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     if (life.capitol) $("backdrop").src = capitolSrc(life.capitol);
     // The story plays to its end (or a click) before the life opens (Advanced has none:
     // nobody is picked yet).
-    await playStory();
+    if (!pick) await story.end(await readStory());
+    progress.stop();
     show("loading-story", false);
     // Advanced: the world is built; choose whom to play, with no address.
     if (pick) {

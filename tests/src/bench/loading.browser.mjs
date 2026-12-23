@@ -40,11 +40,22 @@ try {
     { timeout: 600000 },
   );
   await page.locator("#cr-begin").click();
+  // The lines run from the start, one after another, with no step named.
+  await page.waitForFunction(
+    () => document.querySelectorAll("#front-status span").length >= 3,
+  );
+  const lines = await page.locator("#front-status span").allInnerTexts();
+  const { default: bank } = await import(
+    "../../../data/english/parts/loading-steps.json",
+    { with: { type: "json" } }
+  );
+  const said = new Set(bank.parts.map((part) => part.text));
+  for (const line of lines)
+    assert.ok(said.has(line), `${line} is not a loading line`);
   await page.locator("#loading-story:not([hidden])").waitFor();
   const firstYear = await page.locator("#loading-year").innerText();
-  // Two journal entries written, then the counter has moved.
   await page.waitForFunction(
-    () => document.querySelectorAll("#loading-journal p").length >= 2,
+    () => document.querySelectorAll("#loading-journal p").length >= 1,
   );
   const sizes = [
     [1440, 900],
@@ -54,7 +65,7 @@ try {
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     const fit = await page.evaluate(() => {
-      const panel = document.getElementById("loading-story");
+      const panel = document.getElementById("front");
       const box = panel.getBoundingClientRect();
       const journal = document.getElementById("loading-journal");
       return {
@@ -74,8 +85,11 @@ try {
         })(),
         lines: document.querySelectorAll("#loading-journal p").length,
         year: document.getElementById("loading-year").textContent,
-        // Anything drawn past the panel's foot or sides (the journal lets
-        // its oldest lines go off the top by design).
+        // A face only on this year, the last of the story.
+        early:
+          document.getElementById("loading-year").textContent !== "2025" &&
+          document.querySelectorAll("#loading-faces figure").length,
+        // Anything drawn past the panel's foot or sides.
         over: [...panel.querySelectorAll("*")]
           .filter((n) => {
             const r = n.getBoundingClientRect();
@@ -93,6 +107,7 @@ try {
     console.log(`${width}x${height}`, JSON.stringify(fit));
     if (shots) await page.screenshot({ path: `${shots}/loading-${width}.png` });
     assert.ok(fit.inside, `${width}x${height}: the panel leaves the window`);
+    assert.ok(!fit.early, `${width}x${height}: a face on an earlier year`);
     assert.equal(
       fit.titleLines,
       1,
