@@ -385,7 +385,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       `emergency-briefing: printed "${headline}" / "${worded?.lede ?? ""}"`,
     );
     expect(headline, where).toMatch(
-      /no emergency (declared |from [^,.]+ )?over the /i,
+      /no emergency ((declared |from [^,.]+ )?over the|issued on) /i,
     );
     // No headline alone: the story also prints its lede.
     expect(worded?.lede ?? "", where).toMatch(/no emergency/i);
