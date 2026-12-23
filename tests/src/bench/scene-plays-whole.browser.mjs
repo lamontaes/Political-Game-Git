@@ -279,7 +279,8 @@ async function playTown(town) {
         if (going) did.twice += 1;
         // On through the moment the day has stopped again and its scene is not yet drawn.
         for (let n = 0; n < 150 && (going || due) && !faults.length; n += 1) {
-          await click("#talk-next");
+          // Once the next scene is due, a press of its own box would only move it on a line.
+          if (going) await click("#talk-next");
           await click("#continue");
           await wait(100);
         }
