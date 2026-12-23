@@ -184,6 +184,8 @@ let opening = 0;
 let talkPressed = false;
 // The scenes this life has been shown: a stop held again never tells one twice.
 const scenesShown = new Set();
+/** What failed the first time it was opened: a scene by its record, a panel by its stop. */
+const failedOnce = new Set();
 // Set while an office panel (a meeting, the desk) holds the stop: Continue puts the panel away.
 let passPanel;
 
@@ -1058,7 +1060,8 @@ async function onePress(run) {
     // The server holds an open stop this page does not show (a skip raced a stop another call
     // opened): take it back from the server so Continue shows; only a refusal with nothing held
     // is told as it is.
-    if (!(await resyncOpenStop())) $("card-place").textContent = error.message;
+    if (!(await resyncOpenStop().catch(() => false)))
+      $("card-place").textContent = error.message;
   } finally {
     if (busy === press) busy = undefined;
     renderPacket();
@@ -1101,22 +1104,42 @@ async function playOn(path, press) {
   await present(result.packet, press);
 }
 /**
- * What a stop holds, one thing at a time: its scene first, since somebody who comes over before a
+ * What a stop holds, one thing at a time: its scenes first, since somebody who comes over before a
  * meeting has to be heard before it, then its office panel, and then the day goes on.
  */
 async function present(stop, press) {
-  const moment = storyStop(stop);
-  if (moment && !scenesShown.has(moment.recordId))
-    return showStory(moment.recordId);
+  const moment = unseenScene(stop);
+  if (moment && (await opened(moment, () => showStory(moment)))) return;
   const office = officeStop(stop);
-  if (!office) return;
-  await holdPanel(PANELS[office.reasonKey], press);
+  if (office)
+    await opened(stop.pauseId, () =>
+      holdPanel(PANELS[office.reasonKey], press),
+    );
+  else if (!moment) return;
   if (packet?.kind !== "stop") return refresh();
   await playOn(resumePath(packet.pauseId), press);
 }
+/** The next scene a stop holds that has not been on the screen yet: one stop can hold several. */
+const unseenScene = (stop) =>
+  scenesOf(stop).find((row) => !scenesShown.has(row.recordId))?.recordId;
+/**
+ * Whether a scene or panel opened. One that fails is told and tried again by the next Continue; if it
+ * fails a second time the player goes on without it, so nothing broken holds the day for good.
+ */
+async function opened(id, open) {
+  try {
+    await open();
+    failedOnce.delete(id);
+    return true;
+  } catch (error) {
+    if (failedOnce.has(id)) return false;
+    failedOnce.add(id);
+    throw error;
+  }
+}
 /** Continue: whatever else the stop holds, or the day after it. */
 const goOn = () =>
-  officeStop(packet)
+  officeStop(packet) || unseenScene(packet)
     ? onePress((press) => present(packet, press))
     : act(resumePath(packet.pauseId));
 /** The panel each office stop opens; a stop with none goes on. */
@@ -1143,24 +1166,29 @@ async function holdPanel(panel, press) {
   const passed = new Promise((resolve) => (passPanel = resolve));
   busy = undefined;
   renderPacket();
-  await Promise.race([panel(), passed]);
-  busy = press;
-  passPanel = undefined;
-  backToMeeting = undefined;
-  show("meeting", false);
-  show("desk", false);
-  renderPacket();
+  try {
+    await Promise.race([panel(), passed]);
+  } finally {
+    busy = press;
+    passPanel = undefined;
+    backToMeeting = undefined;
+    show("meeting", false);
+    show("desk", false);
+    renderPacket();
+  }
 }
-/** Show the stop the server holds for the saved life, if one is open; true when it did. */
+/**
+ * Show the stop the server holds for the saved life, if one is open; true when it did, false when
+ * there is none or its panel has just failed to open.
+ */
 async function resyncOpenStop() {
   const held = (await api("/api/title").catch(() => undefined))?.life?.packet;
   if (held?.kind !== "stop") return false;
   renderPacket(held);
   await refresh();
-  const moment = storyStop(held);
-  if (moment && !scenesShown.has(moment.recordId))
-    await showStory(moment.recordId);
-  return true;
+  const moment = unseenScene(held);
+  if (moment) await showStory(moment);
+  return !failedOnce.has(held.pauseId);
 }
 
 // ---- The officeholder's day (OFFICE-LOCAL): the meeting and the desk ----
@@ -1193,7 +1221,7 @@ function billBlock(item, members, rows, onPaper) {
   });
 }
 function inMeeting() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = voteWords();
     // A press acts once: every button on the panel is off from the press until
     // the panel redraws from the server's answer, so a second quick press sends
@@ -1300,11 +1328,11 @@ function inMeeting() {
       show("meeting", true);
       draw(scene);
     };
-    void backToMeeting();
+    backToMeeting().catch(reject);
   });
 }
 function atDesk() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.desk ?? {};
     // A veto is given with a reason the record supports, or none: Veto opens
     // the reasons for that bill, and the sponsor hears the one given.
@@ -1378,14 +1406,14 @@ function atDesk() {
       resolve();
     };
     show("desk", true);
-    api("/api/desk").then(draw);
+    api("/api/desk").then(draw).catch(reject);
   });
 }
 
 // The floor vote that holds a member of Congress's clock: each bill on tomorrow's floor with
 // the paper to read and Yes, No, Abstain or Decide for me (the engine never votes for the player).
 function atFloor() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.meeting ?? {};
     const draw = (bills) => {
       if (!bills.length) return finish();
@@ -1426,14 +1454,14 @@ function atFloor() {
       resolve();
     };
     show("desk", true);
-    api("/api/floor").then(draw);
+    api("/api/floor").then(draw).catch(reject);
   });
 }
 
 // The orders the governor's staff brings for signature hold the clock: each is issued (or revoked) or set aside by the player.
 /** The president's open cabinet posts: who each could go to, best first, then the Senate's vote. */
 function atNominations() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.nominations ?? {};
     const draw = (posts) => {
       if (!posts.length) return finish();
@@ -1500,11 +1528,11 @@ function atNominations() {
       resolve();
     };
     show("desk", true);
-    api("/api/nominations").then(draw);
+    api("/api/nominations").then(draw).catch(reject);
   });
 }
 function atOrders() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.orders ?? {};
     const draw = (orders) => {
       if (!orders.length) return finish();
@@ -1635,7 +1663,7 @@ function atOrders() {
       resolve();
     };
     show("desk", true);
-    api("/api/orders").then(draw);
+    api("/api/orders").then(draw).catch(reject);
   });
 }
 
@@ -2091,8 +2119,8 @@ async function endTalk() {
     void goOn();
     return;
   }
-  const moment = storyStop(packet);
-  if (moment) await showStory(moment.recordId);
+  const moment = unseenScene(packet);
+  if (moment) await showStory(moment);
 }
 async function leaveFiling() {
   await post("/api/filing/leave");
@@ -2517,13 +2545,13 @@ async function showStory(momentId) {
   renderPacket();
   try {
     await openStory(momentId);
+    scenesShown.add(momentId);
   } finally {
     opening -= 1;
     renderPacket();
   }
 }
 async function openStory(momentId) {
-  scenesShown.add(momentId);
   const story = await api(
     `/api/story?momentId=${encodeURIComponent(momentId)}${storyFlags()}`,
   );
@@ -2602,7 +2630,7 @@ async function openStory(momentId) {
     return;
   }
   if (withId) {
-    narrateFirst(setting, () =>
+    await narrateFirst(setting, () =>
       story.talk ? playExchange(story) : talkTo(withId, momentId),
     );
     return;
@@ -2701,14 +2729,16 @@ async function nextScene(story) {
   await showStory(story.momentId);
   return true;
 }
-function storyStop(value) {
+/** The scenes a stop is held for, in the order they came up. */
+function scenesOf(value) {
   return value?.kind === "stop"
-    ? value.stop.modules.find(
+    ? value.stop.modules.filter(
         (row) =>
           row.kind === "interrupt" && row.moduleId === "p13-story-director",
       )
-    : undefined;
+    : [];
 }
+const storyStop = (value) => scenesOf(value)[0];
 
 /**
  * Why a race is not the player's, in words: the office rule's cause with the office and the home's own
@@ -7099,6 +7129,7 @@ async function enterAs(life, personId) {
  */
 async function openLife(life) {
   scenesShown.clear();
+  failedOnce.clear();
   const opening = await api(
     `/api/opening?id=${encodeURIComponent(life.personId)}`,
   );

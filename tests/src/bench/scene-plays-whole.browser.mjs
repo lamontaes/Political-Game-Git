@@ -7,6 +7,7 @@
 //            (behind counts the times another scene came next);
 //   after  - the card's Continue again, while the day goes on from an adjourned meeting.
 // The server's answers are held at those moments, so the presses land there every time.
+// The first scene and the first meeting or desk also fail to load once: each has to open all the same.
 // TOWNS is how many to draw; BENCH_SEED replays the first; SHOTS_DIR saves a scene's screen.
 // Run against a fresh bench: node tests/src/bench/scene-plays-whole.browser.mjs
 import assert from "node:assert/strict";
@@ -39,7 +40,8 @@ async function playTown(town) {
   const query = (r, key) => new URL(r.url()).searchParams.get(key);
 
   // What the player has been shown of the scene the clock is held for.
-  let due; // the moment a stop holds, until its scene is drawn
+  let due; // the next scene a stop holds, until it is drawn
+  let behind = []; // the stop's other scenes, which come after it
   let drawn; // the scene in the talk box
   let pressed = 0; // presses made since it was drawn
   const told = [];
@@ -68,14 +70,33 @@ async function playTown(town) {
     if (held) await wait(700);
     await route.continue().catch(() => {});
   });
+  const refusals = new Set(["scene", "panel"]); // what has yet to fail to load, once each
+  let unopened; // a meeting or desk that failed to load, until it opens
+  await page.route(
+    /\/api\/(story|meeting|desk|orders)(\?.*)?$/,
+    async (route) => {
+      const what = path(route.request()) === "/api/story" ? "scene" : "panel";
+      if (
+        route.request().method() !== "GET" ||
+        (what === "scene" && !due) ||
+        !refusals.delete(what)
+      )
+        return route.continue().catch(() => {});
+      if (what === "panel") unopened = path(route.request());
+      await route.fulfill({ status: 500, json: { error: "Not now." } });
+    },
+  );
   page.on("request", (r) => {
     if (path(r) === "/api/resume") {
       resumed += 1;
+      if (unopened) faults.push(`went on before it opened: ${unopened}`);
       if (going && sent === query(r, "pauseId"))
         faults.push(`the same stop was answered twice: ${sent}`);
       going += 1;
       sent = query(r, "pauseId");
       if (due) faults.push(`went on before the scene was shown: ${due}`);
+      else if (behind.length)
+        faults.push(`went on without a scene of the same stop: ${behind}`);
       else if (drawn && pressed === 0)
         faults.push(`the scene was put away with nothing pressed: ${drawn}`);
       drawn = undefined;
@@ -92,11 +113,18 @@ async function playTown(town) {
       faults.push(`the server refused: ${await r.text()}`);
     if (["/api/resume", "/api/advance"].includes(path(r)) && r.ok()) {
       const modules = (await r.json()).packet?.stop?.modules ?? [];
-      due = modules.find((m) => m.moduleId === "p13-story-director")?.recordId;
+      [due, ...behind] = modules
+        .filter((m) => m.moduleId === "p13-story-director")
+        .map((m) => m.recordId);
     }
+    if (path(r) === unopened && r.ok()) unopened = undefined;
     if (path(r) === "/api/story" && r.ok()) {
       const story = await r.json();
       const line = story.narration[0]?.text ?? story.talk?.opening[0]?.text;
+      if (behind.includes(query(r, "momentId"))) {
+        due = query(r, "momentId");
+        behind = behind.slice(behind.indexOf(due) + 1);
+      }
       if (query(r, "momentId") !== due) return;
       await page.waitForFunction(
         (text) =>
@@ -222,7 +250,8 @@ async function playTown(town) {
       },
       [selector, times],
     );
-  const done = () => did.early && did.twice && did.after;
+  const done = () =>
+    did.early && did.twice && did.after && !refusals.size && !unopened;
   let waited = 0;
   for (let i = 0; i < PRESSES && !done() && !faults.length; i += 1) {
     await wait(250);
