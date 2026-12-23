@@ -197,18 +197,19 @@ export function ballotPaper({
   const more = press("ballot-more", labels.more, turn(1), true);
   const cast = press("ballot-cast", labels.cast, onCast, true);
 
+  // The races on the last page, in their order, split where its two columns come out most even.
   const shareLastPage = (start) => {
     const races = [...paper.querySelectorAll(".ballot-race")].filter(
       (node) => node.offsetLeft >= start - 1,
     );
-    if (races.length < 2 || races.some((n) => n.offsetLeft > start + 1)) return;
+    if (races.length < 2) return;
     const height = (rows) => rows.reduce((sum, n) => sum + n.offsetHeight, 0);
     const taller = (at) =>
       Math.max(height(races.slice(0, at)), height(races.slice(at)));
     const [cut] = races
       .map((_, at) => at)
       .slice(1)
-      .sort((a, b) => taller(a) - taller(b));
+      .sort((a, b) => taller(a) - taller(b) || b - a);
     races[cut].style.breakBefore = "column";
   };
 
@@ -225,7 +226,6 @@ export function ballotPaper({
       end.style.left = `${(pages - 1) * step + paper.clientWidth - 1}px`;
       paper.append(end);
     }
-    // Races that would all stand in a last page's first column are shared between its two.
     if (pages > 1) shareLastPage((pages - 1) * step);
     view.page = Math.min(view.page, pages - 1);
     paper.scrollLeft = view.page * step;
