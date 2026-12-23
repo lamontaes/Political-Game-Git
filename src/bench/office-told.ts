@@ -20,6 +20,7 @@ import {
   type OfficeActRow,
   type PutOffRow,
 } from "../core2/modules/office-day";
+import { officeInSentence } from "../core2/person-work";
 import { coreAPI } from "../core2/state";
 import type { CoreAPI, CoreState } from "../core2/types";
 import controls from "./data/controls.json" with { type: "json" };
@@ -37,7 +38,12 @@ export interface ToldLine {
   readonly about: string;
 }
 
-const { lines: LINES, row: ROW, again: AGAIN } = controls.officeTold;
+const {
+  lines: LINES,
+  row: ROW,
+  again: AGAIN,
+  noTime: NO_TIME,
+} = controls.officeTold;
 
 /** The label with its facts put in; a missing label or fact is a fault, never a blank on the screen. */
 function say(key: string, facts: Record<string, string | undefined> = {}) {
@@ -56,6 +62,13 @@ const subjectOf = (act: OfficeActRow): string =>
 
 /** Whether the player let it go by: a ruling not made, an address not given. */
 const letPass = (act: OfficeActRow): boolean => act.detail === "passed";
+
+/** The answers that turn a duty down: told with the ones let go by, not with what was done. */
+const TURNED_DOWN: ReadonlySet<string> = new Set([
+  "attend:no",
+  "appointment:no",
+  "office-hours:no",
+]);
 
 /** What one act of the office came to, or null for one the player saw for themselves: a vote, a floor day, the morning brief. */
 function actLine(core: CoreState, act: OfficeActRow): string | null {
@@ -115,6 +128,7 @@ function actLine(core: CoreState, act: OfficeActRow): string | null {
     case "budget-proposal":
       return say(act.how === "staff" ? "budget:staff" : act.detail);
     case "office-hours":
+      return say(act.how === "staff" ? "office-hours:staff" : act.kind);
     case "cut-ribbon":
     case "state-of-the-city":
       return say(act.kind);
@@ -153,7 +167,10 @@ function namedLine(core: CoreState, government: string, id: string): string {
     (post) => post.id === id,
   );
   return row
-    ? say("name-department-head", { name: personName(core, row.holderId) })
+    ? say("name-department-head", {
+        name: personName(core, row.holderId),
+        title: officeInSentence(row.title),
+      })
     : say("name-department-head:none");
 }
 
@@ -227,14 +244,18 @@ export function letGoBy(
  */
 function passedLine(
   core: CoreState,
-  { kind, targetId }: PutOffRow,
+  { kind, targetId, asked }: PutOffRow,
   missed: boolean,
   next: string | undefined,
 ): string {
   if (missed) return say(`${kind}:missed`);
-  const line = say(`${kind}:passed`, {
+  const facts = {
     name: kind === "talk-to-colleague" ? personName(core, targetId) : undefined,
-  });
+  };
+  // Only a duty they were stopped for is one they let go by; on any other the day ran out.
+  const line = asked
+    ? say(`${kind}:passed`, facts)
+    : NO_TIME.replace("{duty}", say(`${kind}:no-time`, facts));
   return next === undefined
     ? line
     : AGAIN.replace("{line}", line).replace(
@@ -283,7 +304,12 @@ export function officeTold(
       key: `${act.id}:${act.date}`,
       date: act.date,
       line: said,
-      came: letPass(act) ? "passed" : own ? "decided" : "done",
+      came:
+        letPass(act) || TURNED_DOWN.has(act.detail)
+          ? "passed"
+          : own
+            ? "decided"
+            : "done",
       about: dutyOf(act.kind, act.recordId),
     });
   }

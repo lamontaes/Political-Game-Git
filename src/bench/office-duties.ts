@@ -5,6 +5,7 @@
  * The words are the labels in controls.json; nothing here is stored.
  */
 import { spokenDesignation } from "../english/bill-names";
+import { governmentProperName } from "../core2/government-proper-name";
 import { officeInSentence } from "../core2/person-work";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { townNameOf } from "../core2/place-lookup";
@@ -164,7 +165,12 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       const office = officeById(api, targetId);
       return say(kind, {
         place:
-          office?.level === "county" ? office.governmentName : townNameOf(core),
+          office?.level === "county" && office.governmentName
+            ? governmentProperName(
+                office.governmentName,
+                office.jurisdiction ?? "",
+              )
+            : townNameOf(core),
       });
     }
     case "propose-budget": {

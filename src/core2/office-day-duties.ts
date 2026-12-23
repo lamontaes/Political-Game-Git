@@ -12,7 +12,7 @@
  * a last day, or a post that stands open, is taken up again the next working day.
  */
 import type { CoreAPI, CoreState } from "./types";
-import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
+import { addDays, addMonths, makeIsoDate, weekdayOf } from "./kernel/dates";
 import { allBills } from "./modules/bodies-reads";
 import type { BillRow } from "./modules/legislature";
 import { memberKey, members } from "./modules/legislature";
@@ -382,12 +382,15 @@ function comingDue(
     });
   // What is waiting now: an open post, a finished project's ribbon.
   // A job left open stays on Your office to fill, and is brought up again in a year; a ribbon let pass is not cut.
+  const yearAgo = addMonths(makeIsoDate(from), -12);
   for (const post of postsToFill(api, personId))
     if (
-      !passedOn(
-        "name-department-head",
-        post.key,
-        `appointment:${lawChain(api).townPlaceId}:${post.key}`,
+      !(
+        (passedOn(
+          "name-department-head",
+          post.key,
+          `appointment:${lawChain(api).townPlaceId}:${post.key}`,
+        ) ?? "") > yearAgo
       )
     )
       out.push({ kind: "name-department-head", targetId: post.key, due: from });

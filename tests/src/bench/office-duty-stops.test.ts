@@ -1,8 +1,11 @@
 // @vitest-environment node
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { makeIsoDate } from "../../../src/core2/kernel/dates";
-import { appointmentsIn } from "../../../src/core2/modules/executive";
+import { addMonths, makeIsoDate } from "../../../src/core2/kernel/dates";
+import {
+  appointmentsIn,
+  postsToFill,
+} from "../../../src/core2/modules/executive";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { playerClockFrontierV1 } from "../../../src/core2/player-stops-v1";
 import {
@@ -289,6 +292,80 @@ describe("a duty that needs the player", () => {
           `${where}: ${kind} after ${first}, next ${after}`,
         ).toBe(1);
       }
+    },
+    LIMIT,
+  );
+
+  it(
+    `never asked about, is told as no time left for it (draw ${seed})`,
+    () => {
+      const { core, personId, where } = playAs("mayor", `${seed}:no-time`);
+      const api = coreAPI(core);
+      const targetId = officeHost.localOfficesOf(api, personId)[0]!;
+      const told = (asked: boolean) => {
+        officeHost.keepPutOff(api, {
+          id: `put-off:${personId}:office-hours:${targetId}:${core.date}`,
+          personId,
+          kind: "office-hours",
+          targetId,
+          date: core.date,
+          asked,
+        });
+        return officeTold(core, personId, core.date).find(
+          (row) => row.about === "office-hours",
+        )?.line;
+      };
+      expect(told(false), where).toMatch(/^No time left for office hours/);
+      expect(told(true), where).toMatch(/^Office hours let go by/);
+    },
+    LIMIT,
+  );
+
+  it(
+    `a job to fill, let pass, comes back after a year with nothing else let go by (draw ${seed})`,
+    () => {
+      for (let draw = 0; draw < 6; draw += 1) {
+        const { core, personId, where } = playAs(
+          "mayor",
+          `${seed}:job:${draw}`,
+        );
+        const api = coreAPI(core);
+        const head = appointmentsIn(api, lawChain(api).townPlaceId).find(
+          (row) =>
+            row.holderId !== personId &&
+            core.people.get(row.holderId as never)?.alive,
+        );
+        if (!head) continue;
+        Object.assign(core.people.get(head.holderId as never)!, {
+          alive: false,
+          diedOn: makeIsoDate(core.date),
+        });
+        const [post] = postsToFill(api, personId);
+        if (!post) continue;
+        const booked = () =>
+          dutiesAhead(api, officeHost, personId).some(
+            (row) =>
+              row.kind === "name-department-head" && row.targetId === post.key,
+          );
+        const letPass = (date: string) =>
+          officeHost.keepPutOff(api, {
+            id: `put-off:${personId}:name-department-head:${post.key}:${date}`,
+            personId,
+            kind: "name-department-head",
+            targetId: post.key,
+            date,
+            asked: true,
+          });
+        const monthsAgo = (n: number) =>
+          addMonths(makeIsoDate(core.date), -n) as string;
+        letPass(monthsAgo(13));
+        expect(booked(), `${where}: let pass 13 months ago`).toBe(true);
+        letPass(monthsAgo(11));
+        expect(booked(), `${where}: let pass 11 months ago`).toBe(false);
+        process.stdout.write(`${where}: ${post.title} brought up again\n`);
+        return;
+      }
+      throw new Error("No mayor drawn had a job to fill.");
     },
     LIMIT,
   );
