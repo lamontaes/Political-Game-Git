@@ -890,6 +890,7 @@
 /tests/src/core2/pay-by-quarter.ts @lamontaes
 /src/core2/modules/macro-constants.ts @lamontaes
 /tests/src/core2/modules/macro-constants.ts @lamontaes
+/tests/src/core2/posted-jobs-follow-the-wage.test.ts @lamontaes
 /tests/src/core2/economy-reads.test.ts @lamontaes
 /tests/src/core2/away-workers-turnover.test.ts @lamontaes
 /tests/src/core2/cannabis-sales-law.test.ts @lamontaes

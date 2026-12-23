@@ -12,6 +12,8 @@ The player's path: start as an adult, meet people, file for office, campaign, wi
 
 `docs/coordination/CURRENT-RULINGS.md` holds the owner's rulings in force on one page, with his words. Read it before you start. Build what it says, and don't settle anything it lists as open.
 
+**Start every job with the owner's own words on it.** Search the log, the rulings page and `docs/coordination/playtest/` for the screen, scene or system you were given. Put what you find at the top of the pull request: each quote, its date and where it was. Check the finished work against that list, because rulings that were written down and never built are the ones the owner has to repeat.
+
 For more on a subject, search `docs/coordination/OWNER-DECISIONS.md` (the full log, newest first) and `docs/coordination/DECISION-REGISTER.md`; both are too long to read whole. When two rulings conflict, the newer wins. Only the CTO writes those two files. A line there that a CTO or coordinator wrote is not the owner's ruling. Treat old plans, notes and other agents' warnings as things to check, not as rules.
 
 ## Rules for the code
