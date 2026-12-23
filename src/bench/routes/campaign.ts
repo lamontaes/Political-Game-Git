@@ -43,7 +43,27 @@ export const campaignRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/campaign",
     run: async ({ url, send }) => {
-      send(200, campaignView(requireCore(), url.searchParams.get("id") ?? ""));
+      const id = url.searchParams.get("id") ?? "";
+      const view = campaignView(requireCore(), id);
+      // No outing is on offer until election morning is answered: the
+      // morning's own screen has the last doors to knock on.
+      const held =
+        state.player?.personId === id && state.player.electionMorningOpen;
+      send(
+        200,
+        held
+          ? {
+              ...view,
+              campaigns: view.campaigns.map((row) => ({
+                ...row,
+                outings: row.outings.map((outing) => ({
+                  ...outing,
+                  available: false,
+                })),
+              })),
+            }
+          : view,
+      );
       return;
     },
   },
@@ -204,6 +224,8 @@ export const campaignRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/campaign/day",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
+      if (state.player.electionMorningOpen)
+        throw new Error("Answer election morning first.");
       // The day is lived to its morning first, so what is done is kept under
       // the day it is done on, never the evening before it.
       const hours = campaignDayHours(

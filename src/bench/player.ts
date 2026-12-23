@@ -233,6 +233,15 @@ export class BenchPlayer {
   }
 
   /**
+   * Whether election morning is waiting on the player: to vote or stay home,
+   * or, with no ballot here, to go on with the day. The clock already shows
+   * election day, and the day itself has not begun.
+   */
+  get electionMorningOpen() {
+    return Boolean(this.pollingPlace ?? this.candidateMorning);
+  }
+
+  /**
    * Lives to the morning an act that takes hours is done on, before the act is
    * done. A fresh clock, and one left at a midnight, still stands in the day
    * before (the core enters a day as its morning is lived), so an act kept

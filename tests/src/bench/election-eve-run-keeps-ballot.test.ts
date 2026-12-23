@@ -201,6 +201,8 @@ function reachElectionMorning(barPlayer: boolean): void {
           player.pollingPlace,
           `${where}: a candidate who may not vote is offered no ballot`,
         ).toBeFalsy();
+        // The campaign page holds its outings back on this morning too.
+        expect(player.electionMorningOpen, where).toBe(true);
         if (barPlayer) {
           process.stdout.write(
             `election-eve-run (barred): ${where}; filed ${filed.id}; convicted before the eve, the voting engine bars the player on ${filed.date}; candidate's morning kept, no ballot offered; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,

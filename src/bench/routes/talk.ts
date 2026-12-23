@@ -246,10 +246,10 @@ export const talkRoutes: readonly Route[] = [
       const spent = state.player.spend(
         Math.min(asked, parameter("hoursPerDay", parameters)),
       );
-      send(
-        200,
-        spent ? { packet: spent.packet, names: namesFor(spent.packet) } : {},
-      );
+      // Where a scene already holds the clock no hour goes by: the page is
+      // handed that stop, so it can show what is waiting.
+      const packet = spent?.packet ?? state.player.packet;
+      send(200, packet ? { packet, names: namesFor(packet) } : {});
       return;
     },
   },
