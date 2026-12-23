@@ -71,9 +71,13 @@ function onAnEarlierCalendar(
           morning < act.date &&
           items.some(
             (item) =>
-              item.kind === "duty" &&
               item.date === act.date &&
-              item.recordIds.some((id) => sameDuty(id, act)),
+              (act.kind === "attend"
+                ? // A meeting they went to hear is the body's own on the calendar, not a duty of theirs.
+                  item.kind === "meeting" &&
+                  item.recordIds.some((id) => act.recordId.includes(`:${id}:`))
+                : item.kind === "duty" &&
+                  item.recordIds.some((id) => sameDuty(id, act))),
           ),
       ),
       `${where}: ${act.kind} (${act.recordId}) on ${act.date} was on no earlier calendar`,
