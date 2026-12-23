@@ -705,7 +705,7 @@ export function partnerAgedHousehold<
   // alone or with a partner of some age.
   const canHeadFamily = (head: number, age: number) => {
     const partner = adults[p("one")];
-    const key = `${sexOf(head)}:${partner === undefined ? "single" : sexOf(partner)}:${age}:${children.length}`;
+    const key = `${minimum}:${maximumExclusive}:${sexOf(head)}:${partner === undefined ? "single" : sexOf(partner)}:${age}:${children.length}`;
     let can = headCache.get(key);
     if (can === undefined) {
       can =
