@@ -230,12 +230,16 @@ let running: string | undefined;
 /** Leave the polls, a meeting or the desk to the character, until the clock runs again. */
 function settle() {
   for (let guard = 0; guard < 400; guard++) {
-    // At the polls the player marks their own race for themselves (the
-    // engine never casts the player's ballot); the races left unmarked are
-    // their own to decide.
+    // At the polls the player marks their own race for themselves and casts the
+    // ballot (the engine never casts it); with no race of their own there, they
+    // leave without voting.
     if (player.pollingPlace && running)
       try {
-        player.markBallot(running, me);
+        const race = player.pollingPlace.contests.find((c) =>
+          c.seatIds.includes(running!),
+        );
+        player.markBallot(race?.id ?? running, me);
+        player.castVotes();
       } catch (error) {
         tell(`no ballot of their own: ${(error as Error).message}`);
       }

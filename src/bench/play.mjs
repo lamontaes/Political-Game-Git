@@ -74,6 +74,7 @@ import { bustStrip } from "./ui/bust-strip.mjs";
 import { tvGlass } from "./ui/tv-set.mjs";
 import { calendarScreen } from "./ui/calendar.mjs";
 import {
+  capitalized,
   dateWords,
   monthWords,
   timeWords,
@@ -1822,61 +1823,12 @@ function electionNight(night) {
 
 // ---- Election day (owner, Oct 14, 2026: election day is a scene) ----
 // The polling place's picture with the voter and the household members who
-// may vote, and the ballot: each race as the elections engine lists it, each
-// candidate by name and party. A click marks the race; Leave blank and Leave
-// are control names. The voting engine counts what is marked.
+// may vote, and the ballot over it (ui/ballot-paper.mjs). Each mark is kept on
+// the visit's record; the voting engine counts only a ballot that was cast.
 function atThePolls(scene) {
   return new Promise((resolve) => {
-    const labels = {
-      ...controls.polling,
-      know: controls.polling?.know,
-      forRace: controls.polling?.forRace,
-    };
-    const draw = (value) => {
-      scene = value;
-      setBackdrop(scene.backdrop);
-      drawHere(scene);
-      // A mark redraws the paper: it stays scrolled where the voter was.
-      const scrolled =
-        $("ballot").querySelector(".ballot-sheet")?.scrollTop ?? 0;
-      $("ballot").replaceChildren(
-        ballotPaper({
-          contests: scene.contests,
-          labels: {
-            ...labels,
-            blank: controls.polling?.leaveBlank,
-          },
-          onMark: async (contestId, candidateId) => {
-            // The visit may already be over (voted, or the polls closed): the ballot closes
-            // with it and goes on, never a live button on a ballot nobody is standing at.
-            const result = await post(
-              `/api/polling-place/mark?${new URLSearchParams({
-                contestId,
-                candidateId: candidateId ?? "",
-              })}`,
-            ).catch(() => null);
-            if (result?.pollingPlace) draw(result.pollingPlace);
-            else finish();
-          },
-          know: (personId) =>
-            api(
-              `/api/known?${new URLSearchParams({ id: me.id, other: personId })}`,
-            )
-              .then((c) => ({
-                name: c.name,
-                face: c.face,
-                summary: c.summary,
-              }))
-              .catch(() => null),
-          onLeave: async () => {
-            await post("/api/polling-place/leave").catch(() => null);
-            finish();
-          },
-        }),
-      );
-      const sheet = $("ballot").querySelector(".ballot-sheet");
-      if (sheet) sheet.scrollTop = scrolled;
-    };
+    // The page of the ballot and the person pointed at stay put when a mark redraws it.
+    const view = { page: 0, person: null };
     const finish = () => {
       show("ballot", false);
       // The paper goes with the visit: a ballot left in the page keeps live race buttons that
@@ -1884,8 +1836,59 @@ function atThePolls(scene) {
       $("ballot").replaceChildren();
       resolve();
     };
-    draw(scene);
+    const known = new Map();
+    const draw = (value) => {
+      setBackdrop(value.backdrop);
+      drawHere(value);
+      const focused = document.activeElement?.dataset?.person;
+      $("ballot").replaceChildren(
+        ballotPaper({
+          heading: value.heading,
+          contests: value.contests,
+          view,
+          labels: {
+            ...controls.polling,
+            me: controls.party.me,
+            for: voteWords().for,
+            against: voteWords().against,
+            betweenUs: controls.person.betweenUs,
+            sharedWords: controls.person.sharedWords,
+          },
+          topic: policyLabel,
+          onMark: async (contestId, candidateId) => {
+            // The visit may already be over (voted, or the polls closed): the ballot closes
+            // with it and goes on, never a live button on a ballot nobody is standing at.
+            const result = await post(
+              `/api/polling-place/mark?${new URLSearchParams({ contestId, candidateId })}`,
+            ).catch(() => null);
+            if (result?.pollingPlace) draw(result.pollingPlace);
+            else finish();
+          },
+          know: (personId) => {
+            if (!known.has(personId))
+              known.set(
+                personId,
+                api(
+                  `/api/known?${new URLSearchParams({ id: me.id, other: personId })}`,
+                ),
+              );
+            return known.get(personId);
+          },
+          onCast: async () => {
+            await post("/api/polling-place/cast").catch(() => null);
+            finish();
+          },
+          onLeave: async () => {
+            await post("/api/polling-place/leave").catch(() => null);
+            finish();
+          },
+        }),
+      );
+      if (focused)
+        $("ballot").querySelector(`[data-person="${focused}"]`)?.focus();
+    };
     show("ballot", true);
+    draw(scene);
   });
 }
 // Day and Week run the world forward (owner, Oct 15, 2026); a calendar day
@@ -4536,7 +4539,7 @@ const sheets = {
                       f.stances.map((st) => ({
                         // The question's own plain words, never a catalog's name
                         // ("a bigger police budget", not "Police protection").
-                        label: st.said ?? policyLabel(st.question),
+                        label: capitalized(st.said ?? policyLabel(st.question)),
                         value:
                           st.position > 0
                             ? (stance.for ?? "")

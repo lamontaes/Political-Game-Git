@@ -14,7 +14,7 @@ import type { PersonId } from "../../../src/core2/types";
 // then 7:00 AM again (owner's replay, Renee Okafor, Marietta OH, Dec 1,
 // 2026). The oracle is the moment the morning showed (`morningOn`), compared
 // with the clock the player stands at once the visit is over, on both ways
-// out of the polls: marking every race, and leaving. A place is drawn on a
+// out of the polls: casting a ballot, and leaving. A place is drawn on a
 // seed nobody chose; a draw whose player has no polling morning is passed
 // over and named.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
@@ -28,7 +28,7 @@ const toPolls = (player: BenchPlayer): boolean => {
   return Boolean(player.pollingPlace);
 };
 
-for (const way of ["marks every race", "leaves"] as const) {
+for (const way of ["casts a ballot", "leaves"] as const) {
   it(`the clock after a voter ${way} is not earlier than the morning shown, seed ${seed}`, () => {
     setBookkeeping(false);
     const passedOver: string[] = [];
@@ -48,10 +48,8 @@ for (const way of ["marks every race", "leaves"] as const) {
         }
         const visit = player.pollingPlace!;
         const morning = player.morningOn(visit.record.electionDate);
-        for (const contest of visit.contests)
-          if (way === "marks every race" && player.pollingPlace)
-            player.markBallot(contest.id, null);
         if (way === "leaves") player.leavePolls();
+        else player.castVotes();
         expect(player.pollingPlace, `${where}: the visit is over`).toBe(
           undefined,
         );

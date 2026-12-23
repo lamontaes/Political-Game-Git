@@ -2,6 +2,7 @@
 // Moved out of src/bench/play.mjs by scripts/screens/split-client.mjs: personCardNode takes the page's context first.
 import {
   introText,
+  sharedSaid,
   peopleSentence,
   stripSection,
   perkList,
@@ -42,15 +43,9 @@ export async function personCardNode(
   ]
     .filter((part) => part !== null && part !== undefined && part !== "")
     .join(" · ");
-  const sharedLines = (c.shared ?? [])
-    .filter((s) => labels.sharedWords?.[s.kind])
-    .map((s) =>
-      introText(
-        s.name
-          ? `${labels.sharedWords[s.kind]} · ${s.name}`
-          : labels.sharedWords[s.kind],
-      ),
-    );
+  const sharedLines = sharedSaid(c.shared, labels.sharedWords).map((line) =>
+    introText(line),
+  );
   // When you were last in touch and why, read from the tie's own record (the
   // card's tie row: its latestChange); an event only, never how close you are
   // (owner, Oct 29: no band word for how someone feels, on any screen); a

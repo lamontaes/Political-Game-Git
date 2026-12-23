@@ -483,12 +483,19 @@
     }
   },
   "polling": {
-    "leaveBlank": "Leave blank",
-    "leave": "Leave",
-    "forRace": "For {title}",
-    "forTicket": "For {title} and {ticket}",
+    "title": "Ballot",
+    "voteFor": "Vote for {number}",
+    "voteUpTo": "Vote for up to {number}",
+    "full": "Take a name off to mark another",
+    "cast": "Cast my ballot",
+    "leave": "Leave without voting",
+    "more": "More races",
+    "back": "Earlier races",
     "ticket": "{name} and {mate}",
-    "know": "What I know about them"
+    "stands": "Where {lower} stands",
+    "standsThey": "Where they stand",
+    "backsMe": "Supports me for {title}",
+    "iBack": "Has my support"
   },
   "meeting": {
     "yes": "Yes",
@@ -748,7 +755,6 @@
     "estimateDone": "Effect",
     "before": "Before",
     "afterLaw": "After",
-    "noFigure": "No dollar figure on record for this section.",
     "amends": "Amends",
     "from": "from",
     "to": "to",
@@ -1058,12 +1064,8 @@
     "noLocalGovernment": "This place has no local government of its own; {state} governs it.",
     "stateFilter": "State",
     "ownState": "Your state",
-    "booksSince": "Actually taken in and paid out since",
-    "takenIn": "Taken in",
     "paidOut": "Paid out",
-    "cashOnHand": "Cash on hand",
     "overBudget": "Paid out more than this year's budget",
-    "noBooks": "The treasury has paid nothing in or out yet",
     "seriesNames": {
       "income-tax": "Income tax rate",
       "sales-tax": "Sales tax rate"
@@ -1109,8 +1111,6 @@
     },
     "noIssues": "No law matches that.",
     "inOffice": "In office",
-    "comesFrom": "Where it comes from",
-    "goesTo": "Where it goes",
     "books": "The books",
     "otherLines": "Other",
     "fiscalYear": "budget year",
@@ -1204,7 +1204,6 @@
       "household.everyday-living": "Everyday living",
       "household-purchase": "Purchases"
     },
-    "householdCashByMonth": "Your household’s cash at each month’s review",
     "householdLastMonth": "Your household’s last month",
     "worth": "Worth"
   },
