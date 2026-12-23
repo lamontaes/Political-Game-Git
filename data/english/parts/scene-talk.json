@@ -117063,6 +117063,4007 @@
         "key": "routine"
       },
       "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.nobody-else-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} has a folder and hasn't opened it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-to-run.nobody-else"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.nobody-else-s0",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Nobody from the {party} is running for {office}. I'd like it to be you.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.nobody-else-s1",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Nobody from the {party} is running for {office}. I'd like it to be you. I know you're not a member. You'd have to join.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "requiresFacts": ["joins", "office", "party"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.nobody-else-why",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "You live here, I know you, and you answered the door.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-ask.nobody-else-root-r0",
+          "setsFacts": ["at-why"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.nobody-else-takes",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "To get on the ballot, pretty much. Winning is a lot of evenings. You'd be knocking on doors and calling people for money.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-ask.nobody-else-why-r0",
+          "setsFacts": ["at-takes"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.nobody-else-never",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Most people don't. You fill out the papers, and then you go talk to people. The papers are the easy part.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-tell.nobody-else-root-r1",
+          "setsFacts": ["at-never"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-tell.nobody-else-second",
+      "move": "follow-tell",
+      "kind": "spoken",
+      "text": "The people. Some of them are going to be awful to you, and you've got to be nice.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-ask.nobody-else-never-r0",
+          "setsFacts": ["at-second"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-plea.nobody-else-yes",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "You will? Good. I had a whole second half of this ready.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-agree.nobody-else-root-r2",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-agree.nobody-else-why-r1",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-agree.nobody-else-takes-r0",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-agree.nobody-else-never-r1",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-agree.nobody-else-second-r0",
+          "setsFacts": ["at-yes"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.auto-answer.nobody-else-yes-y",
+      "move": "auto-answer",
+      "kind": "spoken",
+      "text": "What was in it?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "auto",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-plea.nobody-else-yes"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.nobody-else-yes-a2",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Mostly begging.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.auto-answer.nobody-else-yes-y"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.nobody-else-no",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Okay. If you change your mind, go ahead and file. You don't need me for that.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-decline.nobody-else-root-r3",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-decline.nobody-else-why-r2",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-decline.nobody-else-takes-r2",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-decline.nobody-else-never-r2",
+          "setsFacts": ["at-no"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.nobody-else-think",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "You should. I've got to go ask somebody else, though. If you decide you want it, go file. Don't wait for me.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-stall.nobody-else-takes-r1",
+          "setsFacts": ["at-think"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.reply-stall.nobody-else-second-r1",
+          "setsFacts": ["at-think"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.nobody-else-root-r0",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Why me?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.nobody-else-root-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I don't know how to run for anything.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.nobody-else-root-r2",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Okay. I'll do it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.nobody-else-root-r3",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No. Thank you for asking me.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.state-request.nobody-else-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.nobody-else-why-r0",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is that all it takes?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-answer.nobody-else-why"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.nobody-else-why-r1",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "All right. I'll run.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-answer.nobody-else-why"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.nobody-else-why-r2",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "That's not enough of a reason for me.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-answer.nobody-else-why"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.nobody-else-takes-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I can do evenings.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-press.nobody-else-takes"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-stall.nobody-else-takes-r1",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "I'd have to talk it over at home first.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-press.nobody-else-takes"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.nobody-else-takes-r2",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't do that right now.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-press.nobody-else-takes"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.nobody-else-never-r0",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What's the hard part?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-answer.nobody-else-never"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.nobody-else-never-r1",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Okay. I can fill out papers.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-answer.nobody-else-never"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.nobody-else-never-r2",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd be terrible at it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-answer.nobody-else-never"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.nobody-else-second-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Thanks for telling me. I'll do it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-tell.nobody-else-second"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-stall.nobody-else-second-r1",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "I need to think about it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "ask-to-run.nobody-else",
+          "after": "scene-talk.follow-tell.nobody-else-second"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-might-lose-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} doesn't sit down.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-to-run.you-might-lose"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.you-might-lose-s0",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I want you to run for {office}. I'll tell you now, it's going to be hard, and you might lose.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.you-might-lose-s1",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I want you to run for {office}. You'd have to join the {party} to do it, it's going to be hard, and you might lose.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "requiresFacts": ["joins", "office", "party"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.you-might-lose-whydo",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Because right now nobody from the {party} is running for it, and somebody should be.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-ask.you-might-lose-root-r0",
+          "requiresFacts": ["party"],
+          "setsFacts": ["at-whydo"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.you-might-lose-lose",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You go home. You'll be tired, and you'll have met a lot of people.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-ask.you-might-lose-whydo-r1",
+          "setsFacts": ["at-lose"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-tell.you-might-lose-good",
+      "move": "follow-tell",
+      "kind": "spoken",
+      "text": "I know. I used to tell people it'd be fun, and then they were mad at me.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-tell.you-might-lose-root-r1",
+          "setsFacts": ["at-good"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-might-lose-yes",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I brought the papers. We're doing them right now, before you think about it any more.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-agree.you-might-lose-root-r2",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-agree.you-might-lose-whydo-r0",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-agree.you-might-lose-lose-r0",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-agree.you-might-lose-good-r0",
+          "setsFacts": ["at-yes"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.you-might-lose-no",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "All right. I'd rather hear it now.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-decline.you-might-lose-root-r3",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-decline.you-might-lose-whydo-r2",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-decline.you-might-lose-good-r1",
+          "setsFacts": ["at-no"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-might-lose-think",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I'm going to keep asking people. I can't hold it for you.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.reply-stall.you-might-lose-lose-r1",
+          "setsFacts": ["at-think"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.you-might-lose-root-r0",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Then why should I do it?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.you-might-lose-root-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "You're not very good at this.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-might-lose-root-r2",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll do it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-might-lose-root-r3",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Then I'd rather not.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.state-request.you-might-lose-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-might-lose-whydo-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Okay. Put me down.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.follow-answer.you-might-lose-whydo"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.you-might-lose-whydo-r1",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What happens if I lose?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.follow-answer.you-might-lose-whydo"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-might-lose-whydo-r2",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Find them somebody who wants it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.follow-answer.you-might-lose-whydo"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-might-lose-lose-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I can live with that.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.follow-press.you-might-lose-lose"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-stall.you-might-lose-lose-r1",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "Let me sleep on it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.follow-press.you-might-lose-lose"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-might-lose-good-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'd have been mad, too. All right. I'll run.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.follow-tell.you-might-lose-good"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-might-lose-good-r1",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "It's still no.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.you-might-lose",
+          "after": "scene-talk.follow-tell.you-might-lose-good"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.dont-say-no-yet-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} starts talking before you've closed the door.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-to-run.dont-say-no-yet"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.dont-say-no-yet-s0",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Okay, don't say no yet. It's about {office}. I want you to run. I think you'd be so good at it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.dont-say-no-yet-s1",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Okay, don't say no yet. It's about {office}. You'd have to join the {party}, but that's one form! I think you'd be so good at it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "requiresFacts": ["joins", "office", "party"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.dont-say-no-yet-else",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I do! Isn't that enough?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-ask.dont-say-no-yet-root-r0",
+          "setsFacts": ["at-else"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.dont-say-no-yet-job",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's okay! You can find out. I'd rather have somebody who asks.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-tell.dont-say-no-yet-root-r1",
+          "setsFacts": ["at-job"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-tell.dont-say-no-yet-yes",
+      "move": "follow-tell",
+      "kind": "spoken",
+      "text": "Oh, good. Oh, that's so good. Can I tell people?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-agree.dont-say-no-yet-root-r2",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-agree.dont-say-no-yet-else-r0",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-agree.dont-say-no-yet-job-r0",
+          "setsFacts": ["at-yes"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.auto-answer.dont-say-no-yet-yes-y",
+      "move": "auto-answer",
+      "kind": "spoken",
+      "text": "Let me tell people at home first.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "auto",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.follow-tell.dont-say-no-yet-yes"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.dont-say-no-yet-yes-a2",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Okay. Do it fast, though. I'm not good at this part.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.auto-answer.dont-say-no-yet-yes-y"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.dont-say-no-yet-no",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Okay. I had to try.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-decline.dont-say-no-yet-root-r3",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-decline.dont-say-no-yet-job-r1",
+          "setsFacts": ["at-no"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.dont-say-no-yet-think",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. Think fast! I've got to go ask the next person.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.reply-stall.dont-say-no-yet-else-r1",
+          "setsFacts": ["at-think"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.dont-say-no-yet-root-r0",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does anybody else think so?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.dont-say-no-yet-root-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I don't really know what that job is.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.dont-say-no-yet-root-r2",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You know what? Yes.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.dont-say-no-yet-root-r3",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You can stop there. It's no.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.state-request.dont-say-no-yet-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.dont-say-no-yet-else-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I guess it is. I'm in.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.follow-answer.dont-say-no-yet-else"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-stall.dont-say-no-yet-else-r1",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "I don't know. I need to think about it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.follow-answer.dont-say-no-yet-else"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.dont-say-no-yet-job-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "All right. I'll find out. I'm in.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.follow-press.dont-say-no-yet-job"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.dont-say-no-yet-job-r1",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Then go find somebody who already knows.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "after": "scene-talk.follow-press.dont-say-no-yet-job"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.not-only-visiting-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "You and {name} have been talking for a while, and {name} still hasn't said what this is about.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "ask-to-run.not-only-visiting",
+          "onlyWhen": ["acquainted"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.not-only-visiting-s0",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "So, I'm not only here to visit. The {party} needs somebody to run for {office}, and I said I'd ask you.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "requiresFacts": ["office", "party"],
+          "onlyWhen": ["acquainted"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-request.not-only-visiting-s1",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "So, I'm not only here to visit. The {party} needs somebody to run for {office}, and I said I'd ask you. You'd have to join. Would you?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "requiresFacts": ["joins", "office", "party"],
+          "onlyWhen": ["acquainted"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.not-only-visiting-should",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I think you'd be good at it. I also think you'd be gone all the time.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-ask.not-only-visiting-root-r0",
+          "setsFacts": ["at-should"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.not-only-visiting-knew",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Was it that obvious?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-tell.not-only-visiting-root-r1",
+          "setsFacts": ["at-knew"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.auto-tell.not-only-visiting-knew-y",
+      "move": "auto-tell",
+      "kind": "spoken",
+      "text": "You asked how I was three times.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "auto",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-press.not-only-visiting-knew"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-promise.not-only-visiting-knew-a2",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'm sorry. Will you think about it?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.auto-tell.not-only-visiting-knew-y"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.not-only-visiting-yes",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. Don't do it for me, though. I'd feel awful if you hated it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-agree.not-only-visiting-root-r2",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-agree.not-only-visiting-should-r0",
+          "setsFacts": ["at-yes"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-agree.not-only-visiting-knew-r0",
+          "setsFacts": ["at-yes"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.not-only-visiting-no",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Okay. I'll tell them. I'm not mad.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-decline.not-only-visiting-root-r3",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-decline.not-only-visiting-should-r2",
+          "setsFacts": ["at-no"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-decline.not-only-visiting-knew-r2",
+          "setsFacts": ["at-no"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.not-only-visiting-think",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. I still have to go ask somebody else. I'm just telling you so you don't hear it later.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-stall.not-only-visiting-should-r1",
+          "setsFacts": ["at-think"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.reply-stall.not-only-visiting-knew-r1",
+          "setsFacts": ["at-think"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.not-only-visiting-root-r0",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do you think I should?",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.not-only-visiting-root-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I knew it was something.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.not-only-visiting-root-r2",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "If it's you asking, yes.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-only-visiting-root-r3",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You came over here for that? No.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.state-request.not-only-visiting-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.not-only-visiting-should-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "If you think I'd be good at it, okay.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-answer.not-only-visiting-should"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-stall.not-only-visiting-should-r1",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "That's what I'd worry about. Let me think about it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-answer.not-only-visiting-should"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-only-visiting-should-r2",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Then no. I don't want to be gone.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-answer.not-only-visiting-should"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-agree.not-only-visiting-knew-r0",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I don't have to. I'll do it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-press.not-only-visiting-knew"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-promise.not-only-visiting-knew-a2"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-stall.not-only-visiting-knew-r1",
+      "move": "reply-stall",
+      "kind": "spoken",
+      "text": "I'll think about it.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-press.not-only-visiting-knew"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "stall",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-promise.not-only-visiting-knew-a2"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-only-visiting-knew-r2",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No. You can stay for a while, though.",
+      "elements": ["pattern-a05-the-party-asks-you-to-run"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-press.not-only-visiting-knew"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run.not-only-visiting",
+          "after": "scene-talk.follow-promise.not-only-visiting-knew-a2"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-really-did-it-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} heard you come in, and gets to the door before you've got your shoes off.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-filing.you-really-did-it"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-ask.you-really-did-it-s0",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "You filed? You really did it? I didn't think you would!",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.you-really-did-it-either",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'm so proud of you. I've also got a lot of questions.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-thank.you-really-did-it-root-r0",
+          "setsFacts": ["at-either"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.you-really-did-it-questions",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "How much does it cost? Who's going to help you? What do you even say to people?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-comfort.you-really-did-it-either-r0",
+          "setsFacts": ["at-questions"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-dunno",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Me? Okay. Then we'd better find out.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-answer.you-really-did-it-questions-r0",
+          "setsFacts": ["at-dunno"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-tonight",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'm getting some paper.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-promise.you-really-did-it-questions-r1",
+          "setsFacts": ["at-tonight"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-eaten",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Fine. I'll write them down.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-request.you-really-did-it-either-r1",
+          "setsFacts": ["at-eaten"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-tell.you-really-did-it-mad",
+      "move": "follow-tell",
+      "kind": "spoken",
+      "text": "No! Should I be?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-ask.you-really-did-it-root-r1",
+          "setsFacts": ["at-mad"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-firsttold",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Yes, you should have. I'm still happy.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-apologize.you-really-did-it-mad-r0",
+          "setsFacts": ["at-firsttold"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.you-really-did-it-take",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Well, now you know.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-tell.you-really-did-it-mad-r1",
+          "setsFacts": ["at-take"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-plea.you-really-did-it-form",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "It wasn't just a form. People are going to come up to me and ask me about you.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-tell.you-really-did-it-root-r2",
+          "setsFacts": ["at-form"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-disagree.you-really-did-it-tellthem",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "That they should vote for you. Is that okay?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-ask.you-really-did-it-form-r0",
+          "setsFacts": ["at-tellthem"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-perfect",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good, because I was going to say it anyway.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-thank.you-really-did-it-tellthem-r0",
+          "setsFacts": ["at-perfect"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-morning",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'm keeping that one for when I'm mad at you.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-tell.you-really-did-it-tellthem-r1",
+          "setsFacts": ["at-morning"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-nothing",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I want to say something! I just want to know what.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-comfort.you-really-did-it-form-r1",
+          "setsFacts": ["at-nothing"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.you-really-did-it-help",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Doing what?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-request.you-really-did-it-root-r3",
+          "setsFacts": ["at-help"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.you-really-did-it-doors",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. I'm not doing the talking, though.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-request.you-really-did-it-help-r0",
+          "setsFacts": ["at-doors"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.you-really-did-it-sick",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I can't promise you that one.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.reply-comfort.you-really-did-it-help-r1",
+          "setsFacts": ["at-sick"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-thank.you-really-did-it-root-r0",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you. I didn't think I would, either.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.state-ask.you-really-did-it-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.you-really-did-it-root-r1",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Are you mad?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.state-ask.you-really-did-it-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.you-really-did-it-root-r2",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It was just a form.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.state-ask.you-really-did-it-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-request.you-really-did-it-root-r3",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "I'm going to need your help.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.state-ask.you-really-did-it-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-comfort.you-really-did-it-either-r0",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Go ahead.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-answer.you-really-did-it-either"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-request.you-really-did-it-either-r1",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "Can they wait until I've eaten?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-answer.you-really-did-it-either"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-answer.you-really-did-it-questions-r0",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I don't know. I was hoping you'd know.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-press.you-really-did-it-questions"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-promise.you-really-did-it-questions-r1",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "We'll go through all of it tonight.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-press.you-really-did-it-questions"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-really-did-it-mad-r0",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I should have told you first.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-tell.you-really-did-it-mad"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.you-really-did-it-mad-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I wasn't sure how you'd take it.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-tell.you-really-did-it-mad"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.you-really-did-it-form-r0",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What are you going to tell them?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-plea.you-really-did-it-form"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-comfort.you-really-did-it-form-r1",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You don't have to say anything.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-plea.you-really-did-it-form"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-thank.you-really-did-it-tellthem-r0",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's perfect.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-disagree.you-really-did-it-tellthem"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.you-really-did-it-tellthem-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "You could leave out what I'm like in the morning.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-disagree.you-really-did-it-tellthem"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-request.you-really-did-it-help-r0",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "Knocking on doors with me.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-answer.you-really-did-it-help"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-comfort.you-really-did-it-help-r1",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Mostly not getting sick of me.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing.you-really-did-it",
+          "after": "scene-talk.follow-answer.you-really-did-it-help"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.so-mean-to-those-people-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} turns off the television when you come in.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-filing.so-mean-to-those-people"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-ask.so-mean-to-those-people-s0",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "So you're running. They're so mean to those people. You should hear what gets said about them. I've said some of it.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.so-mean-to-those-people-bother",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's going to bother me.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-comfort.so-mean-to-those-people-root-r0",
+          "setsFacts": ["at-bother"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.so-mean-to-those-people-dontread",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'm going to read all of it.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-comfort.so-mean-to-those-people-bother-r0",
+          "setsFacts": ["at-dontread"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.so-mean-to-those-people-argue",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'll try. I'm not going to be good at that.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-request.so-mean-to-those-people-bother-r1",
+          "setsFacts": ["at-argue"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.so-mean-to-those-people-anyway",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I figured. Are you going to be careful whose door you go to?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-tell.so-mean-to-those-people-root-r1",
+          "setsFacts": ["at-anyway"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.so-mean-to-those-people-everybody",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's worse!",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-tell.so-mean-to-those-people-anyway-r0",
+          "setsFacts": ["at-everybody"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.so-mean-to-those-people-careful",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. And tell me what time you'll be home. You don't have to tell me the rest.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-promise.so-mean-to-those-people-anyway-r1",
+          "setsFacts": ["at-careful"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.so-mean-to-those-people-said",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That they don't listen, and they only come around when they want something.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-ask.so-mean-to-those-people-root-r2",
+          "setsFacts": ["at-said"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.so-mean-to-those-people-around",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'm going to remember you said that.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-promise.so-mean-to-those-people-said-r0",
+          "setsFacts": ["at-around"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.so-mean-to-those-people-whyrun",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's a good reason. I still don't like it.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-tell.so-mean-to-those-people-said-r1",
+          "setsFacts": ["at-whyrun"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.so-mean-to-those-people-before",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "You should have. I'd have had some time to get used to it.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-apologize.so-mean-to-those-people-root-r3",
+          "setsFacts": ["at-before"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.so-mean-to-those-people-while",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'm not mad. I'm worried about you.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-comfort.so-mean-to-those-people-before-r0",
+          "setsFacts": ["at-while"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.so-mean-to-those-people-onething",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "One. If they're mean to you, I'm leaving.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.reply-request.so-mean-to-those-people-before-r1",
+          "setsFacts": ["at-onething"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-comfort.so-mean-to-those-people-root-r0",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "It won't bother me.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.state-ask.so-mean-to-those-people-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.so-mean-to-those-people-root-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know. I'm doing it anyway.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.state-ask.so-mean-to-those-people-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.so-mean-to-those-people-root-r2",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did you say about them?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.state-ask.so-mean-to-those-people-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-apologize.so-mean-to-those-people-root-r3",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "I should have talked to you before I did it.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.state-ask.so-mean-to-those-people-s0"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-comfort.so-mean-to-those-people-bother-r0",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Then don't read it.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-answer.so-mean-to-those-people-bother"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-request.so-mean-to-those-people-bother-r1",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "If you hear something, tell me. Don't argue with anybody.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-answer.so-mean-to-those-people-bother"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.so-mean-to-those-people-anyway-r0",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm going to everybody's door.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-press.so-mean-to-those-people-anyway"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-promise.so-mean-to-those-people-anyway-r1",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll be careful.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-press.so-mean-to-those-people-anyway"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-promise.so-mean-to-those-people-said-r0",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Then I'll come around when I don't.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-press.so-mean-to-those-people-said"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.so-mean-to-those-people-said-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That's why I'm running.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-press.so-mean-to-those-people-said"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-comfort.so-mean-to-those-people-before-r0",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You can be mad at me for a while.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-answer.so-mean-to-those-people-before"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-request.so-mean-to-those-people-before-r1",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "Would you come with me to one thing? Just one.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "family-filing.so-mean-to-those-people",
+          "after": "scene-talk.follow-answer.so-mean-to-those-people-before"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.how-many-nights-open",
+      "move": "narrate-narrate",
+      "kind": "narration",
+      "text": "{name} already has a pencil out.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-filing.how-many-nights"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-ask.how-many-nights-s0",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "Okay. You're running. How many nights a week is this?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.state-ask.how-many-nights-s1",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "Okay. You're running. How many nights a week is this, and who's got {child}?",
+      "elements": [
+        "family-asks-who-covers-the-kids",
+        "family-is-a-sounding-board-and-a-risk"
+      ],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "requiresFacts": ["child", "stake-time"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-answer.how-many-nights-dontknow",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Then that's the first thing to find out.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-answer.how-many-nights-root-r0",
+          "setsFacts": ["at-dontknow"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.how-many-nights-week",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'm writing that down.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-promise.how-many-nights-dontknow-r0",
+          "setsFacts": ["at-week"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.how-many-nights-figure",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "All right. You talk, and I'll write.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-request.how-many-nights-dontknow-r1",
+          "setsFacts": ["at-figure"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-press.how-many-nights-dinner",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Which nights?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-promise.how-many-nights-root-r1",
+          "setsFacts": ["at-dinner"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.auto-promise.how-many-nights-dinner-y",
+      "move": "auto-promise",
+      "kind": "spoken",
+      "text": "You pick.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "auto",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.follow-press.how-many-nights-dinner"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.how-many-nights-dinner-a2",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll think about it. I'm going to hold you to it, though.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.auto-promise.how-many-nights-dinner-y"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-tell.how-many-nights-toomany",
+      "move": "follow-tell",
+      "kind": "spoken",
+      "text": "Five nights. Five's too many.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-ask.how-many-nights-root-r2",
+          "setsFacts": ["at-toomany"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-thank.how-many-nights-notfive",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. We'll see.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-promise.how-many-nights-toomany-r0",
+          "setsFacts": ["at-notfive"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.how-many-nights-five",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "At the end, fine. Not now.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-tell.how-many-nights-toomany-r1",
+          "setsFacts": ["at-five"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-plea.how-many-nights-takes",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "That's not a plan.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-tell.how-many-nights-root-r3",
+          "setsFacts": ["at-takes"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.how-many-nights-number",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank you.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-apologize.how-many-nights-takes-r0",
+          "setsFacts": ["at-number"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.follow-accept.how-many-nights-only",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'm going to ask you again tomorrow.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.reply-tell.how-many-nights-takes-r1",
+          "setsFacts": ["at-only"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-answer.how-many-nights-root-r0",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I don't know yet.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-promise.how-many-nights-root-r1",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll be home for dinner two nights a week, no matter what.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-ask.how-many-nights-root-r2",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would be too much?",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.how-many-nights-root-r3",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll do whatever it takes.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s0"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.state-ask.how-many-nights-s1"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-promise.how-many-nights-dontknow-r0",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll know by the end of the week.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.follow-answer.how-many-nights-dontknow"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-request.how-many-nights-dontknow-r1",
+      "move": "reply-request",
+      "kind": "spoken",
+      "text": "Help me figure it out.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "request",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.follow-answer.how-many-nights-dontknow"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-promise.how-many-nights-toomany-r0",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Then it won't be five.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.follow-tell.how-many-nights-toomany"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.how-many-nights-toomany-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It might be five at the end.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.follow-tell.how-many-nights-toomany"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-apologize.how-many-nights-takes-r0",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll make one.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.follow-plea.how-many-nights-takes"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
+    },
+    {
+      "key": "scene-talk.reply-tell.how-many-nights-takes-r1",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It's the only answer I've got.",
+      "elements": ["family-is-a-sounding-board-and-a-risk"],
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing.how-many-nights",
+          "after": "scene-talk.follow-plea.how-many-nights-takes"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Duet, lead writer",
+      "date": "2026-12-22"
     }
   ]
 }

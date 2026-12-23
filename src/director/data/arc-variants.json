@@ -4389,6 +4389,446 @@
           }
         }
       }
+    },
+    "ask-to-run": {
+      "variants": {
+        "plain": {
+          "purpose": "ask-to-run",
+          "base": 0.3
+        },
+        "nobody-else": {
+          "purpose": "ask-to-run.nobody-else",
+          "base": 0.8,
+          "pull": [
+            "personality-v1:facet-sincere",
+            "personality-v1:facet-humble"
+          ],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "tell", "agree", "decline"],
+            "follow": {
+              "ask": ["answer", "press", "tell"],
+              "tell": ["answer"],
+              "agree": ["plea"],
+              "answer": ["accept"],
+              "decline": ["accept"],
+              "stall": ["thank"]
+            },
+            "again": {
+              "answer": ["ask", "agree", "decline"],
+              "press": ["agree", "stall", "decline"],
+              "tell": ["agree", "stall"],
+              "plea": []
+            },
+            "endings": [
+              {
+                "id": "running",
+                "label": "You'll run",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["agree"]
+                }
+              },
+              {
+                "id": "not-this-time",
+                "label": "You said no",
+                "keeps": "none",
+                "when": {
+                  "reply": ["decline"]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "plea",
+                "move": "answer"
+              }
+            ]
+          }
+        },
+        "you-might-lose": {
+          "purpose": "ask-to-run.you-might-lose",
+          "base": 0.7,
+          "pull": [
+            "personality-v1:facet-blunt",
+            "personality-v1:facet-practical"
+          ],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "tell", "agree", "decline"],
+            "follow": {
+              "ask": ["answer", "press"],
+              "tell": ["tell"],
+              "agree": ["thank"],
+              "decline": ["accept"],
+              "stall": ["thank"]
+            },
+            "again": {
+              "answer": ["agree", "ask", "decline"],
+              "press": ["agree", "stall"],
+              "tell": ["agree", "decline"]
+            },
+            "endings": [
+              {
+                "id": "running",
+                "label": "You'll run",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["agree"]
+                }
+              },
+              {
+                "id": "not-this-time",
+                "label": "You said no",
+                "keeps": "none",
+                "when": {
+                  "reply": ["decline"]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            }
+          }
+        },
+        "dont-say-no-yet": {
+          "purpose": "ask-to-run.dont-say-no-yet",
+          "base": 0.7,
+          "pull": [
+            "personality-v1:facet-excitable",
+            "personality-v1:facet-friendly",
+            "personality-v1:facet-light-hearted"
+          ],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "tell", "agree", "decline"],
+            "follow": {
+              "ask": ["answer"],
+              "tell": ["press"],
+              "agree": ["tell"],
+              "answer": ["accept"],
+              "decline": ["accept"],
+              "stall": ["thank"]
+            },
+            "again": {
+              "answer": ["agree", "stall"],
+              "press": ["agree", "decline"],
+              "tell": []
+            },
+            "endings": [
+              {
+                "id": "running",
+                "label": "You'll run",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["agree"]
+                }
+              },
+              {
+                "id": "not-this-time",
+                "label": "You said no",
+                "keeps": "none",
+                "when": {
+                  "reply": ["decline"]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "tell",
+                "move": "answer"
+              }
+            ]
+          }
+        },
+        "not-only-visiting": {
+          "purpose": "ask-to-run.not-only-visiting",
+          "onlyFor": { "fact": "acquainted", "is": "yes" },
+          "base": 0.2,
+          "terms": [
+            {
+              "read": "close",
+              "weight": 1.6
+            }
+          ],
+          "pull": [
+            "personality-v1:facet-affectionate",
+            "personality-v1:facet-sincere"
+          ],
+          "arc": {
+            "state": "request",
+            "replies": ["ask", "tell", "agree", "decline"],
+            "follow": {
+              "ask": ["answer"],
+              "tell": ["press", "promise"],
+              "agree": ["thank"],
+              "decline": ["accept"],
+              "stall": ["thank"]
+            },
+            "again": {
+              "answer": ["agree", "stall", "decline"],
+              "press": ["agree", "stall", "decline"]
+            },
+            "endings": [
+              {
+                "id": "running",
+                "label": "You'll run",
+                "keeps": "promise",
+                "when": {
+                  "reply": ["agree"]
+                }
+              },
+              {
+                "id": "not-this-time",
+                "label": "You said no",
+                "keeps": "none",
+                "when": {
+                  "reply": ["decline"]
+                }
+              },
+              {
+                "id": "left-there",
+                "label": "Left it there",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "press",
+                "move": "tell"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "family-filing": {
+      "variants": {
+        "plain": {
+          "purpose": "family-filing",
+          "base": 0.3
+        },
+        "you-really-did-it": {
+          "purpose": "family-filing.you-really-did-it",
+          "base": 0.75,
+          "terms": [
+            {
+              "read": "close",
+              "weight": 0.4
+            }
+          ],
+          "pull": [
+            "personality-v1:facet-affectionate",
+            "personality-v1:facet-excitable",
+            "personality-v1:facet-supportive"
+          ],
+          "arc": {
+            "state": "ask",
+            "replies": ["thank", "ask", "tell", "request"],
+            "follow": {
+              "thank": ["answer", "thank"],
+              "comfort": ["press", "thank", "accept"],
+              "answer": ["thank"],
+              "promise": ["thank"],
+              "request": ["thank", "answer"],
+              "ask": ["tell", "disagree"],
+              "apologize": ["thank"],
+              "tell": ["accept", "plea", "thank"]
+            },
+            "again": {
+              "answer": ["comfort", "request"],
+              "press": ["answer", "promise"],
+              "tell": ["apologize", "tell"],
+              "plea": ["ask", "comfort"],
+              "disagree": ["thank", "tell"]
+            },
+            "endings": [
+              {
+                "id": "on-board",
+                "label": "On board",
+                "keeps": "none",
+                "when": {
+                  "reply": ["thank", "promise", "comfort", "request"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "Explained",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            }
+          }
+        },
+        "so-mean-to-those-people": {
+          "purpose": "family-filing.so-mean-to-those-people",
+          "base": 0.75,
+          "terms": [
+            {
+              "read": "close",
+              "weight": 0.3
+            }
+          ],
+          "pull": [
+            "personality-v1:facet-sensitive",
+            "personality-v1:facet-nurturing",
+            "personality-v1:facet-brooding"
+          ],
+          "arc": {
+            "state": "ask",
+            "replies": ["comfort", "tell", "ask", "apologize"],
+            "follow": {
+              "comfort": ["answer", "accept", "thank"],
+              "request": ["thank", "accept"],
+              "tell": ["press", "thank", "accept"],
+              "promise": ["thank", "accept"],
+              "ask": ["press"],
+              "apologize": ["answer"]
+            },
+            "again": {
+              "answer": ["comfort", "request"],
+              "press": ["tell", "promise"]
+            },
+            "endings": [
+              {
+                "id": "on-board",
+                "label": "On board",
+                "keeps": "none",
+                "when": {
+                  "reply": ["thank", "promise", "comfort", "request"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "Explained",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            }
+          }
+        },
+        "how-many-nights": {
+          "purpose": "family-filing.how-many-nights",
+          "base": 0.8,
+          "pull": [
+            "personality-v1:facet-practical",
+            "personality-v1:facet-meticulous",
+            "personality-v1:facet-analytical"
+          ],
+          "arc": {
+            "state": "ask",
+            "replies": ["answer", "promise", "ask", "tell"],
+            "follow": {
+              "answer": ["answer"],
+              "promise": ["accept", "press", "thank"],
+              "request": ["accept"],
+              "ask": ["tell"],
+              "tell": ["accept", "plea"],
+              "apologize": ["accept"]
+            },
+            "again": {
+              "answer": ["promise", "request"],
+              "press": [],
+              "tell": ["promise", "tell"],
+              "plea": ["apologize", "tell"]
+            },
+            "endings": [
+              {
+                "id": "on-board",
+                "label": "On board",
+                "keeps": "none",
+                "when": {
+                  "reply": ["thank", "promise", "comfort", "request"]
+                }
+              },
+              {
+                "id": "explained",
+                "label": "Explained",
+                "keeps": "none",
+                "when": {}
+              }
+            ],
+            "beats": {
+              "after": {
+                "resolved": [],
+                "refused": [],
+                "open": []
+              },
+              "replies": {}
+            },
+            "auto": [
+              {
+                "after": "press",
+                "move": "promise"
+              }
+            ]
+          }
+        }
+      }
     }
   }
 }

@@ -2254,12 +2254,16 @@ function composeBinding(
   // the bill (`promised-against`) is said only from a record of one, which no
   // engine writes yet. stopgapId: SG-WORDS-recall-promise-record
 
-  // A chair asking a member to run: the party the record names, by its name.
-  if (type.purpose === "ask-to-run" && typeof said.party === "string")
+  // A chair asking someone to run: the party the record names, by its name,
+  // and, for someone who isn't a member, that a yes means joining it.
+  if (type.purpose === "ask-to-run" && typeof said.party === "string") {
     facts.party = {
       text: partySaid(said.party),
       sourceRecordIds: [moment.causeId],
     };
+    if (said.member === "no")
+      facts.joins = { text: "yes", sourceRecordIds: [moment.causeId] };
+  }
 
   // A party's meeting invitation (parties' party-meeting-invited): the party
   // by its name, the meeting's day as a person says it, and, for a player
@@ -2721,7 +2725,13 @@ function composeBinding(
   // talk about (a layoff, a rent notice, an illness in the house); on a
   // second knock they raise the next record down, so the same door is not
   // the same scene twice.
-  const variantFacts = door ? { ...said, ...door.knock } : said;
+  // Whether the two know each other is a fact a variant may ask for too: a
+  // friend's way of asking is never put in a stranger's mouth.
+  const variantFacts = {
+    ...said,
+    ...(door ? door.knock : {}),
+    ...(facts.acquainted ? { acquainted: "yes" } : {}),
+  };
   // A cause no variant was written for (a speech heard, for the door
   // families, whose variants are a resident's records at a door) plays the
   // purpose's own arc and its own lines; a purpose with neither is not
