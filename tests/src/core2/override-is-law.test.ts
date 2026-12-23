@@ -28,6 +28,7 @@ import {
   chambersOf,
   draftBill,
   executiveOf,
+  floorCountOf,
   FEDERAL_HOUSE,
   mayorVeto,
   memberKey,
@@ -187,6 +188,13 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
         }
         const section = bill.provisions[0]!;
         const vetoedOn = core.date;
+        // How widely each chamber passed it, before anybody votes on the veto.
+        const margin = Math.min(
+          ...chambersOf(api, bill).map((chamber) => {
+            const { yes, no } = floorCountOf(api, bill!.id, chamber)!;
+            return (yes - no) / members(api, chamber).length;
+          }),
+        );
         expect(overridePending(api, bill.id), `${where}: it waits`).toBe(true);
         for (const chamber of chambersOf(api, bill))
           for (const term of members(api, chamber))
@@ -227,7 +235,7 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
           expect(law.terms, where).toMatchObject({
             decidedBy: vetoer,
             decision: "overridden",
-            margin: expect.any(Number) as number,
+            margin,
           });
 
         let raised = "";
@@ -245,7 +253,8 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
           // The day before, it isn't the wage yet, and somebody is paid under it.
           const value = law.value!;
           expect(
-            lawInForce(api, series).value,
+            // A place with no minimum wage yet has none in force.
+            lawInForce(api, series).value ?? 0,
             `${where}: before ${day}`,
           ).toBeLessThan(value);
           const before = wageJobs(core)
