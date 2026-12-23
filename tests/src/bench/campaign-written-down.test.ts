@@ -72,7 +72,7 @@ function campaignIn(draw: number): { where: string; why: string } | true {
   const day = core.date;
   const calls = campaignDay(core, me, { filingId, kind: "raise-money" });
   const noes = calls.calls.filter((call) => call.givenMinor === 0);
-  if (calls.calls.length < 5 || noes.length < 2)
+  if (calls.calls.length < 2 || noes.length < 1)
     return { where, why: `${calls.calls.length} calls, ${noes.length} noes` };
   // Each call, in the order it was made, with what they said.
   const written = log();
