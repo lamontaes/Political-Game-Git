@@ -13,6 +13,7 @@ import {
   speechPick,
   speechGive,
   campaignDay,
+  campaignDayHours,
   debateAnswer,
   debateAccept,
 } from "../campaign";
@@ -203,6 +204,18 @@ export const campaignRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/campaign/day",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
+      // The day is lived to its morning first, so what is done is kept under
+      // the day it is done on, never the evening before it.
+      const hours = campaignDayHours(
+        requireCore(),
+        state.player.personId,
+        url.searchParams.get("filingId") ?? "",
+        url.searchParams.get("kind") ?? "",
+      );
+      const began = hours ? state.player.beginDay(hours) : undefined;
+      const today = state.player.packet?.at.date;
+      if (hours && today !== requireCore().date)
+        throw new Error("The day this is done on has not begun.");
       const { met, ...day } = campaignDay(
         requireCore(),
         state.player.personId,
@@ -219,7 +232,7 @@ export const campaignRoutes: readonly Route[] = [
       if (day.kind === "raise-money")
         state.director?.stageCalls(requireCore(), id, met);
       // The outing's hours come off the same clock the packet reports.
-      const spent = state.player.spend(day.hours);
+      const spent = state.player.spend(day.hours) ?? began;
       send(200, {
         ...day,
         ...(met.length

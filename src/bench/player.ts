@@ -233,6 +233,40 @@ export class BenchPlayer {
   }
 
   /**
+   * Lives to the morning an act that takes hours is done on, before the act is
+   * done. A fresh clock, and one left at a midnight, still stands in the day
+   * before (the core enters a day as its morning is lived), so an act kept
+   * first would carry the wrong day. A scene met on the way holds the clock,
+   * and the act's hours follow it. Undefined where the day has begun.
+   */
+  beginDay(hours: number) {
+    if (!this.personId) throw new Error("Choose a resident first.");
+    if (this.pollingPlace) return undefined;
+    if (this.packet && this.packet.kind !== "complete") return undefined;
+    const today =
+      this.packet?.at.date ?? addDays(makeIsoDate(this.core.date), 1);
+    if (today <= this.core.date) return undefined;
+    const lived = this.driveTo(this.morningOn(today), "day");
+    if (lived.packet && lived.packet.kind !== "complete" && this.destination)
+      this.destination = {
+        ...this.destination,
+        through: this.hoursAfter(this.morningOn(today), hours),
+      };
+    return lived;
+  }
+
+  /** The moment some hours after another, over as many midnights as they cross. */
+  private hoursAfter(at: PlayerMomentV1, hours: number): PlayerMomentV1 {
+    const per = parameter("minutesPerHour", this.core.data.parameters),
+      day = parameter("hoursPerDay", this.core.data.parameters) * per,
+      total = at.minuteOfDay + Math.round(hours * per);
+    return {
+      date: addDays(makeIsoDate(at.date), Math.floor(total / day)),
+      minuteOfDay: total % day,
+    };
+  }
+
+  /**
    * An act that takes hours spends them on the clock the packet reports
    * (a canvass of 3 hours moves the clock 3 hours). A clock already held by
    * an open stop or choice stays where it is until that is answered.
@@ -249,14 +283,7 @@ export class BenchPlayer {
       date: addDays(makeIsoDate(this.core.date), 1),
       minuteOfDay: this.dayStartMinute(),
     };
-    const per = parameter("minutesPerHour", this.core.data.parameters),
-      day = parameter("hoursPerDay", this.core.data.parameters) * per,
-      total = at.minuteOfDay + Math.round(hours * per);
-    const through: PlayerMomentV1 = {
-      date: addDays(makeIsoDate(at.date), Math.floor(total / day)),
-      minuteOfDay: total % day,
-    };
-    return this.driveTo(through, "day");
+    return this.driveTo(this.hoursAfter(at, hours), "day");
   }
 
   private driveTo(through: PlayerMomentV1, mode: string) {

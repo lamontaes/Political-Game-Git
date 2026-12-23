@@ -26,6 +26,7 @@ import {
 import type { Stance } from "../core2/campaign-data";
 import {
   campaignDayChoices,
+  campaignDayOpen,
   raceLive,
   campaignLog,
   contestStanding,
@@ -1116,6 +1117,19 @@ export function debateAccept(
   return {
     accepted: core.durableLog.has(`${DEBATE_ACCEPTED_EVENT}:${debateId}`),
   };
+}
+
+/** The hours one of the campaign day's choices takes where the player can take it today, or undefined. */
+export function campaignDayHours(
+  core: CoreState,
+  personId: string,
+  filingId: string,
+  kind: string,
+): number | undefined {
+  const api = coreAPI(core);
+  if (campaignFor(api, filingId).candidateId !== personId) return undefined;
+  const choice = campaignDayOpen(api, filingId).find((c) => c.kind === kind);
+  return choice?.available ? choice.hours : undefined;
 }
 
 /** The player takes one of the campaign day's choices; the engine runs it and every dollar goes through its journal. */
