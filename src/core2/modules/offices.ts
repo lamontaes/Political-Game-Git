@@ -2284,7 +2284,10 @@ export type SuccessorProvider = (
   readonly personId: string;
   readonly party: string | null;
   readonly reached: string;
-  /** The provider's own record, where it is the news of the rise. */
+  /**
+   * The provider's own record, where one who holds another office rises into
+   * this one and that record is the news of it.
+   */
   readonly reportedBy?: string;
   readonly then?: () => void;
 } | null;
@@ -2335,6 +2338,21 @@ function viceMayorSuccessor(
         citation,
         estimate: false,
       });
+      // The rise is a seating like any other: the took-office record the
+      // officials and elections engines read.
+      const seat = table(api, "seats").get(
+        input.seatId,
+      ) as unknown as SeatInput;
+      const term = (
+        table(api, "terms").query("bySeatStatus", [
+          input.seatId,
+          "serving",
+        ]) as unknown as TermRow[]
+      )[0];
+      const vacancy = (
+        table(api, "vacancies").rows() as unknown as VacancyRow[]
+      ).find((row) => row.seatId === input.seatId && row.filledBy === term?.id);
+      if (term && vacancy) recordFill(api, office, seat, term, vacancy);
     },
   };
 }
@@ -2534,10 +2552,11 @@ function seatNamedSuccessor(
   const filled = { ...vacancy, status: "filled", filledBy: term.id } as const;
   table(api, "vacancies").put(filled as unknown as ModuleRow);
   named.then?.();
-  // The rise is a seating like any other: the took-office record the
-  // officials and elections engines read. It follows the leaving of the
-  // successor's own seat, which its readers would otherwise empty again.
-  recordFill(api, office, seat, term, vacancy, undefined, named.reportedBy);
+  // One who rises from another office leaves the took-office record the
+  // officials and elections engines read. It follows the leaving of their own
+  // seat, which its readers would otherwise empty again.
+  if (named.reportedBy)
+    recordFill(api, office, seat, term, vacancy, undefined, named.reportedBy);
   return filled;
 }
 

@@ -518,11 +518,10 @@ function vicePresidentialSuccessor(
     chambers: [FEDERAL_HOUSE, FEDERAL_SENATE],
   });
   if (!chosen) return null;
-  const recordId = `succession:${input.seatId}:${date}:${vacancyNumber(api, input.seatId)}`;
   record(
     api,
     {
-      id: recordId,
+      id: `succession:${input.seatId}:${date}:${vacancyNumber(api, input.seatId)}`,
       date,
       seatId: input.seatId,
       previousId: input.previous.personId,
@@ -537,7 +536,6 @@ function vicePresidentialSuccessor(
   return {
     personId: chosen.row.id,
     party: chosen.row.party,
-    reportedBy: recordId,
     reached: `nominated by the President, confirmed by both houses (${LAW.vicePresidentVacancy.citation})`,
   };
 }
