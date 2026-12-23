@@ -253,21 +253,61 @@ describe("kin structure from one household", () => {
       );
   });
 
-  it("never places a minor relative in a household without an adult across drawn places, exercising all three branches", () => {
+  // Only a parent near 18 can have a co-parent still under 18
+  // (tests/support/parents-near.ts), so few towns hold one: these families are
+  // made for it. Any met in the drawn towns below is checked there too.
+  it("gives a co-parent still under 18 a home with their own adult parent", () => {
+    const families = 200;
+    const kin = buildOpeningKin(
+      Array.from({ length: families }, (_, n) => ({
+        id: `young-${n}`,
+        stableKey: `young-${n}`,
+        couple: false,
+        countyId: "county",
+        members: [
+          member(`father-${n}`, "adult", "2002-06-15", "male"),
+          member(`baby-${n}`, "child", "2020-06-15", "female"),
+        ],
+      })),
+      options,
+    );
+    const byId = new Map(kin.people.map((row) => [row.id, row]));
+    const others = new Set(
+      kin.relations
+        .filter((row) => row.relation === OPENING_KIN.relations.otherParent)
+        .map((row) => row.otherId),
+    );
+    let teens = 0;
+    for (const id of others) {
+      const teen = byId.get(id)!;
+      if (age(teen.birthDate) >= p("votingAge")) continue;
+      teens += 1;
+      const home = (kin.parentsOf.get(id) ?? []).map((one) => byId.get(one)!);
+      expect(
+        home.some(
+          (parent) =>
+            parent.householdId === teen.householdId &&
+            age(parent.birthDate) >= p("votingAge"),
+        ),
+        `${id}, born ${teen.birthDate}`,
+      ).toBe(true);
+    }
+    expect(teens).toBeGreaterThan(0);
+  });
+
+  it("never places a minor relative in a household without an adult across drawn places, exercising both branches", () => {
     const baseSeed =
       process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
     const adultAge = p("votingAge");
     const R = OPENING_KIN.relations;
     const checkedPlaces: string[] = [];
     const passedOver: string[] = [];
-    let teenHit: string | undefined;
     let auntHit: string | undefined;
     let twoAdultHit: string | undefined;
 
     for (
       let draw = 0;
-      draw < 40 &&
-      (checkedPlaces.length < 3 || !teenHit || !auntHit || !twoAdultHit);
+      draw < 40 && (checkedPlaces.length < 3 || !auntHit || !twoAdultHit);
       draw += 1
     ) {
       const drawSeed = draw === 0 ? baseSeed : `${baseSeed}:${draw}`;
@@ -312,7 +352,7 @@ describe("kin structure from one household", () => {
 
       let hitNewBranch = false;
 
-      // Branch 1: teen co-parent keeps their drawn age and lives with their own adult parent.
+      // A teen co-parent keeps their drawn age and lives with their own adult parent.
       for (const person of pop.people) {
         if (
           person.tier !== OPENING_KIN.kinTier ||
@@ -337,13 +377,9 @@ describe("kin structure from one household", () => {
           liveParent,
           `${label}: teen co-parent ${person.id} lives with their own adult parent`,
         ).toBeDefined();
-        if (!teenHit && liveParent) {
-          teenHit = `${label} (teen ${person.id}, parent ${liveParent.id})`;
-          hitNewBranch = true;
-        }
       }
 
-      // Branch 2: orphaned minor sibling lives with a directly related adult aunt/uncle.
+      // Branch 1: orphaned minor sibling lives with a directly related adult aunt/uncle.
       for (const person of pop.people) {
         if (
           person.tier !== OPENING_KIN.kinTier ||
@@ -379,7 +415,7 @@ describe("kin structure from one household", () => {
         }
       }
 
-      // Branch 3: two-adult town household whose two adults have distinct outside-town kin homes.
+      // Branch 2: two-adult town household whose two adults have distinct outside-town kin homes.
       if (!twoAdultHit) {
         for (const hh of pop.households) {
           const members = hh.memberIds
@@ -428,10 +464,6 @@ describe("kin structure from one household", () => {
 
     expect(checkedPlaces.length).toBeGreaterThanOrEqual(3);
     expect(
-      teenHit,
-      "drawn place with teen co-parent living with own adult parent",
-    ).toBeDefined();
-    expect(
       auntHit,
       "drawn place with orphaned minor living with related aunt/uncle",
     ).toBeDefined();
@@ -440,7 +472,7 @@ describe("kin structure from one household", () => {
       "drawn place with two-adult household having distinct kin homes",
     ).toBeDefined();
     process.stdout.write(
-      `opening-kin minor-household check passed. Drawn: ${checkedPlaces.join("; ")}. Passed over: ${passedOver.length ? passedOver.join("; ") : "none"}. Branches: teen co-parent=${teenHit}; aunt/uncle=${auntHit}; two-adult kin homes=${twoAdultHit}\n`,
+      `opening-kin minor-household check passed. Drawn: ${checkedPlaces.join("; ")}. Passed over: ${passedOver.length ? passedOver.join("; ") : "none"}. Branches: aunt/uncle=${auntHit}; two-adult kin homes=${twoAdultHit}\n`,
     );
   }, 300_000);
 });
