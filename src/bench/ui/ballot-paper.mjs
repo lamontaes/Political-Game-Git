@@ -1,4 +1,4 @@
-/* global requestAnimationFrame, getComputedStyle */
+/* global queueMicrotask, getComputedStyle */
 // The ballot at the polls (owner, Oct 26: "Why can't you click these people"; drawn Dec 23): each
 // race with how many names it takes and an oval beside each name; at the right the person the
 // voter points at, with where they stand and what is between the two. Marks change nothing until
@@ -221,7 +221,9 @@ export function ballotPaper({
     more.hidden = view.page === pages - 1;
     cast.hidden = !more.hidden;
   };
-  requestAnimationFrame(fit);
+  // Before anything is painted: a redraw that showed page one for a frame would put another name
+  // under the pointer, and its face beside the ballot.
+  queueMicrotask(fit);
 
   const every = contests.flatMap((contest) =>
     contest.candidates.map((c) => [contest, c]),
