@@ -323,13 +323,26 @@ describe("a duty that needs the player", () => {
       const from = core.date;
       stopFor(play, true);
       let stopped = 0;
-      playDays(play, 10, (stops) => {
-        if (stops.includes("office-day.duty")) stopped += 1;
-        else leaveAll(play);
-      });
+      const letGo = () =>
+        told(play, from).filter((line) => /let go by/.test(line));
+      const again = / let go by, now on [A-Z][a-z]+ \d+$/;
+      // A duty pressed past is not asked again until its next round, so play goes on, six weeks at
+      // most, to one whose next round has a day.
+      for (
+        let week = 0;
+        week < 6 && (stopped < 2 || !letGo().some((line) => again.test(line)));
+        week += 1
+      )
+        playDays(play, 7, (stops) => {
+          if (stops.includes("office-day.duty")) stopped += 1;
+          else leaveAll(play);
+        });
       expect(stopped, where).toBeGreaterThan(1);
-      const lines = told(play, from).filter((line) => /let go by/.test(line));
-      expect(lines.length, where).toBeGreaterThan(0);
+      const lines = letGo();
+      expect(
+        lines.filter((line) => again.test(line)).length,
+        `${where}: ${lines.join("; ")}`,
+      ).toBeGreaterThan(0);
       const api = coreAPI(core);
       for (const row of officeHost.putOffs(api, personId)) {
         const next = dutiesAhead(api, officeHost, personId).find(
@@ -338,7 +351,8 @@ describe("a duty that needs the player", () => {
         if (next) expect(next.date > row.date, where).toBe(true);
       }
       for (const line of lines)
-        expect(line, where).toMatch(/ let go by, now on [A-Z][a-z]+ \d+$/);
+        if (!again.test(line))
+          expect(line, where).toMatch(/ let go by for this year$/);
     },
     LIMIT,
   );
