@@ -11,7 +11,9 @@
  */
 import { daysBetweenText } from "../core2/kernel/dates";
 import { historyOf } from "../core2/past";
+import { workVisitNow } from "../core2/modules/constituent-cases";
 import { P } from "../core2/parameters";
+import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { pullOf, readNamed, type Term } from "./arc-variant";
 import { stakeOf } from "./family-stake";
@@ -22,7 +24,7 @@ const { zero, one } = P;
 
 /** A card's own gates and weights, on its situation-type row or its circumstance row. */
 export interface CardFields {
-  /** Yes-or-no facts that must all hold (`ended:`, `stake:`). */
+  /** Yes-or-no facts that must all hold (`ended:`, `stake:`, `visit:`). */
   requires?: readonly string[];
   /** Yes-or-no facts none of which may hold. */
   excludes?: readonly string[];
@@ -32,8 +34,19 @@ export interface CardFields {
   pull?: readonly string[];
 }
 
-/** The card's cut, when one of its own gates fails. */
-export type CardCut = "requires" | "excludes" | "asked-twice";
+/** The card's cut, when one of its own gates fails, and the fact that failed it. */
+export interface CardCut {
+  cut: "requires" | "excludes" | "asked-twice";
+  fact?: string;
+}
+
+/** What a card may ask of an office-hours visit made for work, on the day the visitor would come back. */
+const VISIT_FACTS = [
+  "still-looking",
+  "would-come",
+  "helped",
+  "declined",
+] as const;
 
 /** What a card's facts are read against. */
 export interface CardContext {
@@ -53,7 +66,9 @@ export interface CardContext {
 /**
  * Whether a fact is one a card may name: `ended:<typeKey>:<ending>` (with
  * `:any` for any counterpart), `refused:<typeKey>` (with `:any`: the person
- * said no in such a scene), or `stake:<any|money|time|worked|gave>`.
+ * said no in such a scene), `stake:<any|money|time|worked|gave>`, or
+ * `visit:<still-looking|would-come|helped|declined>` (the office-hours visit
+ * the cause's reply was said in, as its case and its visitor stand today).
  */
 export function knownFact(fact: string): boolean {
   const [family, first, second, scope, ...more] = fact.split(":");
@@ -68,7 +83,30 @@ export function knownFact(fact: string): boolean {
       second === undefined &&
       ["any", "money", "time", "worked", "gave"].includes(first)
     );
+  if (family === "visit")
+    return (
+      second === undefined &&
+      (VISIT_FACTS as readonly (string | undefined)[]).includes(first)
+    );
   return false;
+}
+
+/** Whether a fact of the office-hours visit behind the cause holds today. */
+function visitHolds(ctx: CardContext, fact: string): boolean {
+  const approachId = ctx.core.durableLog.get(ctx.causeId)?.facts?.causeId;
+  if (!approachId)
+    throw new Error(`Not a reply said in a visit: ${ctx.causeId}`);
+  const visit = workVisitNow(coreAPI(ctx.core as CoreState), approachId);
+  if (!visit) return false;
+  switch (fact as (typeof VISIT_FACTS)[number]) {
+    case "still-looking":
+      return visit.outOfWork;
+    case "would-come":
+      return visit.wouldCome;
+    case "helped":
+    case "declined":
+      return visit.status === fact;
+  }
 }
 
 /**
@@ -155,7 +193,7 @@ export function factHolds(
 ): boolean {
   if (!knownFact(fact)) throw new Error(`Unknown card fact: ${fact}`);
   const [family, first, second, scope] = fact.split(":") as [
-    "ended" | "refused" | "stake",
+    "ended" | "refused" | "stake" | "visit",
     string,
     string?,
     string?,
@@ -164,6 +202,7 @@ export function factHolds(
     return ended(ctx, library, first, second!, scope === "any");
   if (family === "refused")
     return refused(ctx, library, first, second === "any");
+  if (family === "visit") return visitHolds(ctx, first);
   // The household's books or calendar give the one at home something to say
   // (family-stake.ts: the money against the race, a young child while the
   // person works, a race they worked or paid for).
@@ -183,10 +222,10 @@ export function cardCut(
   ctx: CardContext,
   library: SituationLibrary,
 ): CardCut | undefined {
-  if (card.requires?.some((fact) => !factHolds(fact, ctx, library)))
-    return "requires";
-  if (card.excludes?.some((fact) => factHolds(fact, ctx, library)))
-    return "excludes";
+  const missing = card.requires?.find((fact) => !factHolds(fact, ctx, library));
+  if (missing) return { cut: "requires", fact: missing };
+  const barred = card.excludes?.find((fact) => factHolds(fact, ctx, library));
+  if (barred) return { cut: "excludes", fact: barred };
   const noes = library.scheduling.noesBeforeExcluded?.value;
   if (noes && ctx.castId) {
     const refused = passedBetween(
@@ -196,7 +235,7 @@ export function cardCut(
     ).refusedBefore.filter(
       (id) => ctx.core.durableLog.get(id)?.facts?.typeKey === ctx.typeKey,
     );
-    if (refused.length >= noes) return "asked-twice";
+    if (refused.length >= noes) return { cut: "asked-twice" };
   }
   return undefined;
 }

@@ -215,6 +215,188 @@
       "everyParameter": "directorCircumstanceStreetEveryDays"
     },
     {
+      "id": "visitor-back-after-call",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "recordKinds": ["scene.reply"],
+      "recordFactEquals": {
+        "typeKey": ["office-hours"],
+        "ending": ["will-call"]
+      },
+      "requires": ["visit:still-looking", "visit:would-come"],
+      "playerNamed": true,
+      "afterDays": 14,
+      "keepsDays": 35,
+      "place": "office",
+      "pool": ["named"],
+      "where": "same-town",
+      "player": "serving",
+      "cast": "someone who came to office hours out of work, after the player said they'd make the call: the same person, still out of work, when it presses on them enough to come again",
+      "typeKey": "visitor-comes-back",
+      "impactParameter": "directorCircumstanceMeetingImpact",
+      "everyParameter": "directorCircumstanceHallwayEveryDays",
+      "spacedAs": "visitor-comes-back"
+    },
+    {
+      "id": "visitor-back-after-caseworker",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "recordKinds": ["scene.reply"],
+      "recordFactEquals": {
+        "typeKey": ["office-hours"],
+        "ending": ["caseworker"]
+      },
+      "requires": ["visit:still-looking", "visit:would-come"],
+      "playerNamed": true,
+      "afterDays": 21,
+      "keepsDays": 42,
+      "place": "office",
+      "pool": ["named"],
+      "where": "same-town",
+      "player": "serving",
+      "cast": "someone who came to office hours out of work, after the player gave them a caseworker: the same person, still out of work, when it presses on them enough to come again",
+      "typeKey": "visitor-comes-back",
+      "impactParameter": "directorCircumstanceMeetingImpact",
+      "everyParameter": "directorCircumstanceHallwayEveryDays",
+      "spacedAs": "visitor-comes-back"
+    },
+    {
+      "id": "visitor-back-after-no",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "recordKinds": ["scene.reply"],
+      "recordFactEquals": {
+        "typeKey": ["office-hours"],
+        "ending": ["cant-help"]
+      },
+      "requires": ["visit:still-looking", "visit:would-come"],
+      "playerNamed": true,
+      "afterDays": 35,
+      "keepsDays": 63,
+      "place": "office",
+      "pool": ["named"],
+      "where": "same-town",
+      "player": "serving",
+      "cast": "someone who came to office hours out of work, after the player said no: the same person, still out of work, when it presses on them enough to come again",
+      "typeKey": "visitor-comes-back",
+      "impactParameter": "directorCircumstanceMeetingImpact",
+      "everyParameter": "directorCircumstanceHallwayEveryDays",
+      "spacedAs": "visitor-comes-back"
+    },
+    {
+      "id": "visitor-back-after-caught-lie",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "recordKinds": ["scene.reply"],
+      "recordFactEquals": {
+        "typeKey": ["office-hours"],
+        "ending": ["caught"]
+      },
+      "requires": ["visit:still-looking", "visit:would-come"],
+      "playerNamed": true,
+      "afterDays": 9,
+      "keepsDays": 21,
+      "place": "office",
+      "pool": ["named"],
+      "where": "same-town",
+      "player": "serving",
+      "cast": "someone who came to office hours out of work, after they caught the player in a lie: the same person, still out of work, when it presses on them enough to come again",
+      "typeKey": "visitor-comes-back",
+      "impactParameter": "directorCircumstanceMeetingImpact",
+      "everyParameter": "directorCircumstanceHallwayEveryDays",
+      "spacedAs": "visitor-comes-back"
+    },
+    {
+      "id": "visitor-back-after-false-call",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "recordKinds": ["scene.reply"],
+      "recordFactEquals": {
+        "typeKey": ["office-hours"],
+        "ending": ["false-call"]
+      },
+      "requires": ["visit:still-looking", "visit:declined", "visit:would-come"],
+      "playerNamed": true,
+      "afterDays": 9,
+      "keepsDays": 21,
+      "place": "office",
+      "pool": ["named"],
+      "where": "same-town",
+      "player": "serving",
+      "cast": "someone who came to office hours out of work, after the player said a call was made that wasn't, and the office then turned the case down, so nobody had called: the same person, still out of work, when it presses on them enough to come again",
+      "typeKey": "visitor-comes-back",
+      "impactParameter": "directorCircumstanceMeetingImpact",
+      "everyParameter": "directorCircumstanceHallwayEveryDays",
+      "spacedAs": "visitor-comes-back"
+    },
+    {
+      "id": "visitor-back-after-believed-call",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "recordKinds": ["scene.reply"],
+      "recordFactEquals": {
+        "typeKey": ["office-hours"],
+        "ending": ["false-call"]
+      },
+      "requires": ["visit:still-looking", "visit:helped", "visit:would-come"],
+      "playerNamed": true,
+      "afterDays": 14,
+      "keepsDays": 35,
+      "place": "office",
+      "pool": ["named"],
+      "where": "same-town",
+      "player": "serving",
+      "cast": "someone who came to office hours out of work, after the player said a call was made that wasn't, and the office took the case up anyway, so nothing shows it: the same person, still out of work, when it presses on them enough to come again",
+      "typeKey": "visitor-comes-back",
+      "impactParameter": "directorCircumstanceMeetingImpact",
+      "everyParameter": "directorCircumstanceHallwayEveryDays",
+      "spacedAs": "visitor-comes-back"
+    },
+    {
+      "id": "visitor-back-unanswered",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "recordKinds": ["scene.reply"],
+      "recordFactEquals": {
+        "typeKey": ["office-hours"],
+        "ending": ["left-waiting", "left-there"]
+      },
+      "requires": ["visit:still-looking", "visit:would-come"],
+      "playerNamed": true,
+      "afterDays": 9,
+      "keepsDays": 21,
+      "place": "office",
+      "pool": ["named"],
+      "where": "same-town",
+      "player": "serving",
+      "cast": "someone who came to office hours out of work, after the player never answered: the same person, still out of work, when it presses on them enough to come again",
+      "typeKey": "visitor-comes-back",
+      "impactParameter": "directorCircumstanceMeetingImpact",
+      "everyParameter": "directorCircumstanceHallwayEveryDays",
+      "spacedAs": "visitor-comes-back"
+    },
+    {
       "id": "lobby-remembers",
       "receive": {
         "age": "any",

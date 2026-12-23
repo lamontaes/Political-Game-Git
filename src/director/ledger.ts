@@ -48,6 +48,8 @@ import {
   CIRCUMSTANCES,
   circumstanceLabel,
   circumstancePicks,
+  daysWaited,
+  rowReads,
   queuedOf,
   spacingAllows,
   type CircumstanceRow,
@@ -57,7 +59,12 @@ import { stagePollingVisits } from "./polling-place";
 import { doorsKnocked, doorsRanked } from "./doors";
 import { schoolFinished } from "./school";
 import { SITUATION_LIBRARY } from "./scheduling";
-import { pickFromBoard, scheduleMoment, type BoardOfferInput } from "./board";
+import {
+  pickFromBoard,
+  scheduleMoment,
+  turnDown,
+  type BoardOfferInput,
+} from "./board";
 import { cardsByString, rowsOnRecord } from "./strings";
 import { saidOf } from "./address-render";
 import type { ScheduleEntry } from "./scheduling";
@@ -380,26 +387,20 @@ export function createDirector(
   const circumstanceQueue: QueuedRecord[] = [];
   /** Records held for rows that come days after them (the morning after), by the day they come. */
   const circumstanceLater = new Map<string, QueuedRecord[]>();
-  /** For each record kind, the days after it that some row waits. */
-  const laterDays = new Map<string, number[]>();
-  for (const [key, rows] of strings.rows) {
-    const kind = key.slice("record:".length);
-    const days = [
-      ...new Set(
-        rows.flatMap((row) =>
-          row.afterDays
-            ? Array.from(
-                {
-                  length:
-                    (row.keepsDays ?? row.afterDays) - row.afterDays + P.one,
-                },
-                (_, step) => row.afterDays! + step,
-              )
-            : [],
-        ),
-      ),
-    ];
-    if (days.length) laterDays.set(kind, days);
+  /** Holds a record for each day after it that some row reading it waits. */
+  function holdForLater(record: QueuedRecord, on: IsoDate): void {
+    const days = new Set(
+      rowsOnRecord(strings, record.kind)
+        .filter((row) => rowReads(row, record))
+        .flatMap(daysWaited),
+    );
+    for (const waited of days) {
+      const due = makeIsoDate(addDays(on, waited));
+      circumstanceLater.set(due, [
+        ...(circumstanceLater.get(due) ?? []),
+        { ...record, later: true, dueOn: due, waited },
+      ]);
+    }
   }
   /** The open jobs at each controlled person's employer when last measured. */
   const employerJobs = new Map<
@@ -1826,6 +1827,19 @@ export function createDirector(
             `${book.personId}|cast|${id}|${record.id}`,
           ),
         strings,
+        turnedDown: (row, record, reason) => {
+          // One that already came for this record was not turned down.
+          if (
+            !ledger.circumstanceLast.has(
+              `${book.personId}|${row.id}|${record.id}`,
+            )
+          )
+            turnDown(book, date, {
+              rowId: row.id,
+              causeId: record.id,
+              reason,
+            });
+        },
       },
     ).filter(
       // A row whose news keeps stages its scene for a record once: the first
@@ -2011,13 +2025,7 @@ export function createDirector(
       // rows that come days after it, as a logged event is when recorded.
       for (const record of records)
         if (record.direct && !record.later)
-          for (const days of laterDays.get(record.kind) ?? []) {
-            const due = addDays(makeIsoDate(core.date), days);
-            circumstanceLater.set(due, [
-              ...(circumstanceLater.get(due) ?? []),
-              { ...record, later: true, dueOn: due },
-            ]);
-          }
+          holdForLater(record, makeIsoDate(core.date));
       if (!records.length) continue;
       const offered = offersOn(core, book, records, stagedToday(core, book));
       if (offered.length) offers.set(book.personId, offered);
@@ -2646,13 +2654,7 @@ export function createDirector(
       if (rowsOnRecord(strings, event.kind).length) {
         const queued = queuedOf(event);
         circumstanceQueue.push(queued);
-        for (const days of laterDays.get(event.kind) ?? []) {
-          const due = addDays(makeIsoDate(event.date), days);
-          circumstanceLater.set(due, [
-            ...(circumstanceLater.get(due) ?? []),
-            { ...queued, later: true, dueOn: due },
-          ]);
-        }
+        holdForLater(queued, makeIsoDate(event.date));
       }
       rateNow(api.state, onEvent(api.state, event, learnedBy));
     },

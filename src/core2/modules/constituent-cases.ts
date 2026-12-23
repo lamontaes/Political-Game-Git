@@ -231,13 +231,7 @@ export function problemOf(
     };
   }
   const floor = lawInForce(api, "minimum-wage").value;
-  const jobs = [...(state.work.commitmentsByPerson.get(person.id) ?? [])]
-    .map((id) => state.work.commitments.get(id))
-    // A job they hold today: one hired to start later pays them nothing yet.
-    .filter(
-      (c) =>
-        c && c.startsAt <= date && (c.endsAt === undefined || c.endsAt > date),
-    );
+  const jobs = jobsToday(state, person.id);
   const under = jobs.find((c) => floor !== null && c!.hourlyMinor < floor);
   if (under && floor !== null)
     return {
@@ -267,10 +261,30 @@ export function problemOf(
     const pressed = rentNoticeProblem(notice, cash);
     if (pressed) return pressed;
   }
+  return lookingForWork(api, person);
+}
+
+/** The jobs a person holds today: one hired to start later pays them nothing yet. */
+function jobsToday(state: Readonly<CoreState>, personId: string) {
+  return [...(state.work.commitmentsByPerson.get(personId as PersonId) ?? [])]
+    .map((id) => state.work.commitments.get(id))
+    .filter(
+      (c) =>
+        c &&
+        c.startsAt <= state.date &&
+        (c.endsAt === undefined || c.endsAt > state.date),
+    );
+}
+
+/** Being out of work as a problem: how hard it presses on someone with no job, or nothing where they have one. */
+function lookingForWork(
+  api: CoreAPI,
+  person: Readonly<PersonState>,
+): ReturnType<typeof problemOf> {
   if (
-    jobs.length ||
+    jobsToday(api.state as CoreState, person.id).length ||
     person.jobId ||
-    age >= campaignParameter("caseRetirementAge")
+    ageOn(person, api.state.date) >= campaignParameter("caseRetirementAge")
   )
     return null;
   // Out of work: how thin their savings are against their own living costs.
@@ -490,14 +504,7 @@ export function caseWeighingOf(
     if (entry.personId !== personId) continue;
     if (!("weigh" in entry)) return { not: entry.not };
     const bare = caseFor(entry.weigh);
-    const traitTerm =
-      decisionLean(
-        api.state,
-        entry.weigh.seeker,
-        "constituent-cases.bring-case",
-        "bring",
-        "let-it-go",
-      ) * decisionTraitWeight(api.state, "constituent-cases.bring-case");
+    const traitTerm = bringLean(api, entry.weigh.seeker);
     return {
       problem: entry.weigh.problem.problem,
       severity: entry.weigh.problem.severity,
@@ -508,6 +515,59 @@ export function caseWeighingOf(
     };
   }
   return { not: "is not a resident the office hours weigh" };
+}
+
+/**
+ * What stands today between a resident and an office-hours visit they made for
+ * work: how the office decided the case, whether they are still out of work,
+ * and whether it still presses on them enough to come again, weighed as the
+ * first visit was (`caseFor` and their own traits). Null where the visit was
+ * for another problem. The visit is its `office.approached` record; one whose
+ * case or whose visitor is not on the books is an error, never a guess. It
+ * writes nothing.
+ */
+export function workVisitNow(
+  api: CoreAPI,
+  approachId: string,
+): {
+  readonly status: CaseRow["status"];
+  readonly outOfWork: boolean;
+  readonly wouldCome: boolean;
+} | null {
+  if (!approachId.startsWith(SCENE_ENDINGS.causePrefix))
+    throw new Error(`Not an office-hours visit: ${approachId}`);
+  const row = table(api).get(
+    approachId.slice(SCENE_ENDINGS.causePrefix.length),
+  ) as unknown as CaseRow | undefined;
+  if (!row) throw new Error(`An office-hours visit has no case: ${approachId}`);
+  if (row.problem !== "looking-for-work") return null;
+  const person = api.state.people.get(row.personId as PersonId);
+  if (!person) throw new Error(`A visitor is not on record: ${row.personId}`);
+  const problem = lookingForWork(api, person);
+  const wouldCome =
+    !!problem &&
+    caseFor({
+      seeker: person,
+      problem,
+      engagement: engagementOf(api.state as CoreState, person) ?? 0,
+      officials: [],
+    }) +
+      bringLean(api, person) >
+      api.parameter("zero");
+  return { status: row.status, outOfWork: !!problem, wouldCome };
+}
+
+/** How far a resident's own traits tilt them toward bringing a problem in, read without the record a weighing keeps. */
+function bringLean(api: CoreAPI, seeker: CaseSeeker): number {
+  return (
+    decisionLean(
+      api.state,
+      seeker,
+      "constituent-cases.bring-case",
+      "bring",
+      "let-it-go",
+    ) * decisionTraitWeight(api.state, "constituent-cases.bring-case")
+  );
 }
 
 /**

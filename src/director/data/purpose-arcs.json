@@ -2955,6 +2955,51 @@
         }
       ]
     },
+    "visitor-comes-back": {
+      "state": "press",
+      "replies": ["apologize", "promise", "decline"],
+      "follow": {
+        "apologize": ["accept", "blame"],
+        "promise": ["thank", "press"],
+        "decline": ["accept", "blame"]
+      },
+      "again": {
+        "blame": ["apologize", "decline"],
+        "press": ["promise", "decline"]
+      },
+      "endings": [
+        {
+          "id": "will-try-again",
+          "label": "You'll try again",
+          "keeps": "none",
+          "when": {
+            "reply": ["promise"]
+          }
+        },
+        {
+          "id": "owned-up",
+          "label": "You owned it",
+          "keeps": "none",
+          "when": {
+            "reply": ["apologize"]
+          }
+        },
+        {
+          "id": "told-no-again",
+          "label": "Told them no",
+          "keeps": "relationship-strained",
+          "when": {
+            "reply": ["decline"]
+          }
+        },
+        {
+          "id": "left-there",
+          "label": "Left it there",
+          "keeps": "none",
+          "when": {}
+        }
+      ]
+    },
     "lobby-remembers": {
       "state": "warn",
       "replies": ["tell", "comfort", "refuse"],

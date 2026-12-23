@@ -234,6 +234,16 @@ export interface MomentSummary {
   counterpartIds: PersonId[];
 }
 
+/** How many days one reason turned a scene from circumstance down, and the last of them. */
+export interface TurnedDown {
+  rowId: string;
+  reason: string;
+  /** The card's own fact that failed, where one did. */
+  fact?: string;
+  days: number;
+  last: { date: IsoDate; causeId: string; castId?: PersonId };
+}
+
 export interface PersonLedger {
   personId: PersonId;
   watchedSince: IsoDate;
@@ -262,6 +272,12 @@ export interface PersonLedger {
    * apart from the schedule, which memory folds by count well inside a year.
    */
   boardPicks?: string[];
+  /**
+   * Why scenes from circumstance were turned down, counted by row and reason
+   * (`<row id>|<reason>`), with the last one named: a kind of scene that is
+   * always turned down shows here (board.ts turnDown).
+   */
+  turnedDown?: Map<string, TurnedDown>;
   /** Days on which nothing scored, and days observed. */
   quietDays: number;
   observedDays: number;

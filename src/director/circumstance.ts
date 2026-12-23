@@ -156,6 +156,36 @@ export const seasonShareOf = (typeKey: string): string =>
 /** The label a circumstance moment carries, which the situation type's cause matches. */
 export const circumstanceLabel = (rowId: string) => `circumstance:${rowId}`;
 
+/**
+ * Why a record held for a row brings no one on a day the row waits for: one of
+ * its scenes came too lately, the player is no longer who it is for, or no one
+ * it names could come (they died, moved away or already came about it).
+ */
+export type HeldCut = "too-soon" | "not-received" | "no-one-to-come";
+
+/** The days after its record a row may come: its one day, or each day until the news is stale. */
+export const daysWaited = (row: CircumstanceRow): readonly number[] =>
+  row.afterDays
+    ? Array.from(
+        { length: (row.keepsDays ?? row.afterDays) - row.afterDays + one },
+        (_, step) => row.afterDays! + step,
+      )
+    : [];
+
+/** Whether a record carries what the row reads of it: its producer's id prefix, its facts and their values. */
+export function rowReads(
+  row: CircumstanceRow,
+  record: { id: string; facts?: Readonly<Record<string, string>> },
+): boolean {
+  return (
+    (!row.recordIdPrefix || record.id.startsWith(row.recordIdPrefix)) &&
+    !row.recordFacts?.some((key) => !record.facts?.[key]) &&
+    !Object.entries(row.recordFactEquals ?? {}).some(
+      ([key, values]) => !values.includes(record.facts?.[key] ?? ""),
+    )
+  );
+}
+
 /** A record written today that some row could stage, kept as it was recorded. */
 export interface QueuedRecord {
   id: string;
@@ -174,6 +204,8 @@ export interface QueuedRecord {
   later?: true;
   /** The day a held record comes: its own day and the row's days after. */
   dueOn?: IsoDate;
+  /** How many days after its own day it was held for. */
+  waited?: number;
 }
 
 export function queuedOf(event: CoreEventInput): QueuedRecord {
@@ -662,6 +694,12 @@ export function circumstancePicks(
     ) => boolean;
     /** The cards on each string, built once (strings.ts). */
     strings?: StringIndex;
+    /** Told why a record held for a row brings no one today. */
+    turnedDown?: (
+      row: CircumstanceRow,
+      record: QueuedRecord,
+      reason: HeldCut,
+    ) => void;
   },
 ): CircumstancePick[] {
   const playerId = book.personId;
@@ -679,23 +717,27 @@ export function circumstancePicks(
     if (!lawReachesPlace(core, record)) continue;
     const namesPlayer = record.personIds.includes(playerId);
     for (const row of rowsOnRecord(strings, record.kind)) {
-      // A record held for later calls only the rows that wait for it.
+      // A record held for later calls only the rows that wait for it, each
+      // on its own days.
       if (!!row.afterDays !== !!record.later) continue;
+      if (record.later && !daysWaited(row).includes(record.waited!)) continue;
       if (namesPlayer && !row.playerNamed) continue;
-      if (!options.due(row)) continue;
-      if (row.recordIdPrefix && !record.id.startsWith(row.recordIdPrefix))
+      if (!rowReads(row, record)) continue;
+      const turnedDown = (reason: HeldCut) => {
+        if (record.later) options.turnedDown?.(row, record, reason);
+      };
+      if (!options.due(row)) {
+        turnedDown("too-soon");
         continue;
-      if (row.recordFacts?.some((key) => !record.facts[key])) continue;
-      if (
-        Object.entries(row.recordFactEquals ?? {}).some(
-          ([key, values]) => !values.includes(record.facts[key] ?? ""),
-        )
-      )
-        continue;
+      }
       if (row.outletTier && outletTierOf(core, record) !== row.outletTier)
         continue;
       standing ??= standingOf(core, playerId);
-      if (!playerHolds(row.player, core, playerId, standing, record)) continue;
+      if (!playerHolds(row.player, core, playerId, standing, record)) {
+        turnedDown("not-received");
+        continue;
+      }
+      let came = false;
       for (const source of row.pool)
         for (const { id, named } of poolOf(source, core, playerId, record)) {
           const person = core.people.get(id);
@@ -713,6 +755,7 @@ export function circumstancePicks(
           // The one who comes does not live with the player where the row
           // says apart, and a seat's scene reaches only a player in office.
           if (!receives(core, playerId, row.receive, [id], row.place)) continue;
+          came = true;
           const importance = options.importance(id);
           const closeness = importance / (one + importance);
           const sociability =
@@ -738,6 +781,7 @@ export function circumstancePicks(
           )
             best.set(row.id, { row, record, castId: id, score, closeness });
         }
+      if (!came) turnedDown("no-one-to-come");
     }
   }
   return [...best.values()].sort((a, b) => a.row.id.localeCompare(b.row.id));

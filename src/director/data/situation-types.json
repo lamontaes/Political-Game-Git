@@ -95,7 +95,7 @@
       "note": "How many times its pace (paces, above) a life's year holds in scenes the director's board picks, by the person's standing (standing.ts holds words): serving in an office, filed in a contest ahead, neither. An officeholder's year holds more (the Story lead, Nov 17, on #9841: a stop from the player's own vote or law must not be starved to thin the stops from nothing they did). Checked against the played year of Elkhart, Texas (4823140), seed ba995bbcf319779c52e6d2a4d029838d, as a council member. A candidate whose cause is the person's own record (a story of their vote, a law they passed reaching someone) is weighed outside the room and does not spend it (Story lead, Nov 17), so the office value likely settles lower once the cards' weights are in; for PR 5 to calibrate. A flat multiplier until the cards' weights decide what fills the room (SG-DIRECTOR-board-room-by-standing; pool item director-cards-require-and-weigh)."
     },
     "ownActKinds": {
-      "note": "Record kinds that are the person's own act when they name them: a vote cast, a bill they wrote or carried, a filing, an act of office, an executive act, a speech they gave (Story lead, Nov 17, on #9841). A scene caused by one, or by a record that reads one (a story of the vote, by its source record), or by a law the person passed (sponsored or voted yes), is weighed outside the board's room (board.ts ownCause). Attending a sitting (public-meeting) is not one.",
+      "note": "Record kinds that are the person's own act when they name them: a vote cast, a bill they wrote or carried, a filing, an act of office, an executive act, a speech they gave (Story lead, Nov 17, on #9841), an answer they gave in a scene (what they told someone brings that person back). A scene caused by one, or by a record that reads one (a story of the vote, by its source record), or by a law the person passed (sponsored or voted yes), is weighed outside the board's room (board.ts ownCause). Attending a sitting (public-meeting) is not one.",
       "kinds": [
         "legislative-vote",
         "office.voted",
@@ -106,7 +106,8 @@
         "mayor.address",
         "governor.address",
         "president.address",
-        "joint-address"
+        "joint-address",
+        "scene.reply"
       ]
     },
     "endedDays": {
@@ -4643,6 +4644,144 @@
       "tag": {
         "key": "honor",
         "endpoint": "political",
+        "registers": ["scene-talk", "scene-words"]
+      }
+    },
+    {
+      "key": "visitor-comes-back",
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
+      "note": "Someone out of work who came to office hours comes back because of how the visit ended, still out of work. Each cause is one ending of that visit (circumstances.json, the visitor-back rows), and its sceneKey is what the words are written for.",
+      "purpose": "visitor-comes-back",
+      "asker": "constituent",
+      "asked": "you",
+      "stakes": ["problem", "office"],
+      "roles": [
+        {
+          "key": "constituent",
+          "fill": "counterpart",
+          "count": "one",
+          "moves": ["press", "blame", "accept", "thank"],
+          "wants": ["change"],
+          "bearing": "braced"
+        },
+        {
+          "key": "you",
+          "fill": "subject",
+          "count": "one",
+          "moves": ["apologize", "promise", "decline"],
+          "wants": ["help-others"],
+          "bearing": "calm"
+        }
+      ],
+      "setting": ["office"],
+      "timing": "at-cause",
+      "causes": [
+        {
+          "match": {
+            "label": "circumstance:visitor-back-after-call"
+          },
+          "causeEngine": "circumstance",
+          "causeRecord": "scene.reply",
+          "sceneKey": "visitor-back-after-call",
+          "bind": {
+            "constituent": "counterpart",
+            "you": "subject"
+          },
+          "opener": "constituent",
+          "setting": ["office"]
+        },
+        {
+          "match": {
+            "label": "circumstance:visitor-back-after-caseworker"
+          },
+          "causeEngine": "circumstance",
+          "causeRecord": "scene.reply",
+          "sceneKey": "visitor-back-after-caseworker",
+          "bind": {
+            "constituent": "counterpart",
+            "you": "subject"
+          },
+          "opener": "constituent",
+          "setting": ["office"]
+        },
+        {
+          "match": {
+            "label": "circumstance:visitor-back-after-no"
+          },
+          "causeEngine": "circumstance",
+          "causeRecord": "scene.reply",
+          "sceneKey": "visitor-back-after-no",
+          "bind": {
+            "constituent": "counterpart",
+            "you": "subject"
+          },
+          "opener": "constituent",
+          "setting": ["office"]
+        },
+        {
+          "match": {
+            "label": "circumstance:visitor-back-after-caught-lie"
+          },
+          "causeEngine": "circumstance",
+          "causeRecord": "scene.reply",
+          "sceneKey": "visitor-back-after-caught-lie",
+          "bind": {
+            "constituent": "counterpart",
+            "you": "subject"
+          },
+          "opener": "constituent",
+          "setting": ["office"]
+        },
+        {
+          "match": {
+            "label": "circumstance:visitor-back-after-false-call"
+          },
+          "causeEngine": "circumstance",
+          "causeRecord": "scene.reply",
+          "sceneKey": "visitor-back-after-false-call",
+          "bind": {
+            "constituent": "counterpart",
+            "you": "subject"
+          },
+          "opener": "constituent",
+          "setting": ["office"]
+        },
+        {
+          "match": {
+            "label": "circumstance:visitor-back-after-believed-call"
+          },
+          "causeEngine": "circumstance",
+          "causeRecord": "scene.reply",
+          "sceneKey": "visitor-back-after-call",
+          "bind": {
+            "constituent": "counterpart",
+            "you": "subject"
+          },
+          "opener": "constituent",
+          "setting": ["office"]
+        },
+        {
+          "match": {
+            "label": "circumstance:visitor-back-unanswered"
+          },
+          "causeEngine": "circumstance",
+          "causeRecord": "scene.reply",
+          "sceneKey": "visitor-back-unanswered",
+          "bind": {
+            "constituent": "counterpart",
+            "you": "subject"
+          },
+          "opener": "constituent",
+          "setting": ["office"]
+        }
+      ],
+      "tag": {
+        "key": "favor-asked",
+        "endpoint": "money",
         "registers": ["scene-talk", "scene-words"]
       }
     },

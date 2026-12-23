@@ -45,7 +45,7 @@ import {
   type SituationLibrary,
 } from "./scheduling";
 import { cardCut, cardWeight, type CardFields } from "./card-facts";
-import { CIRCUMSTANCES, seasonShareOf } from "./circumstance";
+import { CIRCUMSTANCES, seasonShareOf, type HeldCut } from "./circumstance";
 import type { Moment, PersonLedger } from "./types";
 
 const zero = P.zero;
@@ -95,6 +95,32 @@ export interface BoardOffer {
   castId: PersonId;
   score: number;
   cut: BoardCut;
+  /** The card's own fact that failed, where one did. */
+  fact?: string;
+}
+
+/** Counts why a scene from circumstance was turned down today, by its row and the reason. */
+export function turnDown(
+  book: PersonLedger,
+  date: IsoDate,
+  offer: {
+    rowId: string;
+    causeId: string;
+    castId?: PersonId;
+    reason: BoardCut | HeldCut;
+    fact?: string;
+  },
+): void {
+  const { rowId, reason, fact, causeId, castId } = offer;
+  const counts = (book.turnedDown ??= new Map());
+  const key = [rowId, reason, ...(fact ? [fact] : [])].join("|");
+  counts.set(key, {
+    rowId,
+    reason,
+    ...(fact ? { fact } : {}),
+    days: (counts.get(key)?.days ?? zero) + one,
+    last: { date, causeId, ...(castId ? { castId } : {}) },
+  });
 }
 
 /** What the board did with one moment, on its schedule entry (dev mode reads it). */
@@ -410,7 +436,7 @@ export function scheduleMoment(
       cardFieldsOf(library, row.typeKey, circumstanceRow),
       contextOf(row),
       library,
-    );
+    )?.cut;
   // Each card's first failed gate, in the order the gates are read.
   const firstCut = (row: SceneBinding): BoardCut | undefined =>
     cuts.get(row.typeKey) ??
@@ -807,7 +833,12 @@ export function pickFromBoard(
         causeId: offer.causeId,
         castId: offer.castId,
         score: offer.score,
-        cut,
+        ...cut,
+      });
+      turnDown(book, input.date, {
+        ...offer,
+        reason: cut.cut,
+        ...(cut.fact ? { fact: cut.fact } : {}),
       });
       continue;
     }
@@ -848,8 +879,10 @@ export function pickFromBoard(
     if (entry?.board?.pending) {
       delete entry.board.pending;
       const unworded = input.worded(entry);
-      if (unworded) entry.board.cut = unworded;
-      else {
+      if (unworded) {
+        entry.board.cut = unworded;
+        turnDown(book, input.date, { ...lived.offer!, reason: unworded });
+      } else {
         entry.outcome = "scene-now";
         entry.interrupt = true;
         entry.stopsBecause = ["own-record"];
@@ -862,7 +895,8 @@ export function pickFromBoard(
   const passed: ScheduleEntry[] = [];
   let picked: ScheduleEntry | undefined;
   for (const candidate of candidates) {
-    const cutOffer = (cut: BoardCut) =>
+    const cutOffer = (cut: BoardCut) => {
+      turnDown(book, input.date, { ...candidate.offer!, reason: cut });
       offered.push({
         rowId: candidate.offer!.rowId,
         typeKey: candidate.offer!.typeKey,
@@ -871,6 +905,7 @@ export function pickFromBoard(
         score: candidate.score,
         cut,
       });
+    };
     // The room is for the world coming to the person unbidden: a candidate
     // whose cause is their own record (a story of their vote, a law they
     // passed reaching someone, an act of theirs) is weighed outside it.
@@ -886,7 +921,11 @@ export function pickFromBoard(
     if (!entry?.board) continue;
     passed.push(entry);
     // Its own weighing staged it (a record stop rule), or bound nothing.
-    if (!candidate.entry && !entry.board.pending) continue;
+    if (!candidate.entry && !entry.board.pending) {
+      const cut = entry.board.cards.find((card) => card.cut)?.cut;
+      if (cut) turnDown(book, input.date, { ...candidate.offer!, reason: cut });
+      continue;
+    }
     delete entry.board.pending;
     const moment = book.momentsById.get(entry.momentId);
     const metHere =
@@ -898,11 +937,15 @@ export function pickFromBoard(
     const now = metHere && !waits;
     if (!live && !now) {
       entry.board.cut = "skipping";
+      if (candidate.offer)
+        turnDown(book, input.date, { ...candidate.offer, reason: "skipping" });
       continue;
     }
     const unworded = input.worded(entry);
     if (unworded) {
       entry.board.cut = unworded;
+      if (candidate.offer)
+        turnDown(book, input.date, { ...candidate.offer, reason: unworded });
       continue;
     }
     entry.board.picked = true;
