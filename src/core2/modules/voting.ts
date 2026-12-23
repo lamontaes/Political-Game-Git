@@ -2446,13 +2446,15 @@ function ageGroupOf(voter: AskedVoter, date: string): string {
 
 /**
  * A voter's propensity on the rolls. The people like them who vote are all on
- * the rolls and the ones at home are at `atHome`, so of those on the rolls the
- * voting part is p / (p + atHome x (1 - p)). It slides between never and
+ * the rolls and the ones at home are at `atHome`, so everyone is on the rolls
+ * but those who stay home unregistered, (1 - p) x (1 - atHome), and the voting
+ * part of the rolls is p over the rest. It slides between never and
  * always: at any share above nothing, no one who might stay home is certain
  * to go.
  */
 function onTheRolls(base: number, atHome: number): number {
-  return base / (base + atHome * (1 - base));
+  const homeUnregistered = (1 - base) * (1 - atHome);
+  return base / (1 - homeUnregistered);
 }
 
 /** One voter's reasons to vote on a day. Decides nothing and keeps nothing. */
