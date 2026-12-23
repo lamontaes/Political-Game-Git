@@ -47,7 +47,7 @@ function outlookSection(labels) {
       }
       took.textContent = out.took.replace("{n}", value.seconds.toFixed(1));
       verdict.textContent = value.couldBe
-        ? out.possible
+        ? labels.skip.possible
         : out.impossible.replace("{n}", String(value.monthsWithProblems));
       const columns = [
         { name: out.yearColumn, value: (row) => row.when },
@@ -331,7 +331,7 @@ export function devRunPanel({ labels, onDone }) {
       const value = await response.json();
       if (!response.ok) throw new Error(value.error);
       result.textContent = value.held
-        ? labels.held
+        ? labels.skip.held
         : `${value.at.date} · ${Math.floor(value.at.minuteOfDay / 60)}:${String(value.at.minuteOfDay % 60).padStart(2, "0")}`;
       await onDone();
     } catch (error) {

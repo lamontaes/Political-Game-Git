@@ -1793,7 +1793,7 @@ function electionMorning(scene) {
               ask(day);
             },
           ],
-          [labels.skipCanvass, () => ask(day)],
+          [controls.campaignBoard.notToday, () => ask(day)],
         );
       else ask(day);
       show("election-day", true);
@@ -1812,10 +1812,19 @@ function electionNight(night) {
     }
     const pages = nightPages(night);
     let at = 0;
+    // A press that failed says so on the page, and the button works again.
+    let failed;
     const over = async (talk) => {
-      await post(
-        `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
-      );
+      failed = undefined;
+      try {
+        await post(
+          `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
+        );
+      } catch (error) {
+        console.error(error);
+        failed = error.message;
+        return draw();
+      }
       show("returns", false);
       closeCards();
       resolve(talk);
@@ -1826,12 +1835,15 @@ function electionNight(night) {
           night,
           page: pages[at],
           next: at < pages.length - 1,
+          failed,
           labels: {
             ...controls.returns,
             won: controls.results.won,
             voted: controls.floor.voted,
             moreRaces: controls.polling.more,
+            others: controls.titles.campaigns,
             leave: controls.travel.goHome,
+            failed: controls.time.failed,
           },
           onPerson: openCard,
           onNext: () => {
@@ -3334,7 +3346,7 @@ const sheets = {
           ],
           [
             ...(peopleLine
-              ? [stripSection(3, labels.myPeople, peopleLine)]
+              ? [stripSection(3, controls.people.title, peopleLine)]
               : []),
           ],
         ],

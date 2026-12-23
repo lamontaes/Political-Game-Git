@@ -378,7 +378,6 @@
     "holdLaw": "Hold the law just passed",
     "hour": "Hour",
     "jump": "Jump to hour",
-    "held": "A stop or choice holds the clock; answer it first",
     "run": "Run",
     "skip": {
       "title": "Skip years",
@@ -399,7 +398,6 @@
       "button": "Show 20 years",
       "took": "Took {n} seconds",
       "notYet": "The economy opens on the first day. Run one day, then show it again.",
-      "possible": "Every count stayed possible.",
       "impossible": "Some counts could not be: {n} months.",
       "today": "Today",
       "year": "Year {n}",
@@ -983,7 +981,6 @@
     "family": "Family",
     "whoIAm": "Who I am",
     "whatImLike": "What I'm like",
-    "myPeople": "My people",
     "strong": "Strong",
     "mild": "Moderate",
     "views": "Politics",
@@ -1199,7 +1196,6 @@
   },
   "results": {
     "you": "You",
-    "yourRace": "Your race",
     "won": "Won",
     "lost": "Lost",
     "leftBlank": "Left it blank",
@@ -1207,7 +1203,6 @@
   },
   "electionDay": {
     "canvass": "Go canvassing",
-    "skipCanvass": "Not today",
     "vote": "Go vote",
     "stayHome": "Stay home",
     "go": "Continue"

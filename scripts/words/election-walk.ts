@@ -297,7 +297,7 @@ if (night && shownNight !== core.date) {
   shownNight = core.date;
   console.log(`\n## election night ${core.date}`);
   for (const step of night.steps)
-    for (const l of step.lines) console.log(`Narrator: ${l.text}`);
+    for (const l of step.lines) console.log(`${night.reader?.name}: ${l.text}`);
 }
 if (process.argv.includes("--labels"))
   for (const entry of book.schedule) {

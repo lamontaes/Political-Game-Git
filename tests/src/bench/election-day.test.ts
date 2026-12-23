@@ -37,6 +37,7 @@ import { fileForOffice } from "../../../src/bench/government";
 import { BenchPlayer } from "../../../src/bench/player";
 import { storyReply } from "../../../src/bench/story";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { checkNightAddsUp } from "../../support/night-adds-up";
 
 const seed = process.env.GOLDEN_PATH_SEED || randomBytes(8).toString("hex");
 
@@ -234,7 +235,8 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
     ).not.toBeNull();
     expect(ballot!.voted, `${where}: stayed home`).toBe(false);
 
-    // Election night: the returns place by place to the call.
+    // Election night: the returns place by place to the call, or the call alone in a race one
+    // town votes in.
     const night = electionNight(core, playerId!);
     expect(night, `${where}: the night is the player's`).not.toBeNull();
     expect(night!.contestId, where).toBe(filed.id);
@@ -245,7 +247,7 @@ it("election morning offers a canvass and the vote, staying home casts nothing, 
       `election-day: night read ${night!.recordId} and ballot ${ballot!.id}`,
     );
     expect(core.durableLog.has(night!.recordId as EntityId), where).toBe(true);
-    expect(night!.steps.length, where).toBeGreaterThanOrEqual(2);
+    checkNightAddsUp(night!, where);
     const call = night!.steps.at(-1)!;
     expect(
       call.lines.some((line) => line.sourceRecordIds.includes(night!.recordId)),

@@ -7,16 +7,21 @@ import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
 
 /** The most candidates who each get a big face; a longer race is rows of small ones. */
-const BIG_FACES = 4;
+const BIG_FACES = 3;
 /** The most candidates with a column of their own in the table of places. */
 const TABLE_NAMES = 5;
 /** What the called page's sections hold; anything longer goes on to the next page. */
-const RACE_ROWS = 5;
+const RACE_ROWS = 4;
 const NATION_ROWS = 4;
 const PEOPLE = 5;
-/** A page of races or states alone: its columns, and the lines each holds. */
-const COLUMNS = 3;
-const COLUMN_LINES = 13;
+/** The most rows of small faces the race can stand on with a full section under it. */
+const MANY = 6;
+/** The rows of names beside the people there once the race stands on more than that. */
+const TIGHT_ROWS = 3;
+/** A page of races alone: its columns, and the lines each holds (a race's title is one and a half). */
+const COLUMNS = 2;
+const COLUMN_LINES = 12;
+const TITLE_LINES = 1.5;
 
 const said = (n) => n.toLocaleString("en-US");
 const fill = (label, values) =>
@@ -34,9 +39,11 @@ const heading = (textContent) => el("h3", { textContent });
 export function nightPages(night) {
   const called = night.steps.at(-1);
   const others = [...night.others];
-  const first = others.findIndex((race) => race.candidates.length <= RACE_ROWS);
+  const tight = called.totals.length > MANY;
+  const rows = tight ? TIGHT_ROWS : RACE_ROWS;
+  const first = others.findIndex((race) => race.candidates.length <= rows);
   const beside = first < 0 ? [] : others.splice(first, 1);
-  const few = night.nation.length <= NATION_ROWS;
+  const few = !tight && night.nation.length <= NATION_ROWS;
   const pages = [
     ...night.steps.slice(0, -1).map((step) => ({ step })),
     {
@@ -49,7 +56,7 @@ export function nightPages(night) {
   let columns = [];
   let left = 0;
   for (const race of others) {
-    const lines = race.candidates.length + 2;
+    const lines = race.candidates.length + TITLE_LINES;
     if (lines > left) {
       if (columns.length === COLUMNS) columns = [];
       if (!columns.length) pages.push({ columns });
@@ -59,7 +66,7 @@ export function nightPages(night) {
     columns.at(-1).push(race);
     left -= lines;
   }
-  if (!few) pages.push({ nation: night.nation });
+  if (!few && night.nation.length) pages.push({ nation: night.nation });
   return pages;
 }
 
@@ -71,6 +78,7 @@ export function electionNight({
   night,
   page,
   next,
+  failed,
   labels,
   onPerson,
   onNext,
@@ -263,7 +271,11 @@ export function electionNight({
       "div",
       { className: "night-head" },
       el("h2", {
-        textContent: page.nation && !page.step ? labels.nation : night.title,
+        textContent: page.step
+          ? night.title
+          : page.columns
+            ? labels.others
+            : labels.nation,
       }),
       gold(
         moving
@@ -285,7 +297,7 @@ export function electionNight({
           ? [
               el(
                 "div",
-                { className: "night-cols three" },
+                { className: "night-cols races" },
                 ...page.columns.map((races) =>
                   section("", ...races.map((race) => raceRows(race))),
                 ),
@@ -317,6 +329,16 @@ export function electionNight({
       el(
         "div",
         { className: "night-buttons" },
+        ...(failed
+          ? [
+              el(
+                "div",
+                { id: "returns-failed", role: "alert" },
+                el("p", { textContent: labels.failed }),
+                el("p", { className: "dev-only", textContent: failed }),
+              ),
+            ]
+          : []),
         ...(next
           ? [
               button(

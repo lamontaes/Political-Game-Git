@@ -21,6 +21,7 @@ import {
   resultMomentOf,
 } from "../../../src/bench/election-night";
 import { buildBenchWorld } from "../../../src/bench/world";
+import { checkNightAddsUp } from "../../support/night-adds-up";
 
 // The night of the count, once the returns close, the bench stages the
 // director's scene of the player's own result (Lane 3's concession call,
@@ -98,6 +99,7 @@ it("election night carries the scene of the candidate's own result", () => {
     core.playerId = loser;
     const night = electionNight(core, loser);
     expect(night?.contestId, where).toBe(contest.id);
+    checkNightAddsUp(night!, where);
     const momentId = resultMomentOf(director, loser, night!.recordId);
     expect(momentId, `${where}: no scene of the result`).toBeTruthy();
     expect(momentId, where).toContain(night!.recordId);
