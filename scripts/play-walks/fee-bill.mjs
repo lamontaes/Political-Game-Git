@@ -89,6 +89,8 @@ try {
   );
   for (let i = 0; i < 20; i += 1) {
     if (await visible("talk-next")) await page.locator("#talk-next").click();
+    else if (await visible("talk-leave"))
+      await page.locator("#talk-leave").click();
     else if (await visible("continue")) await page.locator("#continue").click();
     else if (!(await page.locator("#week").isDisabled())) break;
     await page.waitForTimeout(800);

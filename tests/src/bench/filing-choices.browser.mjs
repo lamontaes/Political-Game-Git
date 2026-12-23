@@ -67,6 +67,7 @@ try {
       .catch(() => false);
   for (let i = 0; i < 30; i += 1) {
     if (await vis("talk-next")) await page.locator("#talk-next").click();
+    else if (await vis("talk-leave")) await page.locator("#talk-leave").click();
     else if (await vis("continue")) await page.locator("#continue").click();
     else if (!(await page.locator("#week").isDisabled())) break;
     await page.waitForTimeout(700);
