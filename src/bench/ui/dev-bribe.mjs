@@ -10,7 +10,7 @@ import { select, numberBox, statusLine } from "./fields.mjs";
 /** The last result line, kept across the sheet's redraws. */
 let lastResult = "";
 
-/** The bribe panel. `labels` is controls.devBribe; `bodies` the lawmaking bodies; `billId()` the pending vote. */
+/** The bribe panel. `labels` is controls.devBribe with the bills panel's `noBill`; `bodies` the lawmaking bodies; `billId()` the pending vote. */
 export async function devBribePanel({ labels, bodies, billId, onDone }) {
   const rich = await send("wealthiest");
   // Only people with a say on the pending bill: its chambers' members and the executive who signs.
