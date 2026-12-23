@@ -91,7 +91,10 @@ import { storyHeadline } from "./ui/newspaper.mjs";
 import { openingTab } from "./ui/news-open.mjs";
 import { peopleScreen } from "./ui/people-screen.mjs";
 import { ballotPaper } from "./ui/ballot-paper.mjs";
-import { electionNight as electionNightScreen } from "./ui/election-night.mjs";
+import {
+  electionNight as electionNightScreen,
+  nightPages,
+} from "./ui/election-night.mjs";
 import { rosterScreen } from "./ui/roster-screen.mjs";
 import { guideScreen } from "./ui/guide-screen.mjs";
 import { travelScreen } from "./ui/travel-screen.mjs";
@@ -1033,10 +1036,9 @@ async function refresh(scene = {}) {
   );
   if (night) {
     closeCards();
-    await electionNight(night);
-    // That night, once the returns close: the scene of your own result (the
-    // concession call or the victory), when the director staged one.
-    if (night.resultMomentId) await showStory(night.resultMomentId);
+    // The scene of your own result (the concession or the victory), when the
+    // director staged one and you go to talk to the person who asks.
+    if (await electionNight(night)) await showStory(night.resultMomentId);
     return;
   }
   // No card notice that "a law took effect" (owner, Oct 27: "Why am I getting a
@@ -1773,46 +1775,44 @@ function electionMorning(scene) {
 }
 
 // ---- Election night (owner, Oct 26, 2026: its own pop-up) ----
-// The returns for the player's race as each place reports, smallest first,
-// with the running count; Next returns steps through them; the call ends it,
-// with the governor races elsewhere that night. Numbers and names are the
-// count's record data; the narrator's lines come from the election-day bank.
+// Election night: each look at the count as the places report, then the call and the night's other
+// races. The scene of the player's own result opens only when they go and talk to who is asking.
 function electionNight(night) {
   return new Promise((resolve) => {
-    const labels = controls.returns ?? {};
     if (night.scene) {
       setBackdrop(night.scene.backdrop);
       drawHere(night.scene);
     }
-    // The governor races elsewhere that night have their own page after the
-    // call, rows in columns across the board, so all of them fit the panel at 1024x768
-    // with nothing to scroll (owner, Oct 27 audit: rows past the panel's foot
-    // could not be reached).
-    const steps = night.nation.races.length
-      ? [...night.steps, { nation: night.nation }]
-      : night.steps;
+    const pages = nightPages(night);
     let at = 0;
+    const over = async (talk) => {
+      await post(
+        `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
+      );
+      show("returns", false);
+      closeCards();
+      resolve(talk);
+    };
     const draw = () => {
-      // The page of the races elsewhere lays its rows across the board (play.css, #returns.nation).
-      $("returns").classList.toggle("nation", Boolean(steps[at].nation));
       $("returns").replaceChildren(
         electionNightScreen({
-          title: night.title,
-          step: steps[at],
-          labels,
-          last: at === steps.length - 1,
-          onNext: async () => {
-            if (at < steps.length - 1) {
-              at += 1;
-              draw();
-              return;
-            }
-            await post(
-              `/api/election-night/watched?${new URLSearchParams({ id: me.id, contestId: night.contestId })}`,
-            );
-            show("returns", false);
-            resolve();
+          night,
+          page: pages[at],
+          next: at < pages.length - 1,
+          labels: {
+            ...controls.returns,
+            won: controls.results.won,
+            voted: controls.floor.voted,
+            moreRaces: controls.polling.more,
+            leave: controls.travel.goHome,
           },
+          onPerson: openCard,
+          onNext: () => {
+            at += 1;
+            draw();
+          },
+          onTalk: () => over(true),
+          onLeave: () => over(false),
         }),
       );
     };

@@ -1,7 +1,7 @@
 /**
- * The narrator's lines for election day and election night: the morning, the
- * canvass, the choice to vote, the returns as each place reports, and the
- * call. Each moment is worded by the one word maker every scene uses
+ * The lines of election day and election night. A narrator tells the day: the
+ * morning, the canvass, the choice to vote. At night the person closest to
+ * the player reads the returns as the places report, and the call. Each moment is worded by the one word maker every scene uses
  * (`wordSceneMove`), from the election-night pieces of the scene bank, with
  * the contest's record facts in their slots; a piece whose facts the moment
  * lacks is left out, and a moment no piece fits says nothing.
@@ -16,8 +16,9 @@ const zero = P.zero;
 const one = P.one;
 
 /**
- * One narrator's line for a moment of election day or night (`move`), from
- * the facts the moment holds, or null when no piece fits them.
+ * One line for a moment of election day or night (`move`), from the facts the
+ * moment holds, or null when no piece fits them. `reader` says it; without
+ * one, the narrator does.
  */
 export function electionDayLine(
   move: string,
@@ -27,6 +28,10 @@ export function electionDayLine(
     readonly worldSeed: string;
     /** The records the moment stands on (the contest, the filing): every fact cites them. */
     readonly recordIds: readonly string[];
+  },
+  reader?: {
+    readonly id: string;
+    readonly traits: Readonly<Record<string, number>>;
   },
 ): { text: string; sourceRecordIds: string[] } | null {
   const cited = Object.fromEntries(
@@ -53,8 +58,8 @@ export function electionDayLine(
     },
     facts: cited,
     seed: moment.worldSeed,
-    speakerId: NARRATOR,
-    traits: {},
+    speakerId: reader?.id ?? NARRATOR,
+    traits: reader?.traits ?? {},
     momentKey: `election-day:${moment.key}:${move}`,
     said: new Set(),
   });

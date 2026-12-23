@@ -1159,16 +1159,18 @@
     "go": "Continue"
   },
   "returns": {
-    "next": "Next returns",
-    "close": "Close",
-    "vote": "vote",
-    "elected": "Elected",
-    "votes": "votes",
-    "marginBy": "by",
-    "points": "points",
-    "count": "The count",
-    "nation": "Elsewhere",
-    "call": "The call"
+    "wonBy": "Won by {number}",
+    "aheadBy": "Ahead by {number}",
+    "partyBy": "{party} by {number}",
+    "peopleVoted": "{number} people voted",
+    "placesIn": "{number} of {all} places are in",
+    "place": "Place",
+    "notIn": "Not in yet",
+    "nextPlace": "Next place",
+    "nation": "Around the country",
+    "here": "Here with me",
+    "phone": "On the phone",
+    "talkTo": "Talk to {name}"
   },
   "money": {
     "cash": "Cash available",
