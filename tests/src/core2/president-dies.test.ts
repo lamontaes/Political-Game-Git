@@ -241,11 +241,13 @@ describe(`the successor is the President (seed ${seed})`, () => {
     ];
     process.stdout.write(`${at}: the oath is given by ${giver}\n`);
     expect(giversPost, `${at}: who gives the oath`).toContain(giver);
+    const rosesOffice = termOf(api).officeId;
+    expect(rosesOffice, at).toBeTruthy();
     const madeUp = api
       .moduleState(LEADERSHIP_MODULE_ID)
       .table("posts")
       .rows()
-      .filter((row) => String(row.id).startsWith("US:president"));
+      .filter((row) => row.chamber === rosesOffice);
     expect(madeUp, `${at}: posts at the President's own office`).toEqual([]);
   });
 

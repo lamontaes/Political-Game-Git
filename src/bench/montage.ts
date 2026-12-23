@@ -1,5 +1,6 @@
 import { keyPeopleOf } from "../core2/modules/people";
-import { partsOf, type SaidSentence } from "../director/address-render";
+import { partsOf, saidOf, type SaidSentence } from "../director/address-render";
+import { ADDRESS_FACT } from "../director/opening-facts";
 import type { CoreState, PersonId } from "../core2/types";
 import manifest from "../../art/backdrops/manifest.json" with { type: "json" };
 import montage from "./data/opening-montage.json" with { type: "json" };
@@ -167,6 +168,17 @@ export function stagedAddress<
     split = true;
   }
   return { sentences: rows, parts: split ? partsOf(rows, true) : null };
+}
+
+/** An address on record as the montage stages it: its own sentences and the records each cites. */
+export function stagedSpeech(core: Readonly<CoreState>, recordId: string) {
+  const facts = core.durableLog.get(recordId)!.facts!;
+  const speechKind = facts[ADDRESS_FACT.kind];
+  const rows = saidOf(facts).map((row) => ({
+    ...row,
+    sourceRecordIds: row.sources,
+  }));
+  return { ...stagedAddress(rows, speechKind), speechKind };
 }
 
 /**
