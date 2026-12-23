@@ -2298,7 +2298,8 @@ body:not(.dev) .dev-only {
 #game.sheet-open #journal-note,
 #game.sheet-open #news-surface,
 #game.sheet-open #you-note,
-#game.sheet-open #filing-note {
+#game.sheet-open #filing-note,
+#game.sheet-open #office-note {
   visibility: hidden;
 }
 
@@ -2573,7 +2574,8 @@ body:not(.dev) .dev-only {
 }
 #game.person-open #news-surface,
 #game.person-open #you-note,
-#game.person-open #filing-note {
+#game.person-open #filing-note,
+#game.person-open #office-note {
   visibility: hidden;
 }
 @media (max-width: 700px) {
@@ -2632,7 +2634,8 @@ body:not(.dev) .dev-only {
   display: none;
 }
 #news-surface,
-#filing-note {
+#filing-note,
+#office-note {
   top: var(--gutter);
   right: var(--gutter);
   z-index: 4;
@@ -2665,9 +2668,22 @@ body:not(.dev) .dev-only {
   right: auto;
   left: var(--gutter);
 }
+/* What the office came to hangs under the top middle, clear of the other two. */
+#office-note {
+  right: auto;
+  left: 50%;
+  width: max-content;
+  max-width: 520px;
+  transform: translateX(-50%);
+}
+#office-note-lines {
+  display: grid;
+  gap: 4px;
+}
 #news-surface-open,
 #you-note-open,
-#filing-note-open {
+#filing-note-open,
+#office-note-open {
   display: grid;
   gap: 4px;
   text-align: left;
@@ -2713,6 +2729,13 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   overflow: hidden;
 }
+/* The desk is as tall and as wide as what waits on it: one question is never a panel of empty space. */
+#desk:not(:has(.bill-board)) {
+  bottom: auto;
+  width: max-content;
+  max-width: min(560px, calc(var(--vw) - 2 * var(--gutter)));
+  max-height: calc(var(--vh) - var(--gutter) - calc(var(--vh) * 0.09) - 18px);
+}
 /* A bill read from the meeting or the desk takes a menu's frame: its three
    columns need the width, and squeezed into the side panel they ran over each
    other. */
@@ -2738,6 +2761,9 @@ body:not(.dev) .dev-only {
 /* A line above the agenda (a refusal, or a resident's one line). */
 #meeting-items > .meeting-note {
   margin: 0 0 12px;
+}
+#desk-items > .meeting-note {
+  margin: 0 16px 12px;
 }
 .meeting-item + .meeting-item {
   margin-top: 16px;
@@ -2854,6 +2880,31 @@ body:not(.dev) .dev-only {
 #desk .acts {
   display: grid;
   gap: 6px;
+}
+/* A duty's answers sit side by side, each as wide as its words. */
+#desk .acts {
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+}
+/* A day with more duties than the panel is tall (a chair of nine committees): each is one row, its
+   name and its answers, and the panel is as wide as the longest. */
+#desk:not(:has(.bill-board)):has(#desk-items > .plate:nth-child(8)) {
+  max-width: calc(var(--vw) - 2 * var(--gutter));
+}
+#desk-items:has(> .plate:nth-child(8)) > .plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+#desk-items:has(> .plate:nth-child(8)) > .plate > :first-child {
+  margin: 0;
+}
+#desk-items > .plate {
+  padding-block: 0;
+}
+#desk-items > .plate:last-child {
+  margin-bottom: 0;
 }
 
 /* The line a screen shows when it has nothing to list. */
@@ -3058,7 +3109,8 @@ body:not(.dev) .dev-only {
 }
 #game.sheet-open #news-surface,
 #game.sheet-open #you-note,
-#game.sheet-open #filing-note {
+#game.sheet-open #filing-note,
+#game.sheet-open #office-note {
   visibility: hidden;
 }
 
@@ -5303,12 +5355,45 @@ body:not(.dev) .dev-only {
 .office-board .board-cols {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
 }
+/* Each kind that can stop you is one row, its name and its switch, so every kind shows at once. */
+.strip-board.office-board .setting {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.strip-board.office-board .setting-label {
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+.strip-board.office-board .setting .tab-rail {
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
 .desk-bill {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
   margin-bottom: 10px;
+}
+
+/* Typed rows with a person beside them (rowsBeside): a government's money and the one who wrote its budget. */
+.rows-beside {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.rows-beside > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.rows-beside > :nth-child(2) {
+  flex: none;
 }
 
 /* The ballot (pl-ballot), election night (pl-night) and election morning (pl-eday), over the

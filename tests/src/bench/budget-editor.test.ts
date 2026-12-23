@@ -1,8 +1,7 @@
 /**
- * The bench lets a mayor or county executive edit the budget the "Send the
- * budget" act sends (office-budget-season-bench-editor): in the season, the
- * office view lists the budget's lines with the change set for each, a pick
- * sets one, and the act sends exactly those changes, which the council votes.
+ * The Budgets screen lets a mayor or county executive edit the budget the "Send
+ * the budget" act sends (office-budget-season-bench-editor): a step on a line
+ * sets its change, and the act sends exactly those changes, which the council votes.
  * A place is drawn from all 56 on a seed nobody chose (BUDGET_EDITOR_SEED pins
  * one); one without a mayor or county executive with a government is redrawn.
  */
@@ -13,6 +12,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
   budgetPriorities,
+  budgetsOf,
   governments,
 } from "../../../src/core2/modules/budgets";
 import { memberKey } from "../../../src/core2/modules/legislature";
@@ -23,7 +23,7 @@ import {
   officeActHandlers,
 } from "../../../src/core2/office-day-acts";
 import { coreAPI } from "../../../src/core2/state";
-import { budgetLinePick, officeView } from "../../../src/bench/office";
+import { budgetView, setPriority } from "../../../src/bench/budget";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 // Pinned (Nov 16, trial batch). Before, the seed came at run time from
@@ -60,9 +60,6 @@ it("a mayor sets lines of the budget to send and the act sends exactly those", (
       continue;
     }
     const mayorId = memberKey(mayor.holder!);
-    // Out of season there is no budget to edit.
-    expect(officeView(core, mayorId).budget ?? null, where).toBeNull();
-    expect(() => budgetLinePick(core, mayorId, "any", 1), where).toThrow();
     // Into the season: the lead time before the next fiscal year.
     const lead = api.parameter("budgetProposalLeadDays");
     const year = Number(core.date.slice(0, 4));
@@ -76,44 +73,41 @@ it("a mayor sets lines of the budget to send and the act sends exactly those", (
       tried.push(`${where}: the season was not open on ${open}`);
       continue;
     }
-    const view = officeView(core, mayorId).budget!;
-    expect(view.governmentId, where).toBe(city.id);
-    expect(view.lines.length, `${where}: budget lines`).toBeGreaterThan(1);
-    expect(
-      view.lines.every((l) => l.changeMinor === 0),
-      where,
-    ).toBe(true);
-    const [first, second] = view.lines;
+    // The screen knows whose books these are, and names who runs the government.
+    const books = budgetView(core, mayorId).governments.find(
+      (g) => g.id === city.id,
+    )!;
+    expect(books.youAreExecutive, where).toBe(true);
+    expect(books.executive, `${where}: who runs it`).not.toBeNull();
+    const lines = budgetsOf(api, city.id)[0]!.spendingMinor;
+    const [first, second] = Object.keys(lines).sort();
+    expect(second, `${where}: budget lines`).toBeDefined();
     // Set two lines, one up and one down; a line left alone stays unchanged.
-    const up = Math.round(first!.amountMinor * 0.1);
-    const down = -Math.round(second!.amountMinor * 0.2);
-    budgetLinePick(core, mayorId, first!.line, up);
-    const after = budgetLinePick(core, mayorId, second!.line, down);
-    const set = Object.fromEntries(
-      after
-        .budget!.lines.filter((l) => l.changeMinor !== 0)
-        .map((l) => [l.line, l.changeMinor]),
-    );
-    expect(set, where).toEqual({ [first!.line]: up, [second!.line]: down });
+    const up = Math.round(lines[first!]! * 0.1);
+    const down = -Math.round(lines[second!]! * 0.2);
+    setPriority(core, mayorId, city.id, first!, up);
     expect(
-      () => budgetLinePick(core, mayorId, "no-such-line", 1),
+      setPriority(core, mayorId, city.id, second!, down)?.changes,
+      where,
+    ).toEqual({ [first!]: up, [second!]: down });
+    expect(
+      () => setPriority(core, mayorId, city.id, "no-such-line", 1),
       where,
     ).toThrow();
-    // Setting a line back to nothing takes it out.
-    budgetLinePick(core, mayorId, second!.line, 0);
+    const other = [...core.people.keys()].find((id) => id !== mayorId)!;
     expect(
-      Object.keys(
-        officeHost.prepared(api, mayorId, "propose-budget")!.budget!.changes,
-      ),
-      where,
-    ).toEqual([first!.line]);
+      () => setPriority(core, other, city.id, first!, 1),
+      `${where}: only the executive sets it`,
+    ).toThrow();
+    // Setting a line back to nothing takes it out.
+    setPriority(core, mayorId, city.id, second!, 0);
     // The act sends exactly what was set.
     officeActHandlers(officeHost)["propose-budget"]!(api, mayorId, {} as never);
     expect(budgetPriorities(api, city.id)?.changes, where).toEqual({
-      [first!.line]: up,
+      [first!]: up,
     });
     process.stdout.write(
-      `${where}: mayor ${mayorId} sent ${first!.line} ${up > 0 ? "+" : ""}${up} for ${city.id}\n`,
+      `${where}: mayor ${mayorId} sent ${first!} ${up > 0 ? "+" : ""}${up} for ${city.id}\n`,
     );
     return;
   }

@@ -94,7 +94,8 @@ export interface CaseRow {
   readonly facts: Readonly<Record<string, string | number>>;
   readonly opened: string;
   readonly respondBy: string;
-  readonly status: "open" | "helped" | "declined";
+  /** "ended" when the person died before anyone answered: no one helped or turned them down. */
+  readonly status: "open" | "helped" | "declined" | "ended";
   readonly handledBy: "official" | "office" | "staff" | null;
   readonly stafferId?: string | null;
   readonly outcome: string | null;
@@ -120,8 +121,12 @@ export const CASES_MODULE: CoreModule = {
   // The official's answer in the office-hours scene decides the case: the
   // call they said they'd make, or the caseworker they gave, is the case
   // taken up; a no is the case turned away (scene-endings.json).
-  eventKinds: ["scene.reply"],
+  eventKinds: ["scene.reply", "life.death"],
   onEvent(api, event) {
+    if (event.kind === "life.death") {
+      for (const id of event.personIds) endCases(api, id);
+      return;
+    }
     const facts = event.facts ?? {};
     if (facts.typeKey !== SCENE_ENDINGS.typeKey || !facts.ending) return;
     const decision = SCENE_ENDINGS.help.includes(facts.ending)
@@ -158,6 +163,19 @@ const table = (api: CoreAPI) => api.moduleState(CASES_MODULE_ID).table("cases");
 
 const ageOn = (p: Pick<PersonState, "birthDate">, date: string) =>
   ageInYears(p.birthDate, date);
+
+/** Whether an official answered the case, either way. */
+const decided = (row: Readonly<CaseRow>): boolean =>
+  row.status === "helped" || row.status === "declined";
+
+/** The open cases of someone who has died end with them, so no office answers for them. */
+function endCases(api: CoreAPI, personId: string): void {
+  for (const row of table(api).query("byPerson", [
+    personId,
+  ]) as unknown as CaseRow[])
+    if (row.status === "open")
+      table(api).put({ ...row, status: "ended" } as unknown as ModuleRow);
+}
 
 /** Register the module and put the town's local office hours on the calendar. */
 export function openCases(core: CoreState): void {
@@ -988,7 +1006,7 @@ export function caseWarmthsOf(
   const rows = (
     table(api).query("byPerson", [personId]) as unknown as CaseRow[]
   )
-    .filter((c) => c.status !== "open")
+    .filter(decided)
     .sort(
       (a, b) => a.opened.localeCompare(b.opened) || a.id.localeCompare(b.id),
     );
@@ -1049,7 +1067,7 @@ function tiesFromCases(api: CoreAPI, ids: readonly string[]): void {
           : `${row.officialId}:${id}`;
       if (!state.relationships.has(pair))
         api.relationship(id, row.officialId, "contact", VISIT_HOURS);
-      if (row.status !== "open" && !impressionOf(api, id, row.officialId))
+      if (decided(row) && !impressionOf(api, id, row.officialId))
         caseImpression(api, row);
     }
 }

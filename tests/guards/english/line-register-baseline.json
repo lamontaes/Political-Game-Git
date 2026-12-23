@@ -5,7 +5,7 @@
     "bring-it-up": 40,
     "calendar": 18,
     "campaign-standing": 66,
-    "choice-names": 60,
+    "choice-names": 59,
     "conversation": 1720,
     "headlines": 310,
     "journal": 154,
@@ -30,7 +30,7 @@
     "src/english/grounded-english.ts": 2
   },
   "dataHeldLines": {
-    "src/bench/data/controls.json": 608,
+    "src/bench/data/controls.json": 606,
     "src/bench/data/whole-figures.json": 3,
     "src/director/data/local-address.json": 1
   }

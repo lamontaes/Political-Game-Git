@@ -1,9 +1,9 @@
 /**
  * Acts of office in the day's choices (office play, OFFICE-LOCAL): office
- * hours with the office's casework, a town hall, an interview and a meeting
- * with a department head. They are offered to the officeholder the player
- * controls, take the hours their row names, and run through the engines
- * that own each act (constituent cases, meetings, the press, relationships).
+ * hours with the office's casework, a town hall and an interview. They are
+ * offered to the officeholder the player controls, take the hours their row
+ * names, and run through the engines that own each act (constituent cases,
+ * meetings, the press).
  *
  * Doing or simulating: the player may prepare what they will say or decide
  * (`prepareAct`); whatever they leave is the character's own, by the same
@@ -29,6 +29,8 @@ import {
   dutyInterval,
   interviewOutlet,
   pendingBillsOf,
+  prioritiesSetBy,
+  type Duty,
   type PutOffRow,
   type SettledRow,
 } from "./office-day-duties";
@@ -80,7 +82,6 @@ export const OFFICE_DUTY = "office-duty";
  * children at home put the dependents need on them.
  */
 export const OFFICE_DUTY_NEED = "duty";
-const DEPARTMENT_HEAD = "department-head";
 const TOWN_POST = "town-post";
 const COLLEAGUE = "colleague";
 const PUBLIC_PROJECT = "public-project";
@@ -121,12 +122,6 @@ export const OFFICE_ACTS: readonly ActionDefinition[] = [
   ]),
   act("town-hall", "townHallActHours", ["speak-out", "engage", "take-risk"]),
   act("interview", "interviewActHours", ["speak-out", "take-risk"]),
-  act(
-    "meet-department-head",
-    "meetHeadActHours",
-    ["cooperate", "engage"],
-    DEPARTMENT_HEAD,
-  ),
   act("state-of-the-city", "stateOfCityActHours", [
     "speak-out",
     "engage",
@@ -207,14 +202,6 @@ const LOCAL_PARAMETERS = {
     estimatedFrom: "Checked against a played year's recorded acts.",
     spread: [14, 45],
   },
-  meetHeadIntervalDays: {
-    value: 45,
-    tag: "TUNABLE",
-    citation:
-      "Unverified estimate (builder, Nov 14, 2026): days over which a meeting with a department head comes fully due again. No published count was fetched or found; it stands only on the played-year check at three drawn places.",
-    estimatedFrom: "Checked against a played year's recorded acts.",
-    spread: [14, 90],
-  },
   interviewIntervalDays: {
     value: 91,
     tag: "TUNABLE",
@@ -288,12 +275,6 @@ const LOCAL_PARAMETERS = {
     "Typical final interview and decision for a local department head.",
     [0.5, 3],
   ),
-  meetHeadActHours: HOURS(
-    1,
-    "A standing meeting between an elected official and a department head: about an hour.",
-    "Typical one-on-one briefing length.",
-    [0.5, 2],
-  ),
 } as unknown as CoreData["parameters"];
 
 /** What the local level of the office day adds to the engine that carries it: its offers, effects, reasons, monthly step, duty and the acts' rows in the core's data. */
@@ -316,7 +297,7 @@ export function localOfficeFields(
     ) as unknown as CoreModule["effectHandlers"],
     onMonth: worldAddresses(host),
     duty: (api, personId) => {
-      if (host.officesOf(api, personId).length === 0) return null;
+      if (host.localOfficesOf(api, personId).length === 0) return null;
       const kinds = DUTY_KINDS;
       return (
         kinds.reduce((sum, kind) => sum + dueOf(host, api, personId, kind), 0) /
@@ -349,15 +330,17 @@ const controlled = (api: CoreAPI) =>
   (api.state as CoreState).playerId;
 
 export interface OfficeActHost {
-  /** The local offices the actor holds now. */
+  /** The offices the actor holds now, at every level. */
   officesOf(api: CoreAPI, personId: string): readonly string[];
+  /** Those of a town, a township or a county: the ones the local duties belong to. */
+  localOfficesOf(api: CoreAPI, personId: string): readonly string[];
   /** Keep the act on the record, done by the player or the character. */
   keep(
     api: CoreAPI,
     row: {
       personId: string;
       kind: string;
-      how: "did" | "own-choice" | "absent";
+      how: "did" | "own-choice" | "staff" | "absent";
       recordId: string;
       position: number | null;
       detail: string;
@@ -375,6 +358,8 @@ export interface OfficeActHost {
   /** The duties the person let go by, and keeping one more. */
   putOffs(api: CoreAPI, personId: string): readonly PutOffRow[];
   keepPutOff(api: CoreAPI, row: PutOffRow): void;
+  /** Whether the duty stops the player and still waits for their answer. */
+  held(api: CoreAPI, duty: Duty): boolean;
   /** The days already settled for the person, and keeping them. */
   settled(api: CoreAPI, personId: string): SettledRow | undefined;
   keepSettled(api: CoreAPI, row: SettledRow): void;
@@ -392,6 +377,10 @@ export interface OfficeActHost {
 }
 
 export interface Prepared {
+  /** The player took the act on themselves when it stopped them, so it is theirs whether or not they chose its content. */
+  readonly chosen?: true;
+  /** The player left the act to their staff, who do it by the holder's own views. */
+  readonly staff?: true;
   /** Positions by question for a town hall or an interview; null declines. */
   readonly answers?: Readonly<Record<string, number | null>>;
   /** Decisions by case id for office hours. */
@@ -405,20 +394,15 @@ export interface Prepared {
   readonly outletId?: string;
   /** The person the player names to a vacant town post, and the post, in place of the appointer's own first choice. */
   readonly nominee?: { readonly post: string; readonly personId: string };
-  /** The spending changes by budget line the executive sends with the budget. */
-  readonly budget?: { readonly changes: Readonly<Record<string, number>> };
   /** A deal to offer a colleague, by member, when talking about the player's bill. */
   readonly deals?: Readonly<Record<string, "favor" | "back-their-item">>;
   /** Filing for re-election: the stances the member runs on. */
   readonly platform?: readonly { question: string; position: number }[];
-  /** The budget request: line changes in minor units. */
-  readonly changes?: Readonly<Record<string, number>>;
 }
 
 /**
- * The scheduled acts the seat's duty is made of. Meetings are with each head
- * in turn, offered when that head's meeting has come due, and an interview
- * waits on the paper, so neither is read as a standing duty of the seat.
+ * The scheduled acts the seat's duty is made of. An interview waits on the
+ * paper, so it is not read as a standing duty of the seat.
  */
 const DUTY_KINDS: readonly string[] = ["office-hours", "town-hall"];
 
@@ -428,10 +412,9 @@ function dueOf(
   api: CoreAPI,
   personId: string,
   kind: string,
-  targetId?: string,
 ): number {
   const interval = dutyInterval(api, kind);
-  const last = host.lastGiven(api, personId, kind, targetId);
+  const last = host.lastGiven(api, personId, kind);
   return !interval || !last
     ? 1
     : Math.min(1, daysBetweenText(last, api.state.date) / interval);
@@ -453,13 +436,7 @@ export function officeActReasons(host: OfficeActHost) {
       binding: { readonly arguments?: Readonly<Record<string, string>> },
     ) => {
       const kind = binding.arguments?.act ?? "";
-      const due = dueOf(
-        host,
-        api,
-        actor.id,
-        kind,
-        kind === "meet-department-head" ? offer.targetId : undefined,
-      );
+      const due = dueOf(host, api, actor.id, kind);
       return { value: due, sourceIds: [actor.id] };
     },
   };
@@ -468,7 +445,8 @@ export function officeActReasons(host: OfficeActHost) {
 /**
  * The local acts offered to the officeholder the player controls: each on the
  * day the plan of their duties puts it (`dutiesAhead`, the one their calendar
- * shows), never before and never unannounced.
+ * shows), never before and never unannounced. One that will stop the player
+ * later that day waits for their answer (`held`).
  */
 export function officeActProviders(host: OfficeActHost) {
   const offers = (
@@ -479,7 +457,7 @@ export function officeActProviders(host: OfficeActHost) {
     actor.id === controlled(api) &&
     (action.id !== "town-hall" || townHallDue(api, host, actor.id))
       ? dutiesToday(api, host, actor.id)
-          .filter((duty) => duty.kind === action.id)
+          .filter((duty) => duty.kind === action.id && !host.held(api, duty))
           .map((duty) => ({
             definition: action,
             targetId: duty.targetId,
@@ -488,7 +466,6 @@ export function officeActProviders(host: OfficeActHost) {
       : [];
   return {
     [OFFICE_DUTY]: offers,
-    [DEPARTMENT_HEAD]: offers,
     [TOWN_POST]: offers,
     // Each finished public work of the town's governments whose ribbon is still open.
     [PUBLIC_PROJECT]: offers,
@@ -645,7 +622,7 @@ function townHallAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "town-hall",
-      how: prepared?.answers ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: row.id,
       position: null,
       detail: `${row.attendeeIds.length} came; ${row.questions.length} questions`,
@@ -678,6 +655,7 @@ function interviewAct(host: OfficeActHost) {
         position: null,
         detail: `declined: ${asked.reason ?? "no reason"}`,
       });
+      host.clearPrepared(api, actorId, "interview");
       return;
     }
     const speaker = officeholderSpeaker(api, actorId) ?? {
@@ -698,7 +676,7 @@ function interviewAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "interview",
-      how: prepared?.answers ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: done.id,
       position: null,
       detail: `${outlet.id}: ${done.status}`,
@@ -714,9 +692,8 @@ function interviewAct(host: OfficeActHost) {
  */
 function talkToColleagueAct(host: OfficeActHost) {
   return (api: CoreAPI, actorId: string, offer: ActOffer) => {
-    const deals = {
-      ...host.prepared(api, actorId, "talk-to-colleague")?.deals,
-    };
+    const prepared = host.prepared(api, actorId, "talk-to-colleague");
+    const deals = { ...prepared?.deals };
     const deal = deals[offer.targetId];
     for (const bill of pendingBillsOf(api, actorId)) {
       if (
@@ -739,7 +716,7 @@ function talkToColleagueAct(host: OfficeActHost) {
       host.keep(api, {
         personId: actorId,
         kind: "talk-to-colleague",
-        how: "did",
+        how: prepared?.chosen || deal ? "did" : "own-choice",
         recordId: `${bill.id}|${offer.targetId}`,
         position: dealt ? dealt.after.total : position.total,
         detail: dealt
@@ -747,8 +724,8 @@ function talkToColleagueAct(host: OfficeActHost) {
           : "asked",
       });
     }
-    // A deal is offered once: the next talk with them needs a new one.
-    if (deal) {
+    // A deal is offered once, and a talk is taken on once: the next talk with them needs a new one.
+    if (prepared) {
       delete deals[offer.targetId];
       host.prepare(api, actorId, "talk-to-colleague", { deals });
     }
@@ -800,7 +777,7 @@ function stateOfTheCityAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "state-of-the-city",
-      how: prepared?.topic ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: id,
       position: strength,
       detail: `${topic.desiredChange} ${topic.question}; ${audience.size} heard it`,
@@ -810,9 +787,11 @@ function stateOfTheCityAct(host: OfficeActHost) {
 }
 
 /**
- * The executive sends the budget in its season: the player's changes by
- * line where they made them, else the executive's own priorities by the
- * budgets engine's rule (their lean on each line), which the council or
+ * The executive sends the budget in its season: the lines as the player set
+ * them on the Budgets screen (`budgetPriorities`), unchanged where they set
+ * none and sent it themselves, else the executive's own priorities by the
+ * budgets engine's rule (their lean on each line; also what their staff
+ * send when it is left to them), which the council or
  * board reads when it votes the budget at the year's start.
  */
 function proposeBudgetAct(host: OfficeActHost) {
@@ -820,8 +799,10 @@ function proposeBudgetAct(host: OfficeActHost) {
     const due = budgetProposalDue(api, host, actorId);
     if (!due) return;
     const prepared = host.prepared(api, actorId, "propose-budget");
+    const theirs = prioritiesSetBy(api, due.governmentId, actorId);
+    const sent = prepared || theirs;
     let changes: Readonly<Record<string, number>> | undefined =
-      prepared?.budget?.changes;
+      theirs ?? (prepared && !prepared.staff ? {} : undefined);
     let advice = "";
     if (!changes) {
       // The character proposes their own priorities by the budgets rule;
@@ -872,7 +853,7 @@ function proposeBudgetAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "propose-budget",
-      how: prepared?.budget ? "did" : "own-choice",
+      how: prepared?.staff ? "staff" : sent ? "did" : "own-choice",
       recordId: changes
         ? `priorities:${due.governmentId}`
         : `priorities:${due.governmentId}:executive-rule`,
@@ -898,11 +879,12 @@ function cutRibbonAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "cut-ribbon",
-      how: "did",
+      how: host.prepared(api, actorId, "cut-ribbon") ? "did" : "own-choice",
       recordId: ribbon.projectId,
       position: null,
       detail: ribbon.projectId,
     });
+    host.clearPrepared(api, actorId, "cut-ribbon");
   };
 }
 
@@ -923,30 +905,12 @@ function nameDepartmentHeadAct(host: OfficeActHost) {
     host.keep(api, {
       personId: actorId,
       kind: "name-department-head",
-      how: picked ? "did" : "own-choice",
+      how: prepared ? "did" : "own-choice",
       recordId: row?.id ?? `appointment:town:${offer.targetId}`,
       position: null,
       detail: row
         ? `${row.holderId}${row.confirmation ? `; ${row.confirmation.yes} to ${row.confirmation.no}` : ""}`
         : "no candidate confirmed",
-    });
-  };
-}
-
-/** An hour with a department head: they come to know each other. */
-function meetDepartmentHeadAct(host: OfficeActHost) {
-  return (api: CoreAPI, actorId: string, offer: ActOffer) => {
-    const hours = api.parameter("meetHeadActHours");
-    api.relationship(actorId, offer.targetId, "contact", hours);
-    host.keep(api, {
-      personId: actorId,
-      kind: "meet-department-head",
-      how: "did",
-      recordId: offer.targetId,
-      position: null,
-      // The hours as a number: the office screen words them with the plural
-      // by count and names the department head from the record id.
-      detail: String(hours),
     });
   };
 }
@@ -961,7 +925,6 @@ export function officeActHandlers(host: OfficeActHost) {
     "propose-budget": proposeBudgetAct(host),
     "cut-ribbon": cutRibbonAct(host),
     "name-department-head": nameDepartmentHeadAct(host),
-    "meet-department-head": meetDepartmentHeadAct(host),
   };
 }
 

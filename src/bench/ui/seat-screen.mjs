@@ -354,7 +354,7 @@ export async function seatRows(ctx) {
           ...draftNodes,
           ...(left.length ? [stripSection(3, labels.left, ...left)] : []),
         ],
-        [...cases, ...parts.budget, ...parts.deals],
+        [...cases, ...parts.deals],
       ],
     }),
   ];

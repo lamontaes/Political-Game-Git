@@ -538,14 +538,6 @@
       "none": "Give no reason"
     }
   },
-  "budgetEditor": {
-    "0": "No change",
-    "10": "Add 10%",
-    "20": "Add 20%",
-    "title": "Budget lines to send",
-    "-20": "Cut 20%",
-    "-10": "Cut 10%"
-  },
   "deals": {
     "title": "Deal to offer when you talk",
     "none": "No deal",
@@ -601,6 +593,7 @@
       "office-hours:no": "did not hold office hours",
       "clemency:yes": "granted clemency",
       "clemency:no": "turned down clemency",
+      "passed": "skipped",
       "order:yes": "signed the order",
       "order:revoke": "revoked the order",
       "order:no": "set the order aside",
@@ -614,6 +607,9 @@
       "item-veto": "veto items in a bill"
     },
     "townActDetail": {
+      "joint-address": {
+        "passed": "skipped"
+      },
       "case": {
         "help": "helped",
         "decline": "turned away"
@@ -637,28 +633,12 @@
       },
       "item-veto": {
         "item-veto:yes": "struck items from the bill"
-      },
-      "office-hours": {
-        "before-start": "before taking office"
-      },
-      "town-hall": {
-        "before-start": "before taking office"
-      },
-      "state-of-the-city": {
-        "before-start": "before taking office"
       }
     },
     "aYear": "a year",
     "nextMeeting": "next meeting",
     "ownChoice": "Decided for me",
     "adjourned": "Cast when you adjourned",
-    "meet": {
-      "half": "half an hour",
-      "one": "an hour",
-      "many": "{hours} hours",
-      "withName": "{duration} with {name}",
-      "withoutName": "{duration} with a department head"
-    },
     "votes": {
       "yes": "Yes",
       "no": "No",
@@ -709,7 +689,21 @@
     "switches": {
       "meetings": "Meetings",
       "floor": "Floor votes",
-      "desk": "Bills on my desk"
+      "desk": "Bills on my desk",
+      "budget": "Budget",
+      "address": "The yearly address",
+      "posts": "Jobs to fill",
+      "orders": "Orders",
+      "clemency": "Clemency",
+      "town-hall": "Town halls",
+      "cases": "Cases",
+      "hearing": "Hearings",
+      "committee": "Committees",
+      "caucus": "Caucuses",
+      "leaders": "Legislative leaders",
+      "colleagues": "Colleagues",
+      "interview": "Interviews",
+      "ribbon": "Ribbon cuttings"
     },
     "absent": {
       "stop-off": "Absent: you did not attend",
@@ -748,7 +742,6 @@
     "estimateDone": "Effect",
     "before": "Before",
     "afterLaw": "After",
-    "noFigure": "No dollar figure on record for this section.",
     "amends": "Amends",
     "from": "from",
     "to": "to",
@@ -833,6 +826,67 @@
       "holiday": "Holidays"
     }
   },
+  "officeTold": {
+    "label": "Your office",
+    "noTime": "no time left for {duty}",
+    "again": "{line}, now on {date}",
+    "row": "{line} · {how}",
+    "lines": {
+      "office-hours": "office hours held",
+      "office-hours:staff": "office hours held by my staff",
+      "office-hours:passed": "office hours let go by",
+      "office-hours:no-time": "office hours",
+      "town-hall": "town hall held, {n} came",
+      "town-hall:empty": "town hall held, nobody came",
+      "town-hall:passed": "town hall let go by",
+      "town-hall:no-time": "the town hall",
+      "interview": "interview with {outlet} given",
+      "interview:declined": "{outlet} turned down an interview",
+      "interview:passed": "interview let go by",
+      "interview:no-time": "an interview",
+      "talk-to-colleague": "talked with {name}",
+      "talk-to-colleague:passed": "talk with {name} let go by",
+      "talk-to-colleague:no-time": "a talk with {name}",
+      "cut-ribbon": "ribbon cut",
+      "cut-ribbon:passed": "ribbon cutting let go by",
+      "cut-ribbon:no-time": "a ribbon cutting",
+      "name-department-head": "{name} named to the job of {title}",
+      "name-department-head:none": "a job stays open, nobody was confirmed",
+      "name-department-head:passed": "a job to fill let go by",
+      "name-department-head:no-time": "filling a job",
+      "state-of-the-city": "yearly address given",
+      "state-of-the-city:passed": "yearly address let go by",
+      "state-of-the-city:no-time": "the yearly address",
+      "state-of-the-city:missed": "yearly address let go by for this year",
+      "propose-budget": "budget sent",
+      "propose-budget:passed": "budget let go by",
+      "propose-budget:no-time": "the budget",
+      "propose-budget:missed": "budget let go by, one drawn from your views goes to a vote",
+      "clemency:yes": "clemency granted to {name}",
+      "clemency:no": "clemency turned down for {name}",
+      "clemency:passed": "clemency for {name} let go by",
+      "budget:staff": "budget sent by my staff",
+      "attend:yes:committee": "went to the {committee} committee",
+      "attend:no:committee": "stayed away from the {committee} committee",
+      "attend:yes:interim-committee": "went to the {committee} committee",
+      "attend:no:interim-committee": "stayed away from the {committee} committee",
+      "attend:yes:caucus": "went to the caucus",
+      "attend:no:caucus": "stayed away from the caucus",
+      "attend:yes:legislative-leaders": "met with the leaders of the legislature",
+      "attend:no:legislative-leaders": "stayed away from the leaders of the legislature",
+      "office-hours:yes": "office hours held in the district",
+      "office-hours:no": "office hours in the district let go by",
+      "address": "the State of the State given",
+      "order:yes": "executive order issued: {order}",
+      "order:revoke": "executive order revoked: {order}",
+      "order:no": "executive order set aside: {order}",
+      "appointment:yes": "a job filled",
+      "appointment:no": "a job left open",
+      "budget": "state budget sent",
+      "budget-request": "budget request sent",
+      "joint-address": "address to Congress given"
+    }
+  },
   "officeDuties": {
     "namesMore": "{n} more",
     "noDay": {
@@ -846,7 +900,6 @@
       "office-hours-with": "office hours with {names}",
       "town-hall": "town hall in {place}",
       "interview": "ask {outlet} for an interview",
-      "meet-department-head": "meeting with {name}, {title}",
       "talk-to-colleague": "talk with {name} about {bill}",
       "cut-ribbon": "ribbon cutting for {work}",
       "name-department-head": "fill the job of {title}",
@@ -872,7 +925,10 @@
       "nominations": "fill {n} cabinet jobs",
       "nomination-vote": "vote in the Senate on {name} for {title}"
     },
-    "chambers": { "house": "U.S. House", "senate": "U.S. Senate" },
+    "chambers": {
+      "house": "U.S. House",
+      "senate": "U.S. Senate"
+    },
     "committees": {
       "finance": "finance",
       "judiciary": "judiciary",
@@ -975,7 +1031,6 @@
     "yes": "Yes",
     "no": "No",
     "vacant": "Vacant",
-    "electedWith": "Elected {date} with {share} of the vote",
     "termEnds": "Term ends {date}",
     "adopted": "Adopted",
     "elected": "Elected",
@@ -1058,12 +1113,7 @@
     "noLocalGovernment": "This place has no local government of its own; {state} governs it.",
     "stateFilter": "State",
     "ownState": "Your state",
-    "booksSince": "Actually taken in and paid out since",
-    "takenIn": "Taken in",
     "paidOut": "Paid out",
-    "cashOnHand": "Cash on hand",
-    "overBudget": "Paid out more than this year's budget",
-    "noBooks": "The treasury has paid nothing in or out yet",
     "seriesNames": {
       "income-tax": "Income tax rate",
       "sales-tax": "Sales tax rate"
@@ -1109,8 +1159,6 @@
     },
     "noIssues": "No law matches that.",
     "inOffice": "In office",
-    "comesFrom": "Where it comes from",
-    "goesTo": "Where it goes",
     "books": "The books",
     "otherLines": "Other",
     "fiscalYear": "budget year",
@@ -1184,7 +1232,6 @@
     "loanPaid": "paid",
     "unpaid": "left unpaid",
     "pastDue": "past due",
-    "cashByMonth": "Cash at each month’s review",
     "assets": "What you own",
     "assetKinds": {
       "savings": "Savings",
@@ -1203,7 +1250,6 @@
       "household.everyday-living": "Everyday living",
       "household-purchase": "Purchases"
     },
-    "householdCashByMonth": "Your household’s cash at each month’s review",
     "householdLastMonth": "Your household’s last month",
     "worth": "Worth"
   },
@@ -1293,7 +1339,8 @@
     "sinceLastYear": "Since last year",
     "increased": "Up {amount} ({pct})",
     "decreased": "Down {amount} ({pct})",
-    "unchanged": "No change"
+    "unchanged": "No change",
+    "myChange": "My change"
   },
   "saves": {
     "none": "No life is saved yet.",
@@ -1549,7 +1596,7 @@
     "asked": "{n} asked",
     "yes": "{n} said yes",
     "warmer": "+{n}",
-    "cooler": "\u2212{n}",
+    "cooler": "−{n}",
     "acts": {
       "door": "Doors",
       "volunteer-door": "Volunteers",
@@ -1625,24 +1672,119 @@
     "nobody": "No one is available to nominate"
   },
   "orders": {
-    "issue": "Issue the order",
-    "revoke": "Revoke the order",
-    "decline": "Set it aside",
-    "hearing": "Your committee meets",
-    "hearing-issue": "Hold the hearing",
-    "hearing-decline": "Let the day pass",
-    "request": "The budget request",
-    "request-issue": "Send the request",
-    "joint": "The address to Congress",
-    "joint-issue": "Give the address",
-    "address": "The State of the State",
-    "address-issue": "Give the address",
-    "budget": "The state budget",
-    "budget-issue": "Send the budget",
-    "budget-decline": "Leave it to my staff",
-    "post-own": "Decided for me",
-    "post-issue": "Name them",
-    "post-decline": "Leave it open"
+    "ownPick": "Decided for me",
+    "openBudget": "Change it",
+    "answers": {
+      "propose-budget": {
+        "issue": "send-budget",
+        "pass": "staff"
+      },
+      "budget-proposal": {
+        "issue": "send-budget",
+        "pass": "staff"
+      },
+      "budget-request": {
+        "issue": "send-request",
+        "pass": "staff"
+      },
+      "state-of-the-city": {
+        "issue": "speak",
+        "pass": "pass"
+      },
+      "state-of-the-state": {
+        "issue": "speak",
+        "pass": "pass"
+      },
+      "joint-address": {
+        "issue": "speak",
+        "pass": "pass"
+      },
+      "name-department-head": {
+        "issue": "fill",
+        "pass": "pass"
+      },
+      "appointment": {
+        "issue": "name",
+        "decline": "open"
+      },
+      "executive-order": {
+        "issue": "sign",
+        "decline": "aside"
+      },
+      "executive-order-revoke": {
+        "issue": "revoke",
+        "decline": "aside"
+      },
+      "clemency": {
+        "issue": "grant",
+        "decline": "refuse",
+        "pass": "pass"
+      },
+      "town-hall": {
+        "issue": "town-hall",
+        "pass": "pass"
+      },
+      "office-hours": {
+        "issue": "hours",
+        "pass": "pass"
+      },
+      "district-office": {
+        "issue": "hours",
+        "pass": "pass"
+      },
+      "own-hearing": {
+        "issue": "hearing",
+        "decline": "pass"
+      },
+      "committee": {
+        "issue": "committee",
+        "pass": "pass"
+      },
+      "caucus": {
+        "issue": "caucus",
+        "pass": "pass"
+      },
+      "legislative-leaders": {
+        "issue": "meet",
+        "pass": "pass"
+      },
+      "talk-to-colleague": {
+        "issue": "talk",
+        "pass": "pass"
+      },
+      "interview": {
+        "issue": "interview",
+        "pass": "pass"
+      },
+      "cut-ribbon": {
+        "issue": "ribbon",
+        "pass": "pass"
+      }
+    },
+    "answerWords": {
+      "send-budget": "Send the budget",
+      "staff": "Leave it to my staff",
+      "send-request": "Send the request",
+      "speak": "Give the address",
+      "pass": "Let it pass",
+      "fill": "Fill the job",
+      "name": "Name them",
+      "open": "Leave it open",
+      "sign": "Issue the order",
+      "aside": "Set it aside",
+      "revoke": "Revoke the order",
+      "grant": "Grant",
+      "refuse": "Turn it down",
+      "town-hall": "Hold the town hall",
+      "hours": "Hold office hours",
+      "hearing": "Hold the hearing",
+      "committee": "Go to the committee",
+      "caucus": "Go to the caucus",
+      "meet": "Have the meeting",
+      "talk": "Have the talk",
+      "interview": "Ask for the interview",
+      "ribbon": "Cut the ribbon"
+    }
   },
   "officeCases": {
     "help": "Help",

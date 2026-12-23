@@ -4,6 +4,7 @@ import { coreAPI } from "../core2/state";
 import {
   budgetPriorities,
   budgetsOf,
+  governmentOfJurisdiction,
   governments,
   lineBeforeBill,
   setBudgetPriorities,
@@ -13,6 +14,7 @@ import {
   officeById,
   servingTerms,
   servingTermsOf,
+  isOutsideOffice,
 } from "../core2/modules/offices";
 import { gameStartDate } from "../core2/game-start";
 import { appointmentsIn } from "../core2/modules/executive";
@@ -24,13 +26,22 @@ import { headsExecutive } from "../core2/offices-executives";
 
 const NAMES = lineNames.lines as Record<string, { name: string }>;
 
-/** The governments whose executive the person is, by jurisdiction. */
-function executiveOf(core: CoreState, personId: string): Set<string> {
+/** The governments whose executive the person is, by the government's id. */
+export function executiveOf(core: CoreState, personId: string): Set<string> {
   const api = coreAPI(core);
   const out = new Set<string>();
   for (const term of servingTermsOf(api, personId)) {
     const office = officeById(api, term.officeId);
-    if (office && headsExecutive(office.kind)) out.add(office.jurisdiction);
+    if (!office || !headsExecutive(office.kind)) continue;
+    // The world keeps the budget of one state, its own: another state's governor has no books here.
+    if (isOutsideOffice(api, office)) continue;
+    // An office can name its city or municipio by another id than the government's.
+    const government = governmentOfJurisdiction(api, office.jurisdiction);
+    if (!government)
+      throw new Error(
+        `${office.id} heads ${office.jurisdiction}, which has no government.`,
+      );
+    out.add(government.id);
   }
   return out;
 }
@@ -206,7 +217,7 @@ function chiefOf(core: CoreState, governmentId: string, viewerId: string) {
     if (
       !office ||
       !headsExecutive(office.kind) ||
-      governmentId !== office.jurisdiction
+      governmentOfJurisdiction(api, office.jurisdiction)?.id !== governmentId
     )
       continue;
     const { cardId, face } = holderFace(
@@ -257,7 +268,7 @@ export function budgetView(core: CoreState, personId: string) {
         // The listing holds names in capitals only; the proper name is the
         // place record's ("City of McCall"), never the capitals recased.
         name: governmentProperName(gov.name, gov.id),
-        youAreExecutive: [...executive].some((j) => gov.id.includes(j)),
+        youAreExecutive: executive.has(gov.id),
         priorities: budgetPriorities(api, gov.id),
         books: booksOf(core, gov.organizationId),
         latest:
@@ -290,11 +301,13 @@ export function setPriority(
   const gov = view.governments.find((row) => row.id === governmentId);
   if (!gov?.youAreExecutive)
     throw new Error("Only the executive sets budget priorities.");
+  if (!gov.latest?.spending.some((row) => row.line === line))
+    throw new Error("That line is not in this budget.");
   const api = coreAPI(core);
-  const changes = {
-    ...(budgetPriorities(api, governmentId)?.changes ?? {}),
-    [line]: changeMinor,
-  };
+  const changes = { ...budgetPriorities(api, governmentId)?.changes };
+  // A line set back to nothing is one the executive leaves alone.
+  if (changeMinor) changes[line] = changeMinor;
+  else delete changes[line];
   setBudgetPriorities(api, { governmentId, setBy: personId, changes });
   return budgetPriorities(api, governmentId);
 }

@@ -4,7 +4,11 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { TOWN_ACT_DETAILS } from "../../../src/core2/modules/office-day";
+import { hasCityGovernment } from "../../support/office-play";
+import {
+  OPENING_ACT,
+  TOWN_ACT_DETAILS,
+} from "../../../src/core2/modules/office-day";
 import { townSeats } from "../../../src/core2/modules/offices";
 import {
   bodyOf,
@@ -24,7 +28,7 @@ import {
 } from "../../../src/bench/ui/office-screen.mjs";
 
 // A town official's acts on "What you have done" keep a short engine key in `detail` (Offices' O7:
-// `TOWN_ACT_DETAILS`): `sign:yes`, `for`, `attend:items`, `before-start`. The screen printed the key
+// `TOWN_ACT_DETAILS`): `sign:yes`, `for`, `attend:items`. The screen printed the key
 // as it stood. Each is now said from controls.json (`officeStops.townActDetail`), looked up by the
 // act's kind and its key together. Places are drawn on a seed nobody chose; TOWN_ACT_SEED replays a run.
 const seed = process.env.TOWN_ACT_SEED ?? randomBytes(10).toString("hex");
@@ -42,6 +46,8 @@ describe("a town act's detail key reads as words", () => {
       Object.values(townDetail).flatMap((byKey) => Object.keys(byKey)),
     );
     for (const key of TOWN_ACT_DETAILS) {
+      // Never on a screen: done before play began (office-note.test.ts).
+      if (key === OPENING_ACT) continue;
       const already = key in words.votes || key in words.absent;
       expect(already || worded.has(key), key).toBe(true);
     }
@@ -59,9 +65,6 @@ describe("a town act's detail key reads as words", () => {
       ["sign", "sign:yes"],
       ["veto", "veto:yes"],
       ["item-veto", "item-veto:yes"],
-      ["office-hours", "before-start"],
-      ["town-hall", "before-start"],
-      ["state-of-the-city", "before-start"],
     ];
     for (const [kind, detail] of pairs) {
       const said = actValue({ kind, detail }, words);
@@ -107,6 +110,12 @@ describe("a town act's detail key reads as words", () => {
     const row = { kind: "state-of-the-city", detail: "enact a:b; 9 heard it" };
     expect(actRow({ ...row, how: "own-choice" }, words)).toBe("Decided for me");
     expect(actRow({ ...row, how: "did" }, words)).toBe("");
+    // A duty let go by has no act, only its own line; its row says it (Buffalo, Dec 23: three bare dates).
+    const line = "Office hours let go by, now on March 24";
+    expect(actRow({ kind: "office-hours", line }, words)).toBe(line);
+    // Every reason for missing a vote is said too.
+    for (const [detail, said] of Object.entries(words.absent))
+      expect(actRow({ kind: "vote", how: "absent", detail }, words)).toBe(said);
     expect(
       actRow({ kind: "case", detail: "help", how: "own-choice" }, words),
     ).toBe("Helped · Decided for me");
@@ -135,10 +144,11 @@ describe("a council member's acts at places drawn from all 56", () => {
     const passedOver: string[] = [];
     const tested: string[] = [];
     const seen = new Set<string>();
-    for (let draw = 0; draw < 8 && tested.length < 3; draw += 1) {
+    for (let draw = 0; draw < 12 && tested.length < 3; draw += 1) {
       const place = drawPlace(
         draw === 0 ? seed : `${seed}:${draw}`,
         "office-town-act-words",
+        hasCityGovernment,
       );
       const w = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,
@@ -163,7 +173,11 @@ describe("a council member's acts at places drawn from all 56", () => {
       let result: ReturnType<typeof player.advance> = player.advance("week");
       const alive = () => w.core.people.get(id)!.alive;
       for (let g = 0, weeks = 1; weeks < 12 && g < 5000 && alive(); g++) {
-        if (player.pollingPlace) player.leavePolls();
+        if (player.pollingPlace) {
+          // The morning runs on once the polls are left, and a duty can open in it: play from what is held now.
+          player.leavePolls();
+          result = { ...result, packet: player.packet! };
+        }
         if (result.packet.kind === "complete") {
           result = player.advance("week");
           weeks++;
@@ -186,12 +200,22 @@ describe("a council member's acts at places drawn from all 56", () => {
         kind: string;
         detail: string;
         how: string;
+        line?: string;
       }>;
       if (!acts.length) {
         passedOver.push(`${place.name}: no acts in 12 weeks`);
         continue;
       }
       for (const act of acts) {
+        // A duty let go by is one whole line, in the words the note told it in.
+        if (act.line !== undefined) {
+          expect(act.line, `${place.name} (${place.seed})`).toMatch(
+            /^[A-Z][^:{}]+$/,
+          );
+          expect(actRow(act, words), place.name).toBe(act.line);
+          seen.add("let go by");
+          continue;
+        }
         const note = `${place.name} (${place.seed}): ${act.kind} ${act.detail}`;
         const heading = actHeading(
           act.kind,
@@ -202,9 +226,7 @@ describe("a council member's acts at places drawn from all 56", () => {
         expect(heading, note).not.toBe("");
         expect(heading, note).not.toMatch(/[{}]|undefined/);
         const said =
-          act.how === "absent"
-            ? ((words.absent as Record<string, string>)[act.detail] ?? "")
-            : actValue(act, words);
+          act.how === "absent" ? actRow(act, words) : actValue(act, words);
         // Said in the file's words, or not at all: never the engine's own text.
         expect(said === "" || said !== act.detail, note).toBe(true);
         expect(said, note).not.toMatch(/[:;{}\d]|undefined/);

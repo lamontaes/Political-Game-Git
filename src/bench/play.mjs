@@ -14,6 +14,7 @@ import {
   mountSpeakers,
 } from "./ui/talk-box.mjs";
 import { showToast, hideToast } from "./ui/toast.mjs";
+import { noteLines } from "./ui/office-note.mjs";
 import { loadingLines } from "./ui/loading-lines.mjs";
 import { metricsScreen } from "./ui/metrics-screen.mjs";
 import { mountRail } from "./ui/rail.mjs";
@@ -97,7 +98,7 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 
 import { meetingItem } from "./ui/meeting-item.mjs";
 
-import { prose, heading, labeled, smallText } from "./ui/text.mjs";
+import { prose, heading, smallText } from "./ui/text.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -113,6 +114,7 @@ import {
   departmentRow,
   journalScreen,
   moneyBoard,
+  rowsBeside,
   settingRow,
   quitButton,
   optionsBoard,
@@ -1013,12 +1015,39 @@ async function renderFilingNote() {
   };
   showToast($("filing-note"));
 }
+/**
+ * What the player's office came to since they last looked, a line each: a toast that opens Your
+ * office. What stood on the record when this life was opened is not news.
+ */
+const toldOffice = { person: null, since: null, seen: new Set() };
+async function renderOfficeNote() {
+  const first = toldOffice.person !== me.id;
+  const since = first ? today() : toldOffice.since;
+  const rows = await api(`/api/office/told?${new URLSearchParams({ since })}`);
+  if (first) Object.assign(toldOffice, { person: me.id, seen: new Set() });
+  const fresh = rows.filter((row) => !toldOffice.seen.has(row.key));
+  for (const row of rows) toldOffice.seen.add(row.key);
+  toldOffice.since = today();
+  if (first || !fresh.length) return;
+  $("office-note-label").textContent = controls.officeTold.label;
+  const { lines, more } = noteLines(fresh);
+  if (more)
+    lines.push(controls.officeDuties.namesMore.replace("{n}", String(more)));
+  $("office-note-lines").replaceChildren(...lines.map((line) => prose(line)));
+  $("office-note-open").onclick = () => {
+    hideToast($("office-note"));
+    void openSheet("office");
+  };
+  $("office-note-close").onclick = () => hideToast($("office-note"));
+  showToast($("office-note"));
+}
 async function refresh(scene = {}) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
     renderJournalNote(),
     renderFilingNote(),
+    renderOfficeNote(),
     markNews(false),
   ]);
   // When your character dies, carry on as someone connected to them.
@@ -1142,9 +1171,15 @@ async function opened(moment) {
     await showStory(moment);
     return true;
   } catch (error) {
-    if (failedOnce.has(moment)) return false;
-    failedOnce.add(moment);
-    throw error;
+    if (!failedOnce.has(moment)) {
+      failedOnce.add(moment);
+      throw error;
+    }
+    // Nobody saw it, so the game keeps that it never opened, and why.
+    await post(
+      `/api/story/unopened?${new URLSearchParams({ momentId: moment, reason: error.message })}`,
+    );
+    return false;
   }
 }
 /** Continue: whatever else the stop holds, or the day after it. */
@@ -1156,9 +1191,15 @@ const goOn = () =>
 const PANELS = {
   "office-day.meeting": inMeeting,
   "office-day.desk": atDesk,
+  "office-day.duty": atOrders,
   "office-day.executive-order": atOrders,
   "office-day.state-of-the-state": atOrders,
   "office-day.own-hearing": atOrders,
+  "office-day.committee": atOrders,
+  "office-day.caucus": atOrders,
+  "office-day.district-office": atOrders,
+  "office-day.clemency": atOrders,
+  "office-day.legislative-leaders": atOrders,
   "office-day.appointment": atOrders,
   "office-day.budget-proposal": atOrders,
   "office-day-federal.budget-request": atOrders,
@@ -1543,32 +1584,100 @@ function atNominations() {
     api("/api/nominations").then(draw).catch(reject);
   });
 }
+/** The Budgets screen on one government's books, until the player closes it. */
+async function budgetsUntilClosed(governmentId) {
+  budgetGovernment = governmentId;
+  budgetLine = undefined;
+  await openSheet("budgets");
+  await new Promise((resolve) => {
+    const watch = new MutationObserver(() => {
+      if (!$("sheet").hidden) return;
+      watch.disconnect();
+      resolve();
+    });
+    watch.observe($("sheet"), {
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+  });
+}
+/**
+ * The duties waiting on the player, each with the buttons the server names for it. A budget opens
+ * on the Budgets screen first, where its lines are set; closing that brings the answer.
+ */
 function atOrders() {
   return new Promise((resolve, reject) => {
-    const words = controls.orders ?? {};
+    const words = controls.orders;
+    const opened = new Set();
+    const toBooks = async (governmentId) => {
+      show("desk", false);
+      await budgetsUntilClosed(governmentId);
+      draw(await api("/api/orders"));
+    };
     const draw = (orders) => {
       if (!orders.length) return finish();
+      const books = orders.find(
+        (item) => item.governmentId && !opened.has(item.entryId),
+      );
+      if (books) {
+        opened.add(books.entryId);
+        return void toBooks(books.governmentId).catch(reject);
+      }
+      show("desk", true);
       $("desk-items").replaceChildren(
         ...orders.map((item) => {
           // An open cabinet post: the people it could go to, best first; left alone, the first stands.
           let nominee = "";
-          const picker =
-            item.kind === "post"
+          const answer = async (how) => {
+            try {
+              const next = await post(
+                `/api/orders?${new URLSearchParams({
+                  entryId: item.entryId,
+                  how,
+                  ...(nominee ? { nomineeId: nominee } : {}),
+                })}`,
+              );
+              if (Array.isArray(next)) {
+                // Whoever the next duty is with is who is there now.
+                if (next.length) await renderScene();
+                return draw(next);
+              }
+              // Naming someone to a post asks them: the sit-down plays, then the desk
+              // goes on with what is still waiting (brief J).
+              if (next.packet) renderPacket(next.packet);
+              show("desk", false);
+              if (next.story) await showStory(next.story);
+              draw(await api("/api/orders"));
+            } catch (error) {
+              // It did not happen: the desk stays as it is and says so at its top. The reason is for
+              // whoever fixes it, as in `tellFailed`.
+              console.error(error);
+              show("desk", true);
+              for (const old of $("desk-items").querySelectorAll(
+                ".meeting-note",
+              ))
+                old.remove();
+              $("desk-items").prepend(
+                prose(controls.time.failed, "meeting-note"),
+                prose(error.message, "meeting-note dev-only"),
+              );
+            }
+          };
+          const press = (label, onClick) => {
+            const b = makeButton({ className: "action", textContent: label });
+            b.addEventListener("click", onClick);
+            return b;
+          };
+          return plate(
+            item.name ?? item.title,
+            ...(item.candidates
               ? [
                   select({
                     options: [
-                      { value: "", label: words["post-own"] ?? "" },
+                      { value: "", label: words.ownPick },
                       ...item.candidates.map((c) => ({
                         value: c.id,
-                        label: (c.work && c.place
-                          ? words.row
-                          : c.place
-                            ? words.rowPlace
-                            : "{name}"
-                        )
-                          .replace("{name}", c.name)
-                          .replace("{work}", c.work ?? "")
-                          .replace("{place}", c.place ?? ""),
+                        label: c.name,
                       })),
                     ],
                     onChange: (value) => {
@@ -1576,95 +1685,14 @@ function atOrders() {
                     },
                   }),
                 ]
-              : [];
-          // The state budget: the change to each line, in steps of its amount, as the office panel's editor sets it.
-          const lines =
-            item.kind === "budget"
-              ? item.lines.map((row) =>
-                  labeled(
-                    `${row.name} ${roundedMoney(row.amountMinor)}`,
-                    select({
-                      options: [-20, -10, 0, 10, 20].map((pct) => {
-                        const minor = Math.round((row.amountMinor * pct) / 100);
-                        return {
-                          value: minor,
-                          label: controls.budgetEditor[String(pct)],
-                          selected: row.changeMinor === minor,
-                        };
-                      }),
-                      onChange: async (changeMinor) => {
-                        await post(
-                          `/api/office/budget-line?${new URLSearchParams({ line: row.line, changeMinor })}`,
-                        );
-                      },
-                    }),
-                  ),
-                )
-              : [];
-          const kindWords = (how) =>
-            item.kind === "request" || item.kind === "joint"
-              ? words[`${item.kind}-${how}`]
-              : item.kind === "hearing"
-                ? words[`hearing-${how}`]
-                : item.kind === "address"
-                  ? words[`address-${how}`]
-                  : item.kind === "post"
-                    ? words[`post-${how}`]
-                    : item.kind === "budget"
-                      ? words[`budget-${how}`]
-                      : how === "issue" && item.revoke
-                        ? words.revoke
-                        : words[how];
-          return plate(
-            item.kind === "request" || item.kind === "joint"
-              ? words[item.kind]
-              : item.kind === "hearing"
-                ? words.hearing
-                : item.kind === "address"
-                  ? words.address
-                  : item.kind === "budget"
-                    ? words.budget
-                    : (item.name ?? ""),
-            ...picker,
-            ...lines,
+              : []),
             buttonRow(
-              ...(item.kind === "address"
-                ? ["issue"]
-                : ["issue", "decline"]
-              ).map((how) => {
-                const b = makeButton({
-                  className: "action",
-                  textContent: kindWords(how),
-                });
-                b.addEventListener("click", async () => {
-                  try {
-                    const answer = await post(
-                      `/api/orders?${new URLSearchParams({
-                        entryId: item.entryId,
-                        how,
-                        ...(item.kind === "post" && nominee
-                          ? { nomineeId: nominee }
-                          : {}),
-                      })}`,
-                    );
-                    if (Array.isArray(answer)) draw(answer);
-                    else {
-                      // Naming someone to a post asks them: the sit-down plays, then the desk
-                      // goes on with what is still waiting (brief J).
-                      if (answer.packet) renderPacket(answer.packet);
-                      show("desk", false);
-                      if (answer.story) await showStory(answer.story);
-                      show("desk", true);
-                      draw(await api("/api/orders"));
-                    }
-                  } catch {
-                    // The entry is no longer waiting (the day moved, or another stop cleared it): the
-                    // desk redraws from what is waiting now, never a stale plate with a dead button.
-                    draw(await api("/api/orders"));
-                  }
-                });
-                return b;
-              }),
+              ...item.answers.map(({ how, label }) =>
+                press(label, () => answer(how)),
+              ),
+              ...(item.governmentId
+                ? [press(words.openBudget, () => toBooks(item.governmentId))]
+                : []),
             ),
           );
         }),
@@ -1674,7 +1702,6 @@ function atOrders() {
       show("desk", false);
       resolve();
     };
-    show("desk", true);
     api("/api/orders").then(draw).catch(reject);
   });
 }
@@ -2677,8 +2704,9 @@ function playExchange(story) {
       },
     );
   // The path is the index of each reply chosen, from the first.
-  // The asker follows up: no walking away mid-exchange, no silence as a reply.
-  talkControls({ silent: false, leave: false });
+  // The asker follows up: no walking away mid-exchange, no silence as a reply. A decision that stays
+  // open can be left before anything is said, and is asked again on another day.
+  talkControls({ silent: false, leave: talk.mayLeave });
   // Dev mode: beside the talk, why each line was placed, each record one
   // click from the Trace box.
   const trace = devModeOn() ? traceBox(controls.devTrace.trace) : null;
@@ -2709,6 +2737,7 @@ function playExchange(story) {
           index,
         })),
         ({ reply, index }) => {
+          talkControls({ silent: false, leave: false });
           const chosen = [...path, index];
           // The reply is the player's: the game keeps it (purpose-scene.ts
           // replyInScene).
@@ -3666,8 +3695,11 @@ const sheets = {
     if (!gov?.latest) return [stripBoard({ tabs, columns: [[]] })];
     const latest = gov.latest;
     // The executive steps a spending line's priority up or down.
-    const steps = (record) =>
-      gov.youAreExecutive
+    const steps = (record) => {
+      // A step is a tenth of the line, so it is felt in a village's books and a state's; a line too
+      // small to have a tenth has no step.
+      const step = Math.round(record.minor / 10);
+      return gov.youAreExecutive && step
         ? [
             [labels.decrease, -1],
             [labels.increase, 1],
@@ -3677,12 +3709,13 @@ const sheets = {
             label: `${name} ${record.name ?? record.line}`,
             onClick: async () => {
               await post(
-                `/api/budget/priority?${new URLSearchParams({ governmentId: gov.id, line: record.line, change: String((gov.priorities?.changes?.[record.line] ?? 0) + sign * 10_000_000) })}`,
+                `/api/budget/priority?${new URLSearchParams({ governmentId: gov.id, line: record.line, change: String((gov.priorities?.changes?.[record.line] ?? 0) + sign * step) })}`,
               );
               await openSheet("budgets");
             },
           }))
         : [];
+    };
     // The approved Budgets screen (owner, Nov 7, item 56; the mock's bud-strips): the
     // governments as tabs, the fiscal year typed at the right, the departments, the open
     // department as a typed page, the town's money, and who wrote it. The game keeps
@@ -3727,6 +3760,11 @@ const sheets = {
               );
       return [typedRow(words.sinceLastYear, how)];
     };
+    // What the executive has set to add to or cut from the line, as a signed amount.
+    const changeWords = (minor) =>
+      minor === 0
+        ? words.unchanged
+        : `${minor > 0 ? "+" : "−"}${roundedMoney(Math.abs(minor))}`;
     // Last year is a row of its own with the figure on the same line, never a note under.
     const lastYear = (minor) =>
       minor === undefined
@@ -3799,6 +3837,16 @@ const sheets = {
                     ...(opened.askedMinor !== undefined
                       ? [typedRow(words.asked, roundedMoney(opened.askedMinor))]
                       : []),
+                    ...(gov.youAreExecutive
+                      ? [
+                          typedRow(
+                            words.myChange,
+                            changeWords(
+                              gov.priorities?.changes?.[opened.line] ?? 0,
+                            ),
+                          ),
+                        ]
+                      : []),
                     ...(stepButtons.length ? [buttonRow(...stepButtons)] : []),
                   ),
                 ],
@@ -3808,27 +3856,26 @@ const sheets = {
             stripSection(
               3,
               gov.name,
-              typedRow(words.comingIn, roundedMoney(latest.revenueMinor)),
-              ...lastYear(prior?.revenueMinor),
-              ...sinceLast(latest.totals?.revenue, { short: true }),
-              typedRow(words.goingOut, roundedMoney(latest.spendingMinor)),
-              ...lastYear(prior?.spendingMinor),
-              ...sinceLast(latest.totals?.spending, { short: true }),
-              typedRow(
-                words.balance,
-                `${roundedMoney(Math.abs(balance))} ${balance < 0 ? words.short : words.ahead}`,
-              ),
-              ...sinceLast(latest.totals?.balance, { short: true }),
-              ...(books
-                ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
-                : []),
-            ),
-            ...(gov.executive?.title
-              ? [
-                  stripSection(
-                    4,
-                    gov.executive.title,
-                    personCard(
+              // The one who wrote it stands beside the town's money, unless that is the player, whose page this is to set.
+              rowsBeside(
+                [
+                  typedRow(words.comingIn, roundedMoney(latest.revenueMinor)),
+                  ...lastYear(prior?.revenueMinor),
+                  ...sinceLast(latest.totals?.revenue, { short: true }),
+                  typedRow(words.goingOut, roundedMoney(latest.spendingMinor)),
+                  ...lastYear(prior?.spendingMinor),
+                  ...sinceLast(latest.totals?.spending, { short: true }),
+                  typedRow(
+                    words.balance,
+                    `${roundedMoney(Math.abs(balance))} ${balance < 0 ? words.short : words.ahead}`,
+                  ),
+                  ...sinceLast(latest.totals?.balance, { short: true }),
+                  ...(books
+                    ? [typedRow(words.savings, roundedMoney(books.cashMinor))]
+                    : []),
+                ],
+                gov.executive?.title && !gov.youAreExecutive
+                  ? personCard(
                       {
                         face: gov.executive.face,
                         name: gov.executive.name,
@@ -3838,10 +3885,10 @@ const sheets = {
                           showPerson({ personId: gov.executive.cardId }),
                       },
                       { layout: "leader" },
-                    ),
-                  ),
-                ]
-              : []),
+                    )
+                  : null,
+              ),
+            ),
             // Who wrote it is the body on the adoption record (a budget the body voted); an opening
             // or carried budget has no named author, so nothing stands in for one.
             ...(latest.adoptedOn && latest.adoptedBy?.tallies?.[0]?.title

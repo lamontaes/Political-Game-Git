@@ -15,7 +15,6 @@ const ACTS = [
   "office-hours",
   "town-hall",
   "interview",
-  "meet-department-head",
   "name-department-head",
   "talk-to-colleague",
   "cut-ribbon",

@@ -46,6 +46,13 @@
       "source": "Full-time work is 35 hours or more a week (U.S. Bureau of Labor Statistics, Current Population Survey definitions). A seat whose estimated hours reach it is the holder's job.",
       "spread": [30, 40]
     },
+    "dutyMinute": {
+      "role": "coefficient",
+      "value": 540,
+      "tag": "TUNABLE",
+      "source": "The earliest a duty of a local office stops the player on its day: 9:00 a.m., the hour the desk and the state office day use. On a day the holder's own job has a shift, the stop waits for the last shift's end.",
+      "spread": [480, 720]
+    },
     "deskMinute": {
       "value": 540,
       "tag": "TUNABLE",

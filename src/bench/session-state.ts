@@ -14,12 +14,13 @@ import { DevMode } from "./dev-mode";
 import { type Game } from "../core2/saves";
 import { playerNowV1 } from "../core2/player-stops-v1";
 import { visitPlace } from "./places";
-import { meetingSceneView } from "./office";
+import { meetingSceneView, waitingPeople } from "./office";
 import { type CampaignOuting, outingScene } from "./campaign";
 import { tapOpens, type Together } from "./meeting-reason";
 import {
   type BenchScene,
   benchScene,
+  dutyScene,
   homeRooms,
   isWorkShift,
   scenePlace,
@@ -129,6 +130,28 @@ export function sceneNow(current: CoreState, id: string) {
   const at = playing ? state.player!.packet?.at : undefined;
   if (playing && state.visit && at?.date !== state.visit.date)
     state.visit = undefined;
+  // A duty with people: they are who is there while the desk asks, and the talk waits on the answer.
+  const packet = playing ? state.player!.packet : undefined;
+  const waiting =
+    packet?.kind === "stop"
+      ? waitingPeople(
+          current,
+          id,
+          packet.stop.modules.map((row) => row.reasonKey),
+        )
+      : [];
+  if (waiting.length) {
+    const scene = dutyScene(
+      current,
+      id,
+      waiting,
+      playerNowV1(current, id as PersonId).minuteOfDay,
+    );
+    return {
+      ...scene,
+      people: scene.people.map((person) => ({ ...person, talkable: false })),
+    };
+  }
   const out = playing ? outingNow(current, id as PersonId) : undefined;
   if (out) return out;
   const scene =
