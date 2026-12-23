@@ -6,6 +6,7 @@
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
+import { sharedSaid } from "./person-card-screen.mjs";
 import { capitalized } from "../../english/plain-words.mjs";
 
 /** More races than this go side by side. */
@@ -94,9 +95,7 @@ export function ballotPaper({
           ? []
           : [
               ...(first?.relation ? [capitalized(first.relation)] : []),
-              ...(first?.shared ?? [])
-                .filter((row) => labels.sharedWords[row.kind])
-                .map((row) => labels.sharedWords[row.kind]),
+              ...sharedSaid(first?.shared, labels.sharedWords),
               ...(c.backsMeFor
                 ? [labels.backsMe.replace("{title}", c.backsMeFor)]
                 : []),
@@ -202,6 +201,13 @@ export function ballotPaper({
     const step =
       paper.clientWidth + parseFloat(getComputedStyle(paper).columnGap);
     const pages = Math.max(1, Math.ceil(paper.scrollWidth / step));
+    // A last page with one column of races is still a whole page: without its width the paper
+    // could not turn that far, and would show the page before's races again.
+    if (pages > 1 && !paper.querySelector(".ballot-page-end")) {
+      const end = el("div", { className: "ballot-page-end" });
+      end.style.left = `${(pages - 1) * step + paper.clientWidth - 1}px`;
+      paper.append(end);
+    }
     view.page = Math.min(view.page, pages - 1);
     paper.scrollLeft = view.page * step;
     const left = paper.getBoundingClientRect().left;

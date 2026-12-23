@@ -66,7 +66,10 @@ async function checkBallotFits() {
       assert.ok(fit[key] <= fit.height, `the ballot's ${key} runs off screen`);
     assert.ok(!fit.cut, "a name, or what I know, is cut off");
     assert.ok(fit.names.length, "a page of the ballot has no names");
-    for (const id of fit.names) seen.add(id);
+    for (const id of fit.names) {
+      assert.ok(!seen.has(id), "a candidate is on two pages of the ballot");
+      seen.add(id);
+    }
     if (!(await more.isVisible())) break;
     await more.click();
   }

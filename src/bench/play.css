@@ -602,23 +602,23 @@ ol {
 #game:has(#talk:not([hidden])) #here .busts-person.in-talk {
   display: none;
 }
-/* A panel at the side of the room (the meeting, the desk, the ballot, election
+/* A panel at the side of the room (the meeting, the desk, election
    day, the returns) never covers the people: they stand in the room it leaves,
    smaller, and nobody is cut in half (owner, Nov 11: "it's being covered up by
-   the menu"). A bill read there takes the whole frame, and the foot with it. */
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
-  #here {
+   the menu"). A bill read there takes the whole frame, and the foot with it,
+   and the ballot stands in front of the room. */
+#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden])) #here {
   right: calc(
     var(--gutter) + min(560px, calc(var(--vw) - 2 * var(--gutter))) + 16px
   );
 }
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
+#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
   #here
   .bust-strip {
   --bust: 96px;
 }
 /* Three stand in the room the panel leaves; the rest are the faces on it. */
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
+#game:has(:is(#election-day, #returns, #meeting, #desk):not([hidden]))
   #here
   .busts-person
   ~ .busts-person
@@ -626,6 +626,7 @@ ol {
   ~ .busts-person {
   display: none;
 }
+#game:has(#ballot:not([hidden])) #here,
 #game:has(:is(#meeting, #desk) .bill-board) #here {
   display: none;
 }
@@ -5340,6 +5341,11 @@ body:not(.dev) .dev-only {
   justify-content: space-between;
   gap: 16px;
 }
+/* A long office's name keeps its line, and how many to pick goes under it. */
+.ballot-race-head {
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
 .ballot-head h2 {
   margin: 0;
   font: 800 var(--t-h1) var(--name);
@@ -5358,10 +5364,17 @@ body:not(.dev) .dev-only {
   min-height: 368px;
 }
 .ballot-sheet {
+  position: relative;
   columns: 1;
   column-gap: 8px;
   max-height: calc(var(--ballot-max-h) - 190px);
   overflow: hidden;
+}
+/* Holds the last page's width (ui/ballot-paper.mjs). */
+.ballot-page-end {
+  position: absolute;
+  width: 1px;
+  height: 1px;
 }
 .ballot-sheet.side-by-side {
   columns: 2;
@@ -5386,6 +5399,9 @@ body:not(.dev) .dev-only {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px 8px;
   margin: 8px -8px 0;
+}
+.side-by-side h3 {
+  font-size: var(--t-read);
 }
 .side-by-side .ballot-names {
   grid-template-columns: minmax(0, 1fr);
