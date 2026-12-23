@@ -13095,7 +13095,18 @@
         "{fh} I return to this office to do better."
       ],
       "voices": ["statesman"],
-      "when": ["term2", "!wins"]
+      "when": ["term2", "!wins", "trouble"]
+    },
+    {
+      "id": "C.record.none.quiet",
+      "kind": "record",
+      "text": [
+        "You are owed an account of these four years, and it is shorter than I would wish.",
+        "Much of what I proposed never became law.",
+        "I return to this office to do better."
+      ],
+      "voices": ["statesman"],
+      "when": ["term2", "!wins", "!trouble"]
     },
     {
       "id": "S.record",
@@ -13116,7 +13127,18 @@
         "{fh} I ask your pardon, and I ask for your help."
       ],
       "voices": ["comforter"],
-      "when": ["term2", "!wins"]
+      "when": ["term2", "!wins", "trouble"]
+    },
+    {
+      "id": "S.record.none.quiet",
+      "kind": "record",
+      "text": [
+        "You have a right to ask what I did with your trust.",
+        "I tried to do a great deal, and most of it I could not finish.",
+        "I ask your pardon, and I ask for your help."
+      ],
+      "voices": ["comforter"],
+      "when": ["term2", "!wins", "!trouble"]
     },
     {
       "id": "R.record",
@@ -13134,7 +13156,18 @@
         "{fh} That will not happen twice."
       ],
       "voices": ["commander"],
-      "when": ["term2", "!wins"]
+      "when": ["term2", "!wins", "trouble"]
+    },
+    {
+      "id": "R.record.none.quiet",
+      "kind": "record",
+      "text": [
+        "Here is the record.",
+        "Congress blocked most of what I sent it.",
+        "That will not happen twice."
+      ],
+      "voices": ["commander"],
+      "when": ["term2", "!wins", "!trouble"]
     },
     {
       "id": "O.record",
@@ -13152,7 +13185,18 @@
         "{fh} I am going back to knock again."
       ],
       "voices": ["orator"],
-      "when": ["term2", "!wins"]
+      "when": ["term2", "!wins", "trouble"]
+    },
+    {
+      "id": "O.record.none.quiet",
+      "kind": "record",
+      "text": [
+        "Look back over these four years with me.",
+        "We knocked on a great many doors in that Congress, and most of them stayed shut.",
+        "I am going back to knock again."
+      ],
+      "voices": ["orator"],
+      "when": ["term2", "!wins", "!trouble"]
     },
     {
       "id": "C.q2.two",
@@ -14825,7 +14869,7 @@
         "This nation began with a complaint, and the complaint was just: people were taxed by a government in which they had no voice."
       ],
       "second": [
-        "There are citizens who live within sight of this Capitol, who pay our taxes and serve in our wars, and who have no vote in the Congress that sends them.",
+        "There are citizens who live within sight of the Capitol, who pay our taxes and serve in our wars, and who have no vote in the Congress that sends them.",
         "{policy}"
       ]
     },
@@ -14838,7 +14882,7 @@
         "This nation began with a complaint, and the complaint was just: people were taxed by a government in which they had no voice."
       ],
       "second": [
-        "For most of our history, the citizens who live within sight of this Capitol could have made the same complaint.",
+        "For most of our history, the citizens who live within sight of the Capitol could have made the same complaint.",
         "They paid our taxes and served in our wars, and they had no vote in Congress.",
         "{policy}"
       ]
@@ -15536,7 +15580,7 @@
       "question": "us-federal-positions:territories-culture.statehood-for-dc",
       "side": "want",
       "first": [
-        "Not far from these steps there are families who have sent sons and daughters to war, and prayed for them, and who have no one in Congress to speak for them."
+        "Not far from the Capitol there are families who have sent sons and daughters to war, and prayed for them, and who have no one in Congress to speak for them."
       ],
       "second": [
         "They have waited with more patience than we had any right to ask.",
@@ -15549,7 +15593,7 @@
       "question": "us-federal-positions:territories-culture.statehood-for-dc",
       "side": "keep",
       "first": [
-        "Not far from these steps there are families who sent sons and daughters to war, and prayed for them, and who for generations had no one in Congress to speak for them."
+        "Not far from the Capitol there are families who sent sons and daughters to war, and prayed for them, and who for generations had no one in Congress to speak for them."
       ],
       "second": [
         "They have someone now.",
@@ -16939,10 +16983,10 @@
       "question": "us-federal-positions:territories-culture.statehood-for-dc",
       "side": "want",
       "first": [
-        "They can see this dome from their front steps.",
+        "They can see the Capitol dome from their front steps.",
         "They see it when they leave for work.",
         "They saw it on the day their sons and daughters went to war.",
-        "And in all that time, no one under this dome has had to answer to them."
+        "And in all that time, no one under that dome has had to answer to them."
       ],
       "second": ["This country was born over that very wrong.", "{policy}"]
     },
@@ -16952,10 +16996,10 @@
       "question": "us-federal-positions:territories-culture.statehood-for-dc",
       "side": "keep",
       "first": [
-        "They can see this dome from their front steps.",
+        "They can see the Capitol dome from their front steps.",
         "They see it when they leave for work.",
         "They saw it on the day their sons and daughters went to war.",
-        "And for generations, no one under this dome had to answer to them."
+        "And for generations, no one under that dome had to answer to them."
       ],
       "second": [
         "This country was born over that very wrong, and we have finally put it right.",
@@ -16969,7 +17013,7 @@
       "side": "wont",
       "first": [
         "Children come here from every state.",
-        "They look up at this dome, and they say, that's ours.",
+        "They look up at the Capitol dome, and they say, that's ours.",
         "The child from the desert says it, and the child from the fishing town, and both of them are right."
       ],
       "second": ["That is what a capital is for.", "{policy}"]
@@ -16981,7 +17025,7 @@
       "side": "undo",
       "first": [
         "Children come here from every state.",
-        "They look up at this dome, and they say, that's ours.",
+        "They look up at the Capitol dome, and they say, that's ours.",
         "The child from the desert says it, and the child from the fishing town, and both of them are right."
       ],
       "second": ["That is what a capital is for.", "{policy}"]
@@ -18848,7 +18892,7 @@
     },
     {
       "before": "us-federal-positions:territories-culture.statehood-for-dc",
-      "text": "There's also something wrong right outside this building.",
+      "text": "There's also something wrong a few blocks from the Capitol.",
       "voices": ["explainer"],
       "fits": ["explainer"],
       "sides": ["want", "undo"]

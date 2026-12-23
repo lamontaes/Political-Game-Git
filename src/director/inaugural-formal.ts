@@ -126,7 +126,11 @@ export function buildFormal(
     fwins: saidWins(wins, false),
     fWins: saidWins(wins, true),
     fhard: INAUGURAL_WORDS.hardYears[voice]![hard]!,
-    fh: INAUGURAL_WORDS.hardYearsShort[hard] ?? "",
+    // Said only of hard years (`when: trouble`): in others nothing fills it, and a part that
+    // asked for it would stop the build.
+    ...(facts.trouble.length
+      ? { fh: INAUGURAL_WORDS.hardYearsShort[hard]! }
+      : {}),
     qA: one!.asked,
     sA: one!.subject,
     ...(two ? { qB: two.asked, sB: two.subject } : {}),

@@ -13,8 +13,6 @@ import {
   type InauguralFacts,
   type SpokenStand,
 } from "../../../src/director/inaugural-facts";
-import { buildEveryday } from "../../../src/director/inaugural-everyday";
-import { buildFormal } from "../../../src/director/inaugural-formal";
 import { canSpeak, RULES, tieOf } from "../../../src/director/inaugural-picks";
 import {
   fitted,
@@ -46,6 +44,13 @@ const heard: Heard[] = [];
 /** The same worlds' facts, with a President who holds no view on any law. */
 const quiet: { where: string; stands: number; parts: readonly string[] }[] = [];
 const opened: { where: string; ok: boolean; kind: string | undefined }[] = [];
+/** A President on record and the words this world's own records fill, for the made-up ones below. */
+let drawn:
+  | {
+      official: Parameters<typeof fitted>[1];
+      fills: InauguralFacts["fills"];
+    }
+  | undefined;
 const recorded = new Map<string, ReadonlyMap<string, number>>();
 
 beforeAll(() => {
@@ -74,8 +79,10 @@ beforeAll(() => {
         ]),
       ),
     );
+    const facts = inauguralFacts(core, president, official);
+    drawn ??= { official, fills: facts.fills };
     const none = {
-      ...inauguralFacts(core, president, official),
+      ...facts,
       stands: [],
       firstTerm: [],
     };
@@ -111,6 +118,23 @@ beforeAll(() => {
 }, 180_000);
 afterAll(() => setBookkeeping(true));
 
+/** Things only the picture of the inaugural stand shows, which the first box plays over. */
+const FIRST_PICTURE =
+  /these steps|the band|this (?:stage|platform|podium|dome|building|Capitol|crowd)/i;
+/** What is wrong with a speech's words as said, sentence by sentence. */
+function wordFaults(
+  sentences: readonly { part: number; text: string }[],
+): string[] {
+  return sentences.flatMap(({ part, text }) => [
+    ...(/[{}]|undefined|\s{2}|\s[.,]|^\s|\s$/.test(text)
+      ? [`badly filled: "${text}"`]
+      : []),
+    ...(part > 0 && FIRST_PICTURE.test(text)
+      ? [`names what only the first picture shows: "${text}"`]
+      : []),
+  ]);
+}
+
 const place = (row: Heard, kind: string) =>
   row.speech.speech.says.findIndex((says) => says.kind === kind);
 
@@ -135,8 +159,9 @@ describe("the President's opening speech", () => {
   });
 
   it("is said whole, with every slot filled, in no more boxes than the most", () => {
-    for (const { where, parts } of heard) {
+    for (const { where, parts, speech } of heard) {
       const text = parts.join(" ");
+      expect(wordFaults(speech.sentences), where).toEqual([]);
       expect(text, where).not.toMatch(/[{}]|undefined|\s{2}|\s[.,]/);
       expect(text, `${where} ends on the blessing`).toMatch(
         /(?:God|bless|Thank)[^.]*\.$/,
@@ -227,12 +252,50 @@ describe("the President's opening speech", () => {
   });
 });
 
+const HAZARDS = ["floods", "storms", "wildfires"] as const;
+/** The words a disaster fills, worded as inaugural-facts.ts words them. */
+function disasterFills(
+  hazard: (typeof HAZARDS)[number] | null,
+): Record<string, string | undefined> {
+  const { fills, disasters } = INAUGURAL_WORDS;
+  const where = "Ohio and Texas";
+  const said = (text: string) =>
+    text.replace("{where}", where).replace("{disaster}", hazard!);
+  return {
+    where: hazard ? where : undefined,
+    hit: hazard ? said(fills.hit) : undefined,
+    "home-hit": hazard ? disasters[hazard].home : undefined,
+    scene: hazard ? disasters[hazard].scene : undefined,
+    "this-months": hazard ? said(fills["this-months"]) : undefined,
+    "last-years": hazard ? said(fills["last-years"]) : undefined,
+    "Last-years": hazard ? said(fills["Last-years"]) : undefined,
+  };
+}
+
 describe("every President there could be", () => {
+  it("names nothing the first picture shows once the first box is past", () => {
+    // Owner, Dec 22: "None of that works because it's not being shown on
+    // screen." Only an opening plays over the inaugural stand.
+    const written = [
+      ...[...INAUGURAL_WORDS.parts, ...INAUGURAL_WORDS.formalParts]
+        .filter((part) => part.kind !== "open")
+        .flatMap((part) => [...part.text, ...(part.plainer ?? [])]),
+      ...INAUGURAL_WORDS.bigPoints.flatMap((point) => [
+        ...point.first,
+        ...point.second,
+      ]),
+      ...INAUGURAL_WORDS.joins.map((join) => join.text),
+    ];
+    expect(written.length).toBeGreaterThan(1000);
+    expect(written.filter((text) => FIRST_PICTURE.test(text))).toEqual([]);
+  });
+
   // The drawn worlds hold only a few of the ways an election, a Congress and
   // four years can go. A second-term fighter with nothing passed had no words,
   // and that stopped a new game (Petal, Mississippi, seed feb74ade1d4d71e3).
-  it("has something to say in every voice, whatever the years held", () => {
+  it("has words that read whole in every voice, whatever the years held", () => {
     const TRIES = 2500;
+    const { official, fills } = drawn!;
     const draw = (key: string) => tieOf(SEED, `possible/${key}`);
     const one = <T>(key: string, of: readonly T[]): T =>
       of[Math.floor(draw(key) * of.length)]!;
@@ -264,6 +327,7 @@ describe("every President there could be", () => {
         null,
       ]);
       const disaster = one(at("disaster"), [null, null, "month", "year"]);
+      const hazard = one(at("hazard"), HAZARDS);
       const keys = [
         second ? "term2" : "term1",
         one(at("votes"), ["now.more", "now.fewer"]),
@@ -274,13 +338,7 @@ describe("every President there could be", () => {
         one(at("vice"), ["vp.same", "vp.new"]),
         ...(congress ? [`congress.${congress}`] : []),
         ...(trouble.length ? ["trouble", `trouble.${year}`] : [year]),
-        ...(disaster
-          ? [
-              "disaster",
-              `dis.${disaster}`,
-              `hz.${one(at("hazard"), ["flood", "storm", "wildfire"])}`,
-            ]
-          : []),
+        ...(disaster ? ["disaster", `dis.${disaster}`, `hz.${hazard}`] : []),
       ];
       const stands = [...INAUGURAL_WORDS.named].map((question): SpokenStand => {
         const side = one<StandSide>(at(question), [
@@ -322,22 +380,25 @@ describe("every President there could be", () => {
                 : stands,
         pull: new Map(),
         firstTerm: [],
-        fills: {},
-        hazard: null,
+        // The words an office, a Vice President and a policy fill are the drawn
+        // world's; a disaster's are its own, and are missing without one.
+        fills: { ...fills, ...disasterFills(disaster ? hazard : null) },
+        hazard: disaster ? hazard : null,
       } as unknown as InauguralFacts;
       const voices = Object.entries(RULES.voices).filter(([voice]) =>
         canSpeak(voice as Voice, facts),
       );
       if (!voices.length) silent.set("no voice can speak", keys.join(" "));
       spoken += voices.length;
-      for (const [voice, row] of voices) {
+      for (const [voice] of voices) {
         const speaker = {
           facts,
           voice: voice as Voice,
           tie: (key: string) => tieOf(String(n), key),
         };
         try {
-          (row.formal ? buildFormal : buildEveryday)(speaker);
+          for (const fault of wordFaults(fitted(speaker, official).sentences))
+            silent.set(`${voice}: ${fault}`, keys.join(" "));
         } catch (error) {
           silent.set((error as Error).message, keys.join(" "));
         }
@@ -346,5 +407,5 @@ describe("every President there could be", () => {
     expect(Object.fromEntries(silent), SEED).toEqual({});
     // Hardly anyone loses a voice this way: seven of the eight, on average.
     expect(spoken / TRIES, SEED).toBeGreaterThan(7);
-  });
+  }, 180_000);
 });

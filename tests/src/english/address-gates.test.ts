@@ -45,9 +45,7 @@ describe("the address planner's occasion and time", () => {
     ])
       expect(out, text).toContain(text);
     // A line about the year ahead still plays.
-    const kept = offered("state-of-the-union", "term-under-a-year").concat(
-      offered("state-of-the-union", "term-under-a-year"),
-    );
+    const kept = offered("state-of-the-union", "term-under-a-year");
     expect(
       kept.some((part) => / this year\b/.test(part.text)),
       "a look-ahead 'this year' line",

@@ -302,7 +302,8 @@ export function buildEveryday(
     );
   };
   const choose = (rows: readonly SpeechPart[]) =>
-    // Where parts serve about equally the world settles it, so the tie counts beside the score.
+    // The seed's number is added to the score, so it can put a part ahead of one that scores
+    // up to a point higher, not only settle a tie.
     best(
       rows,
       (part) => score(part) + tie(`part/${part.id}`),

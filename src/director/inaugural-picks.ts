@@ -3,8 +3,11 @@
  * true today, how one is chosen over another, the stands the President speaks
  * on, and what the first term did (src/director/inaugural-everyday.ts and
  * inaugural-formal.ts build with them). A part is chosen for what it says
- * about this world and this President; where two serve equally, the world's
- * seed settles it, the way every wording in the game is settled.
+ * about this world and this President. The world's seed gives each part a number
+ * from 0 to 1. A formal speech reads it only to settle a tie. An everyday speech
+ * adds it to the part's score, so it can also put a part ahead of one that
+ * scores up to a point higher. A voice, a kind of speech and the stands are
+ * scored without it, and it settles only their ties.
  */
 import inauguralData from "./data/inaugural.json" with { type: "json" };
 import { stableHash } from "../core2/kernel/ids";
@@ -112,7 +115,7 @@ export interface PickedSpeech {
 export interface Speaker {
   readonly facts: InauguralFacts;
   readonly voice: Voice;
-  /** Where a tie falls for a key, from 0 to 1, by the world's seed. */
+  /** A key's number from 0 to 1, by the world's seed: it settles ties, and an everyday speech adds it to a part's score. */
   readonly tie: (key: string) => number;
 }
 

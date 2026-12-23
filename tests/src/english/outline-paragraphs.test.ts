@@ -296,7 +296,6 @@ describe("addresses as recorded", () => {
     const misses: string[] = [];
     for (const kind of [
       "state-of-the-union",
-      "state-of-the-union",
       "state-of-the-state",
       "town-address",
     ]) {
