@@ -85,7 +85,8 @@ export type DepartureRate = (placeId: string, age: number) => number;
  * The place a person's records say they came from: their recorded birthplace
  * when it is outside the county (src/core2/person-birthplace.ts), and none
  * when it is inside; with no birthplace on record, a parent living outside
- * the county.
+ * the county, where none lives in it: someone with a parent here came with
+ * that parent, not from the other one.
  */
 function originOf(
   core: Readonly<CoreState>,
@@ -97,13 +98,46 @@ function originOf(
     return here.has(born.placeId)
       ? undefined
       : { placeId: born.placeId, recordId: born.id };
-  for (const fact of person.pastFacts ?? []) {
-    if (!["family:parent", "family:other-parent"].includes(fact.kind)) continue;
+  const parents = (person.pastFacts ?? []).flatMap((fact) => {
+    if (!["family:parent", "family:other-parent"].includes(fact.kind))
+      return [];
     const parent = core.people.get(fact.facts?.otherPersonId as PersonId);
-    if (parent?.alive && !here.has(parent.placeId))
-      return { placeId: parent.placeId, recordId: fact.id };
-  }
-  return undefined;
+    return parent?.alive
+      ? [{ placeId: parent.placeId, recordId: fact.id }]
+      : [];
+  });
+  return parents.some((parent) => here.has(parent.placeId))
+    ? undefined
+    : parents[0];
+}
+
+/** A person as opening them will leave them: with the birthplace their open writes, none of it written here. */
+function withBirthplace(
+  core: Readonly<CoreState>,
+  person: PersonState,
+  placeId: string | undefined,
+): PersonState {
+  if (placeId === undefined) return person;
+  return {
+    ...person,
+    pastFacts: [
+      ...(person.pastFacts ?? []),
+      {
+        id: `${person.id}:birthplace`,
+        date: makeIsoDate(person.birthDate),
+        kind: BIRTHPLACE,
+        summary: "birthplace",
+        source: {
+          tag: "ESTIMATED",
+          asOf: core.date,
+          citation:
+            "Where the moves rule reads a relative's birthplace before their past is written (the one their open writes).",
+          estimatedFrom: "src/core2/modules/people.ts bornWhere",
+        },
+        facts: { placeId },
+      },
+    ],
+  };
 }
 
 /** A person's birthplace fact, the one record of where they were born. */
@@ -329,32 +363,11 @@ function moveRecords(
       ? (other) => {
           const window2 = ownWindowOf(core, other);
           if (!window2) return undefined;
-          // The person as opening them will leave them: with the birthplace
-          // their open writes, none of it written here.
-          const placeId = birthplaceToWrite?.(other);
-          const opened =
-            placeId === undefined
-              ? other
-              : {
-                  ...other,
-                  pastFacts: [
-                    ...(other.pastFacts ?? []),
-                    {
-                      id: `${other.id}:birthplace`,
-                      date: makeIsoDate(other.birthDate),
-                      kind: BIRTHPLACE,
-                      summary: "birthplace",
-                      source: {
-                        tag: "ESTIMATED" as const,
-                        asOf: core.date,
-                        citation:
-                          "Where the moves rule reads a relative's birthplace before their past is written (the one their open writes).",
-                        estimatedFrom: "src/core2/modules/people.ts bornWhere",
-                      },
-                      facts: { placeId },
-                    },
-                  ],
-                };
+          const opened = withBirthplace(
+            core,
+            other,
+            birthplaceToWrite?.(other),
+          );
           return moveRecords(api, window2, rate, [opened], worldFrom, true)[0]
             ?.date;
         }
@@ -660,6 +673,50 @@ export function pastMovesFor(
     }
     recordPreStartLater(core, moduleId, rows, { person: person.id });
   }
+}
+
+/**
+ * Where a relative living elsewhere was born when a parent lives in the world:
+ * where that parent lived that day, by their own move into the county. The
+ * move is read the same whether or not the parent's past is written yet, so
+ * who is opened first changes nothing. A parent who raised them in the town
+ * comes before one living elsewhere. None where no parent is on record.
+ */
+export function bornWhereParentLived(
+  core: CoreState,
+  person: Readonly<PersonState>,
+  rate: DepartureRate,
+  birthplaceToWrite: (person: PersonState) => string | undefined,
+): string | undefined {
+  const parents = (person.pastFacts ?? []).flatMap((fact) => {
+    if (!["family:parent", "family:other-parent"].includes(fact.kind))
+      return [];
+    const parent = core.people.get(fact.facts?.otherPersonId as PersonId);
+    return parent ? [parent] : [];
+  });
+  const parent = parents.find((row) => row.tier !== "husk") ?? parents[0];
+  if (!parent) return undefined;
+  const window = ownWindowOf(core, parent);
+  const world = preStartWindowOf(core);
+  const held = preStartHistory(core, {
+    kind: PERSON_MOVED_IN,
+    personId: parent.id,
+  })[0];
+  const came =
+    held ??
+    (window && world
+      ? moveRecords(
+          coreAPI(core),
+          window,
+          rate,
+          [withBirthplace(core, parent, birthplaceToWrite(parent))],
+          world.from,
+          true,
+        )[0]
+      : undefined);
+  if (!came || person.birthDate >= came.date) return parent.placeId;
+  const from = String(came.facts?.fromPlaceId);
+  return townWithin(core, parent.id, from) ?? from;
 }
 
 export interface Residence {

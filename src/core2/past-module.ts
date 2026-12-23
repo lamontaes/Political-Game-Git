@@ -324,6 +324,7 @@ export {
   PERSON_MOVED_IN,
   PERSON_MOVED_WITHIN,
   bornIn,
+  bornWhereParentLived,
   hasParentHere,
   pastMovesFor,
   pastMovesHistory,

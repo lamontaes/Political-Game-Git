@@ -43,6 +43,7 @@ import { OPENING_KIN } from "../opening-kin";
 import {
   PAST_WORK_SPELL,
   bornIn,
+  bornWhereParentLived,
   hasParentHere,
   pastMovesFor,
   pastMovesHistory,
@@ -748,8 +749,9 @@ function writePast(core: CoreState, person: PersonState): void {
 /**
  * A person opened with no record of where they were born (a resident the
  * opening's families did not reach, a person an engine made to hold a role)
- * gets one now, from the same draw a grown resident's opening birthplace
- * takes (src/core2/person-birthplace.ts): their state's shares of where its
+ * gets one now: where a parent in the world lived that day
+ * (`bornWhereParentLived`), else from the same draw a grown resident's opening
+ * birthplace takes (src/core2/person-birthplace.ts): their state's shares of where its
  * people were born, held to their citizenship. Born outside their state, the
  * record names that state or abroad, and the moves pass brings them from it;
  * born in it, the place they live stands for where in the state, because no
@@ -794,6 +796,14 @@ function birthplaceToWrite(
     )
   )
     return undefined;
+  // Someone with a parent in the world was born where that parent lived.
+  const withParent = bornWhereParentLived(
+    core,
+    person,
+    departureRateFor,
+    (parent) => birthplaceToWrite(core, parent),
+  );
+  if (withParent !== undefined) return withParent;
   const place = corePlaceByJurisdictionId(person.placeId as never);
   const stateKey = place?.stateJurisdictionKey;
   const outside = stateKey
