@@ -17,7 +17,7 @@ import {
 } from "../../src/bench/office";
 import { seatView } from "../../src/bench/legislature";
 import { BenchPlayer } from "../../src/bench/player";
-import { buildBenchWorld } from "../../src/bench/world";
+import { buildBenchWorld, OPENING_WARMUP_DAYS } from "../../src/bench/world";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
@@ -79,6 +79,8 @@ export function playAs(
     const world = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
+      // The month New Game lives through before day one: without it a test plays a first day no player sees.
+      warmUpDays: OPENING_WARMUP_DAYS,
     });
     const core = world.core as CoreState;
     const api = coreAPI(core);
