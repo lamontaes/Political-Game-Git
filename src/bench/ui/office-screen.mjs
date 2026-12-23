@@ -8,37 +8,11 @@ import {
   peopleSentence,
 } from "./strips.mjs";
 import { pager } from "./pager.mjs";
-import {
-  moneyWords,
-  dateWords,
-  capitalized,
-} from "../../english/plain-words.mjs";
+import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { listRow } from "./list-row.mjs";
 import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { line, labeled } from "./text.mjs";
-
-/**
- * A department-head meeting's row: the hours the engine kept as a number, said
- * by count to the nearest half hour, and the head's name from the record
- * (`withName`, empty when the record holds none). The controls file keeps
- * the duration as a lowercase phrase; the row's first letter is capitalized here.
- */
-export function meetRowWords(meet, act) {
-  const m = meet ?? {};
-  const hours = Math.round(Number(act.detail) * 2) / 2;
-  const duration =
-    hours === 0.5
-      ? m.half
-      : hours === 1
-        ? m.one
-        : (m.many ?? "").replace("{hours}", String(hours));
-  const said = (act.withName ? m.withName : m.withoutName)
-    .replace("{duration}", duration)
-    .replace("{name}", act.withName ?? "");
-  // The lines are phrases ("an hour"); the row starts with a capital.
-  return capitalized(said);
-}
 
 /**
  * The name of an act on "What you have done": the English bank's for the acts a mayor or a member
@@ -71,8 +45,17 @@ export function actValue(act, words) {
   return phrase.charAt(0).toUpperCase() + phrase.slice(1);
 }
 
-/** An act's words and how it came about ("Decided for me"), with neither missing its place. */
+/**
+ * What a row says beside its date: a duty let go by, its own line; a vote they were not at, why; an
+ * act, its words and how it came about ("Decided for me"), with neither missing its place.
+ */
 export function actRow(act, words) {
+  if (act.line) return act.line;
+  if (act.how === "absent") {
+    const why = words.absent?.[act.detail];
+    if (!why) throw new Error(`A missed vote has no words for ${act.detail}.`);
+    return why;
+  }
   const came =
     act.how === "own-choice"
       ? words.ownChoice
@@ -85,7 +68,7 @@ export function actRow(act, words) {
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length && !v.unpaid.length)
-    return { seat: [], stops: [], budget: [], deals: [] };
+    return { seat: [], stops: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
   const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
@@ -289,12 +272,11 @@ export async function officeParts(ctx) {
             paged(
               v.acts.map((a) =>
                 ctx.row(
-                  `${dateWords(a.date)} · ${actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
-                  a.how === "absent"
-                    ? (words.absent?.[a.detail] ?? "")
-                    : a.kind === "meet-department-head"
-                      ? meetRowWords(words.meet, a)
-                      : actRow(a, words),
+                  // A duty let go by is a line of its own; an act has a name and what came of it.
+                  a.line
+                    ? dateWords(a.date)
+                    : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
+                  actRow(a, words),
                 ),
               ),
               {
@@ -309,38 +291,6 @@ export async function officeParts(ctx) {
         ]
       : []),
   ];
-  // The budget you may send now: the change to each line, in steps of its amount.
-  const budget = v.budget
-    ? [
-        stripSection(
-          1,
-          ctx.controls.budgetEditor.title,
-          paged(
-            v.budget.lines.map((row) =>
-              labeled(
-                `${row.name} ${ctx.roundedMoney(row.amountMinor)}`,
-                select({
-                  options: [-20, -10, 0, 10, 20].map((pct) => {
-                    const minor = Math.round((row.amountMinor * pct) / 100);
-                    return {
-                      value: minor,
-                      label: ctx.controls.budgetEditor[String(pct)],
-                      selected: row.changeMinor === minor,
-                    };
-                  }),
-                  onChange: async (changeMinor) => {
-                    await ctx.post(
-                      `/api/office/budget-line?${new URLSearchParams({ line: row.line, changeMinor })}`,
-                    );
-                  },
-                }),
-              ),
-            ),
-            { rows: 5, columns: 2, rowHeight: 56, className: "office-paged" },
-          ),
-        ),
-      ]
-    : [];
   // The deal to offer each colleague who votes on a bill of yours when you talk to them.
   const deals = (v.deals ?? []).map((bill) =>
     stripSection(
@@ -368,5 +318,5 @@ export async function officeParts(ctx) {
       ),
     ),
   );
-  return { seat, stops, budget, deals };
+  return { seat, stops, deals };
 }

@@ -294,7 +294,11 @@ function playRace(
     for (let guard = 0; core.date < date && guard < 400; guard++) {
       if (player.pollingPlace && running)
         try {
-          player.markBallot(running, me);
+          const race = player.pollingPlace.contests.find((c) =>
+            c.seatIds.includes(running!),
+          );
+          player.markBallot(race?.id ?? running, me);
+          player.castVotes();
         } catch (error) {
           notes.push(`no ballot of their own: ${(error as Error).message}`);
         }

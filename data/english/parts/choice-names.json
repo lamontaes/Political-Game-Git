@@ -1146,27 +1146,6 @@
       "date": "2026-11-19"
     },
     {
-      "key": "choice-names.meet-department-head.see-a-department-head",
-      "move": "meet-department-head",
-      "kind": "spoken",
-      "text": "See a department head.",
-      "uses": [
-        {
-          "move": "meet-department-head",
-          "subject": "action",
-          "role": "meet-department-head",
-          "choice": "meet-department-head"
-        }
-      ],
-      "tag": {
-        "move": "control-name"
-      },
-      "transcriptsUsing": 0,
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
-    },
-    {
       "key": "choice-names.name-department-head.appoint-a-department-head",
       "move": "name-department-head",
       "kind": "spoken",

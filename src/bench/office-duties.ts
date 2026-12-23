@@ -5,12 +5,12 @@
  * The words are the labels in controls.json; nothing here is stored.
  */
 import { spokenDesignation } from "../english/bill-names";
+import { governmentProperName } from "../core2/government-proper-name";
 import { officeInSentence } from "../core2/person-work";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { townNameOf } from "../core2/place-lookup";
 import { capitalized, dateWords } from "../english/plain-words.mjs";
 import {
-  appointmentsIn,
   orderQuestionOf,
   postsToFill,
   statePostsToFill,
@@ -34,7 +34,6 @@ import {
   OFFICE_DAY_MODULE_ID,
   officeHost,
   pendingBillsOf,
-  petitionerOf,
   stateDaysAhead,
   stateOfficeOf,
   type Duty,
@@ -44,7 +43,7 @@ import {
   type StateDayEntry,
 } from "../core2/modules/office-day";
 import { officeById } from "../core2/modules/offices";
-import { lawChain } from "../core2/modules/laws";
+import { custodyPersonOf } from "../core2/modules/justice";
 import { ribbonsToCut } from "../core2/budgets-treasury";
 import { outletTelling } from "../core2/modules/press";
 import { partyName } from "../core2/party-sides";
@@ -113,6 +112,38 @@ const titleOf = (
   return post && officeInSentence(post.title);
 };
 
+/** An outlet's name as a sentence says it ("the Wendell Gazette", "KTVX"). */
+export function outletSaid(
+  core: CoreState,
+  organizationId: string,
+): string | undefined {
+  const name = core.organizations.get(organizationId as EntityId)?.name;
+  return name && outletTelling(coreAPI(core), organizationId, name)?.the
+    ? `the ${name}`
+    : name;
+}
+
+/** The people a local duty is with, by the record it comes from: the ones its line names and the room shows. */
+export function dutyPeople(core: CoreState, duty: Duty): string[] {
+  if (duty.kind === "office-hours")
+    return [
+      ...new Set(officeCases(core, duty.personId).map((row) => row.personId)),
+    ];
+  return duty.kind === "talk-to-colleague" ? [duty.targetId] : [];
+}
+
+/** The people a state officeholder's entry is with. A prisoner asking for clemency is not in the room. */
+export function stateDutyPeople(
+  core: CoreState,
+  personId: string,
+  entry: StateDayEntry,
+): string[] {
+  const api = coreAPI(core);
+  return entry.kind === "legislative-leaders"
+    ? [...legislativeLeaders(api, stateOfficeOf(api, personId)!.stateKey)]
+    : [];
+}
+
 /** What a local duty is, in the words of the record it comes from. */
 export function dutyLine(core: CoreState, duty: Duty): string {
   const api = coreAPI(core);
@@ -132,23 +163,8 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       return say(kind, { place: townNameOf(core) });
     case "interview": {
       const outlet = interviewOutlet(api, personId);
-      const name =
-        outlet &&
-        core.organizations.get(outlet.organizationId as EntityId)?.name;
       return say(kind, {
-        outlet:
-          name && outletTelling(api, outlet.organizationId, name)?.the
-            ? `the ${name}`
-            : name,
-      });
-    }
-    case "meet-department-head": {
-      const head = appointmentsIn(api, lawChain(api).townPlaceId).find(
-        (row) => row.holderId === targetId,
-      );
-      return say(kind, {
-        name: personName(core, targetId),
-        title: head && officeInSentence(head.title),
+        outlet: outlet && outletSaid(core, outlet.organizationId),
       });
     }
     case "talk-to-colleague":
@@ -170,7 +186,12 @@ export function dutyLine(core: CoreState, duty: Duty): string {
       const office = officeById(api, targetId);
       return say(kind, {
         place:
-          office?.level === "county" ? office.governmentName : townNameOf(core),
+          office?.level === "county" && office.governmentName
+            ? governmentProperName(
+                office.governmentName,
+                office.jurisdiction ?? "",
+              )
+            : townNameOf(core),
       });
     }
     case "propose-budget": {
@@ -224,8 +245,22 @@ function billWith(core: CoreState, { personId, targetId }: Duty): string {
   return spokenDesignation(bill.number, bill.form.kind);
 }
 
+/** The committee a state entry is about, as a sentence says it ("labor and commerce"). */
+export const committeeSaid = (subject: string): string | undefined =>
+  (controls.officeDuties.committees as Record<string, string>)[
+    subject.slice(subject.lastIndexOf(":") + 1)
+  ];
+
+/** A committee's name standing alone ("Labor and commerce committee"). */
+export const committeeHeading = (subject: string): string =>
+  say("committee", { committee: committeeSaid(subject) });
+
+/** The order a governor's entry is about, by the bill catalog's name for it. */
+export const orderSaid = (subject: string): string | undefined =>
+  policyNames()[orderQuestionOf(subject) ?? ""];
+
 /** A state officeholder's entry, in the words of the record it comes from. */
-function stateLine(
+export function stateDutyLine(
   core: CoreState,
   personId: string,
   entry: StateDayEntry,
@@ -237,11 +272,7 @@ function stateLine(
       return say(entry.kind, { body: bodyOf(api, office.officeId)?.bodyName });
     case "committee":
     case "interim-committee":
-      return say(entry.kind, {
-        committee: (controls.officeDuties.committees as Record<string, string>)[
-          entry.subject.slice(entry.subject.lastIndexOf(":") + 1)
-        ],
-      });
+      return say(entry.kind, { committee: committeeSaid(entry.subject) });
     case "caucus":
       return say(entry.kind, { party: partyName(office.party) ?? undefined });
     case "appointment":
@@ -250,10 +281,10 @@ function stateLine(
       });
     case "executive-order":
       return say(entry.kind, {
-        order: policyNames()[orderQuestionOf(entry.subject) ?? ""],
+        order: orderSaid(entry.subject),
       });
     case "legislative-leaders": {
-      const leaders = legislativeLeaders(api, office.stateKey);
+      const leaders = stateDutyPeople(core, personId, entry);
       return say(entry.kind, {
         names: leaders.length
           ? namesSaid(leaders.map((id) => personName(core, id)))
@@ -261,7 +292,7 @@ function stateLine(
       });
     }
     case "clemency": {
-      const petitioner = petitionerOf(api, office.stateKey, entry.subject);
+      const petitioner = custodyPersonOf(api, entry.subject);
       return say(entry.kind, {
         name: petitioner && personName(core, petitioner),
       });
@@ -270,6 +301,11 @@ function stateLine(
       return say(entry.kind);
   }
 }
+
+/** One of the president's two yearly duties to Congress. */
+export const federalDutyLine = (
+  kind: "budget-request" | "joint-address",
+): string => say(kind);
 
 /**
  * Every coming duty of the offices the person being played holds, through a
@@ -315,7 +351,8 @@ export function officeDutyItems(
   const said = new Map<string, string>();
   for (const entry of stateDaysAhead(api, personId, from, through)) {
     const series = `${entry.kind}:${entry.subject}`;
-    if (!said.has(series)) said.set(series, stateLine(core, personId, entry));
+    if (!said.has(series))
+      said.set(series, stateDutyLine(core, personId, entry));
     out.push({
       date: entry.date,
       line: said.get(series)!,

@@ -5,11 +5,15 @@ import {
   ordersDecide,
   ordersView,
 } from "../../../src/bench/office";
+import { personName } from "../../../src/bench/legislature";
 import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
+import headlines from "../../../data/english/parts/headlines.json" with { type: "json" };
+import news from "../../../data/english/parts/news.json" with { type: "json" };
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { storyScene } from "../../../src/bench/story";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   appointmentsIn,
@@ -34,6 +38,7 @@ import {
   playToTownDisaster,
   type DrawnTown,
 } from "../../support/town-disasters";
+import { leaving } from "../../support/office-play";
 import {
   purposeScene,
   replyInScene,
@@ -47,6 +52,20 @@ import {
 // the engine writes for any other governor). Draw and wait: a place from all 56 whose county's
 // exposure builds a disaster that begins within the world's first four weeks, under a governor with
 // the emergency power. The disaster is the disasters engine's own, reached by playing the days to it.
+/** Every wording a word list holds for an emergency that ran out, filled with who and what it was about. */
+const lapsedWordings = (
+  bank: { parts: readonly unknown[] },
+  choice: string,
+  said: Readonly<Record<string, string>>,
+) =>
+  (bank.parts as { text: string; uses?: { move: string; choice: string }[] }[])
+    .filter((part) =>
+      part.uses?.some(
+        (use) => use.move === "emergency-lapsed" && use.choice === choice,
+      ),
+    )
+    .map((part) => part.text.replace(/\{(\w+)\}/g, (_, slot) => said[slot]!));
+
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
 const MONTHS = 2;
 /** The days a governor is played day by day before the disaster: the draw keeps a town whose disaster begins within them. */
@@ -114,7 +133,7 @@ function worldAtDisaster(playerIsGovernor: boolean) {
         // The governor's desk: orders and posts the player sets aside, as a player who is not
         // answering today would.
         for (const item of ordersView(core))
-          ordersDecide(core, item.entryId, "decline");
+          ordersDecide(core, item.entryId, leaving(item.answers));
         player.resume({ kind: "stop", pauseId: packet.pauseId });
       } else if (packet?.kind === "choice")
         player.resume({ kind: "own-choice", pauseId: packet.pauseId });
@@ -276,26 +295,31 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
     const closes = addDays(makeIsoDate(hazard.date), 30);
     if (!world.director.ledger.people.has(playerId))
       world.director.watch(core, playerId);
-    // The governor leaves it undecided: the first meeting's question, a return meeting's "not yet" (no reply that settles), so the scene closes and the offer is still theirs.
+    // The governor leaves it undecided: they ask the first meeting's question, and walk out of a return
+    // meeting by the talk box's own Leave, which says nothing (purpose-arcs.json), so the offer is still theirs.
+    const left = new Set<string>();
     const leave = (entry: ScheduleEntry): boolean => {
       const scene = purposeScene(core, world.director, playerId, entry, {
         typeKey: "emergency-briefing",
       });
       if (scene?.kind !== "composed") return false;
       const replies = scene.scene.talk.tree.replies;
-      const ask = replies.findIndex(
-        (reply) => reply.line.move === "ask" || reply.line.move === "leave",
-      );
+      left.add(entry.momentId);
+      // The player's own way out of any of them: the talk box offers Leave.
       expect(
-        ask,
+        storyScene(core, world.director, playerId, entry.momentId, 540).talk
+          ?.mayLeave,
         `${where}: no way to leave it undecided`,
-      ).toBeGreaterThanOrEqual(0);
+      ).toBe(true);
+      const ask = replies.findIndex((reply) => reply.line.move === "ask");
       // A return meeting has no question to ask (it was answered the first time).
       expect(
         replies.some((reply) => reply.line.move === "ask") &&
           entry.momentId.includes("~again~"),
         `${where}: a return meeting offers the question again`,
       ).toBe(false);
+      if (entry.momentId.includes("~again~")) return true;
+      expect(ask, `${where}: nothing to ask`).toBeGreaterThanOrEqual(0);
       return !!replyInScene(core, world.director, playerId, entry, [ask], {
         typeKey: "emergency-briefing",
       });
@@ -313,6 +337,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
         ?.schedule.find(
           (row) =>
             row.stop &&
+            !left.has(row.momentId) &&
             !row.answered?.includes("emergency-briefing") &&
             row.bindings.some((bind) => bind.typeKey === "emergency-briefing"),
         );
@@ -322,7 +347,7 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       } else if (player.pollingPlace) player.leavePolls();
       else if (packet?.kind === "stop") {
         for (const item of ordersView(core))
-          ordersDecide(core, item.entryId, "decline");
+          ordersDecide(core, item.entryId, leaving(item.answers));
         leaveHoldsToCharacter(core);
         player.resume({ kind: "stop", pauseId: packet.pauseId });
       } else if (packet?.kind === "choice")
@@ -373,12 +398,23 @@ describe(`the governor's briefing room (seed ${seed})`, () => {
       facts: { sourceRecordId: lapsed!.id },
     } as never);
     const headline = worded?.headline ?? "";
+    const said = {
+      name: personName(core, governorId),
+      disaster: String(hazard.facts?.incidentType)
+        .toLowerCase()
+        .replace(/\//g, " or "),
+    };
     console.log(
       `emergency-briefing: printed "${headline}" / "${worded?.lede ?? ""}"`,
     );
-    expect(headline, where).toMatch(/no emergency (declared )?over the /i);
+    // Any wording the game's own lists hold for it, said of this governor and this disaster.
+    expect(lapsedWordings(headlines, "headline", said), where).toContain(
+      headline,
+    );
     // No headline alone: the story also prints its lede.
-    expect(worded?.lede ?? "", where).toMatch(/no emergency/i);
+    expect(lapsedWordings(news, "lede", said), where).toContain(
+      worded?.lede ?? "",
+    );
     expect(
       api.moduleState(EXECUTIVE_MODULE_ID).table("emergencies").rows().length,
       where,

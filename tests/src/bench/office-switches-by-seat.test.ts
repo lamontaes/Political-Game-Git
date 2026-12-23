@@ -42,7 +42,8 @@ describe("the MEETINGS switch shows only where the seat's body meets", () => {
         members(api, r.office.id).length >= 3 &&
         members(api, r.office.id).every((t) => t.personId);
       const state = townSeats(api).find(
-        (r) => r.office.level === "state" && named(r),
+        // A seat in the legislature: a state's other boards (Georgia's public service commission) meet, and have no floor.
+        (r) => r.office.kind.startsWith("legislature-") && named(r),
       );
       const city = townSeats(api).find(
         (r) => r.office.level === "city" && named(r),
@@ -61,6 +62,11 @@ describe("the MEETINGS switch shows only where the seat's body meets", () => {
       const note = `${place.name} (${place.seed})`;
       expect(keysOf(state.office.id), `${note}: state representative`).toEqual([
         "floor",
+        "cases",
+        "hearing",
+        "committee",
+        "caucus",
+        "colleagues",
       ]);
       expect(keysOf(city.office.id), `${note}: council member`).toContain(
         "meetings",

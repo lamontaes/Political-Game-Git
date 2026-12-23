@@ -272,9 +272,16 @@ export const billsRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/orders",
     run: async ({ url, send }) => {
+      const entryId = url.searchParams.get("entryId") ?? "";
+      // No longer waiting (the day moved, or another stop cleared it): the desk shows what is.
+      const waiting = ordersView(requireCore());
+      if (!waiting.some((row) => row.entryId === entryId)) {
+        send(200, waiting);
+        return;
+      }
       const asked = ordersDecide(
         requireCore(),
-        url.searchParams.get("entryId") ?? "",
+        entryId,
         url.searchParams.get("how") ?? "",
         url.searchParams.get("nomineeId") ?? undefined,
       );

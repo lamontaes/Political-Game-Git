@@ -14,6 +14,7 @@
 import { composeScene } from "../../director/scene";
 import type { PersonId } from "../../core2/types";
 import type { DevView } from "../dev-views";
+import { unopenedScenes } from "../unopened-scenes";
 
 const view: DevView = {
   name: "director-day",
@@ -26,6 +27,7 @@ const view: DevView = {
     bound: "Staged as",
     held: "Held back",
     closed: "Closed as a journal line",
+    unopened: "Never seen, it did not open",
     firstLine: "First line opened on",
     filledBy: "Filled by",
     nothing: "The director weighed no moments this day.",
@@ -41,6 +43,7 @@ const view: DevView = {
       "season-cap": "The scene's season was full",
       "nothing-changed": "Nothing had changed since it last played",
       "nothing-to-ask": "There was nothing to ask that the game can settle",
+      unopened: "It did not open, so nobody saw it",
     },
     timings: { now: "Now", waiting: "Waiting for you" },
     board: "On the day's board",
@@ -90,6 +93,8 @@ const view: DevView = {
           bump(byOutcome, entry.outcome);
           for (const held of entry.heldBack ?? []) bump(byReason, held.reason);
           if (entry.closed) bump(byReason, entry.closed);
+          const unopened = unopenedScenes(core).get(entry.momentId);
+          if (unopened) bump(byReason, "unopened");
           if (entry.board?.cut) bump(byCut, entry.board.cut);
           for (const card of entry.board?.cards ?? [])
             if (card.cut) bump(byCut, card.cut);
@@ -105,6 +110,7 @@ const view: DevView = {
             date: entry.date,
             outcome: entry.outcome,
             closed: entry.closed ?? null,
+            unopened: unopened ?? null,
             rank: entry.rank,
             pace: entry.pace,
             cause: moment

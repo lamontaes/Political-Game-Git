@@ -934,14 +934,20 @@ export function postsToFill(
       })
       .map((row) => row.post),
   );
-  return townPosts(api)
-    .filter(
-      (spec) =>
-        !held.has(spec.key) &&
-        townAppointer(api, spec.appointedBy)?.personId === personId,
-    )
+  return postsNamedBy(api, personId)
+    .filter((spec) => !held.has(spec.key))
     .map((spec) => ({ key: spec.key, title: spec.title }));
 }
+
+/** The town posts this person appoints to, open or held: a mayor's, a county executive's, or a board member's where the board appoints. */
+const postsNamedBy = (api: CoreAPI, personId: string): readonly PostSpec[] =>
+  townPosts(api).filter(
+    (spec) => townAppointer(api, spec.appointedBy)?.personId === personId,
+  );
+
+/** Whether filling the town's own jobs is this person's to do. */
+export const namesTownPosts = (api: CoreAPI, personId: string): boolean =>
+  postsNamedBy(api, personId).length > 0;
 
 /**
  * The appointing official names someone to a town post: the person they

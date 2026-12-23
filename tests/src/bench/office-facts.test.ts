@@ -44,6 +44,7 @@ import {
 import { deskWaiting } from "../../../src/core2/modules/office-day";
 import { coreAPI, fillInCount } from "../../../src/core2/state";
 import {
+  askFor,
   playAs,
   playDays,
   type OfficePlay,
@@ -329,6 +330,8 @@ describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => 
         draw += 1
       ) {
         const play = playAs(role, `${seed}:${role}:${draw}`);
+        // Two of the questions start off (office-questions-start-off.test.ts); the facts behind them are kept ready.
+        askFor(play, "clemency", "name-department-head");
         places.push(play.where);
         // The player's hand is on the clock from the first day played.
         playDays(play, 1);
@@ -362,6 +365,7 @@ describe(`the facts behind what waits on an officeholder (draw ${seed})`, () => 
     const passed: string[] = [];
     for (let draw = 0; draw < 8; draw += 1) {
       const play = playAs("governor", `${seed}:missing:${draw}`);
+      askFor(play, "clemency");
       const { core, where } = play;
       playDays(play, 1);
       const named = GOVERNOR_DECIDES_CLEMENCY.includes(

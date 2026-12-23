@@ -1580,6 +1580,14 @@ export interface CustodyReferralRow {
   readonly status: "open" | "access-granted" | "moot";
 }
 
+/** Whose time in prison a custody record is, serving it or since let go. */
+export const custodyPersonOf = (
+  api: CoreAPI,
+  custodyId: string,
+): PersonId | undefined =>
+  (table(api, "custody").get(custodyId) as unknown as CustodyRow | undefined)
+    ?.personId;
+
 /**
  * The person serving a term in custody that a relative may bring to an
  * official: the custody row and its sentence's end, or undefined when the

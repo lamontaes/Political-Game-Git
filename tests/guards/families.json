@@ -489,6 +489,7 @@
         "src/core2/modules/president-acts.ts",
         "src/core2/modules/staff.ts",
         "src/core2/modules/constituent-cases.ts",
+        "src/core2/office-day-answers.ts",
         "src/core2/office-day-calendar.ts"
       ],
       "paths": [

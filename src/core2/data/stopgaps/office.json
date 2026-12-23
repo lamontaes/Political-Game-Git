@@ -233,5 +233,29 @@
     "addedAt": "2026-12-23",
     "replacement": "A pay row and weekly hours for each row office kind, from research, so the holder has an office job and is paid like the other local seats; Your office then shows pay.",
     "status": "open"
+  },
+  {
+    "id": "SG-OFFICE-whip-ask-no-panel",
+    "kind": "missing-mechanic",
+    "file": "src/core2/office-day-federal.ts",
+    "line": 138,
+    "whatItFakes": "A party whip's question to a member of Congress before a floor vote never reaches the player: the stop kind exists and stays off, with no switch, because no panel shows the question.",
+    "why": "The answer needs lines for the whip to say, which the story system owns.",
+    "replacement": "A panel or scene where the whip asks and the player answers, and its switch under Stop me for.",
+    "addedBy": "OFFICE-LOCAL",
+    "addedAt": "2026-12-22",
+    "status": "open"
+  },
+  {
+    "id": "SG-OFFICE-post-no-choice",
+    "kind": "missing-mechanic",
+    "file": "src/core2/office-day-duties.ts",
+    "line": 361,
+    "whatItFakes": "When a town or county job is open, the player can fill it or leave it open but cannot say who gets it: the character picks from the candidates.",
+    "why": "A named pick needs that person asked and their answer said, which the story system owns.",
+    "replacement": "The stop lists the candidates the search found, and the one the player names is asked.",
+    "addedBy": "OFFICE-LOCAL",
+    "addedAt": "2026-12-22",
+    "status": "open"
   }
 ]

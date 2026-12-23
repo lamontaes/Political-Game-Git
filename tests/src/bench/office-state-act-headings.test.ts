@@ -118,7 +118,11 @@ describe("a state legislator's acts at places drawn from all 56", () => {
       player.select(id);
       let result: ReturnType<typeof player.advance> = player.advance("week");
       for (let g = 0, weeks = 1; weeks < 12 && g < 5000; g++) {
-        if (player.pollingPlace) player.leavePolls();
+        if (player.pollingPlace) {
+          // The morning runs on once the polls are left, and a duty can open in it: play from what is held now.
+          player.leavePolls();
+          result = { ...result, packet: player.packet! };
+        }
         if (result.packet.kind === "complete") {
           result = player.advance("week");
           weeks++;
@@ -130,9 +134,18 @@ describe("a state legislator's acts at places drawn from all 56", () => {
           ...player.resume({ kind: "stop", pauseId: result.packet.pauseId }),
         };
       }
-      const kinds = new Set(
-        officeView(w.core, id).acts.map((a: { kind: string }) => a.kind),
-      );
+      const rows = officeView(w.core, id).acts as Array<{
+        kind: string;
+        detail: string;
+        line?: string;
+      }>;
+      // A duty let go by is a line of its own on the screen; every other row is an act with a name.
+      for (const row of rows.filter((r) => r.line !== undefined))
+        expect(row.line, `${place.name} (${place.seed})`).toMatch(
+          /^[A-Z][^{}]+$/,
+        );
+      const acts = rows.filter((r) => r.line === undefined);
+      const kinds = new Set(acts.map((a) => a.kind));
       const wanted = ["floor-session", "committee", "district-office"];
       if (!wanted.every((k) => kinds.has(k))) {
         passedOver.push(
@@ -147,10 +160,7 @@ describe("a state legislator's acts at places drawn from all 56", () => {
         expect(heading, note).not.toBe(kind);
         expect(heading, note).not.toMatch(/[{}]|undefined/);
       }
-      for (const act of officeView(w.core, id).acts as Array<{
-        kind: string;
-        detail: string;
-      }>) {
+      for (const act of acts) {
         if (!stateActs[act.kind]) continue;
         const said = actValue(act, words);
         const note = `${place.name} (${place.seed}): ${act.kind} ${act.detail}`;

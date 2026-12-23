@@ -1,4 +1,4 @@
-/* global process, URL, console, document */
+/* global process, URL, console */
 // Asking for endorsements is a scene (owner: every campaign act is a scene): the
 // campaign office with the player at it, each person asked the next Continue
 // with what they said, then the total; the campaign record's volunteer count
@@ -6,10 +6,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { chooseTrailAct } from "../../support/trail-act.mjs";
-import {
-  fileWhenFilingOpens,
-  newLifeWithARace,
-} from "../../support/start-life.mjs";
+import { filedInANewLife } from "../../support/start-life.mjs";
 import { openCampaignTrail } from "../../support/campaign-trail.mjs";
 
 const shots = process.argv[2];
@@ -31,22 +28,9 @@ try {
     birthMonth: 6,
     birthDay: 15,
   });
-  // A town with a race to file for within the two years the check waits.
-  const seed = await newLifeWithARace(page, base, person);
-  await page.reload();
-  await page.locator("#front-continue").click();
-  await page.waitForFunction(() =>
-    document.getElementById("card-name").textContent.trim(),
-  );
-  console.log(
-    "Seed:",
-    seed,
-    "Place:",
-    await page.locator("#card-place").innerText(),
-  );
-  // Filing opens on a set day: the weeks go by until a race is open.
-  const filed = (await fileWhenFilingOpens(page)).contestId;
-  assert.ok(filed, "the player could file for nothing in this town");
+  // A town with a race to file for within the two years the check waits. Filing opens on a set day:
+  // the weeks go by until a race is open.
+  await filedInANewLife(page, base, person);
   await openCampaignTrail(page);
   const ask = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/campaign/act",
