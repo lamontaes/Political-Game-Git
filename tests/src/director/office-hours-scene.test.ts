@@ -10,7 +10,7 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import caseRules from "../../../src/director/data/constituent-help-facts.json";
+import caseRules from "../../../src/core2/data/constituent-cases/problem-questions.json";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
@@ -28,7 +28,7 @@ const DRAWS = 4;
 const DAYS = 32;
 
 it("every condition on the kind of case names a kind the case engine opens", () => {
-  const kinds = Object.keys(caseRules.agencyByProblem.value);
+  const kinds = Object.keys(caseRules.problems);
   for (const [name, row] of Object.entries(
     arcVariants.families["constituent-help"].variants as Record<
       string,
@@ -140,6 +140,11 @@ it("someone out of work comes to the office and the scene plays", () => {
         typeKey: "office-hours",
         causeId: "another-visit",
         variant: "gary",
+      },
+      source: {
+        tag: "ESTIMATE",
+        citation: "Test: the same scene, told the player by somebody else.",
+        asOf: core.date,
       },
     });
     const again = play();

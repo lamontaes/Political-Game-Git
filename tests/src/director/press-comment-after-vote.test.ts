@@ -31,6 +31,11 @@ import { playedNode, type TreeNode } from "../../../src/director/scene-talk";
 // New premise (Words lead, Nov 15): a "why" is answered by the largest
 // reasons the roll holds, cited to the roll (`top-reason-*`), and a line says
 // only what its fact reads.
+// Now (Dec 22) the call is one scene written whole, and the player picks the
+// "why" themselves: the facts still hold the roll's largest reasons, the call
+// names the vote cast, and each reply is met by the line written for it. The
+// colleagues' places were drawn again, since a colleague's bill no longer
+// comes up in the old ones.
 interface Case {
   readonly who: string;
   readonly seed: string;
@@ -38,8 +43,6 @@ interface Case {
   readonly own: boolean;
   readonly vote: "yes" | "no";
   readonly tops: readonly string[];
-  /** Each path of moves the player taps, and the line its last reply says. */
-  readonly said: readonly { moves: readonly string[]; text: string }[];
 }
 const CASES: readonly Case[] = [
   {
@@ -49,36 +52,25 @@ const CASES: readonly Case[] = [
     own: true,
     vote: "yes",
     tops: ["top-reason-own-bill"],
-    said: [{ moves: ["answer"], text: "It's my bill. I believe in it." }],
   },
   {
     who: "a member voting on a colleague's bill",
-    seed: "yes-vote-6:0",
-    key: "0405140",
+    seed: "after-5",
+    key: "2923122",
     own: false,
     vote: "yes",
     tops: ["top-reason-own-view", "top-reason-people"],
-    said: [
-      { moves: ["answer"], text: "People here want it. I voted with them." },
-      {
-        moves: ["deflect", "answer"],
-        text: "I voted for it because I believe in it.",
-      },
-    ],
   },
   {
     who: "a member voting on a colleague's bill",
-    seed: "pr-1:0",
-    key: "4121215",
+    seed: "after-1",
+    key: "0138416",
     own: false,
     vote: "yes",
-    tops: ["top-reason-own-view", "top-reason-sponsor"],
-    said: [{ moves: ["answer"], text: "I trust the member who wrote it." }],
+    tops: ["top-reason-people", "top-reason-sponsor"],
   },
   // Against their own bill no reason is set (vote-stand-facts.ts reads the
-  // sponsor off the bill), so no line gives one: the two plain wordings say
-  // the vote and nothing more (Words lead, Nov 16; second reader's hold,
-  // upheld by the Account lead).
+  // sponsor off the bill).
   {
     who: "the author",
     seed: "yes-vote-6:0",
@@ -86,12 +78,6 @@ const CASES: readonly Case[] = [
     own: true,
     vote: "no",
     tops: [],
-    said: [
-      {
-        moves: ["answer"],
-        text: "When it came to the vote, I couldn't say yes.",
-      },
-    ],
   },
   {
     who: "the author",
@@ -100,16 +86,6 @@ const CASES: readonly Case[] = [
     own: true,
     vote: "no",
     tops: [],
-    said: [
-      {
-        moves: ["answer"],
-        text: "I couldn't vote for it. That's all there is to it.",
-      },
-      {
-        moves: ["refuse", "answer"],
-        text: "When it came to the vote, I couldn't say yes.",
-      },
-    ],
   },
   // Here the author's own view leans no, and still no reason is said.
   {
@@ -119,33 +95,45 @@ const CASES: readonly Case[] = [
     own: true,
     vote: "no",
     tops: [],
-    said: [
-      {
-        moves: ["answer"],
-        text: "When it came to the vote, I couldn't say yes.",
-      },
-    ],
   },
-  // A no on a colleague's bill that came up in play, with the member's own
-  // view leaning no.
   {
     who: "a member voting on a colleague's bill",
-    seed: "pr-44:0",
-    key: "5035725",
+    seed: "after-1",
+    key: "0138416",
     own: false,
     vote: "no",
     tops: ["top-reason-own-view"],
-    said: [
-      { moves: ["answer"], text: "I voted no because I don't believe in it." },
-      {
-        moves: ["deflect", "answer"],
-        text: "I voted against it. It wasn't right for Island Pond.",
-      },
-      {
-        moves: ["refuse", "answer"],
-        text: "I voted against it. Island Pond deserves better than that.",
-      },
-    ],
+  },
+];
+
+/**
+ * What the player taps, the line it says, and the reporter's line written for
+ * it: each reply is met by its own answer, never by another reply's.
+ */
+const TALK: readonly {
+  moves: readonly string[];
+  text: string;
+  back: RegExp;
+}[] = [
+  {
+    moves: ["answer"],
+    text: "Because I think it's right. I'd do it again tomorrow.",
+    back: /^Right for who\?/,
+  },
+  {
+    moves: ["tell"],
+    text: "Because of the people who called me about it.",
+    back: /^How many called\?/,
+  },
+  {
+    moves: ["refuse"],
+    text: "I'm not doing this in a hallway.",
+    back: /^Where, then\?/,
+  },
+  {
+    moves: ["answer", "disagree"],
+    text: "Then I'm going to have to go talk to them. They're not wrong to be mad.",
+    back: /^You're the first one tonight who's said that\./,
   },
 ];
 
@@ -235,6 +223,7 @@ function play(c: Case) {
       `Reporter: ${scene.talk.state.text}`,
     ];
     let last = "";
+    let answer = "";
     for (const move of moves) {
       const index = node!.replies.findIndex((r) => r.line.move === move);
       expect(
@@ -249,15 +238,20 @@ function play(c: Case) {
         }),
       ).toBeTruthy();
       last = reply.line.text;
+      answer = "";
       said.push(`You: ${last}`);
       node = reply.next ? playedNode(reply.next) : null;
+      answer = (node?.lines ?? [])
+        .filter((l) => l.role !== "narrator")
+        .map((l) => l.text)
+        .join(" ");
       for (const l of node?.lines ?? [])
         said.push(
           l.role === "narrator" ? `(${l.text})` : `Reporter: ${l.text}`,
         );
       if (node?.end?.close) said.push(`Reporter: ${node.end.close.text}`);
     }
-    return { said, last };
+    return { said, last, answer };
   };
   const offered: string[] = [];
   const all = (node: TreeNode, depth: string): void => {
@@ -280,10 +274,12 @@ it.each(CASES)(
     expect(keys).toContain(c.vote === "yes" ? "voted-yes" : "voted-no");
     expect(keys).toContain("acted");
     expect(keys.filter((key) => key.startsWith("top-reason-"))).toEqual(c.tops);
-    for (const { moves, text } of c.said) {
-      const { said, last } = walk(moves);
+    for (const { moves, text, back } of TALK) {
+      const { said, last, answer } = walk(moves);
       process.stdout.write(`${said.join("\n")}\n`);
       expect(last).toBe(text);
+      expect(answer).toMatch(back);
+      expect(said.join("\n")).toContain(`You voted ${c.vote} on `);
     }
     const wrong = c.vote === "yes" ? /I voted (no|against)/ : /I voted for/;
     for (const line of offered) expect(line).not.toMatch(wrong);
