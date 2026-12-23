@@ -34,6 +34,7 @@ import { keepsWhy } from "../why-kept";
 import { closenessBetween, ENCOUNTERS, householdIncome } from "./people";
 import { feelingBetween } from "../closeness";
 import {
+  MOST_OF_A_TRAIT,
   decisionLean,
   decisionTraitWeight,
   leanedScore,
@@ -1177,6 +1178,8 @@ function reach(
     readonly carriesPlatform: boolean;
     readonly weight: number;
     readonly rapport: number;
+    /** Face to face: a visit cools nobody who doesn't disagree (`visitMoves`). */
+    readonly inPerson?: boolean;
     readonly target?: number;
     readonly shownIds?: readonly string[];
   },
@@ -1193,9 +1196,10 @@ function reach(
     : null;
   const target = clamp(options.target ?? (agreement ?? 0) + options.rapport);
   const warmthBefore = before?.warmth ?? 0;
-  const warmthAfter = clamp(
-    warmthBefore + options.weight * (target - warmthBefore),
-  );
+  const moved = options.inPerson
+    ? visitMoves(options.weight, warmthBefore, target, agreement)
+    : options.weight * (target - warmthBefore);
+  const warmthAfter = clamp(warmthBefore + moved);
   const cause: CauseRow = {
     id: `cause:${voterId}:${campaign.candidateId}:${date}:${(before?.causes ?? 0) + 1}`,
     voterId,
@@ -1291,7 +1295,12 @@ export function touchImpression(
   return cause;
 }
 
-/** How a face-to-face meeting goes: both people's sociability, by the weight the parameters give it. */
+/**
+ * How pleasant a face-to-face meeting is: both people's sociability, over the
+ * traits' own span, by the weight the parameters give it. Never below zero: a
+ * quiet person at the door wins people more slowly, and nobody likes them less
+ * for being quiet (only disagreeing does that, `visitMoves`).
+ */
 function rapport(
   a: Readonly<Pick<PersonState, "traits">>,
   b: Readonly<Pick<PersonState, "traits">>,
@@ -1300,7 +1309,27 @@ function rapport(
     ((a.traits["people-mind-v1:sociability"] ?? 0) +
       (b.traits["people-mind-v1:sociability"] ?? 0)) /
     2;
-  return campaignParameter("rapportWeight") * social;
+  return (
+    campaignParameter("rapportWeight") *
+    Math.max(0, 1 + social / MOST_OF_A_TRAIT)
+  );
+}
+
+/**
+ * How far a meeting in person moves a voter toward what they make of it. Up,
+ * all the way; down, only by as much as they disagree with the candidate, so
+ * someone already fonder than the visit alone would leave them stays so.
+ */
+function visitMoves(
+  weight: number,
+  warmth: number,
+  target: number,
+  agreement: number | null,
+): number {
+  return Math.max(
+    weight * (target - warmth),
+    weight * Math.min(0, agreement ?? 0),
+  );
 }
 
 /** Family and friends hear about it from the person who was there. */
@@ -1757,6 +1786,7 @@ function walkWith(
         carriesPlatform: true,
         weight: campaignParameter("doorContactWeight"),
         rapport: rapport(canvasser, answers),
+        inPerson: true,
       },
     );
     if (!cause) continue;
@@ -1865,7 +1895,9 @@ function countedDoorWarmth(
   agreement: number,
 ): number {
   const target = clamp(agreement + rapport(canvasser, opener));
-  return clamp(campaignParameter("doorContactWeight") * target);
+  return clamp(
+    visitMoves(campaignParameter("doorContactWeight"), 0, target, agreement),
+  );
 }
 
 /** What a counted resident makes of the campaign's platform, from their record (`groupAgreement`, the rule a full person's agreement follows). */
@@ -5493,6 +5525,7 @@ export function makeStatements(
         weight: input.weight,
         rapport:
           input.faceToFace && speaker ? rapport(speaker, listener) / 2 : 0,
+        inPerson: input.faceToFace,
       },
     );
     if (!cause) continue;

@@ -5,6 +5,7 @@
  * the table read their act kinds here; formula decisions add the same trait
  * lean the chooser uses (`traitLean`), never a hand-picked trait sum.
  */
+import { PEOPLE_TRAIT_SCALE } from "./people-trait-pack";
 import table from "../../data/content/trait-decisions.json" with { type: "json" };
 import { bookkeeping } from "./bookkeeping";
 import { kindLean, traitLean } from "./trait-lean";
@@ -15,6 +16,11 @@ import { stopgap } from "./stopgaps";
 import { decisionKinds } from "./trait-decision-table";
 import { probeCallerSite, traitProbe } from "./trait-probe";
 import type { Affect, CoreState, PersonState } from "./types";
+
+/** The trait scale's top step: as far to one side of a trait as a person sits. */
+export const MOST_OF_A_TRAIT = Math.max(
+  ...PEOPLE_TRAIT_SCALE.steps.map((step) => step.magnitude),
+);
 
 /** A person's education and faith from their record; re-exported so the past reads it through this people entry. */
 export { profileFor } from "./opening-profile";
