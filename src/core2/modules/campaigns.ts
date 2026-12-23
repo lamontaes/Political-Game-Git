@@ -1178,7 +1178,7 @@ function reach(
     readonly carriesPlatform: boolean;
     readonly weight: number;
     readonly rapport: number;
-    /** Face to face: a visit cools nobody who doesn't disagree (`visitPull`). */
+    /** Face to face: a visit cools nobody who doesn't disagree (`visitMoves`). */
     readonly inPerson?: boolean;
     readonly target?: number;
     readonly shownIds?: readonly string[];
@@ -1196,10 +1196,10 @@ function reach(
     : null;
   const target = clamp(options.target ?? (agreement ?? 0) + options.rapport);
   const warmthBefore = before?.warmth ?? 0;
-  const pull = options.inPerson
-    ? visitPull(warmthBefore, target, agreement)
-    : target - warmthBefore;
-  const warmthAfter = clamp(warmthBefore + options.weight * pull);
+  const moved = options.inPerson
+    ? visitMoves(options.weight, warmthBefore, target, agreement)
+    : options.weight * (target - warmthBefore);
+  const warmthAfter = clamp(warmthBefore + moved);
   const cause: CauseRow = {
     id: `cause:${voterId}:${campaign.candidateId}:${date}:${(before?.causes ?? 0) + 1}`,
     voterId,
@@ -1299,7 +1299,7 @@ export function touchImpression(
  * How pleasant a face-to-face meeting is: both people's sociability, over the
  * traits' own span, by the weight the parameters give it. Never below zero: a
  * quiet person at the door wins people more slowly, and nobody likes them less
- * for being quiet (only disagreeing does that, `visitPull`).
+ * for being quiet (only disagreeing does that, `visitMoves`).
  */
 function rapport(
   a: Readonly<Pick<PersonState, "traits">>,
@@ -1320,12 +1320,16 @@ function rapport(
  * all the way; down, only by as much as they disagree with the candidate, so
  * someone already fonder than the visit alone would leave them stays so.
  */
-function visitPull(
+function visitMoves(
+  weight: number,
   warmth: number,
   target: number,
   agreement: number | null,
 ): number {
-  return Math.max(target - warmth, Math.min(0, agreement ?? 0));
+  return Math.max(
+    weight * (target - warmth),
+    weight * Math.min(0, agreement ?? 0),
+  );
 }
 
 /** Family and friends hear about it from the person who was there. */
@@ -1892,7 +1896,7 @@ function countedDoorWarmth(
 ): number {
   const target = clamp(agreement + rapport(canvasser, opener));
   return clamp(
-    campaignParameter("doorContactWeight") * visitPull(0, target, agreement),
+    visitMoves(campaignParameter("doorContactWeight"), 0, target, agreement),
   );
 }
 
