@@ -10,7 +10,9 @@ import {
   nextMeetingDate,
   officeHost,
 } from "../core2/modules/office-day";
-import { townSeats } from "../core2/modules/offices";
+import { officeById, townSeats } from "../core2/modules/offices";
+import { executiveRow } from "../core2/offices-executives";
+import { officeDutyItems } from "./office-duties";
 import {
   PARTIES_MODULE_ID,
   playerPartyMeeting,
@@ -51,6 +53,8 @@ export interface CalendarItem {
   /** A date in a race the player has filed in: theirs, so it comes first. */
   own: boolean;
   recordIds: string[];
+  /** A duty that comes round again: a list of what is next names each series once. */
+  series?: string;
   /**
    * A posted meeting the person may come to as a resident (the office-day
    * engine's `meetingToAttend`), or their own party's (parties.ts
@@ -341,9 +345,22 @@ export function calendarItems(
         date,
       });
   }
+  // The coming duties of the office the person holds, each before it happens.
+  const duties = officeDutyItems(core, personId, through);
+  for (const duty of duties)
+    items.push({
+      date: duty.date,
+      kind: "duty",
+      line: duty.line,
+      own: true,
+      recordIds: [duty.recordId],
+      series: duty.series,
+    });
   // The bodies the person sits on, at any level (a legislature, Congress): the next day each sits.
+  // An executive's office is no body that meets.
   for (const officeId of officeHost.officesOf(api, personId)) {
-    if (bodies.has(officeId)) continue;
+    const kind = officeById(api, officeId)?.kind ?? "";
+    if (bodies.has(officeId) || executiveRow(kind)) continue;
     const body = bodyOf(api, officeId);
     const sitting = nextSittingOf(api, officeId);
     // The body the person sits on is shown whenever it next sits: a legislature that meets every other year is a date more than a year off.

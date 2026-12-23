@@ -5295,6 +5295,18 @@
     "tag": "SOURCED",
     "citation": "The youngest age at which a household's adult is recorded as a child's parent: the Census Bureau's fertility tables count children ever born from age 15 (U.S. Census Bureau, Table 1. Women's Number of Children Ever Born by Age and Marital Status: June 2018, the source of src/core2/data/opening-kin.json fertilityByAge). A younger adult in the home is a sibling or other relative."
   },
+  "minorParentAgeGapYears": {
+    "value": 2,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "The most years between a child's two parents where either was under the adult age on the day of the birth (the CTO, Dec 22, 2026).",
+    "spread": {
+      "low": 1,
+      "high": 2,
+      "unit": "years",
+      "citation": "A rule of the game, not a measured rate: never more than two years."
+    }
+  },
   "traitDecisionWeight": {
     "value": 0.5,
     "tag": "TUNABLE",
@@ -8218,6 +8230,12 @@
     "tag": "SOURCED",
     "citation": "BLS CPS 2019 annual average unemployment rate, 3.7 percent (series LNU04000000, https://www.bls.gov/cps/aa2019/cpsaat01.htm), the year the age pattern of employment (resident-employment.json, CPS 2019 Table 3) was measured. Calibration only: a world employs its age bands at that pattern times its own employment on its first day.",
     "role": "coefficient"
+  },
+  "worldPointsPerPublishedPricePoint": {
+    "value": 0.2936,
+    "tag": "TUNABLE",
+    "role": "coefficient",
+    "citation": "How many points of a world's own price index one point of the published index is. A world's index starts at 100 in January 1925 and opens near 1,085; the price-point data were measured against the published index (src/core2/data/living-costs/basket.json, src/core2/data/prices/goods.json, src/core2/data/housing/construction.json), so the two are different units. Calibrated so that an hour of the nation's average pay on a world's first day buys what an hour bought in the month the points were measured (July 2024: the CPI-U, BLS series CUUR0000SA0, over average hourly earnings of all private employees, BLS series CES0500000003). Over 200 drawn worlds opening January 20, 2025, every world gives 0.2936. A scale between two indexes, never a price: each world's own index still makes its prices, so one where pay outran prices would buy more."
   },
   "scfCalibrationAverageHourlyEarnings": {
     "value": 32.34,

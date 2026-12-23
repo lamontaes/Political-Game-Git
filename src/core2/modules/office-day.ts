@@ -110,6 +110,12 @@ import { fieldsOf } from "../module-fields";
 import { addDays, makeIsoDate } from "../kernel/dates";
 import { headsLocalExecutive } from "../offices-executives";
 import { allBills, memberChoiceOn } from "./bodies-reads";
+import {
+  putOffToday,
+  settleDays,
+  type PutOffRow,
+  type SettledRow,
+} from "../office-day-duties";
 export { openSuccession } from "./succession";
 
 export const OFFICE_DAY_MODULE_ID = "core2-office-day-v1";
@@ -201,6 +207,9 @@ export const TOWN_ACT_DETAILS = [
   "sign:yes",
   "veto:yes",
   "item-veto:yes",
+  "help",
+  "decline",
+  "asked",
 ] as const;
 
 export type TownActDetail = (typeof TOWN_ACT_DETAILS)[number];
@@ -272,6 +281,18 @@ export const officeHost: OfficeActHost = {
     servingTermsOf(api, personId).map((term) => term.officeId),
   keep: (api, row) => keepAct(api, row),
   prepared: (api, personId, actId) => preparedFor(api, personId, actId),
+  prepare: (api, personId, actId, prepared) =>
+    prepareAct(api, personId, actId, prepared),
+  putOffs: (api, personId) =>
+    table(api, "putOff").query("byPerson", [
+      personId,
+    ]) as unknown as PutOffRow[],
+  keepPutOff: (api, row) =>
+    table(api, "putOff").put(row as unknown as ModuleRow),
+  settled: (api, personId) =>
+    table(api, "settled").get(personId) as unknown as SettledRow | undefined,
+  keepSettled: (api, row) =>
+    table(api, "settled").put(row as unknown as ModuleRow),
   clearPrepared: (api, personId, actId) =>
     table(api, "prepared").remove(`${personId}|${actId}`),
   given: (api, personId, kind, year) => gaveInYear(api, personId, kind, year),
@@ -331,12 +352,21 @@ export const OFFICE_DAY_MODULE: CoreModule = {
       officeJobs: { indexes: { byPerson: { fields: ["personId"] } } },
       world: {},
       prepared: {},
+      /** The last day the player's character let each duty go by, which puts it off (office-day-duties.ts). */
+      putOff: { indexes: { byPerson: { fields: ["personId"] } } },
+      /** What the next days were settled to hold for the player's office, by person. */
+      settled: {},
       /** Words to come to a meeting not yet posted (a friend's ask): merged into it when it is. */
       pledges: {},
     },
   },
   onCalendarWork: officeDayCalendar,
   onAfterDay(api) {
+    const player = playerOf(api);
+    if (player !== undefined) {
+      putOffToday(api, officeHost, player);
+      settleDays(api, officeHost, player);
+    }
     for (const module of carriersOf(api.state as CoreState, "onOfficeAfterDay"))
       module.onOfficeAfterDay!(api);
   },
@@ -383,7 +413,11 @@ export const OFFICE_DAY_MODULE: CoreModule = {
   committeeWait: committeeWaitsOnPlayer,
   meetingAgendaReader: townMeetingAgenda,
   // Whether a body's meeting is held, and what it does with the agenda filed for it.
-  meetingHold: { hold: holdsMemberFilings, filed: placeFiled },
+  meetingHold: {
+    hold: holdsMemberFilings,
+    filed: placeFiled,
+    place: placeWhereItMeets,
+  },
 };
 /**
  * A player seated after a meeting's agenda was posted (appointed to a vacant
@@ -645,6 +679,21 @@ export function placeOnAgenda(api: CoreAPI, billId: string): string {
     holdPlayerIfDue(api, placed);
   }
   return next.date;
+}
+
+/**
+ * A drafted bill's day before its body: the next open agenda of a body with
+ * regular meetings (`placeOnAgenda`); undefined for a chamber, whose floor
+ * names the day, and for a bill no longer waiting for a vote.
+ */
+export function placeWhereItMeets(
+  api: CoreAPI,
+  billId: string,
+): string | undefined {
+  const bill = billOf(api, billId);
+  return bill?.status === "drafted" && upcomingMeeting(api, bill.bodyOfficeId)
+    ? placeOnAgenda(api, billId)
+    : undefined;
 }
 
 /** The drafted bills placed for a body's meeting on exactly this day. */
@@ -985,8 +1034,12 @@ function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   if (player === undefined) return;
   const body = members(api, row.officeId);
   const seated = body.some(sits(player));
-  // A resident is held only at a meeting they marked to attend.
-  if (!seated && row.audience !== player) return;
+  // Someone with no seat is held only at a meeting they marked to attend, or
+  // one that takes up a bill they had a member carry (a mayor's own bill).
+  const brought = row.agenda.some(
+    (id) => billOf(api, id)?.requestedBy === player,
+  );
+  if (!seated && row.audience !== player && !brought) return;
   if (snapshotExplicitControlV1(api.state).personId !== player) return;
   const stops = stopsOf(api, player);
   const hasVote = row.agenda.some(
@@ -1024,6 +1077,7 @@ function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   };
   table(api, "meetings").put({
     ...row,
+    ...(seated ? {} : { audience: player }),
     playerPresent: true,
   } as unknown as ModuleRow);
   const token = api.moduleCalendar(OFFICE_DAY_MODULE_ID).registerStop({
@@ -2120,6 +2174,7 @@ function gaveInYear(
 // Re-exported so other engine families import through this entry, not the file (families guard).
 export {
   controlledPerson,
+  federalDaysAhead,
   heldFederal,
   leaveVoteToCharacter,
   voteOnFloor,
@@ -2136,15 +2191,32 @@ export {
   actOn,
   appointGovernor,
   doEntry,
+  legislativeLeaders,
+  petitionerOf,
   seatCoveringTown,
   seatPlayerInStateOffice,
+  stateDaysAhead,
+  type StateDayEntry,
   stopKindOf,
   waitingEntries,
 } from "../office-day-state";
 export { budgetProposalDue } from "../office-day-acts";
+export {
+  budgetSeason,
+  dutyPlan,
+  firstOpenDay,
+  interviewOutlet,
+  pendingBillsOf,
+  type Duty,
+  type DutyKind,
+  type NoDay,
+} from "../office-day-duties";
 export { jointAddress } from "../office-day-federal-calendar";
+export type { FederalDuty } from "../office-day-federal-parts";
 export {
   BUDGET_REQUEST,
+  cabinetOf,
+  cabinetTitle,
   deliverAddress,
   JOINT_ADDRESS,
   leavePostOpen,

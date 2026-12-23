@@ -5,7 +5,7 @@ area: laws
 kind: bug
 priority: 1
 size: S
-status: in-pr
+status: merged
 standard: 2
 claimed-by: claude/dev-mode-ordinance-card
 pr: #11681
@@ -16,6 +16,7 @@ source: Laws thread's dev-mode gap list from the three industry-law traces and t
 model: sonnet
 effort: medium
 root: rc8-law-judged-by-paperwork
+merged-at: 2026-12-22T09:12:59.062Z
 ---
 
 **What.** Dev mode's bill card for a town or county ordinance lists law rows from other governments that carry the same bill number. A Teton County, Montana ordinance numbered 2025-1 showed 49 law rows from other states' legislatures. A budget bill's reach is read by number the same way, so it can mix in other bodies' bills. Seen: dev mode's bill card for a local ordinance.

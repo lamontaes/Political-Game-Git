@@ -14,8 +14,6 @@
       </div>
 
       <div id="here"></div>
-      <!-- A speech heard on television: the speaker on the set, live, over the room. -->
-      <div id="tv" hidden></div>
 
       <div id="news-surface" class="panel toast" hidden>
         <button id="news-surface-open" type="button">
@@ -467,13 +465,26 @@
         </div>
       </section>
 
-      <section id="journal-note" class="panel journal toast" hidden>
-        <div>
-          <p class="label">Journal</p>
-          <p id="journal-line" class="prose"></p>
+      <!-- The bottom corner: the Journal's new line over who you are, never one on the other. -->
+      <div id="corner-notes">
+        <section id="journal-note" class="panel journal toast" hidden>
+          <div>
+            <p class="label">Journal</p>
+            <p id="journal-line" class="prose"></p>
+          </div>
+          <span data-close="journal-note-close"></span>
+        </section>
+
+        <!-- Who the player is and where, on the game's first evening (openLife). It tells; pressing it opens Who you are. -->
+        <div id="you-note" class="panel toast" hidden>
+          <button id="you-note-open" type="button">
+            <span id="you-note-label" class="label"></span>
+            <span id="you-note-line" class="prose"></span>
+            <span id="you-note-place" class="prose"></span>
+          </button>
+          <span data-close="you-note-close"></span>
         </div>
-        <span data-close="journal-note-close"></span>
-      </section>
+      </div>
 
       <!-- The menu icons stand on the card: one column, so the card never grows into them. -->
       <div id="dock">

@@ -860,6 +860,29 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19"
+    },
+    {
+      "key": "bring-it-up.your-bill-failed-ordinance.subject-says-your-ordinance-didnt-pass-i",
+      "move": "your-bill-failed-ordinance",
+      "text": "{subject} says your ordinance didn't pass. I'm sorry.",
+      "uses": [
+        {
+          "move": "your-bill-failed-ordinance",
+          "subject": "your-bill",
+          "role": "failed",
+          "choice": "ordinance"
+        }
+      ],
+      "tag": {
+        "move": "deliver-news",
+        "key": "news-received"
+      },
+      "origin": "authored",
+      "author": "Words session",
+      "date": "2026-10-30",
+      "kind": "spoken",
+      "restoredOn": "2026-12-22",
+      "elements": ["council-vote-story"]
     }
   ]
 }

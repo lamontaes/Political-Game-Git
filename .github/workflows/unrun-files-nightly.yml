@@ -39,3 +39,15 @@ jobs:
           echo "Running ${#files[@]} file(s):"
           printf '  %s\n' "${files[@]}"
           npx vitest run "${files[@]}"
+      # Written for Node's own test runner, so vitest cannot run them: one life from filing to the
+      # count, a federal budget line followed to a person, and each kind of body that changes
+      # records in a played year.
+      - name: Run the long Node tests
+        if: always()
+        env:
+          OCD_STORAGE_OVERRIDE: "cloud session, owner approved Oct 14"
+        run: >-
+          node --max-old-space-size=8192 --import tsx --test --test-concurrency=1
+          tests/golden-path/one-life.node-test.ts
+          tests/golden-path/federal-dollar.node-test.ts
+          tests/golden-path/played-world-modules.node-test.ts

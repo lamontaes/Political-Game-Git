@@ -8,7 +8,7 @@ import { governmentMap } from "./map";
 import { coreAPI } from "../core2/state";
 import { townSeats } from "../core2/modules/offices";
 import { ageOnDate } from "../core2/kernel/dates";
-import { jobTitleByKind } from "../core2/person-work";
+import { jobPositionSaid } from "../core2/person-work";
 import { monthName } from "../english/plain-words.mjs";
 import { sayableJobTitle } from "../english/said-as";
 import { withArticle } from "../english/journal-words";
@@ -201,7 +201,7 @@ export function loadingTelling(
   const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
   const org = job ? core.organizations.get(job.organizationId) : undefined;
   if (job && org && !(job.endsAt && job.endsAt <= core.date)) {
-    const title = jobTitleByKind(job.title, org.name);
+    const title = jobPositionSaid(core, job);
     if (sayableJobTitle(title)) put("job-now", withArticle(title), job.id);
     const employer = employerWords(org);
     if (employer) put("employer-now", employer, org.id);

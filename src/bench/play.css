@@ -513,18 +513,6 @@ ol {
 .bust-strip .busts-person.quiet .busts-name {
   color: var(--muted);
 }
-/* A speech on television: the speaker's bust on a set, top right over the room, gone with the talk. */
-#tv {
-  position: absolute;
-  top: var(--gutter);
-  right: var(--gutter);
-  z-index: 3;
-  padding: 10px 14px 0;
-  background: rgba(24, 22, 20, 0.78);
-  border: 2px solid var(--gold);
-  border-radius: var(--control-radius);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
 /* The broadcast on a set the room paints: the speaker's bust over its glass, in the picture's own percent. */
 #tv-screen {
   position: absolute;
@@ -540,25 +528,6 @@ ol {
   height: 100%;
 }
 #tv-screen .busts-name {
-  display: none;
-}
-#tv .bust-strip {
-  --bust: 120px;
-}
-#tv .busts-person::before {
-  display: none;
-}
-#tv .tv-live {
-  position: absolute;
-  top: 8px;
-  left: 12px;
-  font: var(--group-font);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-#game:has(#talk[hidden]) #tv,
-#game:has(#person:not([hidden])) #tv {
   display: none;
 }
 /* Who is here: small and packed in the top-right corner of the screen, like mock C
@@ -625,9 +594,6 @@ ol {
 }
 #game:has(#news-surface:not([hidden])) #here {
   right: calc(var(--gutter) + 340px + 16px);
-}
-#game:has(#tv:not([hidden])) #here {
-  top: calc(var(--tv-bottom, 190px) + 12px);
 }
 /* Whoever speaks leaves their place in the corner while the talk lasts. */
 #game:has(#talk:not([hidden])) #here .busts-person.in-talk {
@@ -2322,6 +2288,7 @@ body:not(.dev) .dev-only {
 #game.sheet-open #person,
 #game.sheet-open #journal-note,
 #game.sheet-open #news-surface,
+#game.sheet-open #you-note,
 #game.sheet-open #filing-note {
   visibility: hidden;
 }
@@ -2596,6 +2563,7 @@ body:not(.dev) .dev-only {
   margin: 0;
 }
 #game.person-open #news-surface,
+#game.person-open #you-note,
 #game.person-open #filing-note {
   visibility: hidden;
 }
@@ -2663,12 +2631,33 @@ body:not(.dev) .dev-only {
   max-width: 340px;
   padding: 12px 12px 12px 16px;
 }
+/* The bottom corner the date and time leave free: the Journal's new line, and
+   under it who you are on the first evening. */
+#corner-notes {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 26px;
+  z-index: 4;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+#corner-notes > .toast {
+  position: static;
+}
+#you-note {
+  gap: 4px;
+  width: max-content;
+  max-width: min(420px, calc(var(--vw) - 2 * var(--gutter)));
+  padding: 12px 12px 12px 16px;
+}
 /* The filing note takes the other top corner. */
 #filing-note {
   right: auto;
   left: var(--gutter);
 }
 #news-surface-open,
+#you-note-open,
 #filing-note-open {
   display: grid;
   gap: 4px;
@@ -3059,6 +3048,7 @@ body:not(.dev) .dev-only {
   text-align: right;
 }
 #game.sheet-open #news-surface,
+#game.sheet-open #you-note,
 #game.sheet-open #filing-note {
   visibility: hidden;
 }
@@ -3760,6 +3750,21 @@ body:not(.dev) .dev-only {
 .roster-screen.patch-notes .roster-page {
   max-height: calc(var(--vh) - 172px);
 }
+/* A town with a long list: the panel takes the window's width, as a full reader does, and the
+   tiles are a little smaller, so forty places still show whole. The chosen place keeps its width. */
+#game.in-play #sheet.fits:has(.travel-screen.many) {
+  max-width: calc(var(--vw) - var(--gutter) - 130px);
+}
+.travel-screen.many {
+  width: var(--vw);
+  grid-template-columns: minmax(0, 1fr) 286px;
+}
+.many :is(.travel-tiles, .travel-grid) {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+#sheet-body .many .travel-tile {
+  height: 72px;
+}
 .travel-left {
   min-height: 0;
 }
@@ -3773,6 +3778,18 @@ body:not(.dev) .dev-only {
 /* Tiles flow into as many columns as the panel holds and are short, so Travel and the campaign
    trail (fifteen or so tiles) fit their panel and nothing scrolls (owner, Nov 23, C14: "the panel
    scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
+.travel-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 10px;
+}
+/* A group of one tile takes one column, so the campaign and the clerk share a row. */
+.travel-block {
+  grid-column: 1 / -1;
+}
+.travel-block.one {
+  grid-column: auto;
+}
 .travel-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
