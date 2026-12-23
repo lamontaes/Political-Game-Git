@@ -125,9 +125,9 @@
   --solid-bottom: #151517;
   --brass: #9c8350;
   --iron: #1c1a18;
-  --gold: #d6bd84;
+  --gold: #dcc592;
   --red: #b9584a;
-  --text: #f2ede4;
+  --text: #fbf5e6;
   --text-strong: #f6f1e8;
   --text-2: rgba(242, 237, 228, 0.78);
   --text-3: rgba(242, 237, 228, 0.55);
@@ -184,10 +184,10 @@
   /* The type scale: every size of type in the game is one of these steps
      (menu look: small text at least about 15px, labels about 14px in
      capitals). A rule reads a step; it never types a pixel size. */
-  --t-label: 14px;
-  --t-ui: 15px;
-  --t-read: 17px;
-  --t-h3: 20px;
+  --t-label: 18px;
+  --t-ui: 18px;
+  --t-read: 20px;
+  --t-h3: 23px;
   --t-h2: 26px;
   --t-h1: 34px;
   --t-name: 40px;
@@ -196,7 +196,16 @@
      changes every screen (src/bench/ui/README.md). */
   --control-h: 34px;
   --control-pad: 6px 16px;
-  --control-radius: 2px;
+  --control-radius: 3px;
+  --section-radius: 4px;
+  /* An ordinary button at rest, a section on the panel, and the darker block that
+     holds a section's name. */
+  --control-fill: rgba(214, 190, 140, 0.17);
+  --section-fill: rgba(222, 200, 154, 0.085);
+  --section-name-fill: rgba(0, 0, 0, 0.32);
+  --section-name-w: 206px;
+  /* A section's name stays beside its rows while they keep this width; else it sits over them. */
+  --section-body-min: 420px;
   --control-font: 500 var(--t-ui) / 1.2 var(--ui);
   /* Election night's page of the governor races elsewhere: columns across the board. */
   --night-nation-columns: 3;
@@ -211,11 +220,9 @@
   --pick-aside-font: 400 var(--t-label) var(--ui);
   --pick-hover: var(--halo-frame), var(--halo-fill);
   --pick-hover-glow: var(--halo-glow);
-  --pick-on: linear-gradient(
-    90deg,
-    rgba(196, 160, 90, 0.34),
-    rgba(196, 160, 90, 0.08)
-  );
+  /* The chosen tab or row and the one main button: lit brass with dark type on it. */
+  --pick-on: #a98a55;
+  --pick-ink: #17120b;
   /* The heading strip over a list or a section. */
   --head-font: 700 var(--t-ui) var(--name);
   --head-wash: linear-gradient(
@@ -224,8 +231,10 @@
     rgba(196, 160, 90, 0)
   );
   --group-font: 700 var(--t-label) var(--ui);
-  --cream: #f2e6c9;
-  --muted: #c4bbab;
+  --cream: #fbf5e6;
+  --muted: #b9ae97;
+  /* Why something can't be done, and anything the player is short of. */
+  --short: #f0a390;
 }
 
 /* Colors, corners and sizes that rules first typed by hand, named once (Nov 26 map, row 11). */
@@ -809,20 +818,16 @@ input:focus-visible {
   padding: var(--control-pad);
   margin: 0 12px 0 0;
   font: var(--control-font);
-  color: var(--text-strong);
+  color: var(--text);
   text-align: center;
-  background:
-    url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
-    var(--key);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--control-fill);
+  border: 1px solid transparent;
   border-radius: var(--control-radius);
-  box-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: none;
 }
 .action.primary {
   min-width: 120px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .acts {
   display: flex;
@@ -876,7 +881,7 @@ input:focus-visible {
   min-height: var(--control-h);
   margin: 0;
   font: var(--control-font);
-  color: var(--text-2);
+  color: var(--gold);
   padding: var(--control-pad);
   background: none;
   border: 1px solid transparent;
@@ -895,8 +900,8 @@ input:focus-visible {
 #sheet-body .tab.on:hover,
 #person .tab.on,
 #person .tab.on:hover {
-  color: var(--brass-hi);
-  background: rgba(214, 189, 132, 0.2);
+  color: var(--pick-ink);
+  background: var(--pick-on);
   border-color: transparent;
   box-shadow: none;
 }
@@ -1093,10 +1098,7 @@ input:focus-visible {
 .action:hover:not(:disabled),
 #sheet-body button:hover:not(:disabled),
 #person-facts button:hover {
-  background:
-    var(--halo-frame),
-    url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
-    var(--key-hover);
+  background: var(--halo-frame), var(--control-fill);
   box-shadow: var(--halo-glow);
   color: var(--c-white);
 }
@@ -1376,23 +1378,21 @@ input[type="range"]::-moz-range-thumb {
 #cr-rows .look-tabs .tab.on::after {
   content: none;
 }
-/* A picked button is a lit brass fill: no corner mark on any control (owner, Nov 5). */
+/* The main button and a picked one are lit brass with dark type (ONE-LOOK, Dec 23); no
+   corner mark on any control (owner, Nov 5). */
+.action.primary,
+#sheet-body .action.primary,
+.action.primary:hover:not(:disabled),
+#sheet-body .action.primary:hover:not(:disabled),
 .action[aria-pressed="true"],
 .action[aria-pressed="true"]:hover,
 #sheet-body .action[aria-pressed="true"],
 #sheet-body .action[aria-pressed="true"]:hover {
-  color: var(--iron);
+  color: var(--pick-ink);
   text-shadow: none;
   border-color: transparent;
-  background: linear-gradient(
-    var(--brass-hi),
-    var(--gold) 55%,
-    var(--brass-lo)
-  );
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 248, 225, 0.6),
-    0 0 14px rgba(214, 189, 132, 0.35);
+  background: var(--pick-on);
+  box-shadow: none;
 }
 /* The creator's fields always show their box, empty or filled. */
 #cr-character .field input {
@@ -3124,11 +3124,10 @@ body:not(.dev) .dev-only {
   font: 500 var(--t-label) var(--ui);
 }
 .pick-row[aria-pressed="true"] {
-  background: linear-gradient(
-    90deg,
-    rgba(214, 189, 132, 0.45),
-    rgba(214, 189, 132, 0.12)
-  );
+  background: var(--pick-on);
+}
+.pick-row[aria-pressed="true"] * {
+  color: var(--pick-ink);
 }
 
 /* The bill on paper is as wide as the panel, like the other strip boards. */
@@ -4190,18 +4189,28 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   gap: 14px;
 }
+/* A section is a row across the panel: its name in a darker block on the left, its rows
+   beside it. Where the rows would be squeezed, the name sits over them instead. */
 .strip-screen .sec {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--section-fill);
+  border-radius: var(--section-radius);
+  overflow: hidden;
 }
 .strip-screen .sechead {
+  flex: 1 1 var(--section-name-w);
   margin: 0;
-  padding: 2px 14px 0;
-  font: 700 var(--t-ui)/1.32 var(--f-title);
-  letter-spacing: 0.6px;
-  color: var(--gold);
+  padding: 12px 14px;
+  font: 700 var(--t-h3)/1.3 var(--ui);
+  color: var(--cream);
+  background: var(--section-name-fill);
 }
 .strip-screen .secbody {
-  padding: 8px 14px 4px;
+  flex: 999 1 0;
+  min-width: min(100%, var(--section-body-min));
+  padding: 10px 14px;
 }
 .strip-screen .intro {
   margin: 0;
@@ -5194,6 +5203,10 @@ body:not(.dev) .dev-only {
 }
 #sheet-body .pick-list .pick[aria-pressed="true"] {
   background: var(--pick-on);
+  color: var(--pick-ink);
+}
+#sheet-body .pick-list .pick[aria-pressed="true"] * {
+  color: var(--pick-ink);
 }
 #sheet-body .roster-title {
   margin: 0 0 10px;
