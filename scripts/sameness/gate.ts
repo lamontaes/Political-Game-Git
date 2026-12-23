@@ -24,7 +24,9 @@ import {
 } from "./skeleton";
 
 const kind = process.env.KIND ?? "state-of-the-union";
-const HOLD = Number(process.env.HOLD ?? (kind === "state-of-the-union" ? 2 : 0));
+const HOLD = Number(
+  process.env.HOLD ?? (kind === "state-of-the-union" ? 2 : 0),
+);
 const SIXES = Number(process.env.SIXES ?? 20);
 const SIX = 6;
 const rows: any[] = readFileSync(process.argv[2]!, "utf8")
