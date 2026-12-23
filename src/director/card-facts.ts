@@ -44,6 +44,7 @@ export interface CardCut {
 const VISIT_FACTS = [
   "still-looking",
   "would-come",
+  "money-short",
   "helped",
   "declined",
 ] as const;
@@ -59,6 +60,11 @@ export interface CardContext {
   causeId: string;
   /** The card's situation type. */
   typeKey: string;
+  /**
+   * How far through the days its row waits a held record is, from none to
+   * one. Absent where the scene is already chosen, which is past the wait.
+   */
+  waited?: number;
   /** The family the reads are named for (the type's purpose). */
   family: string;
 }
@@ -67,7 +73,7 @@ export interface CardContext {
  * Whether a fact is one a card may name: `ended:<typeKey>:<ending>` (with
  * `:any` for any counterpart), `refused:<typeKey>` (with `:any`: the person
  * said no in such a scene), `stake:<any|money|time|worked|gave>`, or
- * `visit:<still-looking|would-come|helped|declined>` (the office-hours visit
+ * `visit:<still-looking|would-come|money-short|helped|declined>` (the office-hours visit
  * the cause's reply was said in, as its case and its visitor stand today).
  */
 export function knownFact(fact: string): boolean {
@@ -103,6 +109,10 @@ function visitHolds(ctx: CardContext, fact: string): boolean {
       return visit.outOfWork;
     case "would-come":
       return visit.wouldCome;
+    // Their own money picks the day inside the days the row waits: someone
+    // with none left is back on the first, someone with a cushion later.
+    case "money-short":
+      return visit.cushion <= (ctx.waited ?? one);
     case "helped":
     case "declined":
       return visit.status === fact;

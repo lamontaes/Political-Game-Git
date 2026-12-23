@@ -1826,6 +1826,7 @@
     "retired": "retired",
     "lookingAround": "looking-around",
     "startedLooking": "started-looking",
+    "askedForWork": "asked-for-work",
     "leftJob": "left-job",
     "otherOffer": "other-offer",
     "traitDrawn": "trait-drawn",

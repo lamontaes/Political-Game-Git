@@ -50,6 +50,7 @@ import {
   circumstancePicks,
   daysWaited,
   rowReads,
+  waitedShare,
   queuedOf,
   spacingAllows,
   type CircumstanceRow,
@@ -388,14 +389,17 @@ export function createDirector(
   /** Records held for rows that come days after them (the morning after), by the day they come. */
   const circumstanceLater = new Map<string, QueuedRecord[]>();
   /** Holds a record for each day after it that some row reading it waits. */
-  function holdForLater(record: QueuedRecord, on: IsoDate): void {
+  function holdForLater(
+    record: QueuedRecord,
+    on: ReturnType<typeof makeIsoDate>,
+  ): void {
     const days = new Set(
       rowsOnRecord(strings, record.kind)
         .filter((row) => rowReads(row, record))
         .flatMap(daysWaited),
     );
     for (const waited of days) {
-      const due = makeIsoDate(addDays(on, waited));
+      const due = addDays(on, waited);
       circumstanceLater.set(due, [
         ...(circumstanceLater.get(due) ?? []),
         { ...record, later: true, dueOn: due, waited },
@@ -1859,6 +1863,9 @@ export function createDirector(
         typeKey: pick.row.typeKey,
         causeId: pick.record.id,
         castId: pick.castId,
+        ...(pick.record.waited === undefined
+          ? {}
+          : { waited: waitedShare(pick.row, pick.record.waited) }),
         score: impact,
         // What follows a record of the player's own (their race's count)
         // and a row that comes ahead of the day's others are read first.

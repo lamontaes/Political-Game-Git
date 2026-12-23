@@ -172,6 +172,14 @@ export const daysWaited = (row: CircumstanceRow): readonly number[] =>
       )
     : [];
 
+/** How far through the days a row waits this one is, from none on its first to one on its last. */
+export function waitedShare(row: CircumstanceRow, waited: number): number {
+  const days = daysWaited(row);
+  return days.length > one
+    ? (waited - days[zero]!) / (days[days.length - one]! - days[zero]!)
+    : one;
+}
+
 /** Whether a record carries what the row reads of it: its producer's id prefix, its facts and their values. */
 export function rowReads(
   row: CircumstanceRow,

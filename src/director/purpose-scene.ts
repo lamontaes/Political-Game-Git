@@ -171,7 +171,7 @@ import { homeWorkFacts } from "./home-work-facts";
 import { gatheringFacts } from "./gathering-facts";
 import { rescueFacts } from "./rescue-facts";
 import { birthFacts } from "./birth-facts";
-import { constituentFacts } from "./constituent-help-facts";
+import { constituentFacts, visitorBackFacts } from "./constituent-help-facts";
 import { CASES_MODULE_ID, handleCase } from "../core2/modules/offices";
 import purposeArcs from "./data/purpose-arcs.json" with { type: "json" };
 import {
@@ -2780,6 +2780,20 @@ function composeBinding(
         variant,
       ),
     );
+  // Somebody back about an earlier visit speaks from how it ended and what came of it.
+  if (type.purpose === "visitor-comes-back") {
+    if (!record)
+      throw new Error(`A visitor came back about no answer: ${moment.causeId}`);
+    Object.assign(
+      facts,
+      visitorBackFacts(
+        core,
+        askerId,
+        { id: moment.causeId, date: record.date, facts: said },
+        moment.date,
+      ),
+    );
+  }
   // A trade names the bill the asker already voted for, the asked person's own:
   // the most recent, from the asker's vote record.
   if (variant && (variant.reads["favor-given"] ?? P.zero) > P.zero) {

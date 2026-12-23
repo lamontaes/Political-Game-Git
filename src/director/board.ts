@@ -643,6 +643,8 @@ export interface BoardOfferInput {
   typeKey: string;
   causeId: string;
   castId: PersonId;
+  /** How far through the days its row waits its record is, from none to one. */
+  waited?: number;
   /** The amount it would be felt, on the same scale as a moment's impact. */
   score: number;
   before: boolean;
@@ -822,6 +824,7 @@ export function pickFromBoard(
       personId: book.personId,
       castId: offer.castId,
       causeId: offer.causeId,
+      ...(offer.waited === undefined ? {} : { waited: offer.waited }),
       typeKey: offer.typeKey,
       family: type?.purpose ?? offer.typeKey,
     };

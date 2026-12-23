@@ -167,6 +167,57 @@ export function caseFacts(
   return facts;
 }
 
+/**
+ * What a visitor who comes back speaks from: the case they first came with
+ * (`caseFacts`), and
+ *
+ * - `visit-<ending>`: how that talk ended, by its ending's id
+ *   (purpose-arcs.json, constituent-help);
+ * - `visit-ago`: how long ago it was;
+ * - `case-helped` / `case-declined`: what the office decided.
+ *
+ * The cause is the player's answer (`scene.reply`), whose own cause is the
+ * visit. A return called for an answer whose case is not on the books is an
+ * error, never a guess.
+ */
+export function visitorBackFacts(
+  core: Readonly<CoreState>,
+  askerId: PersonId,
+  reply: { id: string; date: string; facts: Readonly<Record<string, string>> },
+  today: string,
+): Record<string, Fact> {
+  const visit = core.durableLog.get(reply.facts.causeId ?? "");
+  const caseId = visit?.facts?.caseId;
+  const row = caseId
+    ? (coreAPI(core as CoreState)
+        .moduleState(CASES_MODULE_ID)
+        .table("cases")
+        .get(caseId) as CaseRow | undefined)
+    : undefined;
+  if (!visit || !caseId || !row)
+    throw new Error(
+      `A visitor came back about no visit on record: ${reply.id}`,
+    );
+  if (!reply.facts.ending)
+    throw new Error(`A visitor came back about no ending: ${reply.id}`);
+  const said = (text: string, ...ids: string[]) => ({
+    text,
+    sourceRecordIds: ids,
+  });
+  return {
+    ...caseFacts(core, askerId, {
+      id: visit.id,
+      date: visit.date,
+      facts: { caseId },
+    }),
+    [`visit-${reply.facts.ending}`]: said("yes", reply.id),
+    "visit-ago": said(spanSaid(daysBetweenText(reply.date, today)), reply.id),
+    ...(row.status === "helped" || row.status === "declined"
+      ? { [`case-${row.status}`]: said("yes", caseId) }
+      : {}),
+  };
+}
+
 export function constituentFacts(
   core: Readonly<CoreState>,
   askerId: PersonId,

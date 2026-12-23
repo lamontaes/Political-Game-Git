@@ -44,8 +44,9 @@ import { townSeats } from "../offices-reads";
 import { impressionOf, touchImpression } from "./campaigns";
 import { countedLean } from "./views-reads";
 import { keepsWhy } from "../why-kept";
+import { isExplicitlyControlledPersonV1 } from "../player-control-state-v1";
 import { STAFF_MODULE_ID, staffDecision } from "./staff";
-import { JOBS_MODULE_ID, recordReferral } from "./jobs";
+import { askedForWork, JOBS_MODULE_ID, recordReferral } from "./jobs";
 import { allCountedSeekers } from "../jobs-reads";
 import { referCustody, servingCustodyOf } from "./justice";
 import { residentsRuntime } from "../residents-reads";
@@ -520,8 +521,9 @@ export function caseWeighingOf(
 /**
  * What stands today between a resident and an office-hours visit they made for
  * work: how the office decided the case, whether they are still out of work,
- * and whether it still presses on them enough to come again, weighed as the
- * first visit was (`caseFor` and their own traits). Null where the visit was
+ * whether it still presses on them enough to come again, weighed as the first
+ * visit was (`caseFor` and their own traits), and how much of a cushion their
+ * own money still gives them, from none to a full one. Null where the visit was
  * for another problem. The visit is its `office.approached` record; one whose
  * case or whose visitor is not on the books is an error, never a guess. It
  * writes nothing.
@@ -533,6 +535,7 @@ export function workVisitNow(
   readonly status: CaseRow["status"];
   readonly outOfWork: boolean;
   readonly wouldCome: boolean;
+  readonly cushion: number;
 } | null {
   if (!approachId.startsWith(SCENE_ENDINGS.causePrefix))
     throw new Error(`Not an office-hours visit: ${approachId}`);
@@ -554,7 +557,12 @@ export function workVisitNow(
     }) +
       bringLean(api, person) >
       api.parameter("zero");
-  return { status: row.status, outOfWork: !!problem, wouldCome };
+  return {
+    status: row.status,
+    outOfWork: !!problem,
+    wouldCome,
+    cushion: 1 - (problem?.severity ?? 0),
+  };
 }
 
 /** How far a resident's own traits tilt them toward bringing a problem in, read without the record a weighing keeps. */
@@ -775,11 +783,14 @@ function bringCase(
   // How well they know that official, read before any fill-in.
   const standing = closenessBetween(state, person.id, official.personId!);
   // A counted resident whose case reaches an official the player holds or
-  // deals with (`keepsWhy`: the player, their family, the people they know)
+  // deals with (whoever the player is playing now; or `keepsWhy`: the
+  // player's own character, their family, the people they know)
   // is someone the player can meet there, so filled in now, before the
   // visit; anyone else stays counted, kept by their id.
   const met =
-    !api.state.people.has(person.id) && keepsWhy(state, official.personId!);
+    !api.state.people.has(person.id) &&
+    (isExplicitlyControlledPersonV1(state, official.personId!) ||
+      keepsWhy(state, official.personId!));
   if (met) fillInPerson(state, person.id);
   const full = api.state.people.has(person.id);
   const row: CaseRow = {
@@ -797,6 +808,12 @@ function bringCase(
     outcome: null,
   };
   table(api).put(row as unknown as ModuleRow);
+  // Coming in to ask for work is looking for it, whatever they are told.
+  if (
+    row.problem === "looking-for-work" &&
+    api.state.modules.has(JOBS_MODULE_ID)
+  )
+    askedForWork(api, person.id);
   // The visit is on the office's own record: who came, to whom and about
   // what. It is the office's, not the public's.
   api.emit({

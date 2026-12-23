@@ -673,6 +673,31 @@ function startSeeking(
   }
 }
 
+/**
+ * Someone out of work asks an official for help finding a job: asking is
+ * looking, so their search starts, unless one is open. A search they had only
+ * chosen to try is kept open by asking, as a lost job's is, until they are
+ * hired (`searchBeganByChoice`).
+ */
+export function askedForWork(api: CoreAPI, personId: string): void {
+  const person = core(api).people.get(personId as PersonId);
+  const table = person && !isDemoted(person) ? "seekers" : "countedSeekers";
+  if (table === "seekers" && !store(api).table(table).get(personId))
+    startSeeking(
+      api,
+      personId,
+      false,
+      jobsData.reasons.askedForWork,
+      lastPay(api, personId),
+    );
+  const row = store(api).table(table).get(personId) as unknown as
+    SeekerRow | undefined;
+  if (row && searchBeganByChoice(row))
+    store(api)
+      .table(table)
+      .put({ ...row, reasonKey: jobsData.reasons.askedForWork } as never);
+}
+
 function endSpell(api: CoreAPI, personId: string): void {
   endClaim(api, store(api).table("claims"), personId);
   for (const row of store(api)
@@ -3746,6 +3771,7 @@ function hireForPosition(
   let pool = applicants.filter(
     (row) => !c.jobs.has(`job:${position.id}:${row.personId}`),
   );
+  recordWordWeighed(api, position, pool, (row) => weighed(row, !bias?.ban));
   // Nothing the loop below does (an offer, a decline, a placement that
   // fails) changes a remaining applicant's fit, kept in `fits`, or their
   // birth date, so each is weighed once and the employer works down the
@@ -3908,6 +3934,80 @@ function hireForPosition(
         if (row[i]!.personId === best.personId) row.splice(i, 1);
     break;
   }
+}
+
+/** Where someone an official spoke for stood among an opening's applicants, with the word and without it. */
+export interface WordWeighedRow {
+  readonly id: string;
+  readonly personId: string;
+  readonly officialId: string;
+  readonly caseId: string;
+  readonly positionId: string;
+  readonly organizationId: string;
+  readonly occupation: string;
+  /** The last week the opening was weighed. */
+  readonly date: string;
+  /** Their place among the applicants, from one. */
+  readonly rank: number;
+  readonly rankWithoutWord: number;
+  readonly applicants: number;
+}
+
+/** Keeps what an official's word did for each applicant it was given for: their place in the opening's ranking with it and without. */
+function recordWordWeighed(
+  api: CoreAPI,
+  position: PositionRow,
+  pool: readonly SeekerRow[],
+  weigh: (row: SeekerRow) => number,
+): void {
+  const words = new Map(
+    (store(api).table("referrals").rows() as unknown as ReferralRow[]).map(
+      (row) => [row.personId, row] as const,
+    ),
+  );
+  if (!words.size) return;
+  for (const row of pool) {
+    const word = words.get(row.personId);
+    const standing = word ? referralStanding(api, row.personId) : 0;
+    if (!word || !standing) continue;
+    const rankAt = (mine: number) =>
+      1 +
+      pool.filter((other) => {
+        if (other === row) return false;
+        const gap = weigh(other) - mine;
+        return gap > 0 || (gap === 0 && other.id.localeCompare(row.id) < 0);
+      }).length;
+    const mine = weigh(row);
+    store(api)
+      .table("wordsWeighed")
+      .put({
+        id: `${word.id}:${position.id}`,
+        personId: row.personId,
+        officialId: word.officialId,
+        caseId: word.caseId,
+        positionId: position.id,
+        organizationId: position.organizationId,
+        occupation: position.occupation,
+        date: api.state.date,
+        rank: rankAt(mine),
+        rankWithoutWord: rankAt(
+          mine - api.parameter("jobsFitReferralWeight") * standing,
+        ),
+        applicants: pool.length,
+      } satisfies WordWeighedRow);
+  }
+}
+
+/** The openings a person was weighed for with an official's word behind them, newest first. */
+export function wordsWeighedFor(
+  api: CoreAPI,
+  personId: string,
+): readonly WordWeighedRow[] {
+  return (
+    store(api)
+      .table("wordsWeighed")
+      .query("byPerson", [personId]) as unknown as WordWeighedRow[]
+  ).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
 
 /** A referral on record: an official sent a resident to the workforce office. */
@@ -5649,6 +5749,7 @@ export const JOBS_MODULE: CoreModule = {
         },
       },
       seekers: { indexes: { all: { fields: ["isSeeker"] } } },
+      wordsWeighed: { indexes: { byPerson: { fields: ["personId"] } } },
       offers: { indexes: { byPerson: { fields: ["personId", "status"] } } },
       // The openings the player applied to themselves, by position (the cause of an offer from a stranger).
       playerApplications: {},
