@@ -1456,7 +1456,7 @@ export function openPress(core: CoreState): readonly OutletRow[] {
     } as unknown as ModuleRow);
   scheduleWeek(api, api.state.date);
   for (const outlet of outletsHere(api))
-    if (outlet.tier !== "national") scheduleIssue(api, outlet);
+    if (outlet.tier !== "national") scheduleIssue(api, outlet, []);
   pressStaffChanged(api);
   return outletsHere(api);
 }
@@ -4881,22 +4881,40 @@ function bringIssueForward(api: CoreAPI, item: WireItem): void {
       outlet.tier === "national" ||
       !outlet.nextIssue ||
       outlet.nextIssue <= tomorrow ||
-      !nightsNews(item, levelAudienceShare(api, outlet, item.level))
+      !newsTonight(api, outlet, [item])
     )
       continue;
     api
       .moduleCalendar(PRESS_MODULE_ID)
       .cancel(`press-issue:${outlet.id}:${outlet.nextIssue}`);
-    scheduleIssue(api, outlet, tomorrow);
+    scheduleIssue(api, outlet, [item]);
   }
 }
 
-/** The calendar row of a local outlet's next issue, and the day it is due on its row. */
+/** Whether today's records hold the night's news at an outlet (`nightsNews`). */
+const newsTonight = (
+  api: CoreAPI,
+  outlet: OutletRow,
+  today: readonly WireItem[],
+): boolean =>
+  today.some((item) =>
+    nightsNews(item, levelAudienceShare(api, outlet, item.level)),
+  );
+
+/**
+ * The calendar row of a local outlet's next issue, and the day it is due on
+ * its row: tomorrow when today's records hold the night's news (which an
+ * issue made today is too early to print), else its usual days on.
+ */
 function scheduleIssue(
   api: CoreAPI,
   outlet: OutletRow,
-  date = addDays(makeIsoDate(api.state.date), issueDays(api, outlet)),
+  today: readonly WireItem[],
 ): void {
+  const date = addDays(
+    makeIsoDate(api.state.date),
+    newsTonight(api, outlet, today) ? 1 : issueDays(api, outlet),
+  );
   const key = `press-issue:${outlet.id}:${date}`;
   const calendar = api.moduleCalendar(PRESS_MODULE_ID);
   if (!calendar.get(key))
@@ -4939,7 +4957,8 @@ function pressIssue(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   const today = api.state.date;
   // An issue prints the days before it: what lands on its own day is the
   // next morning's news (the night's count runs the morning after).
-  const wire = freshWire(api).filter((item) => item.date < today);
+  const fresh = freshWire(api);
+  const wire = fresh.filter((item) => item.date < today);
   const ctx = deskContext(api);
   const since = outlet.lastIssue ?? "";
   const filing =
@@ -4974,7 +4993,11 @@ function pressIssue(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       newWeek: false,
     };
   }
-  scheduleIssue(api, row);
+  scheduleIssue(
+    api,
+    row,
+    fresh.filter((item) => item.date === today),
+  );
 }
 
 function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {

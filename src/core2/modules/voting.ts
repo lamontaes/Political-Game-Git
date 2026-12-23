@@ -146,6 +146,7 @@ import { holdoverRule } from "../office-holdover";
 import electionParameters from "../data/elections/parameters.json" with { type: "json" };
 import {
   announce,
+  contestOf,
   contestsOnDate,
   checkEligibility,
   filingRulesFor,
