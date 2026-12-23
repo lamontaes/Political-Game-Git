@@ -2318,28 +2318,76 @@ export function volunteerReason(
   person: Readonly<PersonState>,
   ask?: VolunteerAsk,
 ): number {
+  const w = volunteerWeighing(api, campaign, person, ask);
+  return (
+    w.warmth +
+    w.closeness +
+    w.stake -
+    w.workLoad -
+    campaignParameter("volunteerThreshold")
+  );
+}
+
+/** The parts of a volunteer's reasons, as `volunteerReason` sums them, kept apart for the words that say why. */
+export interface VolunteerWeighing {
+  /** How warm they are toward the candidate. */
+  readonly warmth: number;
+  /** Closeness, family and the asker's tie, at their weight. */
+  readonly closeness: number;
+  /** The candidate is family. */
+  readonly family: boolean;
+  /** A group's cause, at its weight, where a group asked. */
+  readonly stake: number;
+  /** The hours their work already takes, against a full week. */
+  readonly workLoad: number;
+  /** The job that takes the most of their week, if they work. */
+  readonly mainJobId: string | null;
+  /** Its weekly minutes. */
+  readonly mainJobMinutes: number;
+}
+
+/** What `volunteerReason` weighs for one person, part by part. */
+export function volunteerWeighing(
+  api: CoreAPI,
+  campaign: CampaignRow,
+  person: Readonly<PersonState>,
+  ask?: VolunteerAsk,
+): VolunteerWeighing {
   const warmth =
     impressionOf(api, person.id, campaign.candidateId)?.warmth ?? 0;
   const core = api.state as CoreState;
   const tie = closenessBetween(core, person.id, campaign.candidateId);
-  const family = person.familyIds.has(campaign.candidateId) ? 1 : 0;
+  const family = person.familyIds.has(campaign.candidateId);
   const asker =
     ask && ask.askerId !== person.id
       ? closenessBetween(core, person.id, ask.askerId)
       : 0;
-  const weeklyWork = [...(core.work.commitmentsByPerson.get(person.id) ?? [])]
-    .map((id) => core.work.commitments.get(id)?.expectedWeeklyMinutes ?? 0)
-    .reduce((a, b) => a + b, 0);
-  return (
-    warmth +
-    campaignParameter("volunteerClosenessWeight") * (tie + family + asker) +
-    (ask
+  let weeklyWork = 0;
+  let mainJobId: string | null = null;
+  let mainJobMinutes = 0;
+  for (const id of core.work.commitmentsByPerson.get(person.id) ?? []) {
+    const row = core.work.commitments.get(id);
+    const minutes = row?.expectedWeeklyMinutes ?? 0;
+    weeklyWork += minutes;
+    if (row && minutes > mainJobMinutes) {
+      mainJobMinutes = minutes;
+      mainJobId = row.jobId;
+    }
+  }
+  return {
+    warmth,
+    closeness:
+      campaignParameter("volunteerClosenessWeight") *
+      (tie + (family ? 1 : 0) + asker),
+    family,
+    stake: ask
       ? campaignParameter("groupVolunteerStakeWeight") *
         Math.max(0, Math.min(1, ask.stake))
-      : 0) -
-    weeklyWork / campaignParameter("turnoutWorkWeekMinutes") -
-    campaignParameter("volunteerThreshold")
-  );
+      : 0,
+    workLoad: weeklyWork / campaignParameter("turnoutWorkWeekMinutes"),
+    mainJobId,
+    mainJobMinutes,
+  };
 }
 
 /** The kind of the record written when someone joins a campaign's volunteers. */

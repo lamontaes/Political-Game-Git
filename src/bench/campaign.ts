@@ -717,6 +717,7 @@ export function campaignAct(
               ask: "volunteer",
               yes,
               momentKey: `${input.filingId}|${id}`,
+              filingId: input.filingId,
             })?.text ?? "",
           // Who said yes, in the Campaign bank's own words (empty until a piece is written).
           said: yes
@@ -770,6 +771,7 @@ export function campaignAct(
                 ask: "endorse",
                 yes,
                 momentKey: `${input.filingId}|${id}`,
+                filingId: input.filingId,
               })?.text ?? "",
             // Who endorsed, in the Campaign bank's own words (empty until a piece is written).
             said: yes
