@@ -18,6 +18,8 @@ import { buildBenchWorld } from "../../../src/bench/world";
 
 // The switches for the duties of each seat, which the vote's own switch leaves as they are.
 const COUNCIL_DUTIES = [
+  // Heber Springs has its board fill the town's jobs, and this member is who does it.
+  { key: "posts", on: false },
   { key: "town-hall", on: true },
   { key: "cases", on: true },
   { key: "colleagues", on: false },
