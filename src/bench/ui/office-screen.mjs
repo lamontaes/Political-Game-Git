@@ -125,7 +125,7 @@ export async function officeParts(ctx) {
               value: held.government,
             },
             held.termEnds && {
-              label: labels.termEnds,
+              label: labels.until,
               value: dateWords(held.termEnds),
             },
           ].filter(Boolean),
