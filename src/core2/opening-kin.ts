@@ -38,7 +38,6 @@ import {
   birthsWithRoom,
   spacedSiblingBirths,
 } from "./sibling-births";
-import { RENEWAL_PARAMETERS } from "./births-parameters";
 import pastParameters from "./data/past/parameters.json" with { type: "json" };
 import { stopgap } from "./stopgaps";
 import type { IsoDate, PersonId } from "./types";
@@ -396,6 +395,12 @@ function dateInYear(rng: SeededRng, year: number): IsoDate {
   );
 }
 
+/** A family of this many children, all born within this many years of the first. */
+interface FamilyYears {
+  readonly children: number;
+  readonly years: number;
+}
+
 /** What every household's kin are drawn against: the options, the output and the date arithmetic the whole build shares. */
 interface KinContext {
   readonly options: OpeningKinOptions;
@@ -405,9 +410,16 @@ interface KinContext {
   readonly adultAge: number;
   readonly archiveDays: number;
   readonly interval: number;
+  /** The least years between two births in one family. */
+  readonly leastGapYears: number;
   readonly minParentAge: number;
   readonly maxMotherAge: number;
-  readonly yearsBetween: (r: SeededRng, from: number, to: number) => number;
+  readonly yearsBetween: (
+    r: SeededRng,
+    from: number,
+    to: number,
+    within?: FamilyYears,
+  ) => number;
   readonly afterYears: (date: string, years: number) => IsoDate;
   readonly ageAt: (date: string) => number;
   readonly ageOf: (row: Dated) => number;
@@ -475,6 +487,7 @@ function kinOfOrigins(house: KinHousehold) {
     homeOf,
     household,
     interval,
+    leastGapYears,
     makePerson,
     maxMotherAge,
     minParentAge,
@@ -496,36 +509,46 @@ function kinOfOrigins(house: KinHousehold) {
     const r = rng.fork(`origin:${index}`);
     const birthYear = yearOfDate(adult.birthDate);
     const age = ageOf(adult);
-    const firstAge = Math.max(
+    const drawnFirstAge = Math.max(
       minParentAge,
       firstBirthAge(birthYear) + normal(r) * p("kinFirstBirthAgeSdYears"),
     );
-    const motherCohort = Math.round(birthYear - firstAge - interval);
+    const motherCohort = Math.round(birthYear - drawnFirstAge - interval);
     const sibship = drawCount(r, completedRow(motherCohort), p("one"), true);
+    // A mother has all her children by the end of her childbearing years:
+    // she begins early enough for this many, and a large family's are closer
+    // together where the gaps drawn would run past those years.
+    const firstAge = Math.min(
+      drawnFirstAge,
+      maxMotherAge - (sibship - p("one")) * leastGapYears,
+    );
+    const family = { children: sibship, years: maxMotherAge - firstAge };
     const order = r.integer(p("one"), sibship + p("one"));
     const sr0 = r.fork("spacing");
     const oldestBirth =
       order === p("one")
         ? adult.birthDate
-        : afterYears(adult.birthDate, yearsBetween(sr0, order, p("one")));
+        : afterYears(
+            adult.birthDate,
+            yearsBetween(sr0, order, p("one"), family),
+          );
     // Early enough, too, for every grown one of them to have room around
     // whichever birthday this one has.
     const lastGrown = yearsBefore(startedAt, adultAge);
     let grown = order;
     while (
       grown < sibship &&
-      afterYears(adult.birthDate, yearsBetween(sr0, order, grown + p("one"))) <=
-        lastGrown
+      afterYears(
+        adult.birthDate,
+        yearsBetween(sr0, order, grown + p("one"), family),
+      ) <= lastGrown
     )
       grown += p("one");
     const firstNeeded = [
       oldestBirth,
       addDays(lastGrown, -grown * p("siblingBirthGapDays")),
     ].sort()[p("zero")]!;
-    const motherAge = Math.min(
-      maxMotherAge,
-      firstAge + yearsBetween(sr0, p("one"), order),
-    );
+    const motherAge = firstAge + yearsBetween(sr0, p("one"), order, family);
     // A partner who joined the household brought their own birth surname.
     let lineName: string | null =
       household.couple && index === p("one") ? null : adult.familyName;
@@ -544,7 +567,7 @@ function kinOfOrigins(house: KinHousehold) {
       outside ?? (parentsNear ? options.townId : parentsHome.row.placeId),
     );
     // A marriage that ended leaves the father in a home of his own.
-    const married = age + yearsBetween(sr0, p("one"), order);
+    const married = age + yearsBetween(sr0, p("one"), order, family);
     const apart = r.fork("marriage").next() >= marriageIntact(married);
     const parents: KinPerson[] = [];
     const drawnParent = (role: "father" | "mother", parentAge: number) => {
@@ -678,7 +701,7 @@ function kinOfOrigins(house: KinHousehold) {
       const sr = r.fork(`sibling:${j}`);
       const birthDate = afterYears(
         adult.birthDate,
-        yearsBetween(sr0, order, j),
+        yearsBetween(sr0, order, j, family),
       );
       if (birthDate > startedAt) continue;
       const gender = drawnGender(sr.fork("identity"));
@@ -1051,20 +1074,35 @@ export function buildOpeningKin(
   const archiveDays = pastParameters.pastArchiveDays.value;
   const interval = p("kinInterbirthYears");
   // The years between one child and the next of a family: never less than the
-  // next child's gestation (conception cannot come before the birth), and a
-  // wait above that drawn per gap, so a family's own spacing differs from its
-  // neighbors' and close siblings exist. The mean gap stays `interval`.
+  // fewest days between siblings, and a wait above that drawn per gap, so a
+  // family's own spacing differs from its neighbors' and close siblings
+  // exist. The mean gap stays `interval`.
   const daysPerYear = p("daysPerMeanYear");
-  const gestationYears =
-    RENEWAL_PARAMETERS.renewalGestationDays!.value / daysPerYear;
-  const gapYears = (r: SeededRng, k: number) =>
-    gestationYears -
-    Math.log(1 - r.fork(`gap:${k}`).next()) * (interval - gestationYears);
-  /** The years from child `from` to child `to` of one family (positive when `to` is younger). */
-  const yearsBetween = (r: SeededRng, from: number, to: number) => {
+  const leastGapYears = p("siblingBirthGapDays") / daysPerYear;
+  const waitYears = (r: SeededRng, k: number) =>
+    -Math.log(1 - r.fork(`gap:${k}`).next()) * (interval - leastGapYears);
+  /**
+   * The years from child `from` to child `to` of one family (positive when
+   * `to` is younger). Where the family's births all fall `within` so many
+   * years and the waits drawn would run past them, every wait is shorter by
+   * the same share.
+   */
+  const yearsBetween = (
+    r: SeededRng,
+    from: number,
+    to: number,
+    within?: FamilyYears,
+  ) => {
+    let share = 1;
+    if (within) {
+      let waits = 0;
+      for (let k = 1; k < within.children; k += 1) waits += waitYears(r, k);
+      const room = within.years - (within.children - 1) * leastGapYears;
+      if (waits > room) share = room / waits;
+    }
     let years = 0;
     for (let k = Math.min(from, to); k < Math.max(from, to); k += 1)
-      years += gapYears(r, k);
+      years += leastGapYears + share * waitYears(r, k);
     return from <= to ? years : -years;
   };
   /** A date this many years after another, whole days. */
@@ -1121,6 +1159,7 @@ export function buildOpeningKin(
     adultAge,
     archiveDays,
     interval,
+    leastGapYears,
     minParentAge,
     maxMotherAge,
     yearsBetween,
