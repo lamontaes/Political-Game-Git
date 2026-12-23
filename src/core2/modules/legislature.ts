@@ -94,7 +94,9 @@ import {
   OFFICES_MODULE_ID,
   servingTermsOf,
   servingTermsOfOffice,
+  termById,
   termOnSeat,
+  termsOfPerson,
   type TermRow,
 } from "./offices";
 import { lastVoteOn, recordVote, type VoteRecordRow } from "./record";
@@ -7193,12 +7195,10 @@ function vetoerOf(
     (row) => row.vote === "veto",
   )?.memberId;
   if (!key) throw new Error(`${bill.id} is vetoed with nobody's veto on it`);
-  const terms = api.moduleState(OFFICES_MODULE_ID).table("terms");
   const term = [
-    ...terms.query("byPerson", [key]),
-    terms.get(key.replace(/^official:/, "")),
-  ].find((row) => row?.officeId === executiveOfficeId) as unknown as
-    TermRow | undefined;
+    ...termsOfPerson(api, key),
+    termById(api, key.replace(/^official:/, "")),
+  ].find((row) => row?.officeId === executiveOfficeId);
   const official = officialOf(api, key);
   if (!term && !official)
     throw new Error(

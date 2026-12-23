@@ -250,8 +250,8 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
             yesLevels(api, series).map((level) => level.lawId),
             `${where}: ${series} is in force`,
           ).toContain(law!.id);
-        console.log(
-          `override-is-law: ${where}: ${bill.number} (${series}) vetoed ${vetoedOn}, beaten ${beatenOn}, in force ${effectiveDate}${raised}`,
+        process.stdout.write(
+          `override-is-law: ${where}: ${bill.number} (${series}) vetoed ${vetoedOn}, beaten ${beatenOn}, in force ${effectiveDate}${raised}\n`,
         );
         return;
       }
