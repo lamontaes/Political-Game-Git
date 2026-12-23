@@ -21,6 +21,7 @@ import {
   atLargeGroup,
   ELECTIONS_MODULE_ID,
   type ContestRow,
+  type FilingRow,
 } from "../../../src/core2/modules/elections";
 import {
   CAMPAIGNS_MODULE_ID,
@@ -40,6 +41,7 @@ import {
   type WeighedContest,
 } from "../../../src/core2/modules/candidacy";
 import { coreAPI } from "../../../src/core2/state";
+import type { PersonId } from "../../../src/core2/types";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 8;
@@ -175,11 +177,32 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
     // (the seats after the first used to have theirs dropped), and a counted
     // resident who gave one casts a vote for each seat, not that one alone.
     let otherSeats = 0;
+    const left = new Set<string>();
     let whole = 0;
     for (const yes of yeses) {
       const i = at.get(yes.voterId);
       if (i === undefined || !kept.pledges[i]) continue;
       const say = `${where}: ${yes.voterId}'s yes to ${yes.candidateId} in ${yes.contestId}`;
+      // Someone who left the race is owed no vote, and only they are off it.
+      if (!kept.field.some((f) => f.id === yes.candidateId)) {
+        const filing = (
+          api
+            .moduleState(ELECTIONS_MODULE_ID)
+            .table("filings")
+            .rows() as unknown as FilingRow[]
+        ).find(
+          (f) =>
+            f.contestId === yes.contestId && f.personId === yes.candidateId,
+        );
+        expect(
+          core.people.get(yes.candidateId as PersonId)?.alive === false
+            ? "dead"
+            : filing?.status,
+          `${say}, who is not in the count`,
+        ).toMatch(/^(dead|withdrawn|short)$/);
+        left.add(yes.candidateId);
+        continue;
+      }
       expect(kept.pledges[i]![yes.candidateId], say).toBeGreaterThan(0);
       const choices = countedChoices(ballots[i]!.appeal, race.length);
       expect(
@@ -224,7 +247,7 @@ it(`a body's at-large seats up on one day are one race, the top finishers seated
         `${where}: ${id} seated from place ${ranked.indexOf(id) + 1}`,
       ).toBeLessThan(race.length);
     process.stdout.write(
-      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; counted yeses ${whole} on full ballots, ${otherSeats} for a seat after the first; ${inFull} yeses held in full, each with its vote, ${twoOrMore} residents with two or more; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
+      `AT LARGE ${where}: ${race.length} seats on ${race[0]!.electionDate} (${race.map((c) => c.id).join(", ")}); ${field.length} candidates, ${votes} votes from ${counted[0]!.electorate} voters; newcomers checked against the race's field ${checked}; counted yeses ${whole} on full ballots, ${otherSeats} for a seat after the first; ${inFull} yeses held in full, each with its vote, ${twoOrMore} residents with two or more; ${left.size} promised a vote had left the race; seated ${counted.map((r) => `${r.contestId.split(":").slice(-2, -1)[0]}: ${r.winnerId} (${totals[r.winnerId ?? ""] ?? 0})`).join("; ")}${tried.length ? `; passed over: ${tried.join("; ")}` : ""}\n`,
     );
     return;
   }

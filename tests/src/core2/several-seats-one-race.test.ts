@@ -80,6 +80,11 @@ function severalSeats() {
       continue;
     }
     const members = race.slice(0, 2).map((c) => sitting(c)!);
+    // The votes staged below are on a question their board has voted on.
+    if (!members.some((m) => votesOf(api, m.id).length)) {
+      passedOver.push(`${where}: neither member has a vote on record`);
+      continue;
+    }
     const challengers = [...core.people.values()]
       .filter(
         (p) =>

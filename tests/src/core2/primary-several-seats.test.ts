@@ -22,6 +22,7 @@ import {
 } from "../../../src/core2/modules/elections";
 import { countedVoters, holdPrimary } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
+import type { PersonId } from "../../../src/core2/types";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 /** States whose legislative districts elect two or more members together (SG-GOV-seat-designation-block). */
@@ -124,6 +125,42 @@ it("a second yes in a primary for several seats never costs the first candidate 
         both[second.personId]!,
         `${where}: the second candidate's votes`,
       ).toBeGreaterThan(one[second.personId]!);
+
+      // One more name than there are seats never lowers the turnout: with a
+      // seat for everyone there is nothing to decide, and with one name more
+      // there is. Every ballot marks as many either way, so the votes count
+      // the voters.
+      for (const row of pledges.rows()) pledges.remove(row.id);
+      const filings = api.moduleState(ELECTIONS_MODULE_ID).table("filings");
+      const names: FilingRow[] = [...field];
+      while (names.length <= race.length) {
+        const taken = new Set(names.map((f) => f.personId));
+        const personId = residents.find(
+          (id) => api.state.people.has(id as PersonId) && !taken.has(id),
+        );
+        if (!personId) break;
+        names.push({
+          ...first,
+          id: `filing:${first.contestId}:${personId}`,
+          personId,
+        });
+      }
+      expect(names.length, where).toBeGreaterThan(race.length);
+      const turnout = (on: readonly FilingRow[]) => {
+        for (const f of names) filings.remove(f.id);
+        for (const f of on) filings.put({ ...f } as never);
+        const votes = count();
+        return on.reduce((n, f) => n + (votes[f.personId] ?? 0), 0);
+      };
+      const everyoneWins = turnout(names.slice(0, race.length));
+      const oneLoses = turnout(names.slice(0, race.length + 1));
+      process.stdout.write(
+        `PRIMARY TURNOUT ${where}: ${race.length} names for ${race.length} seats ${everyoneWins} votes, one more name ${oneLoses}\n`,
+      );
+      expect(
+        oneLoses,
+        `${where}: votes once one more person stands`,
+      ).toBeGreaterThanOrEqual(everyoneWins);
       return;
     }
   } finally {
