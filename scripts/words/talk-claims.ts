@@ -364,10 +364,12 @@ const DOES =
 export const states = (words: string) =>
   [PAST, WHEN, OWN, DOES].some((sign) => sign.test(words));
 
-/** Words a line may use for one it said in full before ("that day" as "then"). */
-const SHORTER = new Set(["then", "there", "the", "it", "that"]);
+/** Words a line may use for one it said in full before: a day as "then", a party as "the party". */
+const SHORTER = new Set(["then", "there", "the", "it", "that", "party"]);
 const wordsOf = (text: string) =>
-  text.toLowerCase().match(/[\p{L}\p{N}$'’.-]*[\p{L}\p{N}]/gu) ?? [];
+  (text.toLowerCase().match(/[\p{L}\p{N}$'’.-]*[\p{L}\p{N}]/gu) ?? []).map(
+    (word) => word.replace(/['’]s$/, ""),
+  );
 
 const flat = (text: string) => text.replace(/\s+/g, " ").trim();
 
