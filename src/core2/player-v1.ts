@@ -130,6 +130,8 @@ type Session = {
   clock: ReturnType<typeof bindModuleStopClockV1>;
   at: PlayerMomentV1;
   target: PlayerMomentV1;
+  /** The player is out on an act of their own until here: their character starts nothing else. */
+  busyThrough?: PlayerMomentV1;
   serial: number;
   simulatedDays: number;
   decisions: number;
@@ -432,7 +434,8 @@ function readyChoice(
     day.work.length ||
     day.preparedIds.size < day.owners.filter((o) => o.spans.length).length ||
     s.at.date !== day.date ||
-    s.at.minuteOfDay < ownTimeStart(core)
+    s.at.minuteOfDay < ownTimeStart(core) ||
+    (s.busyThrough && compare(s.at, s.busyThrough) < 0)
   )
     return;
   const actor = core.people.get(s.personId)!;
@@ -659,12 +662,18 @@ function drive(core: CoreState, s: Session): PlayerPacketV1 {
 /** Opening date is already processed. The first controlled day starts at next midnight. */
 function advancePlayerV1Impl(
   core: CoreState,
-  input: Readonly<{ controlledPersonId: string; through: PlayerMomentV1 }>,
+  input: Readonly<{
+    controlledPersonId: string;
+    through: PlayerMomentV1;
+    /** The hours up to `through` go to something the player is doing, so nothing else is begun in them. */
+    playerBusy?: boolean;
+  }>,
 ): PlayerPacketV1 {
   assertFactoryCoreV1(core);
   const r = new FinanceReadGuard(),
     personId = r.field(input, "controlledPersonId"),
-    through = moment(core, r.field(input, "through"));
+    through = moment(core, r.field(input, "through")),
+    playerBusy = r.field(input, "playerBusy") === true;
   let s = sessions.get(core);
   if (s && s.personId !== personId)
     throw new Error("Retire the player clock before changing person.");
@@ -703,6 +712,19 @@ function advancePlayerV1Impl(
   return locked(core, session, () => {
     if (session.pending) return session.pending.packet;
     session.target = through;
+    session.busyThrough = playerBusy ? through : undefined;
+    // An errand the character had begun is broken off, with nothing of it done, and what still fits
+    // is offered once the player is back. One the player picked is kept.
+    const begun = session.day?.action;
+    if (
+      playerBusy &&
+      begun &&
+      !begun.decision.controlledChoice &&
+      compare(begun.end, session.at) > 0
+    ) {
+      session.day!.action = undefined;
+      session.day!.discretionaryOffered = false;
+    }
     return drive(core, session);
   });
 }

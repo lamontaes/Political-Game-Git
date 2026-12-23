@@ -458,6 +458,86 @@ describe("controlled player clock contracts", () => {
       actual.value = previous;
     }
   });
+  it("holds the person's own act while the player is out, and offers it after", () => {
+    const core = fresh(),
+      hour = p("minutesPerHour"),
+      opens = p("playerOwnTimeStartMinute"),
+      out = (through: number, playerBusy: boolean) => {
+        let packet = advancePlayerV1(core, {
+          controlledPersonId: "worker",
+          through: minute("2021-01-02", through),
+          playerBusy,
+        });
+        while (packet.kind === "choice" && packet.at.minuteOfDay < opens)
+          packet = answer(core, packet);
+        return packet;
+      };
+    // Out from before the day opens until three hours into it: nothing is offered meanwhile.
+    const back = opens + 3 * hour;
+    expect(out(back, true)).toMatchObject({
+      kind: "complete",
+      at: minute("2021-01-02", back),
+    });
+    const offered = out(back + hour, false);
+    expect(offered).toMatchObject({
+      kind: "choice",
+      at: minute("2021-01-02", back),
+    });
+  });
+  it("breaks off an errand the character had begun when the player goes out, and offers it again", () => {
+    const core = fresh(),
+      hour = p("minutesPerHour"),
+      opens = p("playerOwnTimeStartMinute"),
+      advance = (through: number, playerBusy = false) =>
+        advancePlayerV1(core, {
+          controlledPersonId: "worker",
+          through: minute("2021-01-02", through),
+          playerBusy,
+        });
+    let packet = advance(opens + 1);
+    while (packet.kind === "choice" && packet.at.minuteOfDay < opens)
+      packet = answer(core, packet);
+    if (packet.kind !== "choice") throw new Error("Expected a choice");
+    packet = resumePlayerV1(core, {
+      kind: "own-choice",
+      pauseId: packet.pauseId,
+    });
+    expect(packet.kind).toBe("complete");
+    const acts = core.people.get("worker")!.actCount;
+    const back = opens + 1 + 6 * hour;
+    expect(advance(back, true).kind).toBe("complete");
+    expect(core.people.get("worker")!.actCount).toBe(acts);
+    expect(advance(back + 1)).toMatchObject({
+      kind: "choice",
+      at: minute("2021-01-02", back),
+    });
+  });
+  it("offers the person's own act after a stop that left no room for it", () => {
+    const core = fresh(),
+      opens = p("playerOwnTimeStartMinute"),
+      at = minute("2021-01-02", opens + 1);
+    registerModuleStopV1(core, {
+      moduleId: "fixture-director",
+      recordId: "caller",
+      controlledPersonId: "worker",
+      at,
+      kind: "interrupt",
+      reasonKey: "caller",
+      source,
+      hold: false,
+    });
+    let packet = advancePlayerV1(core, {
+      controlledPersonId: "worker",
+      through: minute("2021-01-02", opens + p("minutesPerHour")),
+    });
+    while (packet.kind === "choice") {
+      expect(packet.at.minuteOfDay).toBeLessThan(opens);
+      packet = answer(core, packet);
+    }
+    expect(packet).toMatchObject({ kind: "stop", at });
+    packet = answer(core, packet);
+    expect(packet).toMatchObject({ kind: "choice", at });
+  });
   it("runs a week of shifts with no stop at a shift's start or end (owner, Oct 26)", () => {
     const core = fresh();
     let packet = advancePlayerV1(core, {

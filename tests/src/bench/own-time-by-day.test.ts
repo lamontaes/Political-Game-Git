@@ -36,3 +36,44 @@ it.each([1, 2, 3])(
   },
   240_000,
 );
+
+it.each(["governor", "council"] as const)(
+  `the character does nothing of their own in hours the player is out (%s, draw ${seed})`,
+  (role) => {
+    const play = playAs(role, `${seed}:out:${role}`);
+    const { core, personId, player, where } = play;
+    const hour = parameter("minutesPerHour", core.data.parameters);
+    const shift = core.data.work!.attendanceAction.id;
+    /** What the character began of their own, by the minute they began it. */
+    const own = () => player.selfChosen.filter((row) => row.actionId !== shift);
+    const both: string[] = [];
+    let out = 0;
+    // Twenty mornings, seven to noon, as a visit and the trip to it would take them.
+    for (let day = 0; day < 40 && out < 20; day += 1) {
+      playDays(play, 1, () => leaveAll(play));
+      const from = player.packet!.at;
+      const before = own().length;
+      if (player.spend(5)?.packet.kind !== "complete") continue;
+      out += 1;
+      const until = player.packet!.at;
+      expect(until, where).toEqual({
+        date: from.date,
+        minuteOfDay: from.minuteOfDay + 5 * hour,
+      });
+      for (const row of own().slice(before))
+        both.push(`${row.actionId} at ${row.at.date} ${row.at.minuteOfDay}`);
+    }
+    expect(out, `${where}: mornings out`).toBe(20);
+    expect(both, where).toEqual([]);
+    // The hours the player was out take nothing away for good: the afternoons still hold it.
+    playDays(play, 1, () => leaveAll(play));
+    expect(own().length, `${where}: did nothing of their own`).toBeGreaterThan(
+      0,
+    );
+    expect(core.people.get(personId)?.alive, where).toBe(true);
+    process.stdout.write(
+      `${where}: out ${out} mornings, ${own().length} begun of their own\n`,
+    );
+  },
+  240_000,
+);

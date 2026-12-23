@@ -373,7 +373,7 @@
     "id": "SG-PLAY-own-time-start",
     "kind": "missing-mechanic",
     "file": "src/core2/player-v1.ts",
-    "line": 388,
+    "line": 390,
     "whatItFakes": "What the controlled person does of their own (a visit, an interview, an hour with a colleague) waits for one minute of the day (9:00 AM, playerOwnTimeStartMinute), whoever they are and whatever the act is.",
     "why": "An act has no hour of its own on record: nothing says when a station gives an interview or a colleague is in.",
     "addedBy": "OFFICE-LOCAL",
