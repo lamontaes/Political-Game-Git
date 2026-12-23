@@ -19,6 +19,7 @@ import { storyScene, storyReply } from "../story";
 import { writeLineGrade } from "../grade-line";
 import { openReason, tapOpens } from "../meeting-reason";
 import { unopenedScenes } from "../unopened-scenes";
+import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
 import {
   gapMarker,
@@ -247,9 +248,21 @@ export const talkRoutes: readonly Route[] = [
       const spent = state.player.spend(
         Math.min(asked, parameter("hoursPerDay", parameters)),
       );
+      // Where a scene already holds the clock no hour goes by: the page is
+      // handed that stop, so it can show what is waiting.
+      const packet = spent?.packet ?? state.player.packet;
+      // An hour that runs into election morning opens it, as Day does.
+      const morning = state.player.electionMorningOpen
+        ? {
+            pollingPlace: state.player.pollingPlace
+              ? pollingScene(requireCore(), state.player.pollingPlace)
+              : null,
+            candidateMorning: state.player.candidateMorning ?? null,
+          }
+        : {};
       send(
         200,
-        spent ? { packet: spent.packet, names: namesFor(spent.packet) } : {},
+        packet ? { packet, names: namesFor(packet), ...morning } : morning,
       );
       return;
     },

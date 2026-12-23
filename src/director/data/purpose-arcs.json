@@ -2513,7 +2513,7 @@
         },
         {
           "id": "not-this-time",
-          "label": "Not this time",
+          "label": "You said no",
           "keeps": "none",
           "when": {
             "reply": ["decline"]

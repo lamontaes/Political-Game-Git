@@ -476,6 +476,7 @@
         "src/core2/civic-inputs.ts",
         "tests/src/core2/staff-dismissal-after-attendance.test.ts",
         "tests/src/core2/staff-player-clock.test.ts",
+        "tests/src/core2/president-dies.test.ts",
         "tests/src/core2/succession.test.ts"
       ]
     },
