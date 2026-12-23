@@ -120,7 +120,18 @@ const specs: Record<string, () => string> = {
       );
       // A meeting or the desk holds the clock until it is answered: the
       // check leaves it to the character, its act kept as their own choice.
+      const asked = w.core.durableLog.size;
       leaveHoldsToCharacter(w.core, packet.controlledPersonId);
+      // A duty done at the stop is the answer to it, not a choice made between stops.
+      for (const row of [...w.core.durableLog.values()].slice(asked) as {
+        kind: string;
+        actorId?: string;
+        date: string;
+        actionId: string;
+        targetId: string;
+      }[])
+        if (row.kind === "person.acted" && row.actorId === chosen.id)
+          own({ ...row, at: { date: row.date } });
       const next = player.resume({ kind: "stop", pauseId: packet.pauseId });
       for (const row of next.selfChosen) own(row);
       result = { ...result, ...next };

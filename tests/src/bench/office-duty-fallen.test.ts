@@ -24,9 +24,16 @@ import {
   waitingEntries,
   type StateDayEntry,
 } from "../../../src/core2/office-day-state";
+import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonState } from "../../../src/core2/types";
-import { playAs, playDays, type OfficePlay } from "../../support/office-play";
+import {
+  askFor,
+  imprison,
+  playAs,
+  playDays,
+  type OfficePlay,
+} from "../../support/office-play";
 
 // A governor's duties are set the evening before. One whose post was filled, or
 // whose petitioner died or was let out, before its day was over had no name to
@@ -41,6 +48,7 @@ function governor(
   const passed: string[] = [];
   for (let draw = 0; draw < 12; draw += 1) {
     const play = playAs("governor", `${seed}:${why}:${draw}`);
+    askFor(play, "clemency");
     if (fits(play)) return play;
     passed.push(play.where);
   }
@@ -53,9 +61,12 @@ const dies = ({ core }: OfficePlay, id: string) => {
   person.diedOn = makeIsoDate(core.date);
 };
 
+const living = ({ core, personId }: OfficePlay) =>
+  !!core.people.get(personId as never)?.alive;
+
 /**
  * Plays to the morning an entry of this kind waits on; undefined where the governor's own
- * judgment had taken it up before that morning opened.
+ * judgment had taken it up before that morning opened, or the governor died waiting.
  */
 function untilWaiting(
   play: OfficePlay,
@@ -67,7 +78,7 @@ function untilWaiting(
     waitingEntries(coreAPI(core), personId).find((row) => row.kind === kind);
   for (let days = 0; days < 15; days += 1) {
     const entry = waiting();
-    if (entry || takenUp()) return entry;
+    if (entry || takenUp() || !living(play)) return entry;
     playDays(play, 1);
   }
   throw new Error(`${where}: no ${kind} came up`);
@@ -135,81 +146,17 @@ describe("a governor's duty that fell through before its day", () => {
   it(
     `is off the calendar once the petitioner is dead or free (draw ${seed})`,
     () => {
-      const play = governor("decides clemency", ({ core }) => {
-        const authority = clemencyAuthority(lawChain(coreAPI(core)).stateKey);
-        return !!authority && GOVERNOR_DECIDES_CLEMENCY.includes(authority);
+      // A governor who dies before both petitions have come up is passed over for the next.
+      governor("decides clemency", (play) => {
+        const authority = clemencyAuthority(
+          lawChain(coreAPI(play.core)).stateKey,
+        );
+        return (
+          !!authority &&
+          GOVERNOR_DECIDES_CLEMENCY.includes(authority) &&
+          petitionsFall(play)
+        );
       });
-      const { core, personId, where } = play;
-      const api = coreAPI(core);
-      const state = lawChain(api).stateKey;
-      const table = (name: string) =>
-        api.moduleState(JUSTICE_MODULE_ID).table(name);
-      const residents = [...core.people.values()].filter(
-        (row) =>
-          row.alive &&
-          row.id !== personId &&
-          row.placeId === lawChain(api).townPlaceId,
-      );
-      const petitions = () =>
-        officeDutyItems(core, personId, addDaysText(core.date, 14)).filter(
-          (item) => item.recordId.includes(":clemency:"),
-        );
-      const left: ("dead" | "free")[] = ["dead", "free"];
-      for (let petition = 0; petition < 6 && left.length; petition += 1) {
-        const how = left[0]!;
-        const prisoner = residents.shift()!;
-        const id = `custody:fallen:${petition}`;
-        // Prosecuted by the state, so the sentence is this governor's to commute.
-        table("cases").put({
-          id: `case:fallen:${petition}`,
-          kind: "person",
-          status: "convicted",
-          defendantId: prisoner.id,
-          prosecutorOfficeId: `prosecutor:${state}`,
-        });
-        table("sentences").put({
-          id: `sentence:fallen:${petition}`,
-          personId: prisoner.id,
-          caseId: `case:fallen:${petition}`,
-          releaseDate: addDaysText(core.date, 900),
-        });
-        table("custody").put({
-          id,
-          kind: "person",
-          personId: prisoner.id,
-          sentenceId: `sentence:fallen:${petition}`,
-          status: "serving",
-          from: addDaysText(core.date, -300),
-          until: addDaysText(core.date, 900),
-        });
-        expect(
-          prisonersServing(api, state).map((row) => row.id),
-          where,
-        ).toContain(id);
-        const waits = untilWaiting(play, "clemency", () =>
-          officeActsOf(api, personId).some(
-            (act) => act.kind === "clemency" && act.recordId.includes(id),
-          ),
-        );
-        if (!waits) continue;
-        expect(waits.subject, where).toBe(id);
-        expect(petitions().length, where).toBeGreaterThan(0);
-        if (how === "dead") dies(play, prisoner.id);
-        else
-          table("custody").put({
-            ...table("custody").get(id)!,
-            status: "released",
-          });
-        expect(petitions(), `${where}: ${how}`).toEqual([]);
-        expect(
-          waitingEntries(api, personId).filter(
-            (row) => row.kind === "clemency",
-          ),
-          `${where}: ${how}`,
-        ).toEqual([]);
-        left.shift();
-      }
-      expect(left, `${where}: petitions that waited on them`).toEqual([]);
     },
     LIMIT,
   );
@@ -222,12 +169,15 @@ describe("a governor's duty that fell through before its day", () => {
       playDays(play, 1);
       const api = coreAPI(core);
       const bills = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-      const chamber = lawChain(api).stateKey;
+      const { stateKey } = lawChain(api);
+      const chamber = townSeats(api).find(({ office }) =>
+        office.id.startsWith(`office:${stateKey}:legislature-`),
+      )!.office.id;
       const bill = {
         id: "bill:desk:undated",
         number: "HB 9",
         form: { kind: "bill" },
-        bodyOfficeId: `office:${chamber}:legislature-upper`,
+        bodyOfficeId: chamber,
         sponsorId: personId,
         introduced: core.date,
         status: "awaiting-signature",
@@ -241,3 +191,60 @@ describe("a governor's duty that fell through before its day", () => {
     LIMIT,
   );
 });
+
+/** A petitioner who dies, then one let out: each is off the calendar at once. False for a governor who died first. */
+function petitionsFall(play: OfficePlay): boolean {
+  const { core, personId, where } = play;
+  const api = coreAPI(core);
+  const state = lawChain(api).stateKey;
+  const table = (name: string) =>
+    api.moduleState(JUSTICE_MODULE_ID).table(name);
+  const residents = [...core.people.values()].filter(
+    (row) =>
+      row.alive &&
+      row.id !== personId &&
+      row.placeId === lawChain(api).townPlaceId,
+  );
+  const petitions = () =>
+    officeDutyItems(core, personId, addDaysText(core.date, 14)).filter((item) =>
+      item.recordId.includes(":clemency:"),
+    );
+  const left: ("dead" | "free")[] = ["dead", "free"];
+  for (
+    let petition = 0;
+    petition < 6 && left.length && living(play);
+    petition += 1
+  ) {
+    const how = left[0]!;
+    const prisoner = residents.shift()!;
+    const id = `custody:fallen:${petition}`;
+    imprison(play, `fallen:${petition}`, prisoner.id);
+    expect(
+      prisonersServing(api, state).map((row) => row.id),
+      where,
+    ).toContain(id);
+    const waits = untilWaiting(play, "clemency", () =>
+      officeActsOf(api, personId).some(
+        (act) => act.kind === "clemency" && act.recordId.includes(id),
+      ),
+    );
+    if (!waits) continue;
+    expect(waits.subject, where).toBe(id);
+    expect(petitions().length, where).toBeGreaterThan(0);
+    if (how === "dead") dies(play, prisoner.id);
+    else
+      table("custody").put({
+        ...table("custody").get(id)!,
+        status: "released",
+      });
+    expect(petitions(), `${where}: ${how}`).toEqual([]);
+    expect(
+      waitingEntries(api, personId).filter((row) => row.kind === "clemency"),
+      `${where}: ${how}`,
+    ).toEqual([]);
+    left.shift();
+  }
+  if (left.length && !living(play)) return false;
+  expect(left, `${where}: petitions that waited on them`).toEqual([]);
+  return true;
+}

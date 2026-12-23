@@ -15,11 +15,18 @@ import {
   ordersDecide,
   ordersView,
 } from "../../src/bench/office";
+import { seatView } from "../../src/bench/legislature";
 import { BenchPlayer } from "../../src/bench/player";
 import { buildBenchWorld } from "../../src/bench/world";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
+import { placeLocalGovernmentUnits } from "../../src/core2/gov-rules/local-governments";
+import { corePlaceByKey } from "../../src/core2/place-lookup";
+import { JUSTICE_MODULE_ID } from "../../src/core2/modules/justice";
+import { lawChain } from "../../src/core2/modules/laws";
+import { draftBill } from "../../src/core2/modules/legislature";
+import { setStops } from "../../src/core2/modules/office-day";
 import {
   isOutsideOffice,
   officeById,
@@ -52,8 +59,16 @@ export interface OfficePlay {
   readonly where: string;
 }
 
-/** The world of a drawn place played as the first person who holds the office; draws until a place has one, naming those passed over. */
-export function playAs(role: OfficeRole, seed: string): OfficePlay {
+/** For `drawPlace`: whether a place has a government of its own, by the Census record of governments. Many have none. */
+export const hasCityGovernment = (key: string): boolean =>
+  placeLocalGovernmentUnits(corePlaceByKey(key)).municipal.length > 0;
+
+/** The world of a drawn place played as the first person who holds the office (and is who `fits` asks for); draws until a place has one, naming those passed over. */
+export function playAs(
+  role: OfficeRole,
+  seed: string,
+  fits: (core: CoreState, personId: string) => boolean = () => true,
+): OfficePlay {
   // As the shipped game runs: with read tracing on, a day can stop on a work
   // choice whose reads changed after it was prepared (pool item
   // bench-visits-break-pending-work-choice-under-read-tracing).
@@ -73,7 +88,8 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
         !!row.personId &&
         !!office &&
         HOLDS[role](office.kind) &&
-        !isOutsideOffice(api, office)
+        !isOutsideOffice(api, office) &&
+        fits(core, row.personId)
       );
     });
     if (!term) {
@@ -92,6 +108,73 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
   throw new Error(`No ${role} in ${passed.join("; ")}`);
 }
 
+/** Turns on "Stop me for" kinds that start off, as the player's switch does. */
+export const askFor = (
+  { core, personId }: OfficePlay,
+  ...kinds: string[]
+): void => {
+  setStops(
+    coreAPI(core),
+    personId,
+    Object.fromEntries(kinds.map((kind) => [kind, true])),
+  );
+};
+
+/** The player files a bill of theirs with their body, as Draft a bill does: its members are then theirs to talk to. False where they may file none. */
+export function fileABill({ core, personId }: OfficePlay): boolean {
+  const { bodies, questions } = seatView(core, personId);
+  const body = bodies.find((row) => row.members.length > 1);
+  return (
+    !!body &&
+    questions.some(
+      (question) =>
+        draftBill(coreAPI(core), {
+          bodyOfficeId: body.officeId,
+          sponsorId: personId,
+          provisions: [{ kind: "policy-question", question, value: 1 }],
+        }).status === "drafted",
+    )
+  );
+}
+
+/** Puts someone in custody on a conviction of the state's own, so the sentence is its governor's to commute: `custody:<key>`. */
+export function imprison(
+  { core }: Pick<OfficePlay, "core">,
+  key: string,
+  prisonerId: string,
+): void {
+  const api = coreAPI(core);
+  const table = (name: string) =>
+    api.moduleState(JUSTICE_MODULE_ID).table(name);
+  const until = addDays(makeIsoDate(core.date), 900);
+  table("cases").put({
+    id: `case:${key}`,
+    kind: "person",
+    status: "convicted",
+    defendantId: prisonerId,
+    prosecutorOfficeId: `prosecutor:${lawChain(api).stateKey}`,
+  });
+  table("sentences").put({
+    id: `sentence:${key}`,
+    personId: prisonerId,
+    caseId: `case:${key}`,
+    releaseDate: until,
+  });
+  table("custody").put({
+    id: `custody:${key}`,
+    kind: "person",
+    personId: prisonerId,
+    sentenceId: `sentence:${key}`,
+    status: "serving",
+    from: addDays(makeIsoDate(core.date), -300),
+    until,
+  });
+}
+
+/** The answer that leaves a duty: let it pass where that is offered, else set it aside. */
+export const leaving = (answers: readonly { readonly how: string }[]) =>
+  answers.some((row) => row.how === "pass") ? "pass" : "decline";
+
 /** Everything holding the player's clock, left to the character. */
 export function leaveAll({
   core,
@@ -101,7 +184,7 @@ export function leaveAll({
   for (const post of nominationsView(core))
     nominationDecide(core, post.post, undefined, !post.candidates.length);
   for (const item of ordersView(core))
-    ordersDecide(core, item.entryId, "decline");
+    ordersDecide(core, item.entryId, leaving(item.answers));
   for (const bill of floorView(core)) floorDecide(core, bill.billId, "own");
 }
 

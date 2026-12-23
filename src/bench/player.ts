@@ -8,7 +8,14 @@ import {
   type PlayerPacketV1,
   type PlayerMomentV1,
 } from "../core2/modules/world";
+import {
+  dropFallen,
+  holdDuties,
+  OFFICE_DAY_MODULE_ID,
+  OFFICE_DAY_STATE_MODULE_ID,
+} from "../core2/modules/office-day";
 import { parameter } from "../core2/parameters";
+import { coreAPI } from "../core2/state";
 import { resolveSavedTraceV1 } from "../core2/saved-trace-v1";
 import type { CoreState } from "../core2/types";
 import type { Director } from "../director/ledger";
@@ -305,6 +312,17 @@ export class BenchPlayer {
       date: addDays(makeIsoDate(this.core.date), 1),
       minuteOfDay: 0,
     };
+    // The first advance of a life takes its clock up before anything is lived, so the duties of
+    // that first day stop the player like any other day's.
+    if (!this.clockBound) {
+      this.packet = advancePlayerV1(this.core, {
+        controlledPersonId: this.personId!,
+        through: at,
+      });
+      this.clockBound = true;
+      if (this.core.modules.has(OFFICE_DAY_MODULE_ID))
+        holdDuties(coreAPI(this.core));
+    }
     // A calendar jump lives like a skip: only what needs the player stops it.
     this.director.setMode(mode === "calendar" ? "skipping" : "live");
     const earliest = earliestPlayerStopV1(this.core, {
@@ -486,6 +504,12 @@ export class BenchPlayer {
   /** The player's answer, then onward to the same destination. */
   resume(input: Parameters<typeof resumePlayerV1>[1]) {
     const answeredBefore = this.selfChosen.length;
+    // A duty that fell through since its stop was set (the petitioner died) has nothing to answer, and holds no one.
+    if (
+      input.kind === "stop" &&
+      this.core.modules.has(OFFICE_DAY_STATE_MODULE_ID)
+    )
+      dropFallen(coreAPI(this.core), this.personId!);
     const packet = resumePlayerV1(this.core, input);
     this.packet = packet;
     if (this.destination) this.run(packet, packet.at);

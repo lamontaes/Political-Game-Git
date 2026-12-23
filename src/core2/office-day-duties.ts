@@ -12,11 +12,11 @@
  * a last day, or a post that stands open, is taken up again the next working day.
  */
 import type { CoreAPI, CoreState } from "./types";
-import { addDays, makeIsoDate, weekdayOf } from "./kernel/dates";
+import { addDays, addMonths, makeIsoDate, weekdayOf } from "./kernel/dates";
 import { allBills } from "./modules/bodies-reads";
 import type { BillRow } from "./modules/legislature";
 import { memberKey, members } from "./modules/legislature";
-import { appointmentsIn, postsToFill } from "./modules/executive";
+import { postsToFill } from "./modules/executive";
 import { officeById, servingTermsOf } from "./modules/offices";
 import {
   BUDGETS_MODULE_ID,
@@ -42,7 +42,6 @@ export const DUTY_ORDER = [
   "office-hours",
   "cut-ribbon",
   "interview",
-  "meet-department-head",
   "talk-to-colleague",
 ] as const;
 export type DutyKind = (typeof DUTY_ORDER)[number];
@@ -53,7 +52,7 @@ export interface Duty {
   readonly id: string;
   readonly personId: string;
   readonly kind: DutyKind;
-  /** Who or what it is with: a department head, a post, a finished project, a colleague; the office itself otherwise. */
+  /** Who or what it is with: a post, a finished project, a colleague; the office itself otherwise. */
   readonly targetId: string;
   readonly date: string;
 }
@@ -104,13 +103,15 @@ export function firstOpenDay(api: CoreAPI, personId: string): string {
     : day(api.state.date, 1);
 }
 
-/** A duty its holder let go by on its day. */
+/** A duty its holder let go by on its day; one that came back and went by again has a row for each day. */
 export interface PutOffRow {
   readonly id: string;
   readonly personId: string;
   readonly kind: DutyKind;
   readonly targetId: string;
   readonly date: string;
+  /** The player was stopped for it and let it pass, which settles it until its next round; otherwise the day only ran out on it. */
+  readonly asked: boolean;
 }
 
 /** The duties that wait for no one: a day let go by brings them back the next working day. */
@@ -128,15 +129,16 @@ export interface SettledRow {
 }
 
 /**
- * As a day closes, settle the next two as the plan has them: the morning's
- * calendar then shows a tomorrow that holds what it says.
+ * As a day closes, and as the player takes up their character, settle the next
+ * two as the plan has them: the morning's calendar then shows a tomorrow that
+ * holds what it says.
  */
 export function settleDays(
   api: CoreAPI,
   host: OfficeActHost,
   personId: string,
+  next: string,
 ): void {
-  const next = day(api.state.date, 1);
   const plan = dutiesAhead(api, host, personId, next);
   const days = host.settled(api, personId)?.days ?? {};
   host.keepSettled(api, {
@@ -157,13 +159,32 @@ export function putOffToday(
   host: OfficeActHost,
   personId: string,
 ): void {
-  for (const { kind, targetId, date } of dutiesToday(api, host, personId))
-    host.keepPutOff(api, {
-      id: `put-off:${personId}:${kind}:${targetId}`,
-      personId,
-      kind,
-      targetId,
-      date,
+  for (const duty of dutiesToday(api, host, personId))
+    putOff(api, host, duty, host.held(api, duty));
+}
+
+/** One duty is let go by on its day, on the record. */
+export function putOff(
+  api: CoreAPI,
+  host: OfficeActHost,
+  { kind, targetId, date, personId }: Duty,
+  asked: boolean,
+): void {
+  host.keepPutOff(api, {
+    id: `put-off:${personId}:${kind}:${targetId}:${date}`,
+    personId,
+    kind,
+    targetId,
+    date,
+    asked,
+  });
+  // The deal set for a talk goes with it: one set after this day asks for a new talk.
+  const deals = host.prepared(api, personId, kind)?.deals;
+  if (asked && deals?.[targetId])
+    host.prepare(api, personId, kind, {
+      deals: Object.fromEntries(
+        Object.entries(deals).filter(([id]) => id !== targetId),
+      ),
     });
 }
 
@@ -174,7 +195,6 @@ const DUE_INTERVALS: Readonly<Record<string, string>> = {
   "office-hours": "officeHoursIntervalDays",
   "town-hall": "townHallIntervalDays",
   interview: "interviewIntervalDays",
-  "meet-department-head": "meetHeadIntervalDays",
 };
 
 /** The days between two acts of a kind that comes round on a schedule; undefined for one that waits on a record. */
@@ -226,7 +246,7 @@ export function addressSeason(
  * The next season in which a mayor or county executive sends the budget: from
  * the proposal's lead time before the fiscal year starts to the last day the
  * body's hearing can still hear it. A season whose budget they already sent is
- * passed over. Null for any other office.
+ * passed over; lines they set and have not sent leave it open. Null for any other office.
  */
 export function budgetSeason(
   api: CoreAPI,
@@ -246,7 +266,6 @@ export function budgetSeason(
   const gov = governments(api).find((g) => g.level === level);
   if (!gov) return null;
   const last = host.lastGiven(api, personId, "propose-budget");
-  const standing = budgetPriorities(api, gov.id)?.setBy === personId;
   const year = Number(from.slice(0, 4));
   for (const y of [year, year + 1, year + 2]) {
     const starts = `${y}-${gov.fiscalYearStart}`;
@@ -254,11 +273,20 @@ export function budgetSeason(
     const before = (days: number) => addDays(makeIsoDate(starts), -days);
     const opens = before(api.parameter("budgetProposalLeadDays"));
     const closes = before(api.parameter("budgetHearingLeadDays") + 1);
-    if (from > closes || (from >= opens && standing) || (last && last >= opens))
-      continue;
+    if (from > closes || (last && last >= opens)) continue;
     return { governmentId: gov.id, fiscalYearStarts: starts, opens, closes };
   }
   return null;
+}
+
+/** The changes by line the person set for a government's next budget, where the ones standing are theirs. */
+export function prioritiesSetBy(
+  api: CoreAPI,
+  governmentId: string,
+  personId: string,
+): Readonly<Record<string, number>> | undefined {
+  const standing = budgetPriorities(api, governmentId);
+  return standing?.setBy === personId ? standing.changes : undefined;
 }
 
 /** The outlet the holder's next interview is with: the player's pick among those that have not had them on yet, else the one with the widest reach. */
@@ -277,6 +305,31 @@ export function interviewOutlet(
   );
 }
 
+/**
+ * The last day the player let a duty pass, while that still settles it: none
+ * once the duty has been done since (`recordId` names the act's own record,
+ * where a kind has one for each of several).
+ */
+function lastPassed(
+  api: CoreAPI,
+  host: OfficeActHost,
+  personId: string,
+  duty: Pick<Duty, "kind" | "targetId"> & { readonly recordId?: string },
+): string | undefined {
+  const on = host
+    .putOffs(api, personId)
+    .filter(
+      (row) =>
+        row.asked && row.kind === duty.kind && row.targetId === duty.targetId,
+    )
+    .map((row) => row.date)
+    .sort()
+    .at(-1);
+  if (!on) return undefined;
+  const done = host.lastGiven(api, personId, duty.kind, duty.recordId);
+  return done && done >= on ? undefined : on;
+}
+
 /** What comes due for the holder, each with the day it comes due, from the records. */
 function comingDue(
   api: CoreAPI,
@@ -284,17 +337,20 @@ function comingDue(
   personId: string,
   from: string,
 ): Due[] {
-  const offices = host.officesOf(api, personId);
+  const offices = host.localOfficesOf(api, personId);
   const office = offices[0];
   if (!office) return [];
   const notice = officeDayParameter("agendaNoticeDays");
   const served = servingTermsOf(api, personId)
+    .filter((term) => offices.includes(term.officeId))
     .map((term) => term.serviceStart ?? term.startDate)
     .sort()[0]!;
   const out: Due[] = [];
-  // Round again an interval after the last time; the first time, once they have settled in.
+  const passedOn = (kind: DutyKind, targetId: string, recordId?: string) =>
+    lastPassed(api, host, personId, { kind, targetId, recordId });
+  // Round again an interval after the last time, held or let pass; the first time, once they have settled in.
   const every = (kind: DutyKind) => {
-    const last = host.lastGiven(api, personId, kind);
+    const last = passedOn(kind, office) ?? host.lastGiven(api, personId, kind);
     return last ? day(last, dutyInterval(api, kind)!) : day(served, notice);
   };
   for (const kind of ["office-hours", "town-hall"] as const)
@@ -306,10 +362,17 @@ function comingDue(
       targetId: office,
       due: every("interview"),
     });
-  const address = addressSeason(api, host, personId, from);
+  // A yearly duty let pass in its season is over until the next one.
+  let address = addressSeason(api, host, personId, from);
+  const noAddress = passedOn("state-of-the-city", office);
+  if (address && noAddress?.slice(0, 4) === address.by.slice(0, 4))
+    address = addressSeason(api, host, personId, day(address.by, 1));
   if (address)
     out.push({ kind: "state-of-the-city", targetId: office, ...address });
-  const budget = budgetSeason(api, host, personId, from);
+  let budget = budgetSeason(api, host, personId, from);
+  const noBudget = passedOn("propose-budget", office);
+  if (budget && noBudget && noBudget >= budget.opens)
+    budget = budgetSeason(api, host, personId, day(budget.closes, 1));
   if (budget)
     out.push({
       kind: "propose-budget",
@@ -317,36 +380,27 @@ function comingDue(
       due: budget.opens,
       by: budget.closes,
     });
-  // Each department head in turn: the first round is spread over the interval, one after another.
-  // One who has gone keeps their turn, so the others' days stand.
-  const town = lawChain(api).townPlaceId;
-  const heads = appointmentsIn(api, town).filter(
-    (row) => row.holderId !== personId,
-  );
-  heads.forEach((row, at) => {
-    const holder = api.state.people.get(row.holderId);
-    if (!holder?.alive || holder.placeId !== town) return;
-    const kind = "meet-department-head";
-    const interval = dutyInterval(api, kind)!;
-    const last = host.lastGiven(api, personId, kind, row.holderId);
-    const since = row.since > served ? row.since : served;
-    out.push({
-      kind,
-      targetId: row.holderId,
-      due: last
-        ? day(last, interval)
-        : day(since, notice + Math.floor((at * interval) / heads.length)),
-    });
-  });
   // What is waiting now: an open post, a finished project's ribbon.
+  // A job left open stays on Your office to fill, and is brought up again in a year; a ribbon let pass is not cut.
+  const yearAgo = addMonths(makeIsoDate(from), -12);
   for (const post of postsToFill(api, personId))
-    out.push({ kind: "name-department-head", targetId: post.key, due: from });
+    if (
+      !(
+        (passedOn(
+          "name-department-head",
+          post.key,
+          `appointment:${lawChain(api).townPlaceId}:${post.key}`,
+        ) ?? "") > yearAgo
+      )
+    )
+      out.push({ kind: "name-department-head", targetId: post.key, due: from });
   for (const project of ribbonsToCut(api))
-    out.push({
-      kind: "cut-ribbon",
-      targetId: project.id,
-      due: day(project.finishedOn, notice),
-    });
+    if (!passedOn("cut-ribbon", project.id, project.id))
+      out.push({
+        kind: "cut-ribbon",
+        targetId: project.id,
+        due: day(project.finishedOn, notice),
+      });
   return out;
 }
 
@@ -362,15 +416,18 @@ function colleaguesToSee(
   for (const bill of pendingBillsOf(api, personId))
     for (const term of members(api, bill.bodyOfficeId)) {
       const key = memberKey(term);
+      if (key === personId) continue;
+      const talk = `${bill.id}|${key}`;
+      const passed = lastPassed(api, host, personId, {
+        kind: "talk-to-colleague",
+        targetId: key,
+        recordId: talk,
+      });
+      // A talk let pass is over for the bills that were waiting then; a later bill brings it up again.
       if (
-        key !== personId &&
-        (deals[key] ||
-          !host.lastGiven(
-            api,
-            personId,
-            "talk-to-colleague",
-            `${bill.id}|${key}`,
-          ))
+        deals[key] ||
+        (!host.lastGiven(api, personId, "talk-to-colleague", talk) &&
+          !(passed && passed >= bill.introduced))
       )
         out.add(key);
     }
@@ -396,13 +453,9 @@ function roomAfterWork(
   const minutesLeft = (date: string): number => {
     let minutes = left.get(date);
     if (minutes === undefined) {
-      const { owners, dayMinutes } = workSpansOnDateV1(api, {
-        controlledPersonId: personId,
-        date,
-      });
       minutes =
-        dayMinutes -
-        Math.max(0, ...owners.flatMap((o) => o.spans.map((s) => s.endMinute)));
+        api.parameter("hoursPerDay") * api.parameter("minutesPerHour") -
+        workEndsOn(api, personId, date);
       left.set(date, minutes);
     }
     return minutes;
@@ -487,9 +540,11 @@ export function dutyPlan(
   const passed = new Map(
     host
       .putOffs(api, personId)
+      .filter((row) => !row.asked)
+      .sort((a, b) => a.date.localeCompare(b.date))
       .map((row) => [`${row.kind}|${row.targetId}`, row.date]),
   );
-  /** The day a duty comes due, a week on from the day it was let go by. */
+  /** The day a duty comes due; one its day only ran out on, a week from the day it was let go by. */
   const dueOn = (row: Due): string => {
     const last = passed.get(`${row.kind}|${row.targetId}`);
     const again = last && day(last, PRESSING.has(row.kind) ? 1 : daysPerWeek);
@@ -513,6 +568,19 @@ export function dutyPlan(
     if (dueOn(row) <= week) book(row, dueOn(row), week, "full", dealt);
   }
   return { booked: out.sort((a, b) => a.date.localeCompare(b.date)), noDay };
+}
+
+/** The minute the holder's own job lets them go on a date: the end of its last shift, midnight on a day without one. */
+export function workEndsOn(
+  api: CoreAPI,
+  personId: string,
+  date: string,
+): number {
+  const { owners } = workSpansOnDateV1(api, {
+    controlledPersonId: personId,
+    date,
+  });
+  return Math.max(0, ...owners.flatMap((o) => o.spans.map((s) => s.endMinute)));
 }
 
 /** The coming duties that have a day (`dutyPlan`). */
