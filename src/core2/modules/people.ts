@@ -33,6 +33,7 @@ import {
   metThrough,
   tieHoursLost,
 } from "../closeness";
+import { allAdultOn } from "../parent-ages";
 import { openingClosenessHours } from "../opening-ties";
 import type { ModuleRow } from "../module-data";
 import { currentWorkIds } from "../work-reads";
@@ -480,10 +481,26 @@ function peopleHistory(
 export const FAMILY_PARTNERED = "family.partnered";
 
 /**
+ * The day a couple set up home together: by the birth of their first child,
+ * but never before both were adults (parents that young lived apart until
+ * then), and else when both were grown and working.
+ */
+function homeTogetherOn(
+  pair: readonly Readonly<PersonState>[],
+  firstChild: string | undefined,
+  bothWorking: string,
+) {
+  const adult = allAdultOn(pair.map((person) => person.birthDate));
+  const by = firstChild && firstChild < bothWorking ? firstChild : bothWorking;
+  return makeIsoDate(by > adult ? by : adult);
+}
+
+/**
  * The day each couple of the opening set up home together, from their own
  * records (no draw): the later of the days each was grown and working (their
  * first job after school in the working-life run, and never before the adult
- * age), and no later than the birth of their first child together. Written
+ * age), and no later than the birth of their first child together, once
+ * both were adults. Written
  * as the same record the people engine writes when two people partner in
  * play, where their records put them that day.
  */
@@ -531,9 +548,7 @@ function partneredRecords(
         .filter((date): date is string => !!date)
         .sort()[0];
       const both = [grownOn(a), grownOn(b)].sort()[1]!;
-      const date = makeIsoDate(
-        firstChild && firstChild < both ? firstChild : both,
-      );
+      const date = homeTogetherOn([a, b], firstChild, both);
       if (date < window.from || date > window.through) continue;
       const where = residenceOn(core, a, date);
       rows.push({
@@ -554,7 +569,7 @@ function partneredRecords(
           citation:
             "The partners' own records: their first jobs in the working-life run (src/core2/past-work.ts), the adult age and their first child's birth.",
           estimatedFrom:
-            "The later of the days each partner was grown and working, no later than their first child together.",
+            "The later of the days each partner was grown and working, no later than their first child together once both were grown.",
         },
       });
     }
@@ -632,9 +647,7 @@ export function partneredForFilledIn(
     told.add(id);
     const firstChild = kids.map((kid) => kid.birthDate).sort()[0];
     const both = [grownOn(a), grownOn(b)].sort()[1]!;
-    const date = makeIsoDate(
-      firstChild && firstChild < both ? firstChild : both,
-    );
+    const date = homeTogetherOn([a, b], firstChild, both);
     if (date < window.from || date > window.through) continue;
     const where = residenceOn(core, a, date);
     rows.push({
@@ -655,7 +668,7 @@ export function partneredForFilledIn(
         citation:
           "The household's own records: two grown members, each kin to the same child at home, and their first jobs in the working-life run (src/core2/past-work.ts).",
         estimatedFrom:
-          "Who is partnered is read from who shares a home and a child; when, by the later of the days each was grown and working, no later than that child's birth.",
+          "Who is partnered is read from who shares a home and a child; when, by the later of the days each was grown and working, no later than that child's birth once both were grown.",
       },
     });
   }

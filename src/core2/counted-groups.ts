@@ -122,6 +122,8 @@ export interface CountedHousehold {
   members: number[];
   /** Pairs of member indices who are family to each other, flattened. */
   kin: number[];
+  /** Pairs of member indices who are partners, flattened. */
+  partners: number[];
   jobs: JobInput[];
   workCommitments: WorkCommitmentInput[];
   /** Retirement awards paid to a member (the rest of its spending is in the flows). */
@@ -561,6 +563,18 @@ export class CountedStore {
     return people;
   }
 
+  /** A household's partners who are both still counted in it. */
+  partnersOf(h: CountedHousehold): (readonly [PersonId, PersonId])[] {
+    const out: (readonly [PersonId, PersonId])[] = [];
+    for (let i = 0; i < h.partners.length; i += 2) {
+      const a = h.partners[i]!,
+        b = h.partners[i + 1]!;
+      if (this.isCounted(a) && this.isCounted(b))
+        out.push([this.ids[a]!, this.ids[b]!]);
+    }
+    return out;
+  }
+
   /** How many members of a household are still counted, without a list. */
   countedCount(h: CountedHousehold): number {
     let n = 0;
@@ -847,6 +861,14 @@ export class CountedStore {
       group: -1,
       members,
       kin,
+      partners: record.partners.flatMap((pair) =>
+        pair.map((id) => {
+          const member = position.get(id);
+          if (member === undefined)
+            throw new Error(`A partner outside ${record.household.id}: ${id}`);
+          return member;
+        }),
+      ),
       jobs: [...record.jobs],
       workCommitments: [...record.workCommitments],
       incomeContracts,
@@ -917,6 +939,9 @@ class HouseholdView implements ResidentHouseholdRecord {
   }
   get people(): readonly PersonInput[] {
     return this.store.peopleOf(this.h);
+  }
+  get partners(): readonly (readonly [PersonId, PersonId])[] {
+    return this.store.partnersOf(this.h);
   }
   get jobs(): readonly JobInput[] {
     return this.h.jobs;
