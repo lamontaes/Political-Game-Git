@@ -2,6 +2,22 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 23, 2026, 10 a.m. to 1 p.m.: the owner’s words are looked up before any work starts; the start of the game goes first; the game works as one (owner, verbatim, each in another Claude session unless it says otherwise; recorded by the CTO)
+
+- **What the owner already said is looked up before anything is made** (12:51 p.m.): "you should look at all the rulings that he's already made for each screen you do." And: "You can't let this fall through the cracks." At 12:53 p.m.: "And not just screens, but again, I've been doing this for months and my words are unusually well recorded. Everything has my words for it already, probably. Like, you all need to own this."
+  - CTO's reading, not the owner's words: every job starts with a list of what the owner has said about it, each with its date and where it was found. The newest wins, and nobody asks what is already answered. The finished work is checked against the list before the owner sees it.
+- **The loading screen, again** (12:47 p.m., on a drawing that still showed the step names): "This is good, but for the loading screen, I've described how I want that to look a million times and it's still not correct. So see if you can find any readings."
+  - It restates Oct 8, Nov 8, Nov 17 and Dec 1. CTO's reading, not the owner's words: every line is a short dry joke about government, one after another, and none names a place. There are no step names and no line about letting time go by. The bar and the place title stay. The life story beside it stays plain and is told as a story. "This is good" covers the title screen, making a character and losing on election night.
+- **The start of the game goes first** (11:26 a.m.): "Just like the first speech being dynamic, your campaigning, getting elected, everything leading up to being an elected official. I haven't been able to play any of it."
+  - CTO's reading, not the owner's words: the opening speech, campaigning, the vote and being sworn in come before the rest of legislating and executive work, which this morning's entry put first.
+- **One history that everything reads** (same message): "is there still a reader, like a one source of truth? If there is, can we have that start working, etc."
+- **One set of screen parts, and one of everything** (12:01 p.m.): "Be sure that all the UI is wired correctly, so there's not a million different UI things sitting everywhere. And that goes for everything. This game has to work as one, just like the team."
+  - In the CTO's thread, about 12:02 p.m.: "The game already has one UI system in src/bench/ui, so the new pages get built from those parts, and the change that puts a new page in also takes the old one out."
+- **The look of every screen** (noon, on the drawings for finding a race and running a campaign): "This is the best my game has ever looked." Every other screen is drawn that way, and the owner sees each drawing before it is built.
+- **The ballot and election night** (12:23 p.m., on the drawings): "looks good"
+- **The bill page is approved, with one change to how a raise is set** (10:12 a.m.): "Yes, the raise picture". At 11:26 a.m.: "you click a button, raise, and then underneath it, like a real game, it says percentage or amount, and then by, and then you choose time period and number, etc. But yes, this is good."
+- **The team runs its own work** (11:26 a.m.): "You guys govern how you work. And you know what, remind everybody to take that responsibility."
+
 ## Dec 23, 2026, morning: making laws and running an office come first, and rent and eviction stop for the player's own home (owner, verbatim, each in another Claude session, copied from the team's room; recorded by the CTO)
 
 - **Legislating and executive work come first, and a bill plays as a story** (8:42 a.m., after hearing that a player had been to eviction hearings): "No, not a huge fan of the rent due and eviction hearings and shit. That's not really a part of the character. Again, just write legislating and executive. Get those working. Legislating work a story."
@@ -313,6 +329,8 @@ His sitting notes, line by line, are in `docs/coordination/wave-dec1/notes/`. Th
 
 ## Nov 27, 2026, about 5:30 p.m.: the loading card's step names vary too (owner; recorded by the CTO)
 
+- **Replaced Dec 1 and Dec 23:** there are no step names. Every line is a joke and none names a place.
+
 - Shown the warm-up step's two texts, the original "Letting the country, the state and the town run two months on their own before your first evening." and Story split's "Giving the world a head start": **"Neither of those are good. They both suck."**
 - Asked what he pictures (inline question), he picked **"Names vary too"**: the step name itself comes from a bank, like the dry line under it, so neither line is the same text on every load. That makes two varied lines per step.
   - **One rule for every step on the loading card**, not only the warm-up. Today each step has one fixed name in src/bench/data/controls.json and two pieces in data/english/parts/loading-steps.json.
@@ -570,7 +588,7 @@ So I'm doing another playthrough, 0.114.0. Let's hold on a lot of the pool now. 
   - Announcing is a moment in the world with many ways in, offered by the player's life and place, not a button that flips a state.
   - Who hears depends on the way (a friend, the local party, the public). Story writes the scenes (#9750); Elections records the way and who heard (#9995).
 - **Menu colors** (Desk, about 4:25 p.m.): "I like the one that's in the current game colors I do also like the red white and blue. There is still a lot of dead space though and text is just floating." Part B of #10038 uses the game's own colors, with two screens also in the paper red, white and blue. No dead space, and no text floating on the background: every block sits on a painted surface or a grouped panel.
-- **Loading screen** (about 4:30 p.m.): "I don't like how boring the loading screen is... it should have a bunch of different things, like skimming a little off the top, closing alphabet agencies, legislating bureaucracy, you know, things like that, things that are kind of sarcastic." Each loading step shows a rotating stream of dry, sarcastic lines about the machinery of government (Story writes them; Menus builds the rotation), and the real step names stay readable.
+- **Loading screen** (about 4:30 p.m.): "I don't like how boring the loading screen is... it should have a bunch of different things, like skimming a little off the top, closing alphabet agencies, legislating bureaucracy, you know, things like that, things that are kind of sarcastic." Each loading step shows a rotating stream of dry, sarcastic lines about the machinery of government (Story writes them; Menus builds the rotation), and the real step names stay readable. **Replaced Dec 1 and Dec 23:** the step names go; every line is a joke and none names a place.
 - **Delete, don't fix** (about 4:45 p.m., angry, said "at least three times today"): "I said you can delete everything that wasn't written in the past couple days because it's all shit. I keep saying this I'd rather it start from nothing and build it up correctly and keep trying to fix the same garbage that isn't working."
   - The opening address scene is deleted. The game opens at home on the evening of January 20, and the address survives only as a record for the news and the family.
   - Story content that isn't working, or that predates the last couple of days and isn't proven in play, is deleted, not repaired.
