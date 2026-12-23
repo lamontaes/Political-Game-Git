@@ -124,7 +124,7 @@ for (const role of ["council", "legislator"] as const)
       const no = pathTo(composed.scene.talk.tree, [
         "declined",
         "refused",
-        "no",
+        "soft-no",
       ]);
       note(
         `MEMBER ASKS ${at}: ${saidIn(composed.scene.talk)} endings ${JSON.stringify(endingsOf(composed.scene.talk.tree))}\n`,

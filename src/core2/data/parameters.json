@@ -6291,7 +6291,7 @@
   "traitWeightLegislatureGoToAMember": {
     "value": 1,
     "tag": "TUNABLE",
-    "citation": "The trait weight of the legislature.go-to-a-member decision, at the general traitWeight (1). A member goes to see another, or the executive with a bill on their desk, when how far they stand from the line on the bill, how close the two are and their lean toward going to someone over leaving it add to more than zero. No study of who lobbies a colleague by personality was found, so the general weight stands until one gives a number.",
+    "citation": "The trait weight of the legislature.go-to-a-member decision, at the general traitWeight (1). A member goes to see another when how far they stand from the line on the bill, how close the two are and their lean toward going to someone over leaving it add to more than zero. No study of who lobbies a colleague by personality was found, so the general weight stands until one gives a number.",
     "spread": {
       "status": "unmeasured",
       "reason": "No effect size found for this decision; until one is, the general weight's spread, 0.2 to 1.0."

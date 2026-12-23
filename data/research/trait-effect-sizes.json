@@ -1101,7 +1101,7 @@
       "id": "legislature.go-to-a-member",
       "option": "go",
       "trait": "any Big Five trait (general)",
-      "outcome": "a member going to another member, or to the executive, about a bill (single occasion)",
+      "outcome": "a member going to another member about a bill (single occasion)",
       "effect": {
         "kind": "correlation",
         "value": 0.2,
