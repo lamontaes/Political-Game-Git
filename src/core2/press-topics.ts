@@ -52,8 +52,6 @@ const LEVELS: Readonly<Record<string, WireLevel>> = {
   county: "county",
   // A township board governs the town's own township.
   township: "town",
-  // A school district's board governs the town's own schools.
-  school: "town",
   state: "state",
   federal: "nation",
   national: "nation",
