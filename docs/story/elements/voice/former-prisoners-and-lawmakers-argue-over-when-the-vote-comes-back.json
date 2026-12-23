@@ -1,0 +1,38 @@
+{
+  "id": "former-prisoners-and-lawmakers-argue-over-when-the-vote-comes-back",
+  "kind": "voice",
+  "summary": "Supporters say a person who has finished a sentence is a full citizen again and that voting ties them back to the community, and that waiting periods rest on no evidence; opponents say a debt to society includes probation and parole, that someone has to speak for the victims, and that the most serious crimes should be set apart.",
+  "realLife": "Nebraska's Government, Military and Veterans Affairs Committee on ending the two-year wait to vote after a felony sentence (Unicameral Update, Feb 24, 2021): a re-entry worker said many people don't know their right comes back and that there's no science behind the wait, and a community justice worker said a conviction doesn't take away citizenship. Minnesota's House Public Safety committee on restoring the vote on release (MPR News, Mar 22, 2018): a man still on supervised release said he felt invisible to society, while opponents said someone has to speak for the victims, that the debt to society is jail time plus probation, and that serious offenses like murder should be left out.",
+  "sources": [
+    "Nebraska Legislature, Unicameral Update, \"Bill would eliminate waiting period on voting rights\" (Feb 24, 2021)",
+    "MPR News, \"Wait will go on for felons seeking return of voting rights\" (Mar 22, 2018)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against giving people back the vote once they finish their sentence, in a State of the State, an inaugural or a stump speech.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the victims of the worst crimes deserve a say in whether the vote comes back.",
+      "pulledBy": "stance-against on restore-voting-after-sentence",
+      "writesBack": "Voters weigh a finished sentence against the harm that was done."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that people who vote are less likely to go back to prison.",
+      "pulledBy": "stance-for on restore-voting-after-sentence",
+      "writesBack": "Voters weigh a vote as part of coming home."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:justice-public-safety.restore-voting-after-sentence"
+  ]
+}
