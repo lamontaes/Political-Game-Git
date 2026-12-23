@@ -43,9 +43,12 @@ it.each(["governor", "council"] as const)(
     const play = playAs(role, `${seed}:out:${role}`);
     const { core, personId, player, where } = play;
     const hour = parameter("minutesPerHour", core.data.parameters);
-    const shift = core.data.work!.attendanceAction.id;
+    const { attendanceAction, absenceAction } = core.data.work!;
+    /** Whether they go to a shift of their job is asked at its hour, and takes none of its own. */
+    const shift = new Set([attendanceAction.id, absenceAction.id]);
     /** What the character began of their own, by the minute they began it. */
-    const own = () => player.selfChosen.filter((row) => row.actionId !== shift);
+    const own = () =>
+      player.selfChosen.filter((row) => !shift.has(row.actionId));
     const both: string[] = [];
     let out = 0;
     // Twenty mornings, seven to noon, as a visit and the trip to it would take them.

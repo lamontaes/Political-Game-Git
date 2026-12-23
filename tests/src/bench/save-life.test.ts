@@ -86,6 +86,8 @@ it(`a played life saves and replays into the same world, seed ${seed}`, async ()
   await ask("POST", `/api/newlife?seed=${seed}`);
   const placeId = `${corePlaceByJurisdictionId(benchWorld().placeId as never)?.displayName ?? "?"} (${benchWorld().placeId})`;
   for (let n = 0; n < DAYS; n += 1) await day();
+  // Five hours the player spends out, which their character leaves alone.
+  await ask("POST", "/api/wait?hours=5");
   // A counted person's card fills them in: a read that changes the world.
   const core = benchWorld().core!;
   const counted = countedResidents(core).find(
