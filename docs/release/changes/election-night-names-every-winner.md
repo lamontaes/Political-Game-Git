@@ -1,8 +1,8 @@
 ---
 id: election-night-names-every-winner
-impact: patch
-section: Fixed
-title: Election night marks everyone who won a seat
+impact: minor
+section: Changed
+title: Election night, read to you by someone you know
 ---
 
-A race that fills two or more seats no longer ends by naming one winner. The count marks every person elected beside their votes.
+The count has a new page. Everyone in your race is there with their face and votes, and pressing a person opens their card. As places report, each one is listed with who took it. Whoever in the room is closest to you reads it out, and if you came alone, someone calls. When it is over you see who won and by how much, the other races in town, the governors elsewhere, and who is there with you. A race for several seats marks everyone who won one.

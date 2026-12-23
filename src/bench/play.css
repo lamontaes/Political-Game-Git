@@ -5626,6 +5626,11 @@ body:not(.dev) .dev-only {
   width: 56px;
   height: 56px;
 }
+.many .headshot {
+  flex-basis: 48px;
+  width: 48px;
+  height: 48px;
+}
 .night-row .headshot {
   flex-basis: 40px;
   width: 40px;
@@ -5689,11 +5694,13 @@ body:not(.dev) .dev-only {
 }
 .night-states {
   columns: 3;
-  column-gap: 40px;
+  column-gap: 32px;
   font-size: var(--t-ui);
+  white-space: nowrap;
 }
 .night-states .night-row {
   break-inside: avoid;
+  padding-block: 1px;
 }
 .night-side > .night-row + h3 {
   margin-top: 18px;
@@ -5742,7 +5749,7 @@ body:not(.dev) .dev-only {
   gap: 16px;
 }
 .night-reader .crop {
-  width: 90px;
+  width: 80px;
 }
 .night-said {
   flex: 1;
@@ -5773,7 +5780,11 @@ body:not(.dev) .dev-only {
     font-size: var(--t-ui);
   }
   .night-person .crop {
-    flex-basis: 72px;
+    flex-basis: 60px;
+  }
+  .night-states {
+    column-gap: 16px;
+    font-size: var(--t-label);
   }
   .night-section {
     padding-inline: 14px;

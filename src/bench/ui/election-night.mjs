@@ -12,7 +12,7 @@ const BIG_FACES = 3;
 const TABLE_NAMES = 5;
 /** What the called page's sections hold; anything longer goes on to the next page. */
 const RACE_ROWS = 4;
-const NATION_ROWS = 4;
+const NATION_ROWS = 2;
 const PEOPLE = 5;
 /** The most rows of small faces the race can stand on with a full section under it. */
 const MANY = 6;
