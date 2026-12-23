@@ -274,7 +274,28 @@ function moveRecords(
     const born = makeIsoDate(person.birthDate);
     if (addDays(born, Math.round(grown * daysPerYear)) > window.through)
       continue;
-    const origin = originOf(core, person);
+    // A relative living elsewhere whose parent brought them here as a child
+    // left from the parent's home, not from where they were born.
+    const raised =
+      person.tier === "husk" && birthplaceToWrite
+        ? raisedBy(core, person, rate, birthplaceToWrite)
+        : undefined;
+    const broughtOn = raised?.came?.on;
+    const brought =
+      raised?.came &&
+      broughtOn! > person.birthDate &&
+      broughtOn! < addDays(born, Math.round(grown * daysPerYear)) &&
+      raised.parent.placeId !== person.placeId
+        ? {
+            placeId: raised.parent.placeId,
+            recordId: `${PERSON_MOVED_IN}:${raised.parent.id}`,
+            facts: {
+              broughtOn: raised.came.on,
+              broughtFromPlaceId: raised.came.from,
+            },
+          }
+        : undefined;
+    const origin = brought ?? originOf(core, person);
     if (!origin) continue;
     const children = childrenOf(core, person);
     const scale = tenureScale(person.householdId);
@@ -334,6 +355,7 @@ function moveRecords(
           ? { childIds: withThem.join(" ") }
           : {}),
         fromPlaceId: origin.placeId,
+        ...brought?.facts,
         toPlaceId: person.placeId,
         originRecordId: origin.recordId,
         // The month of the life-stage pull that carried them: the economy
@@ -676,18 +698,17 @@ export function pastMovesFor(
 }
 
 /**
- * Where a relative living elsewhere was born when a parent lives in the world:
- * where that parent lived that day, by their own move into the county. The
- * move is read the same whether or not the parent's past is written yet, so
- * who is opened first changes nothing. A parent who raised them in the town
- * comes before one living elsewhere. None where no parent is on record.
+ * The parent in the world who raised a relative living elsewhere, and that
+ * parent's own move into the county. The move is read the same whether or not
+ * the parent's past is written yet, so who is opened first changes nothing. A
+ * parent in the town comes before one living elsewhere.
  */
-export function bornWhereParentLived(
+function raisedBy(
   core: CoreState,
   person: Readonly<PersonState>,
   rate: DepartureRate,
   birthplaceToWrite: (person: PersonState) => string | undefined,
-): string | undefined {
+): { parent: PersonState; came?: { on: string; from: string } } | undefined {
   const parents = (person.pastFacts ?? []).flatMap((fact) => {
     if (!["family:parent", "family:other-parent"].includes(fact.kind))
       return [];
@@ -698,12 +719,11 @@ export function bornWhereParentLived(
   if (!parent) return undefined;
   const window = ownWindowOf(core, parent);
   const world = preStartWindowOf(core);
-  const held = preStartHistory(core, {
-    kind: PERSON_MOVED_IN,
-    personId: parent.id,
-  })[0];
   const came =
-    held ??
+    preStartHistory(core, {
+      kind: PERSON_MOVED_IN,
+      personId: parent.id,
+    })[0] ??
     (window && world
       ? moveRecords(
           coreAPI(core),
@@ -712,11 +732,32 @@ export function bornWhereParentLived(
           [withBirthplace(core, parent, birthplaceToWrite(parent))],
           world.from,
           true,
+          birthplaceToWrite,
         )[0]
       : undefined);
-  if (!came || person.birthDate >= came.date) return parent.placeId;
+  if (!came) return { parent };
   const from = String(came.facts?.fromPlaceId);
-  return townWithin(core, parent.id, from) ?? from;
+  return {
+    parent,
+    came: { on: came.date, from: townWithin(core, parent.id, from) ?? from },
+  };
+}
+
+/**
+ * Where a relative living elsewhere was born when a parent is in the world:
+ * where that parent lived that day. None where no parent is on record.
+ */
+export function bornWhereParentLived(
+  core: CoreState,
+  person: Readonly<PersonState>,
+  rate: DepartureRate,
+  birthplaceToWrite: (person: PersonState) => string | undefined,
+): string | undefined {
+  const raised = raisedBy(core, person, rate, birthplaceToWrite);
+  if (!raised) return undefined;
+  return raised.came && person.birthDate < raised.came.on
+    ? raised.came.from
+    : raised.parent.placeId;
 }
 
 export interface Residence {
@@ -735,13 +776,21 @@ export function residenceOn(
     kind: PERSON_MOVED_IN,
     personId: person.id,
   })[0];
-  // Where the record says only a state, they lived in one of its towns,
-  // the same every time (`townWithin`).
-  const from = String(moved?.facts.fromPlaceId ?? "");
-  return moved && date < moved.date
-    ? {
-        placeId: townWithin(core, person.id, from) ?? from,
-        recordId: moved.id,
-      }
-    : { placeId: person.placeId, recordId: moved?.id ?? person.id };
+  if (!moved || date >= moved.date)
+    return { placeId: person.placeId, recordId: moved?.id ?? person.id };
+  // As a child, where their parent lived before the parent's own move.
+  if (moved.facts.broughtOn && date < String(moved.facts.broughtOn))
+    return {
+      placeId: String(moved.facts.broughtFromPlaceId),
+      recordId: moved.id,
+    };
+  // Where the record says only a state, they lived in one of its towns, the
+  // same every time (`townWithin`), and the same one for the children who
+  // came with them.
+  const from = String(moved.facts.fromPlaceId ?? "");
+  const mover = String(moved.facts.personId ?? person.id) as PersonId;
+  return {
+    placeId: townWithin(core, mover, from) ?? from,
+    recordId: moved.id,
+  };
 }
