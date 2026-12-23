@@ -36,7 +36,7 @@ import { stancesOf, viewOf, VIEWS_SPEAKER_KEY } from "./modules/views-reads";
 import { VIEWS_MODULE_ID } from "./modules/views-constants";
 import { residentsRuntime } from "./residents-reads";
 import {
-  mayVoteInRace,
+  votersInRace,
   onContestRoll,
   VOTING_MODULE_ID,
 } from "./modules/voting";
@@ -1238,8 +1238,10 @@ export function runDesk(
       RACE_NEWS.has(item.kind) &&
       facts.contestId &&
       api.state.modules.has(VOTING_MODULE_ID)
-    )
-      return (id) => mayVoteInRace(api, facts.contestId!, id);
+    ) {
+      const voters = votersInRace(api, facts.contestId);
+      return (id) => voters.has(id);
+    }
     if (
       item.kind === "election-result" &&
       facts.contestId &&

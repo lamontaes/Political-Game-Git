@@ -5873,21 +5873,23 @@ export function onContestRoll(
 }
 
 /**
- * Whether a race is a person's to vote in as it stands today: of voting age
- * in the town, and in its ward for a ward seat. The press reads it for who a
- * race's news concerns before the count puts them on its roll.
+ * The named townspeople a race is on the ballot for as it stands today: every
+ * voter of the town, or of its ward for a ward seat, the same people its
+ * count puts on its roll (`onContestRoll`). The press reads it for who a
+ * race's news concerns before the count.
  */
-export function mayVoteInRace(
+export function votersInRace(
   api: CoreAPI,
   contestId: string,
-  personId: string,
-): boolean {
+): ReadonlySet<string> {
   const contest = contestOf(api, contestId);
-  const person = api.state.people.get(personId);
-  if (!contest || !person || !mayVoteOn(api, personId, api.state.date))
-    return false;
+  if (!contest) return new Set();
   const wards = wardsOf(api, contest);
-  return !wards || inWard(api, person, wards, Number(contest.district));
+  return new Set(
+    townAdults(api)
+      .filter((p) => !wards || inWard(api, p, wards, Number(contest.district)))
+      .map((p) => p.id),
+  );
 }
 
 export function resultOf(api: CoreAPI, contestId: string): ResultRow | null {

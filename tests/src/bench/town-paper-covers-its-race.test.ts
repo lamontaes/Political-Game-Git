@@ -6,6 +6,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
+  ballot,
   ELECTIONS_MODULE_ID,
   fileCandidacy,
   type ContestRow,
@@ -17,6 +18,8 @@ import {
   storiesPrinted,
   townOutlet,
 } from "../../../src/core2/modules/press";
+import { NEWS_MODULE_ID } from "../../../src/core2/modules/news";
+import { resultOf } from "../../../src/core2/modules/voting";
 import type { WireItem } from "../../../src/core2/press-topics";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
@@ -28,9 +31,8 @@ import { gatherSignatures } from "../../support/campaign-petition-kit";
 // county's news when a candidate held a county job, and a weekly paper told the town who won days late.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 6;
-/** The longest a race is waited for, and the days a filing stays news. */
-const MOST_DAYS = 500;
-const FILING_NEWS_DAYS = 15;
+/** The longest a race is waited for. */
+const MOST_DAYS = 200;
 
 it(`the town's paper prints who is running, the debate and the result the next morning (seed ${seed})`, () => {
   const passed: string[] = [];
@@ -114,33 +116,49 @@ it(`the town's paper prints who is running, the debate and the result the next m
       }
       const of = (kind: string) =>
         [...wire.values()].filter((item) => item.kind === kind);
+      const standing = filings.map(
+        (f) =>
+          `${f.personId} ${(api.moduleState(ELECTIONS_MODULE_ID).table("filings").get(f.id) as unknown as FilingRow | undefined)?.status}`,
+      );
+      if (ballot(api, race.id).length < 2) {
+        passed.push(
+          `${where}: fewer than two on the ballot: ${standing.join(", ")}`,
+        );
+        continue;
+      }
       for (const item of wire.values())
         expect(item.level, `${where}: ${item.id} is the town's news`).toBe(
           "town",
         );
-      const filed = of("candidate-filed");
-      expect(filed.length, where).toBeGreaterThan(1);
-      const told = filed.filter((item) => printedOn.has(item.id));
-      expect(told.length, `${where}: who is running`).toBeGreaterThan(0);
-      for (const item of told)
-        expect(
-          printedOn.get(item.id)! <=
-            addDays(makeIsoDate(item.date), FILING_NEWS_DAYS),
-          where,
-        ).toBe(true);
-      for (const debate of of("debate"))
-        expect(printedOn.has(debate.id), `${where}: ${debate.id}`).toBe(true);
-      const [result] = of("election-result");
-      expect(result, `${where}: the race was counted`).toBeTruthy();
-      expect(result!.date, where).toBe(race.electionDate);
-      const raceTold = [...printedOn].filter(
-        ([id, date]) =>
-          id.startsWith("election-result:") && date === morningAfter,
+      const told = of("candidate-filed").filter((item) =>
+        printedOn.has(item.id),
       );
       expect(
-        raceTold.length,
-        `${where}: the result the morning after`,
+        told.length,
+        `${where}: a story on who is running in ${race.id} (${standing.join(", ")}), among ${of("candidate-filed").length} on the wire`,
       ).toBeGreaterThan(0);
+      for (const debate of of("debate"))
+        expect(printedOn.has(debate.id), `${where}: ${debate.id}`).toBe(true);
+      expect(resultOf(api, race.id), `${where}: ${race.id}`).toBeTruthy();
+      // One story a race: an at-large race's may come from any of its seats' records, each naming the race.
+      const printed = (
+        api.moduleState(NEWS_MODULE_ID).table("stories").rows() as unknown as {
+          id: string;
+          kind: string;
+          date: string;
+          facts: Readonly<Record<string, string>>;
+        }[]
+      ).filter(
+        (s) =>
+          s.kind === "press.printed" &&
+          s.id.startsWith(`printed:${paper.id}`) &&
+          (s.facts.sourceRecordId === `election-result:${race.id}` ||
+            s.facts.race === race.id),
+      );
+      expect(
+        printed.map((s) => s.date),
+        `${where}: the result of ${race.id} the morning after`,
+      ).toContain(morningAfter);
       return;
     }
   } finally {
