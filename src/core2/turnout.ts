@@ -49,13 +49,24 @@ export function readinessOf(parts: Omit<TurnoutParts, "stakes">): number {
 }
 
 /**
- * How much a race matters to a voter: the gap between the candidate they rank
- * first and the next (a lone candidate: how far they are for or against
- * them). Two candidates they like or dislike alike leave nothing at stake.
+ * How much a race matters to a voter. For one seat: the gap between the
+ * candidate they rank first and the next (a lone candidate: how far they are
+ * for or against them). For several seats: how far the candidate they like
+ * most stands from the one they like least, and nothing where there is a seat
+ * for everyone, since whoever they mark, the same people win. So one more
+ * name on a ballot for several seats never gives anyone less reason to vote.
+ * Candidates they like or dislike alike leave nothing at stake.
  */
 export function interestOf(
   appeal: Readonly<Record<string, { readonly total: number }>>,
+  seats = 1,
 ): number {
+  if (seats > 1) {
+    const totals = Object.values(appeal).map((a) => a.total);
+    return totals.length <= seats
+      ? 0
+      : Math.max(...totals) - Math.min(...totals);
+  }
   let first = -Infinity,
     second = -Infinity;
   // The keys in their own order, without a list of the values.

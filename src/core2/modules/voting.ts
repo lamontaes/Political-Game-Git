@@ -42,11 +42,9 @@ import {
   townEngagementCenter,
   countPlaces,
   countedAppeal,
-  blockShares,
-  countedChoice,
+  blockShareRule,
   countedChoices,
   countedResidents,
-  countedShareRule,
   customPolitics,
   liftHeldPledges,
   partyStrength,
@@ -182,6 +180,7 @@ import {
   pledgesOf,
   type DoorVisit,
   type PledgeRow,
+  raceContestIds,
 } from "./campaigns";
 import { caseWarmthsOf } from "./constituent-cases";
 import {
@@ -429,8 +428,8 @@ export interface CountedBallotsRow {
   readonly warmths?: readonly (Readonly<Record<string, number>> | null)[];
   /** What the groups whose cause each voter shares brought them, by candidate (null where none; absent on rows kept before groups reached the counted). */
   readonly endorsed?: readonly (Readonly<Record<string, number>> | null)[];
-  /** Where one household of a record's several gave a door "yes", the field index it voted for on its word (-1 otherwise). */
-  readonly pledgedChoice?: readonly number[];
+  /** Where one household of a record's several gave a door "yes", the field indexes it voted for, first choice first (none otherwise). */
+  readonly pledgedChoices?: readonly (readonly number[])[];
   /**
    * Each record's voters for each candidate before turnout, in field order:
    * its unpledged weight divided by the race's rule (`countedShareRule`: each
@@ -551,10 +550,10 @@ const VOTING_MODULE: CoreModule = {
   },
   onCalendarWork: votingCalendarWork,
   // What the voting engine gives the engines that cannot import it (they are
-  // read by it): see `CoreModule` (doorChoice, petitionRoll,
+  // read by it): see `CoreModule` (doorChoices, petitionRoll,
   // closedContestWeighed, wardResidency). Each is read through the installed
   // modules, so they are in force wherever this engine is installed.
-  doorChoice: doorChoiceOf,
+  doorChoices: doorChoicesOf,
   petitionRoll: onRollToday,
   closedContestWeighed: closeAtOpening,
   wardResidency: candidateInWard,
@@ -1196,6 +1195,21 @@ function holds(term: TermRow | undefined, candidateId: string): boolean {
   return !!term && term.personId === candidateId;
 }
 
+/** The contest of the seat a filing is for: in an at-large race, each candidate's own. */
+function filedSeat(
+  api: CoreAPI,
+  filing: FilingRow,
+  contest: ContestRow,
+): ContestRow {
+  if (filing.contestId === contest.id) return contest;
+  return (
+    (api
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("contests")
+      .get(filing.contestId) as unknown as ContestRow | undefined) ?? contest
+  );
+}
+
 /**
  * What a candidate stands for, as the voter can know it: the stated platform
  * of a filing, their party, and whether they hold the seat now.
@@ -1208,17 +1222,10 @@ function candidateFacts(api: CoreAPI, filing: FilingRow, contest: ContestRow) {
   const platform: readonly Stance[] = campaign
     ? (campaign as unknown as { platform: Stance[] }).platform
     : parsePlatform(filing.platform);
-  // The holder of the seat the filing is for (in an at-large race, each
-  // candidate's own seat's contest).
-  const own =
-    filing.contestId === contest.id
-      ? contest
-      : ((api
-          .moduleState(ELECTIONS_MODULE_ID)
-          .table("contests")
-          .get(filing.contestId) as unknown as ContestRow | undefined) ??
-        contest);
-  const isIncumbent = holds(seatHolder(api, own), filing.personId);
+  const isIncumbent = holds(
+    seatHolder(api, filedSeat(api, filing, contest)),
+    filing.personId,
+  );
   return { platform, party: filing.party ?? null, isIncumbent };
 }
 
@@ -1245,13 +1252,17 @@ function namedPledges(
   api: CoreAPI,
   voter: Readonly<PersonState>,
   lean: number,
-  contestId: string,
+  filings: readonly FilingRow[],
   field: readonly CountedFieldEntry[],
 ): Readonly<Record<string, number>> | undefined {
-  // Only a "yes" to a candidate on this ballot counts.
-  const pledges = pledgesOf(api, voter.id).filter(
-    (p) =>
-      p.contestId === contestId && field.some((f) => f.id === p.candidateId),
+  // Only a "yes" to a candidate on this ballot counts, whichever of the
+  // race's seats they filed for.
+  const given = pledgesOf(api, voter.id);
+  if (!given.length) return undefined;
+  const pledges = given.filter((p) =>
+    filings.some(
+      (f) => f.personId === p.candidateId && f.contestId === p.contestId,
+    ),
   );
   if (!pledges.length) return undefined;
   const held: Record<string, number> = {};
@@ -1337,13 +1348,17 @@ function countedPledges(
   api: CoreAPI,
   voterId: string,
   trust: number,
-  contestId: string,
+  filings: readonly FilingRow[],
   field: readonly CountedFieldEntry[],
 ): Readonly<Record<string, number>> | undefined {
-  // Only a "yes" to a candidate on this ballot counts.
-  const pledges = pledgesOf(api, voterId).filter(
-    (p) =>
-      p.contestId === contestId && field.some((f) => f.id === p.candidateId),
+  // Only a "yes" to a candidate on this ballot counts, whichever of the
+  // race's seats they filed for.
+  const given = pledgesOf(api, voterId);
+  if (!given.length) return undefined;
+  const pledges = given.filter((p) =>
+    filings.some(
+      (f) => f.personId === p.candidateId && f.contestId === p.contestId,
+    ),
   );
   if (!pledges.length) return undefined;
   const scandalFull = appealOfShare(electorateParameter("scandalShare"));
@@ -1358,8 +1373,8 @@ function countedPledges(
 
 /** How a counted record's voters divide among the candidates, before turnout. */
 export interface CountedDivision {
-  /** The candidate a household that gave its word at a door votes for on it (null where none did, or its word backs no one now). */
-  readonly pledged: string | null;
+  /** Whom a household that gave its word at a door votes for, first choice first (none where no one did, or its word backs no one now). */
+  readonly pledged: readonly string[];
   /** Whether the whole record is that household (it stands for one or fewer). */
   readonly wholePledged: boolean;
   /** Each candidate's voters from the record, pledged household included. */
@@ -1373,7 +1388,8 @@ export interface CountedDivision {
  * Nov 1): each candidate's share of their appeal on a ballot without party
  * labels, whole to the first on one with them. A door reaches one household,
  * never the whole record, and its "yes" is near-binding (owner, Oct 29):
- * that household votes whole on its word (first place, `countedChoice`), and
+ * that household votes as a named voter does, its word among its first places,
+ * one for each seat the race fills (`countedChoices`), and
  * where the record stands for several, the others split as they would have
  * without it. A word that something heavy has wholly undone (nothing of it
  * still holds) binds no one: that household divides with the rest.
@@ -1386,27 +1402,29 @@ export function countedDivision(
   shares: (
     appeal: Readonly<Record<string, { readonly total: number }>>,
   ) => Readonly<Record<string, number>>,
+  /** How many seats the race fills: a ballot has one vote for each. */
+  seats: number,
 ): CountedDivision {
   const held =
     pledges && Object.values(pledges).some((still) => still > 0)
       ? pledges
       : undefined;
   if (held && weight <= 1) {
-    const pledged = countedChoice(appeal);
+    const choices = countedChoices(appeal, seats);
     return {
-      pledged,
+      pledged: choices,
       wholePledged: true,
-      votes: pledged ? { [pledged]: weight } : {},
+      votes: Object.fromEntries(choices.map((id) => [id, weight])),
     };
   }
-  const pledged = held ? countedChoice(appeal) : null;
+  const choices = held ? countedChoices(appeal, seats) : [];
   const rest = held ? without() : appeal;
   const restWeight = held ? weight - 1 : weight;
   const votes: Record<string, number> = {};
   const parts = shares(rest);
   for (const id of Object.keys(parts)) votes[id] = parts[id]! * restWeight;
-  if (pledged) votes[pledged] = (votes[pledged] ?? 0) + 1;
-  return { pledged, wholePledged: false, votes };
+  for (const id of choices) votes[id] = (votes[id] ?? 0) + 1;
+  return { pledged: choices, wholePledged: false, votes };
 }
 
 /** How a voter stands with a candidate they know personally, -1 to 1. */
@@ -1455,7 +1473,7 @@ function appealFor(
 ) {
   const lean = voterLean(api, voter);
   const view = contestView(api, contest, filings);
-  const pledgesHeld = namedPledges(api, voter, lean, contest.id, view.field);
+  const pledgesHeld = namedPledges(api, voter, lean, filings, view.field);
   const base = countedAppeal(lean, view.field, {
     inTown: true,
     local: true,
@@ -1572,7 +1590,6 @@ function ballotCues(
   contest: ContestRow,
   field: readonly FilingRow[],
 ): Map<string, number[]> {
-  const holder = seatHolder(api, contest);
   const shares = api.state.modules.has(PARTIES_MODULE_ID)
     ? new Map(partiesHere(api).map((p) => [p.name, p.share]))
     : new Map<string, number>();
@@ -1595,7 +1612,7 @@ function ballotCues(
       id: f.personId,
       surname: api.state.people.get(f.personId)?.familyName ?? f.personId,
       party: f.party ?? null,
-      isIncumbent: holds(holder, f.personId),
+      isIncumbent: candidateFacts(api, f, contest).isIncumbent,
       filedOn: f.filedOn,
       filingId: f.id,
     })),
@@ -1643,7 +1660,6 @@ function contestView(
   if (hit) return hit;
   const named = townAdults(api);
   const reasons = publicReasons(api, contest, field);
-  const holder = seatHolder(api, contest);
   const publicRecord: Record<string, number> = {};
   const cues = ballotCues(api, contest, field);
   const rows = field.map((f) => {
@@ -1655,16 +1671,13 @@ function contestView(
     // The record as the town knows it: in a partisan race, the part of the
     // candidate's public standing the record makes; in a local race, the
     // incumbent's votes as a voter at the town's own lean weighs them.
+    // Each sitting member is weighed on their own votes: in a race for
+    // several seats more than one may stand again.
     publicRecord[f.personId] = standing
       ? appealOfShare(standing.record)
-      : facts.isIncumbent && holder?.personId
-        ? recordAppeal(
-            api,
-            TOWN_KNOWLEDGE,
-            holder.personId,
-            townLean(api),
-            true,
-          ).total
+      : facts.isIncumbent
+        ? recordAppeal(api, TOWN_KNOWLEDGE, f.personId, townLean(api), true)
+            .total
         : 0;
     return {
       id: f.personId,
@@ -1978,13 +1991,17 @@ export function doorAppealOf(
     .table("contests")
     .get(contestId) as unknown as ContestRow | undefined;
   if (!contest) return null;
-  const filings = ballot(api, contestId);
+  // At-large seats up together are one race: the resident weighs everyone in
+  // it, as they will on the ballot.
+  const group = atLargeGroup(api, contest);
+  const counting = group[0]!;
+  const filings = group.flatMap((seat) => ballot(api, seat.id));
   if (!filings.length) return null;
   const adultAge = api.parameter("votingAge");
   const named = api.state.people.get(voterId);
   if (named) {
     if (!named.alive || ageOn(named, api.state.date) < adultAge) return null;
-    return appealFor(api, named, contest, filings).appeal;
+    return appealFor(api, named, counting, filings).appeal;
   }
   const core = api.state as CoreState;
   const all = countedResidents(core);
@@ -1997,7 +2014,7 @@ export function doorAppealOf(
   const voter = held.byId.get(voterId);
   if (!voter || ageOn(voter, api.state.date) < adultAge) return null;
   const lean = personLean(api.state.people, voter, townLean(api));
-  const field = countedField(api, contest, filings);
+  const field = countedField(api, counting, filings);
   const appeal: Record<string, CountedAppeal> = countedAppeal(lean, field, {
     inTown: true,
     local: true,
@@ -2008,7 +2025,7 @@ export function doorAppealOf(
       api,
       voter.id,
       trustWeight(api, lean),
-      contestId,
+      filings,
       field,
     ),
     warmths: countedWarmths(api, voter, field),
@@ -2027,15 +2044,17 @@ export function doorAppealOf(
   return appeal;
 }
 
-/** Who a voter would vote for in this contest today (`doorAppealOf`'s first choice), or null for nobody; undefined where the world counts no ballots. */
-export function doorChoiceOf(
+/** Whom a voter would vote for in this race today, first choice first and as many as it fills seats (`doorAppealOf` by the ballot's own rule, `countedChoices`), null where they can't vote in it; undefined where the world counts no ballots. */
+export function doorChoicesOf(
   api: CoreAPI,
   voterId: string,
   contestId: string,
   visit?: DoorVisit,
-): string | null | undefined {
+): readonly string[] | null | undefined {
   const appeal = doorAppealOf(api, voterId, contestId, visit);
-  return appeal ? countedChoice(appeal) : appeal;
+  return appeal
+    ? countedChoices(appeal, raceContestIds(api, contestId).length)
+    : appeal;
 }
 
 /** The incumbent's side of a voter's traits: stay with the known or try someone new. */
@@ -2821,7 +2840,9 @@ function countPrimary(
 } {
   const contestId = contest.id;
   // A district that elects several members: one primary, one field, each
-  // party nominating as many as the district has seats (`atLargeGroup`).
+  // party nominating as many as the district has seats (`atLargeGroup`), and
+  // each voter marking up to that many, as its ballot says ("vote for up to
+  // two": Maryland's 2026 primary ballots; Arizona Revised Statutes 16-462).
   const group = atLargeGroup(api, contest);
   const seats = group.length;
   if (seats > 1) api.stopgap("SG-GOV-seat-designation-block");
@@ -2902,7 +2923,7 @@ function countPrimary(
         const { appeal } = appealFor(api, voter, contest, field);
         const input: PollDayInput = {
           date,
-          interest: interestOf(appeal),
+          interest: interestOf(appeal, seats),
           extraCost,
           contacts: contactsOf(api, voter.id, candidates),
           local: localDay,
@@ -2914,7 +2935,7 @@ function countPrimary(
     const entries = countedField(api, contest, field);
     const reached = townContacts(api, date, candidates);
     // How a record's people divide in this race, read once for the count.
-    const shares = countedShareRule(entries);
+    const shares = blockShareRule(entries, seats);
     const records = countedWho.map((voter, form) => {
       const lean = leanOf.get(voter.id)!;
       const trust = trustWeight(api, lean);
@@ -2931,11 +2952,11 @@ function countPrimary(
         endorsed: countedEndorsed(lean, entries, profile),
         divides: true,
       };
-      const pledges = countedPledges(api, voter.id, trust, contest.id, entries);
+      const pledges = countedPledges(api, voter.id, trust, field, entries);
       const appeal = countedAppeal(lean, entries, { ...where, pledges });
       const input: PollDayInput = {
         date,
-        interest: interestOf(appeal),
+        interest: interestOf(appeal, seats),
         extraCost,
         contacts: reached,
         pledged: heldPledge(appeal) / Math.max(1, voter.weight),
@@ -2947,10 +2968,11 @@ function countPrimary(
     const decided = decideTogether(api, [...people, ...records]);
     people.forEach(({ voter, appeal }, i) => {
       if (!decided[i]!.votes) return;
-      const choice = candidates.has(voter.id)
-        ? voter.id
-        : countedChoice(appeal);
-      if (choice) {
+      // One vote for each seat the party nominates for, as on election day.
+      const choices = countedChoices(appeal, seats);
+      for (const choice of candidates.has(voter.id)
+        ? [voter.id, ...choices.filter((id) => id !== voter.id)].slice(0, seats)
+        : choices) {
         votes[choice] = (votes[choice] ?? 0) + 1;
         namedVotes += 1;
       }
@@ -2967,6 +2989,7 @@ function countPrimary(
         voter.weight,
         () => countedAppeal(lean, entries, where),
         shares,
+        seats,
       );
       for (const [backed, weight] of Object.entries(division.votes))
         votes[backed] = (votes[backed] ?? 0) + propensity * weight;
@@ -2991,6 +3014,7 @@ function countPrimary(
         cut,
         open: side === null || /open|unaffiliated|independ/i.test(access),
       },
+      seats,
     );
     for (const [id, n] of Object.entries(wider.votes))
       votes[id] = (votes[id] ?? 0) + n;
@@ -3189,35 +3213,34 @@ function localOnBallot(api: CoreAPI, date: string): boolean {
 }
 const localBallotByDay = new WeakMap<object, { key: string; local: boolean }>();
 
-function contestsOn(
-  api: CoreAPI,
-  date: string,
-): readonly {
+/** One race on a day's ballot: its candidates, and how many of them a voter may choose. */
+interface DayRace {
   readonly contest: ContestRow;
   readonly field: readonly FilingRow[];
-}[] {
+  readonly seats: number;
+}
+
+/** A day's races: a body's seats up together are one (`atLargeGroup`), counted once under its first. */
+function contestsOn(api: CoreAPI, date: string): readonly DayRace[] {
   const byKey = ballotsByDay.get(api.state) ?? new Map();
   ballotsByDay.set(api.state, byKey);
   const key = `${api.state.date}|${date}`;
   const hit = byKey.get(key);
   if (hit) return hit;
   const races = contestsOnDate(api, date)
-    .map((contest) => ({ contest, field: ballot(api, contest.id) }))
+    .map((contest) => ({ contest, group: atLargeGroup(api, contest) }))
+    .filter(({ contest, group }) => group[0]!.id === contest.id)
+    .map(({ contest, group }) => ({
+      contest,
+      field: group.flatMap((row) => ballot(api, row.id)),
+      seats: group.length,
+    }))
     .filter((race) => race.field.length > 0);
   byKey.clear();
   byKey.set(key, races);
   return races;
 }
-const ballotsByDay = new WeakMap<
-  object,
-  Map<
-    string,
-    readonly {
-      readonly contest: ContestRow;
-      readonly field: readonly FilingRow[];
-    }[]
-  >
->();
+const ballotsByDay = new WeakMap<object, Map<string, readonly DayRace[]>>();
 
 /** How many times the campaigns of a day's candidates reached a named voter. */
 function contactsOf(
@@ -3377,7 +3400,7 @@ function pollDayInput(
   if (named)
     for (const race of races) {
       const { appeal } = appealFor(api, named, race.contest, race.field);
-      interest = Math.max(interest, interestOf(appeal));
+      interest = Math.max(interest, interestOf(appeal, race.seats));
       pledged = Math.max(pledged, heldPledge(appeal));
     }
   else {
@@ -3405,13 +3428,13 @@ function pollDayInput(
             api,
             voter.id,
             1,
-            race.contest.id,
+            race.field,
             countedField(api, race.contest, race.field),
           ),
           divides: true,
         },
       );
-      interest = Math.max(interest, interestOf(appeal));
+      interest = Math.max(interest, interestOf(appeal, race.seats));
       // A door reached one of the households a counted record stands for:
       // its word to vote moves that share of the record (one model, two tiers).
       const weight = (voter as { readonly weight?: number }).weight ?? 1;
@@ -4427,20 +4450,15 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     warmths: [] as (Readonly<Record<string, number>> | null)[],
     /** What the groups whose cause each voter shares brought them, by candidate (null where none). */
     endorsed: [] as (Readonly<Record<string, number>> | null)[],
-    /** Where one household of a record's several gave a door "yes": the field index it voted for on its word (-1 otherwise). */
-    pledgedChoice: [] as number[],
+    /** Where one household of a record's several gave a door "yes": the field indexes it voted for, first choice first (none otherwise). */
+    pledgedChoices: [] as number[][],
     /** Each record's voters for each candidate before turnout, in field order (`countedDivision`). */
     split: [] as number[][],
   };
   const countedAdults = wards > 0 ? countedAdultsToday(api) : 0;
   let countedAdultIndex = 0;
   // How a record's people divide in this race, read once for the count.
-  const oneSeat = countedShareRule(field);
-  const shares =
-    seats > 1
-      ? (appeal: Parameters<typeof oneSeat>[0]) =>
-          blockShares(oneSeat(appeal), seats)
-      : oneSeat;
+  const shares = blockShareRule(field, seats);
   for (const voter of countedVoters(api)) {
     if (voter.placeId !== townPlaceId) continue;
     const age = ageOn(voter, date);
@@ -4464,7 +4482,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
       api,
       voter.id,
       trustWeight(api, lean),
-      counting.id,
+      filings,
       field,
     );
     const warmths = countedWarmths(api, voter, field);
@@ -4497,6 +4515,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
       voter.weight,
       () => countedAppeal(lean, field, where),
       shares,
+      seats,
     );
     kept.voterIds.push(voter.id);
     kept.voted.push(t.propensity);
@@ -4516,10 +4535,10 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     kept.pledges.push(division.wholePledged ? (pledges ?? null) : null);
     kept.warmths.push(warmths ?? null);
     kept.endorsed.push(endorsed ?? null);
-    kept.pledgedChoice.push(
-      !division.wholePledged && division.pledged
-        ? field.findIndex((f) => f.id === division.pledged)
-        : -1,
+    kept.pledgedChoices.push(
+      division.wholePledged
+        ? []
+        : division.pledged.map((id) => field.findIndex((f) => f.id === id)),
     );
     countedVoted += t.propensity * voter.weight;
     for (const [backed, weight] of Object.entries(division.votes))
@@ -5123,9 +5142,15 @@ function publicReasons(
   const { places } = basePlaces(api, contest);
   const votes = places.reduce((s, p) => s + p.votes2024, 0);
   const right = contestRightShare(api, contest);
-  const seat = contest.incumbentTermId
-    ? (termById(api, contest.incumbentTermId) as unknown as TermRow | undefined)
-    : undefined;
+  // The party holding the seat each candidate filed for.
+  const seatPartyOf = (filing: FilingRow) => {
+    const term = filedSeat(api, filing, contest).incumbentTermId;
+    return (
+      (term &&
+        (termById(api, term) as unknown as TermRow | undefined)?.party) ||
+      null
+    );
+  };
   const conditions = raceConditions(api, {
     federal: contest.level === "federal",
     family: president ? "president" : contest.family,
@@ -5142,7 +5167,7 @@ function publicReasons(
         filingId: f.id,
         // The holder standing again.
         incumbent: candidateFacts(api, f, contest).isIncumbent,
-        seatParty: seat?.party ?? null,
+        seatParty: seatPartyOf(f),
         raceLean: 2 * right - 1,
       }),
       conditions,

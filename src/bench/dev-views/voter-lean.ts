@@ -6,7 +6,7 @@
  * what their own past moved and by which record), their party tie, their
  * stances with the records that moved them, and, for each race on the next
  * election day, each candidate's appeal to them by the ballot's own rule
- * (`doorAppealOf`) and whom it puts first (`doorChoiceOf`). Shown on a person's card in dev
+ * (`doorAppealOf`) and whom it puts first (`doorChoicesOf`). Shown on a person's card in dev
  * mode (slot "person"); every id opens in Trace.
  */
 import type { DevView } from "../dev-views";
@@ -23,7 +23,7 @@ import {
 } from "../../core2/modules/elections";
 import {
   doorAppealOf,
-  doorChoiceOf,
+  doorChoicesOf,
   voterLean,
 } from "../../core2/modules/voting";
 import { personName } from "../legislature";
@@ -58,7 +58,7 @@ export function voterLeanWhy(core: CoreState, personId: string) {
       electionDate: contest.electionDate,
       onTheBallot: ballot(api, contest.id).map((f) => f.personId),
       firstChoice: appeal
-        ? (doorChoiceOf(api, person.id, contest.id) ?? null)
+        ? (doorChoicesOf(api, person.id, contest.id)?.[0] ?? null)
         : null,
       appeal: appeal
         ? Object.fromEntries(

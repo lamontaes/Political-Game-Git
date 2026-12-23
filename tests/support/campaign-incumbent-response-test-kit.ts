@@ -37,6 +37,7 @@ import {
   askForDonation,
   campaignFor,
   commissionPoll,
+  raceContestIds,
   raceReading,
   rivalDay,
   type PledgeRow,
@@ -354,7 +355,7 @@ export interface DoorLike {
   readonly householdId: string;
   readonly date: string;
   readonly lastDate?: string;
-  readonly told?: Readonly<Record<string, string | null>>;
+  readonly told?: Readonly<Record<string, readonly string[]>>;
 }
 
 /**
@@ -363,7 +364,8 @@ export interface DoorLike {
  * know in town whose relationship with them was last in touch after that
  * word was first given (pledge row id to the candidate it is for), each yes
  * a resident still in town named at their latest answer at their own
- * campaign's doors and still holds, and everyone those people are.
+ * campaign's doors and still holds, and everyone those people are. A race for
+ * several seats is read whole: a yes for any of them counts.
  */
 export function toldFromRecords(
   api: CoreAPI,
@@ -376,7 +378,10 @@ export function toldFromRecords(
   const campaigns = api.moduleState(CAMPAIGNS_MODULE_ID);
   const pledges = campaigns.table("pledges");
   const candidate = core.people.get(candidateId)!;
-  const onBallot = new Set(ballot(api, contestId).map((f) => f.personId));
+  const race = raceContestIds(api, contestId);
+  const onBallot = new Set(
+    race.flatMap((id) => ballot(api, id).map((f) => f.personId)),
+  );
   onBallot.add(candidateId);
   const store = residentsRuntime(core)?.store;
   const covered = new Set<string>();
@@ -391,7 +396,7 @@ export function toldFromRecords(
       id,
     ]) as unknown as PledgeRow[])
       if (
-        pledge.contestId === contestId &&
+        race.includes(pledge.contestId) &&
         onBallot.has(pledge.candidateId) &&
         last !== undefined &&
         last > (pledge.firstDate ?? pledge.date)
@@ -401,7 +406,7 @@ export function toldFromRecords(
   const doors = campaigns
     .table("doors")
     .query("byCampaign", [campaignId]) as unknown as DoorLike[];
-  const latest = new Map<string, { at: string; yes: string | null }>();
+  const latest = new Map<string, { at: string; yes: readonly string[] }>();
   for (const row of doors)
     for (const [voterId, yes] of Object.entries(row.told ?? {})) {
       const at = row.lastDate ?? row.date;
@@ -415,8 +420,11 @@ export function toldFromRecords(
       : store?.countedMember(voterId as never) !== undefined;
     if (!here) continue;
     covered.add(voterId);
-    const id = `${voterId}|${contestId}|${yes}`;
-    if (yes && onBallot.has(yes) && pledges.get(id)) told.set(id, yes);
+    for (const candidate of yes)
+      for (const seat of race) {
+        const id = `${voterId}|${seat}|${candidate}`;
+        if (onBallot.has(candidate) && pledges.get(id)) told.set(id, candidate);
+      }
   }
   const toldTo = (id: string) =>
     [...told].filter(([, c]) => c === id).map(([pledgeId]) => pledgeId);
@@ -436,8 +444,9 @@ export function expectBestRival(
   contestId: string,
   where: string,
 ) {
-  const rivals = ballot(api, contestId)
-    .map((f) => f.personId)
+  // Everyone standing for any seat of the race, as the reading hears them.
+  const rivals = raceContestIds(api, contestId)
+    .flatMap((id) => ballot(api, id).map((f) => f.personId))
     .filter((id) => id !== candidateId)
     .map((id) => [id, records.toldTo(id).length] as const)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -765,13 +774,13 @@ export function countedAtTheDoor() {
     const doors = new Set(told.map((t) => t.door.id));
     // Told this evening: an answer the doors rows did not hold before.
     const fresh = told.filter(
-      (t) => before.get(`${t.door.id}|${t.voterId}`) !== t.yes,
+      (t) => before.get(`${t.door.id}|${t.voterId}`)?.join() !== t.yes.join(),
     );
     const pledges = campaigns.table("pledges");
     const counted = told.filter(
       (t) =>
         t.counted &&
-        t.yes === race.challenger.personId &&
+        t.yes.includes(race.challenger.personId) &&
         pledges.get(t.pledgeId) !== undefined,
     );
     if (!counted.length) {
@@ -781,10 +790,11 @@ export function countedAtTheDoor() {
       continue;
     }
     // What each who answered this evening holds now, before the days pass.
+    const seats = raceContestIds(api, race.contest.id);
     const heldNow = (voterId: string) =>
-      (pledges.query("byVoter", [voterId]) as unknown as PledgeRow[]).find(
-        (p) => p.contestId === race.contest.id,
-      )?.candidateId ?? null;
+      (pledges.query("byVoter", [voterId]) as unknown as PledgeRow[])
+        .filter((p) => seats.includes(p.contestId))
+        .map((p) => p.candidateId);
     const answeredThisEvening = fresh.map((t) => ({
       ...t,
       held: heldNow(t.voterId),
