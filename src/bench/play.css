@@ -81,6 +81,7 @@
   --issues-gap: 18px;
   /* A section on a panel. */
   --section-fill: rgba(222, 200, 154, 0.085);
+  --section-radius: 4px;
   /* The ballot's panel at most this tall; a longer ballot goes on to a next page. */
   --ballot-max-h: calc(var(--vh) * 0.86);
   /* A week's row in the calendar's month: room for two things named on a day. */
@@ -5368,7 +5369,7 @@ body:not(.dev) .dev-only {
 .ballot-race,
 .ballot-know {
   background: var(--section-fill);
-  border-radius: 4px;
+  border-radius: var(--section-radius);
   padding: 14px 20px;
 }
 .ballot-race {

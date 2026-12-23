@@ -485,15 +485,16 @@
   "polling": {
     "title": "Ballot",
     "voteFor": "Vote for {number}",
-    "voteUpTo": "Vote for up to {number}",
+    "upTo": "up to {number}",
     "full": "Take a name off to mark another",
     "cast": "Cast my ballot",
     "leave": "Leave without voting",
-    "more": "More races",
-    "back": "Earlier races",
+    "more": "More",
+    "back": "Back",
     "ticket": "{name} and {mate}",
     "stands": "Where {lower} stands",
-    "standsThey": "Where they stand",
+    "standsThey": "Where {lower} stand",
+    "they": "they",
     "backsMe": "Supports me for {title}",
     "iBack": "Has my support"
   },
@@ -1065,12 +1066,8 @@
     "noLocalGovernment": "This place has no local government of its own; {state} governs it.",
     "stateFilter": "State",
     "ownState": "Your state",
-    "booksSince": "Actually taken in and paid out since",
-    "takenIn": "Taken in",
     "paidOut": "Paid out",
-    "cashOnHand": "Cash on hand",
     "overBudget": "Paid out more than this year's budget",
-    "noBooks": "The treasury has paid nothing in or out yet",
     "seriesNames": {
       "income-tax": "Income tax rate",
       "sales-tax": "Sales tax rate"

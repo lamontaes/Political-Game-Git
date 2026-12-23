@@ -82,7 +82,7 @@ export function ballotPaper({
       ...group(
         first?.pronouns
           ? labels.stands.replace("{lower}", first.pronouns.lower)
-          : labels.standsThey,
+          : labels.standsThey.replace("{lower}", labels.they),
         c.stands.map(
           (stand) =>
             `${stand.position > 0 ? labels.for : labels.against} ${stand.said ?? topic(stand.question)}`,
@@ -157,10 +157,12 @@ export function ballotPaper({
           { className: "ballot-race-head" },
           el("h3", { textContent: titleOf(contest) }),
           el("span", {
-            textContent: (contest.seats > 1
-              ? labels.voteUpTo
-              : labels.voteFor
-            ).replace("{number}", contest.seatsSaid),
+            textContent: labels.voteFor.replace(
+              "{number}",
+              contest.seats > 1
+                ? labels.upTo.replace("{number}", contest.seatsSaid)
+                : contest.seatsSaid,
+            ),
           }),
         ),
         el(

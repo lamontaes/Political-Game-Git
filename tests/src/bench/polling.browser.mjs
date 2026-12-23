@@ -15,6 +15,7 @@ import {
   setBirthday,
 } from "../../support/creator.mjs";
 import { finishTalk } from "../../support/start-life.mjs";
+import { playThroughOpening } from "./opening.mjs";
 import { devModeOn, devRunUntilMayFile } from "../../support/dev-setup.mjs";
 // The run is pinned: BENCH_SEED names the seed the places are drawn from, and
 // without it the check runs the seed below, which draws Hampstead, Maryland
@@ -168,6 +169,7 @@ try {
     await page.waitForFunction(() =>
       document.getElementById("card-name").textContent.trim(),
     );
+    await playThroughOpening(page);
     place = await page.locator("#card-place").innerText();
     draws.push(`${place} (seed ${seed})`);
     console.log("Draw", attempt + 1, ":", place, seed);
