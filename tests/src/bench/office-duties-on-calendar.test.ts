@@ -48,6 +48,8 @@ function sameDuty(
   // The cabinet's open posts are one entry while more than one waits.
   if (act.kind === "nominate")
     return id === "cabinet:US" || id.startsWith("nomination:");
+  // Whoever brings a case comes to office hours, which is what the calendar shows.
+  if (act.kind === "case") return id.includes(":office-hours:");
   if (id.startsWith(`${act.kind}:`)) return true;
   const at = id.indexOf(`:${act.kind}:`);
   return (

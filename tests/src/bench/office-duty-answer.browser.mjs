@@ -27,8 +27,8 @@ try {
       return route.continue({ url: url.toString() });
     });
   let seed = "";
-  let at = -1;
-  for (let attempt = 1; attempt <= 5 && at < 0; attempt += 1) {
+  let asked = "";
+  for (let attempt = 1; attempt <= 5 && !asked; attempt += 1) {
     const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
     await page.goto(`http://localhost:${process.env.BENCH_PORT ?? 3000}/play`);
     await ready;
@@ -43,36 +43,39 @@ try {
     seed = new URL((await built).url()).searchParams.get("seed");
     await page.locator("#front-pick:not([hidden])").waitFor();
     const names = await page.locator("#pick-list button").allInnerTexts();
-    at = names.findIndex((text) => /\nMayor/i.test(text));
-    if (at < 0) console.log(`draw ${attempt}: seed ${seed} has no mayor`);
-  }
-  assert.ok(at >= 0, "no mayor to step in as in five draws");
-  await page.locator("#pick-list button").nth(at).click();
-  await page.locator("#pick-play").click();
-  await page.waitForFunction(() =>
-    document.getElementById("card-name").textContent.trim(),
-  );
-  const place = await page.locator("#card-place").innerText();
-  console.log("Seed:", seed, "Place:", place);
-  await playThroughOpening(page);
-
-  // Day after day, until office hours with somebody stop the mayor.
-  let asked = "";
-  for (let press = 0; press < 80 && !asked; press += 1) {
-    await page.waitForTimeout(700);
-    if (await desk.isVisible()) {
-      if (/office hours with/i.test(await deskText())) asked = await deskText();
-      else await desk.locator("button:enabled").last().click();
+    const at = names.findIndex((text) => /\nMayor/i.test(text));
+    if (at < 0) {
+      console.log(`draw ${attempt}: seed ${seed} has no mayor`);
       continue;
     }
-    const next = page
-      .locator(
-        "#office-note-close:visible, #talk-options button:visible:enabled, #talk-replies button:visible:enabled, #continue:visible:enabled, #day:visible:enabled",
-      )
-      .first();
-    if (await next.count()) await next.click().catch(() => {});
+    await page.locator("#pick-list button").nth(at).click();
+    await page.locator("#pick-play").click();
+    await page.waitForFunction(() =>
+      document.getElementById("card-name").textContent.trim(),
+    );
+    const place = await page.locator("#card-place").innerText();
+    console.log("Seed:", seed, "Place:", place);
+    await playThroughOpening(page);
+
+    // Day after day, until office hours with somebody stop the mayor.
+    for (let press = 0; press < 80 && !asked; press += 1) {
+      await page.waitForTimeout(700);
+      if (await desk.isVisible()) {
+        if (/office hours with/i.test(await deskText()))
+          asked = await deskText();
+        else await desk.locator("button:enabled").last().click();
+        continue;
+      }
+      const next = page
+        .locator(
+          "#office-note-close:visible, #talk-options button:visible:enabled, #talk-replies button:visible:enabled, #continue:visible:enabled, #day:visible:enabled",
+        )
+        .first();
+      if (await next.count()) await next.click().catch(() => {});
+    }
+    if (!asked) console.log(`nobody came to office hours in ${place}`);
   }
-  assert.ok(asked, `nobody came to office hours in ${place}, seed ${seed}`);
+  assert.ok(asked, "nobody came to a mayor's office hours in five draws");
   await page.waitForTimeout(1000);
   const faces = (await page.locator("#here").innerText())
     .split("\n")

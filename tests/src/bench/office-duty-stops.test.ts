@@ -15,6 +15,11 @@ import {
   officeHost,
   setStops,
 } from "../../../src/core2/modules/office-day";
+import {
+  isOutsideOffice,
+  officeById,
+  servingTerms,
+} from "../../../src/core2/modules/offices";
 import { resultsOf } from "../../../src/core2/office-day-state";
 import {
   DUTY_ORDER,
@@ -574,18 +579,36 @@ describe("a duty that needs the player", () => {
   it(
     `is a town's or a county's only for someone who holds an office there (draw ${seed})`,
     () => {
-      for (const role of ["governor", "president", "legislator"] as const) {
-        const { core, personId, where } = playAs(role, `${seed}:${role}`);
-        expect(
-          dutiesAhead(coreAPI(core), officeHost, personId).map((d) => d.kind),
-          where,
-        ).toEqual([]);
-      }
       const { core, personId, where } = playAs("mayor", `${seed}:local`);
       expect(
         dutiesAhead(coreAPI(core), officeHost, personId).length,
         where,
       ).toBeGreaterThan(3);
+      // The same world's governor, President and legislators, who hold nothing in the town.
+      const api = coreAPI(core);
+      const above = servingTerms(api).flatMap((term) => {
+        const office = officeById(api, term.officeId)!;
+        const kind = office.kind.replace(/^legislature-.*/, "legislator");
+        return term.personId &&
+          ["governor", "president", "legislator"].includes(kind) &&
+          !isOutsideOffice(api, office) &&
+          !officeHost.localOfficesOf(api, term.personId).length
+          ? [{ kind, id: term.personId }]
+          : [];
+      });
+      expect([...new Set(above.map((row) => row.kind))].sort(), where).toEqual([
+        "governor",
+        "legislator",
+        "president",
+      ]);
+      // Whoever can sponsor a bill sees colleagues about it, whatever their body.
+      for (const { kind, id } of above)
+        expect(
+          dutiesAhead(api, officeHost, id)
+            .map((d) => d.kind)
+            .filter((duty) => duty !== "talk-to-colleague"),
+          `${where}: ${kind}`,
+        ).toEqual([]);
     },
     LIMIT,
   );

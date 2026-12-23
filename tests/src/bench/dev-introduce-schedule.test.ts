@@ -26,6 +26,9 @@ const seed =
   process.env.GOLDEN_PATH_SEED ??
   randomBytes(8).toString("hex");
 
+/** More stops than one day has: the clock is held by something the test does not answer. */
+const STUCK = 25;
+
 describe(`a scheduled dev bill holds the player for a floor vote (seed ${seed})`, () => {
   it("holds a lower-house member on the day the introduced bill is on the floor", () => {
     const tried: string[] = [];
@@ -78,16 +81,19 @@ describe(`a scheduled dev bill holds the player for a floor vote (seed ${seed})`
       }
       player.select(rep);
       let heldOn: string | null = null;
+      let stops = 0;
+      let day = world.core.date;
       for (let guard = 0; guard < 150 && !heldOn; guard += 1) {
         if (player.pollingPlace) player.leavePolls();
         if (stateFloorHolds(api).includes(billId)) {
           heldOn = world.core.date;
           break;
         }
-        // A committee chair's hearing day holds the clock until they hold it or let the day pass.
+        // A duty of the seat (a hearing they chair, their district office) holds the clock until it is answered.
         for (const order of ordersView(world.core))
-          if (order.kind === "hearing")
-            ordersDecide(world.core, order.entryId, leaving(order.answers));
+          ordersDecide(world.core, order.entryId, leaving(order.answers));
+        stops = world.core.date === day ? stops + 1 : 0;
+        day = world.core.date;
         const packet = player.packet;
         if (packet?.kind === "stop") {
           for (const key of heldFederal(api)) releaseFederal(api, key);
@@ -98,6 +104,11 @@ describe(`a scheduled dev bill holds the player for a floor vote (seed ${seed})`
       }
       const where = `${draw.name} (${draw.key}, seed ${draw.seed})`;
       if (!heldOn) {
+        // The days ran on: a stop nobody answers would hold them on one day, and prove nothing.
+        expect(
+          stops,
+          `${where}: still held on ${world.core.date} by a stop with no answer`,
+        ).toBeLessThan(STUCK);
         // A bill its committee kept, heard or not, never reaches the floor, so there is no vote to hold for.
         expect(
           votesOn(api, billId),
