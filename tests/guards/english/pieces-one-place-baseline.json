@@ -122,7 +122,7 @@
       "date": 1
     },
     "src/bench/ui/office-screen.mjs": {
-      "capital": 3
+      "capital": 2
     },
     "src/bench/words.ts": {
       "capital": 2
@@ -188,7 +188,6 @@
       "name": 2
     },
     "src/director/words.ts": {
-      "date": 1,
       "possessive": 1
     },
     "src/english/bank-line.ts": {

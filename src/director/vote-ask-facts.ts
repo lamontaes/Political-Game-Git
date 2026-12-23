@@ -12,6 +12,10 @@
  * - `count-one` or `count-several`: whether the sponsor's count the evening
  *   before needs only this member or goes down a list (the `vote-ahead`
  *   record's `asked` list). Said in words, never as a number;
+ * - `counted`: the sponsor went to them off that count, so nobody was in the
+ *   room with them yet when the scene opens;
+ * - `asker-votes`: the one asking sits on the floor that votes, so a vote back
+ *   is theirs to trade (a mayor who sent the bill through a member may not);
  * - `voted-with-before` or `voted-against-before`: how the member voted on the
  *   sponsor's last bill that came to a roll call (the member's own vote
  *   record, newest first, and that bill's roll call).
@@ -22,6 +26,10 @@
 import {
   LEGISLATURE_MODULE_ID,
   billOf,
+  chamberNow,
+  memberKey,
+  memberPosition,
+  members,
   votesOn,
 } from "../core2/modules/legislature";
 import { votesCast } from "../core2/modules/people";
@@ -29,7 +37,7 @@ import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { questionTo } from "../english/question-names";
-import type { Fact } from "../english/scene-talk-words";
+import { sceneMoveFits, type Fact } from "../english/scene-talk-words";
 import { billQuestionRead, type LeanOf } from "./bill-question-facts";
 
 /** The `vote-ahead` record's own facts, as the ask's cause carries them. */
@@ -67,13 +75,24 @@ export function voteAskFacts(
   }
   // The count: the record names every member the sponsor asks that evening.
   const asked = (said.asked ?? "").split(",").filter(Boolean);
-  if (asked.length)
+  if (asked.length) {
+    facts.counted = { text: "yes", sourceRecordIds: [causeId] };
     facts[asked.length > P.one ? "count-several" : "count-one"] = {
       text: asked.length > P.one ? "several" : "one",
       sourceRecordIds: [causeId],
     };
-  // The member's vote on the sponsor's last bill to reach a roll call.
+  }
   const api = coreAPI(core as CoreState);
+  if (
+    members(api, chamberNow(api, billOf(api, billId))).some(
+      (term) => memberKey(term) === askerId,
+    )
+  )
+    facts["asker-votes"] = {
+      text: "yes",
+      sourceRecordIds: [causeId, billId],
+    };
+  // The member's vote on the asker's last bill to reach a roll call.
   const record = votesCast(core as CoreState, askedId);
   for (let at = record.length - P.one; at >= P.zero; at -= P.one) {
     const row = record[at]!;
@@ -91,4 +110,33 @@ export function voteAskFacts(
     break;
   }
   return facts;
+}
+
+/**
+ * Whether the member has a line for the answer they would give the player's
+ * ask before it is made: a no and a not yet always do, a yes only where the
+ * bank holds one the records support.
+ */
+export function voteAnswerWorded(
+  core: Readonly<CoreState>,
+  ask: { billId: string; askedId: string; askerId: string },
+  leanOf: LeanOf,
+): boolean {
+  const api = coreAPI(core as CoreState);
+  const bill = billOf(api, ask.billId);
+  if (!bill) return false;
+  if (memberPosition(api, ask.billId, ask.askedId).total <= P.zero) return true;
+  return sceneMoveFits(
+    {
+      step: "reply",
+      move: "agree",
+      role: "asked",
+      purpose: "ask-vote",
+      key: "vote-wanted",
+    },
+    {
+      ...voteAskFacts(core, bill.id, ask, leanOf),
+      bill: { text: bill.number, sourceRecordIds: [bill.id] },
+    },
+  );
 }

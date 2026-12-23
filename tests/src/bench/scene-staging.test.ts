@@ -23,11 +23,15 @@ describe("who is drawn in a bedroom", () => {
       .filter((id) => core.people.get(id)?.alive === true);
     const bedroom = "bedroom-plain";
     const context = `${drawn.name}, seed ${seed}`;
-    expect(presentIds(core, player.id, bedroom, "sleep"), context).toEqual([]);
+    expect(
+      presentIds(core, player.id, bedroom, "sleep", undefined, 1380),
+      context,
+    ).toEqual([]);
     if (others.length)
       expect(
-        presentIds(core, player.id, bedroom, "talk", others[0]),
+        presentIds(core, player.id, bedroom, "talk", others[0], 1380),
         context,
       ).toEqual([]);
-  });
+    // One drawn town is built: 12 to 13 seconds alone and 42 beside the rest of the unit set (Dec 22).
+  }, 120_000);
 });

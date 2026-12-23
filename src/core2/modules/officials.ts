@@ -1969,6 +1969,8 @@ export function officialCandidate(
     readonly people: readonly WeighedPerson[];
     readonly exclude: ReadonlySet<string>;
   },
+  /** Whether the contest's own rules take this person: a party passes over one they don't. */
+  mayStand: (personId: string) => boolean = () => true,
 ): string | null {
   if (!api.state.modules.has(OFFICIALS_MODULE_ID)) return null;
   const side = partySide(party);
@@ -1988,7 +1990,17 @@ export function officialCandidate(
   );
   if (!ranked) return null;
   const { facts, year, weighed } = ranked;
-  const best = ranked.order.find((c) => c.id === chosenId) ?? ranked.order[0]!;
+  // The newcomer has no record to be refused on until they are filled in, and
+  // `rankCandidates` puts at least one in the order, so someone may stand.
+  const best =
+    ranked.order.find((c) => c.id === chosenId) ??
+    ranked.order.find(
+      (c) => ranked.newcomers.some((n) => n.id === c.id) || mayStand(c.id),
+    );
+  if (!best)
+    throw new Error(
+      `The ${party} party has nobody who may stand in ${contest.id}.`,
+    );
   const newcomer = ranked.newcomers.find((n) => n.id === best.id);
   const drawn = newcomer?.drawn;
   if (!best.row && newcomer) {

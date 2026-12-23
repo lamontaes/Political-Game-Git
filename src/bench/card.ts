@@ -99,7 +99,7 @@ const CLOSEST = 8;
  * paid by an outside account (the place's buyers and sellers outside the
  * town), which is nobody's workplace (the rule talk keeps, `employerFact`).
  */
-function employerName(
+export function employerName(
   core: CoreState,
   organizationId: string,
 ): string | undefined {

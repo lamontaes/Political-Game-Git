@@ -45,7 +45,7 @@ import {
   type SituationLibrary,
 } from "./scheduling";
 import { cardCut, cardWeight, type CardFields } from "./card-facts";
-import { CIRCUMSTANCES } from "./circumstance";
+import { CIRCUMSTANCES, seasonShareOf } from "./circumstance";
 import type { Moment, PersonLedger } from "./types";
 
 const zero = P.zero;
@@ -186,6 +186,14 @@ export function scheduleMoment(
      * kind), set by dev mode's force-scene; the type's own order follows.
      */
     preferredSettings?: ReadonlyMap<string, string>;
+    /** The player's own press put them there: outside the season's cap, and never folded into a scene already played today. */
+    pressed?: true;
+    /**
+     * The game starts with this moment's scene (the President's address): it
+     * is no pick of the day. It never waits on the board or spends the
+     * life's room, and it owes the clock no stop.
+     */
+    opensTheGame?: boolean;
   },
   library: SituationLibrary = SITUATION_LIBRARY,
 ): ScheduleEntry {
@@ -230,7 +238,8 @@ export function scheduleMoment(
     library.types.find((type) => type.key === row.typeKey)?.eachCause ?? false;
   // One type cannot take a season: past its cap of scenes in the season's
   // window, its causes go to the journal (the plan of Oct 28, section 3: the
-  // floor vote fired 121 times in one played year).
+  // floor vote fired 121 times in one played year). Types that share a spacing
+  // share the cap: an ask and a signature at the door are both doors.
   const seasonStart = addDays(
     makeIsoDate(moment.date),
     -library.scheduling.seasonCap.days,
@@ -241,10 +250,14 @@ export function scheduleMoment(
       entry.date > seasonStart &&
       entry.date <= moment.date &&
       entry.momentId !== moment.id &&
-      entry.outcome !== "journal-line"
+      entry.outcome !== "journal-line" &&
+      // An outing's two doors count once.
+      !entry.secondOf
     )
-      for (const typeKey of new Set(entry.bindings.map((row) => row.typeKey)))
-        inSeason.set(typeKey, (inSeason.get(typeKey) ?? zero) + one);
+      for (const share of new Set(
+        entry.bindings.map((row) => seasonShareOf(row.typeKey)),
+      ))
+        inSeason.set(share, (inSeason.get(share) ?? zero) + one);
   // A cast the type's receive rule refuses goes to the journal: nobody who
   // lives with the person comes to the house, and a seat scene reaches only
   // someone in office.
@@ -338,9 +351,9 @@ export function scheduleMoment(
   // is a record of the player's own act, already limited by what is on the
   // record (one sitting a day with the same person, the same bill asked of
   // the same person once in the repeat window, a person who said no knows it
-  // and says so). A door on the player's canvass is the circumstance
-  // producer's pick of the day and stays under the cap.
+  // and says so), and the second door of an outing, whose first was counted.
   const pressedByPlayer = (row: SceneBinding) => {
+    if (options.pressed) return true;
     const type = library.types.find((t) => t.key === row.typeKey);
     return (
       !!type?.playerAsks &&
@@ -358,7 +371,8 @@ export function scheduleMoment(
   const seasonFull = (row: SceneBinding) =>
     !pressedByPlayer(row) &&
     !library.types.find((type) => type.key === row.typeKey)?.openDecision &&
-    (inSeason.get(row.typeKey) ?? zero) >= library.scheduling.seasonCap.value;
+    (inSeason.get(seasonShareOf(row.typeKey)) ?? zero) >=
+      library.scheduling.seasonCap.value;
   const heldBack = wanted.flatMap(
     (row): NonNullable<ScheduleEntry["heldBack"]> =>
       seasonFull(row)
@@ -408,7 +422,7 @@ export function scheduleMoment(
         heldBack.find((held) => held.typeKey === row.typeKey)?.reason ??
         (!receivable(row)
           ? "not-received"
-          : !eachCause(row) && sittingToday.has(castOf(row))
+          : !options.pressed && !eachCause(row) && sittingToday.has(castOf(row))
             ? "joined"
             : undefined)));
   const cards = found.map((row) => {
@@ -433,7 +447,7 @@ export function scheduleMoment(
       ),
   );
   for (const row of wanted) {
-    if (eachCause(row)) continue;
+    if (options.pressed || eachCause(row)) continue;
     const sitting = sittings.get(castOf(row));
     if (!sitting) continue;
     sitting.joined ??= [];
@@ -510,6 +524,7 @@ export function scheduleMoment(
     );
   const stops =
     bindings.length > zero &&
+    !options.opensTheGame &&
     !away &&
     (moment.impact >= options.interruptImpact ||
       familyNews ||
@@ -554,14 +569,17 @@ export function scheduleMoment(
         : { factor: one, reads: {}, recordIds: [] as string[] },
     );
   // Bound and not stopped by a rule: the moment waits on the day's board.
-  const pending = bindings.length > zero && !away && !stops;
+  // The scene the game starts with is staged as it is weighed.
+  const opens = bindings.length > zero && !!options.opensTheGame;
+  const pending = bindings.length > zero && !away && !stops && !opens;
   return {
     momentId: moment.id,
     date: moment.date,
-    outcome: stops ? "scene-now" : "journal-line",
+    outcome: stops || opens ? "scene-now" : "journal-line",
     mode: options.mode,
     interrupt: stops,
     ...(stopsBecause.length ? { stopsBecause } : {}),
+    ...(opens ? { opensTheGame: true as const } : {}),
     stopsSkip: !live && stops,
     rank,
     pace,

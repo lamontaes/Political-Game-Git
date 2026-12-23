@@ -7,7 +7,7 @@ import {
   canvassedLine,
   stayedHomeLine,
 } from "../election-night";
-import { campaignDay } from "../campaign";
+import { campaignDay, outingScene } from "../campaign";
 import { pollingScene } from "../polling";
 import type { Route } from "../session-state";
 import { requireCore, state } from "../session-state";
@@ -131,7 +131,15 @@ export const electionsRoutes: readonly Route[] = [
           day.canvass.filingId,
           result,
         ),
-        scene: result.scene ?? null,
+        // The vote is on: a door knocked today says nothing more than its answer.
+        scene: result.met.length
+          ? outingScene(
+              requireCore(),
+              state.player.personId,
+              { kind: "canvass", met: result.met },
+              new Set(),
+            )
+          : null,
       });
       return;
     },

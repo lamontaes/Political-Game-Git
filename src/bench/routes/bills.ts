@@ -22,6 +22,7 @@ import {
   nominationsView,
   nominationDecide,
 } from "../office";
+import { decideHearing, officeFacts } from "../office-facts";
 import type { PersonId } from "../../core2/types";
 import type { Route } from "../session-state";
 import { requireCore, sitDown, state } from "../session-state";
@@ -211,6 +212,28 @@ export const billsRoutes: readonly Route[] = [
         url.searchParams.get("reason") ?? undefined,
       );
       send(200, deskView(requireCore()));
+      return;
+    },
+  },
+  // Every fact behind what waits on the player's office, and the chair's word on one bill before their committee.
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/office/facts",
+    run: async ({ send }) => {
+      send(200, state.player?.personId ? officeFacts(requireCore()) : []);
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/office/hearing",
+    run: async ({ url, send }) => {
+      const core = requireCore();
+      const hear = url.searchParams.get("hear");
+      if (hear !== "yes" && hear !== "no")
+        throw new Error("Hear it, or hold it?");
+      decideHearing(core, url.searchParams.get("billId") ?? "", hear === "yes");
+      send(200, officeFacts(core));
       return;
     },
   },

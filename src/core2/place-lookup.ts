@@ -414,13 +414,20 @@ function territoryForJurisdiction(id: EntityId): CorePlace | null {
 
 /* --------------------------------- lookups -------------------------------- */
 
+/** A place by its key, or by its census number: a few towns are on file under a name of their own ("lexington-fayette"). */
 export function corePlaceByKey(key: string): CorePlace | null {
-  const known = allAuthoredPlaces().find((place) => place.key === key);
+  const known = allAuthoredPlaces().find(
+    (place) =>
+      place.key === key ||
+      (place.scope === "locality" && place.sourceGeoid === key),
+  );
   if (known) return known;
   if (key.startsWith("county:")) return nationwideCounties().get(key) ?? null;
   if (key.startsWith("territory:")) return territoryIndex().get(key) ?? null;
   const row = nationwideIndex().get(key);
-  return row ? localityPlace(row) : null;
+  if (row) return localityPlace(row);
+  const village = territoryRows().find((each) => each[4] === key);
+  return village ? (territoryIndex().get(village[0]) ?? null) : null;
 }
 
 /** A place's name as a sentence says it ("Havre", not "Havre, Montana"), or null when the place is unknown. */

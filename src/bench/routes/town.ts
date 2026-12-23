@@ -31,6 +31,7 @@ import {
   sceneNow,
   shownMinute,
   state,
+  withTalkable,
 } from "../session-state";
 
 export const townRoutes: readonly Route[] = [
@@ -73,7 +74,7 @@ export const townRoutes: readonly Route[] = [
       const id = state.player.personId;
       const there = benchScene(requireCore(), id, state.player.packet);
       send(200, {
-        away: Boolean(state.visit),
+        away: Boolean(state.visit ?? state.outing),
         picture: there.backdrop.url,
         who: there.people
           .filter((person) => person.personId !== id)
@@ -100,6 +101,7 @@ export const townRoutes: readonly Route[] = [
             )
           : undefined;
       state.visit = undefined;
+      state.outing = undefined;
       send(200, {
         scene: sceneNow(requireCore(), state.player.personId),
         ...(spent
@@ -141,6 +143,7 @@ export const townRoutes: readonly Route[] = [
       state.visit = arrived
         ? { organizationId: visit.organizationId, date: arrived.date }
         : undefined;
+      state.outing = undefined;
       // Someone a waiting scene waits on is here: that scene plays now
       // (director-a-waiting-scene-is-never-played, fix 3), as a talk with
       // them would open it.
@@ -158,7 +161,11 @@ export const townRoutes: readonly Route[] = [
             )
           : undefined;
       send(200, {
-        ...visit,
+        ...withTalkable(
+          requireCore(),
+          state.player.personId as PersonId,
+          visit,
+        ),
         ...(met ? { sceneMomentId: met } : {}),
         ...(spent
           ? {
@@ -292,7 +299,7 @@ export const townRoutes: readonly Route[] = [
       const id = url.searchParams.get("id") ?? "";
       send(
         200,
-        state.opening && state.player?.personId === id
+        state.opening?.home.personId === id
           ? state.opening
           : state.director?.ledger.opening
             ? openingFrames(requireCore(), id, state.director.ledger.opening)

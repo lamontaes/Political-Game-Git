@@ -1,7 +1,8 @@
 /** The same initial actor shape for admission and transient counted choices. No world writes. */
 import { parameter } from "./parameters";
+import { pairKey } from "./kernel/ids";
 import { restingStress } from "./resting-stress";
-import type { CoreState, PersonInput, PersonState } from "./types";
+import type { CoreState, PersonId, PersonInput, PersonState } from "./types";
 
 export function initialPersonState(
   core: CoreState,
@@ -62,4 +63,25 @@ export function recordActChosen(
   person.lastReason = act.lastReason;
   person.actCount = act.actCount;
   person.actsByKind = act.actsByKind;
+}
+
+/** A couple in the counts is a couple in full: filled in, they have the one partner link every engine reads. The people engine's write, for fill-in. */
+export function linkCountedPartners(
+  core: CoreState,
+  partners: readonly (readonly [PersonId, PersonId])[],
+): void {
+  if (!partners.length) return;
+  const paired = new Set(
+    [...core.familyLinks.values()]
+      .filter((link) => link.kind === "partner")
+      .flatMap((link) => link.personIds),
+  );
+  for (const [a, b] of partners) {
+    // Back from the counts, they kept the link they had.
+    if (paired.has(a) && paired.has(b)) continue;
+    if (paired.has(a) || paired.has(b))
+      throw new Error(`One of these partners has another: ${a}, ${b}`);
+    const id = `partnership:counted:${pairKey(a, b)}`;
+    core.familyLinks.set(id, { id, kind: "partner", personIds: [a, b] });
+  }
 }

@@ -1,4 +1,4 @@
-import { purposeScene } from "../director/purpose-scene";
+import { purposeScene, sentencesOf } from "../director/purpose-scene";
 import { composeScene } from "../director/scene";
 import { openConversation } from "../director/conversation";
 import { SITUATION_LIBRARY } from "../director/scheduling";
@@ -285,10 +285,10 @@ export function entrantChoice(
  * player is a resident whose own age on the opening day is the chosen age, born nearest the
  * chosen day, so their household, partner, children, schooling, work and money are the life
  * someone that age lived. The identity call then moves the birthday within that same age
- * (`applyChosenPerson`). A resident is passed over if the chosen day would leave a parent, or the
- * player as a parent, younger than the child-bearing minimum the kin builder keeps
- * (`OPENING_KIN`). Where the town holds nobody that age, the resident of the nearest age stands
- * in, marked as an estimate, and keeps their own birth date. Nothing here is drawn.
+ * (`applyChosenPerson`); every resident's parents and children were drawn to fit any birthday of
+ * their age (`openingFirstBirth`). Where the town holds nobody that age, the resident of the
+ * nearest age stands in, marked as an estimate, and keeps their own birth date. Nothing here is
+ * drawn.
  */
 function entrantBornNear(
   input: CoreInput,
@@ -298,22 +298,6 @@ function entrantBornNear(
 ): EntrantPick {
   const at = makeIsoDate(input.placeMetadata?.openingAgeOn ?? input.startedAt);
   const chosenAge = ageOnDate(chosen, at);
-  const born = new Map(input.people.map((row) => [row.id, row.birthDate]));
-  const minParentAge = OPENING_KIN.fertilityByAge.rows[0]!.minAge;
-  // Whether each relative named by a parent or child record stays at least
-  // the minimum older (a parent) or younger (a child) than the chosen birth.
-  const kinFit = (person: CoreInput["people"][number]) =>
-    (person.pastFacts ?? []).every((fact) => {
-      const other = fact.facts?.otherPersonId
-        ? born.get(fact.facts.otherPersonId)
-        : undefined;
-      if (!other) return true;
-      if (fact.kind === "family:parent")
-        return ageOnDate(makeIsoDate(other), chosen) >= minParentAge;
-      if (fact.kind === "family:child")
-        return ageOnDate(chosen, makeIsoDate(other)) >= minParentAge;
-      return true;
-    });
   // A player is an adult (18 and up) in a household, whatever age was chosen:
   // the nearest age is looked for among the town's adults only.
   const residents = townResidents(input, placeId)
@@ -343,7 +327,7 @@ function entrantBornNear(
     .sort(
       (a, b) => a.apart - b.apart || a.person.id.localeCompare(b.person.id),
     );
-  const pick = ofAge.find((row) => kinFit(row.person)) ?? ofAge[0]!;
+  const pick = ofAge[0]!;
   return {
     id: pick.person.id,
     age: pick.age,
@@ -429,6 +413,11 @@ type BuildOptions = {
    * story and first scene are drawn: the loading screen plays from it.
    */
   onWorld?: (core: CoreState, playerId: string | undefined) => void;
+  /**
+   * The bench's New game says whom the game opens on once the world is built
+   * (`openTheGame`, handler.ts), so the address is recorded then, for them.
+   */
+  opensLater?: true;
 };
 type Built = BenchWorld & { playerId?: string };
 
@@ -746,10 +735,17 @@ function* benchWorldStages(
   const director = createDirector({
     watch: [],
     storyWords: wordPrintedStory,
-    // A purpose stop opens only when its talk can be worded.
-    wordsPurpose: (state, self, personId, entry) =>
-      purposeScene(state, self, personId, entry, { includeHeld: true })
-        ?.kind !== "skipped",
+    // A purpose stop opens only when its talk can be worded, as play words it.
+    purposeWords: (state, self, personId, entry, { moment, keep }) => {
+      const scene = purposeScene(state, self, personId, entry, {
+        look: !keep,
+        ...(moment ? { moment } : {}),
+      });
+      if (!scene) return null;
+      return scene.kind === "skipped"
+        ? { skipped: scene.reason }
+        : { said: sentencesOf(scene.scene) };
+    },
     // A scene that opens a talk stops the day only when the talk says
     // something past its opener: the talk's own composer, looking only, with
     // the one the scene opens with and the moment as its occasion.
@@ -920,7 +916,7 @@ function* benchWorldStages(
   // The opening, told as a story from the records (owner, Oct 14, 2026): the
   // President's address and that night's news, composed once while the
   // world loads and kept on the director's ledger for the screens.
-  if (playerId)
+  if (playerId && !options.opensLater)
     director.ledger.opening = recordOpeningStory(core, playerId) ?? undefined;
   const placeId = place.context.jurisdiction.id;
   const residents = [...core.people.values()]

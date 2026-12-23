@@ -321,6 +321,24 @@ export function weighingKept(
   );
 }
 
+/** Set while a screen only looks at what someone would say (`lookingAhead`). */
+let onlyLooking = false;
+
+/**
+ * Reads what people would decide without their deciding it: the answers are
+ * the same, and no `person.weighed` record is kept, so drawing a room writes
+ * nothing.
+ */
+export function lookingAhead<T>(look: () => T): T {
+  const outer = onlyLooking;
+  onlyLooking = true;
+  try {
+    return look();
+  } finally {
+    onlyLooking = outer;
+  }
+}
+
 /**
  * The player and the people in focus keep a record of every two-way decision
  * they weigh, yes or no (why-kept: the player and the people they deal with),
@@ -340,7 +358,7 @@ function keepWeighing(
   term: number,
 ): string | undefined {
   const id = person.id;
-  if (!id || !("focusPersonIds" in core)) return undefined;
+  if (onlyLooking || !id || !("focusPersonIds" in core)) return undefined;
   const c = core as CoreState;
   if (
     !c.focusPersonIds.has(id) &&

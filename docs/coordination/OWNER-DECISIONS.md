@@ -2,6 +2,36 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 23, 2026, 12:23 a.m.: a line may stand with nothing filled in when the game knows it is true (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **What was put to the owner,** in Claude Duet's words, with a made-up example of a cousin who is behind on rent. "Old rule stays: 'I get paid Friday from the Lexington Kroger, Marcus. I can pay you back then.' Rule changes: 'I get paid Friday. I can pay you back then.'" It went on: "the game has to know it's true first. Your cousin only says 'I get paid Friday' if they have a job and payday is Friday. If they got laid off, they can't say it." It ended: "I'd change the rule. Which one do you want in the game?"
+- **The owner's answer:** "Change the rule"
+- **What it replaces:** the Nov 16 answer on placed lines ("No. Count them again and rewrite them with inserts."), for a line that meets the rule below. Every other line is still counted.
+- Claude Duet's reading, not the owner's words: a line may stand with nothing filled in when a fact the game knows makes it true of the person saying it, and the line is about that fact. A line that would fit anybody still gets something filled in, or goes.
+- CTO's reading, not the owner's words: this is narrower than the exception of Nov 14 to 16, which let through any line with any condition on it and covered 5,339 lines. The line has to name the one fact it is about. A condition that only says where or when the line may play is not enough, and neither is a fact true of nearly everyone, such as being an adult.
+
+## Dec 22, 2026, 11:04 a.m.: decisions reach the player in a conversation or at the office, and every other screen is redrawn (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **A decision never pops up at the side without context** (11:04 a.m., after seeing a legislator's calendar with nine hearings and a governor's clemency card): "Okay, see, I would want like decisions like that to either be, in a conversation or in a way that the game makes sense. So, in an office and then screen pops up, that's like your stuff to do or whatever. I don't like stuff just popping up on the side. See, the updates are good on the side, like the your office is good, but the 9 hearings and stuff and clemency grant with no context, that doesn't make any sense."
+  - It fits "a scene when something needs you; no pop-up lists" (Oct 20). It is newer than "Remove them all" (Oct 1, about the "waiting on you" tabs), so a list of things to do is allowed at the office and nowhere else.
+  - CTO's reading, not his words: a duty with a person in it can open as a conversation. The rest wait on one screen at the office, each with who it is about and the facts needed to answer. A note at the side may tell the player something; it never asks for an answer.
+- **The calendar's look stands for now, with no hours on it except where the game keeps one** (same message): "What happened to the time? Oh. Okay, I see. The times went away. That's fine, I guess. The look, I guess, is fine. You can go with that screen for now."
+- **Every other screen is redrawn, by the CTO** (same message): "I would like every other screen redesigned by Opus. It can look, I've described most, if not all, of these screens before. So wherever it's keeping its history, it can find it."
+  - CTO's reading, not his words: every screen takes the calendar's look. The CTO finds what he already said about each one and does not ask him again. He sees a drawing before anybody builds it.
+
+## Dec 22, 2026, morning: the calendar is a week in rows, and department head meetings leave the game; playable comes first (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **The calendar he picked** (9:46 a.m., from three drawings): "Week in rows". And: "But There needs to be some kind of delineation. Right now it looks like a bunch of stuff placed in a block. I don't just want lines everywhere, but you get what I mean."
+  - CTO's reading, not his words: seven rows, one for each day, each its own soft band with a gap between, and no lines.
+- **Everybody who is part of an event shows** (9:56 a.m., on the next drawing): "Better, but why is there only one face on there? Yeah, exactly. Why is the clerk's portrait there? Why not everybody else's who's relevant?"
+- **A face opens that person's profile** (10:09 a.m.): "Okay, so I assume hovering or clicking on those people would open their profile or whatever."
+  - CTO's reading, not his words: a click opens it and closing it returns to the same day. Hovering shows the name and role only.
+- **No meetings with department heads until there is something to do in one** (10:18 a.m., when Duet said the calendar still waited on his yes): "Yeah, so remove fire, chief clerk, and other department heads. Don't put them in until there's something actually to do."
+  - CTO's reading, not his words: the "Yeah" is the go-ahead to build the calendar. The routine meeting leaves the game for every mayor and county executive, not only the picture. Filling an open department job stays, because the player chooses somebody.
+- **Playable and understandable comes before fuller days** (10:21 a.m., when Duet told him a mayor's days would look emptier): "Days will get populated once I can actually play the game. But since the beginning of development in August, the game is literally unplayable and unintelligible."
+  - It restates "I really just want to make the game playable" (Nov 7). On Dec 21 he asked for a full day's feel ("it's got to give that vibe"); that comes later, and never as filler.
+  - CTO's reading, not his words: every session works toward one stretch of play, a new game through its first two weeks, as a mayor and as somebody with no office. It holds when a session that did not build it plays it in places drawn at random and is never lost. Work that is not on that stretch waits.
+
 ## Dec 22, 2026, morning: the opening speech is an inaugural (owner, verbatim, in the CTO's thread; recorded by the CTO)
 
 - **The opening speech is a presidential inaugural address, and this is settled** (between 9:44 and 9:50 a.m., while the CTO had a picture open of a written speech about the minimum wage playing in the game; the CTO takes him to mean that one): "That speech is terrible." And: "Oh my God, here we go again. This debate. So is it an inaugural? Is it a presidential talk, fireside chat? What is it? I keep deciding on this."
@@ -554,7 +584,7 @@ So I'm doing another playthrough, 0.114.0. Let's hold on a lot of the pool now. 
 - **The ten Desk answers (2:45 to 2:49 p.m.), verbatim:**
   - Trains: "Merge Train 4 now and fix both on main after. Main carries a known game fault until then."
   - Two-branch switch: "Right after Train 4 merges. One more merge into main, then the switch."
-  - Placed lines: "No. Count them again and rewrite them with inserts. A long words job." His note: "either that or remove them and start fresh".
+  - Placed lines: "No. Count them again and rewrite them with inserts. A long words job." His note: "either that or remove them and start fresh". **Replaced in part on Dec 23, 2026:** a line that names the fact making it true may stand with nothing filled in (top of this file).
   - Start age: "18, unless you pick another age. Every default life starts young, with the most years ahead."
   - Signature counts: "Take every count off the screens. The clerk and the talk tell you when you have enough."
   - Voter registration: "Keep it for townspeople; you are always registered."

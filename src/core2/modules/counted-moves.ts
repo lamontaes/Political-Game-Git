@@ -2080,6 +2080,13 @@ function drawHousehold(
       source,
     },
     people,
+    // The couple of the household they are drawn like is theirs.
+    partners: store.partnersOf(template).flatMap(([a, b]) => {
+      const [x, y] = [a, b].map((id) =>
+        members.findIndex((m) => store.ids[m] === id),
+      );
+      return ids[x!] && ids[y!] ? [[ids[x!]!, ids[y!]!] as const] : [];
+    }),
     jobs: [],
     workCommitments: [],
     contracts: [],

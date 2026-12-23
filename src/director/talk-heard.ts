@@ -92,6 +92,52 @@ export function hear(
   coreAPI(core).observe(playerId, fact);
 }
 
+/** A piece read at a door on the player's own canvass, kept beside what is said at home and never held back from a talk there. */
+const HEARD_DOOR = "door:";
+
+/**
+ * Keeps the pieces the player read at a door today. The value is the last day
+ * before today each was read, so the same door, worded again later in the day
+ * (a reply taken, the game loaded), reads what earlier days said and nothing
+ * of its own.
+ */
+export function hearAtDoor(
+  core: CoreState,
+  playerId: PersonId,
+  parts: Iterable<string>,
+  sourceId: string,
+): void {
+  const known = core.knowledgeByPerson.get(playerId);
+  for (const part of new Set(parts)) {
+    const key = `${HEARD_PREFIX}${HEARD_DOOR}${part}`;
+    const last = known?.get(key);
+    if (last?.learnedAt === core.date) continue;
+    hear(core, playerId, {
+      key,
+      value: last?.learnedAt ?? core.date,
+      learnedAt: core.date,
+      sourceId,
+      access: "perceived",
+    });
+  }
+}
+
+/** The pieces read at doors before a day, each with the last such day. */
+export function heardAtDoorsBefore(
+  core: Readonly<CoreState>,
+  playerId: PersonId,
+  day: string,
+): Map<string, string> {
+  const prefix = `${HEARD_PREFIX}${HEARD_DOOR}`;
+  const out = new Map<string, string>();
+  for (const [key, fact] of core.knowledgeByPerson.get(playerId) ?? []) {
+    if (!key.startsWith(prefix)) continue;
+    const on = fact.learnedAt < day ? fact.learnedAt : fact.value;
+    if (on < day) out.set(key.slice(prefix.length), on);
+  }
+  return out;
+}
+
 /** Runs a step of the talk with what the player heard today held back from the picks. */
 export function withHeard<T>(
   core: Readonly<CoreState>,
