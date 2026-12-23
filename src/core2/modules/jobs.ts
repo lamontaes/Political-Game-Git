@@ -49,6 +49,7 @@ import {
   socialSecurityAges,
   minimumHourlyAt,
 } from "./laws";
+import { minimumWageExempt } from "../wage-floor";
 import { publicPayFloorHourly } from "../public-pay-floor";
 import { inCustody } from "./justice";
 import { outsideLaborForce } from "../gov-rules/place-population";
@@ -1884,6 +1885,36 @@ function payFor(
 function wageFloor(api: CoreAPI): number {
   if (!core(api).modules.has(LAWS_MODULE_ID)) return api.parameter("zero");
   return lawInForce(api, "minimum-wage").value ?? api.parameter("zero");
+}
+
+/**
+ * Raise every opening in the town posted under the minimum wage now in force,
+ * and every offer still unanswered, to it: whoever takes the job is hired at
+ * its posted pay. The law raises it, so the owner's own raises (`raisedOn`,
+ * `raises`) stay as they were.
+ */
+export function raiseOpeningsToFloor(api: CoreAPI): void {
+  const c = core(api);
+  if (!c.modules.has(JOBS_MODULE_ID)) return;
+  const floor = wageFloor(api);
+  const town = c.visiblePlaceIds;
+  const positions = store(api).table("positions");
+  const offers = store(api).table("offers");
+  for (const position of positions.query("byStatus", [
+    "open",
+  ]) as unknown as PositionRow[]) {
+    if (position.hourlyMinor >= floor) continue;
+    const { organizationId, templateJobId, offerId } = position;
+    const employer = c.organizations.get(organizationId);
+    if (!employer || (town.size && !town.has(employer.placeId))) continue;
+    if (minimumWageExempt(c, templateJobId, organizationId)) continue;
+    positions.put({ ...position, hourlyMinor: floor });
+    const offer = offerId
+      ? (offers.get(offerId) as JobOfferRow | undefined)
+      : undefined;
+    if (offer && offer.hourlyMinor < floor)
+      offers.put({ ...offer, hourlyMinor: floor });
+  }
 }
 
 /** Years a worker has held their job: a counted worker by their counted record, a full person by their work commitment (or the job they held before a fill-in). */

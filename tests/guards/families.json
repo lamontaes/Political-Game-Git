@@ -907,6 +907,7 @@
         "src/core2/living-cost-split.ts",
         "src/core2/pay-by-quarter.ts",
         "src/core2/modules/macro-constants.ts",
+        "tests/src/core2/posted-jobs-follow-the-wage.test.ts",
         "tests/src/core2/economy-reads.test.ts",
         "tests/src/core2/away-workers-turnover.test.ts",
         "tests/src/core2/cannabis-sales-law.test.ts",
