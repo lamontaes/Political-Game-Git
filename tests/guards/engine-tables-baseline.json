@@ -337,7 +337,7 @@
     },
     "src/core2/state.ts": {
       "JobInput": 2,
-      "PersonState": 28,
+      "PersonState": 27,
       "Relationship": 7
     }
   }
