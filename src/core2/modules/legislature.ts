@@ -1007,30 +1007,15 @@ function reasonToCome(
   );
 }
 
-/** Of the members on one side of a bill, the one with the most reason to go and see a person about it, if any goes. */
-function whoComes(
-  api: CoreAPI,
-  personId: string,
-  onTheSide: readonly { readonly id: string; readonly position: number }[],
-): string | undefined {
-  return onTheSide
-    .filter((row) => api.state.people.get(row.id)?.alive)
-    .map((row) => ({
-      id: row.id,
-      reason: reasonToCome(api, row.id, personId, row.position),
-    }))
-    .filter((row) => row.reason > 0)
-    .sort((a, b) => b.reason - a.reason || a.id.localeCompare(b.id))[0]?.id;
-}
-
 /**
- * Once a bill is on the agenda of the player's chamber, a member who cares
- * about it comes to the player for their vote, days before the roll when the
- * agenda is out that early: the one with the most reason on each side
- * (`whoComes`), beside the sponsor, who counts and asks on the evening before
- * (`askBeforeTheRoll`). A player who has said how they vote, or signed on to
- * the bill, is asked for a yes by no one. Weighed once for each bill and
- * chamber, when the agenda first carries it.
+ * Once a bill is on the agenda of the player's chamber (the evening before a
+ * town body meets; when a legislature's calendar carries it), a member who
+ * cares about it comes to the player for their vote, beside the sponsor, who
+ * counts and asks on the evening before (`askBeforeTheRoll`). Of the bills new
+ * to the agenda that day the one member with the most reason comes, about the
+ * one they care most about, so a long agenda never brings a line of visitors.
+ * A player who has said how they vote, signed on to the bill or been asked
+ * about it already is not asked. A bill is weighed once in each chamber.
  */
 function membersComeAbout(api: CoreAPI): void {
   const player =
@@ -1038,103 +1023,65 @@ function membersComeAbout(api: CoreAPI): void {
     (api.state as CoreState).playerId;
   if (!player || !api.state.people.get(player)?.alive) return;
   const weighed = table(api, "visitsWeighed");
+  const today = makeIsoDate(api.state.date);
   for (const term of servingTermsOf(api, player)) {
     const chamber = term.officeId;
-    const floorDate = (
-      carried(api, "sittingReader")?.(api, chamber) as
-        Sitting | null | undefined
-    )?.date;
-    if (!floorDate || floorDate <= api.state.date) continue;
-    for (const bill of floorAgendaOn(api, floorDate)) {
-      const id = `${bill.id}|${chamber}`;
-      if (
-        chamberNow(api, bill) !== chamber ||
-        weighed.get(id) ||
-        bill.sponsorId === player ||
-        table(api, "choices").get(`${bill.id}|${player}`) ||
-        !reachesTheFloor(api, bill, chamber)
-      )
-        continue;
-      weighed.put({ id, date: api.state.date } as unknown as ModuleRow);
-      // Somebody already asked them about it (the sponsor, this evening).
-      if (
-        (
-          table(api, "voteAsks").query("byBill", [
-            bill.id,
-          ]) as unknown as VoteAsk[]
-        ).some((ask) => ask.askedId === player)
-      )
-        continue;
-      const stands = members(api, chamber)
-        .map(memberKey)
-        .filter(
-          (key) =>
-            key !== player &&
-            key !== bill.sponsorId &&
-            api.state.people.get(key)?.alive,
+    let most: { ask: AskAhead; reason: number } | undefined;
+    const sits = nextSittingOf(api, chamber)?.date;
+    const floorDates = [addDays(today, 1), ...(sits ? [sits] : [])];
+    for (const floorDate of new Set(floorDates.filter((day) => day > today)))
+      for (const bill of floorAgendaOn(api, floorDate)) {
+        const id = `${bill.id}|${chamber}`;
+        if (
+          chamberNow(api, bill) !== chamber ||
+          weighed.get(id) ||
+          bill.sponsorId === player ||
+          table(api, "choices").get(`${bill.id}|${player}`) ||
+          !reachesTheFloor(api, bill, chamber)
         )
-        .map((key) => ({
-          id: key,
-          position: positionOn(api, bill, key).total,
-        }));
-      for (const side of ASK_SIDES) {
-        if (side > 0 && bill.cosponsors?.includes(player)) continue;
-        const askerId = whoComes(
-          api,
-          player,
-          stands.filter((row) => row.position * side > 0),
-        );
-        if (!askerId) continue;
-        const ask = {
-          bill,
-          chamber,
-          askedId: player,
-          askerId,
-          floorDate,
-          side,
-        };
-        recordAsk(
-          api,
-          ask,
-          askEvent(
-            api,
-            ask,
-            [],
-            `A member comes to another about ${bill.number}, on the agenda for ${floorDate}`,
-          ),
-        );
+          continue;
+        weighed.put({ id, date: today } as unknown as ModuleRow);
+        if (
+          (table(api, "voteAsks").rows() as unknown as VoteAsk[]).some(
+            (ask) => ask.billId === bill.id && ask.askedId === player,
+          )
+        )
+          continue;
+        for (const askerId of members(api, chamber).map(memberKey)) {
+          if (
+            askerId === player ||
+            askerId === bill.sponsorId ||
+            !api.state.people.get(askerId)?.alive
+          )
+            continue;
+          const position = positionOn(api, bill, askerId).total;
+          const side = Math.sign(position);
+          if (
+            !ASK_SIDES.includes(side) ||
+            (side > 0 && bill.cosponsors?.includes(player))
+          )
+            continue;
+          const reason = reasonToCome(api, askerId, player, position);
+          if (reason <= (most?.reason ?? 0)) continue;
+          most = {
+            ask: { bill, chamber, askedId: player, askerId, floorDate, side },
+            reason,
+          };
+        }
       }
-    }
+    if (!most) continue;
+    const { ask } = most;
+    recordAsk(
+      api,
+      ask,
+      askEvent(
+        api,
+        ask,
+        [],
+        `A member comes to another about ${ask.bill.number}, on the agenda for ${ask.floorDate}`,
+      ),
+    );
   }
-}
-
-/**
- * The member who goes to the executive about a bill on their desk: of its
- * sponsor and those who voted for it, the one with the most reason to go.
- */
-export function memberForTheDesk(
-  api: CoreAPI,
-  billId: string,
-  executiveId: string,
-): string | undefined {
-  const bill = billOf(api, billId);
-  const forIt = new Set([
-    bill.sponsorId,
-    ...votesOn(api, billId)
-      .filter((row) => row.vote === "yes" && !row.override)
-      .map((row) => row.memberId),
-  ]);
-  forIt.delete(executiveId);
-  const comes = whoComes(
-    api,
-    executiveId,
-    // One who voted for it on a trade, though against it, has no reason to go.
-    [...forIt]
-      .map((id) => ({ id, position: positionOn(api, bill, id).total }))
-      .filter((row) => row.position > 0),
-  );
-  // It is the sponsor's bill: they go when nobody has more reason to.
-  return comes ?? (forIt.has(bill.sponsorId) ? bill.sponsorId : undefined);
 }
 
 /**

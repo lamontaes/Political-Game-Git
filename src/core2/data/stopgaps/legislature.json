@@ -27,12 +27,12 @@
     "id": "SG-LEGISLATURE-nobody-asks-for-a-no",
     "kind": "partial-model",
     "file": "src/core2/modules/legislature.ts",
-    "line": 0,
-    "whatItFakes": "A member who wants a bill to fail never comes to the player before the roll to ask for a no, and one who voted against it never comes to an executive to ask for a veto; only those for a bill come (askSides in src/core2/data/legislature/vote-replies.json holds the yes alone).",
-    "why": "The bank has no line in which one member asks another for a no, and the only line that asks an executive for a veto is a lobbyist's. No line is written here; the pull request lists the words needed.",
+    "line": 52,
+    "whatItFakes": "A member who wants a bill to fail never comes to the player before the roll to ask for a no; only those for it come (askSides in src/core2/data/legislature/vote-replies.json holds the yes alone).",
+    "why": "The bank has no line in which one member asks another for a no. No line is written here; the pull request lists the words needed.",
     "addedBy": "session D",
     "addedAt": "2026-12-22",
-    "replacement": "Written lines that ask a member for a no and an executive for a veto; then -1 joins askSides, the vote-asked scene takes both sides with its lines told apart by the vote asked for, and the member who voted no with the most reason goes to the desk.",
+    "replacement": "Written lines that ask a member for a no; then -1 joins askSides and the vote-asked scene takes both sides, its lines told apart by the vote asked for.",
     "status": "open"
   }
 ]

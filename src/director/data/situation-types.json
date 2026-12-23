@@ -4081,7 +4081,7 @@
       "roles": [
         {
           "key": "visitor",
-          "fill": "member-for-the-bill",
+          "fill": "sponsor",
           "count": "one",
           "moves": [
             "request",
@@ -4123,7 +4123,7 @@
           "causeEngine": "legislature",
           "causeRecord": "bill-presented",
           "bind": {
-            "visitor": "member-for-the-bill",
+            "visitor": "sponsor",
             "you": "subject"
           },
           "opener": "visitor"

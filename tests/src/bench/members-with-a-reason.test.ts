@@ -9,7 +9,6 @@ import {
   executiveOf,
   holdVote,
   mayorVeto,
-  memberForTheDesk,
   memberKey,
   memberPosition,
   members,
@@ -128,7 +127,7 @@ for (const role of ["council", "legislator"] as const)
         "no",
       ]);
       note(
-        `MEMBER ASKS ${at}: ${JSON.stringify([...composed.scene.talk.narration, ...composed.scene.talk.lines].map((l) => l.text))} endings ${JSON.stringify(endingsOf(composed.scene.talk.tree))}\n`,
+        `MEMBER ASKS ${at}: ${saidIn(composed.scene.talk)} endings ${JSON.stringify(endingsOf(composed.scene.talk.tree))}\n`,
       );
       expect(no, `${at}: a way to say no`).toBeTruthy();
       expect(
@@ -149,6 +148,11 @@ for (const role of ["council", "legislator"] as const)
     expect.fail(`seed ${seed}: ${passed.join("; ")}`);
   }, 1_700_000);
 
+const saidIn = (talk: {
+  narration: readonly { text: string }[];
+  lines: readonly { text: string }[];
+}) => [...talk.narration, ...talk.lines].map((l) => l.text).join(" | ");
+
 function endingsOf(tree: TreeNode): string[] {
   const found = new Set<string>();
   (function walk(node: TreeNode) {
@@ -161,7 +165,7 @@ function endingsOf(tree: TreeNode): string[] {
   return [...found];
 }
 
-it(`a member who voted for a bill comes to the mayor who can veto it, and says nothing of two chambers (seed ${seed})`, () => {
+it(`the sponsor who comes to a mayor's desk says nothing of two chambers when the council is one (seed ${seed})`, () => {
   const passed: string[] = [];
   for (let draw = 0; draw < DRAWS; draw += 1) {
     const play = playAs("mayor", `${seed}:mayor:${draw}`);
@@ -179,76 +183,34 @@ it(`a member who voted for a bill comes to the mayor who can veto it, and says n
     }
     playDays(play, 1);
     const council = members(api, term.officeId).map(memberKey);
-    const policies = billCatalog(api, "city")
+    const policy = billCatalog(api, "city")
       .flatMap((s) => s.topics.flatMap((t) => t.policies))
-      .filter((p) => p.kind === "policy-question" && p.authority.allowed);
-    // A bill from each member, so whoever has the most reason is not always its sponsor.
-    const bills = council
-      .filter((id) => id !== me)
-      .map((sponsorId, index) => {
-        const bill = draftBill(api, {
-          bodyOfficeId: term.officeId,
-          sponsorId,
-          provisions: [
-            provisionFor({
-              policyId: policies[index % policies.length]!.id,
-              operation: "enact",
-            }),
-          ],
-        });
-        for (const id of council) castMemberVote(api, bill.id, id, "yes");
-        return { bill, sponsorId, status: holdVote(api, bill.id).status };
-      })
-      .filter((row) => row.status === "awaiting-signature");
-    const expected = new Map(
-      bills.map(({ bill }) => [bill.id, memberForTheDesk(api, bill.id, me)]),
-    );
-    playDays(play, 3);
-    const book = directorOf(play).ledger.people.get(me as PersonId)!;
-    const others: string[] = [];
-    for (const { bill, sponsorId } of bills) {
-      const visits = book.schedule.filter(
-        (row) =>
-          row.momentId.includes(`bill-presented:${bill.id}`) &&
-          row.bindings.some((b) => b.typeKey === "desk-visit"),
-      );
-      const at = `${where}: ${bill.number}`;
-      expect(visits.length, `${at}: one visit at most`).toBeLessThan(2);
-      const visitorId = visits[0]?.bindings
-        .find((b) => b.typeKey === "desk-visit")!
-        .roles.find((r) => r.role === "visitor")!.personIds[0] as
-        string | undefined;
-      if (visitorId === undefined || !council.includes(visitorId)) continue;
-      expect(visitorId, at).toBe(expected.get(bill.id));
-      if (visitorId === sponsorId) continue;
-      others.push(visitorId);
-      const composed = purposeScene(
-        core,
-        directorOf(play),
-        me as PersonId,
-        visits[0]!,
-        { typeKey: "desk-visit" },
-      );
-      expect(composed?.kind, at).toBe("composed");
-      if (composed?.kind !== "composed") continue;
-      const said = [
-        ...composed.scene.talk.narration,
-        ...composed.scene.talk.lines,
-      ].map((line) => line.text);
-      note(
-        `DESK ${at}: ${visitorId} for ${sponsorId}'s bill: ${JSON.stringify(said)} endings ${JSON.stringify(endingsOf(composed.scene.talk.tree))}\n`,
-      );
-      expect(said.join(" "), at).not.toMatch(/both chambers|the chambers/);
-      expect(said.join(" "), at).not.toMatch(
-        /\bI (?:carried|wrote|sponsored)\b/,
-      );
-    }
-    if (!others.length) {
-      passed.push(
-        `${where}: ${bills.length} bills, each visit by its own sponsor`,
-      );
+      .find((p) => p.kind === "policy-question" && p.authority.allowed)!;
+    const bill = draftBill(api, {
+      bodyOfficeId: term.officeId,
+      sponsorId: council.find((id) => id !== me)!,
+      provisions: [provisionFor({ policyId: policy.id, operation: "enact" })],
+    });
+    for (const id of council) castMemberVote(api, bill.id, id, "yes");
+    if (holdVote(api, bill.id).status !== "awaiting-signature") {
+      passed.push(`${where}: ${bill.id} is ${billOf(api, bill.id).status}`);
       continue;
     }
+    playDays(play, 3);
+    const entry = entryFor(play, `bill-presented:${bill.id}`, "desk-visit");
+    expect(entry, `${where}: the sponsor comes`).toBeTruthy();
+    const composed = purposeScene(
+      core,
+      directorOf(play),
+      me as PersonId,
+      entry!,
+      { typeKey: "desk-visit" },
+    );
+    expect(composed?.kind, where).toBe("composed");
+    if (composed?.kind !== "composed") return;
+    const said = JSON.stringify(composed.scene.talk);
+    note(`DESK ${where}: ${saidIn(composed.scene.talk)}\n`);
+    expect(said, where).not.toMatch(/both chambers|the chambers/);
     return;
   }
   expect.fail(`seed ${seed}: ${passed.join("; ")}`);
