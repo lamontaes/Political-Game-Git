@@ -938,20 +938,30 @@ function committeesBeforeTheFloor(api: CoreAPI): void {
   // The same agenda the sponsor's asks read (floorAgendaOn): the weekly
   // floor, a meeting's agenda, and a bill scheduled for tomorrow's sitting
   // (scheduleVote books no committee ahead when the sitting is tomorrow).
-  for (const bill of floorAgendaOn(api, floorDate)) {
-    const id = bill.id;
+  for (const bill of beforeCommittee(api, floorDate, false))
+    holdCommittee(api, bill.id);
+}
+
+/**
+ * The bills a floor day takes up that their first chamber's committee has not met on: those it meets
+ * on that day itself, inside the vote, because the player sits on it (`waits`), or those it meets on
+ * the evening before.
+ */
+function beforeCommittee(
+  api: CoreAPI,
+  floorDate: string,
+  waits: boolean,
+): BillRow[] {
+  return floorAgendaOn(api, floorDate).filter((bill) => {
     const first = chambersOf(api, bill)[0];
-    if (!first || table(api, "committees").get(`committee:${id}:${first}`))
-      continue;
-    // A committee the player sits on meets on the meeting's day, inside the vote.
-    if (
+    return (
+      !!first &&
+      !table(api, "committees").get(`committee:${bill.id}:${first}`) &&
       fieldsOf(api.state as CoreState, "committeeWait").some((wait) =>
         wait(api, bill),
-      )
-    )
-      continue;
-    holdCommittee(api, id);
-  }
+      ) === waits
+    );
+  });
 }
 
 function askBeforeTheRoll(api: CoreAPI): void {
@@ -5358,7 +5368,7 @@ export interface CommitteeRecord {
   readonly chairId: string;
   readonly memberIds: readonly string[];
   readonly heard: boolean;
-  /** The hearing was a decision cast for the chair (a dev pick), not the chair's own position and temperament. */
+  /** The hearing was a decision cast for the chair (the player's, or a dev pick), not the chair's own position and temperament. */
   readonly chairPicked?: true;
   /**
    * Why the chair heard or held the bill: their position on it and what
@@ -5859,6 +5869,32 @@ export function committeeHearingsOn(
     (c) =>
       c.chamber === chamber && c.committee === committee && c.date === date,
   );
+}
+
+/** The bills still ahead of the committees on a day, today or to come, each with its chamber and committee. */
+export function committeeAgendaOn(
+  api: CoreAPI,
+  date: string,
+): readonly { bill: BillRow; chamber: string; committee: string }[] {
+  const calendar = api.moduleCalendar(LEGISLATURE_MODULE_ID);
+  const booked = (table(api, "bills").rows() as unknown as BillRow[]).filter(
+    (bill) =>
+      bill.status === "drafted" &&
+      calendar.get(committeeKeyOf(bill))?.date === date,
+  );
+  return [
+    ...new Set([
+      ...booked,
+      ...beforeCommittee(api, addDays(makeIsoDate(date), 1), false),
+      ...beforeCommittee(api, date, true),
+    ]),
+  ]
+    .map((bill) => ({
+      bill,
+      chamber: chamberNow(api, bill),
+      committee: committeeFor(bill),
+    }))
+    .sort((a, b) => a.bill.id.localeCompare(b.bill.id));
 }
 
 export function committeeRecords(
@@ -8042,6 +8078,10 @@ export function voteKeyOf(
   return turn ? `meeting:${bill.id}:${turn}` : `meeting:${bill.id}`;
 }
 
+/** The calendar key of a bill's day before the committee of the chamber whose turn it is. */
+const committeeKeyOf = (bill: Pick<BillRow, "id" | "chambersPassed">): string =>
+  voteKeyOf(bill).replace(/^meeting:/, "committee:");
+
 export function scheduleVote(api: CoreAPI, billId: string): string {
   const bill = table(api, "bills").get(billId) as unknown as BillRow;
   let sitting =
@@ -8100,7 +8140,7 @@ export function scheduleVote(api: CoreAPI, billId: string): string {
     const date = ahead > tomorrow ? ahead : tomorrow;
     if (date < sitting.date)
       api.moduleCalendar(LEGISLATURE_MODULE_ID).schedule({
-        key: voteKeyOf(bill).replace(/^meeting:/, "committee:"),
+        key: committeeKeyOf(bill),
         date,
         kind: "committee-meeting",
         source: sitting.source,
