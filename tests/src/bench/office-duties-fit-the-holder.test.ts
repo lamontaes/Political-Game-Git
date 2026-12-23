@@ -91,6 +91,12 @@ describe("the duties of an officeholder", () => {
         (id) => !core.people.has(id) && residentPerson(core, id),
       )!;
     expect(visitorId, `${where}: a counted resident`).toBeDefined();
+    // Who came in the month before day one is still waiting too.
+    const waiting = () =>
+      officeCases(core, personId)
+        .map((row) => row.name)
+        .sort();
+    const before = waiting();
     coreAPI(core)
       .moduleState(CASES_MODULE_ID)
       .table("cases")
@@ -110,7 +116,8 @@ describe("the duties of an officeholder", () => {
       } as unknown as ModuleRow);
     const { givenName, familyName } = residentPerson(core, visitorId)!;
     const name = `${givenName} ${familyName}`;
-    expect(officeCases(core, personId).map((row) => row.name)).toEqual([name]);
+    expect(before, where).not.toContain(name);
+    expect(waiting(), where).toEqual([...before, name].sort());
     const hours = dutiesOf(play).filter((item) =>
       item.recordIds.some((id) => id.includes("office-hours")),
     );
@@ -120,7 +127,7 @@ describe("the duties of an officeholder", () => {
     expect(core.people.has(visitorId)).toBe(false);
     // One who dies with a case open isn't coming, and the page still opens.
     removeCountedPerson(core, visitorId, "test:death");
-    expect(officeCases(core, personId)).toEqual([]);
+    expect(waiting(), where).toEqual(before);
     for (const item of dutiesOf(play)) expect(item.line).not.toContain(name);
   }, 240_000);
 });
