@@ -2,6 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { officeStops, officeView, ordersView } from "../../../src/bench/office";
+import { personName } from "../../../src/bench/legislature";
 import { officeTold } from "../../../src/bench/office-told";
 import {
   appointmentsIn,
@@ -117,12 +118,23 @@ it(
         passed.push(`${where}: the job was not filled in two weeks`);
         continue;
       }
-      expect(
-        officeTold(core, personId, from).filter(
-          (row) => row.about.startsWith("name-department-head") && row.line,
-        ),
-        where,
-      ).toHaveLength(named.length);
+      // Each naming is told once, by who got the job. A day too full to get to it has a line of its own.
+      const told = officeTold(core, personId, from);
+      process.stdout.write(
+        `${where}: ${JSON.stringify(told.filter((row) => row.about.startsWith("name-department-head")).map((row) => row.line))}\n`,
+      );
+      for (const act of named) {
+        const got = appointmentsIn(api, lawChain(api).townPlaceId).find(
+          (row) => row.id === act.recordId,
+        );
+        const lines = told.filter((row) => row.key === `${act.id}:${act.date}`);
+        expect(lines, `${where}: ${act.id}`).toHaveLength(1);
+        expect(lines[0]!.line, where).toMatch(/Decided for me$/);
+        if (got)
+          expect(lines[0]!.line, where).toContain(
+            personName(core, got.holderId),
+          );
+      }
       return;
     }
     throw new Error(`No job came open: ${passed.join("; ")}`);
