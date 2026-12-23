@@ -252,11 +252,13 @@ it(`a member who voted never stops you as someone who read about it, and your vo
           lines.some((line) => /\bvoted for\b|\bI wrote\b/.test(line)),
           `${told}: ${lines.join(" / ")}`,
         ).toBe(true);
-        // Having written it and missed the vote, the player still can't say so.
-        votes.put({ ...row, vote: "absent" });
-        expect(stop().join("\n"), `${told}: absent author`).not.toMatch(
-          /I didn't vote on/,
-        );
+        // Having written it and missed the vote, the player can say so.
+        if (law && law.effectiveDate <= core.date) {
+          votes.put({ ...row, vote: "absent" });
+          expect(stop().join("\n"), `${told}: absent author`).toMatch(
+            /I didn't vote on/,
+          );
+        }
         votes.remove(row.id);
         expect(
           () => voteStandFacts(core, {}, billId, me, record.id),
@@ -339,6 +341,40 @@ it(`a member who voted never stops you as someone who read about it, and your vo
       passed.push(`${where}: met ${[...met].join(", ") || "neither"}`);
   }
   expect([...met].sort(), passed.join("; ")).toEqual(["law", "lost"]);
+}, 900_000);
+
+/** A town whose state's last sitting passed laws, played Dec 23: the game stopped there. */
+const PLAYED = { seed: "dunbar-0", key: "5422564", name: "Dunbar" };
+
+it(`every law a new life opens with can be asked who had a part in it (seed ${seed})`, () => {
+  setBookkeeping(false);
+  const passed: string[] = [];
+  let drawnWithActs = 0;
+  for (let draw = -1; draw < DRAWS && !drawnWithActs; draw += 1) {
+    const place = draw < 0 ? PLAYED : drawPlace(`${seed}:${draw}`, "law-open");
+    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const api = coreAPI(core);
+    const resident = [...core.people.values()].find(
+      (p) => p.alive && !termsOfPerson(api, p.id as PersonId).length,
+    )!.id as PersonId;
+    const laws = allLawRows(api);
+    for (const law of laws)
+      expect(
+        () => hadPartIn(core, { lawId: law.id }, resident),
+        `${where}: ${law.id}`,
+      ).not.toThrow();
+    const acts = laws.filter((law) => law.terms?.pastAct !== undefined).length;
+    if (draw < 0)
+      expect(acts, `${where}: laws of the last sitting`).not.toBe(0);
+    else drawnWithActs = acts;
+    passed.push(`${where}: ${laws.length} laws, ${acts} of the last sitting`);
+  }
+  expect(drawnWithActs, passed.join("; ")).toBeGreaterThan(0);
+  process.stdout.write(`LAW PART OPENING ${passed.join("; ")}\n`);
 }, 900_000);
 
 it(`a mayor never stops you as someone nobody asked about a law (seed ${seed})`, () => {

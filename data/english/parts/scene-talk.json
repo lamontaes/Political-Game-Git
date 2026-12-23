@@ -111748,7 +111748,7 @@
           "key": "news-received",
           "after": "tell",
           "requiresFacts": ["law", "in-force"],
-          "excludesFacts": ["acted", "lawstate", "wrote-bill"]
+          "excludesFacts": ["acted", "lawstate"]
         }
       ],
       "origin": "authored",
