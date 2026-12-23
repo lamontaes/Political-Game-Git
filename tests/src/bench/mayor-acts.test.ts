@@ -48,7 +48,11 @@ describe.each(PINNED)("a mayor's free days ($name)", ({ at, name }) => {
     player.select(mayor);
     let result: ReturnType<typeof player.advance> = player.advance("week");
     for (let g = 0, weeks = 1; weeks < 20 && g < 5000; g++) {
-      if (player.pollingPlace) player.leavePolls();
+      if (player.pollingPlace) {
+        // The morning runs on once the polls are left, and a duty can open in it: play from what is held now.
+        player.leavePolls();
+        result = { ...result, packet: player.packet! };
+      }
       if (result.packet.kind === "complete") {
         result = player.advance("week");
         weeks++;
