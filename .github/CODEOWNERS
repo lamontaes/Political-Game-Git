@@ -473,6 +473,7 @@
 /tests/src/core2/civic-inputs.ts @lamontaes
 /tests/src/core2/staff-dismissal-after-attendance.test.ts @lamontaes
 /tests/src/core2/staff-player-clock.test.ts @lamontaes
+/tests/src/core2/president-dies.test.ts @lamontaes
 /tests/src/core2/succession.test.ts @lamontaes
 
 # Governing: the officeholder's day (governing)
@@ -648,6 +649,7 @@
 /tests/src/core2/effects-end-to-end.test.ts @lamontaes
 /tests/src/core2/employer-taxes-counted.test.ts @lamontaes
 /tests/src/core2/enact-law-ids.test.ts @lamontaes
+/tests/src/core2/override-is-law.test.ts @lamontaes
 /tests/src/core2/energy-assistance.test.ts @lamontaes
 /tests/src/core2/executive-head-records.test.ts @lamontaes
 /tests/src/core2/executive.test.ts @lamontaes

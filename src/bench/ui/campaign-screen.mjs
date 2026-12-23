@@ -79,6 +79,8 @@ export async function campaignParts(ctx, keep = null) {
       );
       // The outing's hours moved the clock: the card shows the new time.
       if (result.packet) ctx.renderPacket(result.packet);
+      // The player didn't live to do it: there is no outing to report.
+      if (!result.kind) return;
       ctx.campaignLines = (result.calls ?? []).map((call) => call.line);
       // An evening of calls is a scene (owner: every campaign act is a scene):
       // the player at the phones, one call per Continue, each person heard by

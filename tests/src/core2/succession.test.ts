@@ -142,7 +142,9 @@ describe(`presidential succession in the played world: ${where}`, () => {
         nativity: "native",
         residentSince: person.birthDate,
       });
-      expect(birth.source.citation).toMatch(/B05003/);
+      expect(birth.source.citation).toMatch(
+        /^This world's own century of births/,
+      );
     }
     for (const post of cabinet(api)) {
       const person = world.core.people.get(post.holderId)!;
