@@ -74,7 +74,20 @@ function nextFirst(core: CoreState): string {
     : `${year}-${String(month + 1).padStart(2, "0")}-01`;
 }
 
-/** What the rent must leave behind: next month's food and medicine, less the pay due in before then. */
+/** This month's food and medicine, while the home still has a day to buy them on: today, when the rent falls due the same day. */
+function essentialsDueMinor(core: CoreState, householdId: string): number {
+  const plan = core.finance.livingPlans.get(householdId);
+  const outside = core.households.get(householdId)!.outsideLivingPaid;
+  const stillToBuy =
+    (plan !== undefined && plan.dueAt < nextFirst(core)) ||
+    outside?.month !== core.date.slice(0, 7);
+  return stillToBuy ? essentialsUnspentMinor(core, householdId) : 0;
+}
+
+/**
+ * What the rent must leave behind: this month's food and medicine if they
+ * aren't bought yet, and next month's, less the pay due in before then.
+ */
 export function essentialsAheadMinor(
   core: CoreState,
   householdId: string,
@@ -82,7 +95,10 @@ export function essentialsAheadMinor(
   const month = essentialsMinor(core, householdId);
   if (!month) return 0;
   const pay = dailyPay(core, core.households.get(householdId)!.memberIds);
-  return Math.max(0, month - pay * daysTo(core, nextFirst(core)));
+  return (
+    essentialsDueMinor(core, householdId) +
+    Math.max(0, month - pay * daysTo(core, nextFirst(core)))
+  );
 }
 
 /**

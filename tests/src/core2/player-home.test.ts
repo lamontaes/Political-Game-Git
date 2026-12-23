@@ -50,11 +50,15 @@ it.each(["lease:", "mortgage:"])(
       const home = playerHomeId(core)!;
       const members = core.households.get(home)!.memberIds;
       // Nobody in the home has work, or keeps any they find.
+      // Months somebody found a job: the rent counted on pay they then lost.
+      const worked = new Set<string>();
       const quit = () => {
         for (const id of members) {
           const jobId = core.people.get(id)?.jobId;
-          if (jobId && core.jobs.get(jobId)?.endsAt === undefined)
+          if (jobId && core.jobs.get(jobId)?.endsAt === undefined) {
             api.endJob(jobId, "test:quit", true);
+            worked.add(core.date.slice(0, 7));
+          }
         }
       };
       quit();
@@ -65,7 +69,10 @@ it.each(["lease:", "mortgage:"])(
         );
       const opening = cash();
       const end = addDays(makeIsoDate(core.date), 365);
-      const receipts = new Map<string, { paid: number; letGo: number }>();
+      const receipts = new Map<
+        string,
+        { day: string; paid: number; letGo: number }
+      >();
       let lowest = opening;
       // A month's food and medicine for these people, from the world's basket.
       const food = Math.round(
@@ -97,6 +104,7 @@ it.each(["lease:", "mortgage:"])(
         const receipt = core.finance.latestReceiptsByContract.get(bill.id);
         if (receipt)
           receipts.set(receipt.date.slice(0, 7), {
+            day: receipt.date.slice(8),
             paid: receipt.paidMinor,
             letGo: receipt.letGoMinor ?? 0,
           });
@@ -139,7 +147,18 @@ it.each(["lease:", "mortgage:"])(
       let fed = 0;
       for (const [month, row] of receipts) {
         const next = addDays(makeIsoDate(`${month}-28`), 7).slice(0, 7);
-        if (!row.paid || !living.has(next) || next === core.date.slice(0, 7))
+        // Due on the day the home buys its food, it waits for that food too.
+        if (row.paid && row.day === "01")
+          expect(
+            living.get(month),
+            `${at}: food in ${month}, with ${row.paid} of rent the same day`,
+          ).toBeGreaterThanOrEqual(food);
+        if (
+          worked.has(month) ||
+          !row.paid ||
+          !living.has(next) ||
+          next === core.date.slice(0, 7)
+        )
           continue;
         expect(
           living.get(next),
