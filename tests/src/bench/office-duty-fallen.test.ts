@@ -27,7 +27,12 @@ import {
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonState } from "../../../src/core2/types";
-import { playAs, playDays, type OfficePlay } from "../../support/office-play";
+import {
+  imprison,
+  playAs,
+  playDays,
+  type OfficePlay,
+} from "../../support/office-play";
 
 // A governor's duties are set the evening before. One whose post was filled, or
 // whose petitioner died or was let out, before its day was over had no name to
@@ -211,29 +216,7 @@ function petitionsFall(play: OfficePlay): boolean {
     const how = left[0]!;
     const prisoner = residents.shift()!;
     const id = `custody:fallen:${petition}`;
-    // Prosecuted by the state, so the sentence is this governor's to commute.
-    table("cases").put({
-      id: `case:fallen:${petition}`,
-      kind: "person",
-      status: "convicted",
-      defendantId: prisoner.id,
-      prosecutorOfficeId: `prosecutor:${state}`,
-    });
-    table("sentences").put({
-      id: `sentence:fallen:${petition}`,
-      personId: prisoner.id,
-      caseId: `case:fallen:${petition}`,
-      releaseDate: addDaysText(core.date, 900),
-    });
-    table("custody").put({
-      id,
-      kind: "person",
-      personId: prisoner.id,
-      sentenceId: `sentence:fallen:${petition}`,
-      status: "serving",
-      from: addDaysText(core.date, -300),
-      until: addDaysText(core.date, 900),
-    });
+    imprison(play, `fallen:${petition}`, prisoner.id);
     expect(
       prisonersServing(api, state).map((row) => row.id),
       where,

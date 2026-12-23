@@ -281,6 +281,19 @@ export function oneForEachTalk(
   });
 }
 
+/** One act in the words the note tells it in; null for one with no line of its own. */
+export function actTold(core: CoreState, act: OfficeActRow): string | null {
+  const line = actLine(core, act);
+  return (
+    line &&
+    capitalized(
+      act.how === "own-choice"
+        ? ROW.replace("{line}", line).replace("{how}", controls.orders.ownPick)
+        : line,
+    )
+  );
+}
+
 /** Everything the office came to from a day on, oldest first. */
 export function officeTold(
   core: CoreState,
@@ -292,14 +305,8 @@ export function officeTold(
   for (const act of oneForEachTalk(officeActsOf(api, personId))) {
     // What the office did before the game began has no record of its own to tell from.
     if (act.date < since || act.detail === OPENING_ACT) continue;
-    const line = actLine(core, act);
-    if (!line) continue;
-    const own = act.how === "own-choice";
-    const said = capitalized(
-      own
-        ? ROW.replace("{line}", line).replace("{how}", controls.orders.ownPick)
-        : line,
-    );
+    const said = actTold(core, act);
+    if (!said) continue;
     out.push({
       key: `${act.id}:${act.date}`,
       date: act.date,
@@ -307,7 +314,7 @@ export function officeTold(
       came:
         letPass(act) || TURNED_DOWN.has(act.detail)
           ? "passed"
-          : own
+          : act.how === "own-choice"
             ? "decided"
             : "done",
       about: dutyOf(act.kind, act.recordId),

@@ -7,13 +7,13 @@ import { expect, it } from "vitest";
 import {
   benchRequest,
   benchWorld,
-  replayLife,
   savedLives,
 } from "../../../src/bench/handler";
+import { unopenedScenes } from "../../../src/bench/unopened-scenes";
 
 // A scene that fails to load twice is gone past so the day can go on (#11829).
 // Nobody saw it, so the game counts it with its reason, keeps no answer for it,
-// and still knows after the life is loaded again.
+// and the save holds it, so a loaded life still knows.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const WEEKS = 12;
 const WHY = "Not now.";
@@ -82,9 +82,16 @@ it(`a scene that never opened is counted as unseen, never as left (draw ${seed})
   expect(replies, `${where}: an answer kept for a scene nobody saw`).toEqual(
     [],
   );
+  // A load runs the saved requests again (save-life.test.ts loads a whole life); this one is in the save, and counts it again.
   await ask("POST", "/api/advance?mode=day");
-  await replayLife(savedLives()[0]!.save);
-  expect(await unseen(), `${where}, loaded again`).toEqual({
+  const saved = savedLives()[0]!
+    .save.commands.map((row) => row.payload as { method: string; url: string })
+    .filter((row) => row.url.startsWith("/api/story/unopened"));
+  expect(saved.length, `${where}: kept in the save`).toBe(1);
+  unopenedScenes(benchWorld().core!).clear();
+  expect((await unseen()).counted, where).toBeUndefined();
+  await ask(saved[0]!.method, saved[0]!.url);
+  expect(await unseen(), `${where}, from the save`).toEqual({
     counted: 1,
     why: WHY,
   });

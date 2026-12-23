@@ -80,10 +80,19 @@ try {
     .filter((line) => /\S \S/.test(line));
   console.log("Asked:", asked.replace(/\n+/g, " | "), "Faces:", faces);
   assert.ok(faces.length, "nobody is in the room");
-  assert.ok(
-    faces.some((name) => asked.toLowerCase().includes(name.toLowerCase())),
+  assert.deepEqual(
+    faces.filter((name) => !asked.toLowerCase().includes(name.toLowerCase())),
+    [],
     `the faces are not who is waiting: ${faces}`,
   );
+  // And nobody named is missing: "with A, B and C", before the answers. More than it names, it counts.
+  const named = /office hours with ([^\n]+)/i.exec(asked)[1];
+  if (!/\d/.test(named))
+    assert.equal(
+      named.split(/, (?:and )?| and /i).length,
+      faces.length,
+      `asked about ${named}, but the room has ${faces}`,
+    );
   await shot("asked");
 
   // The answer fails once: the player is told.

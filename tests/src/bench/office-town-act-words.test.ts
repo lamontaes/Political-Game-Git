@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { placeLocalGovernmentUnits } from "../../../src/core2/gov-rules/local-governments";
+import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import {
   OPENING_ACT,
   TOWN_ACT_DETAILS,
@@ -137,16 +139,21 @@ describe("a town act's detail key reads as words", () => {
   });
 });
 
+/** Whether the place has a government of its own, by the Census record of governments: most have none, so no council to play. */
+const hasCityGovernment = (key: string) =>
+  placeLocalGovernmentUnits(corePlaceByKey(key)).municipal.length > 0;
+
 describe("a council member's acts at places drawn from all 56", () => {
   it(`reads every act it keeps as words, no key and no colon (seed ${seed})`, () => {
     setBookkeeping(false);
     const passedOver: string[] = [];
     const tested: string[] = [];
     const seen = new Set<string>();
-    for (let draw = 0; draw < 8 && tested.length < 3; draw += 1) {
+    for (let draw = 0; draw < 12 && tested.length < 3; draw += 1) {
       const place = drawPlace(
         draw === 0 ? seed : `${seed}:${draw}`,
         "office-town-act-words",
+        hasCityGovernment,
       );
       const w = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,

@@ -13,7 +13,7 @@ import { sceneNow, state } from "../../../src/bench/session-state";
 import { actRow } from "../../../src/bench/ui/office-screen.mjs";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { CASES_MODULE_ID } from "../../../src/core2/modules/constituent-cases";
-import { setStops } from "../../../src/core2/modules/office-day";
+import { dutiesWaiting, setStops } from "../../../src/core2/modules/office-day";
 import {
   isOutsideOffice,
   officeById,
@@ -27,10 +27,12 @@ import {
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 import {
+  fileABill,
   leaveAll,
   playAs,
   playDays,
   type OfficePlay,
+  type OfficeRole,
 } from "../../support/office-play";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -42,16 +44,21 @@ afterEach(() => {
 
 type Row = ReturnType<typeof ordersView>[number];
 
-/** Who the records say a duty is with. */
+/** Each duty with people: whether a row on the desk is it, and who the records say it is with. */
 const recorded = {
-  mayor: {
-    stop: "office-hours",
+  "office-hours": {
     is: (row: Row) => row.order === "office-hours",
     who: (core: CoreState, personId: string) =>
       officeCases(core, personId).map((row) => row.personId),
   },
-  governor: {
-    stop: "legislative-leaders",
+  "talk-to-colleague": {
+    is: (row: Row) => row.order === "talk-to-colleague",
+    who: (core: CoreState, personId: string) =>
+      dutiesWaiting(coreAPI(core), personId)
+        .filter((duty) => duty.kind === "talk-to-colleague")
+        .map((duty) => duty.targetId),
+  },
+  "legislative-leaders": {
     is: (row: Row) => row.kind === "legislative-leaders",
     who: (core: CoreState, personId: string) => {
       const api = coreAPI(core);
@@ -62,9 +69,11 @@ const recorded = {
     },
   },
 } as const;
+type With = keyof typeof recorded;
+const WITH = Object.keys(recorded) as With[];
 
 /**
- * Two residents the mayor neither lives nor works with bring a case. Six weeks can pass in a small
+ * Two residents the official neither lives nor works with bring a case. Six weeks can pass in a small
  * town with nobody at office hours, so this places them, as office-day-cases.test.ts does; it
  * proves who is shown, not that people come (office-duty-answer.browser.mjs plays to that).
  */
@@ -101,11 +110,12 @@ function bringTwo({ core, personId, where }: OfficePlay) {
       } as never);
 }
 
-/** Plays drawn places until the duty with people stops the player; `at` runs while it does. */
+/** Plays drawn places until the duty stops the player; `at` runs while it does. */
 function untilAsked(
-  role: keyof typeof recorded,
+  role: OfficeRole,
+  kind: With,
   at: (play: OfficePlay, who: readonly string[]) => void,
-): OfficePlay {
+) {
   const passed: string[] = [];
   for (let draw = 0; draw < 4; draw += 1) {
     // A governor whose legislature sits: their own calendar has the leaders' meeting.
@@ -113,68 +123,76 @@ function untilAsked(
       role,
       `${seed}:${draw}`,
       (core, id) =>
-        role === "mayor" ||
+        role !== "governor" ||
         stateDaysAhead(
           coreAPI(core),
           id,
           core.date,
           addDays(makeIsoDate(core.date), 14),
-        ).some((entry) => entry.kind === "legislative-leaders"),
+        ).some((entry) => entry.kind === kind),
     );
     const { core, personId, player, where } = play;
     state.core = core;
     state.player = player;
     // A leaders' meeting stops only the governor who asks it to.
-    const { stop } = recorded[role];
-    setStops(coreAPI(core), personId, { [stop]: true });
-    if (role === "mayor") bringTwo(play);
+    setStops(coreAPI(core), personId, { [kind]: true });
+    if (kind === "office-hours") bringTwo(play);
+    if (kind === "talk-to-colleague") fileABill(play);
     let met = false;
     for (let day = 0; day < 42 && !met; day += 1)
       playDays(play, 1, () => {
         const waiting = ordersView(core);
-        const who = [...new Set(recorded[role].who(core, personId))];
-        if (
-          !met &&
-          who.length &&
-          waiting.some((row) => row.answers.length && recorded[role].is(row)) &&
-          !waiting.some((row) => row.order === "talk-to-colleague")
-        ) {
+        if (waiting.some(recorded[kind].is)) {
           met = true;
-          at(play, who);
+          // Everyone any duty on the desk is with, since it lists them together.
+          at(play, [
+            ...new Set(
+              WITH.filter((row) => waiting.some(recorded[row].is)).flatMap(
+                (row) => recorded[row].who(core, personId),
+              ),
+            ),
+          ]);
         }
         leaveAll(play);
         // Answered: whoever it was with is not kept in the room.
         expect(sceneNow(core, personId).why, where).not.toBe("office-duty");
       });
-    if (met) return play;
+    if (met) return;
     passed.push(where);
   }
   throw new Error(`Nobody was waiting in ${passed.join("; ")}`);
 }
 
 describe("a duty waiting on the player", () => {
-  it.each(["mayor", "governor"] as const)(
-    `shows the people it is with, and only while it holds the clock (%s, draw ${seed})`,
-    (role) => {
-      untilAsked(role, (play, who) => {
-        const { people, more } = sceneNow(play.core, play.personId);
+  it.each([
+    ["mayor", "office-hours"],
+    ["council", "office-hours"],
+    ["county-board", "office-hours"],
+    ["council", "talk-to-colleague"],
+    ["governor", "legislative-leaders"],
+  ] as const)(
+    `shows the people it is with, and only while it holds the clock (%s, %s, draw ${seed})`,
+    (role, kind) => {
+      untilAsked(role, kind, (play, who) => {
+        const { core, personId, where } = play;
+        expect(who.length, where).toBeGreaterThan(0);
+        const { people, more } = sceneNow(core, personId);
         const shown = people.map((row) => row.personId);
-        expect(shown.length + more, play.where).toBe(who.length);
+        expect(shown.length + more, where).toBe(who.length);
         expect(
           shown.filter((id) => !who.includes(id)),
-          play.where,
+          where,
         ).toEqual([]);
-        for (const row of people) expect(row.name, play.where).toMatch(/\S \S/);
+        for (const row of people) expect(row.name, where).toMatch(/\S \S/);
       });
     },
     400_000,
   );
 
-  it(`no longer waiting, shows what is when pressed (draw ${seed})`, async () => {
-    const { core, personId, where, player } = playAs("mayor", `${seed}:twice`);
+  it(`pressed once it is no longer waiting, shows what is (draw ${seed})`, async () => {
+    const { core, where, player } = playAs("mayor", `${seed}:twice`);
     state.core = core;
     state.player = player;
-    expect(personId, where).toBeTruthy();
     const reply = await benchRequest(
       "POST",
       new URL("http://bench/api/orders?entryId=gone&how=issue"),

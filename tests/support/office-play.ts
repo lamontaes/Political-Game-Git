@@ -21,6 +21,8 @@ import { buildBenchWorld } from "../../src/bench/world";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
+import { JUSTICE_MODULE_ID } from "../../src/core2/modules/justice";
+import { lawChain } from "../../src/core2/modules/laws";
 import { draftBill } from "../../src/core2/modules/legislature";
 import {
   isOutsideOffice,
@@ -114,6 +116,40 @@ export function fileABill({ core, personId }: OfficePlay): boolean {
         }).status === "drafted",
     )
   );
+}
+
+/** Puts someone in custody on a conviction of the state's own, so the sentence is its governor's to commute: `custody:<key>`. */
+export function imprison(
+  { core }: Pick<OfficePlay, "core">,
+  key: string,
+  prisonerId: string,
+): void {
+  const api = coreAPI(core);
+  const table = (name: string) =>
+    api.moduleState(JUSTICE_MODULE_ID).table(name);
+  const until = addDays(makeIsoDate(core.date), 900);
+  table("cases").put({
+    id: `case:${key}`,
+    kind: "person",
+    status: "convicted",
+    defendantId: prisonerId,
+    prosecutorOfficeId: `prosecutor:${lawChain(api).stateKey}`,
+  });
+  table("sentences").put({
+    id: `sentence:${key}`,
+    personId: prisonerId,
+    caseId: `case:${key}`,
+    releaseDate: until,
+  });
+  table("custody").put({
+    id: `custody:${key}`,
+    kind: "person",
+    personId: prisonerId,
+    sentenceId: `sentence:${key}`,
+    status: "serving",
+    from: addDays(makeIsoDate(core.date), -300),
+    until,
+  });
 }
 
 /** The answer that leaves a duty: let it pass where that is offered, else set it aside. */

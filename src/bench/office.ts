@@ -119,7 +119,7 @@ import {
   stateDutyLine,
   stateDutyPeople,
 } from "./office-duties";
-import { letGoBy, oneForEachTalk } from "./office-told";
+import { actTold, letGoBy, oneForEachTalk } from "./office-told";
 import { headsExecutive } from "../core2/offices-executives";
 import { allBills } from "../core2/modules/bodies-reads";
 
@@ -652,7 +652,9 @@ function doneLately(core: CoreState, personId: string) {
       .map((act) =>
         act.kind === "committee" || act.kind === "interim-committee"
           ? { ...act, heading: committeeHeading(act.recordId) }
-          : act,
+          : act.kind === "clemency"
+            ? { ...act, line: actTold(core, act) } // whose it was
+            : act,
       ),
   ].sort((a, b) => b.date.localeCompare(a.date));
 }
