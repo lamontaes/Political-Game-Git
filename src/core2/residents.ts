@@ -118,6 +118,8 @@ export function unplacedPoolOf(placeId: PlaceId, quarters: boolean): string {
 export interface ResidentHouseholdRecord {
   household: HouseholdInput;
   people: readonly PersonInput[];
+  /** Its members who are partners, by pair (a counted person's `familyIds` say who is family, not how). */
+  partners: readonly (readonly [PersonId, PersonId])[];
   jobs: readonly JobInput[];
   workCommitments: readonly WorkCommitmentInput[];
   contracts: readonly FinanceContractInput[];
@@ -1016,6 +1018,18 @@ function collapseToTwoLevelsAssemble(
     }
   }
 
+  const partnersByHome = new Map<string, (readonly [PersonId, PersonId])[]>();
+  for (const { kind, personIds } of input.familyLinks ?? []) {
+    if (kind !== "partner") continue;
+    const [home, other] = personIds.map(
+      (id) => peopleById.get(id)!.householdId,
+    );
+    if (home !== other) continue;
+    partnersByHome.set(home!, [
+      ...(partnersByHome.get(home!) ?? []),
+      personIds,
+    ]);
+  }
   const households: ResidentHouseholdRecord[] = collapsedHomes.map((home) => ({
     household: home,
     // Nobody in the counts has a run past until they're filled in (the
@@ -1027,6 +1041,7 @@ function collapseToTwoLevelsAssemble(
       void _sources;
       return row;
     }),
+    partners: partnersByHome.get(home.id) ?? [],
     jobs: home.memberIds.flatMap((id) => jobsByPerson.get(id) ?? []),
     workCommitments: home.memberIds.flatMap(
       (id) => commitmentsByPerson.get(id) ?? [],

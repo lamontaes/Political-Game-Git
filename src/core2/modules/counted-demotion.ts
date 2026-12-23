@@ -342,6 +342,11 @@ export function demoteHousehold(
       ...(home.shape ? { shape: home.shape } : {}),
     },
     people: people.map((p) => asCounted(p, members, awardFacts)),
+    partners: [...core.familyLinks.values()].flatMap((link) =>
+      link.kind === "partner" && link.personIds.every((id) => members.has(id))
+        ? [link.personIds]
+        : [],
+    ),
     jobs,
     workCommitments: commitments,
     contracts: [],
