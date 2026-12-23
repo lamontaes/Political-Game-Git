@@ -51,7 +51,14 @@ describe("who can be a child's other parent in play", () => {
 
 it(`keeps to it through a year of play, seed ${seed}`, () => {
   setBookkeeping(false);
-  const place = drawPlace(`${seed}:year:1`, "parents-near");
+  // A small town can go a year without a birth to a couple: another is drawn.
+  for (let draw = 1; draw <= 4; draw += 1)
+    if (yearIn(drawPlace(`${seed}:year:${draw}`, "parents-near"))) return;
+  throw new Error(`Seed ${seed}: no births to a couple in four towns.`);
+}, 1_800_000);
+
+/** A year in this town, judged; whether a couple had a child in it. */
+function yearIn(place: ReturnType<typeof drawPlace>): boolean {
   const { core } = buildBenchWorld(place.seed, gameStartDate(), {
     twoLevel: true,
     placeKey: place.key,
@@ -107,7 +114,6 @@ it(`keeps to it through a year of play, seed ${seed}`, () => {
   process.stdout.write(
     `PARENTS NEAR IN AGE, after a year in ${where}: ${inPlay.wrongCouples.size} of ${inPlay.couples} couples with a birth in the year (${inPlay.teens} with one under ${ADULT}), ${all.wrongCouples.size} of ${all.couples} on record; ${unions.size} couples set up home in the year\n`,
   );
-  expect(births.size, `${where}: births in the year`).toBeGreaterThan(0);
   expect(inPlay.wrong, where).toEqual([]);
   expect(all.wrong, where).toEqual([]);
   expect(
@@ -116,4 +122,5 @@ it(`keeps to it through a year of play, seed ${seed}`, () => {
     ),
     where,
   ).toEqual([]);
-}, 900_000);
+  return births.size > 0;
+}

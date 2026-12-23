@@ -13,7 +13,8 @@
 import type { IsoDate } from "./kernel/brands";
 import { addDays, ageOnDate, daysBetween, makeIsoDate } from "./kernel/dates";
 import { parameter as p } from "./parameters";
-import { yearsBefore } from "./parent-ages";
+import { canBeParentsOn, earliestChildBirth, yearsBefore } from "./parent-ages";
+import type { CoreState, PersonState } from "./types";
 
 /** The day nearest the drawn one, in this range and a gap or more from every placed birth; the earlier of two as near. */
 function clearDayNear(
@@ -167,4 +168,88 @@ export function spacedSiblingBirths(
     if (days[i] !== slot.drawn) out[slot.index] = addDays(start, days[i]!);
   });
   return out;
+}
+
+/** The people on someone's record in these family relations. */
+const kinIds = (of: Pick<PersonState, "pastFacts">, relations: string[]) =>
+  (of.pastFacts ?? []).flatMap((fact) => {
+    const id = fact.facts?.otherPersonId;
+    return id && relations.includes(fact.kind) ? [id] : [];
+  });
+
+const parentsOf = (core: CoreState, of: Pick<PersonState, "pastFacts">) =>
+  kinIds(of, ["family:parent", "family:other-parent"]).flatMap((id) => {
+    const row = core.people.get(id) ?? core.husks.get(id);
+    return row?.birthDate ? [row] : [];
+  });
+
+/**
+ * The birthdays someone's parents have once they are born on this day: one it
+ * falls too early for is older by whole years, and so on up the family.
+ */
+function parentBirthsBefore(
+  core: CoreState,
+  person: Pick<PersonState, "pastFacts">,
+  birthDate: string,
+): (readonly [{ birthDate?: string }, IsoDate])[] {
+  const parents = parentsOf(core, person);
+  const births = parents.map((row) => makeIsoDate(row.birthDate!));
+  while (parents.length && !canBeParentsOn(births, birthDate)) {
+    const younger = births.indexOf([...births].sort().at(-p("one"))!);
+    births[younger] = yearsBefore(births[younger]!, p("one"));
+  }
+  return parents.flatMap((row, i) => {
+    const full = core.people.get(row.id);
+    return [
+      [row, births[i]!] as const,
+      ...(full && births[i] !== row.birthDate
+        ? parentBirthsBefore(core, full, births[i]!)
+        : []),
+    ];
+  });
+}
+
+/**
+ * The birthdays of someone's family once they are born on a chosen day: their
+ * parents could have had them then, and could have had each brother and sister,
+ * born months apart; and they could have had their own children. The rest move
+ * as little as fits, keeping their age where their year allows.
+ */
+export function familyBirthsAround(
+  core: CoreState,
+  person: Readonly<PersonState>,
+  birthDate: string,
+) {
+  const full = (id: PersonState["id"]) => {
+    const row = core.people.get(id);
+    return row ? [row] : [];
+  };
+  const elders = parentBirthsBefore(core, person, birthDate);
+  const parents = new Set<object>(parentsOf(core, person));
+  const parentBirths = elders.flatMap(([row, date]) =>
+    parents.has(row) ? [date] : [],
+  );
+  const siblings = kinIds(person, ["family:sibling"]).flatMap(full);
+  const siblingBirths = spacedSiblingBirths(
+    core.startedAt,
+    siblings.map((row) => row.birthDate),
+    siblings.map(() =>
+      parentBirths.length ? earliestChildBirth(parentBirths) : undefined,
+    ),
+    [birthDate],
+  );
+  const children = kinIds(person, ["family:child"]).flatMap(full);
+  const childBirths = spacedSiblingBirths(
+    core.startedAt,
+    children.map((row) => row.birthDate),
+    children.map((row) =>
+      earliestChildBirth(parentsOf(core, row).map((one) => one.birthDate!)),
+    ),
+  );
+  const births = [
+    ...elders,
+    ...siblings.map((row, i) => [row, siblingBirths[i]!] as const),
+    ...children.map((row, i) => [row, childBirths[i]!] as const),
+  ];
+  return { siblings, births };
 }
