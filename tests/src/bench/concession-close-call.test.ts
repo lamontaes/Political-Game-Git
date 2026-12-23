@@ -49,10 +49,6 @@ interface Body {
   readonly life?: { readonly packet?: Packet };
   readonly filing?: { readonly id: string; readonly status: string };
   readonly contestId?: string;
-  readonly contests?: readonly {
-    readonly id: string;
-    readonly seatIds: readonly string[];
-  }[];
   readonly resultMomentId?: string | null;
   readonly contacted?: number;
   readonly talk?: {
@@ -93,19 +89,12 @@ const resume = async (first: Json): Promise<void> => {
 const held = async (): Promise<void> => {
   const packet = (await ask("GET", "/api/title")).json?.life?.packet;
   if (packet?.kind === "stop") await resume({ json: { packet } });
-  const polls = (await ask("GET", "/api/polling-place")).json;
-  if (polls) {
-    // Their own race, marked for themselves and cast; with it not on this ballot they leave.
-    const race = polls.contests?.find((c) =>
-      c.seatIds.includes(PLACE.contestId),
+  if ((await ask("GET", "/api/polling-place")).json) {
+    await ask(
+      "POST",
+      `/api/polling-place/mark?${q({ contestId: PLACE.contestId, candidateId: PLACE.personId })}`,
     );
-    if (race) {
-      await ask(
-        "POST",
-        `/api/polling-place/mark?${q({ contestId: race.id, candidateId: PLACE.personId })}`,
-      );
-      await ask("POST", "/api/polling-place/cast");
-    } else await ask("POST", "/api/polling-place/leave");
+    await ask("POST", "/api/polling-place/leave");
   }
 };
 
