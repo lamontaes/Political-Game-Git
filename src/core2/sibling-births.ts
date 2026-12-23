@@ -16,7 +16,7 @@ import { parameter as p } from "./parameters";
 import { yearsBefore } from "./parent-ages";
 
 /** The day nearest the drawn one, in this range and a gap or more from every placed birth; the earlier of two as near. */
-export function clearDayNear(
+function clearDayNear(
   drawn: number,
   low: number,
   high: number,
@@ -37,6 +37,24 @@ export function clearDayNear(
         placed.every((other) => Math.abs(day - other) >= gap),
     )
     .sort((a, b) => Math.abs(a - drawn) - Math.abs(b - drawn) || a - b)[0];
+}
+
+/** How many births fit between these days, each a gap or more from the others and from those placed. */
+export function birthsWithRoom(
+  low: number,
+  high: number,
+  placed: readonly number[],
+): number {
+  const gap = p("siblingBirthGapDays");
+  let count = p("zero");
+  let day = low;
+  for (const other of [...placed].sort((a, b) => a - b).concat(high + gap)) {
+    // Those that fit before this one, then the first day after it.
+    const last = Math.min(other - gap, high);
+    if (last >= day) count += Math.floor((last - day) / gap) + p("one");
+    day = Math.max(day, other + gap);
+  }
+  return count;
 }
 
 interface Slot {
