@@ -13,6 +13,9 @@ import type { CoreInput, IsoDate, PersonId } from "../../../src/core2/types";
 
 const seed = "p15-opening-kin";
 const startedAt = "2021-01-01";
+/** The seed of the towns drawn to find a kind of family. */
+const drawnSeed =
+  process.env.OPENING_KIN_SEED ?? randomBytes(8).toString("hex");
 
 /** One locality drawn from all 56 states and territories by the seed, never named in logic. */
 function drawnPlace(drawSeed: string) {
@@ -124,30 +127,45 @@ describe("generated opening kin", () => {
     }
   });
 
-  it("gives children who share a relative's home that parent's household surname", () => {
-    const byId = new Map(opening.people.map((person) => [person.id, person]));
-    const childrenOf = new Map<string, string[]>();
-    for (const link of opening.familyLinks ?? []) {
-      if (link.kind !== "parent-child") continue;
-      const [parent, child] = link.personIds;
-      childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), child]);
-    }
+  it(`gives children who share a relative's home that parent's household surname (seed ${drawnSeed})`, () => {
+    // Few relatives raised two or more children still at home with them, so
+    // towns are drawn until enough such homes are found.
+    const passed: string[] = [];
     let checked = 0;
-    for (const [parentId, childIds] of childrenOf) {
-      const parent = byId.get(parentId)!;
-      if (parent.tier !== OPENING_KIN.kinTier) continue;
-      const home = childIds
-        .map((id) => byId.get(id)!)
-        .filter((child) => child.householdId === parent.householdId);
-      if (home.length < 2) continue;
-      checked += 1;
-      expect(
-        new Set(home.map((child) => child.familyName)).size,
-        parentId,
-      ).toBe(1);
+    for (let draw = 0; draw < 20 && checked < 3; draw += 1) {
+      const { state, place } = drawnPlace(`${drawnSeed}:surnames:${draw}`);
+      const where = `${place.displayName} (${place.key}), ${state}, draw ${draw}, seed ${drawnSeed}`;
+      const town = buildPopulation({
+        seed: `${drawnSeed}:surnames:${draw}`,
+        startedAt,
+        placeKey: place.key,
+        minimumPeople: p("populationTestIncrement"),
+      });
+      const byId = new Map(town.people.map((person) => [person.id, person]));
+      const childrenOf = new Map<string, string[]>();
+      for (const link of town.familyLinks ?? []) {
+        if (link.kind !== "parent-child") continue;
+        const [parent, child] = link.personIds;
+        childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), child]);
+      }
+      for (const [parentId, childIds] of childrenOf) {
+        const parent = byId.get(parentId)!;
+        if (parent.tier !== OPENING_KIN.kinTier) continue;
+        const home = childIds
+          .map((id) => byId.get(id)!)
+          .filter((child) => child.householdId === parent.householdId);
+        if (home.length < 2) continue;
+        checked += 1;
+        expect(
+          new Set(home.map((child) => child.familyName)).size,
+          `${where}: ${parentId}`,
+        ).toBe(1);
+      }
+      passed.push(`${where}: ${checked} so far`);
     }
-    expect(checked).toBeGreaterThan(0);
-  });
+    process.stdout.write(`SHARED HOMES\n  ${passed.join("\n  ")}\n`);
+    expect(checked, passed.join("; ")).toBeGreaterThanOrEqual(3);
+  }, 120_000);
 
   it("is the same world for the same seed and a different one for another", () => {
     const again = buildPopulation({
