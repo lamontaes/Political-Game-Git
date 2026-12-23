@@ -1,6 +1,6 @@
 {
   "schema": "talk-claims/1",
-  "about": "What each spoken line claims, read by a person. A line's pieces, in order, are the whole line. A piece that states something about a person, a place or something that already happened names the record it rests on; any other piece says why it claims nothing. scripts/words/talk-claims.ts checks a talk against these. A line that is not here fails that check. Only the party's meeting invitation has been read so far.",
+  "about": "What each spoken line claims, read by a person. A line's pieces, in order, are the whole line. A piece that states something about a person, a place or something that already happened names the record it rests on (restsOn). A small detail names the record it is a detail of (detailOf) and what kind of detail it is. A promise names what the game keeps it with (promise). Any other piece says why it claims nothing. scripts/words/talk-claims.ts checks a talk against these, and fails a line that is not here. Only the party's meeting invitation has been read so far.",
   "lines": {
     "scene-talk.narrate-narrate.the-phone-rings-it-s-name-who-chairs-the-party-party": [
       {
@@ -12,8 +12,7 @@
       {
         "words": "It's {name}, who chairs the {party}.",
         "restsOn": {
-          "cause": "chairId",
-          "is": "speaker"
+          "world": "chairs-the-party"
         }
       }
     ],
@@ -21,8 +20,7 @@
       {
         "words": "{name}, from the {party},",
         "restsOn": {
-          "cause": "chairId",
-          "is": "speaker"
+          "world": "chairs-the-party"
         }
       },
       {
@@ -42,8 +40,7 @@
       {
         "words": "from {name} at the {party}.",
         "restsOn": {
-          "cause": "chairId",
-          "is": "speaker"
+          "world": "chairs-the-party"
         }
       }
     ],
@@ -51,7 +48,7 @@
       {
         "words": "Hello, it's {name}.",
         "restsOn": {
-          "fact": "name"
+          "world": "chairs-the-party"
         }
       },
       {
@@ -63,8 +60,7 @@
       {
         "words": "Hi, it's {name} with the {party}.",
         "restsOn": {
-          "cause": "chairId",
-          "is": "speaker"
+          "world": "chairs-the-party"
         }
       },
       {
@@ -76,7 +72,7 @@
       {
         "words": "It's {name}.",
         "restsOn": {
-          "fact": "name"
+          "world": "chairs-the-party"
         }
       },
       {
@@ -86,9 +82,16 @@
     ],
     "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come": [
       {
-        "words": "We're holding the {party}'s meeting on {day},",
+        "words": "We're",
         "restsOn": {
-          "cause": "meetingDate"
+          "world": "chairs-the-party"
+        }
+      },
+      {
+        "words": "holding the {party}'s meeting on {day},",
+        "restsOn": {
+          "cause": "meetingDate",
+          "ahead": true
         }
       },
       {
@@ -100,7 +103,8 @@
       {
         "words": "The {party} meets on {day}.",
         "restsOn": {
-          "cause": "meetingDate"
+          "cause": "meetingDate",
+          "ahead": true
         }
       },
       {
@@ -123,7 +127,8 @@
       {
         "words": "to the {party}'s next meeting, on {day}.",
         "restsOn": {
-          "cause": "meetingDate"
+          "cause": "meetingDate",
+          "ahead": true
         }
       }
     ],
@@ -131,7 +136,8 @@
       {
         "words": "The {party} meets on {day},",
         "restsOn": {
-          "cause": "meetingDate"
+          "cause": "meetingDate",
+          "ahead": true
         }
       },
       {
@@ -158,7 +164,8 @@
       {
         "words": "to the {party}'s meeting on {day}.",
         "restsOn": {
-          "cause": "meetingDate"
+          "cause": "meetingDate",
+          "ahead": true
         }
       },
       {
@@ -168,9 +175,16 @@
     ],
     "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com": [
       {
-        "words": "We meet on {day},",
+        "words": "We",
         "restsOn": {
-          "cause": "meetingDate"
+          "world": "chairs-the-party"
+        }
+      },
+      {
+        "words": "meet on {day},",
+        "restsOn": {
+          "cause": "meetingDate",
+          "ahead": true
         }
       },
       {
@@ -203,13 +217,17 @@
     "scene-talk.reply-agree.yes-i-ll-come-on-day": [
       {
         "words": "Yes, I'll come on {day}.",
-        "claimsNothing": "promise"
+        "promise": {
+          "world": "invitation-is-kept"
+        }
       }
     ],
     "scene-talk.reply-agree.i-ll-be-there-on-day-thank-you-for-calling-name": [
       {
         "words": "I'll be there on {day}.",
-        "claimsNothing": "promise"
+        "promise": {
+          "world": "invitation-is-kept"
+        }
       },
       {
         "words": "Thank you for calling, {name}.",
@@ -221,7 +239,9 @@
     "scene-talk.reply-agree.okay-count-me-in-for-day": [
       {
         "words": "Okay, count me in for {day}.",
-        "claimsNothing": "promise"
+        "promise": {
+          "world": "invitation-is-kept"
+        }
       }
     ],
     "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day": [
@@ -280,8 +300,15 @@
         }
       },
       {
-        "words": "It's a good way to meet them, and they'd like to meet you.",
+        "words": "It's a good way to meet them,",
         "claimsNothing": "opinion"
+      },
+      {
+        "words": "and they'd like to meet you.",
+        "restsOn": {
+          "cause": "askedId",
+          "is": "listener"
+        }
       }
     ],
     "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day": [
@@ -292,8 +319,14 @@
     ],
     "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min": [
       {
-        "words": "Would you think about it? You can still change your mind any time before {day}.",
-        "claimsNothing": "rule"
+        "words": "Would you think about it?",
+        "claimsNothing": "question"
+      },
+      {
+        "words": "You can still change your mind any time before {day}.",
+        "promise": {
+          "world": "change-your-answer-later"
+        }
       }
     ],
     "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one": [
@@ -311,7 +344,9 @@
     "scene-talk.reply-agree.that-sounds-fine-i-ll-come-on-day": [
       {
         "words": "That sounds fine. I'll come on {day}.",
-        "claimsNothing": "promise"
+        "promise": {
+          "world": "invitation-is-kept"
+        }
       }
     ],
     "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining": [
@@ -322,14 +357,20 @@
       {
         "words": "but thank you for explaining.",
         "restsOn": {
-          "said": "follow-answer"
+          "said": ["follow-answer", "follow-press"]
         }
       }
     ],
     "scene-talk.follow-thank.good-we-ll-see-you-on-day": [
       {
-        "words": "Good. We'll see you on {day}.",
+        "words": "Good.",
         "claimsNothing": "courtesy"
+      },
+      {
+        "words": "We'll see you on {day}.",
+        "promise": {
+          "world": "invitation-is-kept"
+        }
       }
     ],
     "scene-talk.follow-thank.thank-you-it-means-a-lot-that-you-d-come-on-day": [
@@ -340,8 +381,14 @@
     ],
     "scene-talk.follow-accept.i-understand-the-offer-stands-if-you-change-your-mind-before-day": [
       {
-        "words": "I understand. The offer stands if you change your mind before {day}.",
-        "claimsNothing": "promise"
+        "words": "I understand.",
+        "claimsNothing": "courtesy"
+      },
+      {
+        "words": "The offer stands if you change your mind before {day}.",
+        "promise": {
+          "world": "change-your-answer-later"
+        }
       }
     ],
     "scene-talk.close-thank.thank-you-i-m-glad-you-ll-come-on-day": [
@@ -353,13 +400,17 @@
     "scene-talk.close-promise.i-ll-look-for-you-when-you-get-there-on-day": [
       {
         "words": "I'll look for you when you get there on {day}.",
-        "claimsNothing": "promise"
+        "promise": {
+          "world": "invitation-is-kept"
+        }
       }
     ],
     "scene-talk.close-accept.then-i-ll-leave-it-there-thank-you-for-hearing-me-out-about-the-party-party": [
       {
         "words": "Then I'll leave it there.",
-        "claimsNothing": "promise"
+        "promise": {
+          "world": "invitation-is-kept"
+        }
       },
       {
         "words": "Thank you for hearing me out about the {party}.",
@@ -370,20 +421,36 @@
     ],
     "scene-talk.close-warn.then-i-won-t-ask-again-about-day-the-door-is-open-if-you-change-your-mind": [
       {
-        "words": "Then I won't ask again about {day}. The door is open if you change your mind.",
-        "claimsNothing": "promise"
+        "words": "Then I won't ask again about {day}.",
+        "promise": {
+          "world": "invitation-is-kept"
+        }
+      },
+      {
+        "words": "The door is open if you change your mind.",
+        "promise": {
+          "world": "change-your-answer-later"
+        }
       }
     ],
     "scene-talk.close-press.think-about-it-before-day-and-call-me-if-you-d-like-to-come": [
       {
         "words": "Think about it before {day}, and call me if you'd like to come.",
-        "claimsNothing": "ask"
+        "promise": {
+          "world": "change-your-answer-later"
+        }
       }
     ],
     "scene-talk.close-warn.don-t-wait-too-long-the-meeting-is-on-day": [
       {
-        "words": "Don't wait too long to decide. Let me know before {day}.",
+        "words": "Don't wait too long to decide.",
         "claimsNothing": "ask"
+      },
+      {
+        "words": "Let me know before {day}.",
+        "promise": {
+          "world": "change-your-answer-later"
+        }
       }
     ]
   }
