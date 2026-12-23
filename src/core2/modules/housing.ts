@@ -39,6 +39,11 @@ import { stopgap } from "../stopgaps";
 import { bookkeeping } from "../bookkeeping";
 import { depositsHeld, withdrawSavings } from "./budgets";
 import { transferCash } from "../budgets-treasury";
+import {
+  isPlayerHomeBill,
+  playerHomeCovers,
+  playerHomeId,
+} from "../player-home";
 import { countedHousingInArrears, countedPayment } from "../counted-money";
 import { realPlaceOf, type CountedHousehold } from "../counted-groups";
 import type { FinanceContractInput } from "../finance-types";
@@ -1341,6 +1346,10 @@ function amortize(api: CoreAPI): void {
       (household && !household.gone
         ? residents!.housingMonth.get(household.group)
         : undefined);
+    // What the player's home couldn't cover this month isn't owed: the balance
+    // falls only by what was paid, and the month is still to be paid.
+    const receipt = bill && c.finance.latestReceiptsByContract.get(row.id);
+    const letGo = receipt?.letGoMinor ?? 0;
     const paidShare = bill
       ? 1
       : payment?.month === c.date.slice(0, 7) && payment.asked > 0
@@ -1349,12 +1358,14 @@ function amortize(api: CoreAPI): void {
     const interest = Math.round((row.balanceMinor * row.rate) / months);
     // Interest accrues in full; the balance falls only by what was paid past it (an unpaid part adds to it).
     const paidMinor = c.finance.contracts.has(row.id)
-      ? row.paymentMinor
+      ? letGo > 0
+        ? Math.max(interest, receipt!.paidMinor)
+        : row.paymentMinor
       : Math.round(row.paymentMinor * paidShare);
     const balance = Math.max(0, row.balanceMinor - (paidMinor - interest));
     const monthsLeft =
       balance > 0
-        ? paidShare < 1 && !c.finance.contracts.has(row.id)
+        ? letGo > 0 || (paidShare < 1 && !c.finance.contracts.has(row.id))
           ? row.monthsLeft
           : row.monthsLeft - 1
         : 0;
@@ -1992,7 +2003,10 @@ function reviewArrears(api: CoreAPI, grace: number): void {
     if (!householdId) continue;
     const law = householdSteps(api, householdId);
     if (!law) continue;
-    // The player's household is evicted like any other (owner, Oct 14).
+    if (playerHomeCovers(c, householdId, "lease"))
+      throw new Error(
+        `A notice was about to be served on the player's home: ${id}.`,
+      );
     const caseId = `eviction:${id}:${c.date}`;
     const cureBy = addDays(makeIsoDate(c.date), Math.max(1, law.noticeDays));
     store(api)
@@ -2122,6 +2136,52 @@ function payArrears(
   }
   if (paid > 0) api.reduceStandingArrears(leaseId, paid);
   return paid;
+}
+
+/**
+ * Whatever the home was behind on before the player lived there is let go
+ * (player-home.ts): its debt, an open eviction case and a foreclosure not yet
+ * sold. What was let go is on the settlements record. Looks up one household.
+ */
+function clearPlayerHome(api: CoreAPI): void {
+  const c = core(api);
+  const householdId = playerHomeId(c);
+  if (!householdId) return;
+  const db = store(api);
+  for (const id of c.finance.obligationsByHousehold.get(householdId) ?? []) {
+    const bill = c.finance.contracts.get(id);
+    if (!bill || !isPlayerHomeBill(c, bill)) continue;
+    const letGoMinor = bill.arrearsMinor;
+    if (letGoMinor > 0) {
+      api.reduceStandingArrears(id, letGoMinor);
+      db.table("settlements").put({
+        id: `let-go:${id}:${c.date}`,
+        leaseId: id,
+        householdId,
+        date: c.date,
+        paidMinor: 0,
+        letGoMinor,
+      });
+    }
+    const closed = {
+      open: false,
+      stage: "let-go",
+      closedAt: c.date,
+      reasonKey: housingData.reasons.letGo,
+      owedAtCloseMinor: letGoMinor,
+    };
+    for (const row of db.table("cases").query("openByLease", [id, true]))
+      db.table("cases").put({ ...row, ...closed });
+    const mortgage = db.table("mortgages").get(id);
+    if (!mortgage) continue;
+    if (mortgage.missedMonths)
+      db.table("mortgages").put({ ...mortgage, missedMonths: 0 });
+    for (const row of db
+      .table("foreclosures")
+      .query("openByMortgage", [id, true]))
+      if (row.stage === "filed")
+        db.table("foreclosures").put({ ...row, ...closed });
+  }
 }
 
 function step(api: CoreAPI, caseId: string, kind: string): void {
@@ -3084,6 +3144,7 @@ export const HOUSING_MODULE: PreStartModule = {
     }
   },
   onCalendarWork(api, work) {
+    clearPlayerHome(api);
     if (work.kind === "housing-review") {
       review(api);
       scheduleReview(api);
@@ -3114,6 +3175,7 @@ export const HOUSING_MODULE: PreStartModule = {
     } else step(api, work.sourceRecordIds[0]!, work.kind);
   },
   onDay(api) {
+    clearPlayerHome(api);
     payCounselOwed(api);
     openHousing(api);
   },
