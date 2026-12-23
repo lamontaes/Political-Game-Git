@@ -61,6 +61,7 @@ import {
   personOrFillIn,
   registerModule,
 } from "../../../src/core2/state";
+import { hasCityGovernment } from "../../support/office-play";
 import type { CoreModule } from "../../../src/core2/types";
 
 const PROVIDERS = (
@@ -485,7 +486,7 @@ it("the character's own budget is cut by an aide's read of the council", () => {
   const tried: string[] = [];
   for (let at = 0; at < 10; at += 1) {
     const draw = `${seed}:advice:${at}`;
-    const place = drawPlace(draw, "budget-advice");
+    const place = drawPlace(draw, "budget-advice", hasCityGovernment);
     const where = `${place.name} (${place.key}), seed ${place.seed}`;
     const { core } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
@@ -501,6 +502,11 @@ it("the character's own budget is cut by an aide's read of the council", () => {
       continue;
     }
     const mayorId = memberKey(mayor.holder!);
+    // Most towns' budgets cannot pay an aide, and that shows on the first day.
+    if (!staffCandidates(api, mayorId).length) {
+      tried.push(`${where}: no aide candidate`);
+      continue;
+    }
     const lead = api.parameter("budgetProposalLeadDays");
     const year = Number(core.date.slice(0, 4));
     const next =

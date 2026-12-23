@@ -21,6 +21,8 @@ import { buildBenchWorld } from "../../src/bench/world";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
+import { placeLocalGovernmentUnits } from "../../src/core2/gov-rules/local-governments";
+import { corePlaceByKey } from "../../src/core2/place-lookup";
 import { JUSTICE_MODULE_ID } from "../../src/core2/modules/justice";
 import { lawChain } from "../../src/core2/modules/laws";
 import { draftBill } from "../../src/core2/modules/legislature";
@@ -55,6 +57,10 @@ export interface OfficePlay {
   readonly player: BenchPlayer;
   readonly where: string;
 }
+
+/** For `drawPlace`: whether a place has a government of its own, by the Census record of governments. Many have none. */
+export const hasCityGovernment = (key: string): boolean =>
+  placeLocalGovernmentUnits(corePlaceByKey(key)).municipal.length > 0;
 
 /** The world of a drawn place played as the first person who holds the office (and is who `fits` asks for); draws until a place has one, naming those passed over. */
 export function playAs(
