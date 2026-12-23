@@ -57,7 +57,12 @@ export class BenchPlayer {
   private clockBound = false;
   /** The character whose coming-of-age day has stopped an advance. */
   private comingOfAgeShownFor?: string;
-  private destination?: { through: PlayerMomentV1; mode: string };
+  private destination?: {
+    through: PlayerMomentV1;
+    mode: string;
+    /** The player is out on something until then, so their character starts nothing of their own. */
+    busy: boolean;
+  };
   readonly selfChosen: SelfChosenAnswer[] = [];
   /**
    * The polls, when the next day is an election the character may vote in:
@@ -256,10 +261,10 @@ export class BenchPlayer {
       date: addDays(makeIsoDate(at.date), Math.floor(total / day)),
       minuteOfDay: total % day,
     };
-    return this.driveTo(through, "day");
+    return this.driveTo(through, "day", true);
   }
 
-  private driveTo(through: PlayerMomentV1, mode: string) {
+  private driveTo(through: PlayerMomentV1, mode: string, busy = false) {
     const at = this.packet?.at ?? {
       date: addDays(makeIsoDate(this.core.date), 1),
       minuteOfDay: 0,
@@ -270,7 +275,7 @@ export class BenchPlayer {
       controlledPersonId: this.personId!,
       through,
     });
-    this.destination = { through, mode };
+    this.destination = { through, mode, busy };
     const answeredBefore = this.selfChosen.length;
     this.run(this.packet?.kind === "choice" ? this.packet : undefined, at);
     return {
@@ -287,7 +292,7 @@ export class BenchPlayer {
    * leaving a pause can't commit anyone to the rest of a week or a year.
    */
   private run(start: PlayerPacketV1 | undefined, from: PlayerMomentV1) {
-    const { through } = this.destination!;
+    const { through, busy } = this.destination!;
     // Coming of voting age is golden-path step one: an advance that reaches
     // that day stops on it, so the player sees the day it happens.
     // The first advance of a new life starts on the day after the clock shows,
@@ -394,6 +399,7 @@ export class BenchPlayer {
         packet = advancePlayerV1(this.core, {
           controlledPersonId: this.personId!,
           through: compareMoments(next, through) < 0 ? next : through,
+          playerBusy: busy,
         });
         this.clockBound = true;
         continue;

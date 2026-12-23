@@ -8,7 +8,7 @@ import {
 } from "../../../src/core2/player-stops-v1";
 import { advancePlayerV1 } from "../../../src/core2/player-v1";
 import { BenchPlayer } from "../../../src/bench/player";
-import type { CoreInput } from "../../../src/core2/types";
+import type { CoreInput, CoreModule } from "../../../src/core2/types";
 
 // Controlled edge fixtures only; screen-receipt.json proves ordinary generated worlds.
 const source = {
@@ -17,13 +17,12 @@ const source = {
   citation: "Explicit bench adapter edge fixture",
 };
 /**
- * The fixture world. A household's contact on the first day is a scene that
- * stops time (tieMet in src/director/scheduling.ts: a tie turned with someone
- * met that day), so a case that needs a quiet week sets the player's own scene
- * setting to allow no scene kind (setSceneFilter), leaving only the stops the
- * case registers.
+ * The fixture world. A case that needs a quiet week sets the player's own
+ * scene setting to allow no scene kind (setSceneFilter), leaving only the
+ * stops the case registers. With `mourned`, a third resident's death is
+ * recorded on that day, which always stops the clock for a witness.
  */
-function fixture(birthDate = "1980-01-01", scenes = true) {
+function fixture(birthDate = "1980-01-01", scenes = true, mourned?: string) {
   const input: CoreInput = {
     seed: "bench-adapter-edge-fixture",
     startedAt: "2021-01-01",
@@ -70,8 +69,40 @@ function fixture(birthDate = "1980-01-01", scenes = true) {
     gaps: [],
   };
   const director = createDirector();
+  if (mourned) {
+    input.people = [
+      ...input.people,
+      {
+        ...input.people[0]!,
+        id: "friend",
+        givenName: "Third",
+        householdId: "next-door",
+      },
+    ];
+    input.households = [
+      ...input.households,
+      { id: "next-door", placeId: "place", memberIds: ["friend"], source },
+    ];
+  }
+  const deaths: CoreModule = {
+    id: "fixture-deaths",
+    onAfterDay(api) {
+      if (api.state.date !== mourned) return;
+      api.emit({
+        id: `life.death:${mourned}`,
+        date: mourned,
+        kind: "life.death",
+        personIds: ["friend"],
+        witnessIds: ["person", "other"],
+        placeId: "place",
+        moodImpulse: -1,
+        stressImpulse: 1,
+        source,
+      });
+    },
+  };
   const core = createLifeCore(input, {
-    modules: [director.module, { id: "fixture-offer-owner" }],
+    modules: [deaths, director.module, { id: "fixture-offer-owner" }],
   });
   director.start(core);
   if (!scenes) director.setSceneFilter("person", [], "2021-01-01");
@@ -119,6 +150,8 @@ describe("bench public player adapter", () => {
   });
   it("lets the character answer its own choices when the day advances", () => {
     const { player, core } = fixture("1980-01-01", false);
+    // The first press reaches the first morning, before the day has opened: nothing is done yet.
+    expect(player.advance("day").selfChosen).toEqual([]);
     const day = player.advance("day");
     // Day never opens a choice list (owner, Oct 14, 2026).
     expect(day.packet.kind).toBe("complete");
@@ -149,19 +182,26 @@ describe("bench public player adapter", () => {
     expect(result.packet.at).toEqual(at);
     expect(result.selfChosen.length).toBeGreaterThan(0);
   });
-  it("a household's contact on the first day is a scene that stops the week there; a player who allows no scenes has a quiet week", () => {
-    const loud = fixture();
+  it("a scene stops the week on its own day; a player who allows no scenes has a quiet week", () => {
+    const loud = fixture("1980-01-01", true, "2021-01-04");
     const stopped = loud.player.advance("week");
     expect(stopped.packet.kind).toBe("stop");
-    expect(stopped.packet.at.date).toBe("2021-01-03");
-    // The stop is the director's interrupt for that contact, by record id.
     if (stopped.packet.kind !== "stop") throw new Error("Expected a stop");
-    expect(stopped.packet.stop.modules[0]).toMatchObject({
+    const row = stopped.packet.stop.modules[0]!;
+    expect(row).toMatchObject({
       moduleId: "p13-story-director",
-      recordId: "person:2021-01-02:other:person",
       kind: "interrupt",
     });
-    const quiet = fixture("1980-01-01", false).player.advance("week");
+    // The stop is the director's own, for that death, on the morning after it.
+    const entry = loud.director.ledger.people
+      .get("person" as never)
+      ?.schedule.find((each) => each.momentId === row.recordId);
+    expect(entry?.outcome).toBe("scene-now");
+    expect(row.recordId).toContain("life.death");
+    expect(stopped.packet.at.date).toBe("2021-01-05");
+    const quiet = fixture("1980-01-01", false, "2021-01-04").player.advance(
+      "week",
+    );
     expect(quiet.packet.kind).toBe("complete");
     expect(quiet.packet.at.date).toBe("2021-01-09");
   });
