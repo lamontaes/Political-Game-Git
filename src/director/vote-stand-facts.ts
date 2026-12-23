@@ -66,13 +66,12 @@ export function voteStandFacts(
   const api = coreAPI(core as CoreState);
   const bill = billOf(api, billId);
   if (!bill) return;
-  const rows = (
+  const own = (
     votesOn(api, bill.id) as readonly {
       memberId: string;
       vote: string;
       chamber?: string;
       override?: boolean;
-      itemIndex?: number;
       position: SaidPosition & {
         readonly deal: number;
         readonly consistency: number;
@@ -80,10 +79,7 @@ export function voteStandFacts(
       };
       traded?: readonly unknown[];
     }[]
-  ).filter((row) => row.memberId === memberId && row.itemIndex === undefined);
-  // Their vote on the bill, or for a member seated after it passed, their vote
-  // to make it law over a veto.
-  const own = rows.find((row) => !row.override) ?? rows[P.zero];
+  ).find((row) => row.memberId === memberId && !row.override);
   // Whoever wrote the bill wrote it, whether or not they were there to vote.
   const wroteIt = bill.sponsorId === memberId;
   if (wroteIt)

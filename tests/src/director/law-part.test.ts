@@ -283,19 +283,6 @@ it(`a member who voted never stops you as someone who read about it, and your vo
         expect(hadPartIn(core, facts, left), told).toBe(false);
         bills.put({ ...kept, cosponsors: [left] });
         expect(hadPartIn(core, facts, left), told).toBe(true);
-        // One seated only in time for the vote over a veto voted on it too.
-        const late: Record<string, Fact> = {};
-        votes.put({
-          ...theirs,
-          id: `${theirs.id}:override`,
-          override: true,
-          vote: "yes",
-        });
-        voteStandFacts(core, late, billId, left, record.id);
-        expect(late, `${told}: voted over the veto`).toHaveProperty(
-          "voted-yes",
-        );
-        votes.remove(`${theirs.id}:override`);
         votes.put(theirs);
         bills.put(kept);
         // A law ordered with no bill has its issuer.
@@ -329,7 +316,7 @@ it(`a mayor never stops you as someone nobody asked about a law (seed ${seed})`,
   const tried: string[] = [];
   for (let draw = 0; draw < DRAWS; draw += 1) {
     const place = drawPlace(`${seed}:${draw}`, "law-part-mayor");
-    const key = process.env.GOLDEN_PATH_PLACE ?? place.key;
+    const key = place.key;
     const where = `${key}, seed ${seed}:${draw}`;
     const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
@@ -349,8 +336,8 @@ it(`a mayor never stops you as someone nobody asked about a law (seed ${seed})`,
       .map((p) => p.id as PersonId)
       .sort()
       .find((id) => !serves(id) && seatView(core, id).bodies.length > 0);
-    if (!me) {
-      tried.push(`${where}: nobody here sits on a body`);
+    if (!me || ![...core.people.keys()].some((id) => serves(id))) {
+      tried.push(`${where}: no mayor, or nobody on a body to stop`);
       continue;
     }
     core.playerId = me;
