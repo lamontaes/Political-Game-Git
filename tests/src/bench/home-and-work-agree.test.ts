@@ -9,7 +9,7 @@ import type { CoreState } from "../../../src/core2/types";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { homeOf, presentIds } from "../../../src/bench/scene";
 import { visitPlace } from "../../../src/bench/places";
-import { isOnShift } from "../../../src/bench/shift";
+import { isOnShift } from "../../../src/director/shift";
 
 // One reader says who is on a shift (shift.ts), and both rooms use it: a
 // household member at their workplace on their shift is not also named in
@@ -81,11 +81,6 @@ describe("home and workplace agree on who is on a shift", () => {
         presentIds(core, atId, homePlace, "at home", undefined, minute),
         `${context}: the worker is not in the kitchen on shift`,
       ).not.toContain(workerId);
-      // ...the opening evening keeps the whole household...
-      expect(
-        presentIds(core, atId, homePlace, "at home"),
-        `${context}: the opening evening keeps the whole household`,
-      ).toContain(workerId);
       // ...off shift they are home again...
       if (!isOnShift(core, workerId, offMinute))
         expect(
@@ -113,5 +108,6 @@ describe("home and workplace agree on who is on a shift", () => {
     throw new Error(
       `seed ${seed}: no drawn place gave a worker in a household with a pictured workplace; passed over: ${passed.join("; ")}`,
     );
-  });
+    // Up to eight drawn towns are built: one took 13 to 16 seconds alone and 41 beside the rest of the unit set (Dec 22).
+  }, 600_000);
 });

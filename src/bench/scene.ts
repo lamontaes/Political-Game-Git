@@ -10,7 +10,7 @@ import {
   workplacePlaceFor,
 } from "./backdrop-places";
 import { backdropStaging } from "./staging";
-import { isOnShift } from "./shift";
+import { isOnShift } from "../director/shift";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
 import { coreAPI, fillInPerson } from "../core2/state";
 import { residentsRuntime } from "../core2/modules/residents";
@@ -613,13 +613,9 @@ export function presentIds(
   personId: string,
   place: string,
   why: string,
-  targetId?: string,
-  /**
-   * The minute the scene is drawn at: a household member on a shift then is at
-   * work, not at home. Left out on the opening evening, which keeps the whole
-   * household (the address is watched at home, owner, Oct 14).
-   */
-  atMinute?: number,
+  targetId: string | undefined,
+  /** The minute the scene is drawn at: a household member on a shift then is at work, not at home. */
+  atMinute: number,
 ): string[] {
   const person = core.people.get(personId)!;
   const alive = (id: string) => core.people.get(id)?.alive === true;
@@ -650,7 +646,7 @@ export function presentIds(
     return (core.households.get(person.householdId)?.memberIds ?? [])
       .filter((id) => id !== personId)
       .filter(alive)
-      .filter((id) => atMinute === undefined || !isOnShift(core, id, atMinute));
+      .filter((id) => !isOnShift(core, id, atMinute));
   return [];
 }
 
@@ -841,14 +837,7 @@ export function roomIds(
     minute,
     openingEvening !== undefined,
   );
-  return presentIds(
-    core,
-    personId,
-    place,
-    why,
-    targetId,
-    openingEvening === undefined ? minute : undefined,
-  );
+  return presentIds(core, personId, place, why, targetId, minute);
 }
 
 export function benchScene(
