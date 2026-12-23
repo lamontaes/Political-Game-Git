@@ -131,6 +131,7 @@ import {
   releaseHold,
   stopsOf,
   officeHost,
+  officeYearFrom,
 } from "./modules/office-day";
 import { snapshotExplicitControlV1 } from "./player-control-state-v1";
 
@@ -602,7 +603,11 @@ export function stateDay(
   // The governor.
   // The first open cabinet post: the governor names who fills it (one at a time).
   const desk = workday && waiting;
-  const open = desk ? statePostsToFill(api, office.personId)[0] : undefined;
+  const open = desk
+    ? statePostsToFill(api, office.personId).find(
+        (post) => !setAside(api, office.personId, "appointment", post.key),
+      )
+    : undefined;
   if (open)
     add("appointment", open.key, {
       tag: "SOURCED",
@@ -610,10 +615,11 @@ export function stateDay(
     });
   if (desk)
     for (const order of pendingGovernorOrders(api, office.personId))
-      add("executive-order", order.order, {
-        tag: "SOURCED",
-        citation: `Governor powers and current law: ${order.order}`,
-      });
+      if (!setAside(api, office.personId, "executive-order", order.order))
+        add("executive-order", order.order, {
+          tag: "SOURCED",
+          citation: `Governor powers and current law: ${order.order}`,
+        });
   // One person's petition for clemency each review day, where the governor decides it.
   if (desk && day === stateDayParameter("clemencyReviewWeekday")) {
     const authority = clemencyAuthority(office.stateKey);
@@ -720,6 +726,35 @@ const petitioners = (api: CoreAPI, stateKey: string) =>
  * who has served the largest share of their term and has not been reviewed
  * in the last `clemencyReviewMonths`.
  */
+/**
+ * Whether the player's last word on a post or an order, inside the year, was to
+ * leave it: it is not brought back to the desk each morning after that. Your
+ * office still fills the post.
+ */
+function setAside(
+  api: CoreAPI,
+  holderId: string,
+  kind: "appointment" | "executive-order",
+  subject: string,
+): boolean {
+  const last = (
+    table(api, "results").query("byHolder", [
+      holderId,
+    ]) as unknown as StateEntryResult[]
+  )
+    .filter((row) => row.kind === kind && row.subject === subject)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .at(-1);
+  if (last?.by !== "player" || last.date < officeYearFrom(api.state.date))
+    return false;
+  const { choice } = last;
+  return (
+    choice.kind === "passed" ||
+    (choice.kind === "appointment" && !!choice.leave && !choice.personId) ||
+    (choice.kind === "order" && choice.issue === false)
+  );
+}
+
 function clemencyDue(
   api: CoreAPI,
   governorId: string,
@@ -791,7 +826,7 @@ export type StateChoice =
   | {
       readonly kind: "appointment";
       readonly personId?: string;
-      /** True leaves the post open for now; it comes back to the desk tomorrow. */
+      /** True leaves the post open, while the person named is asked or, with nobody named, for good: it is not brought to the desk again for a year. */
       readonly leave?: boolean;
     }
   | { readonly kind: "clemency"; readonly grant: boolean }

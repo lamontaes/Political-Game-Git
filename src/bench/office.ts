@@ -972,7 +972,11 @@ export function ordersDecide(
       // desk while the sit-down plays, and only their yes seats them.
       if (take && nomineeId) {
         const asked = askHead(core, person, entry.subject, nomineeId);
-        doEntry(api, entryId, { kind: "appointment", leave: true });
+        doEntry(api, entryId, {
+          kind: "appointment",
+          personId: nomineeId,
+          leave: true,
+        });
         return asked;
       }
       // Nobody picked: the governor's own first choice, which is the character's.

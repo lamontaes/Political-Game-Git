@@ -28,22 +28,32 @@ export function actHeading(kind, actions, stateActs, townActs) {
 }
 
 /**
- * What an act's row says under its heading. A vote reads Yes, No or Abstained; a state officeholder's act
- * keeps a short engine key (`attend:yes`, `office-hours:no`), said from the controls file's phrase with a
- * capital, and reads nothing where no phrase is kept for a key, never the key (any other text it keeps);
- * a town act's short key (`sign:yes`, `for`) is said from `townActDetail`, looked up by the act's kind
- * and its key together, since `0` or `yes` mean different things for different kinds; every other act
- * keeps its own text.
+ * What an act's row says under its heading, only ever in the controls file's own words: a vote reads Yes,
+ * No or Abstained; a town act's short key (`sign:yes`, `for`) is said from `townActDetail` by the act's
+ * kind and its key together, since `0` or `yes` mean different things for different kinds; a state
+ * officeholder's (`attend:yes`) from `stateActDetail`. Anything else the engine kept with the act is its
+ * own note, not words for a player, and the row says nothing under its heading.
  */
 export function actValue(act, words) {
-  if (act.kind === "vote") return words.votes?.[act.detail] ?? act.detail;
-  const town = words.townActDetail?.[act.kind]?.[act.detail];
-  if (town !== undefined) return town.charAt(0).toUpperCase() + town.slice(1);
-  if (!words.stateActs?.[act.kind]) return act.detail;
   const phrase =
-    words.stateActDetail?.[act.detail] ??
-    (/^[a-z]+(:[a-z]+)?$/.test(act.detail) ? "" : act.detail);
+    (act.kind === "vote" ? words.votes?.[act.detail] : undefined) ??
+    words.townActDetail?.[act.kind]?.[act.detail] ??
+    (words.stateActs?.[act.kind]
+      ? words.stateActDetail?.[act.detail]
+      : undefined) ??
+    "";
   return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
+/** An act's words and how it came about ("Decided for me"), with neither missing its place. */
+export function actRow(act, words) {
+  const came =
+    act.how === "own-choice"
+      ? words.ownChoice
+      : act.how === "adjourned"
+        ? words.adjourned
+        : "";
+  return [actValue(act, words), came].filter(Boolean).join(" · ");
 }
 
 export async function officeParts(ctx) {
@@ -240,7 +250,7 @@ export async function officeParts(ctx) {
                     : `${dateWords(a.date)} · ${a.heading ?? actHeading(a.kind, ctx.controls.actions, words.stateActs, words.townActs)}`,
                   a.line || a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
-                    : `${actValue(a, words)}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
+                    : actRow(a, words),
                 ),
               ),
               {

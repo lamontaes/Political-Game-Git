@@ -222,6 +222,9 @@ export const TOWN_ACT_DETAILS = [
   "veto:yes",
   "item-veto:yes",
   "passed",
+  "help",
+  "decline",
+  "asked",
 ] as const;
 
 export type TownActDetail = (typeof TOWN_ACT_DETAILS)[number];
@@ -467,7 +470,11 @@ export const OFFICE_DAY_MODULE: CoreModule = {
   committeeWait: committeeWaitsOnPlayer,
   meetingAgendaReader: townMeetingAgenda,
   // Whether a body's meeting is held, and what it does with the agenda filed for it.
-  meetingHold: { hold: holdsMemberFilings, filed: placeFiled },
+  meetingHold: {
+    hold: holdsMemberFilings,
+    filed: placeFiled,
+    place: placeWhereItMeets,
+  },
 };
 /**
  * A player seated after a meeting's agenda was posted (appointed to a vacant
@@ -729,6 +736,21 @@ export function placeOnAgenda(api: CoreAPI, billId: string): string {
     holdPlayerIfDue(api, placed);
   }
   return next.date;
+}
+
+/**
+ * A drafted bill's day before its body: the next open agenda of a body with
+ * regular meetings (`placeOnAgenda`); undefined for a chamber, whose floor
+ * names the day, and for a bill no longer waiting for a vote.
+ */
+export function placeWhereItMeets(
+  api: CoreAPI,
+  billId: string,
+): string | undefined {
+  const bill = billOf(api, billId);
+  return bill?.status === "drafted" && upcomingMeeting(api, bill.bodyOfficeId)
+    ? placeOnAgenda(api, billId)
+    : undefined;
 }
 
 /** The drafted bills placed for a body's meeting on exactly this day. */
@@ -1069,8 +1091,12 @@ function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   if (player === undefined) return;
   const body = members(api, row.officeId);
   const seated = body.some(sits(player));
-  // A resident is held only at a meeting they marked to attend.
-  if (!seated && row.audience !== player) return;
+  // Someone with no seat is held only at a meeting they marked to attend, or
+  // one that takes up a bill they had a member carry (a mayor's own bill).
+  const brought = row.agenda.some(
+    (id) => billOf(api, id)?.requestedBy === player,
+  );
+  if (!seated && row.audience !== player && !brought) return;
   if (snapshotExplicitControlV1(api.state).personId !== player) return;
   const stops = stopsOf(api, player);
   const hasVote = row.agenda.some(
@@ -1108,6 +1134,7 @@ function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   };
   table(api, "meetings").put({
     ...row,
+    ...(seated ? {} : { audience: player }),
     playerPresent: true,
   } as unknown as ModuleRow);
   const token = api.moduleCalendar(OFFICE_DAY_MODULE_ID).registerStop({

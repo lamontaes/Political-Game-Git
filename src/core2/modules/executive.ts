@@ -1450,6 +1450,17 @@ export function agencyHeadsIn(
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/** The appointed post someone holds, in any government. */
+export function appointmentHeld(
+  api: CoreAPI,
+  personId: string,
+): AppointmentRow | undefined {
+  if (!api.state.modules.has(EXECUTIVE_MODULE_ID)) return undefined;
+  return (
+    table(api, "appointments").rows() as unknown as AppointmentRow[]
+  ).find((row) => row.holderId === personId);
+}
+
 export function appointmentsIn(
   api: CoreAPI,
   government: string,
@@ -1542,6 +1553,38 @@ export function stateCandidateNames(
       id,
       c.name,
     ]),
+  );
+}
+
+/**
+ * The drawn people a state post could go to, by candidate id, with the work each holds where they
+ * live, as they would hold it once filled in: "none" for one who holds none.
+ */
+export function stateCandidateWork(
+  api: CoreAPI,
+  post: string,
+): ReadonlyMap<
+  string,
+  {
+    readonly name: string;
+    readonly work:
+      { readonly title: string; readonly employer: string } | "none";
+  }
+> {
+  return new Map(
+    [...stateDrawnCandidates(api, { key: post })].map(([id, candidate]) => {
+      const work =
+        candidate.lives === "elsewhere" && candidate.home
+          ? workFromHome(api.state.seed, candidate.home.key, id)
+          : undefined;
+      return [
+        id,
+        {
+          name: candidate.name,
+          work: work ? { title: work.title, employer: work.workplace } : "none",
+        },
+      ];
+    }),
   );
 }
 

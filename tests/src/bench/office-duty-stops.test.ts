@@ -6,12 +6,17 @@ import { appointmentsIn } from "../../../src/core2/modules/executive";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { playerClockFrontierV1 } from "../../../src/core2/player-stops-v1";
 import {
+  addressSeason,
   officeActsOf,
   officeHost,
   setStops,
 } from "../../../src/core2/modules/office-day";
 import { resultsOf } from "../../../src/core2/office-day-state";
-import { DUTY_ORDER, dutiesAhead } from "../../../src/core2/office-day-duties";
+import {
+  DUTY_ORDER,
+  dutiesAhead,
+  dutyInterval,
+} from "../../../src/core2/office-day-duties";
 import { workSpansOnDateV1 } from "../../../src/core2/work-spans-v1";
 import { availableActs } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
@@ -20,6 +25,7 @@ import { officeTold } from "../../../src/bench/office-told";
 import {
   fileABill,
   leaveAll,
+  leaving,
   playAs,
   playDays,
   type OfficePlay,
@@ -175,6 +181,118 @@ describe("a duty that needs the player", () => {
       }
       for (const row of lines)
         expect(row.line, where).not.toMatch(/Decided for me/);
+    },
+    LIMIT,
+  );
+
+  it(
+    `let pass, is settled until its next round, the yearly address for the year (draw ${seed})`,
+    () => {
+      const play = playAs("mayor", `${seed}:settled`);
+      const { core, personId, where } = play;
+      const api = coreAPI(core);
+      stopFor(play, true);
+      fileABill(play);
+      const season = addressSeason(api, officeHost, personId, core.date)!;
+      const days = Math.round(
+        (Date.parse(season.by) - Date.parse(core.date)) / 86_400_000,
+      );
+      const from = core.date;
+      answering(play, days, "pass");
+      const rounds = new Map<string, string[]>();
+      for (const row of officeHost.putOffs(api, personId)) {
+        const duty = `${row.kind} ${row.targetId}`;
+        rounds.set(duty, [...(rounds.get(duty) ?? []), row.date].sort());
+      }
+      process.stdout.write(
+        `${where}: ${from} to ${core.date}, let pass ${[...rounds.values()].flat().length}\n`,
+      );
+      const address = [...rounds].filter(([duty]) =>
+        duty.startsWith("state-of-the-city"),
+      );
+      expect(address.flatMap(([, on]) => on).length, `${where}: address`).toBe(
+        1,
+      );
+      for (const [duty, on] of rounds) {
+        const kind = duty.split(" ")[0] as (typeof DUTY_ORDER)[number];
+        // Office hours, a town hall and an interview come round on their own interval; the rest once.
+        const every = dutyInterval(api, kind);
+        for (const [at, date] of on.slice(1).entries()) {
+          expect(
+            every,
+            `${where}: ${duty} asked again on ${date}`,
+          ).toBeDefined();
+          expect(
+            (Date.parse(date) - Date.parse(on[at]!)) / 86_400_000,
+            `${where}: ${duty} on ${on.join(", ")}`,
+          ).toBeGreaterThanOrEqual(every!);
+        }
+      }
+      // The note says it is gone for the year, and next year's is ahead.
+      const told = officeTold(core, personId, from).filter(
+        (row) => row.about === "state-of-the-city",
+      );
+      expect(
+        told.map((row) => row.came),
+        where,
+      ).toEqual(["missed"]);
+      expect(
+        dutiesAhead(api, officeHost, personId)
+          .find((duty) => duty.kind === "state-of-the-city")
+          ?.date.slice(0, 4),
+        where,
+      ).toBe(String(Number(season.by.slice(0, 4)) + 1));
+    },
+    LIMIT,
+  );
+
+  it(
+    `a governor sets aside, a post or an order, is not brought back each morning (draw ${seed})`,
+    () => {
+      const passed: string[] = [];
+      for (let draw = 0; draw < 4; draw += 1) {
+        const play = playAs("governor", `${seed}:aside:${draw}`);
+        const { core, personId, where } = play;
+        const api = coreAPI(core);
+        const from = core.date;
+        // A head of a state department dies, so there is a post to leave open.
+        const post = appointmentsIn(api, lawChain(api).stateKey).find(
+          (row) =>
+            row.holderId !== personId &&
+            core.people.get(row.holderId as never)?.alive,
+        );
+        if (post)
+          Object.assign(core.people.get(post.holderId as never)!, {
+            alive: false,
+            diedOn: makeIsoDate(core.date),
+          });
+        const brought: string[] = [];
+        playDays(play, 10, () => {
+          for (const item of ordersView(core))
+            if (item.kind === "post" || item.kind === "order") {
+              brought.push(`${item.kind} ${item.entryId.split(":").at(-1)}`);
+              ordersDecide(core, item.entryId, leaving(item.answers));
+            }
+          leaveAll(play);
+        });
+        const aside = resultsOf(api, personId).filter(
+          (row) =>
+            row.date >= from &&
+            (row.kind === "appointment" || row.kind === "executive-order"),
+        );
+        if (!aside.length) {
+          passed.push(where);
+          continue;
+        }
+        const subjects = aside.map((row) => `${row.kind} ${row.subject}`);
+        process.stdout.write(`${where}: set aside ${subjects.join("; ")}\n`);
+        expect(brought.length, where).toBeGreaterThan(0);
+        expect(new Set(subjects).size, `${where}: ${subjects.join("; ")}`).toBe(
+          subjects.length,
+        );
+        return;
+      }
+      throw new Error(`Nothing to set aside for ${passed.join("; ")}`);
     },
     LIMIT,
   );

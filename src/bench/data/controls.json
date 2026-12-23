@@ -611,6 +611,13 @@
       "joint-address": {
         "passed": "skipped"
       },
+      "case": {
+        "help": "helped",
+        "decline": "turned away"
+      },
+      "talk-to-colleague": {
+        "asked": "asked"
+      },
       "attend": {
         "0": "nothing was on the agenda",
         "attend:items": "items were on the agenda"

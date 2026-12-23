@@ -54,8 +54,12 @@ export interface OfficePlay {
   readonly where: string;
 }
 
-/** The world of a drawn place played as the first person who holds the office; draws until a place has one, naming those passed over. */
-export function playAs(role: OfficeRole, seed: string): OfficePlay {
+/** The world of a drawn place played as the first person who holds the office (and is who `fits` asks for); draws until a place has one, naming those passed over. */
+export function playAs(
+  role: OfficeRole,
+  seed: string,
+  fits: (core: CoreState, personId: string) => boolean = () => true,
+): OfficePlay {
   // As the shipped game runs: with read tracing on, a day can stop on a work
   // choice whose reads changed after it was prepared (pool item
   // bench-visits-break-pending-work-choice-under-read-tracing).
@@ -75,7 +79,8 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
         !!row.personId &&
         !!office &&
         HOLDS[role](office.kind) &&
-        !isOutsideOffice(api, office)
+        !isOutsideOffice(api, office) &&
+        fits(core, row.personId)
       );
     });
     if (!term) {
@@ -116,7 +121,10 @@ export const leaving = (answers: readonly { readonly how: string }[]) =>
   answers.some((row) => row.how === "pass") ? "pass" : "decline";
 
 /** Everything holding the player's clock, left to the character. */
-export function leaveAll({ core, personId }: OfficePlay): void {
+export function leaveAll({
+  core,
+  personId,
+}: Pick<OfficePlay, "core" | "personId">): void {
   leaveHoldsToCharacter(core, personId);
   for (const post of nominationsView(core))
     nominationDecide(core, post.post, undefined, !post.candidates.length);

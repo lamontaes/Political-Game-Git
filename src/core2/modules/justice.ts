@@ -1395,6 +1395,25 @@ const daysFrom = (from: string, to: string) =>
       86_400_000,
   );
 
+/** Everything a prison term rests on: the custody, the sentence that set it and the case it came from. */
+export function termsOfSentence(
+  api: CoreAPI,
+  custodyId: string,
+): {
+  readonly custody: CustodyRow;
+  readonly sentence: SentenceRow;
+  readonly trial: CaseRow;
+} {
+  const row = <T>(name: string, id: string) => {
+    const found = table(api, name).get(id);
+    if (!found) throw new Error(`No ${name} record ${id}`);
+    return found as unknown as T;
+  };
+  const custody = row<CustodyRow>("custody", custodyId);
+  const sentence = row<SentenceRow>("sentences", custody.sentenceId);
+  return { custody, sentence, trial: row<CaseRow>("cases", sentence.caseId) };
+}
+
 /** The share of a prison term a person has served by a date (0 to 1). */
 export function servedShare(
   custody: Pick<CustodyRow, "from" | "until">,

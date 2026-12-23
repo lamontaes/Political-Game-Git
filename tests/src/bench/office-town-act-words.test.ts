@@ -20,7 +20,11 @@ import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { actionNames } from "../../../src/bench/words";
-import { actHeading, actValue } from "../../../src/bench/ui/office-screen.mjs";
+import {
+  actHeading,
+  actRow,
+  actValue,
+} from "../../../src/bench/ui/office-screen.mjs";
 
 // A town official's acts on "What you have done" keep a short engine key in `detail` (Offices' O7:
 // `TOWN_ACT_DETAILS`): `sign:yes`, `for`, `attend:items`. The screen printed the key
@@ -50,6 +54,9 @@ describe("a town act's detail key reads as words", () => {
 
   it("each key reads as words, never the key, by its kind", () => {
     const pairs: Array<[string, string]> = [
+      ["case", "help"],
+      ["case", "decline"],
+      ["talk-to-colleague", "asked"],
       ["attend", "0"],
       ["attend", "attend:items"],
       ["speak", "for"],
@@ -71,13 +78,40 @@ describe("a town act's detail key reads as words", () => {
         );
   });
 
-  it("a vote and an interview keep their own words", () => {
-    expect(actValue({ kind: "vote", detail: "abstain" }, words)).toBe(
-      "Abstained",
-    );
-    expect(actValue({ kind: "interview", detail: "free text" }, words)).toBe(
-      "free text",
-    );
+  // Story's first play, point 55: a mayor's yearly address read "enact
+  // us-federal-positions:health.medicare-drug-price-negotiation; 154 heard it".
+  it("no act's own record reaches the screen, whatever its kind", () => {
+    const kinds = new Set([
+      ...Object.keys(actions),
+      ...Object.keys(words.stateActs),
+      ...Object.keys(words.townActs),
+      ...Object.keys(townDetail),
+      "vote",
+    ]);
+    const kept = [
+      "enact us-federal-positions:health.medicare-drug-price-negotiation; 154 heard it",
+      "us-census-place-1234567 budget for the year starting 2025-07-01",
+      "12 came; 3 questions",
+      "press-outlet:daily: published",
+      "person_1f63683778211e2f; 4 to 1",
+      "declined: no-room",
+      "held office hours",
+      "address:passed",
+    ];
+    for (const kind of kinds)
+      for (const detail of kept)
+        expect(actValue({ kind, detail }, words), `${kind}: ${detail}`).toBe(
+          "",
+        );
+  });
+
+  it("a row with nothing to say under its heading says only how it came about", () => {
+    const row = { kind: "state-of-the-city", detail: "enact a:b; 9 heard it" };
+    expect(actRow({ ...row, how: "own-choice" }, words)).toBe("Decided for me");
+    expect(actRow({ ...row, how: "did" }, words)).toBe("");
+    expect(
+      actRow({ kind: "case", detail: "help", how: "own-choice" }, words),
+    ).toBe("Helped · Decided for me");
   });
 
   it("the two kinds the English bank does not name have a heading", () => {
@@ -98,7 +132,7 @@ describe("a town act's detail key reads as words", () => {
 });
 
 describe("a council member's acts at places drawn from all 56", () => {
-  it("reads every act it keeps as words, no key and no colon", () => {
+  it(`reads every act it keeps as words, no key and no colon (seed ${seed})`, () => {
     setBookkeeping(false);
     const passedOver: string[] = [];
     const tested: string[] = [];
@@ -129,7 +163,8 @@ describe("a council member's acts at places drawn from all 56", () => {
       const player = new BenchPlayer(w.core, w.director);
       player.select(id);
       let result: ReturnType<typeof player.advance> = player.advance("week");
-      for (let g = 0, weeks = 1; weeks < 12 && g < 5000; g++) {
+      const alive = () => w.core.people.get(id)!.alive;
+      for (let g = 0, weeks = 1; weeks < 12 && g < 5000 && alive(); g++) {
         if (player.pollingPlace) player.leavePolls();
         if (result.packet.kind === "complete") {
           result = player.advance("week");
@@ -141,6 +176,13 @@ describe("a council member's acts at places drawn from all 56", () => {
           ...result,
           ...player.resume({ kind: "stop", pauseId: result.packet.pauseId }),
         };
+      }
+      // A member who dies in those weeks has no office left to read: another is drawn.
+      if (!alive()) {
+        passedOver.push(
+          `${place.name} (${place.seed}): the member died by ${w.core.date}`,
+        );
+        continue;
       }
       const acts = officeView(w.core, id).acts as Array<{
         kind: string;
@@ -174,17 +216,18 @@ describe("a council member's acts at places drawn from all 56", () => {
           act.how === "absent"
             ? ((words.absent as Record<string, string>)[act.detail] ?? "")
             : actValue(act, words);
-        expect(said, note).not.toBe("");
-        // An interview or address keeps its own text.
-        if (act.kind !== "interview")
-          expect(said, note).not.toMatch(/[:{}]|undefined/);
+        // Said in the file's words, or not at all: never the engine's own text.
+        expect(said === "" || said !== act.detail, note).toBe(true);
+        expect(said, note).not.toMatch(/[:;{}\d]|undefined/);
+        if ((TOWN_ACT_DETAILS as readonly string[]).includes(act.detail))
+          expect(said, note).not.toBe("");
         seen.add(`${act.kind}:${act.detail}`);
       }
       tested.push(`${place.name} (${place.seed})`);
     }
     expect(
       tested.length,
-      `fewer than three drawn places gave acts; passed over: ${passedOver.join("; ")}`,
+      `seed ${seed}: fewer than three drawn places gave acts; passed over: ${passedOver.join("; ")}`,
     ).toBe(3);
     process.stdout.write(
       `town act words: ${tested.join("; ")}; passed over: ${passedOver.join("; ") || "none"}; acts seen: ${[...seen].sort().join(", ")}\n`,

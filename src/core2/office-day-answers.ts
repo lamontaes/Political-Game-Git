@@ -90,7 +90,7 @@ export function leaveToStaff(
   doNow(core, personId, dutyId, { staff: true });
 }
 
-/** The player lets the duty pass: it doesn't happen, and the record says it was let go by. */
+/** The player lets the duty pass: it doesn't happen, the record says it was let go by, and that settles it until its next round. */
 export function letDutyPass(
   core: CoreState,
   personId: string,
@@ -98,5 +98,5 @@ export function letDutyPass(
 ): void {
   const duty = waiting(core, personId, dutyId);
   answerDuty(coreAPI(core), duty);
-  putOff(coreAPI(core), officeHost, duty);
+  putOff(coreAPI(core), officeHost, duty, true);
 }

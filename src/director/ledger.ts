@@ -212,6 +212,17 @@ export interface Director {
     personId: PersonId,
     causeId: string,
   ): ScheduleEntry | undefined;
+  /**
+   * Why the record the person is about to make by their own press would stage
+   * no scene that can be worded; undefined when it would. The record is not
+   * kept: it is read through the same binding and the same composer as one on
+   * the log, then taken away before this returns.
+   */
+  pressUnworded(
+    core: CoreState,
+    personId: PersonId,
+    record: CoreEventInput,
+  ): string | undefined;
   /** A thread's importance on a date: the tie plus faded moment impacts. Pure. */
   importance(personId: PersonId, otherId: PersonId, date: IsoDate): number;
   /** How far a thread has faded on a date, from 0 to 1. Pure. */
@@ -325,7 +336,7 @@ export function createDirector(
      * why the records given cannot word it; null for a moment with no such
      * scene (the bench passes the purpose scene's own composer; the ledger
      * cannot import it without a load-order cycle). A stop opens only when it
-     * can be worded. `keep`: the scene is
+     * can be worded. `moment`: one not on the ledger. `keep`: the scene is
      * going to play, so what it says counts as said to the doors after it.
      */
     purposeWords?: (
@@ -333,7 +344,7 @@ export function createDirector(
       director: Director,
       personId: PersonId,
       entry: ScheduleEntry,
-      look: { keep?: boolean },
+      look: { moment?: Moment; keep?: boolean },
     ) => { said: readonly string[] } | { skipped: string } | null;
     /**
      * Whether a scene's talk with the one it opens with says anything past
@@ -2809,6 +2820,45 @@ export function createDirector(
         entry.outcome = "scene-now";
       }
       return entry;
+    },
+    pressUnworded(core, personId, record) {
+      const book = ledger.people.get(personId);
+      if (!book || !started) return "the director does not follow them";
+      if (core.durableLog.has(record.id))
+        throw new Error(`Already on record: ${record.id}`);
+      const rule = data.eventImpacts?.find(
+        (row) => row.eventKind === record.kind,
+      );
+      if (!rule) throw new Error(`No rule stages this record: ${record.id}`);
+      const date = makeIsoDate(core.date);
+      const moment: Moment = {
+        id: `${personId}:${date}:${record.id}`,
+        personId,
+        date,
+        label: `${rule.channel}:event:${record.kind}`,
+        causeId: record.id,
+        causeKind: `event:${record.kind}`,
+        counterpartIds: record.personIds.filter((id) => id !== personId),
+        impact: zero,
+        channels: [],
+        hindsight: zero,
+        hindsightAt: date,
+        selfNamed: true,
+        echoes: [],
+      };
+      core.durableLog.set(record.id, record);
+      try {
+        const entry = weigh(core, book, moment, true);
+        if (!entry.bindings.length)
+          return `no scene bound (${entry.board?.cards.map((row) => `${row.typeKey}: ${row.cut ?? "bound"}`).join(", ") || "no card"})`;
+        const words = options.purposeWords?.(core, self, personId, entry, {
+          moment,
+        });
+        if (!words) return "the scene has no words of its own";
+        return "skipped" in words ? words.skipped : undefined;
+      } finally {
+        core.durableLog.delete(record.id);
+      }
     },
     importance(personId, otherId, date) {
       const book = ledger.people.get(personId);
