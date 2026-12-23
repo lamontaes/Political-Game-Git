@@ -1649,10 +1649,18 @@ function atOrders() {
               if (next.story) await showStory(next.story);
               draw(await api("/api/orders"));
             } catch (error) {
-              // It did not happen: the desk stays as it is and says so at its top, as the meeting does.
+              // It did not happen: the desk stays as it is and says so at its top. The reason is for
+              // whoever fixes it, as in `tellFailed`.
+              console.error(error);
               show("desk", true);
-              $("desk-items").querySelector(".meeting-note")?.remove();
-              $("desk-items").prepend(prose(error.message, "meeting-note"));
+              for (const old of $("desk-items").querySelectorAll(
+                ".meeting-note",
+              ))
+                old.remove();
+              $("desk-items").prepend(
+                prose(controls.time.failed, "meeting-note"),
+                prose(error.message, "meeting-note dev-only"),
+              );
             }
           };
           const press = (label, onClick) => {

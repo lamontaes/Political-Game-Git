@@ -4,10 +4,16 @@
 // BENCH_SEED replays a world; SHOTS_DIR saves screens; BENCH_PORT names the bench.
 // Run against a fresh bench: node tests/src/bench/office-duty-answer.browser.mjs
 import assert from "node:assert/strict";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { playThroughOpening } from "./opening.mjs";
 
+const FAILED = JSON.parse(
+  readFileSync(
+    new URL("../../../src/bench/data/controls.json", import.meta.url),
+    "utf8",
+  ),
+).time.failed;
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -103,11 +109,12 @@ try {
     route.fulfill({ status: 500, json: { error: "The answer broke." } }),
   );
   await desk.locator("button:enabled").first().click();
-  // On the desk itself: the page's shared error line sits in a part of the card nobody sees.
+  // On the desk itself, in the game's words; the reason is for dev mode.
   await desk
-    .getByText("The answer broke.")
+    .getByText(FAILED)
     .waitFor({ timeout: 10000 })
     .catch(() => assert.fail("an answer failed and the desk said nothing"));
+  assert.doesNotMatch(await deskText(), /The answer broke/, "the raw reason");
   await shot("answer-failed");
   await page.unroute("**/api/orders?*");
   assert.match(await deskText(), /office hours with/i, "the duty is gone");
