@@ -69,6 +69,15 @@ export function returnedMembersLeave(
       householdId: whole ? householdId : `${householdId}:moved:${date}`,
       source,
     });
+    // Whoever an institution let go lives in its building no more: a prison's
+    // former resident is not in prison (`barredFromVoting`, the job and
+    // moving rules read it).
+    const gone = whole ? core.households.get(householdId) : undefined;
+    if (gone?.quarters) {
+      const home = { ...gone };
+      delete home.quarters;
+      core.households.set(gone.id, home);
+    }
   }
   api.emit({
     id: `${MOVED_AWAY_EVENT}:counted:${people[0]!.id}:${date}`,

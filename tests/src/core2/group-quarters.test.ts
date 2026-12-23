@@ -341,6 +341,11 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
       direction: "in" | "out" | "discharged";
       householdId: string;
     }[];
+    const letGo = new Set(
+      moves
+        .filter((row) => row.direction === "discharged")
+        .map((row) => row.householdId),
+    );
     for (const [id, type] of opening) {
       expect(core.finance.contracts.has(`lease:${id}`), id).toBe(false);
       expect(rt.flows.has(`rent:${id}`), id).toBe(false);
@@ -355,7 +360,7 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
         expect(counted.quarters, id).toBe(type);
         expect(rt.arrears.get(counted.group) ?? 0, id).toBe(0);
         expect(rt.housingMonth.has(counted.group), id).toBe(false);
-      } else if (core.households.has(id))
+      } else if (core.households.has(id) && !letGo.has(id))
         expect(core.households.get(id)?.quarters, id).toBe(type);
     }
     // An arriving household is housed in a room only by the institution's
@@ -379,6 +384,12 @@ describe("group quarters in the played world", { timeout: 750_000 }, () => {
             return person?.alive && realPlaceOf(person.placeId) === placeId;
           });
         expect(still ?? [], row.id).toEqual([]);
+        // Nor does their own record still have them living in it: a prison's
+        // former resident would be barred from voting for good.
+        expect(
+          core.households.get(row.householdId as never)?.quarters,
+          row.id,
+        ).toBeUndefined();
         continue;
       }
       // A household admitted and since filled in (met, or hired) keeps its room as a full one.
