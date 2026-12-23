@@ -47,12 +47,13 @@ function holdsOffice(seatId: string, body: string) {
     officialsIn(api, body).map((row) => [row.id, row.seatId, row.termId]),
     `${where}: the officials of ${body}`,
   ).toEqual([[now.personId, seatId, now.id]]);
-  const took = world.core.durableLog.get(
-    `took-office:${seatId}:${world.core.date}`,
-  );
-  expect(took?.personIds, `${where}: who took ${seatId}`).toContain(
+  const rose = successions(api).find(
+    (row) => row.seatId === seatId && row.successorId === now.personId,
+  )!;
+  const took = world.core.durableLog.get(`took-office:${rose.id}`);
+  expect(took?.personIds, `${where}: who took ${seatId}`).toEqual([
     now.personId,
-  );
+  ]);
   expect(
     api.moduleState(PRESS_MODULE_ID).table("wire").get(took!.id),
     `${where}: a second story of the same succession`,

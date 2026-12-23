@@ -2360,7 +2360,8 @@ function recordFill(
   reportedBy?: string,
 ): void {
   const date = api.state.date;
-  const id = `took-office:${seat.id}:${date}`;
+  // A succession is its own record, since a seat can pass twice in a day.
+  const id = `took-office:${reportedBy ?? `${seat.id}:${date}`}`;
   if (api.state.durableLog.has(id)) return;
   const rule = office.vacancyRule;
   api.emit({
