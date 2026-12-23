@@ -104,7 +104,7 @@ async function day(move: string, played: Played[]): Promise<void> {
   }
 }
 
-async function life(label: string) {
+async function life(label: string, switches = false) {
   const place = drawPlace(seed, label);
   const where = `${place.name}, ${place.state} (${place.key}), run seed ${seed}, place seed ${place.seed}`;
   const made = await ask(
@@ -117,30 +117,47 @@ async function life(label: string) {
   const core = benchWorld().core! as CoreState;
   const me = core.playerId as PersonId;
   await ask("POST", `/api/play?${q({ id: me })}`);
-  const party = [...partiesHere(coreAPI(core))].sort(
-    (a, b) => b.share - a.share || a.id.localeCompare(b.id),
-  )[0]!;
+  // A player with no party is asked by the party they lean to; one who
+  // switches joins the other.
+  const asked = [...core.durableLog.values()].find(
+    (event) => event.kind === PARTY_MEETING_INVITED,
+  )?.facts?.partyId;
+  const party = [...partiesHere(coreAPI(core))]
+    .filter((row) => !switches || row.id !== asked)
+    .sort((a, b) => b.share - a.share || a.id.localeCompare(b.id))[0]!;
   const joined = await ask(
     "POST",
     `/api/party/join?${q({ partyId: party.id })}`,
   );
   expect(joined.status, where).toBe(200);
-  const invited = [...core.durableLog.values()].find(
-    (event) => event.kind === PARTY_MEETING_INVITED,
-  );
-  const planned = async () =>
-    ((await ask("GET", `/api/calendar?${q({ id: me })}`)).items as Json[]).find(
-      (item) => item.attend?.officeId === party.id,
+  const meetings = async () =>
+    (
+      (await ask("GET", `/api/calendar?${q({ id: me })}`)).items as Json[]
+    ).filter((item) =>
+      partiesHere(coreAPI(core)).some(
+        (row) => row.id === item.attend?.officeId,
+      ),
     );
-  return { core, me, party, where, invited, planned };
+  const planned = async () => {
+    const [own, ...more] = await meetings();
+    expect(more, `${where}: one party's meeting`).toEqual([]);
+    if (own)
+      expect(own.attend.officeId, `${where}: ${own.line}`).toBe(party.id);
+    return own;
+  };
+  return { core, me, party, where, asked, planned };
 }
 
 it("a yes holds the clock at the meeting's hour, with the chair at the door", async () => {
   setBookkeeping(false);
   try {
-    const { core, me, party, where, planned } = await life(
-      "party-meeting-happens:yes",
-    );
+    // A town where the other party asked first.
+    let made = await life("party-meeting-happens:yes:0", true);
+    for (let n = 1; n < 12 && !made.asked; n += 1)
+      made = await life(`party-meeting-happens:yes:${n}`, true);
+    const { core, me, party, where, asked, planned } = made;
+    expect(asked, `${where}: asked by the other party first`).toBeTruthy();
+    await planned();
     const played: Played[] = [];
     let plan: Json | undefined;
     for (
@@ -154,15 +171,14 @@ it("a yes holds the clock at the meeting's hour, with the chair at the door", as
       await day("agree", played);
       plan ??= (await planned())?.attend?.marked ? await planned() : undefined;
     }
-    console.log(where, JSON.stringify(played, null, 1), plan?.attend?.plan);
+    console.log(where, JSON.stringify(played, null, 1), plan?.line);
     expect(
       played.some((row) => row.typeKey === "party-meeting-invite"),
       `${where}: invited`,
     ).toBe(true);
-    expect(
-      plan?.attend?.plan,
-      `${where}: the plan on the Calendar`,
-    ).toBeTruthy();
+    expect(plan?.line, `${where}: on the Calendar by its whole name`).toMatch(
+      /part(y|ido)/i,
+    );
     const door = played.find(
       (row) => row.typeKey === "party-welcome" && row.date === plan!.date,
     );
