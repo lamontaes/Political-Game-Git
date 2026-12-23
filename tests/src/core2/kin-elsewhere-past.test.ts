@@ -1,8 +1,8 @@
 /**
  * The life record, part 5: a relative who grew up in the player's household
  * and now lives elsewhere (husk tier) has, once opened, their school years in
- * the household's town and the day they left it, by the moves engine's own
- * rule, the same every time and in a world built again from the same seed.
+ * the household's town (or where the household lived before it came) and the
+ * day they left it, by the moves engine's own rule, the same every time and in a world built again from the same seed.
  * A relative in the player's starting circle is opened at the opening, and
  * opening them again changes nothing. Played in a bench world drawn from all 56; the draw goes on until a
  * player's relative elsewhere has a parent in the town, naming each place it
@@ -14,6 +14,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { openWholePast } from "../../../src/core2/modules/people";
+import { bornIn, residenceOn } from "../../../src/core2/past-moves";
 import { lifeOf } from "../../../src/core2/person-life";
 import type {
   CoreState,
@@ -78,8 +79,23 @@ it("a relative elsewhere has school years in the household's town and the day th
       expect(schools.length, `${label}: school years`).toBeGreaterThan(0);
       expect(left, `${label}: the day they left`).toBeTruthy();
       expect(left!.facts?.fromPlaceId, `${label}: left the town`).toBe(town);
+      // Born, and at school, where the parent who raised them lived that day:
+      // the town, or where that parent came from while they were a child.
+      const parent = (relative.pastFacts ?? [])
+        .filter((fact) => fact.kind === "family:parent")
+        .map((fact) => core.people.get(fact.facts?.otherPersonId as PersonId))
+        .find((row) => row?.placeId === town)!;
+      openWholePast(core, parent.id);
+      const homeOn = (date: string) => residenceOn(core, parent, date).placeId;
+      expect(
+        bornIn(core, relative).placeId,
+        `${label}: born where the parent lived`,
+      ).toBe(homeOn(relative.birthDate));
       for (const school of schools.filter((s) => s.date < left!.date))
-        expect(school.placeId, `${label}: school in the town`).toBe(town);
+        expect(
+          school.placeId,
+          `${label}: school where the parent lived on ${school.date}`,
+        ).toBe(homeOn(school.date));
       // Opened again, nothing changes.
       const once = told(core, relative.id);
       openWholePast(core, relative.id);
