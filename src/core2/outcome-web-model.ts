@@ -67,7 +67,6 @@ export interface WebLink {
   };
   /** How the link lands on different people, from its research (src/core2/outcome-web-reach.ts). */
   readonly varies?: readonly Varies[];
-  readonly sizeByPlace?: Readonly<Record<string, { readonly size: number }>>;
   readonly floor?: number;
   readonly ceiling?: number;
 }
@@ -303,9 +302,9 @@ export function fixedBaseline(measure: string): number | undefined {
   if (keptOutcome(measure)) return undefined;
   return BASELINES[measure]?.value;
 }
-/** The link's size here: a per-place size where the research gives one. */
-export function sizeIn(link: WebLink, stateKey: string): number {
-  return link.sizeByPlace?.[stateKey]?.size ?? link.size ?? 0;
+/** The link's size: one strength for every place. */
+export function sizeIn(link: WebLink): number {
+  return link.size ?? 0;
 }
 
 /**

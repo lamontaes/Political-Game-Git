@@ -256,10 +256,7 @@ describe(`unemployment to a named victim's view on the police (seed ${seed})`, (
       // Each link's effect is its researched size for each point above it.
       for (const key of links) {
         const link = WEB_LINKS.find((row) => row.key === key)!;
-        const sizes = [
-          link.size!,
-          ...Object.values(link.sizeByPlace ?? {}).map((row) => row.size),
-        ];
+        const sizes = [link.size!];
         const perPoint = web!.effects[key]! / (unemployment - opened);
         expect(
           sizes.some((size) => Math.abs(size - perPoint) < 1e-9),
