@@ -602,6 +602,10 @@ function drive(core: CoreState, s: Session): PlayerPacketV1 {
     }
     if (compare(s.at, endOf(core, day.date, dayMinutes(core))) === 0) {
       closeDay(core, s, day);
+      // The person died in the day just closed: their life ends there, with that
+      // whole day lived, and nobody's clock runs past it.
+      if (!core.people.get(s.personId)?.alive)
+        return Object.freeze({ ...base(s), kind: "complete" });
       continue;
     }
     if (compare(s.at, s.target) >= 0)

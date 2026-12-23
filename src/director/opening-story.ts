@@ -26,6 +26,7 @@
  */
 import { factsMadeWith } from "./life-news";
 import { addressAiring } from "./address-airing";
+import { openingHousehold } from "./opening-evening";
 import { applyCoreEvent, coreAPI } from "../core2/state";
 import { officialsIn, type OfficialRow } from "../core2/modules/officials";
 import { PRESIDENT_FACT } from "../core2/officials-president";
@@ -141,7 +142,7 @@ export interface OpeningStory {
     readonly parts: readonly string[];
     readonly sourceRecordIds: readonly string[];
   };
-  /** The handoff: the player's household at home on the evening of day one. */
+  /** The handoff: whoever of the player's household is home on the evening of day one. */
   readonly home: {
     /** Whom the game opens on: the player New game made, or the person picked in Play as. */
     readonly personId: PersonId;
@@ -244,7 +245,6 @@ export function composeOpeningStory(
     sentences[P.zero]!;
   const id = recordId;
   const allIds = [...new Set(sentences.flatMap((row) => row.sourceRecordIds))];
-  const household = core.households.get(player.householdId);
   return {
     id,
     date: core.date,
@@ -277,9 +277,7 @@ export function composeOpeningStory(
       personId: playerId,
       date: core.date,
       householdId: player.householdId,
-      memberIds: (household?.memberIds ?? []).filter(
-        (memberId) => core.people.get(memberId)?.alive,
-      ),
+      memberIds: openingHousehold(core, playerId),
       subjectEventId: id,
     },
   };

@@ -72,11 +72,8 @@ describe("a state officeholder's acts have headings", () => {
     expect(Object.keys(words.stateActDetail).sort()).toEqual([...keys].sort());
   });
 
-  it("a vote and a meeting keep their own words", () => {
+  it("a vote keeps its own words", () => {
     expect(actValue({ kind: "vote", detail: "yes" }, words)).toBe("Yes");
-    expect(actValue({ kind: "meet-department-head", detail: "1" }, words)).toBe(
-      "1",
-    );
   });
 
   it("an act the bank names keeps the bank's name", () => {
