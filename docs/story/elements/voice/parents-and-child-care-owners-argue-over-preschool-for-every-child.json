@@ -1,0 +1,36 @@
+{
+  "id": "parents-and-child-care-owners-argue-over-preschool-for-every-child",
+  "kind": "voice",
+  "summary": "Supporters of free preschool for every child say it readies children for kindergarten, that child care takes a large share of young families' pay, that some schools already have room for a preschool class, and that private centers can join in as partners; opponents say paying for every family pays for families who can already afford it and the money should go to children who need it most, that a few hours of preschool doesn't cover a workday, that schools shouldn't be asked to be child care, and that small child care centers would lose the four-year-olds that keep their doors open.",
+  "realLife": "Minnesota's governor proposed free preschool for every four-year-old, and critics, including a policy fellow and the chair of the House education finance committee, said the money should go to children from low-income families through scholarships, while child care centers warned that losing four-year-olds would hurt their care for younger children (MPR News, Feb 6, 2015). Kentucky's push for preschool for all was argued as getting children ready for kindergarten and easing child care costs, with rural schools ready to add classrooms, while budget writers raised the cost, worries from private child care providers and that preschool isn't child care (Kentucky Lantern).",
+  "sources": [
+    "MPR News, on the Minnesota governor's universal preschool plan and its critics (Feb 6, 2015)",
+    "Kentucky Lantern, on budget writers' concerns about Pre-K for All"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against free preschool for every child the year before kindergarten, in a State of the State, an inaugural or a stump speech; where free preschool already exists, the stand is to keep it open to every child or limit it to the families who need it most.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:education.universal-preschool"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says free preschool for every family pays for families who can already afford it.",
+      "pulledBy": "stance-against on universal-preschool",
+      "writesBack": "Voters weigh every child against the children who need it most."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that child care centers that do preschool well can join in, so they aren't pushed out.",
+      "pulledBy": "stance-for on universal-preschool",
+      "writesBack": "Voters weigh what free preschool does to small centers."
+    }
+  ],
+  "issues": ["question:us-policy-positions:education.universal-preschool"]
+}

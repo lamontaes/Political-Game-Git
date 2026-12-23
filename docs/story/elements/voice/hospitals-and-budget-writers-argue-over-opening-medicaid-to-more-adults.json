@@ -1,0 +1,40 @@
+{
+  "id": "hospitals-and-budget-writers-argue-over-opening-medicaid-to-more-adults",
+  "kind": "voice",
+  "summary": "Supporters of opening Medicaid to more low-income adults say working people who earn too much for Medicaid and too little to buy insurance go uncovered, that people without coverage wait for the emergency room and everyone pays in higher bills, that hospitals, rural ones most of all, carry care nobody pays for, and that it brings federal money into clinics and hospitals; opponents say Medicaid should serve children, people with disabilities and those who can't work, that the federal share could change and leave the state with the bill, that coverage isn't care when too few doctors take it, and that people with disabilities on waiting lists should come first.",
+  "realLife": "Kansas hospital leaders told lawmakers that rural hospitals, often a town's biggest employer, were losing money on care nobody paid for without Medicaid expansion, while opponents doubted the federal government would keep its promised share (KCUR, Jan 14, 2015). At a later Kansas hearing, the state's health secretary set expansion against people with disabilities still waiting for services, and opponents said coverage doesn't guarantee a doctor, while a hospital group said federal money would pay for itself in jobs (KCUR, Mar 19, 2015). Georgia lawmakers split over expansion, with skeptics favoring cheaper private plans and a work-based program, and doctors and hospital officials pointing to rural hospital closures (GPB, Jan 12, 2024). Idaho lawmakers weighing repeal of the state's expansion heard that dropping it would push people to the emergency room, raise everyone's premiums and close rural hospitals (East Idaho News).",
+  "sources": [
+    "KCUR, on rural Kansas hospitals and Medicaid expansion (Jan 14, 2015)",
+    "KCUR, on opponents' testimony against Kansas Medicaid expansion (Mar 19, 2015)",
+    "GPB, on what Georgia lawmakers said about Medicaid expansion (Jan 12, 2024)",
+    "East Idaho News, on a forum over repealing Idaho's Medicaid expansion"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against opening Medicaid to more low-income adults, in a State of the State, an inaugural or a stump speech; where Medicaid already covers those adults, the stand is to keep that coverage or tighten it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the federal share could change at any time and leave the state with the bill.",
+      "pulledBy": "stance-against on expand-medicaid-eligibility",
+      "writesBack": "Voters weigh coverage against a budget the state can't control."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that people without coverage end up in the emergency room, and everyone pays for that anyway.",
+      "pulledBy": "stance-for on expand-medicaid-eligibility",
+      "writesBack": "Voters weigh who pays when people go uncovered."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:health-human-services.expand-medicaid-eligibility"
+  ]
+}
