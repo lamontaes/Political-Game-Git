@@ -2082,8 +2082,10 @@ async function endTalk() {
   renderTalk(undefined);
   // The talk's minutes moved the clock: the card shows the new time.
   renderPacket(left?.packet);
-  await renderScene();
+  const room = renderScene();
+  // With nothing holding the clock, time is the player's again while the room is drawn.
   if (packet?.kind !== "stop" || passPanel) return;
+  await room;
   if (packet.pauseId === held) {
     // Not waited for: the box is put away, and the next talk needs its buttons.
     void goOn();
