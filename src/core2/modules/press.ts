@@ -767,6 +767,9 @@ const PRESS_MODULE: CoreModule & CountedNewsModule = {
     // An exposure the paper holds for comment goes on the wire when it runs
     // (runExposure), so no desk prints it before the one exposed is asked.
     if (event.kind === "press.exposed" && event.facts?.runsOn) return;
+    // One story of one thing: a seat taken by succession is told by the
+    // succession's own record.
+    if (event.facts?.reportedBy) return;
     const chain = lawChain(api);
     const item = wireItem(api, event, {
       placeId: chain.townPlaceId,
