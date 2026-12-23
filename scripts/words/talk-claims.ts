@@ -172,12 +172,12 @@ function factRecords(spot: Spot, key: string): readonly string[] | string {
 
 /** An engine table's own row (an eviction, a tie), for a fact that cites one. */
 function tableRow(core: CoreState, id: string): boolean {
-  for (const state of Object.values(
-    (core as unknown as { moduleTables?: Record<string, unknown> })
-      .moduleTables ?? {},
-  ))
-    if (state instanceof Map && state.has(id)) return true;
-  return false;
+  const api = coreAPI(core);
+  return [...core.modules.values()].some((engine) =>
+    Object.keys(engine.state?.tables ?? {}).some((name) =>
+      api.moduleState(engine.id).table(name).get(id),
+    ),
+  );
 }
 
 /** The records a claim rests on, or why it rests on nothing. */
