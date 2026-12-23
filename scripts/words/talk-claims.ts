@@ -334,6 +334,11 @@ export interface PlayedTalk {
   readonly scene: PurposeScene;
 }
 
+/** The offices "official" plays: the town's own. */
+const LOCAL: readonly string[] = ["city", "township", "county"];
+/** More stops than a day can hold: the clock is stuck, and the check says so. */
+const STOPS_IN_A_DAY = 100;
+
 /** The talks a drawn place stages for a player over some days, each on the day it comes. */
 export function* playedTalks(input: {
   placeSeed: string;
@@ -349,15 +354,24 @@ export function* playedTalks(input: {
   const { core, director } = world;
   const player = new BenchPlayer(core, director);
   const seat = input.official
-    ? townSeats(coreAPI(core)).find((row) => row.holder?.personId)
+    ? townSeats(coreAPI(core)).find(
+        (row) => row.holder?.personId && LOCAL.includes(row.office.level),
+      )
     : undefined;
-  if (input.official && !seat) return;
+  if (input.official && !seat)
+    throw new Error(`${input.placeKey} has no local officeholder to play`);
   player.select(seat ? memberKey(seat.holder!) : world.playerId!);
   const personId = player.personId!;
   if (!director.ledger.people.has(personId)) director.watch(core, personId);
   const last = addDays(makeIsoDate(core.date), input.days);
   let seen = 0;
+  let day: string = core.date;
+  let stops = 0;
   while (core.date < last) {
+    stops = core.date === day ? stops + 1 : 0;
+    day = core.date;
+    if (stops > STOPS_IN_A_DAY)
+      throw new Error(`${day} never ends for ${personId}`);
     const packet = player.packet;
     if (player.pollingPlace) player.leavePolls();
     else if (packet?.kind === "stop") {
