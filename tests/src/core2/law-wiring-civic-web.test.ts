@@ -263,7 +263,9 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
             })),
             true,
           );
-          const before = (t: TurnoutDecision) => {
+          const before = (
+            t: Pick<TurnoutDecision, "propensity" | "nonVotersRegistered">,
+          ) => {
             const home = t.nonVotersRegistered;
             return (
               (t.propensity * home) / (1 - t.propensity + t.propensity * home)
@@ -330,6 +332,7 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
           );
           expect(kept.length, race!.id).toBeGreaterThan(5);
           let atCeiling = 0;
+          let read = 0;
           for (const b of kept) {
             const r = b.turnoutReasons;
             expect(r.web?.links, b.id).toEqual([LINK]);
@@ -337,14 +340,23 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
               new RegExp(`^web:${placeId}:`),
             );
             const own = propensityOf(r as unknown as TurnoutParts);
-            if (r.propensity! < 1)
-              expect(r.propensity! / own, b.id).toBeCloseTo(1 + size, 9);
-            else atCeiling += 1;
+            // Someone who registered at the polls went by another sum.
+            if (r.propensity! < 1 && r.nonVotersRegistered !== undefined) {
+              read += 1;
+              expect(
+                before({
+                  propensity: r.propensity!,
+                  nonVotersRegistered: r.nonVotersRegistered,
+                }) / own,
+                b.id,
+              ).toBeCloseTo(1 + size, 9);
+            } else if (r.propensity! >= 1) atCeiling += 1;
             const other = theirs.get(b.voterId);
             if (other?.turnoutReasons?.propensity !== undefined)
               expect(other.turnoutReasons.web, other.id).toBeUndefined();
           }
           expect(atCeiling).toBeLessThan(kept.length);
+          expect(read, `${race!.id}: ballots read`).toBeGreaterThan(5);
           const sample = kept[0]!;
           process.stdout.write(
             `CIVIC-WEB newspaper: ${drawn.name}, ${drawn.state} (${drawn.key}, seed ${drawn.seed}): outlet ${paper.id} (business ${paper.organizationId}) closed ${closing}; web record ${row.id} read press.local-newspaper = 1 from ${paper.id}; ${MEASURE} ${row.values[MEASURE]!.toFixed(4)} against ${controlRow.values[MEASURE]!.toFixed(4)} in the control (${controlRow.id}), effect ${row.effects[LINK]}; ordinary day: ${seen.join("; ")}. Election day ${race!.electionDate}, ${race!.id}: ${kept.length} named voters' ballots keep the link, e.g. ${sample.id} propensity ${sample.turnoutReasons.propensity!.toFixed(4)} from its own parts ${Math.min(1, propensityOf(sample.turnoutReasons as unknown as TurnoutParts)).toFixed(4)} (${sample.turnoutReasons.web!.recordId}). Passed over: ${passed.join("; ") || "none"}\n`,

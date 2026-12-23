@@ -453,6 +453,8 @@ export interface TurnoutReasonsRecord {
   readonly reach?: number;
   readonly habit?: number;
   readonly propensity?: number;
+  /** For one on the rolls, the registered share of those like them who stayed home, which raised it (`onTheRolls`). */
+  readonly nonVotersRegistered?: number;
   /** Their door "yes" as a word to vote, where they gave one. */
   readonly pledge?: number;
   /** The outcome web's month record that moved the propensity, and the links in it. */
@@ -3144,6 +3146,9 @@ function turnoutRecord(t: TurnoutDecision): TurnoutReasonsRecord {
     reach: t.reach,
     habit: t.habit,
     propensity: t.propensity,
+    ...(t.registered === 1
+      ? { nonVotersRegistered: t.nonVotersRegistered }
+      : {}),
     ...(t.pledge ? { pledge: t.pledge } : {}),
     ...(t.web ? { web: t.web } : {}),
   };
