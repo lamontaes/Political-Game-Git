@@ -32,10 +32,31 @@ import { chooseVariant } from "./arc-variant";
 /** The door families' variant with no cause of its own (`arc-variants.json`). */
 const PLAIN_DOOR = "plain";
 
+/** The doors with a stake, the strongest first: each as the record `doorsKnocked` marks for the day. */
+export function doorsRanked(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+): QueuedRecord[] {
+  return doorsToday(core, personId)
+    .filter((door) => door.staked)
+    .map(({ record }) => ({
+      ...record,
+      facts: { ...record.facts, stake: "true" },
+    }));
+}
+
+/** Every door that opened today, the strongest marked as the day's (`stake`). */
 export function doorsKnocked(
   core: Readonly<CoreState>,
   personId: PersonId,
 ): QueuedRecord[] {
+  return doorsToday(core, personId).map(({ record }) => record);
+}
+
+function doorsToday(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+): { record: QueuedRecord; staked: boolean }[] {
   if (!core.modules.has(CAMPAIGNS_MODULE_ID)) return [];
   const causes = coreAPI(core as CoreState)
     .moduleState(CAMPAIGNS_MODULE_ID)
@@ -76,24 +97,27 @@ export function doorsKnocked(
       return [row.id, !!choice && choice.variant !== PLAIN_DOOR] as const;
     }),
   );
-  const most = today
-    .filter((row) => row.agreement !== null)
-    .sort(
-      (a, b) =>
-        Number(caused.get(b.id)) - Number(caused.get(a.id)) ||
-        strength(b) - strength(a) ||
-        a.id.localeCompare(b.id),
-    )[P.zero];
-  return today.map((row) => ({
-    id: row.id,
-    kind: "campaign.door",
-    direct: true as const,
-    personIds: [row.voterId as PersonId],
-    witnessIds: [],
-    facts: {
-      ...knockFacts(core, row),
-      stake: String(row.id === most?.id),
-      candidateId: personId,
+  const staked = (row: CauseRow) => row.agreement !== null;
+  const ranked = [...today].sort(
+    (a, b) =>
+      Number(staked(b)) - Number(staked(a)) ||
+      Number(caused.get(b.id)) - Number(caused.get(a.id)) ||
+      strength(b) - strength(a) ||
+      a.id.localeCompare(b.id),
+  );
+  return ranked.map((row, rank) => ({
+    staked: staked(row),
+    record: {
+      id: row.id,
+      kind: "campaign.door",
+      direct: true as const,
+      personIds: [row.voterId as PersonId],
+      witnessIds: [],
+      facts: {
+        ...knockFacts(core, row),
+        stake: String(staked(row) && rank === P.zero),
+        candidateId: personId,
+      },
     },
   }));
 }

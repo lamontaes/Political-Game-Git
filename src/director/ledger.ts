@@ -29,7 +29,10 @@ import { P } from "../core2/parameters";
 import { isExplicitlyControlledPersonV1 } from "../core2/player-control-state-v1";
 import {
   playerClockFrontierV1,
+  playerNowV1,
   registerModuleStopV1,
+  releaseModuleStopV1,
+  type ModuleStopTokenV1,
 } from "../core2/player-stops-v1";
 import type {
   CoreEventInput,
@@ -47,10 +50,11 @@ import {
   circumstancePicks,
   queuedOf,
   spacingAllows,
+  type CircumstanceRow,
   type QueuedRecord,
 } from "./circumstance";
 import { stagePollingVisits } from "./polling-place";
-import { doorsKnocked } from "./doors";
+import { doorsKnocked, doorsRanked } from "./doors";
 import { schoolFinished } from "./school";
 import { SITUATION_LIBRARY } from "./scheduling";
 import { pickFromBoard, scheduleMoment, type BoardOfferInput } from "./board";
@@ -77,6 +81,13 @@ export const DEFAULT_DIRECTOR_DATA = directorJson as unknown as DirectorData;
 
 const zero = P.zero;
 const one = P.one;
+/** The donor's own ask after a gift (situation-types.json). */
+const DONOR_ASK = "donor-ask";
+const GIFT_CAUSE = "event:campaign-gift";
+/** The rows a door of the player's own canvass can call for. */
+const DOOR_ROWS = CIRCUMSTANCES.rows.filter((row) =>
+  row.recordKinds.includes("campaign.door"),
+);
 
 interface Snapshot {
   cash: number;
@@ -113,6 +124,8 @@ interface Change {
   selfNamed?: true;
   /** Counterparts whose faded thread this change renewed. */
   renewals: Set<PersonId>;
+  /** The player's own press put them there (a day at the doors): no season cap. */
+  pressed?: true;
 }
 
 /**
@@ -153,11 +166,20 @@ export interface Director {
   /** "live" or "skipping": while skipping, waiting scenes become journal lines. */
   setMode(mode: "live" | "skipping"): void;
   /**
-   * Stages today's scenes from circumstance now, as the day's close would, so
-   * a doors outing's porch scene comes on Go and not hours later. A cause that
-   * already staged a scene today stages no second one.
+   * Stages the doors the player just knocked, so the porch talk comes on Go
+   * and not a day later. The doors' spacing and the season's cap decide
+   * whether this outing has scenes at all; one that does has one or two: the
+   * first stops the clock, and the second opens when the player walks up to
+   * that resident (`meet`).
    */
   stageDoors(core: CoreState, outingPlayerId?: PersonId): void;
+  /**
+   * After an evening of calls to `met`: each donor whose gift comes with an
+   * ask of their own is kept on the line for the player to talk to (`meet`).
+   * One the player leaves takes its turn on the day's board as any gift's
+   * does, and so does a gift that did not come by phone.
+   */
+  stageCalls(core: CoreState, personId: PersonId, met: readonly string[]): void;
   /**
    * The player whose story goes on while dev mode runs the world's clock
    * without them (undefined when the run ends): their scenes from
@@ -190,6 +212,17 @@ export interface Director {
     personId: PersonId,
     causeId: string,
   ): ScheduleEntry | undefined;
+  /**
+   * Why the record the person is about to make by their own press would stage
+   * no scene that can be worded; undefined when it would. The record is not
+   * kept: it is read through the same binding and the same composer as one on
+   * the log, then taken away before this returns.
+   */
+  pressUnworded(
+    core: CoreState,
+    personId: PersonId,
+    record: CoreEventInput,
+  ): string | undefined;
   /** A thread's importance on a date: the tie plus faded moment impacts. Pure. */
   importance(personId: PersonId, otherId: PersonId, date: IsoDate): number;
   /** How far a thread has faded on a date, from 0 to 1. Pure. */
@@ -239,6 +272,34 @@ export interface Director {
     otherIds: readonly PersonId[],
     at: { date: IsoDate; minuteOfDay: number },
   ): string | undefined;
+  /**
+   * The scene that is the reason the player and this person are face to face,
+   * or undefined: a door they opened today or a call they took, a scene
+   * waiting on the two of them to be in one place, or one that is due and set
+   * in the room the two are in now (`room`). Read only.
+   */
+  reasonToMeet(
+    personId: PersonId,
+    otherId: PersonId,
+    at: MeetingAt,
+  ): string | undefined;
+  /** Opens `reasonToMeet`'s scene now, so the clock does not stop for it again. */
+  meet(
+    personId: PersonId,
+    otherId: PersonId,
+    at: MeetingAt,
+  ): string | undefined;
+}
+
+/** When, and in which room, the player and someone are together. */
+export interface MeetingAt {
+  readonly date: IsoDate;
+  readonly minuteOfDay: number;
+  /** Left out: wherever the scene is set. */
+  readonly room?: {
+    /** The home or place whose room it is; none for a street or anywhere no scene is set. */
+    readonly recordId: string | undefined;
+  };
 }
 
 /** What `Director.save` holds: the ledger and the memory kept between days. */
@@ -271,16 +332,20 @@ export function createDirector(
     data?: DirectorData;
     storyWords?: StoryWords;
     /**
-     * Whether a purpose scene's talk can be worded from the records given
-     * (the bench passes the purpose scene's own composer; the ledger cannot
-     * import it without a load-order cycle). A stop opens only when it can.
+     * What a purpose scene says: every sentence the one it is with may say, or
+     * why the records given cannot word it; null for a moment with no such
+     * scene (the bench passes the purpose scene's own composer; the ledger
+     * cannot import it without a load-order cycle). A stop opens only when it
+     * can be worded. `moment`: one not on the ledger. `keep`: the scene is
+     * going to play, so what it says counts as said to the doors after it.
      */
-    wordsPurpose?: (
+    purposeWords?: (
       core: Readonly<CoreState>,
       director: Director,
       personId: PersonId,
       entry: ScheduleEntry,
-    ) => boolean;
+      look: { moment?: Moment; keep?: boolean },
+    ) => { said: readonly string[] } | { skipped: string } | null;
     /**
      * Whether a scene's talk with the one it opens with says anything past
      * its opener (the bench passes the talk's own composer, looking only;
@@ -350,6 +415,8 @@ export function createDirector(
   const pending = new Map<PersonId, Pending>();
   /** Today's interrupting moments, registered as player stops once the day's measuring ends. */
   const interrupts: { moment: Moment; entry: ScheduleEntry }[] = [];
+  /** The gifts just taken on the phone (`stageCalls`), by record: each has its scene, however little the gift moves the player. */
+  let calls: ReadonlySet<string> = new Set();
   /**
    * Each watched person's scenes that wait for them (outcome
    * `scene-waiting`), by moment id in the order they were staged: the one
@@ -365,6 +432,21 @@ export function createDirector(
   };
 
   const waiting = new Map<PersonId, string[]>();
+  /**
+   * The stops set for a scene later today or tomorrow, by moment: one is taken
+   * back when the player meets that person first (`meet`). Not in a save: a
+   * restored life plays each at its own hour.
+   */
+  const stopsAhead = new Map<
+    string,
+    {
+      personId: PersonId;
+      at: { date: IsoDate; minuteOfDay: number };
+      entry: ScheduleEntry;
+      token: ModuleStopTokenV1;
+      core: CoreState;
+    }
+  >();
   /** The people whose interrupt took this day's stop: a waiting scene waits a morning more. */
   const interruptedToday = new Set<PersonId>();
   const initial = [...options.watch];
@@ -1388,7 +1470,7 @@ export function createDirector(
         (a, b) => b.contribution - a.contribution,
       )[zero]!;
       const label = `${strongest.channel}:${row.causeKind}`;
-      if (impact < param("directorMomentFloor")) {
+      if (impact < param("directorMomentFloor") && !calls.has(row.causeId)) {
         book.belowFloor.set(label, (book.belowFloor.get(label) ?? zero) + one);
         continue;
       }
@@ -1568,21 +1650,41 @@ export function createDirector(
       }
       rescoreHindsight(book, otherId, date);
     }
-    const filter = ledger.sceneFilters.get(moment.personId);
-    const entry = scheduleMoment(core, book, moment, {
-      mode,
-      interruptImpact: param("directorInterruptImpact"),
-      ...(filter ? { allowedKinds: new Set(filter.allowedKinds) } : {}),
-      ...(preferredSettings.size ? { preferredSettings } : {}),
-      // The opening's own record, met by the player it was made for.
-      opensTheGame:
-        moment.causeId === ledger.opening?.id &&
-        moment.personId === core.playerId,
-    });
+    const entry = weigh(
+      core,
+      book,
+      moment,
+      !!row.pressed || calls.has(row.causeId),
+    );
     book.schedule.push(entry);
     if (entry.interrupt) interrupts.push({ moment, entry });
     if (entry.board?.pending) onTheBoard(moment.personId).push(entry);
     return entry;
+  }
+
+  /** Weighs a moment against the person's schedule: which scenes it stages, and when. */
+  function weigh(
+    core: Readonly<CoreState>,
+    book: PersonLedger,
+    moment: Moment,
+    pressed: boolean,
+  ): ScheduleEntry {
+    const filter = ledger.sceneFilters.get(moment.personId);
+    // A gift that came by phone is talked about on the phone.
+    const settings = calls.has(moment.causeId)
+      ? new Map([...preferredSettings, [DONOR_ASK, "phone"] as const])
+      : preferredSettings;
+    return scheduleMoment(core, book, moment, {
+      mode,
+      interruptImpact: param("directorInterruptImpact"),
+      ...(filter ? { allowedKinds: new Set(filter.allowedKinds) } : {}),
+      ...(settings.size ? { preferredSettings: settings } : {}),
+      ...(pressed ? { pressed: true as const } : {}),
+      // The opening's own record, met by the person the game opens on.
+      opensTheGame:
+        moment.causeId === ledger.opening?.id &&
+        moment.personId === ledger.opening?.home.personId,
+    });
   }
 
   /**
@@ -1671,6 +1773,209 @@ export function createDirector(
     personId === runPlayer ||
     isExplicitlyControlledPersonV1(core, personId);
 
+  /** Where the day a circumstance last came is kept: one day for every row that shares its spacing. */
+  const spacingKey = (book: PersonLedger, row: CircumstanceRow) =>
+    `${book.personId}|${row.spacedAs ?? row.id}`;
+  /** Whether enough days have passed since the circumstance last came to the person. */
+  const spaced = (book: PersonLedger, row: CircumstanceRow, date: IsoDate) =>
+    spacingAllows(
+      ledger.circumstanceLast.get(spacingKey(book, row)),
+      param(row.everyParameter),
+      date,
+    );
+
+  /**
+   * The scenes from circumstance these records can call for the person, each
+   * as an offer that stores its moment only when staged. `outing`: the
+   * spacing was already read for the whole outing these doors belong to, and
+   * `second` is its second scene, which the season's cap does not count.
+   */
+  function offersOn(
+    core: Readonly<CoreState>,
+    book: PersonLedger,
+    records: readonly QueuedRecord[],
+    staged: ReadonlySet<string>,
+    outing?: { second: boolean },
+  ): BoardOfferInput[] {
+    const date = makeIsoDate(core.date);
+    const picks = circumstancePicks(
+      core,
+      book,
+      records,
+      {
+        named: param("directorCircumstanceNamedScore"),
+        witnessed: param("directorCircumstanceWitnessedScore"),
+        tie: param("directorCircumstanceTieScore"),
+        sociability: param("directorCircumstanceSociabilityScore"),
+        traitScale: coreParam(core, "traitScale"),
+        newsTellerMinAge: param("directorCircumstanceNewsTellerMinAge"),
+      },
+      {
+        importance: (otherId) => {
+          const thread = book.threads.get(otherId);
+          return thread ? importanceOf(book, thread, core.date) : zero;
+        },
+        staged,
+        due: (row) => !!outing || spaced(book, row, date),
+        // The same person does not tell the player the same record twice: a
+        // new record is a new cause, so a neighbor who shares another cause
+        // is cast again, and the next with a reason is too.
+        castDue: (id, row, record) =>
+          !!row.recast ||
+          !ledger.circumstanceLast.has(
+            `${book.personId}|cast|${id}|${record.id}`,
+          ),
+        strings,
+      },
+    ).filter(
+      // A row whose news keeps stages its scene for a record once: the first
+      // morning it wins the day, not the mornings after.
+      (pick) =>
+        !pick.row.keepsDays ||
+        !ledger.circumstanceLast.has(
+          `${book.personId}|${pick.row.id}|${pick.record.id}`,
+        ),
+    );
+    return picks.map((pick) => {
+      const base = param(pick.row.impactParameter);
+      const raw = one + pick.closeness;
+      const impact = base * raw;
+      return {
+        rowId: pick.row.id,
+        typeKey: pick.row.typeKey,
+        causeId: pick.record.id,
+        castId: pick.castId,
+        score: impact,
+        // What follows a record of the player's own (their race's count)
+        // and a row that comes ahead of the day's others are read first.
+        before:
+          !!pick.row.before || pick.record.personIds.includes(book.personId),
+        lived: !!pick.row.lived,
+        stage: () => {
+          const change: Change = {
+            causeId: pick.record.id,
+            causeKind:
+              pick.record.kind === "job" ||
+              pick.record.kind === "household-member"
+                ? pick.record.kind
+                : `event:${pick.record.kind}`,
+            counterparts: new Set([pick.castId]),
+            raw: new Map([["circumstance", raw]]),
+            renewals: new Set(),
+            ...(outing?.second ? { pressed: true as const } : {}),
+            ...(pick.record.placeId ? { placeId: pick.record.placeId } : {}),
+          };
+          const entry = storeMoment(
+            core,
+            book,
+            change,
+            circumstanceLabel(pick.row.id),
+            impact,
+            [
+              {
+                channel: "circumstance",
+                raw,
+                scale: base,
+                traitWeight: one,
+                traits: [],
+                contribution: impact,
+              },
+            ],
+            pick.record.dueOn,
+          );
+          // Spaced from the day it was weighed, staged or not, so a
+          // circumstance met as a journal line does not come again the
+          // next day.
+          ledger.circumstanceLast.set(spacingKey(book, pick.row), date);
+          ledger.circumstanceLast.set(
+            `${book.personId}|cast|${pick.castId}|${pick.record.id}`,
+            date,
+          );
+          if (pick.row.keepsDays)
+            ledger.circumstanceLast.set(
+              `${book.personId}|${pick.row.id}|${pick.record.id}`,
+              date,
+            );
+          return entry;
+        },
+      };
+    });
+  }
+
+  /** The causes that already staged a scene for the person today: one cause stages one scene. */
+  function stagedToday(core: Readonly<CoreState>, book: PersonLedger) {
+    const staged = new Set<string>();
+    for (let at = book.schedule.length - one; at >= zero; at -= one) {
+      const entry = book.schedule[at]!;
+      if (entry.date !== core.date) break;
+      if (!entry.bindings.length) continue;
+      const moment = book.momentsById.get(entry.momentId);
+      if (moment) staged.add(moment.causeId);
+    }
+    return staged;
+  }
+
+  /**
+   * The scenes of the doors the player just knocked, the strongest first
+   * (`doorsRanked`). The spacing and the season's cap are read once, for the
+   * outing: held back by either, it has no scene and nobody to walk up to.
+   * Otherwise the first door that can be worded stops the clock and plays,
+   * and the next that says nothing the first one says is kept for the player
+   * to walk up to (`meets`). The two count once toward the cap. Everyone else
+   * who opened was part of the outing.
+   */
+  function stageDoorsMet(core: CoreState, book: PersonLedger): void {
+    const date = makeIsoDate(core.date);
+    if (!DOOR_ROWS.every((row) => spaced(book, row, date))) return;
+    let first: { momentId: string; said: ReadonlySet<string> } | undefined;
+    for (const door of doorsRanked(core, book.personId)) {
+      const [offer] = offersOn(core, book, [door], stagedToday(core, book), {
+        second: !!first,
+      });
+      const entry = offer?.stage();
+      if (entry?.heldBack?.some((row) => row.reason === "season-cap")) return;
+      if (!entry?.bindings.length) continue;
+      delete entry.board?.pending;
+      entry.outcome = "journal-line";
+      // Taken off the day's stops until it is known to be the outing's own.
+      const queued = interrupts.findIndex((row) => row.entry === entry);
+      if (queued >= zero) interrupts.splice(queued, one);
+      if (unworded(core, entry, book.personId)) continue;
+      const said = doorSays(core, entry, book.personId);
+      if (first) {
+        if (said.some((text) => first!.said.has(text))) continue;
+        entry.secondOf = first.momentId;
+        entry.meets = {
+          personId: door.personIds[zero]!,
+          on: playerNowV1(core, book.personId).date as IsoDate,
+        };
+        return;
+      }
+      first = {
+        momentId: entry.momentId,
+        said: new Set(doorSays(core, entry, book.personId, true)),
+      };
+      entry.outcome = "scene-now";
+      interrupts.push({
+        moment: book.momentsById.get(entry.momentId)!,
+        entry,
+      });
+    }
+  }
+
+  /** What a resident may say at their door; `keep` when it is the one that plays. */
+  function doorSays(
+    core: Readonly<CoreState>,
+    entry: ScheduleEntry,
+    personId: PersonId,
+    keep = false,
+  ): readonly string[] {
+    const words = options.purposeWords?.(core, self, personId, entry, { keep });
+    if (words && "skipped" in words)
+      throw new Error(`A staged door has no words: ${words.skipped}`);
+    return words?.said ?? [];
+  }
+
   /**
    * Scenes from circumstance (circumstance.ts): for each controlled person,
    * the day's records that put someone with a reason where they are, each
@@ -1714,137 +2019,8 @@ export function createDirector(
             ]);
           }
       if (!records.length) continue;
-      const date = makeIsoDate(core.date);
-      // A record that already staged a scene for this person today is met
-      // the ordinary way: one cause stages one scene.
-      const staged = new Set<string>();
-      for (
-        let index = book.schedule.length - one;
-        index >= zero;
-        index -= one
-      ) {
-        const entry = book.schedule[index]!;
-        if (entry.date !== core.date) break;
-        if (!entry.bindings.length) continue;
-        const moment = book.momentsById.get(entry.momentId);
-        if (moment) staged.add(moment.causeId);
-      }
-      const picks = circumstancePicks(
-        core,
-        book,
-        records,
-        {
-          named: param("directorCircumstanceNamedScore"),
-          witnessed: param("directorCircumstanceWitnessedScore"),
-          tie: param("directorCircumstanceTieScore"),
-          sociability: param("directorCircumstanceSociabilityScore"),
-          traitScale: coreParam(core, "traitScale"),
-          newsTellerMinAge: param("directorCircumstanceNewsTellerMinAge"),
-        },
-        {
-          importance: (otherId) => {
-            const thread = book.threads.get(otherId);
-            return thread ? importanceOf(book, thread, core.date) : zero;
-          },
-          staged,
-          due: (row) =>
-            spacingAllows(
-              ledger.circumstanceLast.get(`${book.personId}|${row.id}`),
-              param(row.everyParameter),
-              date,
-            ),
-          // The same person does not tell the player the same record twice: a
-          // new record is a new cause, so a neighbor who shares another cause
-          // is cast again, and the next with a reason is too.
-          castDue: (id, row, record) =>
-            !!row.recast ||
-            !ledger.circumstanceLast.has(
-              `${book.personId}|cast|${id}|${record.id}`,
-            ),
-          strings,
-        },
-      ).filter(
-        // A row whose news keeps stages its scene for a record once: the first
-        // morning it wins the day, not the mornings after.
-        (pick) =>
-          !pick.row.keepsDays ||
-          !ledger.circumstanceLast.has(
-            `${book.personId}|${pick.row.id}|${pick.record.id}`,
-          ),
-      );
-      if (!picks.length) continue;
-      offers.set(
-        book.personId,
-        picks.map((pick) => {
-          const base = param(pick.row.impactParameter);
-          const raw = one + pick.closeness;
-          const impact = base * raw;
-          return {
-            rowId: pick.row.id,
-            typeKey: pick.row.typeKey,
-            causeId: pick.record.id,
-            castId: pick.castId,
-            score: impact,
-            // What follows a record of the player's own (their race's count)
-            // and a row that comes ahead of the day's others are read first.
-            before:
-              !!pick.row.before ||
-              pick.record.personIds.includes(book.personId),
-            lived: !!pick.row.lived,
-            stage: () => {
-              const change: Change = {
-                causeId: pick.record.id,
-                causeKind:
-                  pick.record.kind === "job" ||
-                  pick.record.kind === "household-member"
-                    ? pick.record.kind
-                    : `event:${pick.record.kind}`,
-                counterparts: new Set([pick.castId]),
-                raw: new Map([["circumstance", raw]]),
-                renewals: new Set(),
-                ...(pick.record.placeId
-                  ? { placeId: pick.record.placeId }
-                  : {}),
-              };
-              const entry = storeMoment(
-                core,
-                book,
-                change,
-                circumstanceLabel(pick.row.id),
-                impact,
-                [
-                  {
-                    channel: "circumstance",
-                    raw,
-                    scale: base,
-                    traitWeight: one,
-                    traits: [],
-                    contribution: impact,
-                  },
-                ],
-                pick.record.dueOn,
-              );
-              // Spaced from the day it was weighed, staged or not, so a
-              // circumstance met as a journal line does not come again the
-              // next day.
-              ledger.circumstanceLast.set(
-                `${book.personId}|${pick.row.id}`,
-                date,
-              );
-              ledger.circumstanceLast.set(
-                `${book.personId}|cast|${pick.castId}|${pick.record.id}`,
-                date,
-              );
-              if (pick.row.keepsDays)
-                ledger.circumstanceLast.set(
-                  `${book.personId}|${pick.row.id}|${pick.record.id}`,
-                  date,
-                );
-              return entry;
-            },
-          };
-        }),
-      );
+      const offered = offersOn(core, book, records, stagedToday(core, book));
+      if (offered.length) offers.set(book.personId, offered);
     }
     return offers;
   }
@@ -1964,7 +2140,10 @@ export function createDirector(
           // and the talk can be worded from the records given: a purpose
           // scene the bank cannot word opens on an empty talk (a constituent
           // stop on a state law, Campanilla, Puerto Rico, Feb 4).
-          (options.wordsPurpose?.(core, self, personId, entry) ?? true)
+          !(
+            "skipped" in
+            (options.purposeWords?.(core, self, personId, entry, {}) ?? {})
+          )
         );
       }
       return (
@@ -2035,7 +2214,7 @@ export function createDirector(
             entry.bindings[zero]?.setting.kind,
           )
         : opened;
-      registerModuleStopV1(core, {
+      const token = registerModuleStopV1(core, {
         moduleId: module.id,
         recordId: moment.id,
         controlledPersonId: moment.personId,
@@ -2051,6 +2230,13 @@ export function createDirector(
         hold: false,
       });
       entry.stop = { recordId: moment.id, at };
+      stopsAhead.set(moment.id, {
+        personId: moment.personId,
+        at,
+        entry,
+        token,
+        core,
+      });
       interruptedToday.add(moment.personId);
     }
   }
@@ -2117,6 +2303,55 @@ export function createDirector(
     );
   }
 
+  /** The person who comes to the player with a scene: its asker. Undefined where the player is the one asking. */
+  function sceneWith(personId: PersonId, entry: ScheduleEntry) {
+    const row = entry.bindings[zero];
+    const type = SITUATION_LIBRARY.types.find((t) => t.key === row?.typeKey) as
+      { asker?: string; purpose?: string } | undefined;
+    if (!type?.purpose) return undefined;
+    const askerId = row!.roles.find((r) => r.role === type.asker)?.personIds[
+      zero
+    ];
+    return askerId === personId ? undefined : askerId;
+  }
+
+  /** `reasonToMeet`, with what opening it takes back. Reads only that person's list. */
+  function reasonWith(personId: PersonId, otherId: PersonId, at: MeetingAt) {
+    const book = ledger.people.get(personId);
+    if (!book) return undefined;
+    for (let n = book.schedule.length - one; n >= zero; n -= one) {
+      const entry = book.schedule[n]!;
+      // A new life's first day out is staged the evening before its clock starts.
+      if (addDays(makeIsoDate(entry.date), one) < at.date) break;
+      if (entry.meets?.personId === otherId && entry.meets.on === at.date)
+        return { entry };
+    }
+    const setHere = (entry: ScheduleEntry) =>
+      !at.room ||
+      (at.room.recordId !== undefined &&
+        at.room.recordId === entry.bindings[zero]?.setting.recordId);
+    const waits = waitingFor(personId, at.date).find(
+      (item) =>
+        item.date <= at.date &&
+        item.openUntil >= at.date &&
+        (item.together
+          ? item.withIds.includes(otherId)
+          : setHere(item.entry) && sceneWith(personId, item.entry) === otherId),
+    );
+    if (waits) return { entry: waits.entry };
+    // One whose hour is later today opens now that the two are together.
+    for (const ahead of stopsAhead.values())
+      if (
+        ahead.personId === personId &&
+        ahead.at.date === at.date &&
+        ahead.at.minuteOfDay > at.minuteOfDay &&
+        setHere(ahead.entry) &&
+        sceneWith(personId, ahead.entry) === otherId
+      )
+        return { entry: ahead.entry, stop: ahead.token, core: ahead.core };
+    return undefined;
+  }
+
   /** A waiting scene shown to the player is opened: the clock does not stop for it again. */
   function markOpened(
     personId: PersonId,
@@ -2174,7 +2409,7 @@ export function createDirector(
         },
         next.entry.bindings[zero]?.setting.kind,
       );
-      registerModuleStopV1(core, {
+      const token = registerModuleStopV1(core, {
         moduleId: module.id,
         recordId: next.momentId,
         controlledPersonId: personId,
@@ -2190,6 +2425,13 @@ export function createDirector(
         hold: false,
       });
       next.entry.stop = { recordId: next.momentId, at };
+      stopsAhead.set(next.momentId, {
+        personId,
+        at,
+        entry: next.entry,
+        token,
+        core,
+      });
       waiting.set(
         personId,
         open.filter((row) => row !== next).map((row) => row.momentId),
@@ -2446,6 +2688,8 @@ export function createDirector(
       // Election day (the polling-place type's producer): the eve's close
       // stages the polls for each watched voter the count will count.
       stagePollingVisits(api.state, ledger);
+      for (const [momentId, ahead] of stopsAhead)
+        if (ahead.at.date <= api.state.date) stopsAhead.delete(momentId);
       registerInterrupts(api.state);
       registerWaiting(api.state);
       // Once a month, each watched person forgets what no longer matters.
@@ -2493,11 +2737,46 @@ export function createDirector(
       if (!started) return;
       outingPlayer = outingPlayerId;
       try {
-        produceCircumstances(core);
+        for (const book of ledger.people.values())
+          if (controlled(core, book.personId)) stageDoorsMet(core, book);
         registerInterrupts(core);
-        registerWaiting(core);
       } finally {
         outingPlayer = undefined;
+      }
+    },
+    stageCalls(core, personId, met) {
+      const book = ledger.people.get(personId);
+      if (!book || !started) return;
+      // The gift each call brought in: that donor's latest today, so one they
+      // handed over at a house party earlier the same day is not a call.
+      const latest = new Map<string, string>();
+      for (const { event } of pending.get(personId)?.events ?? [])
+        if (
+          `event:${event.kind}` === GIFT_CAUSE &&
+          event.facts?.candidateId === personId &&
+          event.facts.donorId &&
+          met.includes(event.facts.donorId)
+        )
+          latest.set(event.facts.donorId, event.id);
+      calls = new Set(latest.values());
+      try {
+        measureDay(core, book, false);
+        for (let n = book.schedule.length - one; n >= zero; n -= one) {
+          const entry = book.schedule[n]!;
+          if (entry.date !== core.date) break;
+          const causeId = book.momentsById.get(entry.momentId)?.causeId;
+          if (!causeId || !calls.has(causeId) || entry.answered?.length)
+            continue;
+          if (entry.bindings[zero]?.typeKey !== DONOR_ASK) continue;
+          const donorId = sceneWith(personId, entry);
+          if (donorId && !unworded(core, entry, personId))
+            entry.meets = {
+              personId: donorId,
+              on: playerNowV1(core, personId).date as IsoDate,
+            };
+        }
+      } finally {
+        calls = new Set();
       }
     },
     runningFor(personId) {
@@ -2541,6 +2820,45 @@ export function createDirector(
         entry.outcome = "scene-now";
       }
       return entry;
+    },
+    pressUnworded(core, personId, record) {
+      const book = ledger.people.get(personId);
+      if (!book || !started) return "the director does not follow them";
+      if (core.durableLog.has(record.id))
+        throw new Error(`Already on record: ${record.id}`);
+      const rule = data.eventImpacts?.find(
+        (row) => row.eventKind === record.kind,
+      );
+      if (!rule) throw new Error(`No rule stages this record: ${record.id}`);
+      const date = makeIsoDate(core.date);
+      const moment: Moment = {
+        id: `${personId}:${date}:${record.id}`,
+        personId,
+        date,
+        label: `${rule.channel}:event:${record.kind}`,
+        causeId: record.id,
+        causeKind: `event:${record.kind}`,
+        counterpartIds: record.personIds.filter((id) => id !== personId),
+        impact: zero,
+        channels: [],
+        hindsight: zero,
+        hindsightAt: date,
+        selfNamed: true,
+        echoes: [],
+      };
+      core.durableLog.set(record.id, record);
+      try {
+        const entry = weigh(core, book, moment, true);
+        if (!entry.bindings.length)
+          return `no scene bound (${entry.board?.cards.map((row) => `${row.typeKey}: ${row.cut ?? "bound"}`).join(", ") || "no card"})`;
+        const words = options.purposeWords?.(core, self, personId, entry, {
+          moment,
+        });
+        if (!words) return "the scene has no words of its own";
+        return "skipped" in words ? words.skipped : undefined;
+      } finally {
+        core.durableLog.delete(record.id);
+      }
     },
     importance(personId, otherId, date) {
       const book = ledger.people.get(personId);
@@ -2610,6 +2928,7 @@ export function createDirector(
       mode = data.mode;
       // The waiting lists are read from the schedules the save carries.
       waiting.clear();
+      stopsAhead.clear();
       for (const [personId, book] of ledger.people) {
         const ids = book.schedule
           .filter((row) => row.outcome === "scene-waiting" && !row.stop)
@@ -2650,6 +2969,25 @@ export function createDirector(
       if (!row) return undefined;
       markOpened(personId, row, at);
       return row.momentId;
+    },
+    reasonToMeet(personId, otherId, at) {
+      return reasonWith(personId, otherId, at)?.entry.momentId;
+    },
+    meet(personId, otherId, at) {
+      const reason = reasonWith(personId, otherId, at);
+      if (!reason) return undefined;
+      const { entry } = reason;
+      if (reason.stop) {
+        releaseModuleStopV1(reason.core, reason.stop);
+        stopsAhead.delete(entry.momentId);
+      }
+      for (let i = interrupts.length - one; i >= zero; i -= one)
+        if (interrupts[i]!.entry === entry) interrupts.splice(i, one);
+      delete entry.board?.pending;
+      delete entry.meets;
+      entry.outcome = "scene-now";
+      markOpened(personId, { momentId: entry.momentId, entry }, at);
+      return entry.momentId;
     },
     fading(personId, otherId, date) {
       const book = ledger.people.get(personId);

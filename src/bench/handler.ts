@@ -57,6 +57,7 @@ import {
 import { newGameFaces } from "./appearance";
 import { pollingScene } from "./polling";
 import type { CoreState, PersonId } from "../core2/types";
+import { recordOpeningStory } from "../director/opening-story";
 import { benchProgress } from "./progress";
 import { handleDev } from "./dev-api";
 import { loadingStepLines } from "../english/loading-step-words";
@@ -111,6 +112,35 @@ const DEVELOPER_ROUTES = new Set(["/api/build"]);
  * world's state so a new life does not turn it off.
  */
 let devPermission = false;
+
+/**
+ * The game opens on this person, once, on its first day: the player New game
+ * made, or whoever was picked in Play as. The President's address is recorded
+ * as they and their household watch it at home, and their scene of it is what
+ * the game starts with.
+ */
+function openTheGame(personId: string) {
+  const core = requireCore();
+  const director = state.director!;
+  if (director.ledger.opening || core.date !== gameStartDate())
+    throw new Error("The game has already opened.");
+  if (!core.people.get(personId as PersonId)?.alive)
+    throw new Error("Select a living resident.");
+  const story = recordOpeningStory(core, personId as PersonId);
+  director.ledger.opening = story ?? undefined;
+  state.player!.select(personId);
+  state.opening = story && openingFrames(core, personId, story);
+  return {
+    personId,
+    packet: state.player!.packet,
+    // The President gives the address and has no scene of giving it yet.
+    // stopgapId: SG-SCREENS-president-opens-without-address
+    sceneMomentId:
+      story?.president.id === personId
+        ? null
+        : director.openingScene(personId as PersonId).momentId,
+  };
+}
 const ROUTES: readonly Route[] = [
   ...artRoutes,
   ...talkRoutes,
@@ -139,6 +169,8 @@ const ROUTES: readonly Route[] = [
           ? readChosenPerson(url.searchParams.get("person")!)
           : undefined;
         state.loadingLines = null;
+        // Advanced: whom to play is picked once the world is built (/api/play).
+        const pick = url.searchParams.get("pick") === "1";
         // Every game opens on the one start date (owner, Oct 14, 2026).
         const world = await buildBenchWorldInStages(
           url.searchParams.get("seed") ?? "",
@@ -146,6 +178,7 @@ const ROUTES: readonly Route[] = [
           {
             twoLevel: true,
             warmUpDays: OPENING_WARMUP_DAYS,
+            opensLater: true,
             // The loading card's dry lines name the place being built.
             onPlace: (place) => {
               state.loadingLines = loadingStepLines({
@@ -163,7 +196,8 @@ const ROUTES: readonly Route[] = [
                 }
               : {}),
             onWorld: (built, id) => {
-              if (id) state.loadingPeek = loadingStory(built, id);
+              // The years told while it loads are the player's, who isn't picked yet in Advanced.
+              if (id && !pick) state.loadingPeek = loadingStory(built, id);
             },
             ...(chosen
               ? {
@@ -187,45 +221,36 @@ const ROUTES: readonly Route[] = [
         state.player = new BenchPlayer(world.core, world.director);
         state.conversation = undefined;
         state.visit = undefined;
+        state.outing = undefined;
+        state.tapped = undefined;
         forgetLastLife();
         state.placeId = world.placeId;
         state.placeName = world.place.displayName;
-        const entrant = { personId: world.playerId! };
-        state.player.select(entrant.personId);
+        state.opening = null;
+        const opened = pick ? null : openTheGame(world.playerId!);
         // Between the drawing steps the server answers the loading
         // screen, which plays the world's story meanwhile (loading.ts).
         const breathe = () => new Promise((resolve) => setImmediate(resolve));
-        await breathe();
-        // The opening is prepared during loading; its whole figures are files.
-        state.opening = world.director.ledger.opening
-          ? openingFrames(
-              world.core,
-              entrant.personId,
-              world.director.ledger.opening,
-            )
-          : null;
         // The first screen's people and the faces the first menus show
         // (the player's card: household and closest ties) are drawn during
         // loading too, so they are there the moment the screen asks.
         await breathe();
-        sceneNow(world.core, entrant.personId);
-        await breathe();
-        personCard(world.core, entrant.personId);
-        await breathe();
+        if (opened) {
+          sceneNow(world.core, opened.personId);
+          await breathe();
+          personCard(world.core, opened.personId);
+          await breathe();
+        }
         drawAheadNow();
         state.buildProgress = { stage: "done", done: 0, total: 0 };
         send(200, {
-          personId: entrant.personId,
+          // The game opens on the President's address, before the player does anything.
+          ...opened,
           placeName: world.place.displayName,
           // The state's capitol, behind the world's story while it plays.
           capitol: stateCapitolPicture(world.place.stateJurisdictionKey),
           date: state.core.date,
-          packet: state.player.packet,
           names: {},
-          // The game opens on the President's address, before the player does anything.
-          sceneMomentId: world.director.openingScene(
-            entrant.personId as PersonId,
-          ).momentId,
         });
       } finally {
         state.building = false;
@@ -314,6 +339,8 @@ const ROUTES: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/advance",
     run: async ({ url, send }) => {
       if (!state.player) throw new Error("Generate a town first.");
+      // The day goes on: the campaign's day out is over.
+      state.outing = undefined;
       const result = state.player.advance(
         url.searchParams.get("mode") ?? "day",
         url.searchParams.get("date") ?? undefined,
@@ -364,13 +391,19 @@ const ROUTES: readonly Route[] = [
       if (!state.player) throw new Error("Generate a town first.");
       const id = url.searchParams.get("id") ?? "";
       personOrFillIn(requireCore(), id);
-      state.player.select(id);
+      // Picked in Advanced: the game opens on them. A change of person later never does.
+      const opened =
+        url.searchParams.get("opens") === "1" ? openTheGame(id) : undefined;
+      if (!opened) state.player.select(id);
       state.visit = undefined;
+      state.outing = undefined;
+      state.tapped = undefined;
       if (state.conversation?.playerId !== state.player.personId)
         state.conversation = undefined;
       send(200, {
         personId: state.player.personId,
         packet: state.player.packet,
+        ...(opened ? { sceneMomentId: opened.sceneMomentId } : {}),
         selfChosen: state.player.selfChosen.slice(-50),
       });
       return;
@@ -404,6 +437,8 @@ const ROUTES: readonly Route[] = [
         state.player = new BenchPlayer(next, nextDirector);
         state.conversation = undefined;
         state.visit = undefined;
+        state.outing = undefined;
+        state.tapped = undefined;
         forgetLastLife();
         state.placeId = place.context.jurisdiction.id;
         state.placeName = place.displayName;

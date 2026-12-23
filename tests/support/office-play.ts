@@ -93,7 +93,10 @@ export function playAs(role: OfficeRole, seed: string): OfficePlay {
 }
 
 /** Everything holding the player's clock, left to the character. */
-export function leaveAll({ core, personId }: OfficePlay): void {
+export function leaveAll({
+  core,
+  personId,
+}: Pick<OfficePlay, "core" | "personId">): void {
   leaveHoldsToCharacter(core, personId);
   for (const post of nominationsView(core))
     nominationDecide(core, post.post, undefined, !post.candidates.length);

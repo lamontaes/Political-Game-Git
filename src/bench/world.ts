@@ -1,4 +1,4 @@
-import { purposeScene } from "../director/purpose-scene";
+import { purposeScene, sentencesOf } from "../director/purpose-scene";
 import { composeScene } from "../director/scene";
 import { openConversation } from "../director/conversation";
 import { SITUATION_LIBRARY } from "../director/scheduling";
@@ -429,6 +429,11 @@ type BuildOptions = {
    * story and first scene are drawn: the loading screen plays from it.
    */
   onWorld?: (core: CoreState, playerId: string | undefined) => void;
+  /**
+   * The bench's New game says whom the game opens on once the world is built
+   * (`openTheGame`, handler.ts), so the address is recorded then, for them.
+   */
+  opensLater?: true;
 };
 type Built = BenchWorld & { playerId?: string };
 
@@ -746,10 +751,17 @@ function* benchWorldStages(
   const director = createDirector({
     watch: [],
     storyWords: wordPrintedStory,
-    // A purpose stop opens only when its talk can be worded.
-    wordsPurpose: (state, self, personId, entry) =>
-      purposeScene(state, self, personId, entry, { includeHeld: true })
-        ?.kind !== "skipped",
+    // A purpose stop opens only when its talk can be worded, as play words it.
+    purposeWords: (state, self, personId, entry, { moment, keep }) => {
+      const scene = purposeScene(state, self, personId, entry, {
+        look: !keep,
+        ...(moment ? { moment } : {}),
+      });
+      if (!scene) return null;
+      return scene.kind === "skipped"
+        ? { skipped: scene.reason }
+        : { said: sentencesOf(scene.scene) };
+    },
     // A scene that opens a talk stops the day only when the talk says
     // something past its opener: the talk's own composer, looking only, with
     // the one the scene opens with and the moment as its occasion.
@@ -920,7 +932,7 @@ function* benchWorldStages(
   // The opening, told as a story from the records (owner, Oct 14, 2026): the
   // President's address and that night's news, composed once while the
   // world loads and kept on the director's ledger for the screens.
-  if (playerId)
+  if (playerId && !options.opensLater)
     director.ledger.opening = recordOpeningStory(core, playerId) ?? undefined;
   const placeId = place.context.jurisdiction.id;
   const residents = [...core.people.values()]

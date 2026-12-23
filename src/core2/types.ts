@@ -1366,6 +1366,8 @@ export interface CoreModule {
       meetingDate: string,
       billIds: readonly string[],
     ): void;
+    /** Puts a bill a member just filed on the body's next open agenda; the day it is taken up, or undefined for a body with no regular meetings. */
+    place(api: CoreAPI, billId: string): string | undefined;
   };
   /** Whether the House leader's refusal keeps a bill from the floor. */
   leaderRefusalReader?(api: CoreAPI, billId: string): boolean;

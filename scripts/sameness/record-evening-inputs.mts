@@ -23,7 +23,7 @@ import {
   buildBenchWorldInStages,
   OPENING_WARMUP_DAYS,
 } from "../../src/bench/world";
-import { openingArrivalMinute } from "../../src/bench/opening";
+import { openingArrivalMinute } from "../../src/director/opening-evening";
 import { roomIds } from "../../src/bench/scene";
 import {
   meetOverTalk,
