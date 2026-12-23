@@ -1096,8 +1096,12 @@ function evictionSubjects(
     ...recentMoments(core, director, speakerId),
     ...(together ? recentMoments(core, director, listenerId) : []),
   ].find(
-    // The record is the household's: it may name the other members too.
-    (m) => m.label === EVICTION_LABEL && m.causeId.startsWith(EVICTION_EVENT),
+    // The record names everyone who was put out. A relative who only heard of
+    // it has the same moment, and it was not their home.
+    (m) =>
+      m.label === EVICTION_LABEL &&
+      m.causeId.startsWith(EVICTION_EVENT) &&
+      core.durableLog.get(m.causeId)?.personIds.includes(speakerId) === true,
   );
   if (!core.modules.has(HOUSING_MODULE_ID)) return [];
   // A child of the house does not tell it.
