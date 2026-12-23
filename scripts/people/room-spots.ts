@@ -236,7 +236,6 @@ for (const scene of scenes) {
   // plate doesn't cover stay, each with its own mask, after the plate's own
   // spots; one within two head widths of a plate spot is that spot, except
   // a podium the plate doesn't paint.
-  // stopgapId: SG-PLAY-plate-overflow-spots
   const near = Math.max(...spots.map((s) => s.head.width)) * NEAR_HEADS;
   const kept = before
     // On a room already measured, only the spots past the plate's own.

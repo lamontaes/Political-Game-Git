@@ -11,9 +11,8 @@ import { townOutsideOf } from "../../../src/core2/opening-outside-market";
 import type { MortgageRow } from "../../../src/core2/housing-foreclosure";
 import { drawPlace } from "../../../scripts/core2-year/place";
 
-// A mortgaged owner household that leaves sells its home (replaces
-// SG-P15-moves-owners-stay): in the played world, in a place drawn from all
-// 56, the home goes on the market and stays the household's; when a buyer
+// A mortgaged owner household that leaves sells its home: in the played
+// world, in a place drawn from all 56, the home goes on the market and stays the household's; when a buyer
 // takes it and pays the household, the lender is paid off first from that
 // money, the surplus stays with the household, the mortgage ends, and every
 // dollar stays on someone's books.

@@ -53,7 +53,6 @@ export function inauguralStand(
  * otherwise it is a speech of welcome that moves no one's view. Said once for
  * the seat and the day. Null where the office gives none or the world keeps no
  * speech engine.
- * stopgapId: SG-WORDS-swearing-in-address-in-scene
  */
 export function giveInauguralAddress(
   core: CoreState,

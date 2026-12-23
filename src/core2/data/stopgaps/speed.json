@@ -1,19 +1,5 @@
 [
   {
-    "id": "SG-SPEED-hearer-groups",
-    "kind": "partial-model",
-    "file": "src/core2/hearer-groups.ts",
-    "line": 111,
-    "whatItFakes": "A full person nobody watches who hears a world candidate's speech takes the mean shift of their group of like hearers (place, lean, age band, how readily they yield), weighed by the members' mean closeness to the speaker, instead of their own; one who joins a group later takes its mean so far, and a grouped hearer does not weigh retelling it at home.",
-    "why": "Owner, Nov 9: \"not to track everything at every day\"; the level-of-detail design (docs/speed/off-screen-campaigns-as-results.md, stage 1 step 1). Per-listener speech delivery was most of a campaign event's cost.",
-    "addedBy": "speed",
-    "addedAt": "2026-11-09",
-    "replacement": "Dropped Nov 10, 2026 (too in depth, owner): the estimate stays as the game's answer. Was: Opening a grouped hearer builds their own detail (that they came, what they heard) from the group's result and the record ids (step 3), and a household retelling read by group.",
-    "status": "resolved",
-    "resolvedAt": "2026-11-10",
-    "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
-  },
-  {
     "id": "SG-SPEED-results-mode-daily-work",
     "kind": "partial-model",
     "file": "src/core2/life.ts",

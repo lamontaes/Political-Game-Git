@@ -11,8 +11,7 @@
  * that lost 30% or more of their jobs and none in other separators (section
  * 3.4); the jobs engine keeps no firm peak to test that, but it lets the
  * long-tenured go only after everyone it values less, so a layoff of a worker
- * with years on the job is a deep cut (stopgap SG-HEALTH-own-records-counted
- * names the approximation). Read-only.
+ * with years on the job is a deep cut (an approximation). Read-only.
  */
 import { daysBetweenText } from "./kernel/dates";
 import { jobChangesOfKind, jobPaidSince } from "./jobs-reads";

@@ -1,6 +1,6 @@
 /**
- * Households that move into the played town find a home (stopgap
- * SG-WORLD-housing-new-home-buyers retired, built with #9117). Played in a
+ * Households that move into the played town find a home (built with
+ * #9117). Played in a
  * place drawn from all 56 on a seed nobody chose (GOLDEN_PATH_SEED pins one;
  * the pin was Bastrop, Louisiana), on the second of March of its first year,
  * after February's arrivals and before March's housing review: every newcomer

@@ -16,7 +16,7 @@
       "salesCostEstimated": false,
       "creditLineDaysParameter": null,
       "ownPriceElasticityParameter": "businessOwnPriceElasticity",
-      "stopgapIds": ["SG-P8-business-books-priors", "SG-P8-farm-sector"],
+      "stopgapIds": ["SG-P8-business-books-priors"],
       "sector": "mining-logging",
       "sectorSource": "NAICS 11 (agriculture, forestry, fishing) has no sector of its own in the country tier's list; the tier's natural-resources sector, mining-logging, is the nearest (BLS QCEW groups NAICS 11 and 21 as natural resources)."
     },

@@ -72,7 +72,6 @@
     {
       "field": "occupation-mix-and-coverage",
       "tag": "TUNABLE",
-      "stopgapId": "SG-P8-authored-job-mix",
       "estimatedFrom": "Sourced county/state/national workplace mix is combined with inherited authored workplace and role proportions. Each represented role keeps its full-mix share; unsupported mass is omitted rather than renormalized.",
       "calibrationGap": "No measured private sector-to-SOC staffing matrix, complete suppressed sector cells or all-jurisdiction local coverage. Omitted source mass is a representational gap, not observed unemployment.",
       "spread": {

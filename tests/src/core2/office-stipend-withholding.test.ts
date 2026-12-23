@@ -1,6 +1,6 @@
 /**
  * A part-time seat's stipend is taxed as a paycheck is (pool item
- * office-stopgap-office-day-official-pay, SG-OFFICE-stipend-transfer): in a
+ * office-stopgap-office-day-official-pay): in a
  * place drawn from all 56, the town as the player gets it, played through two
  * paydays. A stipend paid to a council member or commissioner leaves a
  * withholding record whose lines go to the treasuries that exist, and the
