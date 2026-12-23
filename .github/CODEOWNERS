@@ -473,6 +473,7 @@
 /tests/src/core2/civic-inputs.ts @lamontaes
 /tests/src/core2/staff-dismissal-after-attendance.test.ts @lamontaes
 /tests/src/core2/staff-player-clock.test.ts @lamontaes
+/tests/src/core2/president-dies.test.ts @lamontaes
 /tests/src/core2/succession.test.ts @lamontaes
 
 # Governing: the officeholder's day (governing)

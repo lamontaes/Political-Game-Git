@@ -14,7 +14,7 @@
 import { addDays, makeIsoDate } from "../kernel/dates";
 import data from "../data/electorate/national-opinion.json";
 import type { CoreAPI, CoreModule, CoreState } from "../types";
-import { termOnSeat } from "../offices-reads";
+import { endedTermsOnSeat, officeById, termOnSeat } from "../offices-reads";
 
 export const NATIONAL_OPINION_MODULE_ID = "national-opinion";
 const RUN_KIND = "national-opinion";
@@ -35,7 +35,6 @@ export function opinionParameter(key: string): number {
 /** The president's seat (the offices engine's id). */
 const PRESIDENT_SEAT = "seat:US:president";
 
-/** The sitting president's term and the race that seated them, from the offices engine's own table. */
 export interface PresidentElection {
   readonly termId: string;
   /** The general election's day. */
@@ -46,14 +45,33 @@ export interface PresidentElection {
   readonly inauguration: string;
 }
 
+/** January 20 of the year so many after a general election's. */
+const januaryAfter = (electionDate: string, years = 1) =>
+  `${Number(electionDate.slice(0, 4)) + years}-01-20`;
+
+/**
+ * The race that seated the sitting president, from the offices engine's own
+ * table. A successor serves out the term their predecessor was elected to, so
+ * that race is on the predecessor's row: the one won for the term that ends
+ * when the successor's does.
+ */
 export function presidentElection(api: CoreAPI): PresidentElection | undefined {
-  const term = termOnSeat(api, PRESIDENT_SEAT);
+  const serving = termOnSeat(api, PRESIDENT_SEAT);
+  const years = serving && officeById(api, serving.officeId)?.termYears;
+  const term = serving?.elected
+    ? serving
+    : endedTermsOnSeat(api, PRESIDENT_SEAT).find(
+        (row) =>
+          row.elected &&
+          years &&
+          serving?.endDate === januaryAfter(row.elected.date, 1 + years),
+      );
   if (!term?.elected) return undefined;
   return {
     termId: term.id,
     date: term.elected.date,
     share: term.elected.share,
-    inauguration: `${Number(term.elected.date.slice(0, 4)) + 1}-01-20`,
+    inauguration: januaryAfter(term.elected.date),
   };
 }
 
