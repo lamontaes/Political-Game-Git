@@ -30,7 +30,7 @@ import { stateTwoPartyVotes } from "../electorate-places";
 import { keptStateRightShare } from "../place-leans";
 import { viewOn } from "./views";
 import { enactLaw, lawChain } from "./laws";
-import { turnoutOn, VOTING_MODULE_ID } from "./voting";
+import { turnoutsOn, VOTING_MODULE_ID } from "./voting";
 import { stateActEffectiveDate } from "./laws";
 import { BALLOT_MEASURES_MODULE_ID, table } from "./ballot-measures-reads";
 export {
@@ -155,7 +155,7 @@ function countMeasure(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
     .sort((a, b) => a.id.localeCompare(b.id));
   const turnedOut = votedToday(api);
   const lean0 = townLean(api);
-  for (const voter of adults) {
+  const asked = adults.map((voter) => {
     const lean = personLean(api.state.people, voter, lean0);
     // Their traits' lean toward change over keeping things as they are, at the decision's weight.
     const traitLean = decisionLean(
@@ -180,10 +180,12 @@ function countMeasure(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       "probability",
       (withTerm) => ((withTerm ? support : view) > 0 ? 1 : 0),
     );
-    const t = turnoutOn(api, voter, {
-      yes: { total: support },
-      no: { total: -support },
-    });
+    const appeal = { yes: { total: support }, no: { total: -support } };
+    return { voter, appeal, lean, support, trait };
+  });
+  const went = turnoutsOn(api, asked);
+  for (const [i, { voter, lean, support, trait }] of asked.entries()) {
+    const t = went[i]!;
     const votes = turnedOut.has(voter.id) || t.votes;
     const choice = !votes
       ? null
