@@ -11,6 +11,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { playAs, playDays } from "../../support/office-play";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { PLATFORM_QUESTIONS } from "../../../src/core2/campaign-data";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -113,3 +114,42 @@ it("an ask to the seated player waits for their answer; agreeing files the bill 
     `no drawn place in ${DRAWS} had a seated council and an allowed question (seed ${seed}): ${tried.join("; ")}`,
   );
 }, 900_000);
+
+// An Advanced start steps into someone the game did not begin with, so the
+// world's own player id is not theirs. The ask still waits for whoever is
+// being played.
+it("an ask to a council member picked under Advanced waits for their answer too", () => {
+  const play = playAs("council", `${seed}:advanced`);
+  const { core, personId, where } = play;
+  const api = coreAPI(core);
+  playDays(play, 1);
+  expect(core.playerId, `${where}: the game began with someone else`).not.toBe(
+    personId,
+  );
+  const seat = townSeats(api).find((s) => s.holder?.personId === personId)!;
+  const provision = PLATFORM_QUESTIONS.map((question): Provision => ({
+    kind: "policy-question",
+    question,
+    value: 1,
+  })).find((p) => authorityFor(api, p).allowed);
+  expect(provision, `${where}: nothing the council may decide`).toBeDefined();
+  const asker = [...core.people.values()]
+    .filter((p) => p.alive && p.id !== personId && p.tier !== "husk")
+    .sort(
+      (a, b) => b.knownIds.size - a.knownIds.size || a.id.localeCompare(b.id),
+    )[0]!;
+  const ask = askToCarry(api, {
+    askerId: asker.id,
+    memberId: personId,
+    bodyOfficeId: seat.office.id,
+    provisions: [provision!],
+  });
+  expect(ask.awaitingPlayer, `${where}: the game answered for the player`).toBe(
+    true,
+  );
+  expect(ask.billId, `${where}: a bill was filed before the answer`).toBeNull();
+  expect(
+    carryAsksAwaiting(api).map((r) => r.id),
+    where,
+  ).toContain(ask.id);
+}, 300_000);

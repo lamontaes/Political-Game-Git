@@ -1,3 +1,4 @@
+import { isExplicitlyControlledPersonV1 } from "../player-control-state-v1";
 import type {
   GovernmentLevelWithTownship,
   GovernmentLevel,
@@ -4222,7 +4223,10 @@ export function askToCarry(
   const carried = position.total + standing > 0;
   // The engine offers, the player decides: an ask to the controlled member is
   // held as a request, and nothing is filed or dropped until they answer.
-  const toPlayer = input.memberId === (api.state as CoreState).playerId;
+  // Whoever is being played, the person the game began with or one picked later.
+  const toPlayer =
+    input.memberId === (api.state as CoreState).playerId ||
+    isExplicitlyControlledPersonV1(api.state, input.memberId);
   const bill =
     carried && !toPlayer
       ? draftBill(api, {
