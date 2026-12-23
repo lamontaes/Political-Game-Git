@@ -33,7 +33,7 @@ checked:
 
 **Waits on.** Nothing.
 
-**Files.** src/director/speech-outline.ts, data/english/parts/outline.json, tests/src/director/speech-outline.test.ts
+**Files.** src/director/speech-outline.ts, data/english/inaugural.json, tests/src/director/speech-outline.test.ts
 
 **Notes.** Filed by the Speeches builder (D) from the Words lead's round 6 read of #9074.
 

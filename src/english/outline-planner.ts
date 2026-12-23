@@ -10,7 +10,7 @@
  * (owner, Nov 23: "this is all following the same grammatical pattern").
  *
  * Each move is worded by the English engine (`renderGroundedEnglish`) from
- * the planner's bank (`data/english/parts/outline.json`): a piece plays only
+ * the planner's bank (`data/english/parts/outline-call.json` and its siblings): a piece plays only
  * where its facts hold, and a piece that leans on the sentence before it
  * ("That is why ...", "It ...") names the moves it may follow in `after`, so
  * it is never said cold (owner, Nov 23: "It. What is it?"). A piece is said
@@ -22,7 +22,6 @@
  * recorded traits.
  */
 import outlineData from "../../data/english/outlines.json" with { type: "json" };
-import outlineBank from "../../data/english/parts/outline.json" with { type: "json" };
 import outlineLoadingBank from "../../data/english/parts/outline-loading.json" with { type: "json" };
 import outlineCallBank from "../../data/english/parts/outline-call.json" with { type: "json" };
 import outlineLocalBank from "../../data/english/parts/outline-local.json" with { type: "json" };
@@ -240,7 +239,6 @@ interface TellingPart {
 
 /** Every piece of the planner's bank, as written (the address record re-says its pieces from these). */
 export const OUTLINE_BANK_PARTS: readonly TellingPart[] = [
-  outlineBank,
   // Each Story writer's own bank (owner, Nov 24: more Story writers), so
   // their branches never meet in one file; the planner reads them as one.
   outlineLoadingBank,

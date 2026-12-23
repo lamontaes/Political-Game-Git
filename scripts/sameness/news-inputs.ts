@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- reads recorded telling inputs */
 /**
  * The news writer's gate inputs (the Story lead, Nov 24), built from the
- * six packet worlds' inaugural inputs: the address story's facts are the
+ * six packet worlds' State of the Union inputs: the address story's facts are the
  * address's own (the President, the stand, a line of the speech).
- * Synthetic beyond the inaugural's facts, so they speak to sentence frames
+ * Synthetic beyond that speech's facts, so they speak to sentence frames
  * only, which is what the gate measures.
  * Run: node --import tsx scripts/sameness/news-inputs.ts
  */
@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const fact = (text: string) => ({ text, sourceRecordIds: ["record:gate"] });
 const rows: any[] = readFileSync(
-  "scripts/sameness/inputs/inaugural-six.jsonl",
+  "scripts/sameness/inputs/state-of-the-union-six.jsonl",
   "utf8",
 )
   .trim()

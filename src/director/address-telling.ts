@@ -11,19 +11,14 @@
  * a body; docs/research/first-evening-2026-11-24.md).
  */
 import { fullName } from "../english/said-as";
-import { factsMadeWith } from "./life-news";
 import speechOutlines from "./data/speech-outlines.json" with { type: "json" };
 import type { EntityId } from "../core2/kernel/brands";
-import {
-  officialsIn,
-  PRESIDENT_FACT,
-  type OfficialRow,
-} from "../core2/modules/officials";
+import { officialsIn, type OfficialRow } from "../core2/modules/officials";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import { daysBetweenText } from "../core2/kernel/dates";
 import { termLeft } from "./address-story";
-import type { CoreState, PersonId, PersonState } from "../core2/types";
+import type { CoreState, PersonState } from "../core2/types";
 import type { GroundedEnglishFact } from "../english/grounded-english";
 import {
   DISASTER_WORDS,
@@ -100,7 +95,6 @@ function planFacts(plan: SpeechPlan): Facts {
 
 /** The kinds of speech told through the outline planner: each has a row in data/english/outlines.json and one in src/director/data/speech-outlines.json. */
 export type AddressTellingKind =
-  | "inaugural"
   | "state-of-the-union"
   | "state-of-the-state"
   | "town-address"
@@ -136,10 +130,8 @@ export function addressFacts(
   // A term not yet a year old has no year behind it to look back on: the
   // planner's gates (outlines.json) refuse a piece that says "this year" about
   // it (SL11; the address of 2025-03-04, six weeks after the oath, said "This
-  // year the worst disaster to hit the country was the fires"). The inaugural
-  // is the term's first day and has its own pieces.
+  // year the worst disaster to hit the country was the fires").
   const underAYear =
-    kind !== "inaugural" &&
     !!term?.startDate &&
     daysBetweenText(term.startDate, core.date) <
       coreAPI(core).parameter("daysPerMeanYear");
@@ -161,18 +153,6 @@ export function addressFacts(
     const vicePerson = vice ? core.people.get(vice.id) : undefined;
     if (vice && vicePerson)
       facts["vice-president"] = fact(fullName(vicePerson), [vice.id]);
-  }
-  if (kind === "inaugural" && official) {
-    facts["took-oath"] = fact("yes", [occasionId, official.id]);
-    const elected = factsMadeWith(core, person.id as PersonId).find(
-      (row) => row.kind === PRESIDENT_FACT.elected,
-    );
-    if (
-      elected &&
-      Number(elected.facts?.year) ===
-        Number(core.date.slice(P.zero, core.date.indexOf("-"))) - P.one
-    )
-      facts["elected-last-fall"] = fact("yes", [elected.id]);
   }
   // The theme said is the argued point's own family, so the speech never
   // names one subject and argues another (a crisis address answers with a
@@ -421,34 +401,4 @@ export function presidentSpeaker(
     jurisdiction: "US",
     serviceStart: official.serviceStart,
   };
-}
-
-/** What the inaugural is told from (the sameness gate's inputs read it). */
-export function inauguralTelling(
-  core: CoreState,
-  president: PersonState,
-  official: OfficialRow,
-  inaugurationId: string,
-): AddressTelling {
-  return addressTelling(
-    core,
-    "inaugural",
-    presidentSpeaker(president, official),
-    inaugurationId,
-  );
-}
-
-/** The inaugural as told; null when a required section cannot be said. */
-export function tellInaugural(
-  core: CoreState,
-  president: PersonState,
-  official: OfficialRow,
-  inaugurationId: string,
-): { sentences: OpeningSentence[]; plan: SpeechPlan } | null {
-  return tellAddress(
-    core,
-    "inaugural",
-    presidentSpeaker(president, official),
-    inaugurationId,
-  );
 }
