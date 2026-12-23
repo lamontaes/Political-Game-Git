@@ -67,6 +67,7 @@ export interface KinHouseholdInput {
 const fullNameKey = (given: string, family: string) =>
   `${given.toLowerCase()}|${family.toLowerCase()}`;
 // Engineering bound on drawing a name again; each draw removes one given name from the pool.
+const MAX_NAME_REDRAWS = 50;
 
 export type KinNamer = (input: {
   stableKey: string;
@@ -1111,6 +1112,7 @@ export function buildOpeningKin(
       for (
         let tries = 0;
         usedNames.has(fullNameKey(named.givenName, named.familyName)) &&
+        tries < MAX_NAME_REDRAWS;
         tries += 1
       ) {
         taken.push(named.givenName);

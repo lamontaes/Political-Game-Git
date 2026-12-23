@@ -1651,12 +1651,13 @@ export function coreAPI(core: CoreState): CoreAPI {
       // Their parents could have had them on the chosen day (parent-ages.ts):
       // where it falls too early for the younger one, that one is older.
       const parents = relatives(["parent", "other-parent"]);
-      const born = () => parents.map((row) => row.birthDate!);
-      while (parents.length && !canBeParentsOn(born(), identity.birthDate)) {
-        const younger = parents.reduce((a, b) =>
-          a.birthDate! >= b.birthDate! ? a : b,
-        );
-        younger.birthDate = yearsBefore(younger.birthDate!, 1);
+      const parentBirths = parents.map((row) => makeIsoDate(row.birthDate!));
+      while (
+        parents.length &&
+        !canBeParentsOn(parentBirths, identity.birthDate)
+      ) {
+        const younger = parentBirths.indexOf([...parentBirths].sort().at(-1)!);
+        parentBirths[younger] = yearsBefore(parentBirths[younger]!, 1);
       }
       // And they could have had their own children when those were born.
       const kids = relatives(["child"]).flatMap((row) => {
@@ -1674,9 +1675,6 @@ export function coreAPI(core: CoreState): CoreAPI {
           ),
         ),
       );
-      kids.forEach((row, i) => {
-        row.birthDate = kidBirths[i]!;
-      });
       // Brothers and sisters stay born months apart from the chosen birthday:
       // one drawn too close moves, keeping their age where their year allows.
       const siblings = (actor.pastFacts ?? []).flatMap((fact) => {
@@ -1690,10 +1688,14 @@ export function coreAPI(core: CoreState): CoreAPI {
         core.startedAt,
         siblings.map((row) => row.birthDate),
         siblings.map(() =>
-          parents.length ? earliestChildBirth(born()) : undefined,
+          parents.length ? earliestChildBirth(parentBirths) : undefined,
         ),
         [identity.birthDate],
       );
+      const dated = [...parentBirths, ...kidBirths, ...births];
+      [...parents, ...kids, ...siblings].forEach((row, i) => {
+        row.birthDate = dated[i]!;
+      });
       // Nobody else in the player's family carries the chosen full name: the
       // household and relatives who took the family name keep their given
       // names, and the brothers and sisters are renamed around them.
@@ -1714,8 +1716,7 @@ export function coreAPI(core: CoreState): CoreAPI {
             : [];
         }),
       ];
-      siblings.forEach((row, i) => {
-        row.birthDate = births[i]!;
+      siblings.forEach((row) => {
         // A brother or sister living elsewhere carries the family name too (C27).
         if (row.familyName === drawn) row.familyName = family;
         if (!row.alive) return;
