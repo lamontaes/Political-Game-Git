@@ -1,5 +1,8 @@
 import { readdirSync, readFileSync } from "fs";
 import path from "path";
+import { factShares } from "../../../scripts/words/fact-share";
+import { READINGS, type Readings } from "../../../scripts/words/talk-claims";
+import { dayParts } from "../../../src/director/day-part";
 import { describe, expect, it } from "vitest";
 import baseline from "./line-inserts-baseline.json";
 
@@ -26,16 +29,23 @@ import baseline from "./line-inserts-baseline.json";
  *    sentence are excused when one of its required parts carries an insert
  *    in every wording, since then no joined sentence can lack one;
  *
- * What is NOT excused any more: a line "the world places". From Nov 14 to
- * Nov 16, 2026 a fixed line whose every use carried a condition on a fact, a
- * caused scene purpose or a record-raised subject was left out of the count
- * (owner's card of Nov 14, 06:38Z, on padded names). By Nov 16 that excuse
- * covered 5,339 lines. Asked whether to keep excusing them, the owner answered
- * (Nov 16, relayed by the CTO on the Story thread, issue #9750): "No. Count
- * them again and rewrite them with inserts", with the note "either that or
- * remove them and start fresh". So they are counted again here, by bank, and
- * each rewrite or deletion lowers its bank's count. The padded-name check
- * below (the other half of his Nov 14 card) stands.
+ *  - a line that names the one fact that makes it true of the person saying
+ *    it (owner, Dec 23, 2026: "Change the rule"). Four things must hold:
+ *     1. Its reading in data/english/talk-claims.json, the file the claims
+ *        check reads, rests one piece of the line on one scene fact
+ *        (`restsOn: { fact }`). A use's own condition is not enough.
+ *     2. Every use requires that fact, so the line can't play without it.
+ *     3. The fact is not true of nearly everybody. How common each fact is
+ *        was counted by playing drawn towns (data/english/fact-share.json);
+ *        one in COMMON_SHARE of the talks or more is too common, and a fact
+ *        nobody has counted doesn't pass.
+ *     4. It is not only the hour, the day or the weather.
+ *    Code can't tell whether the words are about the fact. The check prints
+ *    every line it lets through with its fact, for a person to read.
+ *
+ * This is narrower than the excuse of Nov 14 to 16, 2026, which let through
+ * any line with any condition on it and covered 5,339 lines. A line whose
+ * reading says it claims nothing (a question, an offer) is still counted.
  *
  * What is read: every part of every bank under data/english/parts. Every
  * other line with no insert is counted by bank in
@@ -53,6 +63,55 @@ const INSERT = /\{[^{}\s]+\}/;
 const SHORT_WORDS = 3;
 /** The banks that hold the names of actions the player picks. */
 const ACTION_NAME_BANKS: readonly string[] = ["choice-names"];
+
+/** The bank whose facts fact-share.json counts; another bank's fact of the same name may mean something else. */
+const COUNTED_BANK = "scene-talk";
+/** A fact in this share of the talks counted, or more, says nothing about the person in front of the player. */
+const COMMON_SHARE = 1 / 2;
+const MINUTES_IN_A_DAY = 24 * 60;
+/** Facts that say only when or where the talk happens. */
+const WHEN_OR_WHERE: ReadonlySet<string> = new Set([
+  ...Array.from({ length: MINUTES_IN_A_DAY }, (_, minute) =>
+    dayParts(minute),
+  ).flat(),
+  "day-after",
+  "outdoors",
+]);
+
+/** The one fact that makes a line true of the person saying it, or why it names none that will do. */
+export function factOf(
+  bank: string,
+  part: BankPart,
+  readings: Readings = READINGS,
+  shares: ReadonlyMap<string, number> = factShares(),
+): { readonly fact: string } | { readonly no: string } {
+  const pieces = readings[part.key ?? ""];
+  if (!pieces) return { no: "it names no fact" };
+  if (pieces.map((piece) => piece.words).join(" ") !== part.text)
+    return { no: "its reading is not of these words" };
+  const facts = new Set(
+    pieces.flatMap(({ restsOn }) =>
+      restsOn && "fact" in restsOn ? [restsOn.fact] : [],
+    ),
+  );
+  if (facts.size !== 1) return { no: `it names ${facts.size} facts` };
+  const fact = [...facts][0]!;
+  if (WHEN_OR_WHERE.has(fact)) return { no: `"${fact}" is only when or where` };
+  const uses = part.uses ?? [];
+  if (
+    !uses.length ||
+    !uses.every((use) =>
+      [...(use.requiresFacts ?? []), ...(use.onlyWhen ?? [])].includes(fact),
+    )
+  )
+    return { no: `it can play when "${fact}" is false` };
+  const share = bank === COUNTED_BANK ? shares.get(fact) : undefined;
+  if (share === undefined)
+    return { no: `nobody has counted how common "${fact}" is` };
+  return share >= COMMON_SHARE
+    ? { no: `"${fact}" is true of nearly everybody` }
+    : { fact };
+}
 
 /** Whether a line's text carries at least one insert. */
 export function hasInsert(text: string): boolean {
@@ -117,10 +176,11 @@ export function excusedAs(
   bank: string,
   part: BankPart,
   composed: ReadonlySet<string>,
-): "short" | "action-name" | "joined" | null {
+): "short" | "action-name" | "joined" | "names-its-fact" | null {
   if (ACTION_NAME_BANKS.includes(bank)) return "action-name";
   if (wordsIn(part.text ?? "") <= SHORT_WORDS) return "short";
   if (part.piece && composed.has(part.piece.of)) return "joined";
+  if ("fact" in factOf(bank, part)) return "names-its-fact";
   return null;
 }
 
@@ -169,6 +229,85 @@ describe("every bank line carries an insert from the world's records", () => {
           `${bank}: lower ${n} to ${found[bank]?.length ?? 0} in tests/guards/english/line-inserts-baseline.json`,
       );
     expect(stale).toEqual([]);
+  });
+
+  it("lets a line stand when it names the uncommon fact that makes it true", () => {
+    const key = "scene-talk.test.payday";
+    const text = "I get paid Friday.";
+    const shares = new Map([
+      ["payday-friday", 0.1],
+      ["adult", 1],
+      ["evening", 0.1],
+    ]);
+    const check = (
+      fact: string | null,
+      uses: readonly BankPartUse[],
+      bank = "scene-talk",
+    ) =>
+      factOf(
+        bank,
+        { key, text, uses },
+        fact ? { [key]: [{ words: text, restsOn: { fact } }] } : {},
+        shares,
+      );
+    const needs = (fact: string) => ({ requiresFacts: [fact] });
+    const good = needs("payday-friday");
+    expect(check("payday-friday", [good])).toEqual({ fact: "payday-friday" });
+    expect(check("payday-friday", [{ onlyWhen: ["payday-friday"] }])).toEqual({
+      fact: "payday-friday",
+    });
+    // A condition on the use names nothing: that was the November excuse.
+    expect(check(null, [good])).toHaveProperty("no");
+    // Too common, only a time of day, or never counted.
+    expect(check("adult", [needs("adult")])).toHaveProperty("no");
+    expect(check("evening", [needs("evening")])).toHaveProperty("no");
+    expect(check("rare", [needs("rare")])).toHaveProperty("no");
+    expect(check("payday-friday", [good], "conversation")).toHaveProperty("no");
+    // One use that doesn't need the fact, a use that rules it out, or no use at all.
+    expect(check("payday-friday", [good, {}])).toHaveProperty("no");
+    expect(
+      check("payday-friday", [{ excludesFacts: ["payday-friday"] }]),
+    ).toHaveProperty("no");
+    expect(check("payday-friday", [])).toHaveProperty("no");
+    // A line read as claiming nothing, or whose words changed since it was read.
+    const read = (pieces: Readings[string]) =>
+      factOf(
+        "scene-talk",
+        { key, text, uses: [good] },
+        { [key]: pieces },
+        shares,
+      );
+    expect(read([{ words: text, claimsNothing: "ask" }])).toHaveProperty("no");
+    expect(
+      read([
+        { words: "I get paid Monday.", restsOn: { fact: "payday-friday" } },
+      ]),
+    ).toHaveProperty("no");
+  });
+
+  it("knows from the towns played that an adult is nearly everybody", () => {
+    expect(factShares().get("adult")).toBeGreaterThanOrEqual(COMMON_SHARE);
+  });
+
+  it("lists the lines that stand on a fact, for a person to read", () => {
+    const parts = (
+      JSON.parse(
+        readFileSync(path.join(ROOT, BANK_DIR, `${COUNTED_BANK}.json`), "utf8"),
+      ) as { parts: readonly BankPart[] }
+    ).parts.filter((part) => !hasInsert(part.text ?? ""));
+    const composed = sentencesWithAnInsert(parts);
+    const standing = parts
+      .filter(
+        (part) => excusedAs(COUNTED_BANK, part, composed) === "names-its-fact",
+      )
+      .map((part) => {
+        const found = factOf(COUNTED_BANK, part);
+        return `${"fact" in found ? found.fact : ""}: "${part.text}"`;
+      });
+    process.stdout.write(
+      `LINES STANDING ON A FACT: ${standing.length}\n${standing.map((line) => `  ${line}\n`).join("")}`,
+    );
+    expect(standing.every((line) => !line.startsWith(":"))).toBe(true);
   });
 
   it("tells a line with an insert from one without", () => {
