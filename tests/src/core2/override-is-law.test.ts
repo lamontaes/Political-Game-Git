@@ -9,6 +9,7 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { chooseOverrideVote } from "../../../src/bench/bill-stage";
+import { billPaper } from "../../../src/bench/legislature";
 import { DevMode } from "../../../src/bench/dev-mode";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
@@ -206,10 +207,11 @@ describe(`a veto beaten at a later meeting is law (seed ${seed})`, () => {
           );
         expect(rowOf(), `${where}: no law while it waits`).toBeUndefined();
         while (overridePending(api, bill.id)) nextDay();
-        const beatenOn = core.date;
-        expect(beatenOn > vetoedOn, `${where}: a later day`).toBe(true);
         expect(billOf(api, bill.id).status, where).toBe("overridden");
         expect(said(), `${where}: once it is law`).toEqual(["bill-passed"]);
+        // The bill's page dates it by the vote, not by the veto.
+        const beatenOn = billPaper(core, bill.id).decision!.decidedOn!;
+        expect(beatenOn, where).toBe(addDays(makeIsoDate(vetoedOn), window));
 
         const law = rowOf();
         expect(law, `${where}: the beaten veto wrote the law`).toBeDefined();
