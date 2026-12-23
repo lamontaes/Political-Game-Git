@@ -5298,6 +5298,7 @@
   "minorParentAgeGapYears": {
     "value": 2,
     "tag": "TUNABLE",
+    "role": "coefficient",
     "citation": "The most years between a child's two parents where either was under the adult age on the day of the birth (the CTO, Dec 22, 2026).",
     "spread": {
       "low": 1,
