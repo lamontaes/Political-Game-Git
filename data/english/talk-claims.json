@@ -1,6 +1,7 @@
 {
   "schema": "talk-claims/1",
-  "about": "What each spoken line claims, read by a person. A line's pieces, in order, are the whole line. A piece that states something about a person, a place or something that already happened names the record it rests on (restsOn). A small detail names the record it is a detail of (detailOf) and what kind of detail it is. A promise names what the game keeps it with (promise). Any other piece says why it claims nothing. scripts/words/talk-claims.ts checks a talk against these, and fails a line that is not here. Only the party's meeting invitation has been read so far.",
+  "about": "What each spoken line claims, read by a person. A line's pieces, in order, are the whole line. A piece that states something about a person, a place or something that already happened names the record it rests on (restsOn). A small detail names the record it is a detail of (detailOf) and what kind of detail it is. A promise names what the game keeps it with (promise). Any other piece says why it claims nothing. scripts/words/talk-claims.ts checks a talk against these, and fails a line that is not here. Only the party's meeting invitation has been read so far. aboutSpeaker lists the scene facts that say something about the person speaking, and what; the check on lines with nothing filled in reads it.",
+  "aboutSpeaker": {},
   "lines": {
     "scene-talk.narrate-narrate.the-phone-rings-it-s-name-who-chairs-the-party-party": [
       {

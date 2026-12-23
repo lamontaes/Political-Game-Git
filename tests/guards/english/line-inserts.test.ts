@@ -1,8 +1,14 @@
 import { readdirSync, readFileSync } from "fs";
 import path from "path";
-import { factShares } from "../../../scripts/words/fact-share";
-import { READINGS, type Readings } from "../../../scripts/words/talk-claims";
-import { dayParts } from "../../../src/director/day-part";
+import {
+  factShares,
+  type FactShareFile,
+} from "../../../scripts/words/fact-share";
+import {
+  ABOUT_SPEAKER,
+  READINGS,
+  type Readings,
+} from "../../../scripts/words/talk-claims";
 import { describe, expect, it } from "vitest";
 import baseline from "./line-inserts-baseline.json";
 
@@ -35,11 +41,14 @@ import baseline from "./line-inserts-baseline.json";
  *        check reads, rests one piece of the line on one scene fact
  *        (`restsOn: { fact }`). A use's own condition is not enough.
  *     2. Every use requires that fact, so the line can't play without it.
- *     3. The fact is not true of nearly everybody. How common each fact is
- *        was counted by playing drawn towns (data/english/fact-share.json);
- *        one in COMMON_SHARE of the talks or more is too common, and a fact
- *        nobody has counted doesn't pass.
- *     4. It is not only the hour, the day or the weather.
+ *     3. A reader has marked the fact as being about the speaker (`aboutSpeaker`
+ *        in the same file, with what it says about them). The hour, the date,
+ *        a phone call or the reason the scene came up is about the scene, and
+ *        would fit whoever is standing in it. A fact not marked doesn't pass.
+ *     4. The fact is not true of nearly everybody. The talks in drawn towns
+ *        were played and counted (data/english/fact-share.json); a fact in
+ *        COMMON_SHARE of them or more is too common. A fact in none of them
+ *        is rare, which is what a personal fact usually is.
  *    Code can't tell whether the words are about the fact. The check prints
  *    every line it lets through with its fact, for a person to read.
  *
@@ -68,15 +77,8 @@ const ACTION_NAME_BANKS: readonly string[] = ["choice-names"];
 const COUNTED_BANK = "scene-talk";
 /** A fact in this share of the talks counted, or more, says nothing about the person in front of the player. */
 const COMMON_SHARE = 1 / 2;
-const MINUTES_IN_A_DAY = 24 * 60;
-/** Facts that say only when or where the talk happens. */
-const WHEN_OR_WHERE: ReadonlySet<string> = new Set([
-  ...Array.from({ length: MINUTES_IN_A_DAY }, (_, minute) =>
-    dayParts(minute),
-  ).flat(),
-  "day-after",
-  "outdoors",
-]);
+/** How many talks must have been counted before a fact in none of them can be called rare. */
+const FEWEST_TALKS = 40;
 
 /** The one fact that makes a line true of the person saying it, or why it names none that will do. */
 export function factOf(
@@ -84,6 +86,7 @@ export function factOf(
   part: BankPart,
   readings: Readings = READINGS,
   shares: ReadonlyMap<string, number> = factShares(),
+  aboutSpeaker: Readonly<Record<string, string>> = ABOUT_SPEAKER,
 ): { readonly fact: string } | { readonly no: string } {
   const pieces = readings[part.key ?? ""];
   if (!pieces) return { no: "it names no fact" };
@@ -96,7 +99,8 @@ export function factOf(
   );
   if (facts.size !== 1) return { no: `it names ${facts.size} facts` };
   const fact = [...facts][0]!;
-  if (WHEN_OR_WHERE.has(fact)) return { no: `"${fact}" is only when or where` };
+  if (!aboutSpeaker[fact])
+    return { no: `no reader has marked "${fact}" as about the speaker` };
   const uses = part.uses ?? [];
   if (
     !uses.length ||
@@ -105,10 +109,9 @@ export function factOf(
     )
   )
     return { no: `it can play when "${fact}" is false` };
-  const share = bank === COUNTED_BANK ? shares.get(fact) : undefined;
-  if (share === undefined)
-    return { no: `nobody has counted how common "${fact}" is` };
-  return share >= COMMON_SHARE
+  if (bank !== COUNTED_BANK)
+    return { no: `nobody has counted how common the ${bank} facts are` };
+  return (shares.get(fact) ?? 0) >= COMMON_SHARE
     ? { no: `"${fact}" is true of nearly everybody` }
     : { fact };
 }
@@ -237,8 +240,13 @@ describe("every bank line carries an insert from the world's records", () => {
     const shares = new Map([
       ["payday-friday", 0.1],
       ["adult", 1],
-      ["evening", 0.1],
+      ["apart", 0.3],
     ]);
+    const speaker = {
+      "payday-friday": "paid on Friday",
+      adult: "18 or older",
+      "new-child": "had a child",
+    };
     const check = (
       fact: string | null,
       uses: readonly BankPartUse[],
@@ -249,6 +257,7 @@ describe("every bank line carries an insert from the world's records", () => {
         { key, text, uses },
         fact ? { [key]: [{ words: text, restsOn: { fact } }] } : {},
         shares,
+        speaker,
       );
     const needs = (fact: string) => ({ requiresFacts: [fact] });
     const good = needs("payday-friday");
@@ -258,10 +267,11 @@ describe("every bank line carries an insert from the world's records", () => {
     });
     // A condition on the use names nothing: that was the November excuse.
     expect(check(null, [good])).toHaveProperty("no");
-    // Too common, only a time of day, or never counted.
+    // A fact no counted talk had is rare, so it stands.
+    expect(check("new-child", [needs("new-child")])).toHaveProperty("fact");
+    // Too common, about the call and not the caller, or in a bank not counted.
     expect(check("adult", [needs("adult")])).toHaveProperty("no");
-    expect(check("evening", [needs("evening")])).toHaveProperty("no");
-    expect(check("rare", [needs("rare")])).toHaveProperty("no");
+    expect(check("apart", [needs("apart")])).toHaveProperty("no");
     expect(check("payday-friday", [good], "conversation")).toHaveProperty("no");
     // One use that doesn't need the fact, a use that rules it out, or no use at all.
     expect(check("payday-friday", [good, {}])).toHaveProperty("no");
@@ -276,6 +286,7 @@ describe("every bank line carries an insert from the world's records", () => {
         { key, text, uses: [good] },
         { [key]: pieces },
         shares,
+        speaker,
       );
     expect(read([{ words: text, claimsNothing: "ask" }])).toHaveProperty("no");
     expect(
@@ -287,6 +298,12 @@ describe("every bank line carries an insert from the world's records", () => {
 
   it("knows from the towns played that an adult is nearly everybody", () => {
     expect(factShares().get("adult")).toBeGreaterThanOrEqual(COMMON_SHARE);
+    // Too few talks, and "in none of them" would say nothing.
+    const { towns } = JSON.parse(
+      readFileSync(path.join(ROOT, "data/english/fact-share.json"), "utf8"),
+    ) as FactShareFile;
+    const talks = Object.values(towns).reduce((sum, row) => sum + row.talks, 0);
+    expect(talks).toBeGreaterThanOrEqual(FEWEST_TALKS);
   });
 
   it("lists the lines that stand on a fact, for a person to read", () => {

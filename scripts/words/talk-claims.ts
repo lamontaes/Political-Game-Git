@@ -99,6 +99,9 @@ export interface Piece {
 }
 export type Readings = Readonly<Record<string, readonly Piece[]>>;
 export const READINGS = readingsFile.lines as Readings;
+/** The scene facts a reader has marked as being about the person speaking, and what each says of them. */
+export const ABOUT_SPEAKER: Readonly<Record<string, string>> =
+  readingsFile.aboutSpeaker;
 
 export type ClaimScene = Pick<
   PurposeScene,
