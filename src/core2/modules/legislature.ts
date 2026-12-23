@@ -6823,7 +6823,7 @@ function executiveAction(
   // A mayor vetoes only where the state's law gives the office a veto (and
   // above any population line), overridden by the state's own share.
   const mayorRule = executiveOffice?.kind === "mayor" ? mayorVeto(api) : null;
-  if (executive && (!mayorRule || mayorRule.veto)) {
+  if (executive && vetoHolder(api, bill)) {
     const key = memberKey(executive);
     const position = memberPosition(api, bill.id, key);
     const decided = table(api, "choices").get(
@@ -6918,7 +6918,7 @@ function budgetDesk(
 ): "signed" | "vetoed" | "overridden" | null {
   const { office, term: executive } = executiveOf(api, bill.bodyOfficeId);
   const mayorRule = office?.kind === "mayor" ? mayorVeto(api) : null;
-  if (!executive || (mayorRule && !mayorRule.veto)) return null;
+  if (!executive || !vetoHolder(api, bill)) return null;
   const key = memberKey(executive);
   if (
     key ===
@@ -7104,6 +7104,40 @@ function overrideNeeded(
     mayorRule?.plusOne
       ? Math.floor(n * share) + 1
       : Math.ceil(n * share - 1e-9);
+}
+
+/** The executive a passed bill goes to for a signature or a veto; undefined where no one holds one (a mayor whose state gives them none, an empty office). */
+export function vetoHolder(api: CoreAPI, bill: BillRow): TermRow | undefined {
+  const { office, term } = executiveOf(api, bill.bodyOfficeId);
+  return office?.kind === "mayor" && !mayorVeto(api).veto ? undefined : term;
+}
+
+/** The yes votes a bill needs in one chamber with every member voting, by the rules its votes are counted with. */
+export interface VotesNeeded {
+  readonly members: number;
+  /** To end debate; null in a chamber without that rule. */
+  readonly endDebate: number | null;
+  readonly pass: number;
+  /** To pass it over a veto; null where no one can veto it. */
+  readonly beatVeto: number | null;
+}
+
+export function votesNeededOn(
+  api: CoreAPI,
+  bill: BillRow,
+  chamber: string,
+): VotesNeeded {
+  const seated = members(api, chamber).length;
+  const { office } = executiveOf(api, bill.bodyOfficeId);
+  return {
+    members: seated,
+    endDebate: clotureVotesNeeded(api, chamber) || null,
+    // A bill passes with more yes than no (`resolveChamber`).
+    pass: Math.floor(seated / 2) + 1,
+    beatVeto: vetoHolder(api, bill)
+      ? overrideNeeded(office?.kind === "mayor" ? mayorVeto(api) : null)(seated)
+      : null,
+  };
 }
 
 /**

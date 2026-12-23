@@ -1,4 +1,5 @@
 // The bills screen's routes of the play server, moved from handler.ts by scripts/screens/split-routes.mjs.
+import { billVotes } from "../bill-votes";
 import { billPaper } from "../legislature";
 import {
   billStage,
@@ -45,6 +46,22 @@ export const billsRoutes: readonly Route[] = [
       send(
         200,
         billStage(
+          requireCore(),
+          url.searchParams.get("billId") ?? "",
+          state.player?.personId,
+        ),
+      );
+      return;
+    },
+  },
+  // The votes a bill has so far: what each chamber takes and what each member told the player.
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" && url.pathname === "/api/bill/votes",
+    run: async ({ url, send }) => {
+      send(
+        200,
+        billVotes(
           requireCore(),
           url.searchParams.get("billId") ?? "",
           state.player?.personId,
