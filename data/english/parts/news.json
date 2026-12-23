@@ -8396,7 +8396,8 @@
           "move": "succession",
           "subject": "news",
           "role": "succession",
-          "choice": "lede"
+          "choice": "lede",
+          "excludesFacts": ["acting"]
         }
       ],
       "origin": "authored",

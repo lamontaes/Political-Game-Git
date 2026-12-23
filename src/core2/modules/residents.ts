@@ -1924,6 +1924,7 @@ export function takeResidentHousehold(
       ...(h.employment ? { employment: h.employment } : {}),
     },
     people,
+    partners: store.partnersOf(h),
     jobs: [...h.jobs],
     workCommitments: [...h.workCommitments],
     contracts: householdContracts(
@@ -3027,49 +3028,6 @@ export function admitCountedHousehold(
       reasonKey: "residents.counted-arrival.cash",
       source: rt.input.source,
     });
-}
-
-/**
- * Newcomers move into a counted home its people just left: the old members
- * leave the counts (their jobs and awards end), the newcomers take their
- * places with the home's purchases, mortgage and rent, and no job yet.
- */
-export function replaceCountedMembers(
-  core: CoreState,
-  householdId: string,
-  newcomers: readonly PersonInput[],
-): void {
-  const rt = runtimes.get(core);
-  const ix = rt?.store.householdOf.get(householdId);
-  const h = ix === undefined ? undefined : rt!.store.households[ix];
-  if (!rt || !h || h.gone)
-    throw new Error(`Not a counted household: ${householdId}`);
-  const store = rt.store;
-  dropCountedJobs(rt, new Set(h.jobs.map((row) => row.id)));
-  dropCountedContracts(rt, new Set(h.incomeContracts.map((row) => row.id)), [
-    "retirement",
-  ]);
-  for (const m of store.countedMembers(h)) store.state[m] = MemberState.Moved;
-  store.membersVersion++;
-  store.touch(h);
-  const members = newcomers.map((person) => store.addMember(person, h.index));
-  indexWorkingAgeEnds(rt, members, core.date);
-  const position = new Map(newcomers.map((p, i) => [p.id, members[i]!]));
-  h.kin = [];
-  for (const person of newcomers)
-    for (const other of person.familyIds) {
-      const a = position.get(person.id)!,
-        b = position.get(other);
-      if (b !== undefined && a < b) h.kin.push(a, b);
-    }
-  h.members = [...h.members, ...members];
-  h.jobs = [];
-  h.workCommitments = [];
-  h.incomeContracts = [];
-  h.wagesMinorYear = 0;
-  h.retirementMinorYear = 0;
-  h.unplacedWorkers = 0;
-  regroupHousehold(rt, h, core.date);
 }
 
 /**

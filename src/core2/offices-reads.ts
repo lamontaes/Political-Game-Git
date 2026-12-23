@@ -77,6 +77,18 @@ export function servingTermsOnSeat(
   ]) as unknown as TermRow[];
 }
 
+/** The terms a seat's holders have left, none where the seat never had a holder. */
+export function endedTermsOnSeat(
+  api: CoreAPI,
+  seatId: string,
+): readonly TermRow[] {
+  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
+  return table(api, "terms").query("bySeatStatus", [
+    seatId,
+    "ended",
+  ]) as unknown as TermRow[];
+}
+
 /** The term serving on a seat, or undefined where the seat is vacant. */
 export function termOnSeat(api: CoreAPI, seatId: string): TermRow | undefined {
   return servingTermsOnSeat(api, seatId)[0];

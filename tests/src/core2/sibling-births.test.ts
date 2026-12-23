@@ -13,16 +13,20 @@ import { spacedSiblingBirths } from "../../../src/core2/sibling-births";
 // Owner's playtest, Oct 24 (play-stop-20): a sister born seven days after the
 // player. Brothers and sisters are born at least nine months apart.
 const gap = P.siblingBirthGapDays;
+/** Children with no parent on record. */
+const anyDay = (children: number) =>
+  Array.from({ length: children }, () => undefined);
 const apart = (a: string, b: string) =>
   Math.abs(daysBetween(makeIsoDate(a), makeIsoDate(b)));
 
 describe("siblings' births", () => {
   it("moves a sibling drawn a week from another, keeping both their ages", () => {
     const on = "2025-01-20";
-    const [first, second] = spacedSiblingBirths(on, [
-      "2007-01-28",
-      "2007-02-10",
-    ]);
+    const [first, second] = spacedSiblingBirths(
+      on,
+      ["2007-01-28", "2007-02-10"],
+      anyDay(2),
+    );
     expect(first).toBe("2007-01-28");
     expect(apart(first!, second!)).toBeGreaterThanOrEqual(gap);
     expect(ageOnDate(second!, on)).toBe(ageOnDate("2007-02-10", on));
@@ -30,7 +34,9 @@ describe("siblings' births", () => {
 
   it("keeps a chosen birthday and moves the sibling beside it", () => {
     const on = "2025-01-20";
-    const [sister] = spacedSiblingBirths(on, ["2007-02-10"], ["2007-02-03"]);
+    const [sister] = spacedSiblingBirths(on, ["2007-02-10"], anyDay(1), [
+      "2007-02-03",
+    ]);
     expect(apart(sister!, "2007-02-03")).toBeGreaterThanOrEqual(gap);
   });
 
@@ -38,19 +44,18 @@ describe("siblings' births", () => {
     const on = "2025-01-20";
     // Three born within a month, all 17: no year holds all three, so one moves
     // to 16, never to 18.
-    const births = spacedSiblingBirths(on, [
-      "2007-03-01",
-      "2007-03-15",
-      "2007-04-01",
-    ]);
+    const births = spacedSiblingBirths(
+      on,
+      ["2007-03-01", "2007-03-15", "2007-04-01"],
+      anyDay(3),
+    );
     for (const date of births) expect(ageOnDate(date, on)).toBeLessThan(18);
     for (let i = 0; i < births.length; i += 1)
       for (let j = i + 1; j < births.length; j += 1)
         expect(apart(births[i]!, births[j]!)).toBeGreaterThanOrEqual(gap);
-    expect(spacedSiblingBirths(on, ["2010-05-01", "2012-09-30"])).toEqual([
-      "2010-05-01",
-      "2012-09-30",
-    ]);
+    expect(
+      spacedSiblingBirths(on, ["2010-05-01", "2012-09-30"], anyDay(2)),
+    ).toEqual(["2010-05-01", "2012-09-30"]);
   });
 });
 
