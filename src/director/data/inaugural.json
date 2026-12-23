@@ -1,6 +1,7 @@
 {
   "version": "inaugural-v1",
-  "about": "How a President's opening speech is put together (src/director/inaugural-speech.ts): who talks which way, which kinds of speech fit whom, what order a kind runs in, and what may not stand together. It holds no sentence: the words are data/english/inaugural.json. Nothing here is drawn: a score comes from the President's recorded traits, their stands and the country's records, and the world's seed settles only what they leave even.",
+  "about": "How a President's opening speech is put together (src/director/inaugural-speech.ts): who talks which way, which kinds of speech fit whom, what order a kind runs in, and what may not stand together. It holds no sentence: the words are data/english/inaugural.json. `voicesInUse` lists the voices a President can be given; the others keep their words and rules, and adding a name puts one back. Nothing here is drawn: a score comes from the President's recorded traits, their stands and the country's records. The world's seed settles ties, and an everyday speech also adds it to a part's score.",
+  "voicesInUse": ["statesman", "comforter", "commander", "orator", "explainer"],
   "voices": {
     "statesman": {
       "formal": true,

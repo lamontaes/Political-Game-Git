@@ -13,7 +13,12 @@ import {
   type InauguralFacts,
   type SpokenStand,
 } from "../../../src/director/inaugural-facts";
-import { canSpeak, RULES, tieOf } from "../../../src/director/inaugural-picks";
+import {
+  canSpeak,
+  RULES,
+  tieOf,
+  voiceOf,
+} from "../../../src/director/inaugural-picks";
 import {
   fitted,
   inauguralSpeech,
@@ -238,8 +243,12 @@ describe("the President's opening speech", () => {
 
   it("gives every temperament's voice, and different people different speeches", () => {
     const voices = new Set(heard.map((row) => row.speech.speech.voice));
-    // A voice a world's facts bar is not given there; the rest are all heard.
-    expect(voices.size, SEED).toBeGreaterThanOrEqual(6);
+    // A voice a world's facts bar is not given there; the rest in use are all
+    // heard, and none that is not in use.
+    const able = RULES.voicesInUse.filter((voice) =>
+      heard.some((row) => canSpeak(voice, row.speech.facts)),
+    );
+    expect([...voices].sort(), SEED).toEqual([...able].sort());
     const texts = new Set(heard.map((row) => row.parts.join(" ")));
     expect(texts.size, SEED).toBeGreaterThan(heard.length / 2);
   });
@@ -309,6 +318,7 @@ describe("every President there could be", () => {
     ];
     const silent = new Map<string, string>();
     let spoken = 0;
+    const given = new Map<string, number>();
     for (let n = 0; n < TRIES; n += 1) {
       const at = (key: string) => `${n}/${key}`;
       const year = one(at("year"), ["jobs", "prices", "both", "good", "calm"]);
@@ -388,8 +398,18 @@ describe("every President there could be", () => {
       const voices = Object.entries(RULES.voices).filter(([voice]) =>
         canSpeak(voice as Voice, facts),
       );
-      if (!voices.length) silent.set("no voice can speak", keys.join(" "));
-      spoken += voices.length;
+      // The voices held back are read here too, so one put back in use is whole.
+      const inUse = RULES.voicesInUse.filter((voice) => canSpeak(voice, facts));
+      if (!inUse.length) silent.set("no voice can speak", keys.join(" "));
+      else {
+        const voice = voiceOf(facts, String(n));
+        given.set(voice, (given.get(voice) ?? 0) + 1);
+        // A formal speech is built around a stand; without one, only the
+        // explainer can speak.
+        if (!inUse.some((name) => RULES.voices[name].formal))
+          expect(voice, `${SEED}: ${keys.join(" ")}`).toBe("explainer");
+      }
+      spoken += inUse.length;
       for (const [voice] of voices) {
         const speaker = {
           facts,
@@ -405,7 +425,18 @@ describe("every President there could be", () => {
       }
     }
     expect(Object.fromEntries(silent), SEED).toEqual({});
-    // Hardly anyone loses a voice this way: seven of the eight, on average.
-    expect(spoken / TRIES, SEED).toBeGreaterThan(7);
+    expect(
+      Object.values(Object.fromEntries(given)).reduce((a, b) => a + b, 0),
+    ).toBe(TRIES);
+    // Every voice in use is some President's, and no other voice is.
+    expect([...given.keys()].sort(), SEED).toEqual(
+      [...RULES.voicesInUse].sort(),
+    );
+    // Hardly anyone loses a voice this way: of the five in use, only the orator
+    // is often barred (a President who held no elected office before).
+    process.stdout.write(
+      `voices in use per President: ${spoken / TRIES}; given: ${JSON.stringify(Object.fromEntries(given))}\n`,
+    );
+    expect(spoken / TRIES, SEED).toBeGreaterThan(4.3);
   }, 180_000);
 });

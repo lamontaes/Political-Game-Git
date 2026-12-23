@@ -52,6 +52,8 @@ interface VoiceRow {
 
 export const RULES = inauguralData as unknown as {
   readonly voices: Readonly<Record<Voice, VoiceRow>>;
+  /** The voices a President can be given: those the owner has read and passed. */
+  readonly voicesInUse: readonly Voice[];
   readonly kinds: Readonly<Record<string, KindRow>>;
   readonly formalKinds: Readonly<Record<string, KindRow>>;
   readonly caresFacets: readonly string[];
@@ -179,11 +181,13 @@ export const canSpeak = (voice: Voice, facts: InauguralFacts): boolean =>
   !RULES.voices[voice].bars?.some((key) => facts.holds.has(key)) &&
   (!RULES.voices[voice].formal || hasOpener(voice, facts));
 
-/** The voice the President's temperament gives them, of those that can give their speech. */
+/**
+ * The voice in use that the President's temperament comes closest to, of those
+ * that can give their speech.
+ */
 export function voiceOf(facts: InauguralFacts, seed: string): Voice {
-  const voices = Object.keys(RULES.voices) as Voice[];
   const voice = best(
-    voices.filter((voice) => canSpeak(voice, facts)),
+    RULES.voicesInUse.filter((voice) => canSpeak(voice, facts)),
     (voice) =>
       RULES.voices[voice].facets.reduce(
         (sum, key) => sum + (facts.traits[key] ?? P.zero),
@@ -191,7 +195,8 @@ export function voiceOf(facts: InauguralFacts, seed: string): Voice {
       ) / Math.sqrt(RULES.voices[voice].facets.length),
     (voice) => tieOf(seed, `voice/${voice}`),
   );
-  if (!voice) throw new Error("No voice has words for this President's stands");
+  if (!voice)
+    throw new Error("No voice in use has words for this President's stands");
   return voice;
 }
 
