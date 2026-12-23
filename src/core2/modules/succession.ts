@@ -25,6 +25,7 @@ import { nominateAndConfirm } from "../appointments";
 import { partySide } from "../party-sides";
 import { boardAppointer } from "../board-appointer";
 import { campaignParameter } from "../campaign-data";
+import { officeById } from "../offices-reads";
 import { NATIVITY_FACT } from "./health";
 import {
   OFFICES_MODULE_ID,
@@ -412,8 +413,8 @@ const vacancyNumber = (api: CoreAPI, seatId: string) =>
     (r) => r.seatId === seatId && r.date === api.state.date,
   ).length;
 
-/** Record a succession and tell the press. */
-function record(api: CoreAPI, row: SuccessionRow, title: string): void {
+/** Record a succession and tell the press: the office taken, and the term it was left from. */
+function record(api: CoreAPI, row: SuccessionRow, previous: TermRow): void {
   table(api, "successions").put(row as unknown as ModuleRow);
   api.emit({
     id: row.id,
@@ -432,7 +433,9 @@ function record(api: CoreAPI, row: SuccessionRow, title: string): void {
       level: "federal",
       seatId: row.seatId,
       position: row.position,
-      title,
+      title: officeById(api, previous.officeId)!.title,
+      previousTermId: previous.id,
+      vacatedBy: `seat-vacated:${row.seatId}:${row.date}`,
       acting: String(row.acting),
       passedOver: row.passedOver.map((p) => `${p.key}: ${p.why}`).join("; "),
     },
@@ -471,7 +474,7 @@ function presidentialSuccessor(
         acting: entry.acting,
         citation: entry.citation,
       },
-      entry.title,
+      input.previous,
     );
     return {
       personId,
@@ -531,7 +534,7 @@ function vicePresidentialSuccessor(
       acting: false,
       citation: LAW.vicePresidentVacancy.citation,
     },
-    "Vice President",
+    input.previous,
   );
   return {
     personId: chosen.row.id,

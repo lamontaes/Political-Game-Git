@@ -187,7 +187,10 @@ export function namedInParts(
       sentences
         .filter((row) => row.part === part)
         .flatMap((row) => row.sourceRecordIds)
-        .filter((id) => id !== speakerId && core.people.has(id as PersonId)),
+        // Someone the speech cites who has died is not standing there.
+        .filter(
+          (id) => id !== speakerId && core.people.get(id as PersonId)?.alive,
+        ),
     ),
   ]);
 }

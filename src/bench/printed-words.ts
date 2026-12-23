@@ -3264,15 +3264,34 @@ const emergencyLapsed: Builder = (read, f) => {
   );
 };
 
-/** Who took an office by the line of succession, and whether as acting. */
+/** Who took an office by the line of succession, whether as acting, and whose place they took. */
 const succession: Builder = (read, f) => {
   const id = read.first();
+  const vacancy = read.row<VacancyRow>(
+    OFFICES_MODULE_ID,
+    "vacancies",
+    (f.vacatedBy ?? "").replace(/^seat-vacated:/, "vacancy:"),
+  );
+  const left = read.row<TermRow>(OFFICES_MODULE_ID, "terms", f.previousTermId);
   return story(
     "succession",
     {
       ...read.who(id, "name", false),
       ...(f.title ? { office: read.fact(f.title, f.seatId ?? "") } : {}),
       ...(f.acting === "true" ? { acting: read.yes() } : {}),
+      ...(left && vacancy
+        ? {
+            before: read.fact(
+              `${left.identity.givenName} ${left.identity.familyName}`,
+              left.id,
+            ),
+            vacated: read.fact(spokenDate(vacancy.since), vacancy.id),
+            // One elected who died before the term began never held the office.
+            ...(vacancy.cause === "death" && left.startDate <= vacancy.since
+              ? { died: read.fact("yes", vacancy.id) }
+              : {}),
+          }
+        : {}),
     },
     ["name", "office"],
     id,

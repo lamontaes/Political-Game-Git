@@ -77,7 +77,7 @@ export function servingTermsOnSeat(
   ]) as unknown as TermRow[];
 }
 
-/** The terms that have ended on one seat. */
+/** The terms a seat's holders have left, none where the seat never had a holder. */
 export function endedTermsOnSeat(
   api: CoreAPI,
   seatId: string,

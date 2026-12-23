@@ -271,7 +271,11 @@ export const STORY_KINDS = {
     headline: ["emergency-lapsed"],
     lede: ["emergency-lapsed"],
   },
-  succession: { headline: ["succession"], lede: ["succession"] },
+  succession: {
+    headline: ["succession"],
+    lede: ["succession"],
+    context: ["took-office-cause"],
+  },
   "recall-reply": { headline: ["recall-reply"], lede: ["recall-reply"] },
   "measure-result": { headline: ["measure-result"], lede: ["measure-result"] },
   presented: { headline: ["presented"], lede: ["presented"] },

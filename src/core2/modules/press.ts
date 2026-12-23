@@ -768,8 +768,11 @@ const PRESS_MODULE: CoreModule & CountedNewsModule = {
     // (runExposure), so no desk prints it before the one exposed is asked.
     if (event.kind === "press.exposed" && event.facts?.runsOn) return;
     // One story of one thing: a seat taken by succession is told by the
-    // succession's own record.
+    // succession's own record, which says who left it and why. The seat was
+    // filled the day it fell vacant, so no desk prints that it is empty.
     if (event.facts?.reportedBy) return;
+    if (event.kind === "succession" && event.facts?.vacatedBy)
+      table(api, "wire").remove(event.facts.vacatedBy);
     const chain = lawChain(api);
     const item = wireItem(api, event, {
       placeId: chain.townPlaceId,

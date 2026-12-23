@@ -1755,16 +1755,30 @@ function enteredOffice(
   personId: string,
   known: ReturnType<typeof publicKnowledgeOf> | null,
 ): HistoryLine[] {
-  const term = servingTermsOf(coreAPI(core), personId)[0];
+  const api = coreAPI(core);
+  const term = servingTermsOf(api, personId)[0];
   const office = term ? officeSlotsOf(core, term.officeId) : null;
-  const start = known?.serviceStart ?? term?.startDate;
+  // The public record's start is of the office they held then: one who left
+  // that office for this one (a Vice President who became President) has
+  // served in this one since its own term began.
+  const since = known?.serviceStart;
+  const cameFrom =
+    since !== undefined &&
+    termsOfPerson(api, personId).some(
+      (row) =>
+        row.status === "ended" &&
+        row.officeId !== term?.officeId &&
+        (row.endDate ?? "") >= since &&
+        (row.endDate ?? "") <= term!.startDate,
+    );
+  const start = cameFrom ? term!.startDate : (since ?? term?.startDate);
   return start && office
     ? [
         {
           date: start,
           key: "office.entered",
           slots: { year: start.slice(0, 4), ...office },
-          recordId: known?.serviceStart ? personId : term!.id,
+          recordId: since && !cameFrom ? personId : term!.id,
         },
       ]
     : [];
