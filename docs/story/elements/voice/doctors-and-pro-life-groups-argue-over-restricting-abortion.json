@@ -1,0 +1,38 @@
+{
+  "id": "doctors-and-pro-life-groups-argue-over-restricting-abortion",
+  "kind": "voice",
+  "summary": "Supporters of restricting abortion say every life deserves protection, born and unborn, and that the law should protect the most vulnerable while helping mothers in hard places; opponents say the decision about a pregnancy belongs to a woman and her doctor, that doctors shouldn't need a lawyer before treating an emergency, and that families facing the hardest news need care rather than a rule.",
+  "realLife": "At a Delaware Senate committee hearing on a ban on abortion after twenty weeks, the sponsor called it a moral duty and women who had ended pregnancies spoke of regret, while doctors from the state medical society said the bill would undermine safe care and a clinic leader said women who need a late abortion often face tragic news late in pregnancy (WHYY, Mar 7, 2019). At the first Indiana Senate hearing on a near-total ban, groups for doctors, pediatricians and obstetricians warned that rural providers might stop delivering babies for fear of the law, and anti-abortion advocates said the bill did not go far enough (WFYI, Jul 25, 2022).",
+  "sources": [
+    "WHYY, on a Delaware Senate committee hearing on a ban on abortion after twenty weeks (Mar 7, 2019)",
+    "WFYI, on the first Indiana Senate committee hearing on an abortion ban (Jul 25, 2022)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against a law restricting abortion, in a State of the State, an inaugural or a stump speech; where the law already protects an unborn child, the stand is to keep it or repeal it.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:civil-family-community.restrict-abortion"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says the decision about a pregnancy belongs to a woman and her doctor.",
+      "pulledBy": "stance-against on restricting abortion",
+      "writesBack": "Voters weigh who decides about a pregnancy."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that every life deserves protection, and that mothers in hard places deserve real help.",
+      "pulledBy": "stance-for on restricting abortion",
+      "writesBack": "Voters weigh protecting the unborn against a woman's own choice."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:civil-family-community.restrict-abortion"
+  ]
+}
