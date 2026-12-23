@@ -73,6 +73,8 @@ import {
   makeIsoDate,
 } from "./kernel/dates";
 import { outsideAccountOf } from "./modules/budgets";
+import { playerHomeId } from "./player-home";
+import { essentialsAheadMinor } from "./player-home-money";
 import {
   housingKeptBack,
   livingPlan,
@@ -735,7 +737,7 @@ function payFull(
     (n, person) => n + mainBalance(core, person.id),
     0,
   );
-  // Rent or the mortgage first, as for everyday living: what falls due by
+  // Rent or the mortgage first in every home but the player's: what falls due by
   // the next bill day, less the pay due in before then.
   const until = nextFirst(today);
   let pay = 0;
@@ -743,7 +745,12 @@ function payFull(
     const job = core.jobs.get(person.jobId ?? "");
     if (job && job.endsAt === undefined) pay += job.wageDailyMinor;
   }
-  const keptBack = housingKeptBack(core, h.householdId, until, pay);
+  // In the player's home a doctor's bill comes before the rent and after the
+  // food (player-home-money.ts).
+  const keptBack =
+    h.householdId === playerHomeId(core)
+      ? essentialsAheadMinor(core, h.householdId)
+      : housingKeptBack(core, h.householdId, until, pay);
   const plan = livingPlan(core, h.householdId);
   const own = sellers.find((id) => plan?.sellers.has(id));
   const payee = own ?? sellers[0] ?? outsideAccountOf(api);

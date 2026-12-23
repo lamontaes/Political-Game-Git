@@ -1,3 +1,5 @@
+import { isPlayerHomeBill } from "./player-home";
+import { essentialsAheadMinor } from "./player-home-money";
 import { bookkeeping } from "./bookkeeping";
 /** Internal read-only preparation. It grants no source authority and never writes cash. */
 import { makeIsoDate, daysBetweenText } from "./kernel/dates";
@@ -1500,7 +1502,9 @@ export function prepareFinanceContract(
   }
   minor(base, zero, "current due amount");
   const priorArrears = m.field(row, "arrearsMinor"),
-    accruesArrears = r.field(row, "accruesArrears");
+    // A shortfall on the player's home isn't owed (player-home.ts).
+    letsGo = isPlayerHomeBill(session.core, row),
+    accruesArrears = r.field(row, "accruesArrears") && !letsGo;
   minor(priorArrears, zero, "prior arrears");
   const requested = exact(
       BigInt(base) + BigInt(accruesArrears ? priorArrears : zero),
@@ -1523,6 +1527,19 @@ export function prepareFinanceContract(
         triggerId: receiptId,
       });
   }
+  // The player's home pays from what is left after next month's food and
+  // medicine (player-home-money.ts).
+  const forFood = letsGo
+    ? Math.max(
+        zero,
+        requested -
+          Math.max(
+            zero,
+            payerIds.reduce((n, id) => n + session.cash.available(id), zero) -
+              essentialsAheadMinor(session.core, r.field(row, "householdId")!),
+          ),
+      )
+    : zero;
   let remaining = requested,
     legIndex = zero;
   const payments = payerIds.map((payerId) => {
@@ -1531,7 +1548,7 @@ export function prepareFinanceContract(
     const paidMinor = session.cash.move(
       payerId,
       payeeId,
-      remaining,
+      Math.max(zero, remaining - forFood),
       receiptId + ":payment:" + legIndex,
     );
     legIndex += session.one;
@@ -1602,6 +1619,7 @@ export function prepareFinanceContract(
     paidMinor: paid,
     unfundedMinor: remaining,
     arrearsMinor: arrears,
+    ...(letsGo && remaining > zero ? { letGoMinor: remaining } : {}),
     payments,
     payeeBeforeMinor: before,
     payeeAfterMinor: session.cash.balance(payeeId),
