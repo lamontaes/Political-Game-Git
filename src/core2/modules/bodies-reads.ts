@@ -9,6 +9,9 @@ export const LEGISLATURE_MODULE_ID = "core2-legislature-v1";
 export const MEETINGS_MODULE_ID = "core2-meetings-v1";
 export const LEADERSHIP_MODULE_ID = "core2-leadership-v1";
 
+/** The world legislature's sitting days in a year, for engines outside the bodies family. */
+export { sessionYear } from "../state-session-calendar";
+
 /**
  * The bodies engine's read doors: a bill, the bills, a member's choice on a
  * bill, a study, a town hall, a debate, a remark and a body's posts, as the

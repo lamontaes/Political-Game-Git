@@ -132,9 +132,6 @@ export function stateStatuteOperativeAt(
 }
 
 export interface SessionEndRow {
-  readonly adjourned?: Readonly<
-    Record<string, { readonly dates: readonly string[] }>
-  >;
   readonly estimated?: boolean;
   readonly oddYear?: readonly SessionEndRule[];
   readonly evenYear?: readonly SessionEndRule[];
@@ -148,13 +145,11 @@ type SessionEndRule =
       readonly lastDayAfterStart: number;
     };
 
-/** Resolve observed adjournments or session limits in one place. */
+/** The session-end days its law sets for the year; null where the law sets none. */
 export function knownSessionEnds(
   row: SessionEndRow,
   year: number,
 ): readonly DateValue[] | null {
-  const adjourned = row.adjourned?.[String(year)];
-  if (adjourned) return [...adjourned.dates].sort();
   if (row.estimated) return null;
   return ((year % 2 ? row.oddYear : row.evenYear) ?? [])
     .map((rule) =>
