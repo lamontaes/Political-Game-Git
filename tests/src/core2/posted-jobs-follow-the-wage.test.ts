@@ -8,6 +8,7 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { DevMode } from "../../../src/bench/dev-mode";
+import { openingsView } from "../../../src/bench/openings";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -15,7 +16,11 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
+  acceptJobOffer,
+  applyForOpening,
   JOBS_MODULE_ID,
+  jobOffersFor,
+  type JobOfferRow,
   type PositionRow,
 } from "../../../src/core2/modules/jobs";
 import { lawInForce } from "../../../src/core2/modules/laws";
@@ -27,6 +32,8 @@ import {
 } from "../../../src/core2/modules/legislature";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { residentsRuntime } from "../../../src/core2/residents-reads";
+import { P } from "../../../src/core2/parameters";
+import { advancePlayerV1, resumePlayerV1 } from "../../../src/core2/player-v1";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 import { minimumWageExempt } from "../../../src/core2/wage-floor";
@@ -39,6 +46,8 @@ const DRAWS = 12;
 /** Days an opening is given to appear, and then to be filled. */
 const DAYS = 120;
 const RAISE = 100;
+/** Weeks the player applies for before a town is passed over. */
+const WEEKS = 17;
 
 const BODIES: Readonly<Record<string, (api: CoreAPI) => string | undefined>> = {
   "town's": (api) =>
@@ -188,4 +197,97 @@ describe(`a job posted before a wage starts is filled at it (seed ${seed})`, () 
     },
     900_000,
   );
+
+  it("an offer the player hasn't answered goes up to it", () => {
+    setBookkeeping(false);
+    const tried: string[] = [];
+    for (let i = 0; i < DRAWS; i += 1) {
+      const place = drawPlace(`${seed}:${i}`, "posted-jobs:offer");
+      const where = `${place.name} (${place.key}), seed ${place.seed}`;
+      const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+      const api = coreAPI(core);
+      // The person the game is played as: the application is written under them.
+      const me = core.playerId!;
+      core.focusPersonIds.add(me);
+      director.watch(core, me);
+      const play = (days: number) => {
+        let packet = advancePlayerV1(core, {
+          controlledPersonId: me,
+          through: {
+            date: addDays(makeIsoDate(core.date), days),
+            minuteOfDay: P.zero,
+          },
+        });
+        while (packet.kind !== "complete")
+          packet = resumePlayerV1(core, {
+            kind: packet.kind === "stop" ? "stop" : "own-choice",
+            pauseId: packet.pauseId,
+          });
+      };
+      const offers = api.moduleState(JOBS_MODULE_ID).table("offers");
+      const pending = () => jobOffersFor(api, me)[0];
+      // Apply for every opening in town each week, as the apply button does.
+      for (let week = 0; week < WEEKS && !pending(); week += 1) {
+        for (const row of openingsView(core, me).openings)
+          if (!row.applied) applyForOpening(api, row.recordId);
+        play(7);
+      }
+      const offer = pending();
+      const body = BODIES["town's"]!(api) ?? BODIES["state's"]!(api);
+      if (!offer || !body) {
+        tried.push(`${where}: ${offer ? "no such body" : "no offer came"}`);
+        continue;
+      }
+      const wage =
+        Math.max(
+          offer.hourlyMinor,
+          lawInForce(api, "minimum-wage").value ?? 0,
+        ) + RAISE;
+      const effectiveDate = addDays(makeIsoDate(core.date), 2);
+      const draft = draftBill(api, {
+        bodyOfficeId: body,
+        sponsorId: memberKey(members(api, body)[0]!),
+        provisions: [
+          {
+            kind: "law-amount",
+            series: "minimum-wage",
+            value: wage,
+            unit: "minor/hour",
+            effectiveDate,
+          },
+        ],
+      });
+      if (draft.status === "blocked") {
+        tried.push(`${where}: may not set a wage`);
+        continue;
+      }
+      new DevMode(
+        core,
+        director,
+        new BenchPlayer(core, director),
+        core.people.get(me)!.placeId,
+      ).decideAt(draft.id, 1000, { sign: true, chairHears: true });
+      while (core.date <= effectiveDate) play(1);
+      const now = offers.get(offer.id) as unknown as JobOfferRow;
+      if (
+        now.status !== "pending" ||
+        lawInForce(api, "minimum-wage").value !== wage
+      ) {
+        tried.push(`${where}: the offer is ${now.status}`);
+        continue;
+      }
+      expect(now.hourlyMinor, where).toBe(wage);
+      expect(acceptJobOffer(api, offer.id), where).toBe(true);
+      const job = core.jobs.get(core.people.get(me)!.jobId!)!;
+      expect(job.hourlyMinor, where).toBeGreaterThanOrEqual(wage);
+      process.stdout.write(
+        `posted-jobs: offer, ${where}: ${offer.title}, offered at ${offer.hourlyMinor}, wage ${wage} from ${effectiveDate}, taken at ${job.hourlyMinor}\n`,
+      );
+      return;
+    }
+    throw new Error(`no drawn place had such an offer: ${tried.join("; ")}`);
+  }, 900_000);
 });
