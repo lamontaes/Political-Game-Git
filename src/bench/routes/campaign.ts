@@ -238,6 +238,11 @@ export const campaignRoutes: readonly Route[] = [
       const today = state.player.packet?.at.date;
       if (hours && today !== requireCore().date)
         throw new Error("The day this is done on has not begun.");
+      // The night came first: someone who died in it goes out to nobody.
+      if (began && !requireCore().people.get(state.player.personId)?.alive) {
+        send(200, { packet: began.packet, names: namesFor(began.packet) });
+        return;
+      }
       const { met, ...day } = campaignDay(
         requireCore(),
         state.player.personId,

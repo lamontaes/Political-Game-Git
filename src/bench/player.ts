@@ -238,7 +238,11 @@ export class BenchPlayer {
    * election day, and the day itself has not begun.
    */
   get electionMorningOpen() {
-    return Boolean(this.pollingPlace ?? this.candidateMorning);
+    return Boolean(
+      this.pollingPlace ??
+      // Somewhere else to be that morning begins the day without an answer.
+      (this.candidateMorning && this.core.date < this.candidateMorning),
+    );
   }
 
   /**
@@ -364,7 +368,12 @@ export class BenchPlayer {
           continue;
         }
         if (packet && this.comesOfAgeStop(comesOfAge, began, from.date)) break;
-        if (compareMoments(from, through) >= 0) break;
+        if (compareMoments(from, through) >= 0) {
+          // A run that ends on the eve's midnight still opens election
+          // morning: the clock already shows election day.
+          this.stopAtElectionMorning(from);
+          break;
+        }
         // One civil day at most, and never past a midnight: the polls are
         // checked at each midnight before the core enters the next day.
         const next = {
@@ -393,40 +402,7 @@ export class BenchPlayer {
           this.electionNights.add(night);
           break;
         }
-        // Election day is a scene (owner, Oct 14 and 26, 2026): the director
-        // stages the polls at the eve's close for a voter the count counts,
-        // so election morning, with the choice to go vote, comes before the
-        // core enters it. The clock's midnight is the start of the core's
-        // next day. Only at that midnight has the eve closed and the polls
-        // been staged: a run that begins inside the eve (its 7 a.m., the
-        // core's date still the eve) has nothing staged yet, and reading it
-        // as "no visit" made a candidate's morning with no ballot one day
-        // early (E17: a candidate who could vote was offered only Continue).
-        const tomorrow = addDays(makeIsoDate(this.core.date), 1);
-        if (from.date === tomorrow) {
-          const polls = stagedPollingVisit(
-            this.core,
-            this.director.ledger,
-            this.personId!,
-            tomorrow,
-          );
-          if (polls) {
-            this.pollingPlace = polls;
-            break;
-          }
-          if (
-            !this.candidateMornings.has(tomorrow) &&
-            // A visit kept for the day (voted, or stayed home) was its morning.
-            !this.director.ledger.pollingVisits.has(
-              `${this.personId}:${tomorrow}`,
-            ) &&
-            onBallotOn(this.core, this.personId!, tomorrow)
-          ) {
-            this.candidateMornings.add(tomorrow);
-            this.candidateMorning = tomorrow;
-            break;
-          }
-        }
+        if (this.stopAtElectionMorning(from)) break;
         packet = advancePlayerV1(this.core, {
           controlledPersonId: this.personId!,
           through: compareMoments(next, through) < 0 ? next : through,
@@ -453,6 +429,42 @@ export class BenchPlayer {
       break;
     }
     if (packet) this.packet = packet;
+  }
+
+  /**
+   * Election day is a scene (owner, Oct 14 and 26, 2026): the director
+   * stages the polls at the eve's close for a voter the count counts,
+   * so election morning, with the choice to go vote, comes before the
+   * core enters it. The clock's midnight is the start of the core's
+   * next day. Only at that midnight has the eve closed and the polls
+   * been staged: a run that begins inside the eve (its 7 a.m., the
+   * core's date still the eve) has nothing staged yet, and reading it
+   * as "no visit" made a candidate's morning with no ballot one day
+   * early (E17: a candidate who could vote was offered only Continue).
+   */
+  private stopAtElectionMorning(from: PlayerMomentV1): boolean {
+    const tomorrow = addDays(makeIsoDate(this.core.date), 1);
+    if (from.date !== tomorrow) return false;
+    const polls = stagedPollingVisit(
+      this.core,
+      this.director.ledger,
+      this.personId!,
+      tomorrow,
+    );
+    if (polls) {
+      this.pollingPlace = polls;
+      return true;
+    }
+    if (
+      this.candidateMornings.has(tomorrow) ||
+      // A visit kept for the day (voted, or stayed home) was its morning.
+      this.director.ledger.pollingVisits.has(`${this.personId}:${tomorrow}`) ||
+      !onBallotOn(this.core, this.personId!, tomorrow)
+    )
+      return false;
+    this.candidateMornings.add(tomorrow);
+    this.candidateMorning = tomorrow;
+    return true;
   }
 
   /**

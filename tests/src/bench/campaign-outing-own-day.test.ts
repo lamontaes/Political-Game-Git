@@ -99,3 +99,55 @@ it("doors knocked on the first morning are dated that morning", async () => {
   }
   throw new Error(`No drawn place had the case:\n${passed.join("\n")}`);
 }, 900_000);
+
+it("a candidate who dies in the night knocks on no doors", async () => {
+  const passed: string[] = [];
+  for (let draw = 0; draw < DRAWS; draw += 1) {
+    const place = drawPlace(`${seed}:death:${draw}`, "campaign-outing-own-day");
+    const where = `${place.name} (${place.key}), GOLDEN_PATH_SEED=${seed}, place seed ${place.seed}`;
+    const built = await ask(
+      `/api/build?seed=${encodeURIComponent(place.seed)}`,
+    );
+    expect(built.status, where).toBe(200);
+    const world = benchWorld();
+    const core = world.core!;
+    const me = core.playerId!;
+    const player = world.player!;
+    player.select(me);
+    const race = (
+      localRaces(core) as unknown as {
+        races: { contestId: string; mayAnnounce: boolean }[];
+      }
+    ).races.find((r) => r.mayAnnounce);
+    if (!race) {
+      passed.push(`${where}: no race to announce for`);
+      continue;
+    }
+    const made = announceForOffice(core, me, race.contestId);
+    const filingId = (made as { filing: FilingRow }).filing.id;
+    // The death itself is forced: it lands as the night is lived.
+    const live = player.beginDay.bind(player);
+    player.beginDay = (hours: number) => {
+      const lived = live(hours);
+      coreAPI(core).updatePerson(me, { alive: false });
+      return lived;
+    };
+    const out = await ask(
+      `/api/campaign/day?${new URLSearchParams({ filingId, kind: "canvass" })}`,
+    );
+    expect(out.status, `${where}: ${out.body.slice(0, 300)}`).toBe(200);
+    const reply = JSON.parse(out.body) as { kind?: string; packet?: unknown };
+    expect(reply.kind, `${where}: an outing by the dead`).toBeUndefined();
+    expect(reply.packet, where).toBeTruthy();
+    const doors = (
+      coreAPI(core)
+        .moduleState(CAMPAIGNS_MODULE_ID)
+        .table("causes")
+        .query("byCandidate", [me]) as unknown as CauseRow[]
+    ).filter((row) => row.act === "door");
+    expect(doors, where).toEqual([]);
+    process.stdout.write(`${where}: died in the night, no doors\n`);
+    return;
+  }
+  throw new Error(`No drawn place had the case:\n${passed.join("\n")}`);
+}, 900_000);
