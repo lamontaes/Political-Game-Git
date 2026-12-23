@@ -141,7 +141,7 @@ describe(`what a talk claims (seed ${seed})`, () => {
         `${where}\n${report(claims)}`,
       ).toEqual([]);
       expect(claims.length).toBeGreaterThan(0);
-      for (const claim of claims)
+      for (const claim of claims.filter((row) => !row.cleared))
         expect(claim.recordIds.length, claim.words).toBeGreaterThan(0);
     });
     expect(yes, `${where}: no way to say yes`).toBeGreaterThan(0);
@@ -280,7 +280,7 @@ describe(`what a talk claims (seed ${seed})`, () => {
     for (const words of [
       "Your brother died last night.",
       "Sam Ortiz left town on Tuesday.",
-      "The meeting was cancelled.",
+      "The meeting was canceled.",
       "Everybody voted against you.",
       "I chair the whole county.",
       "You promised me you would come.",
@@ -300,7 +300,7 @@ describe(`what a talk claims (seed ${seed})`, () => {
 
   it("lets a small detail through only with its record, and never for a thing the game keeps", () => {
     const scene = saidBy(adultWho(false));
-    const words = "I've put in forty applications.";
+    const words = "I still have the clipping in my wallet.";
     const state = { ...scene.talk.state, text: words };
     const fails = (piece: Partial<Readings[string][number]>) =>
       failing(
@@ -308,7 +308,7 @@ describe(`what a talk claims (seed ${seed})`, () => {
         { ...STAND_IN, [AT_HOME]: [{ words, ...piece }] },
       ).some((claim) => claim.text === words);
     const home = { world: "lives-with-somebody" };
-    expect(fails({ detailOf: home, kind: "applications" })).toBe(true);
+    expect(fails({ detailOf: home, kind: "savings" })).toBe(true);
     expect(fails({ detailOf: { fact: "no-such-fact" }, kind: "object" })).toBe(
       true,
     );
@@ -354,8 +354,25 @@ describe(`what a talk claims (seed ${seed})`, () => {
     const owners = coreAPI(core)
       .moduleState(BUSINESS_MODULE_ID)
       .table("owners");
-    owners.put({ id: employer.id, ownerId: person, isOwner: "yes" });
+    owners.put({ id: employer.id, ownerId: person, isOwner: true });
     expect(why(), where).toMatch(/they own/);
+    // Handed on: the owner's row names the next person, and only the business
+    // engine's own row of the hand-over still says whose it was.
+    owners.put({ id: employer.id, ownerId: "somebody-else", isOwner: true });
+    expect(why(), where).toBeUndefined();
+    coreAPI(core)
+      .moduleState(BUSINESS_MODULE_ID)
+      .table("successions")
+      .put({
+        id: `succession:${employer.id}:${core.date}`,
+        organizationId: employer.id,
+        date: core.date,
+        fromId: person,
+        toId: "somebody-else",
+        basis: "worker",
+        cause: "stopped-working",
+      });
+    expect(why(), where).toMatch(/they owned it/);
   });
 
   it("fails the call once the caller has died", () => {

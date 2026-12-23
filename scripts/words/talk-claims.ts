@@ -25,6 +25,7 @@ import {
 } from "../../src/bench/office";
 import { BenchPlayer } from "../../src/bench/player";
 import { buildBenchWorld } from "../../src/bench/world";
+import { BUSINESS_MODULE_ID } from "../../src/core2/business-module-id";
 import { ownerOfBusiness } from "../../src/core2/business-reads";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
@@ -113,6 +114,8 @@ export interface Claim {
   readonly recordIds: readonly string[];
   /** Why it fails; absent when the world holds it. */
   readonly fails?: string;
+  /** Why its reader says it claims nothing: nobody but the reader has checked. */
+  readonly cleared?: string;
 }
 
 interface Spot {
@@ -148,13 +151,19 @@ function laidOff({ core, scene }: Spot, about: PersonId): Answer {
     return `${row.id} says they were laid off, and that they decided it`;
   if (ownerOfBusiness(coreAPI(core), row.organizationId) === about)
     return `${row.id} says they were laid off, and they own ${row.organizationId}`;
-  const handed = [...(core.logByKind.get("organization.owner-changed") ?? [])]
-    .map((id) => core.durableLog.get(id)!)
-    .find(
-      ({ facts }) =>
-        facts?.fromId === about &&
-        Object.values(facts).includes(row.organizationId),
-    );
+  const handed = (
+    coreAPI(core)
+      .moduleState(BUSINESS_MODULE_ID)
+      .table("successions")
+      .rows() as unknown as {
+      id: string;
+      organizationId: string;
+      fromId: string;
+    }[]
+  ).find(
+    (each) =>
+      each.fromId === about && each.organizationId === row.organizationId,
+  );
   return handed
     ? `${row.id} says they were laid off, and ${handed.id} says they owned it`
     : [row.id];
@@ -455,7 +464,13 @@ function lineClaims(
               `it states something, and its reading calls it a ${piece.claimsNothing}`,
             ),
           ]
-        : slots;
+        : [
+            ...slots,
+            {
+              ...claim(key, piece.words, []),
+              cleared: piece.claimsNothing,
+            },
+          ];
     });
   });
 }
@@ -587,15 +602,23 @@ export function* playedTalks(input: {
   }
 }
 
-/** The report for one talk: each claim that fails, with its line and why. */
+/** The report for one talk: each claim that fails and why, then what only a reader has cleared. */
 export function report(claims: readonly Claim[]): string {
-  const failed = claims.filter((claim) => claim.fails);
+  const checked = claims.filter((claim) => !claim.cleared);
+  const failed = checked.filter((claim) => claim.fails);
+  const cleared = claims.filter((claim) => claim.cleared);
   return [
-    `${claims.length - failed.length} of ${claims.length} claims are on record`,
+    `${checked.length - failed.length} of ${checked.length} claims are on record`,
     ...failed.map(
       (claim) =>
         `  FAILS "${claim.words}"\n    in "${claim.text}" (${claim.line})\n    ${claim.fails}`,
     ),
+    ...(cleared.length
+      ? [
+          `  ${cleared.length} pieces said to claim nothing, on their reader's word:`,
+          ...cleared.map((claim) => `    ${claim.cleared}: "${claim.words}"`),
+        ]
+      : []),
   ].join("\n");
 }
 
