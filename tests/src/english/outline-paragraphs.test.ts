@@ -78,7 +78,7 @@ const PIECES = [
   })),
 ];
 
-vi.mock("../../../data/english/parts/outline.json", async (original) => {
+vi.mock("../../../data/english/parts/outline-call.json", async (original) => {
   const bank = (await original()) as { default: { parts: unknown[] } };
   return {
     default: { ...bank.default, parts: [...bank.default.parts, ...PIECES] },
@@ -295,7 +295,7 @@ describe("addresses as recorded", () => {
   it("re-says every sentence of every recorded address from its pieces", () => {
     const misses: string[] = [];
     for (const kind of [
-      "inaugural",
+      "state-of-the-union",
       "state-of-the-union",
       "state-of-the-state",
       "town-address",

@@ -69,7 +69,7 @@ const shapes = Object.fromEntries(
   ["storms", "farms", "so", "again"].map((move) => [move, { moves: [move] }]),
 );
 
-vi.mock("../../../data/english/parts/outline.json", async (original) => {
+vi.mock("../../../data/english/parts/outline-call.json", async (original) => {
   const bank = (await original()) as { default: { parts: unknown[] } };
   return {
     default: { ...bank.default, parts: [...bank.default.parts, ...PIECES] },

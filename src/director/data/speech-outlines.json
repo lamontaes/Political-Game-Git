@@ -4,20 +4,6 @@
   "tag": "ESTIMATED",
   "source": "docs/research/speech-structure-2026-11-12.md",
   "kinds": {
-    "inaugural": {
-      "level": "federal",
-      "points": 3,
-      "asks": 2,
-      "numberedAsks": false,
-      "ownRecord": false,
-      "leastPoints": 1,
-      "minute": {
-        "value": 720,
-        "tag": "SOURCED",
-        "source": "U.S. Const. amend. XX, sec. 1: the President's term begins at noon on January 20.",
-        "note": "The minute of the day the address is given, which decides whether its close may say good night (rule 141: a scene's time words come from the event's own hour)."
-      }
-    },
     "state-of-the-union": {
       "level": "federal",
       "points": 3,

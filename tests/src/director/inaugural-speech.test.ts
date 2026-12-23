@@ -1,0 +1,180 @@
+import { randomBytes } from "node:crypto";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { buildBenchWorld } from "../../../src/bench/world";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { officialsIn } from "../../../src/core2/modules/officials";
+import { coreAPI } from "../../../src/core2/state";
+import { partsOf } from "../../../src/director/address-render";
+import { lean } from "../../../src/director/inaugural-facts";
+import { RULES, tieOf } from "../../../src/director/inaugural-picks";
+import { inauguralSpeech } from "../../../src/director/inaugural-speech";
+import { composeOpeningStory } from "../../../src/director/opening-story";
+import { standsAt } from "../../../src/director/speech-outline";
+import { INAUGURAL_WORDS } from "../../../src/english/inaugural-words";
+
+// The President's opening speech, over drawn worlds and drawn temperaments:
+// it is whole, it never argues against the President's own record, and it
+// never leaves out the bad news.
+const SEED = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const WORLDS = 2;
+const PEOPLE = 150;
+setBookkeeping(false);
+
+interface Heard {
+  readonly where: string;
+  readonly speech: ReturnType<typeof inauguralSpeech>;
+  readonly parts: readonly string[];
+}
+const heard: Heard[] = [];
+const opened: { where: string; ok: boolean; kind: string | undefined }[] = [];
+const recorded = new Map<string, ReadonlyMap<string, number>>();
+
+beforeAll(() => {
+  for (let at = 0; at < WORLDS; at += 1) {
+    const place = drawPlace(`${SEED}:${at}`, "inaugural-speech");
+    const town = `${place.name} (${place.key}), seed ${SEED}:${at}`;
+    const world = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const { core } = world;
+    const official = officialsIn(coreAPI(core), "US:president")[0]!;
+    const president = core.people.get(official.id)!;
+    const story = composeOpeningStory(core, world.playerId!);
+    opened.push({
+      where: town,
+      kind: story?.speechKind,
+      ok: !!story?.address.rememberedLine.stand,
+    });
+    recorded.set(
+      town,
+      new Map(
+        standsAt(coreAPI(core), official, "federal", "US").map((row) => [
+          row.question,
+          row.stance,
+        ]),
+      ),
+    );
+    for (let n = 0; n < PEOPLE; n += 1) {
+      const traits = Object.fromEntries(
+        Object.keys(president.traits).map((facet) => [
+          facet,
+          Math.floor(tieOf(`${SEED}:${at}:${n}`, facet) * 5) - 2,
+        ]),
+      );
+      const speech = inauguralSpeech(core, { ...president, traits }, official);
+      heard.push({
+        where: `${town}, temperament ${n}, ${speech.speech.voice}/${speech.speech.kind}`,
+        speech,
+        parts: partsOf(speech.sentences, true),
+      });
+    }
+  }
+}, 180_000);
+afterAll(() => setBookkeeping(true));
+
+const place = (row: Heard, kind: string) =>
+  row.speech.speech.says.findIndex((says) => says.kind === kind);
+
+describe("the President's opening speech", () => {
+  it("is the one the game opens on, and is remembered by a stand it takes", () => {
+    for (const row of opened) {
+      expect(row.kind, row.where).toBe("inaugural");
+      expect(row.ok, row.where).toBe(true);
+    }
+  });
+
+  it("is said whole, with every slot filled, in no more boxes than the most", () => {
+    for (const { where, parts } of heard) {
+      const text = parts.join(" ");
+      expect(text, where).not.toMatch(/[{}]|undefined|\s{2}|\s[.,]/);
+      expect(text, `${where} ends on the blessing`).toMatch(
+        /(?:God|bless|Thank)[^.]*\.$/,
+      );
+      expect(parts.length, where).toBeLessThanOrEqual(
+        RULES.numbers.mostBoxes.value,
+      );
+      expect(parts.length, where).toBeGreaterThan(5);
+    }
+  });
+
+  it("takes every stand on the side the President's record has it", () => {
+    for (const { where, speech } of heard) {
+      expect(speech.points.length, where).toBeGreaterThan(0);
+      const stands = recorded.get(where.split(", temperament")[0]!)!;
+      for (const row of speech.speech.stands) {
+        const stance = stands.get(row.question);
+        expect(stance, `${where}: ${row.question}`).toBeDefined();
+        const inForce = row.stand.law.inForce;
+        const side =
+          stance! > 0 ? (inForce ? "keep" : "want") : inForce ? "undo" : "wont";
+        expect(row.side, `${where}: ${row.question}`).toBe(side);
+      }
+      // The words chosen are the ones written for that side.
+      for (const says of speech.speech.says)
+        for (const stand of says.stands) {
+          const part = INAUGURAL_WORDS.parts.find((p) => p.id === says.id);
+          const point = INAUGURAL_WORDS.bigPoints.find((p) => p.id === says.id);
+          const written = part
+            ? (part.stands?.[stand.question] ?? part.side)
+            : point!.side;
+          if (part?.kind === "case")
+            expect(part.sides, where).toContain(stand.side);
+          else expect(written, `${where}: ${says.id}`).toBe(stand.side);
+        }
+    }
+  });
+
+  it("says hard years are hard, and answers for a first term straight away", () => {
+    for (const row of heard) {
+      const { facts } = row.speech;
+      const says = row.speech.speech.says.map((at) => at.kind);
+      const told = row.speech.speech.says.some(
+        (at) =>
+          ["trouble", "record", "state"].includes(at.kind) ||
+          at.when.some((key) => key.startsWith("trouble")),
+      );
+      if (facts.trouble.length)
+        expect(told, `${row.where}: ${says.join(" ")}`).toBe(true);
+      if (facts.holds.has("term2")) {
+        expect(place(row, "record"), row.where).toBeGreaterThan(0);
+        // A kind with an order written for it keeps its own place for it.
+        if (!RULES.kinds[row.speech.speech.kind]?.own)
+          expect(place(row, "record"), row.where).toBeLessThan(
+            says.findIndex((kind) => kind === "aim" || kind === "pair"),
+          );
+      } else expect(says, row.where).not.toContain("record");
+    }
+  });
+
+  it("says nothing twice, and follows a comeback only from a doubt", () => {
+    for (const { where, speech } of heard) {
+      const { says } = speech.speech;
+      const ids = says.map((row) => `${row.id}/${row.wording}`);
+      expect(new Set(ids).size, where).toBe(ids.length);
+      const leads = says.flatMap((row) => row.lead?.text ?? []);
+      expect(new Set(leads).size, where).toBe(leads.length);
+      says.forEach((row, at) => {
+        if (row.kind === "turn" && !RULES.voices[speech.speech.voice].formal)
+          expect(says[at - 1]?.kind, where).toBe("doubt");
+      });
+    }
+  });
+
+  it("gives every temperament's voice, and different people different speeches", () => {
+    const voices = new Set(heard.map((row) => row.speech.speech.voice));
+    // A voice a world's facts bar is not given there; the rest are all heard.
+    expect(voices.size, SEED).toBeGreaterThanOrEqual(6);
+    const texts = new Set(heard.map((row) => row.parts.join(" ")));
+    expect(texts.size, SEED).toBeGreaterThan(heard.length / 2);
+  });
+
+  it("lets only an orator who dwells on a line say it again", () => {
+    for (const { where, speech } of heard)
+      if (speech.speech.says.some((row) => row.kind.startsWith("refrain")))
+        expect(speech.speech.voice, where).toBe("orator");
+    expect(lean({}, RULES.refrainFacets)).toBe(0);
+  });
+});

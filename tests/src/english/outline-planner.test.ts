@@ -22,8 +22,7 @@ const facts: TellingFacts = Object.fromEntries(
     "run-hard": "yes",
     "run-inherited": "yes",
     "run-prices-ahead": "yes",
-    "took-oath": "yes",
-    "elected-last-fall": "yes",
+    nation: "America",
     "theme-name": "the cost of a place to live",
     "theme-short": "housing",
     about: "a cap on rent increases",
@@ -52,7 +51,7 @@ const PROFILES = [
 ];
 const told = (traits: Record<string, number>, key = "moment") =>
   tell({
-    kind: "inaugural",
+    kind: "state-of-the-union",
     facts,
     momentKey: key,
     worldSeed: "seed",
@@ -105,7 +104,9 @@ describe("the outline planner", () => {
     for (const traits of PROFILES) {
       const text = told(traits)!;
       for (const [at, row] of text.sentences.entries()) {
-        const part = partsOf("inaugural").find((p) => p.key === row.piece)!;
+        const part = partsOf("state-of-the-union").find(
+          (p) => p.key === row.piece,
+        )!;
         if (!part.after) continue;
         const before = text.sentences[at - 1];
         const opens = !before || before.paragraph !== row.paragraph;
@@ -140,7 +141,11 @@ describe("the outline planner", () => {
   // Pre-grade, Nov 25: a governor gave the photo-ID reason as its own
   // sentence and again inside the stand, in one paragraph.
   it("says the speaker's reason once, whether as a clause or as its own sentence", () => {
-    for (const kind of ["inaugural", "state-of-the-state", "town-address"])
+    for (const kind of [
+      "state-of-the-union",
+      "state-of-the-state",
+      "town-address",
+    ])
       for (const traits of PROFILES)
         for (const key of ["a", "b", "c", "d", "e", "f"]) {
           const text = tell({
@@ -166,7 +171,7 @@ describe("the outline planner", () => {
         }
   });
 
-  it("ends no point of an inaugural in an ask of Congress more than once", () => {
+  it("ends no point of a national address in an ask of Congress more than once", () => {
     for (const traits of PROFILES) {
       const text = told(traits)!.paragraphs.join(" ");
       expect(
@@ -194,7 +199,7 @@ describe("the outline planner", () => {
         if (text.sentences.length < 11)
           expect(text.sentences.length).toBe(
             tellFully({
-              kind: "inaugural",
+              kind: "state-of-the-union",
               facts,
               momentKey: key,
               worldSeed: "seed",
@@ -244,7 +249,7 @@ describe("the outline planner", () => {
         false,
       );
       const withPoint = tell({
-        kind: "inaugural",
+        kind: "state-of-the-union",
         facts,
         points: [second],
         momentKey: "moment",

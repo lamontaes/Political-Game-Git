@@ -40,6 +40,7 @@ import type { CoreState, PersonId, PersonState } from "../core2/types";
 import { jointAddress } from "../core2/modules/office-day";
 import { makeIsoDate, yearOf } from "../core2/kernel/dates";
 import { partsOf, saidFact } from "./address-render";
+import { inauguralSpeech } from "./inaugural-speech";
 import { ADDRESS_FACT } from "./opening-facts";
 import { keyChambersOf } from "../core2/opening-key-people";
 import { LEADERSHIP_MODULE_ID, organize } from "../core2/modules/leadership";
@@ -96,7 +97,7 @@ export type AddressOccasion =
  */
 export function addressOccasionOf(
   core: Readonly<CoreState>,
-  kind: AddressTellingKind,
+  kind: OpeningStory["speechKind"],
 ): AddressOccasion | null {
   if (kind === "inaugural") return "inaugural";
   // stopgapId: SG-WORDS-address-occasion-unsaid
@@ -109,7 +110,7 @@ export interface OpeningStory {
   /** The public event the address is recorded as. */
   readonly id: string;
   readonly date: string;
-  readonly speechKind: AddressTellingKind;
+  readonly speechKind: AddressTellingKind | "inaugural";
   /** The occasion the calendar gave it: the oath, a new term's first-year address to Congress, or a State of the Union. */
   readonly occasion: AddressOccasion | null;
   /** The kind of address it is (crisis, combative, hopeful, victory, mourning, policy), picked from the world and the President. */
@@ -171,7 +172,7 @@ function composeAddressOf(
   core: CoreState,
   president: PersonState,
   official: OfficialRow,
-  kind: AddressTellingKind,
+  kind: OpeningStory["speechKind"],
   recordId: string,
 ): {
   sentences: OpeningSentence[];
@@ -181,13 +182,15 @@ function composeAddressOf(
   asks: readonly string[];
   points: readonly PlannedPoint[];
 } | null {
-  // Every address is told through the one outline planner (the Story lead,
-  // Nov 24); one whose required section cannot be said is not given.
+  // A new term opens on the speech the writer wrote for this President.
+  if (kind === "inaugural") return inauguralSpeech(core, president, official);
+  // Every other address is told through the one outline planner (the Story
+  // lead, Nov 24); one whose required section cannot be said is not given.
   const telling = addressTelling(
     core,
     kind,
     presidentSpeaker(president, official),
-    kind === "inaugural" ? `${INAUGURATION_EVENT}:${core.date}` : recordId,
+    recordId,
   );
   const { plan } = telling;
   const sentences = toldSentences(telling);
@@ -215,7 +218,7 @@ export function composeOpeningStory(
   if (!player || !official || !president) return null;
   // Inaugural only when the offices engine recorded the taking of office
   // today (recordInauguration); every other opening is the address to Congress.
-  const kind: AddressTellingKind = core.eventIds.has(
+  const kind: OpeningStory["speechKind"] = core.eventIds.has(
     `${INAUGURATION_EVENT}:${core.date}`,
   )
     ? "inaugural"
