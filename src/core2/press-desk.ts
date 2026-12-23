@@ -35,7 +35,11 @@ import { lawChain, LAWS_MODULE_ID } from "./modules/laws";
 import { stancesOf, viewOf, VIEWS_SPEAKER_KEY } from "./modules/views-reads";
 import { VIEWS_MODULE_ID } from "./modules/views-constants";
 import { residentsRuntime } from "./residents-reads";
-import { onContestRoll, VOTING_MODULE_ID } from "./modules/voting";
+import {
+  mayVoteInRace,
+  onContestRoll,
+  VOTING_MODULE_ID,
+} from "./modules/voting";
 import {
   BALLOT_MEASURES_MODULE_ID,
   measureVoteOf,
@@ -52,20 +56,24 @@ const COUNTED_HOUSEHOLD = "counted-household";
 const COUNTED_SUBJECTS = "counted-subjects";
 
 /**
- * A race's gifts and endorsements: a paper tells a race's money and backing
- * as one story a week, not one for each donor or endorser (a town's gifts were
+ * A race's filings, gifts and endorsements: a paper tells who is running, a
+ * race's money and its backing as one story each a week, not one for each
+ * candidate, donor or endorser (a town's gifts were
  * 94 of its 142 front-page stories in the weeks after filings opened,
  * Williamstown, Kentucky, seed survey-b), and a national outlet carries only a
  * federal race's endorsements (`nationalCarries`).
  */
 const RACE_KINDS: ReadonlySet<string> = new Set([
+  "candidate-filed",
   "campaign-gift",
   "campaign-endorsed",
 ]);
-/** A national outlet carries a federal race's endorsements, never a donor's gift or a state or county race's. */
+/** Who is running for a seat and the debate between them, before its count. */
+const RACE_NEWS: ReadonlySet<string> = new Set(["candidate-filed", "debate"]);
+/** A national outlet carries a federal race's filings and endorsements, never a donor's gift or a state or county race's. */
 const nationalCarries = (item: WireItem): boolean =>
   !RACE_KINDS.has(item.kind) ||
-  (item.kind === "campaign-endorsed" && item.level === "nation");
+  (item.kind !== "campaign-gift" && item.level === "nation");
 /** The fact an address record carries its speaker under (written by the director, `ADDRESS_FACT.speaker`). */
 const ADDRESS_SPEAKER_FACT = "address:speaker";
 
@@ -263,6 +271,23 @@ const NATIONAL_PROXIMITY: Readonly<Record<WireLevel, string>> = {
   state: "nationalProximityState",
   nation: "nationalProximityNation",
 };
+
+/**
+ * Whether an item is the night's news at a local outlet: a count of the
+ * voters, or an address by the head of a government that holds all of the
+ * outlet's audience (`levelShare`, the share of it that government's people
+ * make up). It is never refused for space, and the next issue comes out for
+ * it the morning after (`bringIssueForward`).
+ */
+export function nightsNews(
+  item: Pick<WireItem, "kind" | "facts">,
+  levelShare: number,
+): boolean {
+  return (
+    item.kind === "election-result" ||
+    (!!item.facts?.[ADDRESS_SPEAKER_FACT] && levelShare >= 1)
+  );
+}
 
 /** How close two people are today (0 to 1), from the core's relationship record. */
 export function closeness(api: CoreAPI, a: string, b: string): number {
@@ -1204,9 +1229,17 @@ export function runDesk(
     const row = lawRowById(api, lawId) as { jurisdiction?: string } | undefined;
     return !row?.jurisdiction || chainJurisdictions.has(row.jurisdiction);
   };
-  // Who a count's result concerns: the named voters on its roll.
+  // Who a race or its result concerns: the named voters on its roll.
   const countRoll = (item: WireItem): ((id: string) => boolean) | null => {
     const facts = item.facts ?? {};
+    // Who is running for a seat, and the debate between them, is the business
+    // of the same voters its count is.
+    if (
+      RACE_NEWS.has(item.kind) &&
+      facts.contestId &&
+      api.state.modules.has(VOTING_MODULE_ID)
+    )
+      return (id) => mayVoteInRace(api, facts.contestId!, id);
     if (
       item.kind === "election-result" &&
       facts.contestId &&
@@ -1381,22 +1414,15 @@ export function runDesk(
   );
   const out: PrintedStory[] = [];
   const room = ctx.levelRoom?.(outlet);
-  // The night's news is never refused for space: a count of the voters this
-  // outlet's readers are among, or an address their own government's head
-  // gave them, runs in the first issue after it, ahead of what
-  // it already held, and still spends the room (a real paper does not push
-  // the result into later weeks). An address is its audience's own
-  // government's only where that government holds all of the outlet's
-  // audience (a village mayor's is not a market station's viewers'): there
-  // it waits for room like any other story of its level.
-  const ownGovernment = (item: WireItem) =>
-    (ctx.levelShare?.(outlet, item.level) ?? 1) >= 1;
+  // The night's news (`nightsNews`) that concerns this outlet's readers is
+  // never refused for space: it runs in the first issue after it, ahead of
+  // what the outlet already held, and still spends the room (a real paper
+  // does not push the result into later weeks).
   const breaking = new Set(
     open
       .filter(
         (item) =>
-          (item.kind === "election-result" ||
-            (!!item.facts?.[ADDRESS_SPEAKER_FACT] && ownGovernment(item))) &&
+          nightsNews(item, ctx.levelShare?.(outlet, item.level) ?? 1) &&
           involved(item) > 0,
       )
       .map((item) => item.id),

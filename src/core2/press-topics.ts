@@ -52,6 +52,8 @@ const LEVELS: Readonly<Record<string, WireLevel>> = {
   county: "county",
   // A township board governs the town's own township.
   township: "town",
+  // A school district's board governs the town's own schools.
+  school: "town",
   state: "state",
   federal: "nation",
   national: "nation",
@@ -109,27 +111,20 @@ function seatOffice(
 }
 
 /**
- * A campaign's gift or endorsement is the news of its race, wherever the
- * donor lives: its level is the level of the office the race fills (a US
- * Senate gift from a town's donor is the nation's news, a county seat's the
- * county's), not the town's because the record is kept there. Null for any
- * other record, and where the race or its level is not on the books.
+ * A record of a race (a filing, a gift, an endorsement, a debate, the count)
+ * is the news of its race, whoever is in it: its level is the level of the
+ * office the race fills (a US Senate gift from a town's donor is the nation's
+ * news, a county seat's the county's), not the town's because the record is
+ * kept there, nor the county's because a candidate for the council holds a
+ * county office. Null for any other record, and where the race or its level
+ * is not on the books.
  */
-const RACE_RECORDS: ReadonlySet<string> = new Set([
-  "campaign-gift",
-  "campaign-endorsed",
-]);
 function raceLevel(
   api: CoreAPI,
   event: Readonly<CoreEventInput>,
 ): WireLevel | null {
   const contestId = event.facts?.contestId;
-  if (
-    !RACE_RECORDS.has(event.kind) ||
-    !contestId ||
-    !api.state.modules.has(ELECTIONS_MODULE_ID)
-  )
-    return null;
+  if (!contestId || !api.state.modules.has(ELECTIONS_MODULE_ID)) return null;
   const contest = contestOf(api, contestId) as unknown as
     { readonly level?: string } | undefined;
   return (contest?.level && LEVELS[contest.level]) || null;

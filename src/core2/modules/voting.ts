@@ -5871,6 +5871,24 @@ export function onContestRoll(
   return !!table(api, "ballots").get(`ballot:${contestId}:${personId}`);
 }
 
+/**
+ * Whether a race is a person's to vote in as it stands today: of voting age
+ * in the town, and in its ward for a ward seat. The press reads it for who a
+ * race's news concerns before the count puts them on its roll.
+ */
+export function mayVoteInRace(
+  api: CoreAPI,
+  contestId: string,
+  personId: string,
+): boolean {
+  const contest = contestOf(api, contestId);
+  const person = api.state.people.get(personId);
+  if (!contest || !person || !mayVoteOn(api, personId, api.state.date))
+    return false;
+  const wards = wardsOf(api, contest);
+  return !wards || inWard(api, person, wards, Number(contest.district));
+}
+
 export function resultOf(api: CoreAPI, contestId: string): ResultRow | null {
   return (
     (table(api, "results").get(`result:${contestId}`) as unknown as

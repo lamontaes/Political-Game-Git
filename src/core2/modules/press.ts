@@ -159,6 +159,7 @@ import {
   grudge,
   printItem,
   regard,
+  nightsNews,
   runDesk,
   slantOf,
   usualSpace,
@@ -772,7 +773,9 @@ const PRESS_MODULE: CoreModule & CountedNewsModule = {
       placeId: chain.townPlaceId,
       stateKey: chain.stateKey,
     });
-    if (item) table(api, "wire").put(item as unknown as ModuleRow);
+    if (!item) return;
+    table(api, "wire").put(item as unknown as ModuleRow);
+    bringIssueForward(api, item);
   },
 };
 
@@ -4866,9 +4869,34 @@ export function issueDays(api: CoreAPI, outlet: OutletRow): number {
   return Math.max(1, Math.round(week / issuesPerWeek(api, outlet)));
 }
 
+/**
+ * The night's news brings each local outlet's next issue out the morning
+ * after it, rather than on the day that issue was due: a weekly paper told
+ * the town who won its council six days late (Sidon, Mississippi, seed pa1).
+ */
+function bringIssueForward(api: CoreAPI, item: WireItem): void {
+  const tomorrow = addDays(makeIsoDate(api.state.date), 1);
+  for (const outlet of outletsHere(api)) {
+    if (
+      outlet.tier === "national" ||
+      !outlet.nextIssue ||
+      outlet.nextIssue <= tomorrow ||
+      !nightsNews(item, levelAudienceShare(api, outlet, item.level))
+    )
+      continue;
+    api
+      .moduleCalendar(PRESS_MODULE_ID)
+      .cancel(`press-issue:${outlet.id}:${outlet.nextIssue}`);
+    scheduleIssue(api, outlet, tomorrow);
+  }
+}
+
 /** The calendar row of a local outlet's next issue, and the day it is due on its row. */
-function scheduleIssue(api: CoreAPI, outlet: OutletRow): void {
-  const date = addDays(makeIsoDate(api.state.date), issueDays(api, outlet));
+function scheduleIssue(
+  api: CoreAPI,
+  outlet: OutletRow,
+  date = addDays(makeIsoDate(api.state.date), issueDays(api, outlet)),
+): void {
   const key = `press-issue:${outlet.id}:${date}`;
   const calendar = api.moduleCalendar(PRESS_MODULE_ID);
   if (!calendar.get(key))
