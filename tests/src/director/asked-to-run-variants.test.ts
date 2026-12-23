@@ -17,7 +17,12 @@ import {
   makeIsoDate,
 } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
-import { applyCoreEvent } from "../../../src/core2/state";
+import {
+  ELECTIONS_MODULE_ID,
+  type ContestRow,
+} from "../../../src/core2/modules/elections";
+import { partiesHere } from "../../../src/core2/modules/parties";
+import { applyCoreEvent, coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import variantFile from "../../../src/director/data/arc-variants.json" with { type: "json" };
 import { purposeScene } from "../../../src/director/purpose-scene";
@@ -26,8 +31,10 @@ import type { SceneTalk, TreeNode } from "../../../src/director/scene-talk";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const ATTEMPTS = 12;
-const PLAYERS = 40;
-const RACE_DAYS = 300;
+const PLAYERS = 6;
+const YOUNG = 6;
+/** A race far enough off that a campaign has evenings to take. */
+const RACE_DAYS = 60;
 const ASKS = ["nobody-else", "you-might-lose", "dont-say-no-yet"];
 const FRIEND = "not-only-visiting";
 const FAMILY = [
@@ -72,6 +79,22 @@ it(`the seven talks about running play whole, each in its own words (seed ${seed
       twoLevel: true,
       placeKey: place.key,
     });
+    const api = coreAPI(core);
+    const [party] = partiesHere(api);
+    const race = (
+      api
+        .moduleState(ELECTIONS_MODULE_ID)
+        .table("contests")
+        .rows() as unknown as ContestRow[]
+    )
+      .filter(
+        (row) => row.electionDate > addDays(makeIsoDate(core.date), RACE_DAYS),
+      )
+      .sort((a, b) => a.id.localeCompare(b.id))[0];
+    if (!party || !race) {
+      tried.push(`${place.name}: no party or no race ahead`);
+      continue;
+    }
     const adults = [...core.people.values()]
       .filter(
         (row) =>
@@ -82,29 +105,40 @@ it(`the seven talks about running play whole, each in its own words (seed ${seed
       .sort((a, b) => a.id.localeCompare(b.id));
     const knows = (a: PersonId, b: PersonId) =>
       relationFacts(core, a, b).acquainted;
-    // Someone who lives with another adult, and so has a friend and family to
-    // ask them, and who does not know everyone.
-    const cases = adults.slice(0, PLAYERS).flatMap((player) => {
-      const home = core.households.get(player.householdId)!.memberIds;
-      const friend = adults.find(
-        (row) =>
-          row.id !== player.id &&
-          !home.includes(row.id) &&
-          knows(row.id, player.id),
+    // Someone with a friend outside the home who could ask them, and another
+    // adult at home to tell. The ties on record say who that is.
+    const byId = new Map(adults.map((row) => [row.id, row]));
+    const costly = (id: PersonId): number => {
+      const row = core.people.get(id)!;
+      return Number(
+        !!row.jobId &&
+          core.households
+            .get(row.householdId)!
+            .memberIds.some(
+              (at) =>
+                ageOnDate(core.people.get(at)!.birthDate, core.date) < YOUNG,
+            ),
       );
-      const stranger = adults.find(
-        (row) =>
-          row.id !== player.id &&
-          !home.includes(row.id) &&
-          !knows(row.id, player.id),
-      );
-      const relative = adults.some(
-        (row) => row.id !== player.id && home.includes(row.id),
-      );
-      return friend && stranger && relative
-        ? [{ player: player.id, friend: friend.id, stranger: stranger.id }]
-        : [];
-    });
+    };
+    const cases = [...core.relationships.values()]
+      .flatMap((tie) => {
+        const [player, friend] = [byId.get(tie.actorId), byId.get(tie.otherId)];
+        if (!player || !friend || player.householdId === friend.householdId)
+          return [];
+        const home = core.households.get(player.householdId)!.memberIds;
+        const stranger = adults.find(
+          (row) => !home.includes(row.id) && !knows(row.id, player.id),
+        );
+        return stranger &&
+          knows(friend.id, player.id) &&
+          home.some((id) => id !== player.id && byId.has(id))
+          ? [{ player: player.id, friend: friend.id, stranger: stranger.id }]
+          : [];
+      })
+      // A relative has something to ask only where the race costs the home
+      // something (family-stake.ts): a job and a young child come first.
+      .sort((a, b) => costly(b.player) - costly(a.player))
+      .slice(0, PLAYERS);
     for (const { player, friend, stranger } of cases) {
       core.playerId = player;
       director.watch(core, player);
@@ -128,8 +162,7 @@ it(`the seven talks about running play whole, each in its own words (seed ${seed
             asOf: core.date,
           },
         });
-      const electionDate = addDays(makeIsoDate(core.date), RACE_DAYS);
-      const office = "Town Council";
+      const { id: contestId, electionDate, title: office } = race;
       const ask = (chair: PersonId, member: "yes" | "no") =>
         write(
           "party-asked",
@@ -138,7 +171,9 @@ it(`the seven talks about running play whole, each in its own words (seed ${seed
           {
             askedId: player,
             chairId: chair,
-            party: "Democratic",
+            partyId: party.id,
+            party: party.name,
+            contestId,
             member,
             office,
           },
@@ -149,7 +184,7 @@ it(`the seven talks about running play whole, each in its own words (seed ${seed
         "candidate-filed",
         `candidate-filed:filing:test:${player}`,
         [player],
-        { office, electionDate },
+        { filingId: `filing:test:${player}`, contestId, office, electionDate },
       );
       advanceCore(core, addDays(makeIsoDate(core.date), 1));
       const book = director.ledger.people.get(player)!;
@@ -212,6 +247,7 @@ it(`the seven talks about running play whole, each in its own words (seed ${seed
           strange.scene.variant?.scores.map((row) => row.variant),
         where,
       ).not.toContain(FRIEND);
+      process.stdout.write(`the seven talks played at ${where}\n`);
       return;
     }
     tried.push(`${place.name}: ${cases.length} players tried`);
