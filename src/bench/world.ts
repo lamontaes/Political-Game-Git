@@ -429,6 +429,11 @@ type BuildOptions = {
    * story and first scene are drawn: the loading screen plays from it.
    */
   onWorld?: (core: CoreState, playerId: string | undefined) => void;
+  /**
+   * The bench's New game says whom the game opens on once the world is built
+   * (`openTheGame`, handler.ts), so the address is recorded then, for them.
+   */
+  opensLater?: true;
 };
 type Built = BenchWorld & { playerId?: string };
 
@@ -747,9 +752,10 @@ function* benchWorldStages(
     watch: [],
     storyWords: wordPrintedStory,
     // A purpose stop opens only when its talk can be worded, as play words it.
-    purposeWords: (state, self, personId, entry, { keep }) => {
+    purposeWords: (state, self, personId, entry, { moment, keep }) => {
       const scene = purposeScene(state, self, personId, entry, {
         look: !keep,
+        ...(moment ? { moment } : {}),
       });
       if (!scene) return null;
       return scene.kind === "skipped"
@@ -926,7 +932,7 @@ function* benchWorldStages(
   // The opening, told as a story from the records (owner, Oct 14, 2026): the
   // President's address and that night's news, composed once while the
   // world loads and kept on the director's ledger for the screens.
-  if (playerId)
+  if (playerId && !options.opensLater)
     director.ledger.opening = recordOpeningStory(core, playerId) ?? undefined;
   const placeId = place.context.jurisdiction.id;
   const residents = [...core.people.values()]

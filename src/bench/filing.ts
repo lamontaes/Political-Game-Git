@@ -1,7 +1,7 @@
 import { raceTitle } from "./race-words";
 import { coreAPI } from "../core2/state";
 import { filingClerkFor } from "../core2/modules/campaigns";
-import { workSpansOf } from "./places";
+import { workSpansOf } from "../director/shift";
 import officeHours from "./data/office-hours.json" with { type: "json" };
 import { addDays, makeIsoDate, weekdayOf } from "../core2/kernel/dates";
 import {

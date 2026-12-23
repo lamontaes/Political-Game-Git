@@ -4087,7 +4087,7 @@
       "key": "scene-words.lead-party-recruit-any.the-party-party-wants-you-to-run-for-office",
       "move": "lead-party-recruit-any",
       "kind": "spoken",
-      "text": "The {party} Party wants you to run for {office}.",
+      "text": "The {party} wants you to run for {office}.",
       "uses": [
         {
           "move": "lead-party-recruit-any",
@@ -4107,7 +4107,7 @@
       "key": "scene-words.lead-party-recruit-any.the-party-party-needs-a-candidate-for-office",
       "move": "lead-party-recruit-any",
       "kind": "spoken",
-      "text": "The {party} Party needs a candidate for {office}.",
+      "text": "The {party} needs a candidate for {office}.",
       "uses": [
         {
           "move": "lead-party-recruit-any",
@@ -4147,7 +4147,7 @@
       "key": "scene-words.lead-party-welcome-any.you-ve-joined-the-party-party",
       "move": "lead-party-welcome-any",
       "kind": "spoken",
-      "text": "You've joined the {party} Party.",
+      "text": "You've joined the {party}.",
       "uses": [
         {
           "move": "lead-party-welcome-any",
@@ -4167,7 +4167,7 @@
       "key": "scene-words.lead-party-welcome-any.you-re-a-new-member-of-the-party-party",
       "move": "lead-party-welcome-any",
       "kind": "spoken",
-      "text": "You're a new member of the {party} Party.",
+      "text": "You're a new member of the {party}.",
       "uses": [
         {
           "move": "lead-party-welcome-any",
@@ -4187,7 +4187,7 @@
       "key": "scene-words.lead-party-welcome-other.other-speaks-for-the-party-party-which-you-just-joined",
       "move": "lead-party-welcome-other",
       "kind": "spoken",
-      "text": "{other} speaks for the {party} Party, which you just joined.",
+      "text": "{other} speaks for the {party}, which you just joined.",
       "uses": [
         {
           "move": "lead-party-welcome-other",
