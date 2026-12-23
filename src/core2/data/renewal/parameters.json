@@ -385,5 +385,40 @@
       "citation": "The IRS 2025 medical rate (driving's variable cost, what the IRS allows for travel to medical care) to its business rate (the whole cost of owning and driving a car), from the same table."
     },
     "estimatedFrom": "Between the IRS 2025 medical and business mileage rates, nearer the business rate for a trip far enough to need a share of lodging."
+  },
+  "renewalProviderLocalMiles": {
+    "value": 25,
+    "tag": "TUNABLE",
+    "role": "level",
+    "citation": "Miles from home to an abortion provider where her state's law in force allows it: the local drive, the same for every place, since the world keeps no provider records of its own.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "Sensitivity 10 to 50 pending a generated-year check."
+    },
+    "stopgapId": "SG-PEOPLE-unplanned-provider-distance"
+  },
+  "renewalRoadCircuity": {
+    "value": 1.2,
+    "tag": "ESTIMATED",
+    "role": "coefficient",
+    "citation": "How much longer a road trip runs than the straight line between its ends, so the miles to the nearest state where the law allows it are the map's straight-line miles times this. Ballou, Rahardja and Sakai, \"Selected country circuity factors for road travel distance estimation\", Transportation Research Part A 36 (2002), https://doi.org/10.1016/S0965-8564(01)00034-7: the United States factor is about 1.2.",
+    "spread": {
+      "low": 1.15,
+      "high": 1.3,
+      "unit": "road miles per straight-line mile",
+      "citation": "The spread of the same paper's factors across U.S. trips."
+    },
+    "estimatedFrom": "The paper's United States factor, rounded to one decimal."
+  },
+  "renewalProviderAbroadMiles": {
+    "value": 1500,
+    "tag": "TUNABLE",
+    "role": "level",
+    "citation": "Miles of the trip when no state's law in force allows it, or when she lives on an island territory the map gives no point: the trip out of the country or off the island, the same for every place.",
+    "spread": {
+      "status": "unmeasured",
+      "reason": "Sensitivity 500 to 4,000 pending a generated-year check."
+    },
+    "stopgapId": "SG-PEOPLE-unplanned-provider-distance"
   }
 }

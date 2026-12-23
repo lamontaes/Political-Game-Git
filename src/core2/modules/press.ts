@@ -950,7 +950,7 @@ const POINTS = (
 const signalCache = new WeakMap<object, number>();
 
 /** Miles between two points on the map (latitude, longitude), on a round earth. */
-function milesBetween(
+export function milesBetween(
   a: readonly [number, number],
   b: readonly [number, number],
 ): number {

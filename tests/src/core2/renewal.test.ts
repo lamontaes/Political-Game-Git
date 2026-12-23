@@ -20,7 +20,7 @@ import {
   lawInForce,
 } from "../../../src/core2/modules/laws";
 import { coreAPI, fillInPerson } from "../../../src/core2/state";
-import providerDistance from "../../../data/research/people/abortion-provider-distance.json" with { type: "json" };
+import { renewalParameter } from "../../../src/core2/births-parameters";
 
 const PLACES = 4;
 /** The tier the moves engine gives a person who left town. */
@@ -46,20 +46,19 @@ interface Decision {
   cashMinor: number;
 }
 
-/** The miles recorded for her state, before a restriction and now. */
-function milesFor(state: string) {
-  return (
-    providerDistance.places as unknown as Record<
-      string,
-      { milesBefore: { miles: number }; milesNow: { miles: number } }
-    >
-  )[state]!;
-}
-
-/** Whether a restriction puts the nearest provider farther away in the state: only there can it add miles to a trip. */
-function restrictionAddsMiles(state: string) {
-  const miles = milesFor(state);
-  return miles.milesNow.miles > miles.milesBefore.miles;
+/**
+ * The trip is the local drive where the law in force allows it, and longer
+ * where it restricts: the drive to the nearest state whose own law allows it.
+ */
+function expectMiles(
+  api: ReturnType<typeof coreAPI>,
+  found: { restricted: unknown; miles: unknown },
+  where: string,
+) {
+  const local = renewalParameter(api, "renewalProviderLocalMiles");
+  if (found.restricted)
+    expect(Number(found.miles), where).toBeGreaterThan(local);
+  else expect(Number(found.miles), where).toBe(local);
 }
 
 /** The decision kept on a plan read the law in force and her state's miles, and reading it again gives the same. */
@@ -72,10 +71,7 @@ function expectDistance(
 ) {
   const law = lawInForce(api, ABORTION_LAW_SERIES, String(plan.date));
   expect(decision.restricted, where).toBe((law.value ?? 0) > 0);
-  const miles = milesFor(state);
-  expect(decision.miles, where).toBe(
-    decision.restricted ? miles.milesNow.miles : miles.milesBefore.miles,
-  );
+  expectMiles(api, decision, where);
   const couple = api
     .moduleState(RENEWAL_MODULE_ID)
     .table("couples")
@@ -142,7 +138,7 @@ it(
           decision.scores.continue >= decision.scores.end ||
             decision.cashMinor < decision.travelMinor,
         );
-        // The trip is the miles recorded for her state, before or after a restriction.
+        // The trip is the local drive, or the longer drive a restriction makes.
         expectDistance(api, plan, decision, draw.state, `${label} ${plan.id}`);
         const pregnancy = renewal
           .table("pregnancies")
@@ -177,11 +173,7 @@ it(
       );
       expect(decision.restricted, label).toBe((law.value ?? 0) > 0);
       expect(decision.lawId, label).toBe(law.governing?.id ?? null);
-      expect(decision.miles, label).toBe(
-        decision.restricted
-          ? milesFor(draw.state).milesNow.miles
-          : milesFor(draw.state).milesBefore.miles,
-      );
+      expectMiles(api, decision, label);
       const plan = plans[0]!;
       const first = (plan.decisions as unknown as Decision[])[0]!;
       const pregnancy = renewal
@@ -473,12 +465,6 @@ it(
       const renewal = api.moduleState(RENEWAL_MODULE_ID);
       const rows = renewal.table("countedUnplanned").rows();
       if (!rows.length) continue;
-      const miles = (
-        providerDistance.places as unknown as Record<
-          string,
-          { milesBefore: { miles: number }; milesNow: { miles: number } }
-        >
-      )[draw.state]!;
       for (const found of rows) {
         const label = `${draw.key} seed ${draw.seed} ${found.id}`;
         const scores = found.scores as { continue: number; end: number };
@@ -486,9 +472,7 @@ it(
           scores.continue >= scores.end ||
             Number(found.cashMinor) < Number(found.travelMinor),
         );
-        expect(found.miles, label).toBe(
-          found.restricted ? miles.milesNow.miles : miles.milesBefore.miles,
-        );
+        expectMiles(api, found, label);
         expect(found.lawId, label).toBe(
           lawInForce(api, ABORTION_LAW_SERIES, String(found.date)).governing
             ?.id ?? null,
@@ -579,11 +563,8 @@ it(
   "where a restriction is law, the miles it adds to a counted household's trip are money its counted group paid under it",
   () => {
     const tried: string[] = [];
-    let passedOver = 0;
     let built = 0;
-    // A draw in a state where the restriction adds no miles is passed over
-    // before its town is built: no trip there is lengthened by the law. A
-    // built town may still have no counted pregnancy (a small one often has
+    // A built town may have no counted pregnancy (a small one often has
     // none), so up to ORDINARY_PLACES towns are built.
     for (
       let attempt = 0;
@@ -596,10 +577,6 @@ it(
           .digest("hex"),
         "unplanned-counted-restricted",
       );
-      if (!restrictionAddsMiles(draw.state)) {
-        passedOver += 1;
-        continue;
-      }
       built += 1;
       setBookkeeping(false);
       const { core } = buildBenchWorld(draw.seed, gameStartDate(), {
@@ -673,7 +650,7 @@ it(
       return;
     }
     throw new Error(
-      `No counted household ended a pregnancy under a restriction in any drawn place (base ${base}, ${passedOver} draws passed over where the restriction adds no miles): ${tried.join("; ")}`,
+      `No counted household ended a pregnancy under a restriction in any drawn place (base ${base}): ${tried.join("; ")}`,
     );
   },
   ORDINARY_PLACES * 300_000,

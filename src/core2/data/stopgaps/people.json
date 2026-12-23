@@ -205,13 +205,13 @@
     "id": "SG-PEOPLE-unplanned-provider-distance",
     "kind": "missing-mechanic",
     "file": "src/core2/births-unplanned.ts",
-    "line": 1,
-    "whatItFakes": "Miles to the nearest abortion provider are two national averages, one where the law restricts and one where it does not, not the place's own geography.",
-    "why": "The core has no places-to-providers geography (Myers 2024 gives national figures only).",
-    "addedBy": "claude/political-game-pool-pdqjm6",
-    "addedAt": "2026-10-19",
-    "replacement": "Resolved: the trip is read from data/research/people/abortion-provider-distance.json, Myers County-by-month travel distances to nearest abortion provider (osf.io/pfxq3), for 51 of the 56 places, with the five territories estimated and labeled (pool item people-abortion-provider-distance).",
-    "status": "resolved"
+    "line": 105,
+    "whatItFakes": "The world keeps no abortion providers of its own: a provider stands at every county point of every state whose law in force allows it, a set local drive (renewalProviderLocalMiles) from home, and a trip from an island territory the map gives no point, or from anywhere when no state allows it, is a set trip out (renewalProviderAbroadMiles).",
+    "why": "The real per-state distance table was deleted (owner, Dec 7: no real figures in the game); the trip is now the map's own miles to the nearest state whose law in force allows it, and providers as their own records are a mechanic the health engine does not have yet.",
+    "addedBy": "claude/project-thread-x3ayty-provider-distance",
+    "addedAt": "2026-12-10",
+    "replacement": "Providers as records of the world's health engine, opened and closed by demand and the law in force, each with its own place on the map, read in place of the county points and the two set drives.",
+    "status": "open"
   },
   {
     "id": "SG-PEOPLE-unplanned-calibration",
