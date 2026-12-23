@@ -1837,7 +1837,24 @@ function atThePolls(scene) {
       resolve();
     };
     const known = new Map();
+    let drawn;
+    // A press that failed leaves the ballot up as it was marked and says so on it, and the button
+    // works again. The ballot closes only when the visit is over (voted, or the polls closed),
+    // which the server says: never on an error, or the player would think they had voted.
+    const press = async (path, then) => {
+      view.failed = null;
+      try {
+        then(await post(path));
+      } catch (error) {
+        console.error(error);
+        const visit = await api("/api/polling-place").catch(() => drawn);
+        if (!visit) return finish();
+        view.failed = error.message;
+        draw(visit);
+      }
+    };
     const draw = (value) => {
+      drawn = value;
       setBackdrop(value.backdrop);
       drawHere(value);
       const focused = document.activeElement?.dataset?.person;
@@ -1853,17 +1870,15 @@ function atThePolls(scene) {
             against: voteWords().against,
             betweenUs: controls.person.betweenUs,
             sharedWords: controls.person.sharedWords,
+            failed: controls.time.failed,
           },
           topic: policyLabel,
-          onMark: async (contestId, candidateId) => {
-            // The visit may already be over (voted, or the polls closed): the ballot closes
-            // with it and goes on, never a live button on a ballot nobody is standing at.
-            const result = await post(
+          onMark: (contestId, candidateId) =>
+            press(
               `/api/polling-place/mark?${new URLSearchParams({ contestId, candidateId })}`,
-            ).catch(() => null);
-            if (result?.pollingPlace) draw(result.pollingPlace);
-            else finish();
-          },
+              (result) =>
+                result.pollingPlace ? draw(result.pollingPlace) : finish(),
+            ),
           know: (personId) => {
             if (!known.has(personId))
               known.set(
@@ -1874,14 +1889,8 @@ function atThePolls(scene) {
               );
             return known.get(personId);
           },
-          onCast: async () => {
-            await post("/api/polling-place/cast").catch(() => null);
-            finish();
-          },
-          onLeave: async () => {
-            await post("/api/polling-place/leave").catch(() => null);
-            finish();
-          },
+          onCast: () => press("/api/polling-place/cast", finish),
+          onLeave: () => press("/api/polling-place/leave", finish),
         }),
       );
       if (focused)

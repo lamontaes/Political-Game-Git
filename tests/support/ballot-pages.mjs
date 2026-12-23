@@ -18,6 +18,47 @@ const facesDrawn = (page) =>
     { timeout: 15000 },
   );
 
+/**
+ * How the races on the page stand: whether two or more share one column with the other left empty,
+ * in how many places the page says how many to pick, and how many sizes the office beside a face has.
+ */
+const pageShape = (page) =>
+  page.evaluate(() => {
+    const paper = document.querySelector("#ballot .ballot-sheet");
+    const left = paper.getBoundingClientRect();
+    const races = [...paper.querySelectorAll(".ballot-race")].filter((race) => {
+      const at = race.getBoundingClientRect().left;
+      return at >= left.left - 1 && at < left.right - 1;
+    });
+    const columns = new Set(
+      races.map((race) => Math.round(race.getBoundingClientRect().left)),
+    );
+    const under = new Set(
+      races.map((race) => {
+        const [office, pick] = race.querySelector(".ballot-race-head").children;
+        return (
+          pick.getBoundingClientRect().top >=
+          office.getBoundingClientRect().bottom - 2
+        );
+      }),
+    );
+    const sizes = new Set(
+      [
+        ...document.querySelectorAll(
+          "#ballot .ballot-person > div > span, #ballot .ballot-person > div > span *",
+        ),
+      ].map((node) => getComputedStyle(node).fontSize),
+    );
+    return {
+      emptyColumn:
+        paper.classList.contains("side-by-side") &&
+        races.length > 1 &&
+        columns.size < 2,
+      picksUnder: under.size,
+      officeSizes: sizes.size,
+    };
+  });
+
 // The ballot at the polls, the player's or a household member's: every page of it fits the window
 // with nothing to scroll, the person pointed at is beside it, no name is on two
 // pages, and a mark keeps the voter's page. Returns how many pages there were.
@@ -67,6 +108,11 @@ export async function checkBallotPages(page) {
       assert.ok(!seen.has(id), "a candidate is on two pages of the ballot");
       seen.add(id);
     }
+    assert.deepEqual(
+      await pageShape(page),
+      { emptyColumn: false, picksUnder: 1, officeSizes: 1 },
+      `page ${turn + 1} leaves a column empty, says how many to pick in two places, or sizes an office two ways`,
+    );
     if (!(await more.isVisible())) break;
     await more.click();
     turned += 1;

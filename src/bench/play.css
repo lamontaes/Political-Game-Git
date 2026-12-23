@@ -5342,10 +5342,10 @@ body:not(.dev) .dev-only {
   justify-content: space-between;
   gap: 16px;
 }
-/* A long office's name keeps its line, and how many to pick goes under it. */
-.ballot-race-head {
-  flex-wrap: wrap;
-  gap: 0 16px;
+/* In narrow columns every race says how many to pick under its office. */
+.side-by-side .ballot-race-head {
+  flex-direction: column;
+  gap: 0;
 }
 .ballot-head h2 {
   margin: 0;
@@ -5447,7 +5447,7 @@ body:not(.dev) .dev-only {
   gap: 16px;
   align-items: center;
 }
-.ballot-person b {
+.ballot-person > div > b {
   display: block;
   font: 600 var(--t-h3) var(--ui);
 }
@@ -5463,6 +5463,12 @@ body:not(.dev) .dev-only {
   margin: 6px 0 0;
   font-size: var(--t-ui);
   text-wrap: balance;
+}
+.ballot-foot #ballot-failed {
+  display: block;
+}
+#ballot-failed p {
+  margin: 0;
 }
 .ballot-foot > div {
   display: flex;
