@@ -26,7 +26,6 @@ import {
 import { BenchPlayer } from "../../src/bench/player";
 import { buildBenchWorld } from "../../src/bench/world";
 import { BUSINESS_MODULE_ID } from "../../src/core2/business-module-id";
-import { ownerOfBusiness } from "../../src/core2/business-reads";
 import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
@@ -94,8 +93,8 @@ export interface Piece {
   /** A small detail: the record it is a detail of, and its kind (DETAILS). */
   readonly detailOf?: RestsOn;
   readonly kind?: string;
-  /** Something promised: what the game keeps it with. */
-  readonly promise?: RestsOn;
+  /** Something promised: what in the game keeps it (KEEPS). */
+  readonly promise?: string;
   readonly claimsNothing?: string;
 }
 export type Readings = Readonly<Record<string, readonly Piece[]>>;
@@ -145,24 +144,28 @@ function laidOff({ core, scene }: Spot, about: PersonId): Answer {
     id: string;
     organizationId: string;
     decidedBy?: string;
+    date: string;
   } | null;
   if (!row) return [];
   if (row.decidedBy === about)
     return `${row.id} says they were laid off, and that they decided it`;
-  if (ownerOfBusiness(coreAPI(core), row.organizationId) === about)
+  const business = coreAPI(core).moduleState(BUSINESS_MODULE_ID);
+  const owner = business.table("owners").get(row.organizationId) as
+    { ownerId?: string; since?: string } | undefined;
+  if (owner?.ownerId === about && (owner.since ?? "") <= row.date)
     return `${row.id} says they were laid off, and they own ${row.organizationId}`;
   const handed = (
-    coreAPI(core)
-      .moduleState(BUSINESS_MODULE_ID)
-      .table("successions")
-      .rows() as unknown as {
+    business.table("successions").rows() as unknown as {
       id: string;
       organizationId: string;
       fromId: string;
+      date: string;
     }[]
   ).find(
     (each) =>
-      each.fromId === about && each.organizationId === row.organizationId,
+      each.fromId === about &&
+      each.organizationId === row.organizationId &&
+      each.date >= row.date,
   );
   return handed
     ? `${row.id} says they were laid off, and ${handed.id} says they owned it`
@@ -203,17 +206,21 @@ const WORLD: Readonly<Record<string, (spot: Spot, about: PersonId) => Answer>> =
       );
       return here.length > 1 ? here : [];
     },
-    /** The parties engine holds the invitation: it keeps the answer, and does not ask twice. */
-    "invitation-is-kept": ({ core, scene }) => {
-      const id = scene.cause.facts.inviteId ?? "";
-      return coreAPI(core)
-        .moduleState(PARTIES_MODULE_ID)
-        .table("playerAttends")
-        .get(id)
-        ? [scene.cause.id]
-        : [];
-    },
   };
+
+/** What keeps a promise a line makes, and only that: a record that happens to exist keeps nothing. */
+const KEEPS: typeof WORLD = {
+  /** The parties engine holds the invitation: it keeps the answer, and does not ask twice. */
+  "invitation-is-kept": ({ core, scene }) => {
+    const id = scene.cause.facts.inviteId ?? "";
+    return coreAPI(core)
+      .moduleState(PARTIES_MODULE_ID)
+      .table("playerAttends")
+      .get(id)
+      ? [scene.cause.id]
+      : [];
+  },
+};
 
 /** Whether the world holds a record by this id. */
 const held = (core: CoreState, id: string) =>
@@ -259,12 +266,25 @@ const SLOTS: Readonly<
     },
 };
 
+/** The record each blank stands on: who or what it names, or the scene's own cause. */
+const SLOT_RECORDS: Readonly<
+  Record<string, (scene: ClaimScene) => readonly (string | undefined)[]>
+> = {
+  name: (scene) => [scene.askerId],
+  first: (scene) => [scene.askedId],
+  party: (scene) => [scene.cause.id, scene.cause.facts.partyId],
+  day: (scene) => [scene.cause.id, scene.cause.facts.inviteId],
+};
+
 /** A blank's fact: on record, and saying what the world says. */
 function slotRecords(spot: Spot, key: string): Answer {
   const found = factRecords(spot, key);
   if (typeof found === "string") return found;
   const right = SLOTS[key];
   if (!right) return `nothing checks that {${key}} is right yet`;
+  const own = SLOT_RECORDS[key]?.(spot.scene);
+  if (own && !found.some((id) => own.includes(id)))
+    return `{${key}} stands on ${found.join(", ")}, which is not what it names`;
   const said = spot.scene.facts.find((row) => row.key === key)!.text;
   return right(spot)(said)
     ? found
@@ -364,6 +384,10 @@ const DOES =
 export const states = (words: string) =>
   [PAST, WHEN, OWN, DOES].some((sign) => sign.test(words));
 
+/** Words for what the game keeps itself: money, home, family, work, health, and who has been told. */
+const KEPT =
+  /\$|\b(?:dollars?|cents?|money|owes?|owed|debts?|loans?|bank|rent|mortgage|landlord|evict\w*|house|home|apartment|mother|mom|father|dad|parents?|brothers?|sisters?|sons?|daughters?|kids?|child(?:ren)?|wife|husband|partner|cousins?|aunt|uncle|grand\w+|family|jobs?|work(?:s|ed|ing)?|shifts?|boss|hired|fired|laid off|appl(?:y|ied|ications?)|paychecks?|paid|sick|ill|illness|hospital|doctor|died|dead|pregnant|married|divorced|arrested|voted|told|knows?)\b/i;
+
 /** Words a line may use for one it said in full before: a day as "then", a party as "the party". */
 const SHORTER = new Set(["then", "there", "the", "it", "that", "party"]);
 const wordsOf = (text: string) =>
@@ -410,13 +434,25 @@ function lineClaims(
       ...wordsOf(words.replace(/\{[\w-]+\}/g, " ")),
       ...SHORTER,
     ]);
-    const strange = wordsOf(line.text).filter((word) => !known.has(word));
-    if (strange.length)
+    const heard = wordsOf(line.text);
+    const strange = heard.filter((word) => !known.has(word));
+    // Every word of its own is there, in order; only a blank, and the "on" before it, may shorten.
+    let at = 0;
+    const lost = wordsOf(
+      words.replace(/(?:\bon )?\{[\w-]+\}(?:['’]s)?/g, " "),
+    ).find((word) => {
+      const next = heard.indexOf(word, at);
+      if (next >= 0) at = next + 1;
+      return next < 0;
+    });
+    if (strange.length || lost)
       return [
         claim(
           key,
           line.text,
-          `it says "${strange.join(" ")}", which is in neither the line nor the scene's facts`,
+          strange.length
+            ? `it says "${strange.join(" ")}", which is in neither the line nor the scene's facts`
+            : `it lost or moved the line's own word "${lost}"`,
         ),
       ];
     return pieces.flatMap((piece) => {
@@ -429,15 +465,15 @@ function lineClaims(
           claim(key, piece.words, recordsFor(spot, piece.restsOn, earlier)),
         ];
       if (piece.promise) {
-        const kept = recordsFor(spot, piece.promise, earlier);
+        const kept = KEEPS[piece.promise]?.(spot, spot.scene.askerId) ?? [];
         return [
           ...slots,
           claim(
             key,
             piece.words,
-            typeof kept === "string"
-              ? `a promise the game does not keep: ${kept}`
-              : kept,
+            typeof kept !== "string" && kept.length
+              ? kept
+              : `a promise the game does not keep: ${piece.promise}`,
           ),
         ];
       }
@@ -447,9 +483,10 @@ function lineClaims(
           claim(
             key,
             piece.words,
-            (DETAILS as readonly unknown[]).includes(piece.kind)
+            (DETAILS as readonly unknown[]).includes(piece.kind) &&
+              !KEPT.test(piece.words)
               ? recordsFor(spot, piece.detailOf, earlier)
-              : `the game keeps this kind of thing itself (${piece.kind ?? "no kind given"}), so the line names its record`,
+              : `the game keeps this kind of thing itself (${piece.kind ?? "no kind given"}), so it is no small detail`,
           ),
         ];
       if (!(CLAIMS_NOTHING as readonly unknown[]).includes(piece.claimsNothing))

@@ -217,17 +217,13 @@
     "scene-talk.reply-agree.yes-i-ll-come-on-day": [
       {
         "words": "Yes, I'll come on {day}.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       }
     ],
     "scene-talk.reply-agree.i-ll-be-there-on-day-thank-you-for-calling-name": [
       {
         "words": "I'll be there on {day}.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       },
       {
         "words": "Thank you for calling, {name}.",
@@ -239,9 +235,7 @@
     "scene-talk.reply-agree.okay-count-me-in-for-day": [
       {
         "words": "Okay, count me in for {day}.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       }
     ],
     "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day": [
@@ -306,8 +300,7 @@
       {
         "words": "and they'd like to meet you.",
         "restsOn": {
-          "cause": "askedId",
-          "is": "listener"
+          "cause": "inviteId"
         }
       }
     ],
@@ -324,9 +317,7 @@
       },
       {
         "words": "You can still change your mind any time before {day}.",
-        "promise": {
-          "world": "change-your-answer-later"
-        }
+        "promise": "change-your-answer-later"
       }
     ],
     "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one": [
@@ -348,9 +339,7 @@
     "scene-talk.reply-agree.that-sounds-fine-i-ll-come-on-day": [
       {
         "words": "That sounds fine. I'll come on {day}.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       }
     ],
     "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining": [
@@ -372,9 +361,7 @@
       },
       {
         "words": "We'll see you on {day}.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       }
     ],
     "scene-talk.follow-thank.thank-you-it-means-a-lot-that-you-d-come-on-day": [
@@ -390,9 +377,7 @@
       },
       {
         "words": "The offer stands if you change your mind before {day}.",
-        "promise": {
-          "world": "change-your-answer-later"
-        }
+        "promise": "change-your-answer-later"
       }
     ],
     "scene-talk.close-thank.thank-you-i-m-glad-you-ll-come-on-day": [
@@ -404,17 +389,13 @@
     "scene-talk.close-promise.i-ll-look-for-you-when-you-get-there-on-day": [
       {
         "words": "I'll look for you when you get there on {day}.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       }
     ],
     "scene-talk.close-accept.then-i-ll-leave-it-there-thank-you-for-hearing-me-out-about-the-party-party": [
       {
         "words": "Then I'll leave it there.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       },
       {
         "words": "Thank you for hearing me out about the {party}.",
@@ -426,23 +407,17 @@
     "scene-talk.close-warn.then-i-won-t-ask-again-about-day-the-door-is-open-if-you-change-your-mind": [
       {
         "words": "Then I won't ask again about {day}.",
-        "promise": {
-          "world": "invitation-is-kept"
-        }
+        "promise": "invitation-is-kept"
       },
       {
         "words": "The door is open if you change your mind.",
-        "promise": {
-          "world": "change-your-answer-later"
-        }
+        "promise": "change-your-answer-later"
       }
     ],
     "scene-talk.close-press.think-about-it-before-day-and-call-me-if-you-d-like-to-come": [
       {
         "words": "Think about it before {day}, and call me if you'd like to come.",
-        "promise": {
-          "world": "change-your-answer-later"
-        }
+        "promise": "change-your-answer-later"
       }
     ],
     "scene-talk.close-warn.don-t-wait-too-long-the-meeting-is-on-day": [
@@ -452,9 +427,7 @@
       },
       {
         "words": "Let me know before {day}.",
-        "promise": {
-          "world": "change-your-answer-later"
-        }
+        "promise": "change-your-answer-later"
       }
     ]
   }

@@ -178,7 +178,24 @@ describe(`what a talk claims (seed ${seed})`, () => {
         `${where}: ${key} "${text}"`,
       ).toBeGreaterThan(before);
     }
+    // A fact that says the right thing and points at the wrong person.
+    const swapped = call.scene.facts.map((row) =>
+      row.key === "name" ? { ...row, recordIds: [call.scene.askedId] } : row,
+    );
+    expect(
+      failing({ ...call.scene, facts: swapped }).length,
+      where,
+    ).toBeGreaterThan(before);
     const { state } = call.scene.talk;
+    // The line's own words, out of order.
+    const turned = state.text.split(" ").reverse().join(" ");
+    expect(
+      failing({
+        ...call.scene,
+        talk: { ...call.scene.talk, state: { ...state, text: turned } },
+      }).map((claim) => claim.text),
+      where,
+    ).toContain(turned);
     const talk = {
       ...call.scene.talk,
       state: { ...state, text: `${state.text} December 31.` },
@@ -314,6 +331,22 @@ describe(`what a talk claims (seed ${seed})`, () => {
     );
     expect(fails({ kind: "object" })).toBe(true);
     expect(fails({ detailOf: home, kind: "object" })).toBe(false);
+    // A record that exists doesn't keep a promise, and a label doesn't make a death small.
+    expect(fails({ promise: "lives-with-somebody" })).toBe(true);
+    const claimed = (text: string) =>
+      failing(
+        {
+          ...scene,
+          talk: { ...scene.talk, state: { ...scene.talk.state, text } },
+        },
+        {
+          ...STAND_IN,
+          [AT_HOME]: [{ words: text, detailOf: home, kind: "small-talk" }],
+        },
+      ).some((claim) => claim.text === text);
+    expect(claimed("Your mother died last night.")).toBe(true);
+    expect(claimed("You owe the bank four thousand dollars.")).toBe(true);
+    expect(claimed("You applied for the clerk job.")).toBe(true);
   });
 
   // These change the drawn world, so they come last.
