@@ -9,6 +9,7 @@
  * its best-placed applicant, and the applicant accepts or declines. Every
  * job change is a record with its reason and, for a layoff, who decided it.
  */
+import { keepsWhy } from "../why-kept";
 import type { ModuleTable } from "../module-state";
 import { addDays, daysBetweenText, makeIsoDate } from "../kernel/dates";
 import { SeededRng } from "../kernel/rng";
@@ -696,6 +697,15 @@ export function askedForWork(api: CoreAPI, personId: string): void {
     store(api)
       .table(table)
       .put({ ...row, reasonKey: jobsData.reasons.askedForWork } as never);
+}
+
+/** Why someone is looking for work, or nothing where they are not. */
+export function searchReasonOf(api: CoreAPI, personId: string): string | null {
+  for (const table of ["seekers", "countedSeekers"] as const) {
+    const row = store(api).table(table).get(personId) as SeekerRow | undefined;
+    if (row) return row.reasonKey;
+  }
+  return null;
 }
 
 function endSpell(api: CoreAPI, personId: string): void {
@@ -3497,6 +3507,17 @@ const findingReady = (seeker: SeekerRow): boolean =>
   (seeker.regionalPull ?? 0) >= 1;
 
 /**
+ * Who the openings near them consider this week: someone whose own search has
+ * got them there, or someone an official's word puts in front of the employers
+ * while it still counts, as a word from someone on the staff does for the
+ * player. Without this the word faded before a search begun that day reached
+ * its first opening.
+ */
+const mayApply = (api: CoreAPI, seeker: SeekerRow): boolean =>
+  findingReady(seeker) ||
+  (!seeker.employed && referralStanding(api, seeker.personId) > 0);
+
+/**
  * Days an opening waits before it can be filled: its industry's JOLTS
  * openings-to-hires ratio in months (src/core2/data/jobs/vacancy-duration.json),
  * the series' average. Size is not read (SG-LABOR-vacancy-size-uniform).
@@ -3637,7 +3658,7 @@ function collectApplications(
       controlled(c, person.id)
     )
       continue;
-    if (findingReady(seeker)) consider(seeker, nearby);
+    if (mayApply(api, seeker)) consider(seeker, nearby);
   }
   // The person the player controls, out of work and of working age, is
   // considered for every opening near them; an employer that picks them makes
@@ -3665,7 +3686,7 @@ function collectApplications(
       continue;
     }
     const nearby = byPlace.get(seeker.placeId);
-    if (nearby && findingReady(seeker)) consider(seeker, nearby);
+    if (nearby && mayApply(api, seeker)) consider(seeker, nearby);
   }
   return { applications, counted };
 }
@@ -3960,16 +3981,18 @@ function recordWordWeighed(
   pool: readonly SeekerRow[],
   weigh: (row: SeekerRow) => number,
 ): void {
-  const words = new Map(
-    (store(api).table("referrals").rows() as unknown as ReferralRow[]).map(
-      (row) => [row.personId, row] as const,
-    ),
-  );
-  if (!words.size) return;
+  const c = core(api);
   for (const row of pool) {
-    const word = words.get(row.personId);
-    const standing = word ? referralStanding(api, row.personId) : 0;
-    if (!word || !standing) continue;
+    const standing = referralStanding(api, row.personId);
+    if (!standing) continue;
+    const word = (
+      store(api)
+        .table("referrals")
+        .query("byPerson", [row.personId]) as unknown as ReferralRow[]
+    ).reduce((a, b) => (b.givenOn > a.givenOn ? b : a));
+    // Kept, as every "why" row is, only for people the player deals with.
+    if (!controlled(c, word.officialId) && !keepsWhy(c, word.officialId))
+      continue;
     const rankAt = (mine: number) =>
       1 +
       pool.filter((other) => {
@@ -4003,11 +4026,11 @@ export function wordsWeighedFor(
   api: CoreAPI,
   personId: string,
 ): readonly WordWeighedRow[] {
-  return (
-    store(api)
+  return [
+    ...(store(api)
       .table("wordsWeighed")
-      .query("byPerson", [personId]) as unknown as WordWeighedRow[]
-  ).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+      .query("byPerson", [personId]) as unknown as readonly WordWeighedRow[]),
+  ].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
 
 /** A referral on record: an official sent a resident to the workforce office. */

@@ -22,7 +22,7 @@ import {
 import { STAFF_MODULE_ID, servingStaffOf } from "../core2/modules/staff";
 import { countSaid, daysSaid } from "../english/count-words";
 import rules from "./data/constituent-help-facts.json" with { type: "json" };
-import { JOBS_MODULE_ID } from "../core2/modules/jobs";
+import { JOBS_MODULE_ID, wordsWeighedFor } from "../core2/modules/jobs";
 import { dollars } from "../english/bill-sections";
 import { spanSaid } from "../english/span-words";
 import type { Fact } from "../english/scene-talk-words";
@@ -174,7 +174,9 @@ export function caseFacts(
  * - `visit-<ending>`: how that talk ended, by its ending's id
  *   (purpose-arcs.json, constituent-help);
  * - `visit-ago`: how long ago it was;
- * - `case-helped` / `case-declined`: what the office decided.
+ * - `case-helped` / `case-declined`: what the office decided;
+ * - `openings-tried`: how many openings weighed them with the official's word
+ *   behind them since, where any did (jobs.ts `wordsWeighedFor`).
  *
  * The cause is the player's answer (`scene.reply`), whose own cause is the
  * visit. A return called for an answer whose case is not on the books is an
@@ -204,6 +206,11 @@ export function visitorBackFacts(
     text,
     sourceRecordIds: ids,
   });
+  const tried = core.modules.has(JOBS_MODULE_ID)
+    ? wordsWeighedFor(coreAPI(core as CoreState), askerId).filter(
+        (weighed) => weighed.caseId === caseId,
+      )
+    : [];
   return {
     ...caseFacts(core, askerId, {
       id: visit.id,
@@ -214,6 +221,14 @@ export function visitorBackFacts(
     "visit-ago": said(spanSaid(daysBetweenText(reply.date, today)), reply.id),
     ...(row.status === "helped" || row.status === "declined"
       ? { [`case-${row.status}`]: said("yes", caseId) }
+      : {}),
+    ...(tried.length
+      ? {
+          "openings-tried": said(
+            countSaid(tried.length),
+            ...tried.map((weighed) => weighed.id),
+          ),
+        }
       : {}),
   };
 }
