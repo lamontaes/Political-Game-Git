@@ -333,8 +333,8 @@ export interface ScheduleEntry {
   bindings: SceneBinding[];
   /**
    * The types this cause bound that were held back, and why: the type's
-   * season was full (`season-cap`), or a letter would have asked the same with
-   * nothing on record since (`nothing-changed`), or a friend has nothing
+   * season was full (`season-cap`), or the same people already had this scene
+   * about the same record (`nothing-changed`), or a friend has nothing
    * to ask that the game can settle (`nothing-to-ask`: no town meeting
    * posted that the player may come to). The journal tells these.
    */
@@ -803,9 +803,8 @@ export function resolveSetting(
       // the government's seat, read from the record the "seat" setting reads.
       return seatSetting(core, subject);
     }
-    case "letter":
     case "phone":
-      // A letter, like a call, is between two people; its record is the cause.
+      // A call is between two people; its record is the cause.
       return peopleBound > one ? { kind, recordId: moment.causeId } : undefined;
     case "public":
       return { kind, recordId: subject.placeId };
@@ -824,7 +823,6 @@ export function resolveSetting(
       return school ? { kind, recordId: school } : undefined;
     }
     default:
-      // A letter needs records the new core does not keep yet.
       return undefined;
   }
 }

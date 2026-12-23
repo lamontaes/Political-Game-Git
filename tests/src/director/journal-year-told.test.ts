@@ -8,7 +8,6 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import type { PersonId } from "../../../src/core2/types";
 import { composeJournal } from "../../../src/director/journal";
-import { JOURNAL_WORDS } from "../../../src/english/journal-words";
 
 // A fresh life played to November writes its year into the Journal, and tells
 // no fact twice (Screens' S3, Dec 3: a new life in Tice, Florida, seed
@@ -23,10 +22,7 @@ const LIVES = 3;
 const MAX_DRAWS = 8;
 const STEP_DAYS = 30;
 /** The season words a line may differ by and still say the same thing. */
-const SEASONS = new RegExp(
-  `\\b(?:${[...new Set(JOURNAL_WORDS.seasonWords ?? [])].join("|")})\\b`,
-  "gi",
-);
+const SEASONS = /\b(?:winter|spring|summer|fall)\b/gi;
 /** The parts the played stretch is cut into: each must have a told line. */
 const PARTS = 3;
 const startYear = () => Number(gameStartDate().slice(0, 4));
@@ -81,23 +77,6 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
         year[0]?.link,
         `${where}: the first played line takes a link (${year[0]?.text})`,
       ).toBeUndefined();
-      // One time marker to a sentence: a letter joined by the time since the
-      // one before it does not already say its season (Fort Novosel, Alabama:
-      // "Three months afterward, I heard from my brother again that fall.").
-      expect(
-        year
-          .filter(
-            (line) =>
-              line.plain !== undefined &&
-              line.link?.by === "time" &&
-              line.sourceRecordIds.some((id) =>
-                id.startsWith("family.contact:"),
-              ) &&
-              line.plain.search(SEASONS) >= 0,
-          )
-          .map((line) => line.text),
-        `${where}: lines with a span and a season`,
-      ).toEqual([]);
       // Told across the year, not only its first months: a line in each
       // third of the stretch played (Tice: nothing from January on;
       // Deerfield, seed jy-1751: nothing from April to September).
@@ -124,10 +103,8 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
         ).toEqual([]);
       }
       // No fact told twice: each line's own words (the joining words before
-      // it set aside) once, and with the season set aside too, so a run told
-      // a season at a time never says the same thing in the same words
-      // (Goochland, Virginia, seed c69da5e842: "My sister kept writing to me
-      // all summer." then "... all fall.").
+      // it set aside) once, and with the season set aside too, so the same
+      // thing is not said again with only the season changed.
       const said = year.map((line) =>
         (line.plain ?? line.text).replace(SEASONS, "{season}"),
       );

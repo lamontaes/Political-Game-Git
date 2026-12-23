@@ -32,7 +32,6 @@
     "school": "The school the subject is enrolled at.",
     "workplace": "The subject's workplace.",
     "phone": "A call between the two.",
-    "letter": "A letter or message from someone away.",
     "venue": "The place the opening record names.",
     "public": "A public place in the subject's town.",
     "office": "The subject's office, from their office record.",
@@ -402,60 +401,6 @@
         "key": "news-received",
         "endpoint": "personal",
         "registers": ["conversation", "scene-words", "journal", "bring-it-up"]
-      }
-    },
-    {
-      "key": "letter",
-      "receive": {
-        "age": "any",
-        "counterpart": "any",
-        "seat": "any"
-      },
-      "note": "A relative who lives elsewhere writes to the player (kin-contact.ts's family.contact, one whole contact a month at full closeness). The letter asks for something: a visit, a call or a letter back, or to be told how the player is. Where the writer lives, what changed in their life since their last letter (a child born, a wedding, a move, new work, a serious illness), a birthday of the player's they missed at the table and their own birthday coming are said only when a record gives them. The player's reply is written back; what they agree to or promise is kept on the reply record (a promise), and a no that is pressed strains the tie.",
-      "purpose": "letter-ask",
-      "asker": "writer",
-      "asked": "reader",
-      "stakes": ["relative"],
-      "roles": [
-        {
-          "key": "writer",
-          "fill": "absent",
-          "count": "one",
-          "moves": ["request", "answer", "accept", "thank", "press"],
-          "wants": ["engage", "commit"],
-          "bearing": "tender"
-        },
-        {
-          "key": "reader",
-          "fill": "subject",
-          "count": "one",
-          "moves": ["agree", "promise", "ask", "decline", "leave"],
-          "wants": ["engage"],
-          "bearing": "curious"
-        }
-      ],
-      "setting": ["letter"],
-      "timing": "at-cause",
-      "causes": [
-        {
-          "match": {
-            "label": "feeling:event:family.contact",
-            "selfNamed": true,
-            "counterpart": "some"
-          },
-          "causeEngine": "partnerships",
-          "causeRecord": "family.contact",
-          "bind": {
-            "writer": "counterpart",
-            "reader": "subject"
-          },
-          "opener": "writer"
-        }
-      ],
-      "tag": {
-        "key": "news-received",
-        "endpoint": "personal",
-        "registers": ["scene-talk", "journal", "scene-words"]
       }
     },
     {
@@ -1825,7 +1770,7 @@
           "bearing": "guarded"
         }
       ],
-      "setting": ["home", "phone", "letter"],
+      "setting": ["home", "phone"],
       "timing": "at-cause",
       "causes": [
         {

@@ -1,8 +1,8 @@
 /**
  * What happened in a person's life since a day, read from the records the
  * world keeps: a child born into their household, a wedding, a move, a new
- * job, a serious illness. A reunion says it of the one who has come back; a
- * letter says it of the one who wrote. Each fact is cited to the records it
+ * job, a serious illness. A family occasion says it of a relative
+ * (celebration-facts.ts, gathering-facts.ts). Each fact is cited to the records it
  * came from, and a fact with no record behind it is left out, so the lines
  * that need it never play.
  */

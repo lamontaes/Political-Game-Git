@@ -201,7 +201,7 @@ export function composeScene(
   // person the player meets (owner, Nov 8: "If it's June 7th, it says first
   // thing on June 7th. You head to the clerk's office and speak to Maria
   // Patton. And then it starts like that."), which replaces the line that
-  // only said a call or a letter. It supersedes Oct 26 and 27's "never the
+  // only said a call. It supersedes Oct 26 and 27's "never the
   // day or the place", which were about restating the screen's own labels.
   const sentences: SceneLine[] = [];
   const { kind } = binding.setting;
@@ -287,14 +287,14 @@ export function composeScene(
             ? "other"
             : "alone",
       );
-  // The call or letter line is the fallback when no arrival is worded.
+  // The call line is the fallback when no arrival is worded.
   const setting = arrival
     ? null
     : render(
         { part: "setting", kind },
         (): Record<string, Fact> => {
-          const writer = talkToId ? who(talkToId) : null;
-          return writer ? { who: writer } : {};
+          const caller = talkToId ? who(talkToId) : null;
+          return caller ? { who: caller } : {};
         },
         `${moment.id}:setting`,
       );

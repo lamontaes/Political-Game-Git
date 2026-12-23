@@ -4,10 +4,6 @@
     "return": {
       "how": "event"
     },
-    "letter": {
-      "how": "writer",
-      "reason": "circumstance"
-    },
     "argument": {
       "how": "writer",
       "reason": "circumstance"

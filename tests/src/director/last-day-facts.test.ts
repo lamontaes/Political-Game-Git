@@ -46,7 +46,7 @@ it("a last school day names the school, citing the finished record", () => {
 });
 
 it("another type, a job row or no record gives nothing", () => {
-  expect(lastDayFacts(core, "letter", "job:p2:1")).toEqual({});
+  expect(lastDayFacts(core, "celebration", "job:p2:1")).toEqual({});
   expect(lastDayFacts(core, "last-day", "job:p2:1")).toEqual({});
   expect(lastDayFacts(core, "last-day", "nothing")).toEqual({});
 });

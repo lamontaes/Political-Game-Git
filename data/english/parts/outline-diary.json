@@ -53,8 +53,6 @@
     "reason-against": "the reason people give against it, as a clause (question-names.json reasons.against)",
     "housemate-worker": "a housemate's given name, from the job record",
     "housemate-employer": "that housemate's employer as people say it, from the employer record",
-    "kin-wrote": "a relative's given name, from a family.contact letter in the past month",
-    "kin-wrote-from": "the town that relative wrote from",
     "stakes": "what the President said is at stake, as the President's side tells how things stand today, as a sentence (question-names.json today)",
     "stakes-clause": "the same, as a clause that follows 'that'",
     "watchers-count": "how many watched, in words, whenever anyone watched with the player"
@@ -942,29 +940,6 @@
         "personality-v1:facet-self-conscious",
         "personality-v1:facet-deferential"
       ],
-      "origin": "authored",
-      "author": "the diary writer",
-      "date": "2026-11-24",
-      "elements": [
-        "plain-first-person-past-tense-diary",
-        "diary-entry-for-the-evening-of-a-public-event",
-        "ordinary-day-follows-the-event"
-      ]
-    },
-    {
-      "key": "outline-diary.ahead.journal-evening-tell-the-relative-who-wrote",
-      "move": "ahead",
-      "kind": "written",
-      "text": "I want to tell {kin-wrote} in {kin-wrote-from} what I thought of the speech.",
-      "uses": [
-        {
-          "subject": "journal-evening",
-          "role": "ahead",
-          "tie": "record",
-          "requiresFacts": ["kin-wrote", "kin-wrote-from"]
-        }
-      ],
-      "lean": ["personality-v1:facet-friendly", "personality-v1:facet-guarded"],
       "origin": "authored",
       "author": "the diary writer",
       "date": "2026-11-24",
