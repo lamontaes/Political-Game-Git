@@ -901,6 +901,7 @@ input:focus-visible {
 #person .tab.on,
 #person .tab.on:hover {
   color: var(--pick-ink);
+  text-shadow: none;
   background: var(--pick-on);
   border-color: transparent;
   box-shadow: none;
@@ -4197,15 +4198,17 @@ body:not(.dev) .dev-only {
   flex-wrap: wrap;
   background: var(--section-fill);
   border-radius: var(--section-radius);
-  overflow: hidden;
 }
 .strip-screen .sechead {
-  flex: 1 1 var(--section-name-w);
   margin: 0;
-  padding: 12px 14px;
   font: 700 var(--t-h3)/1.3 var(--ui);
   color: var(--cream);
+}
+.strip-screen .sec > .sechead {
+  flex: 1 1 var(--section-name-w);
+  padding: 12px 14px;
   background: var(--section-name-fill);
+  border-radius: var(--section-radius);
 }
 .strip-screen .secbody {
   flex: 999 1 0;
@@ -5227,7 +5230,7 @@ body:not(.dev) .dev-only {
    on one row ("November 2, 2021 ... Holly Robles") and never wrap or clip. */
 .roster-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) fit-content(440px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
   gap: 18px;
   align-items: start;
 }
