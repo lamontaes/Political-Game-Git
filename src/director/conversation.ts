@@ -1070,8 +1070,8 @@ const EVICTION_EVENT = "event:housing.eviction:";
  * they went (the household's housing status: a relative's home, a shelter
  * bed in town, nowhere). Found from their ledger's moment, or the
  * listener's when they live together, since the record is the household's.
- * Told by an adult; the listener is answered as "we" when they live
- * together and the speaker as "I" when they live alone.
+ * Told by an adult; the listener is answered as "we" when both were put out
+ * and live together, and the speaker as "I" when it was only them.
  */
 function evictionSubjects(
   core: Readonly<CoreState>,
@@ -1096,8 +1096,12 @@ function evictionSubjects(
     ...recentMoments(core, director, speakerId),
     ...(together ? recentMoments(core, director, listenerId) : []),
   ].find(
-    // The record is the household's: it may name the other members too.
-    (m) => m.label === EVICTION_LABEL && m.causeId.startsWith(EVICTION_EVENT),
+    // The record names everyone who was put out. A relative who only heard of
+    // it has the same moment, and it was not their home.
+    (m) =>
+      m.label === EVICTION_LABEL &&
+      m.causeId.startsWith(EVICTION_EVENT) &&
+      core.durableLog.get(m.causeId)?.personIds.includes(speakerId) === true,
   );
   if (!core.modules.has(HOUSING_MODULE_ID)) return [];
   // A child of the house does not tell it.
@@ -1124,6 +1128,14 @@ function evictionSubjects(
   })();
   const evicted = moment ?? onRecord;
   if (!evicted) return [];
+  // Who the record says was put out: someone who joined the household since
+  // was not, and nobody says "we" of it to them. A household evicted while
+  // counted names nobody, so its own members stand for it.
+  const named = core.durableLog.get(evicted.causeId)?.personIds ?? [];
+  const putOut = named.length
+    ? named
+    : (core.households.get(speaker.householdId)?.memberIds ?? []);
+  if (!putOut.includes(speakerId)) return [];
   const caseId = evicted.causeId.slice(EVICTION_EVENT.length);
   const row = housing.table("cases").get(caseId) as
     | {
@@ -1146,8 +1158,8 @@ function evictionSubjects(
   // What the speaker calls the listener to their face.
   facts.you = calledBy(core, speakerId, listenerId);
   if (!close) facts.guarded = fact("yes");
-  if (together) facts.together = fact("yes");
-  else if (members.length <= one)
+  if (together && putOut.includes(listenerId)) facts.together = fact("yes");
+  else if (putOut.length <= one || members.length <= one)
     facts.alone = fact("yes", [speaker.householdId]);
   const owed = row?.owedAtRemovalMinor ?? zero;
   if (owed > zero) {

@@ -198,6 +198,7 @@ export function bankView(core: CoreState, personId: string) {
       everydayMinor: Number(month.everydayMinor),
       paidMinor: Number(month.paidMinor),
       unpaidMinor: Number(month.unpaidMinor),
+      letGoMinor: Number(month.letGoMinor ?? 0),
     },
     loanPayments: payments.map((row) => ({
       id: String(row.id),

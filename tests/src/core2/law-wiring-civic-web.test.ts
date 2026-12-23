@@ -40,7 +40,8 @@ import {
   outletsHere,
 } from "../../../src/core2/modules/press";
 import {
-  turnoutOn,
+  turnoutsOn,
+  type TurnoutDecision,
   VOTING_MODULE_ID,
   type TurnoutReasonsRecord,
 } from "../../../src/core2/modules/voting";
@@ -51,7 +52,7 @@ import {
 } from "../../../src/core2/outcome-web-model";
 import { coreAPI } from "../../../src/core2/state";
 import { propensityOf, type TurnoutParts } from "../../../src/core2/turnout";
-import { ageOnElection } from "../../../src/core2/turnout-web";
+import { ageOn } from "../../../src/core2/counted-groups";
 import type { CoreAPI, CoreState } from "../../../src/core2/types";
 import { setKeepEveryonesWhy } from "../../../src/core2/why-kept";
 
@@ -240,39 +241,58 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
               (p) =>
                 p.alive !== false &&
                 p.placeId === placeId &&
-                ageOnElection(p.birthDate, closed.date) >= 18 &&
+                ageOn(p.birthDate, closed.date) >= 18 &&
                 control.people.get(p.id)?.alive !== false &&
                 control.people.has(p.id),
             )
             .sort((a, b) => a.id.localeCompare(b.id));
           expect(adults.length).toBeGreaterThan(5);
           const seen: string[] = [];
-          for (const person of adults
-            .filter((_, i) => i % 3 === 0)
-            .slice(0, 12)) {
-            const moved = turnoutOn(api, person, asked, true);
+          // Each world asks all of them together. What a voter would do before
+          // being on the rolls raised it: the raise taken back out.
+          const went = turnoutsOn(
+            api,
+            adults.map((voter) => ({ voter, appeal: asked })),
+            true,
+          );
+          const unmovedAll = turnoutsOn(
+            controlApi,
+            adults.map(({ id }) => ({
+              voter: control.people.get(id)!,
+              appeal: asked,
+            })),
+            true,
+          );
+          const before = (
+            t: Pick<TurnoutDecision, "propensity" | "nonVotersRegistered">,
+          ) => {
+            const home = t.nonVotersRegistered;
+            return (
+              (t.propensity * home) / (1 - t.propensity + t.propensity * home)
+            );
+          };
+          const spread = [...adults.entries()]
+            .filter(
+              ([i]) =>
+                went[i]!.registered === 1 && unmovedAll[i]!.registered === 1,
+            )
+            .slice(0, 12);
+          for (const [i, person] of spread) {
+            const moved = went[i]!;
             expect(moved.web, person.id).toBeDefined();
             expect(moved.web!.recordId).toBe(row.id);
             expect(moved.web!.links).toEqual([LINK]);
             const parts = propensityOf(moved);
             // Equal to the size unless the propensity hit its ceiling of one.
             if (moved.propensity < 1)
-              expect(moved.propensity / parts, person.id).toBeCloseTo(
-                1 + size,
-                9,
-              );
+              expect(before(moved) / parts, person.id).toBeCloseTo(1 + size, 9);
             // The same person at the same question in the control world
             // carries no web link.
-            const unmoved = turnoutOn(
-              controlApi,
-              control.people.get(person.id)!,
-              asked,
-              true,
-            );
+            const unmoved = unmovedAll[i]!;
             expect(unmoved.web, person.id).toBeUndefined();
-            expect(unmoved.propensity, person.id).toBeCloseTo(
+            expect(before(unmoved), person.id).toBeCloseTo(
               Math.min(1, propensityOf(unmoved)),
-              12,
+              9,
             );
             seen.push(
               `${person.id} ${moved.propensity.toFixed(4)} (own parts ${Math.min(1, parts).toFixed(4)}) against ${unmoved.propensity.toFixed(4)} in the control`,
@@ -312,6 +332,7 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
           );
           expect(kept.length, race!.id).toBeGreaterThan(5);
           let atCeiling = 0;
+          let read = 0;
           for (const b of kept) {
             const r = b.turnoutReasons;
             expect(r.web?.links, b.id).toEqual([LINK]);
@@ -319,14 +340,23 @@ describe("newspaper-closure-to-engagement reaches the town's voters", () => {
               new RegExp(`^web:${placeId}:`),
             );
             const own = propensityOf(r as unknown as TurnoutParts);
-            if (r.propensity! < 1)
-              expect(r.propensity! / own, b.id).toBeCloseTo(1 + size, 9);
-            else atCeiling += 1;
+            // Someone who registered at the polls went by another sum.
+            if (r.propensity! < 1 && r.nonVotersRegistered !== undefined) {
+              read += 1;
+              expect(
+                before({
+                  propensity: r.propensity!,
+                  nonVotersRegistered: r.nonVotersRegistered,
+                }) / own,
+                b.id,
+              ).toBeCloseTo(1 + size, 9);
+            } else if (r.propensity! >= 1) atCeiling += 1;
             const other = theirs.get(b.voterId);
             if (other?.turnoutReasons?.propensity !== undefined)
               expect(other.turnoutReasons.web, other.id).toBeUndefined();
           }
           expect(atCeiling).toBeLessThan(kept.length);
+          expect(read, `${race!.id}: ballots read`).toBeGreaterThan(5);
           const sample = kept[0]!;
           process.stdout.write(
             `CIVIC-WEB newspaper: ${drawn.name}, ${drawn.state} (${drawn.key}, seed ${drawn.seed}): outlet ${paper.id} (business ${paper.organizationId}) closed ${closing}; web record ${row.id} read press.local-newspaper = 1 from ${paper.id}; ${MEASURE} ${row.values[MEASURE]!.toFixed(4)} against ${controlRow.values[MEASURE]!.toFixed(4)} in the control (${controlRow.id}), effect ${row.effects[LINK]}; ordinary day: ${seen.join("; ")}. Election day ${race!.electionDate}, ${race!.id}: ${kept.length} named voters' ballots keep the link, e.g. ${sample.id} propensity ${sample.turnoutReasons.propensity!.toFixed(4)} from its own parts ${Math.min(1, propensityOf(sample.turnoutReasons as unknown as TurnoutParts)).toFixed(4)} (${sample.turnoutReasons.web!.recordId}). Passed over: ${passed.join("; ") || "none"}\n`,

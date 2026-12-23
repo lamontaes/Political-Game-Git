@@ -6,6 +6,7 @@ import type { CoreAPI, CoreModule } from "../types";
 import { EVERYDAY_LIVING_KIND, settleLivingDay } from "../cost-of-living";
 import { UnstaffedSupplierError } from "../finance-cash";
 import { financeSettlementPhase } from "../finance-state";
+import { isPlayerHomeBill } from "../player-home";
 import { observeWorkPayrollForFinance } from "../work-payroll-dispatch";
 import { notifySalesReceipt } from "../finance-notices";
 export { notifyCountedWages, notifySalesReceipt } from "../finance-notices";
@@ -39,6 +40,10 @@ function settleDueFinance(
   const ids = dueIds(finance.contractsDueAt, api.state.date)
     .filter((id) => !finance.contracts.get(id)!.endedAt)
     .sort();
+  // The player's home is paid before anything else that falls due with it.
+  const home = (id: string) =>
+    isPlayerHomeBill(api.state, finance.contracts.get(id)!) ? 0 : 1;
+  ids.sort((a, b) => home(a) - home(b));
   const byPhase = new Map<string, string[]>();
   for (const id of ids) {
     const phase = financeSettlementPhase(api, finance.contracts.get(id)!);

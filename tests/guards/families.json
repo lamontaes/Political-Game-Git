@@ -667,6 +667,7 @@
         "tests/src/core2/effects-end-to-end.test.ts",
         "tests/src/core2/employer-taxes-counted.test.ts",
         "tests/src/core2/enact-law-ids.test.ts",
+        "tests/src/core2/override-is-law.test.ts",
         "tests/src/core2/energy-assistance.test.ts",
         "tests/src/core2/executive-head-records.test.ts",
         "tests/src/core2/executive.test.ts",
@@ -818,6 +819,7 @@
         "src/core2/town-labor-pay.ts",
         "src/core2/modules/macro-constants.ts",
         "src/core2/jobs-reads.ts",
+        "src/core2/jobs-writes.ts",
         "src/core2/business-reads.ts",
         "src/core2/macro-reads.ts",
         "src/core2/world-opening-scale.ts",
@@ -908,6 +910,7 @@
         "src/core2/living-cost-split.ts",
         "src/core2/pay-by-quarter.ts",
         "src/core2/modules/macro-constants.ts",
+        "tests/src/core2/posted-jobs-follow-the-wage.test.ts",
         "tests/src/core2/economy-reads.test.ts",
         "tests/src/core2/away-workers-turnover.test.ts",
         "tests/src/core2/cannabis-sales-law.test.ts",
@@ -1308,13 +1311,17 @@
         "src/core2/housing-property-tax.ts",
         "src/core2/housing-mortgages.ts",
         "src/core2/housing-reads.ts",
-        "src/core2/housing-writes.ts"
+        "src/core2/housing-writes.ts",
+        "src/core2/player-home.ts",
+        "src/core2/player-home-money.ts"
       ],
       "paths": [
         "src/core2/modules/housing.ts",
         "src/core2/modules/homeless-count.ts",
         "src/core2/housing-*.ts",
         "src/core2/hud-rents.ts",
+        "src/core2/player-home.ts",
+        "src/core2/player-home-money.ts",
         "tests/src/core2/housing.test.ts",
         "tests/src/core2/renter-housing-pull.test.ts"
       ]

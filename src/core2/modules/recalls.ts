@@ -44,7 +44,7 @@ import {
   lastVotesAtLevel,
   mayVoteOn,
   lastVotesForOffice,
-  turnoutOn,
+  turnoutsOn,
 } from "./voting";
 import { NEWS_MODULE_ID, storiesHeard, type Story } from "./news";
 import { citizenShareOf } from "../electorate-places";
@@ -170,6 +170,7 @@ function adults(api: CoreAPI): readonly Readonly<PersonState>[] {
 export interface TownVoter {
   readonly id: string;
   readonly traits: PersonState["traits"];
+  readonly birthDate: string;
   readonly placeId: string;
   readonly weight: number;
   readonly counted: boolean;
@@ -191,6 +192,7 @@ export function townVoters(api: CoreAPI): readonly TownVoter[] {
       .map((p) => ({
         id: p.id,
         traits: p.traits,
+        birthDate: p.birthDate,
         placeId: p.placeId,
         weight: 1,
         counted: false,
@@ -200,6 +202,7 @@ export function townVoters(api: CoreAPI): readonly TownVoter[] {
       .map((c) => ({
         id: c.id,
         traits: c.traits,
+        birthDate: c.birthDate,
         placeId: c.placeId,
         weight: c.weight,
         counted: true,
@@ -744,6 +747,7 @@ function weighMisconduct(
         {
           id: p.id,
           traits: p.traits,
+          birthDate: p.birthDate,
           placeId: p.placeId,
           weight: 1,
           counted: false,
@@ -1069,18 +1073,17 @@ function recallWork(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   const grievanceOf = voteGrievance(api, recall);
   let remove = 0;
   let keep = 0;
-  for (const p of townVoters(api)) {
+  const asked = townVoters(api).map((voter) => {
     const g =
-      grievanceOf(p) +
+      grievanceOf(voter) +
       decisionTraitWeight(api.state, "recalls.vote") *
-        decisionLean(api.state, p, "recalls.vote", "remove", "keep");
-    // A recall of a town seat is a local question on the ballot.
-    const t = turnoutOn(
-      api,
-      p,
-      { remove: { total: g }, keep: { total: -g } },
-      true,
-    );
+        decisionLean(api.state, voter, "recalls.vote", "remove", "keep");
+    return { voter, g, appeal: { remove: { total: g }, keep: { total: -g } } };
+  });
+  // A recall of a town seat is a local question on the ballot.
+  const went = turnoutsOn(api, asked, true);
+  for (const [i, { voter: p, g }] of asked.entries()) {
+    const t = went[i]!;
     // A named voter goes or stays home; a counted one votes at their propensity.
     const votes = p.counted ? t.propensity * p.weight : t.votes ? 1 : 0;
     if (g > 0) remove += votes;

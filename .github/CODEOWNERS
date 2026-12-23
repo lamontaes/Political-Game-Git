@@ -649,6 +649,7 @@
 /tests/src/core2/effects-end-to-end.test.ts @lamontaes
 /tests/src/core2/employer-taxes-counted.test.ts @lamontaes
 /tests/src/core2/enact-law-ids.test.ts @lamontaes
+/tests/src/core2/override-is-law.test.ts @lamontaes
 /tests/src/core2/energy-assistance.test.ts @lamontaes
 /tests/src/core2/executive-head-records.test.ts @lamontaes
 /tests/src/core2/executive.test.ts @lamontaes
@@ -889,6 +890,7 @@
 /tests/src/core2/pay-by-quarter.ts @lamontaes
 /src/core2/modules/macro-constants.ts @lamontaes
 /tests/src/core2/modules/macro-constants.ts @lamontaes
+/tests/src/core2/posted-jobs-follow-the-wage.test.ts @lamontaes
 /tests/src/core2/economy-reads.test.ts @lamontaes
 /tests/src/core2/away-workers-turnover.test.ts @lamontaes
 /tests/src/core2/cannabis-sales-law.test.ts @lamontaes
@@ -1333,6 +1335,10 @@
 /tests/src/core2/housing-*.ts @lamontaes
 /src/core2/hud-rents.ts @lamontaes
 /tests/src/core2/hud-rents.ts @lamontaes
+/src/core2/player-home.ts @lamontaes
+/tests/src/core2/player-home.ts @lamontaes
+/src/core2/player-home-money.ts @lamontaes
+/tests/src/core2/player-home-money.ts @lamontaes
 /tests/src/core2/housing.test.ts @lamontaes
 /tests/src/core2/renter-housing-pull.test.ts @lamontaes
 
