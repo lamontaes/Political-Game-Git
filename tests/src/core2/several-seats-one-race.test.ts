@@ -14,6 +14,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import {
   CAMPAIGNS_MODULE_ID,
   knockDoors,
+  pledgesOf,
   raceReading,
 } from "../../../src/core2/modules/campaigns";
 import {
@@ -243,7 +244,8 @@ it("everyone in a race for several seats is weighed, promised and heard as one r
       `${heardFrom.id}|${later.contestId}|${later.personId}`,
     );
 
-    // And at their own doors: whoever answers names the later seat's candidate.
+    // And at their own doors: whoever answers names the later seat's candidate
+    // while their word to them stands.
     for (const v of [
       ...[...core.people.values()].filter((p) => p.id !== core.playerId),
       ...countedVoters(api),
@@ -274,10 +276,28 @@ it("everyone in a race for several seats is weighed, promised and heard as one r
     expect(answers.length, `${where}: residents who answered`).toBeGreaterThan(
       0,
     );
-    for (const [voter, told] of answers)
-      expect(told, `${where}: what ${voter} told them`).toContain(
-        later.personId,
+    // A word is near-binding, not binding: a resident drops one only when, after
+    // the talk, their votes no longer reach that candidate.
+    let keptWord = 0;
+    for (const [voter, told] of answers) {
+      const holds = pledgesOf(api, voter).some(
+        (word) => word.candidateId === later.personId,
       );
+      expect(
+        told.includes(later.personId),
+        `${where}: whether ${voter} named the one they gave their word to`,
+      ).toBe(holds);
+      if (holds) keptWord += 1;
+      else
+        expect(
+          doorChoicesOf(api, voter, race[0]!.id),
+          `${where}: ${voter} took back a word they had a vote for`,
+        ).not.toContain(later.personId);
+    }
+    expect(
+      keptWord,
+      `${where}: residents who named the later seat's candidate`,
+    ).toBeGreaterThan(answers.length / 2);
     // Election day: the race is worth going out for by the gap between a
     // voter's first choice and the first person their votes can't reach, over
     // the whole race. (Another race that day may be worth more to them.)
