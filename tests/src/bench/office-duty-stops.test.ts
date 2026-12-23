@@ -7,6 +7,7 @@ import { lawChain } from "../../../src/core2/modules/laws";
 import { playerClockFrontierV1 } from "../../../src/core2/player-stops-v1";
 import {
   addressSeason,
+  budgetSeason,
   officeActsOf,
   officeHost,
   setStops,
@@ -242,6 +243,52 @@ describe("a duty that needs the player", () => {
           ?.date.slice(0, 4),
         where,
       ).toBe(String(Number(season.by.slice(0, 4)) + 1));
+    },
+    LIMIT,
+  );
+
+  it(
+    `yearly, let pass one year, comes back the next (draw ${seed})`,
+    () => {
+      const { core, personId, where } = playAs("mayor", `${seed}:next-year`);
+      const api = coreAPI(core);
+      const targetId = officeHost.localOfficesOf(api, personId)[0]!;
+      const next = (kind: "state-of-the-city" | "propose-budget") =>
+        dutiesAhead(api, officeHost, personId).find((row) => row.kind === kind)
+          ?.date;
+      const letPass = (
+        kind: "state-of-the-city" | "propose-budget",
+        date: string,
+      ) =>
+        officeHost.keepPutOff(api, {
+          id: `put-off:${personId}:${kind}:${targetId}:${date}`,
+          personId,
+          kind,
+          targetId,
+          date,
+          asked: true,
+        });
+      const yearBefore = (date: string) =>
+        `${Number(date.slice(0, 4)) - 1}${date.slice(4).replace("02-29", "02-28")}`;
+      const address = addressSeason(api, officeHost, personId, core.date)!;
+      const budget = budgetSeason(api, officeHost, personId, core.date)!;
+      for (const [kind, opens, closes] of [
+        ["state-of-the-city", address.due, address.by],
+        ["propose-budget", budget.opens, budget.closes],
+      ] as const) {
+        const first = next(kind);
+        expect(first && first <= closes, `${where}: ${kind}`).toBe(true);
+        // Last year's no leaves this year's duty where it was.
+        letPass(kind, yearBefore(opens));
+        expect(next(kind), `${where}: ${kind}`).toBe(first);
+        // This year's puts it off to next year's season.
+        letPass(kind, first!);
+        const after = next(kind);
+        expect(
+          after && Number(after.slice(0, 4)) - Number(first!.slice(0, 4)),
+          `${where}: ${kind} after ${first}, next ${after}`,
+        ).toBe(1);
+      }
     },
     LIMIT,
   );
