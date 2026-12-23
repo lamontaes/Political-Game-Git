@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
+/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -175,7 +175,19 @@ let talk;
 let openTab;
 // The tab whose screen the sheet body holds now (undefined while the sheet is closed or empty).
 let sheetBodyTab;
-let busy = false;
+// The press the page is working on, from the click until what it led to is on the screen; none at
+// rest. A press owns its mark, so one that ends late never frees the buttons of the one after it.
+let busy;
+// Scenes on their way to the talk box: until one is drawn, nothing moves the clock past it.
+let opening = 0;
+// A press of the talk box's own Continue, Skip or Leave, until what it does is done.
+let talkPressed = false;
+// The scenes this life is done with, shown or broken: a stop held again never tells one twice.
+const scenesShown = new Set();
+// The scenes that failed the first time they were opened.
+const failedOnce = new Set();
+// Set while an office panel (a meeting, the desk) holds the stop: Continue puts the panel away.
+let passPanel;
 
 // What the moved screen builders reach in this page (scripts/screens/split-client.mjs).
 const screenContext = {
@@ -893,18 +905,26 @@ const controlsReady = api("/api/controls").then((value) => {
 function renderPacket(value) {
   packet = value ?? packet;
   const open = packet?.kind === "stop";
-  $("hour").disabled = $("day").disabled = $("week").disabled = busy || open;
+  const working = Boolean(busy) || opening > 0 || talkPressed;
+  $("hour").disabled = $("day").disabled = $("week").disabled = working || open;
   // A stop in the way says so on hover; a press still running is over in a moment and says nothing.
   for (const id of ["hour", "day", "week"])
     giveReason($(id), open ? (controls.time?.stopped ?? "") : "");
   // A press while a press is still running does nothing (`act` takes one at a time), so
   // the button says so instead of looking pressable and ignoring the click.
-  $("continue").disabled = busy;
-  show("continue", packet?.kind === "stop");
+  $("continue").disabled = working;
+  // While somebody is talking, the talk box has its own way on: Continue, a reply or Leave.
+  show("continue", open && $("talk").hidden);
   if (packet) {
     clockAt = packet.at;
     setClock(clockAt);
   }
+}
+
+/** Shows the talk box or puts it away; the card's Continue stands aside while it is up. */
+function showTalk(on) {
+  show("talk", on);
+  renderPacket();
 }
 
 /** The newest line of the journal, bottom right. */
@@ -1025,95 +1045,162 @@ async function refresh(scene = {}) {
   if (openTab) await openSheet(openTab);
 }
 
-async function act(path) {
+/**
+ * One press that moves the day, and everything it leads to. The clock's buttons come back only when
+ * the scene or panel it led to is on the screen, so no press goes past what it has not shown.
+ */
+const act = (path) => onePress((press) => playOn(path, press));
+async function onePress(run) {
   if (busy) return;
-  busy = true;
+  const press = (busy = Symbol("press"));
+  show("press-failed", false);
   renderPacket();
   try {
-    // Election morning still open (the page reloaded on it): the day first.
-    const polls = await api("/api/polling-place");
-    if (polls) await electionMorning(polls);
-    else {
-      const day = await api("/api/election-day");
-      if (day?.away) await electionMorning(null);
-    }
-    const result = await post(path);
-    me.names = { ...me.names, ...result.names };
-    busy = false;
-    renderPacket(result.packet);
-    // The clock is held (a scene, a meeting, the polls): no menu stays open over it.
-    if (
-      result.packet?.kind === "stop" ||
-      result.pollingPlace ||
-      result.candidateMorning
-    )
-      closeCards();
-    if (result.pollingPlace || result.candidateMorning) {
-      // Election morning: canvass if you're running, then vote or stay home
-      // (or, with no ballot here, go on with the day).
-      await electionMorning(result.pollingPlace);
-      busy = false;
-      // A Continue already spent the stop that brought the day here, so sending it again
-      // is refused as stale (every election morning reached by Continue, the second
-      // request of the recorded replays): take back what the server holds instead.
-      if (path.startsWith("/api/resume")) {
-        if (!(await resyncOpenStop())) await refresh();
-        return;
-      }
-      return act(path);
-    }
-    await refresh();
-    // A meeting or the desk holds the clock: the scene, then the day goes on.
-    const office = officeStop(result.packet);
-    if (office) {
-      if (office.reasonKey === "office-day.meeting") await inMeeting();
-      else if (office.reasonKey === "office-day.desk") await atDesk();
-      else if (
-        office.reasonKey === "office-day.executive-order" ||
-        office.reasonKey === "office-day.state-of-the-state" ||
-        office.reasonKey === "office-day.own-hearing" ||
-        office.reasonKey === "office-day.appointment" ||
-        office.reasonKey === "office-day.budget-proposal"
-      )
-        await atOrders();
-      else if (
-        office.reasonKey === "office-day-federal.budget-request" ||
-        office.reasonKey === "office-day-federal.joint-address"
-      )
-        await atOrders();
-      else if (office.reasonKey === "office-day-federal.nomination")
-        await atNominations();
-      else if (
-        office.reasonKey === "office-day-federal.floor-vote" ||
-        office.reasonKey === "office-day-state.floor-vote"
-      )
-        await atFloor();
-      busy = false;
-      return act(
-        `/api/resume?${new URLSearchParams({ kind: "stop", pauseId: result.packet.pauseId })}`,
-      );
-    }
-    const moment = storyStop(result.packet);
-    if (moment) await showStory(moment.recordId);
+    await run(press);
   } catch (error) {
     // The server holds an open stop this page does not show (a skip raced a stop another call
-    // opened): take it back from the server so Continue shows; only a refusal with nothing held
-    // is told as it is.
-    if (!(await resyncOpenStop())) $("card-place").textContent = error.message;
+    // opened): take it back from the server so Continue shows. Anything else is told.
+    if (!(await resyncOpenStop().catch(() => false))) tellFailed(error);
   } finally {
-    busy = false;
+    if (busy === press) busy = undefined;
     renderPacket();
   }
 }
-/** Show the stop the server holds for the saved life, if one is open; true when it did. */
+/**
+ * A press that failed, told beside the buttons, which work again. The reason can hold record ids
+ * and is written for whoever fixes it, so only dev mode and the console show it.
+ */
+function tellFailed(error) {
+  console.error(error);
+  closeCards();
+  $("press-failed-line").textContent = controls.time.failed;
+  $("press-failed-why").textContent = error.message;
+  show("press-failed", true);
+}
+const resumePath = (pauseId) =>
+  `/api/resume?${new URLSearchParams({ kind: "stop", pauseId })}`;
+async function playOn(path, press) {
+  // Election morning still open (the page reloaded on it): the day first.
+  const polls = await api("/api/polling-place");
+  if (polls) await electionMorning(polls);
+  else {
+    const day = await api("/api/election-day");
+    if (day?.away) await electionMorning(null);
+  }
+  const result = await post(path);
+  me.names = { ...me.names, ...result.names };
+  renderPacket(result.packet);
+  // The clock is held (a scene, a meeting, the polls): no menu stays open over it.
+  if (
+    result.packet?.kind === "stop" ||
+    result.pollingPlace ||
+    result.candidateMorning
+  )
+    closeCards();
+  if (result.pollingPlace || result.candidateMorning) {
+    // Election morning: canvass if you're running, then vote or stay home
+    // (or, with no ballot here, go on with the day).
+    await electionMorning(result.pollingPlace);
+    // A Continue already spent the stop that brought the day here, so sending it again
+    // is refused as stale (every election morning reached by Continue, the second
+    // request of the recorded replays): take back what the server holds instead.
+    // An hour is spent once: it isn't asked for again after the vote.
+    if (path.startsWith("/api/resume") || path.startsWith("/api/wait")) {
+      if (!(await resyncOpenStop())) await refresh();
+      return;
+    }
+    return playOn(path, press);
+  }
+  await refresh();
+  await present(result.packet, press);
+}
+/**
+ * What a stop holds, one thing at a time: its scenes first, since somebody who comes over before a
+ * meeting has to be heard before it, then its office panel, and then the day goes on.
+ */
+async function present(stop, press) {
+  let broken = false;
+  for (let moment; (moment = unseenScene(stop)); broken = true) {
+    if (await opened(moment)) return;
+    scenesShown.add(moment);
+  }
+  const office = officeStop(stop);
+  if (office) await holdPanel(PANELS[office.reasonKey], press);
+  else if (!broken) return;
+  if (packet?.kind !== "stop") return refresh();
+  await playOn(resumePath(packet.pauseId), press);
+}
+/** The next scene a stop holds that has not been on the screen yet: one stop can hold several. */
+const unseenScene = (stop) =>
+  scenesOf(stop).find((row) => !scenesShown.has(row.recordId))?.recordId;
+/**
+ * Whether a scene opened. One that fails is told and tried again by the next Continue; if it fails a
+ * second time the player goes on without it, so a broken scene never holds the day for good.
+ */
+async function opened(moment) {
+  try {
+    await showStory(moment);
+    return true;
+  } catch (error) {
+    if (failedOnce.has(moment)) return false;
+    failedOnce.add(moment);
+    throw error;
+  }
+}
+/** Continue: whatever else the stop holds, or the day after it. */
+const goOn = () =>
+  officeStop(packet) || unseenScene(packet)
+    ? onePress((press) => present(packet, press))
+    : act(resumePath(packet.pauseId));
+/** The panel each office stop opens; a stop with none goes on. */
+const PANELS = {
+  "office-day.meeting": inMeeting,
+  "office-day.desk": atDesk,
+  "office-day.executive-order": atOrders,
+  "office-day.state-of-the-state": atOrders,
+  "office-day.own-hearing": atOrders,
+  "office-day.appointment": atOrders,
+  "office-day.budget-proposal": atOrders,
+  "office-day-federal.budget-request": atOrders,
+  "office-day-federal.joint-address": atOrders,
+  "office-day-federal.nomination": atNominations,
+  "office-day-federal.floor-vote": atFloor,
+  "office-day-state.floor-vote": atFloor,
+};
+/**
+ * An office panel, until the player is done with it or presses Continue. Its own buttons are free
+ * meanwhile. Either way the stop is resumed once, by the press that opened the panel.
+ */
+async function holdPanel(panel, press) {
+  if (!panel) return;
+  const passed = new Promise((resolve) => (passPanel = resolve));
+  busy = undefined;
+  renderPacket();
+  try {
+    // One that fails is told; the server holds the stop, so Continue opens the panel again.
+    await Promise.race([panel(), passed]);
+  } finally {
+    busy = press;
+    passPanel = undefined;
+    backToMeeting = undefined;
+    show("meeting", false);
+    show("desk", false);
+    renderPacket();
+  }
+}
+/**
+ * Show the stop the server holds for the saved life, if one is open; true when that put something
+ * new on the screen, false when there is none or the page was already showing it.
+ */
 async function resyncOpenStop() {
   const held = (await api("/api/title").catch(() => undefined))?.life?.packet;
   if (held?.kind !== "stop") return false;
+  const shown = packet?.kind === "stop" && packet.pauseId === held.pauseId;
   renderPacket(held);
   await refresh();
-  const moment = storyStop(held);
-  if (moment) await showStory(moment.recordId);
-  return true;
+  const moment = unseenScene(held);
+  if (moment) await showStory(moment);
+  return Boolean(moment) || !shown;
 }
 
 // ---- The officeholder's day (OFFICE-LOCAL): the meeting and the desk ----
@@ -1146,7 +1233,7 @@ function billBlock(item, members, rows, onPaper) {
   });
 }
 function inMeeting() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = voteWords();
     // A press acts once: every button on the panel is off from the press until
     // the panel redraws from the server's answer, so a second quick press sends
@@ -1253,11 +1340,11 @@ function inMeeting() {
       show("meeting", true);
       draw(scene);
     };
-    void backToMeeting();
+    backToMeeting().catch(reject);
   });
 }
 function atDesk() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.desk ?? {};
     // A veto is given with a reason the record supports, or none: Veto opens
     // the reasons for that bill, and the sponsor hears the one given.
@@ -1331,14 +1418,14 @@ function atDesk() {
       resolve();
     };
     show("desk", true);
-    api("/api/desk").then(draw);
+    api("/api/desk").then(draw).catch(reject);
   });
 }
 
 // The floor vote that holds a member of Congress's clock: each bill on tomorrow's floor with
 // the paper to read and Yes, No, Abstain or Decide for me (the engine never votes for the player).
 function atFloor() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.meeting ?? {};
     const draw = (bills) => {
       if (!bills.length) return finish();
@@ -1379,14 +1466,14 @@ function atFloor() {
       resolve();
     };
     show("desk", true);
-    api("/api/floor").then(draw);
+    api("/api/floor").then(draw).catch(reject);
   });
 }
 
 // The orders the governor's staff brings for signature hold the clock: each is issued (or revoked) or set aside by the player.
 /** The president's open cabinet posts: who each could go to, best first, then the Senate's vote. */
 function atNominations() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.nominations ?? {};
     const draw = (posts) => {
       if (!posts.length) return finish();
@@ -1453,11 +1540,11 @@ function atNominations() {
       resolve();
     };
     show("desk", true);
-    api("/api/nominations").then(draw);
+    api("/api/nominations").then(draw).catch(reject);
   });
 }
 function atOrders() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const words = controls.orders ?? {};
     const draw = (orders) => {
       if (!orders.length) return finish();
@@ -1588,7 +1675,7 @@ function atOrders() {
       resolve();
     };
     show("desk", true);
-    api("/api/orders").then(draw);
+    api("/api/orders").then(draw).catch(reject);
   });
 }
 
@@ -1832,12 +1919,9 @@ async function markNews(read) {
     .querySelector('#rings [data-tab="news"]')
     ?.classList.toggle("unread", count > seenNews);
 }
-$("continue").addEventListener("click", () => {
-  show("talk", false);
-  return act(
-    `/api/resume?${new URLSearchParams({ kind: "stop", pauseId: packet.pauseId })}`,
-  );
-});
+$("continue").addEventListener("click", () =>
+  passPanel ? passPanel() : goOn(),
+);
 
 // ---- Conversation (lower third: portraits top left, scales upper right) ----
 // The scales toggled on: the whole set of choices turns false, each a different move.
@@ -1907,7 +1991,7 @@ function setScales({ available, on }) {
 function renderTalk(value) {
   if (value?.otherId !== talk?.otherId) lying = false;
   talk = value;
-  show("talk", Boolean(value));
+  showTalk(Boolean(value));
   gapButton.classList.remove("marked");
   if (!value) return;
   const other = value.lines.find((line) => line.speakerId === value.otherId);
@@ -1994,54 +2078,81 @@ $("talk-lie").addEventListener("click", () => {
 });
 // Continue, bottom left, when there is nothing to answer: the beat is over, and
 // a stop that held the clock for it goes on.
-$("talk-next").addEventListener("click", async () => {
-  if (!onContinue) show("talk-skip", false);
-  if (onContinue) {
-    const then = onContinue;
-    onContinue = undefined;
-    await then();
-    return;
-  }
-  if (filing) {
-    $("talk-leave").click();
-    return;
-  }
-  const left = talk ? await post("/api/talk/leave") : undefined;
-  // The talk's minutes moved the clock: the card shows the new time.
-  if (left?.packet) renderPacket(left.packet);
-  renderTalk(undefined);
-  show("talk", false);
-  // A story's end hands the room back to the one scene renderer, so the people in it can be
-  // clicked to talk again (a story draws them without a click).
-  await renderScene();
-  if (!backToMeeting && !$("continue").hidden) $("continue").click();
-});
+$("talk-next").addEventListener("click", () =>
+  talkPress(async () => {
+    if (onContinue) {
+      const then = onContinue;
+      onContinue = undefined;
+      await then();
+      return;
+    }
+    if (filing) await leaveFiling();
+    else await endTalk();
+  }),
+);
 // Skip scene ends the address at once; the room is handed back as at its last Continue.
-$("talk-skip").addEventListener("click", async () => {
+$("talk-skip").addEventListener("click", () => talkPress(endTalk));
+// One press of the talk box at a time: a second one while the first is still on its way does
+// nothing, and the buttons show it, so it can never land on the scene that comes next.
+const TALK_WAYS_ON = ["talk-next", "talk-skip", "talk-leave"];
+async function talkPress(run) {
+  if (talkPressed) return;
+  talkPressed = true;
+  for (const id of TALK_WAYS_ON) $(id).disabled = true;
+  renderPacket();
+  try {
+    await run();
+  } finally {
+    talkPressed = false;
+    for (const id of TALK_WAYS_ON) $(id).disabled = false;
+    renderPacket();
+  }
+}
+/**
+ * The talk is over: the room is handed back, and the stop that was held for it goes on. Only that
+ * stop: one that came up in the talk's own minutes plays instead.
+ */
+async function endTalk() {
+  const held = packet?.kind === "stop" ? packet.pauseId : undefined;
   onContinue = undefined;
   show("talk-skip", false);
+  const left = talk ? await post("/api/talk/leave") : undefined;
+  // A story's end hands the room back to the one scene renderer, so the people in it can be
+  // clicked to talk again (a story draws them without a click).
   renderTalk(undefined);
-  show("talk", false);
-  await renderScene();
-  if (!$("continue").hidden) $("continue").click();
-});
-$("talk-leave").addEventListener("click", async () => {
-  if (filing) {
-    await post("/api/filing/leave");
-    filing = undefined;
-    filingNarrated = false;
-    show("talk", false);
-    await refresh();
-    renderPacket();
+  // The talk's minutes moved the clock: the card shows the new time.
+  renderPacket(left?.packet);
+  const room = renderScene();
+  // With nothing holding the clock, time is the player's again while the room is drawn.
+  if (packet?.kind !== "stop" || passPanel) return;
+  await room;
+  if (packet.pauseId === held) {
+    // Not waited for: the box is put away, and the next talk needs its buttons.
+    void goOn();
     return;
   }
-  onContinue = undefined;
-  const left = await post("/api/talk/leave");
-  // The talk's minutes moved the clock: the card shows the new time.
-  if (left?.packet) renderPacket(left.packet);
-  renderTalk(undefined);
-  await renderScene();
-});
+  const moment = unseenScene(packet);
+  if (moment) await showStory(moment);
+}
+async function leaveFiling() {
+  await post("/api/filing/leave");
+  filing = undefined;
+  filingNarrated = false;
+  showTalk(false);
+  await refresh();
+  renderPacket();
+}
+$("talk-leave").addEventListener("click", () =>
+  talkPress(async () => {
+    if (filing) return leaveFiling();
+    onContinue = undefined;
+    const left = await post("/api/talk/leave");
+    renderTalk(undefined);
+    // The talk's minutes moved the clock: the card shows the new time.
+    renderPacket(left?.packet);
+    await renderScene();
+  }),
+);
 
 // ---- The filing office (step 3), a visit in the clerk's words ----
 let filing;
@@ -2054,7 +2165,7 @@ function renderFiling(value) {
   if (!value) return;
   setBackdrop(value.backdrop);
   drawHere(value);
-  show("talk", true);
+  showTalk(true);
   const clerkName = value.visit.clerkId
     ? value.names[value.visit.clerkId]
     : value.filedWith;
@@ -2274,7 +2385,7 @@ function playAsks({ asked: answers, summary, scene, said = [] }) {
     // Each person is heard by name and bust as they answer.
     drawHere();
   }
-  show("talk", true);
+  showTalk(true);
   const step = (at) => {
     talkControls({ silent: false, leave: false });
     setScales({ available: false });
@@ -2442,6 +2553,17 @@ function gradeOf(line, momentId) {
   };
 }
 async function showStory(momentId) {
+  opening += 1;
+  renderPacket();
+  try {
+    await openStory(momentId);
+    scenesShown.add(momentId);
+  } finally {
+    opening -= 1;
+    renderPacket();
+  }
+}
+async function openStory(momentId) {
   const story = await api(
     `/api/story?momentId=${encodeURIComponent(momentId)}${storyFlags()}`,
   );
@@ -2450,7 +2572,7 @@ async function showStory(momentId) {
   closeCards();
   setBackdrop(story.backdrop);
   drawHere(story);
-  show("talk", true);
+  showTalk(true);
   setWho(null, null);
   // A scene with a purpose is its own exchange; any other opens a talk.
   // The narrator sets the scene alone; Continue, then the person speaks.
@@ -2520,7 +2642,7 @@ async function showStory(momentId) {
     return;
   }
   if (withId) {
-    narrateFirst(setting, () =>
+    await narrateFirst(setting, () =>
       story.talk ? playExchange(story) : talkTo(withId, momentId),
     );
     return;
@@ -2598,8 +2720,11 @@ function playExchange(story) {
           if (reply.next) play(reply.next, chosen);
           else {
             fillTalk({ lines: shown(), replies: [] });
-            // A moment that staged another scene plays it next.
-            kept.then(() => nextScene(story));
+            // Continue once the last line is read: a moment that staged another scene plays it.
+            onContinue = async () => {
+              await kept;
+              if (!(await nextScene(story))) await endTalk();
+            };
           }
         },
       ),
@@ -2607,22 +2732,25 @@ function playExchange(story) {
   };
   play(talk.tree, []);
 }
-/** The moment's next staged scene with a purpose, once one ends; none, and the talk stays closed. */
+/** Plays the moment's next staged scene with a purpose, once one ends; false when there is none. */
 async function nextScene(story) {
   const next = await api(
     `/api/story?momentId=${encodeURIComponent(story.momentId)}${storyFlags()}`,
   );
-  if (next.talk && next.talk.typeKey !== story.talk.typeKey)
-    showStory(story.momentId);
+  if (!next.talk || next.talk.typeKey === story.talk.typeKey) return false;
+  await showStory(story.momentId);
+  return true;
 }
-function storyStop(value) {
+/** The scenes a stop is held for, in the order they came up. */
+function scenesOf(value) {
   return value?.kind === "stop"
-    ? value.stop.modules.find(
+    ? value.stop.modules.filter(
         (row) =>
           row.kind === "interrupt" && row.moduleId === "p13-story-director",
       )
-    : undefined;
+    : [];
 }
+const storyStop = (value) => scenesOf(value)[0];
 
 /**
  * Why a race is not the player's, in words: the office rule's cause with the office and the home's own
@@ -5196,7 +5324,7 @@ const sheets = {
       : null;
     const devBribe = devBills
       ? await devBribePanel({
-          labels: controls.devBribe,
+          labels: { ...controls.devBribe, noBill: controls.devBills.noBill },
           bodies: devBills.bodies,
           billId: devBills.billId,
           onDone: () => refresh(),
@@ -7012,6 +7140,8 @@ async function enterAs(life, personId) {
  * Everything is made ready behind the loading card, which goes when the first box is drawn.
  */
 async function openLife(life) {
+  scenesShown.clear();
+  failedOnce.clear();
   const opening = await api(
     `/api/opening?id=${encodeURIComponent(life.personId)}`,
   );

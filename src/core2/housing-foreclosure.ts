@@ -19,6 +19,7 @@ import { addDays, makeIsoDate } from "./kernel/dates";
 import foreclosureData from "./data/housing/foreclosure.json" with { type: "json" };
 import { stopgap } from "./stopgaps";
 import { transferCash } from "./budgets-treasury";
+import { playerHomeCovers } from "./player-home";
 import { endFlowPart } from "./resident-flows";
 import { householdIncome, residentsRuntime } from "./residents-reads";
 import { leaveCountedHome } from "./housing-homeless";
@@ -190,6 +191,10 @@ export function startForeclosures(
       table(api, "foreclosures").query("openByMortgage", [row.id, true]).length
     )
       continue;
+    if (playerHomeCovers(c, row.householdId, "mortgage"))
+      throw new Error(
+        `A foreclosure was about to open on the player's home: ${row.id}.`,
+      );
     const caseId = `foreclosure:${row.id}:${c.date}`;
     const saleAt = addDays(makeIsoDate(c.date), steps.daysToSale);
     table(api, "foreclosures").put({

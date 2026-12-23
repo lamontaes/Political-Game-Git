@@ -233,6 +233,53 @@ export class BenchPlayer {
   }
 
   /**
+   * Whether election morning is waiting on the player: to vote or stay home,
+   * or, with no ballot here, to go on with the day. The clock already shows
+   * election day, and the day itself has not begun.
+   */
+  get electionMorningOpen() {
+    return Boolean(
+      this.pollingPlace ??
+      // Somewhere else to be that morning begins the day without an answer.
+      (this.candidateMorning && this.core.date < this.candidateMorning),
+    );
+  }
+
+  /**
+   * Lives to the morning an act that takes hours is done on, before the act is
+   * done. A fresh clock, and one left at a midnight, still stands in the day
+   * before (the core enters a day as its morning is lived), so an act kept
+   * first would carry the wrong day. A scene met on the way holds the clock,
+   * and the act's hours follow it. Undefined where the day has begun.
+   */
+  beginDay(hours: number) {
+    if (!this.personId) throw new Error("Choose a resident first.");
+    if (this.pollingPlace) return undefined;
+    if (this.packet && this.packet.kind !== "complete") return undefined;
+    const today =
+      this.packet?.at.date ?? addDays(makeIsoDate(this.core.date), 1);
+    if (today <= this.core.date) return undefined;
+    const lived = this.driveTo(this.morningOn(today), "day");
+    if (lived.packet && lived.packet.kind !== "complete" && this.destination)
+      this.destination = {
+        ...this.destination,
+        through: this.hoursAfter(this.morningOn(today), hours),
+      };
+    return lived;
+  }
+
+  /** The moment some hours after another, over as many midnights as they cross. */
+  private hoursAfter(at: PlayerMomentV1, hours: number): PlayerMomentV1 {
+    const per = parameter("minutesPerHour", this.core.data.parameters),
+      day = parameter("hoursPerDay", this.core.data.parameters) * per,
+      total = at.minuteOfDay + Math.round(hours * per);
+    return {
+      date: addDays(makeIsoDate(at.date), Math.floor(total / day)),
+      minuteOfDay: total % day,
+    };
+  }
+
+  /**
    * An act that takes hours spends them on the clock the packet reports
    * (a canvass of 3 hours moves the clock 3 hours). A clock already held by
    * an open stop or choice stays where it is until that is answered.
@@ -249,14 +296,7 @@ export class BenchPlayer {
       date: addDays(makeIsoDate(this.core.date), 1),
       minuteOfDay: this.dayStartMinute(),
     };
-    const per = parameter("minutesPerHour", this.core.data.parameters),
-      day = parameter("hoursPerDay", this.core.data.parameters) * per,
-      total = at.minuteOfDay + Math.round(hours * per);
-    const through: PlayerMomentV1 = {
-      date: addDays(makeIsoDate(at.date), Math.floor(total / day)),
-      minuteOfDay: total % day,
-    };
-    return this.driveTo(through, "day");
+    return this.driveTo(this.hoursAfter(at, hours), "day");
   }
 
   private driveTo(through: PlayerMomentV1, mode: string) {
@@ -328,7 +368,12 @@ export class BenchPlayer {
           continue;
         }
         if (packet && this.comesOfAgeStop(comesOfAge, began, from.date)) break;
-        if (compareMoments(from, through) >= 0) break;
+        if (compareMoments(from, through) >= 0) {
+          // A run that ends on the eve's midnight still opens election
+          // morning: the clock already shows election day.
+          this.stopAtElectionMorning(from);
+          break;
+        }
         // One civil day at most, and never past a midnight: the polls are
         // checked at each midnight before the core enters the next day.
         const next = {
@@ -357,40 +402,7 @@ export class BenchPlayer {
           this.electionNights.add(night);
           break;
         }
-        // Election day is a scene (owner, Oct 14 and 26, 2026): the director
-        // stages the polls at the eve's close for a voter the count counts,
-        // so election morning, with the choice to go vote, comes before the
-        // core enters it. The clock's midnight is the start of the core's
-        // next day. Only at that midnight has the eve closed and the polls
-        // been staged: a run that begins inside the eve (its 7 a.m., the
-        // core's date still the eve) has nothing staged yet, and reading it
-        // as "no visit" made a candidate's morning with no ballot one day
-        // early (E17: a candidate who could vote was offered only Continue).
-        const tomorrow = addDays(makeIsoDate(this.core.date), 1);
-        if (from.date === tomorrow) {
-          const polls = stagedPollingVisit(
-            this.core,
-            this.director.ledger,
-            this.personId!,
-            tomorrow,
-          );
-          if (polls) {
-            this.pollingPlace = polls;
-            break;
-          }
-          if (
-            !this.candidateMornings.has(tomorrow) &&
-            // A visit kept for the day (voted, or stayed home) was its morning.
-            !this.director.ledger.pollingVisits.has(
-              `${this.personId}:${tomorrow}`,
-            ) &&
-            onBallotOn(this.core, this.personId!, tomorrow)
-          ) {
-            this.candidateMornings.add(tomorrow);
-            this.candidateMorning = tomorrow;
-            break;
-          }
-        }
+        if (this.stopAtElectionMorning(from)) break;
         packet = advancePlayerV1(this.core, {
           controlledPersonId: this.personId!,
           through: compareMoments(next, through) < 0 ? next : through,
@@ -417,6 +429,42 @@ export class BenchPlayer {
       break;
     }
     if (packet) this.packet = packet;
+  }
+
+  /**
+   * Election day is a scene (owner, Oct 14 and 26, 2026): the director
+   * stages the polls at the eve's close for a voter the count counts,
+   * so election morning, with the choice to go vote, comes before the
+   * core enters it. The clock's midnight is the start of the core's
+   * next day. Only at that midnight has the eve closed and the polls
+   * been staged: a run that begins inside the eve (its 7 a.m., the
+   * core's date still the eve) has nothing staged yet, and reading it
+   * as "no visit" made a candidate's morning with no ballot one day
+   * early (E17: a candidate who could vote was offered only Continue).
+   */
+  private stopAtElectionMorning(from: PlayerMomentV1): boolean {
+    const tomorrow = addDays(makeIsoDate(this.core.date), 1);
+    if (from.date !== tomorrow) return false;
+    const polls = stagedPollingVisit(
+      this.core,
+      this.director.ledger,
+      this.personId!,
+      tomorrow,
+    );
+    if (polls) {
+      this.pollingPlace = polls;
+      return true;
+    }
+    if (
+      this.candidateMornings.has(tomorrow) ||
+      // A visit kept for the day (voted, or stayed home) was its morning.
+      this.director.ledger.pollingVisits.has(`${this.personId}:${tomorrow}`) ||
+      !onBallotOn(this.core, this.personId!, tomorrow)
+    )
+      return false;
+    this.candidateMornings.add(tomorrow);
+    this.candidateMorning = tomorrow;
+    return true;
   }
 
   /**

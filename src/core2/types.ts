@@ -237,6 +237,8 @@ export {
 export type { HouseholdShape } from "./household-shape";
 
 export interface HouseholdInput {
+  /** What the home has paid this month toward living costs from outside the town. */
+  outsideLivingPaid?: { month: string; minor: number };
   id: string;
   placeId: PlaceId;
   memberIds: readonly PersonId[];

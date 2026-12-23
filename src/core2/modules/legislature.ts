@@ -94,7 +94,9 @@ import {
   OFFICES_MODULE_ID,
   servingTermsOf,
   servingTermsOfOffice,
+  termById,
   termOnSeat,
+  termsOfPerson,
   type TermRow,
 } from "./offices";
 import { lastVoteOn, recordVote, type VoteRecordRow } from "./record";
@@ -7136,7 +7138,7 @@ function runOverride(
   api: CoreAPI,
   bill: BillRow,
   key: string,
-  executive: NonNullable<ReturnType<typeof executiveOf>["term"]>,
+  executive: Pick<TermRow, "personId" | "party">,
   mayorRule: ReturnType<typeof mayorVeto> | null,
 ): ReturnType<typeof overrideVote> {
   const override = overrideVote(
@@ -7181,8 +7183,61 @@ function runOverride(
 }
 
 /**
+ * Who vetoed a bill, from their own row on it, and their party, from the term they held: they may
+ * have left the office since.
+ */
+function vetoerOf(
+  api: CoreAPI,
+  bill: BillRow,
+  executiveOfficeId: string,
+): { readonly key: string } & Pick<TermRow, "personId" | "party"> {
+  const key = votesOn(api, bill.id).find(
+    (row) => row.vote === "veto",
+  )?.memberId;
+  if (!key) throw new Error(`${bill.id} is vetoed with nobody's veto on it`);
+  const term = [
+    ...termsOfPerson(api, key),
+    termById(api, key.replace(/^official:/, "")),
+  ].find((row) => row?.officeId === executiveOfficeId);
+  const official = officialOf(api, key);
+  if (!term && !official)
+    throw new Error(
+      `${key} vetoed ${bill.id} with no term or office on record`,
+    );
+  return {
+    key,
+    personId: api.state.people.has(key) ? key : null,
+    party: term?.party ?? official?.party ?? null,
+  };
+}
+
+/** Each chamber's floor count on a bill and how many members it was called over, from the roll itself. */
+function talliesOf(
+  api: CoreAPI,
+  bill: BillRow,
+): readonly { yes: number; no: number; members: number }[] {
+  const rows = votesOn(api, bill.id) as unknown as readonly {
+    chamber?: string;
+    override?: boolean;
+    tieBreak?: boolean;
+  }[];
+  return chambersOf(api, bill).map((chamber) => {
+    const count = floorCountOf(api, bill.id, chamber);
+    if (!count) throw new Error(`${bill.id} was never voted in ${chamber}`);
+    return {
+      yes: count.yes,
+      no: count.no,
+      members: rows.filter(
+        (row) => row.chamber === chamber && !row.override && !row.tieBreak,
+      ).length,
+    };
+  });
+}
+
+/**
  * The body takes up a veto that waited for a member the player controls: the player's own
  * chosen vote counts (`castMemberVote` with override), and the override is run and recorded.
+ * A veto it beats makes the law, as one beaten the day it was cast does (`executiveAction`).
  * A bill whose veto stands (or was overridden) with nothing waiting is returned as it is.
  */
 export function holdOverride(api: CoreAPI, billId: string): BillRow {
@@ -7190,16 +7245,18 @@ export function holdOverride(api: CoreAPI, billId: string): BillRow {
   const waiting = table(api, "awaitingOverrides").get(billId);
   if (!bill || !waiting || bill.status !== "vetoed") return bill;
   table(api, "awaitingOverrides").remove(billId);
-  const { office, term } = executiveOf(api, bill.bodyOfficeId);
-  if (!term) return bill;
-  const mayorRule = office?.kind === "mayor" ? mayorVeto(api) : null;
-  const override = runOverride(api, bill, memberKey(term), term, mayorRule);
-  const next: BillRow = {
-    ...bill,
-    status: override.passed ? "overridden" : "vetoed",
-  };
+  const { office } = executiveOf(api, bill.bodyOfficeId, false);
+  if (!office) throw new Error(`${billId} is vetoed with no executive office`);
+  const { key, ...vetoer } = vetoerOf(api, bill, office.id);
+  const mayorRule = office.kind === "mayor" ? mayorVeto(api) : null;
+  const override = runOverride(api, bill, key, vetoer, mayorRule);
+  if (!override.passed) return bill;
+  const next: BillRow = { ...bill, status: "overridden" };
   table(api, "bills").put(next as unknown as ModuleRow);
-  return next;
+  return enact(api, next, talliesOf(api, bill), {
+    executiveId: key,
+    action: "overridden",
+  });
 }
 
 /** A veto message the body has held a window of days takes up its override. */
@@ -7212,6 +7269,14 @@ function overridesDue(api: CoreAPI): void {
   }[])
     if (addDays(makeIsoDate(row.date), window) <= today)
       holdOverride(api, row.billId);
+}
+
+/**
+ * Whether an executive vetoed the bill and the veto has not been beaten. Its chambers passed it, but
+ * nobody can say it passed: it is not law.
+ */
+export function vetoed(api: CoreAPI, billId: string): boolean {
+  return billOf(api, billId)?.status === "vetoed";
 }
 
 /** Whether a vetoed bill's override vote is waiting (on a member the player controls). */

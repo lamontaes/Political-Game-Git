@@ -2,7 +2,7 @@
  * Elections in the two-level world: the town's counted residents vote from
  * their own records (they see party labels on the ballot, no campaign reached
  * them), the rest of the district or state votes on the same engine at a
- * coarser level from its real 2024 vote, and no candidate wins every vote
+ * coarser level from where this world's own history left it, and no candidate wins every vote
  * for want of named supporters.
  */
 import { describe, expect, it } from "vitest";
@@ -36,7 +36,7 @@ import { partySide } from "../../../src/core2/party-sides";
 import { partiesHere } from "../../../src/core2/modules/parties";
 import { countedChoice, countedResidents } from "../../../src/core2/electorate";
 import { electorateParameter } from "../../../src/core2/electorate-inputs";
-import calibration from "../../../data/source/electoral-calibration-2024/corpus.json" with { type: "json" };
+import { centuryStateShare } from "../../../src/core2/electorate-century";
 
 const START = "2026-10-20";
 /**
@@ -49,22 +49,32 @@ const START = "2026-10-20";
 // voting-winner-person, group-quarters-electorate and voter-groups on four
 // workers (Nov 16). tl-c 18.1 s and 23.2 s; tl-a 9.1 s and 9.7 s; tl-b
 // 10.0 s and 10.4 s; tl-d 9.8 s and 9.8 s.
+// tl-a and tl-d again on Dec 22, twice the slower rounded: on GitHub 28.4 s
+// and 27.5 s, most of it opening the town and its legislature's past; alone
+// 21.6 s for tl-a. tl-b the same day: 33.9 s on GitHub, 25.6 s alone.
 const CASES = [
   { seed: "tl-c", state: "US-VT", key: "5005725", limit: 45_000 },
-  { seed: "tl-a", state: "US-NM", key: "3546100", limit: 20_000 },
-  { seed: "tl-b", state: "US-KS", key: "2061875", limit: 20_000 },
-  { seed: "tl-d", state: "US-WY", key: "5684852", limit: 20_000 },
+  { seed: "tl-a", state: "US-NM", key: "3546100", limit: 60_000 },
+  { seed: "tl-b", state: "US-KS", key: "2061875", limit: 70_000 },
+  { seed: "tl-d", state: "US-WY", key: "5684852", limit: 60_000 },
 ] as const;
-const presidential = new Map(
-  (
-    calibration as unknown as {
-      presidentialByState: {
-        stateUsps: string;
-        democraticTwoPartyShare: number;
-      }[];
-    }
-  ).presidentialByState.map((s) => [s.stateUsps, s.democraticTwoPartyShare]),
-);
+
+/** The right's two-party share of the town's own counted ballots. */
+function townShare(
+  kept: ReturnType<typeof countedBallotsOf>,
+  field: readonly { readonly id: string; readonly side: number }[],
+): number {
+  const cast = (side: number) =>
+    kept.reduce(
+      (n, b) =>
+        n +
+        field
+          .filter((f) => f.side * side > 0)
+          .reduce((m, f) => m + b.turnout * (b.split[f.id] ?? 0), 0),
+      0,
+    );
+  return cast(1) / (cast(1) + cast(-1));
+}
 
 /**
  * One named place played through election day: every contest decided on
@@ -221,15 +231,17 @@ function playTo({ seed, state, key }: (typeof CASES)[number]) {
     }
     const share = r / (r + d);
     if (contest.family === "statewideExecutive") {
-      const real = 1 - presidential.get(state.slice(3))!;
+      const own = centuryStateShare(seed, state.slice(3));
+      if (own === undefined)
+        throw new Error(`${state} ${key}, seed ${seed}: no share in its world`);
       // The state's result follows the state, not the town's sample.
       expect(
-        Math.abs(share - real),
-        `${contest.title}: ${state} ${key}, seed ${seed}, share ${share.toFixed(3)} against the state's ${real.toFixed(3)}`,
+        Math.abs(share - own),
+        `${contest.title}: ${state} ${key}, seed ${seed}, share ${share.toFixed(3)} against this world's own ${own.toFixed(3)} for the state (the town voted ${townShare(kept, row.field).toFixed(3)})`,
       ).toBeLessThan(0.15);
     }
     report.push(
-      `${contest.title}: R ${share.toFixed(3)} of ${r + d} (counted ${result.countedTurnout}/${result.countedEligible}, named ${result.namedTurnout}/${result.namedEligible})${governor ? ", on the governor's ticket" : ""}`,
+      `${contest.title}: R ${share.toFixed(3)} of ${r + d}, the town ${townShare(kept, row.field).toFixed(3)} (counted ${result.countedTurnout}/${result.countedEligible}, named ${result.namedTurnout}/${result.namedEligible})${governor ? ", on the governor's ticket" : ""}`,
     );
   }
   return { seed, state, key, core, api, counted, report, partisan };

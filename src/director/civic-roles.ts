@@ -24,6 +24,8 @@ import { closenessBetween } from "../core2/modules/people";
 import { coreAPI } from "../core2/state";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import {
+  FEDERAL_HOUSE,
+  FEDERAL_SENATE,
   LEGISLATURE_MODULE_ID,
   billReach,
   bodyOf,
@@ -37,6 +39,7 @@ import { MACRO_MODULE_ID } from "../core2/modules/macro";
 import {
   OFFICES_MODULE_ID,
   type TermRow,
+  officeSeats,
   officesInJurisdiction,
   servingTermsOnSeat,
 } from "../core2/modules/offices";
@@ -92,7 +95,7 @@ const zero = P.zero;
  * judges yet, SG-WORDS-swearing-in-no-court): the clerk who took the winner's
  * filing, else the clerk of the government the office belongs to, else the
  * holder who left the seat that day, else the body's presiding officer (the
- * legislature's leaders for a statewide office). Nobody on record, and the
+ * legislature's leaders for a statewide office, Congress's for a federal one). Nobody on record, and the
  * role stays unfilled and the scene is not staged.
  */
 function oathGiver(
@@ -127,9 +130,15 @@ function oathGiver(
   const outgoing = outgoingHolder(core, sworn, moment.personId);
   if (outgoing) return [outgoing];
   if (!api.state.modules.has(LEADERSHIP_MODULE_ID)) return [];
+  // An office one person holds (a mayor, a governor, the President) is no
+  // body, and nobody presides over it.
+  const body = officeSeats(api, sworn.officeId).length > one;
   return pick(
-    presidingOfficer(api, sworn.officeId) ??
-      chamberPresiding(api, sworn.jurisdiction),
+    (body ? presidingOfficer(api, sworn.officeId) : null) ??
+      (sworn.level === "federal"
+        ? (presidingOfficer(api, FEDERAL_HOUSE) ??
+          presidingOfficer(api, FEDERAL_SENATE))
+        : chamberPresiding(api, sworn.jurisdiction)),
   );
 }
 

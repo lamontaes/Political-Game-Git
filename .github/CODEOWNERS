@@ -475,6 +475,7 @@
 /tests/src/core2/civic-inputs.ts @lamontaes
 /tests/src/core2/staff-dismissal-after-attendance.test.ts @lamontaes
 /tests/src/core2/staff-player-clock.test.ts @lamontaes
+/tests/src/core2/president-dies.test.ts @lamontaes
 /tests/src/core2/succession.test.ts @lamontaes
 
 # Governing: the officeholder's day (governing)
@@ -650,6 +651,7 @@
 /tests/src/core2/effects-end-to-end.test.ts @lamontaes
 /tests/src/core2/employer-taxes-counted.test.ts @lamontaes
 /tests/src/core2/enact-law-ids.test.ts @lamontaes
+/tests/src/core2/override-is-law.test.ts @lamontaes
 /tests/src/core2/energy-assistance.test.ts @lamontaes
 /tests/src/core2/executive-head-records.test.ts @lamontaes
 /tests/src/core2/executive.test.ts @lamontaes
@@ -1075,6 +1077,8 @@
 /tests/src/core2/estates.ts @lamontaes
 /src/core2/sibling-births.ts @lamontaes
 /tests/src/core2/sibling-births.ts @lamontaes
+/src/core2/parent-ages.ts @lamontaes
+/tests/src/core2/parent-ages.ts @lamontaes
 /src/core2/retirement-claim.ts @lamontaes
 /tests/src/core2/retirement-claim.ts @lamontaes
 /src/core2/resting-stress.ts @lamontaes
@@ -1266,6 +1270,10 @@
 /tests/src/core2/saving-weight-draw.test.ts @lamontaes
 /tests/src/core2/school.test.ts @lamontaes
 /tests/src/core2/sibling-births.test.ts @lamontaes
+/tests/src/core2/parents-near-chosen-birthday.test.ts @lamontaes
+/tests/src/core2/parents-near-in-age.test.ts @lamontaes
+/tests/src/core2/parents-near-in-play.test.ts @lamontaes
+/tests/support/parents-near.ts @lamontaes
 /tests/src/core2/sibling-names.test.ts @lamontaes
 /tests/src/core2/sitting-closeness.test.ts @lamontaes
 /tests/src/core2/owner-doors.test.ts @lamontaes
@@ -1328,6 +1336,10 @@
 /tests/src/core2/housing-*.ts @lamontaes
 /src/core2/hud-rents.ts @lamontaes
 /tests/src/core2/hud-rents.ts @lamontaes
+/src/core2/player-home.ts @lamontaes
+/tests/src/core2/player-home.ts @lamontaes
+/src/core2/player-home-money.ts @lamontaes
+/tests/src/core2/player-home-money.ts @lamontaes
 /tests/src/core2/housing.test.ts @lamontaes
 /tests/src/core2/renter-housing-pull.test.ts @lamontaes
 

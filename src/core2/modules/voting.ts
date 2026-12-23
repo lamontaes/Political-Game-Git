@@ -452,6 +452,8 @@ export interface TurnoutReasonsRecord {
   readonly reach?: number;
   readonly habit?: number;
   readonly propensity?: number;
+  /** For one on the rolls, the registered share of those like them who stayed home, which raised it (`onTheRolls`). */
+  readonly nonVotersRegistered?: number;
   /** Their door "yes" as a word to vote, where they gave one. */
   readonly pledge?: number;
   /** The outcome web's month record that moved the propensity, and the links in it. */
@@ -2352,8 +2354,8 @@ export interface TurnoutDecision extends TurnoutParts {
   readonly votes: boolean;
   /** The share of the voter's people on the rolls for the election (1 or 0 for a named person). */
   readonly registered: number;
-  /** The survey's registered share of citizens like them, which their propensity on the rolls is divided by. */
-  readonly surveyRegistered: number;
+  /** The registered share of the people like them who stay home that day, which raises their propensity on the rolls (`onTheRolls`). */
+  readonly nonVotersRegistered: number;
   /** The share of them who registered at the polls and voted. */
   readonly atPolls: number;
   /** The share of them who would have voted and were turned away for not being on the rolls. */
@@ -2371,33 +2373,117 @@ interface TurnoutRecordRow {
 
 const decisions = new WeakMap<object, Map<string, TurnoutDecision>>();
 
+/** A voter the count asks: a named person, or a counted record standing for `weight` people. */
+type AskedVoter = Readonly<Pick<PersonState, "id" | "traits" | "birthDate">> & {
+  readonly placeId?: string;
+  readonly weight?: number;
+};
+
+/** What a day at the polls puts to one voter. */
+interface PollDayInput {
+  readonly date: string;
+  readonly interest: number;
+  readonly extraCost: number;
+  readonly contacts: number;
+  readonly recordedWeeklyMinutes?: number;
+  /** Whether the day's ballot carries a local race (the web's local-turnout links move it). */
+  readonly local?: boolean;
+  /** How far their door "yes" to a candidate on the day's ballot still holds, 0 to 1 (a word to vote as well as how). */
+  readonly pledged?: number;
+}
+
+/** One voter's reasons on a day, before what being on the rolls does to them. */
+interface PollDayReasons {
+  readonly voter: AskedVoter;
+  readonly input: PollDayInput;
+  readonly named: boolean;
+  readonly record: TurnoutRecordRow | undefined;
+  readonly parts: TurnoutParts;
+  readonly trait: number;
+  readonly lean: number;
+  readonly web: ReturnType<typeof turnoutWeb> | null;
+  /** The propensity of the whole population of people like them, the unregistered among it. */
+  readonly base: number;
+  readonly registration: RegistrationReading;
+}
+
+/** The registered share, among the people like a voter who stay home that day. */
+type NonVotersRegistered = (voter: AskedVoter, date: string) => number;
+
 /**
- * Decide one voter's turnout for a day, once: a named voter from their own
- * record (habit, the carry their past elections left, the campaigns that
- * reached them), a counted voter from theirs (no individual record kept:
- * habit is the record of people like them, which their duty already carries;
- * the campaigns' reach is the town's).
+ * Of the people who stay home on a day, the share who are registered, by age
+ * group. The turnout calibration is of everyone, the unregistered among them.
+ * Everyone who votes is registered, so where a share V of a group votes and a
+ * share S of it is registered, those at home are registered at
+ * (S - V) / (1 - V). V is what the voters the count asks would do between
+ * them, so it is read from all of them before any one is decided.
+ *
+ * S is the survey's, from an election where a share T of the group voted.
+ * Where more of a group votes than did then, more of it is registered too, so
+ * its people at home stay as registered as the survey's were,
+ * (S - T) / (1 - T): V is read no higher than T. The two are the same share at
+ * V = T, and every survey row holds more registered people than voters, so
+ * the share is always above nothing.
  */
-function decideTurnout(
+function nonVotersRegistered(
+  asked: Iterable<PollDayReasons>,
+): NonVotersRegistered {
+  const groups = new Map<
+    string,
+    { people: number; voting: number; registered: number; voted: number }
+  >();
+  for (const row of asked) {
+    const key = ageGroupOf(row.voter, row.input.date);
+    const weight = row.named ? 1 : (row.voter.weight ?? 1);
+    const group = groups.get(key) ?? {
+      people: 0,
+      voting: 0,
+      registered: 0,
+      voted: 0,
+    };
+    group.people += weight;
+    group.voting += weight * row.base;
+    group.registered += weight * row.registration.surveyShare;
+    group.voted += weight * row.registration.surveyVoted;
+    groups.set(key, group);
+  }
+  return (voter, date) => {
+    const key = ageGroupOf(voter, date);
+    const group = groups.get(key);
+    if (!group)
+      throw new Error(
+        `turnout: ${voter.id} (${key}) was not among the voters asked on ${date}`,
+      );
+    const voting = Math.min(group.voting, group.voted);
+    return (group.registered - voting) / (group.people - voting);
+  };
+}
+
+function ageGroupOf(voter: AskedVoter, date: string): string {
+  const group = cpsAgeBand(ageOn(voter, date));
+  if (!group) throw new Error(`turnout: ${voter.id} is no adult on ${date}`);
+  return group;
+}
+
+/**
+ * A voter's propensity on the rolls. The people like them who vote are all on
+ * the rolls and the ones at home are at `atHome`, so everyone is on the rolls
+ * but those who stay home unregistered, (1 - p) x (1 - atHome), and the voting
+ * part of the rolls is p over the rest. It slides between never and
+ * always: at any share above nothing, no one who might stay home is certain
+ * to go.
+ */
+function onTheRolls(base: number, atHome: number): number {
+  const homeUnregistered = (1 - base) * (1 - atHome);
+  return base / (1 - homeUnregistered);
+}
+
+/** One voter's reasons to vote on a day. Decides nothing and keeps nothing. */
+function pollDayReasons(
   api: CoreAPI,
-  voter: Readonly<Pick<PersonState, "id" | "traits">>,
-  input: {
-    readonly date: string;
-    readonly interest: number;
-    readonly extraCost: number;
-    readonly contacts: number;
-    readonly recordedWeeklyMinutes?: number;
-    /** Whether the day's ballot carries a local race (the web's local-turnout links move it). */
-    readonly local?: boolean;
-    /** How far their door "yes" to a candidate on the day's ballot still holds, 0 to 1 (a word to vote as well as how). */
-    readonly pledged?: number;
-  },
-): TurnoutDecision {
-  const map = decisions.get(api.state) ?? new Map<string, TurnoutDecision>();
-  decisions.set(api.state, map);
-  const key = `${input.date}|${voter.id}`;
-  const hit = map.get(key);
-  if (hit) return hit;
+  voter: AskedVoter,
+  input: PollDayInput,
+): PollDayReasons {
   // A person returned to the counts keeps their record but votes as one of
   // the counted residents: their day is kept in the counted poll-day total,
   // not as a named voter's row with no registration behind it.
@@ -2410,13 +2496,9 @@ function decideTurnout(
     input.extraCost,
     true,
   );
-  // Kept where the voting engine runs (a measure or recall can be counted
-  // without it, with no record kept).
-  const records = api.state.modules.has(VOTING_MODULE_ID)
-    ? table(api, "turnout")
-    : null;
   const record = named
-    ? (records?.get(voter.id) as unknown as TurnoutRecordRow | undefined)
+    ? (turnoutRecords(api)?.get(voter.id) as unknown as
+        TurnoutRecordRow | undefined)
     : undefined;
   const parts: TurnoutParts = {
     duty,
@@ -2426,38 +2508,73 @@ function decideTurnout(
       ? habitOf(record.voted, record.elections)
       : named
         ? 0
-        : countedHabit(
-            api,
-            voter as { readonly birthDate?: string },
-            input.date,
-          ),
+        : countedHabit(api, voter, input.date),
     cost,
     pledge: campaignParameter("doorPledgeTurnoutWeight") * (input.pledged ?? 0),
   };
   // The web's links the engine does not read itself, by this voter's age and place.
-  const who = (api.state.people.get(voter.id) ?? voter) as {
-    readonly placeId?: string;
-    readonly birthDate?: string;
+  const who = known ?? voter;
+  const web = who.placeId
+    ? turnoutWeb(
+        api,
+        who.placeId,
+        ageOnElection(who.birthDate, input.date),
+        undefined,
+        input.local ?? false,
+      )
+    : null;
+  return {
+    voter,
+    input,
+    named,
+    record,
+    parts,
+    trait,
+    lean,
+    web,
+    base: Math.min(1, propensityOf(parts) * (web ? web.factor : 1)),
+    registration: registrationReading(api, voter, input.date, duty),
   };
-  const web =
-    who.placeId && who.birthDate
-      ? turnoutWeb(
-          api,
-          who.placeId,
-          ageOnElection(who.birthDate, input.date),
-          undefined,
-          input.local ?? false,
-        )
-      : null;
-  // Registration: the turnout calibration is of the whole population, the
-  // unregistered among it, so a voter on the rolls turns out at their
-  // propensity over the survey's registered share of people like them, and
-  // one not on them (an old address, never registered, after the deadline)
-  // only where the state registers people at the polls, at a cost.
-  const reg = registrationReading(api, voter, input.date, duty);
+}
+
+/** The voters' records of election days, kept where the voting engine runs (a measure or recall can be counted without it, with no record kept). */
+const turnoutRecords = (api: CoreAPI) =>
+  api.state.modules.has(VOTING_MODULE_ID) ? table(api, "turnout") : null;
+
+/** The voter's turnout on a day where it is already decided. */
+function decidedTurnout(
+  api: CoreAPI,
+  voterId: string,
+  date: string,
+): TurnoutDecision | undefined {
+  return decisions.get(api.state)?.get(`${date}|${voterId}`);
+}
+
+/**
+ * Decide one voter's turnout for a day, once: a named voter from their own
+ * record (habit, the carry their past elections left, the campaigns that
+ * reached them), a counted voter from theirs (no individual record kept:
+ * habit is the record of people like them, which their duty already carries;
+ * the campaigns' reach is the town's).
+ */
+function decideTurnout(
+  api: CoreAPI,
+  reasons: PollDayReasons,
+  atHome: NonVotersRegistered,
+): TurnoutDecision {
+  const { voter, input, named, record, parts, trait, lean, web, base } =
+    reasons;
+  const hit = decidedTurnout(api, voter.id, input.date);
+  if (hit) return hit;
+  const map = decisions.get(api.state) ?? new Map<string, TurnoutDecision>();
+  decisions.set(api.state, map);
+  // A voter on the rolls turns out at their propensity there (`onTheRolls`),
+  // and one not on them (an old address, never registered, after the
+  // deadline) only where the state registers people at the polls, at a cost.
+  const reg = reasons.registration;
   const webFactor = web ? web.factor : 1;
-  const base = Math.min(1, propensityOf(parts) * webFactor);
-  const onRolls = Math.min(1, base / Math.max(0.01, reg.surveyShare));
+  const share = atHome(voter, input.date);
+  const onRolls = onTheRolls(base, share);
   const atPolls = reg.sameDay
     ? Math.min(
         1,
@@ -2499,7 +2616,7 @@ function decideTurnout(
         keepPollDay(api, person, input.date, "not-on-the-list", reg.why);
       }
     }
-    records?.put({
+    turnoutRecords(api)?.put({
       id: voter.id,
       elections: (record?.elections ?? 0) + 1,
       voted: (record?.voted ?? 0) + (votes ? 1 : 0),
@@ -2513,7 +2630,7 @@ function decideTurnout(
     propensity,
     votes,
     registered: reg.share,
-    surveyRegistered: reg.surveyShare,
+    nonVotersRegistered: share,
     atPolls: named ? registeredAtPolls : (1 - reg.share) * atPolls,
     turnedAway: named
       ? turnedAway
@@ -2524,8 +2641,23 @@ function decideTurnout(
       ? { web: { recordId: web.recordId, links: web.links } }
       : {}),
   };
-  map.set(key, decision);
+  map.set(`${input.date}|${voter.id}`, decision);
   return decision;
+}
+
+/** Everyone one count asks at once, each decided on what all of them would do. */
+function decideTogether(
+  api: CoreAPI,
+  asked: readonly {
+    readonly voter: AskedVoter;
+    readonly input: PollDayInput;
+  }[],
+): readonly TurnoutDecision[] {
+  const reasons = asked.map(({ voter, input }) =>
+    pollDayReasons(api, voter, input),
+  );
+  const atHome = nonVotersRegistered(reasons);
+  return reasons.map((row) => decideTurnout(api, row, atHome));
 }
 
 /**
@@ -2755,16 +2887,25 @@ function countPrimary(
   const extraCost = campaignParameter("primaryTurnoutCost");
   const votes: Record<string, number> = {};
   let namedVotes = 0;
-  // Named voters: what reached them, as on election day.
-  const countNamed = (
+  // The wider electorate sees the field as the town's counted voters do: the
+  // candidates' public standing, the incumbent's name and record, and their
+  // places on the ballot (CTO, Oct 14: a race is never left blank by most
+  // voters for want of a platform to tell candidates apart).
+  const primaryField = (field: readonly FilingRow[]) =>
+    countedField(api, contest, field);
+  // The town's part of one field: its named and counted voters, asked
+  // together so each is decided on what all of them would do.
+  const countTown = (
     field: readonly FilingRow[],
-    who: readonly PersonState[],
+    namedWho: readonly PersonState[],
+    countedWho: readonly CountedVoter[],
   ) => {
     const candidates = new Set(field.map((f) => f.personId));
-    for (const voter of who) {
-      // The player's ballot is the player's own (`castBallot`): counted only
-      // where they chose a candidate in this field.
-      if (voter.id === (api.state as CoreState).playerId) {
+    // The player's ballot is the player's own (`castBallot`): counted only
+    // where they chose a candidate in this field.
+    const playerId = (api.state as CoreState).playerId;
+    for (const voter of namedWho)
+      if (voter.id === playerId)
         for (const row of group) {
           const chosen = (
             table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
@@ -2775,49 +2916,30 @@ function countPrimary(
             namedVotes += 1;
           }
         }
-        continue;
-      }
-      const { appeal } = appealFor(api, voter, contest, field);
-      const t = decideTurnout(api, voter, {
-        date,
-        interest: interestOf(appeal, seats),
-        extraCost,
-        contacts: contactsOf(api, voter.id, candidates),
-        local: localDay,
-        pledged: heldPledge(appeal),
+    // Named voters: what reached them, as on election day.
+    const people = namedWho
+      .filter((voter) => voter.id !== playerId)
+      .map((voter) => {
+        const { appeal } = appealFor(api, voter, contest, field);
+        const input: PollDayInput = {
+          date,
+          interest: interestOf(appeal, seats),
+          extraCost,
+          contacts: contactsOf(api, voter.id, candidates),
+          local: localDay,
+          pledged: heldPledge(appeal),
+        };
+        return { voter, input, appeal };
       });
-      if (!t.votes) continue;
-      // One vote for each seat the party nominates for, as on election day.
-      const choices = countedChoices(appeal, seats);
-      for (const choice of field.some((f) => f.personId === voter.id)
-        ? [voter.id, ...choices.filter((id) => id !== voter.id)].slice(0, seats)
-        : choices) {
-        votes[choice] = (votes[choice] ?? 0) + 1;
-        namedVotes += 1;
-      }
-    }
-  };
-  // The wider electorate sees the field as the town's counted voters do: the
-  // candidates' public standing, the incumbent's name and record, and their
-  // places on the ballot (CTO, Oct 14: a race is never left blank by most
-  // voters for want of a platform to tell candidates apart).
-  const primaryField = (field: readonly FilingRow[]) =>
-    countedField(api, contest, field);
-  const countCounted = (
-    field: readonly FilingRow[],
-    who: readonly CountedVoter[],
-  ) => {
     // The same view of the field the town's named voters have.
     const entries = countedField(api, contest, field);
-    const reached = townContacts(
-      api,
-      date,
-      new Set(field.map((f) => f.personId)),
-    );
+    const reached = townContacts(api, date, candidates);
     // How a record's people divide in this race, read once for the count.
     const shares = blockShareRule(entries, seats);
-    for (const [form, voter] of who.entries()) {
-      const trust = trustWeight(api, leanOf.get(voter.id) ?? 0);
+    const records = countedWho.map((voter, form) => {
+      const lean = leanOf.get(voter.id)!;
+      const trust = trustWeight(api, lean);
+      const profile = countedStanceProfile(api, voter);
       const where = {
         inTown: true,
         local: true,
@@ -2825,23 +2947,14 @@ function countPrimary(
         trust,
         // The town's people hold each form of a rotated ballot in turn.
         ballotForm: form,
-        profile: countedStanceProfile(api, voter),
+        profile,
         warmths: countedWarmths(api, voter, entries),
-        endorsed: countedEndorsed(
-          leanOf.get(voter.id) ?? 0,
-          entries,
-          countedStanceProfile(api, voter),
-        ),
+        endorsed: countedEndorsed(lean, entries, profile),
         divides: true,
       };
       const pledges = countedPledges(api, voter.id, trust, field, entries);
-      const appeal = countedAppeal(leanOf.get(voter.id) ?? 0, entries, {
-        ...where,
-        pledges,
-      });
-      // Each counted voter stands for the town's people like them: their
-      // vote counts at the share of them who turn out.
-      const t = decideTurnout(api, voter, {
+      const appeal = countedAppeal(lean, entries, { ...where, pledges });
+      const input: PollDayInput = {
         date,
         interest: interestOf(appeal, seats),
         extraCost,
@@ -2849,20 +2962,38 @@ function countPrimary(
         pledged: heldPledge(appeal) / Math.max(1, voter.weight),
         recordedWeeklyMinutes: voter.weeklyMinutes,
         local: localDay,
-      });
-      // A record stands for `weight` real voters like it, who divide by the
-      // race's rule (one model, two tiers).
+      };
+      return { voter, input, appeal, pledges, lean, where };
+    });
+    const decided = decideTogether(api, [...people, ...records]);
+    people.forEach(({ voter, appeal }, i) => {
+      if (!decided[i]!.votes) return;
+      // One vote for each seat the party nominates for, as on election day.
+      const choices = countedChoices(appeal, seats);
+      for (const choice of candidates.has(voter.id)
+        ? [voter.id, ...choices.filter((id) => id !== voter.id)].slice(0, seats)
+        : choices) {
+        votes[choice] = (votes[choice] ?? 0) + 1;
+        namedVotes += 1;
+      }
+    });
+    records.forEach(({ voter, appeal, pledges, lean, where }, i) => {
+      // Each counted voter stands for the town's people like them: their
+      // vote counts at the share of them who turn out. A record stands for
+      // `weight` real voters like it, who divide by the race's rule (one
+      // model, two tiers).
+      const { propensity } = decided[people.length + i]!;
       const division = countedDivision(
         appeal,
         pledges,
         voter.weight,
-        () => countedAppeal(leanOf.get(voter.id) ?? 0, entries, where),
+        () => countedAppeal(lean, entries, where),
         shares,
         seats,
       );
       for (const [backed, weight] of Object.entries(division.votes))
-        votes[backed] = (votes[backed] ?? 0) + t.propensity * weight;
-    }
+        votes[backed] = (votes[backed] ?? 0) + propensity * weight;
+    });
   };
   // The primary's wider electorate (the rest of the town, county, district
   // or state) on the same engine: its places' party identifiers (and others
@@ -2900,8 +3031,7 @@ function countPrimary(
   const advancing =
     (method === "top-two" ? 2 : method === "top-four" ? 4 : 0) * seats;
   if (advancing) {
-    countNamed(filings, named);
-    countCounted(filings, counted);
+    countTown(filings, named, counted);
     addWider(filings, null);
     filings
       .slice()
@@ -2921,7 +3051,7 @@ function countPrimary(
       // stands unopposed with the votes that came out for them.
       const open = /open|unaffiliated|independ/i.test(access);
       const side = partySide(party);
-      countNamed(
+      countTown(
         field,
         named.filter((v) => {
           const tie = partyTie(api, v.id);
@@ -2930,9 +3060,6 @@ function countPrimary(
             (open && tie?.tie !== "party")
           );
         }),
-      );
-      countCounted(
-        field,
         counted.filter((v) => {
           const lean = leanOf.get(v.id) ?? 0;
           const identifies = Math.abs(lean) >= cut && lean !== 0;
@@ -3001,26 +3128,36 @@ function countPrimary(
 }
 
 /**
- * Whether a named voter goes to the polls today for a question on the ballot
- * (a measure, a recall), on the one turnout rule: what is at stake for them
- * in it (the gap between their choices), their own record and what voting
- * costs them. A voter who already went today for a race keeps that trip.
+ * Whether each voter goes to the polls today for a question on the ballot (a
+ * measure, a recall), on the one turnout rule: what is at stake for them in
+ * it (the gap between their choices), their own record and what voting costs
+ * them. A voter who already went today for a race keeps that trip. The voters
+ * are asked together, in order.
  */
-export function turnoutOn(
+export function turnoutsOn(
   api: CoreAPI,
-  voter: Readonly<Pick<PersonState, "id" | "traits">>,
-  appeal: Readonly<Record<string, { readonly total: number }>>,
+  asked: readonly {
+    readonly voter: AskedVoter;
+    readonly appeal: Readonly<Record<string, { readonly total: number }>>;
+  }[],
   /** Whether the question is a local one (a recall of a town seat), which the web's local-turnout links move. */
   local = false,
-): TurnoutDecision {
+): readonly TurnoutDecision[] {
   const date = api.state.date;
-  return decideTurnout(api, voter, {
-    date,
-    interest: interestOf(appeal),
-    extraCost: cycleTurnout(date).cost,
-    contacts: 0,
-    local,
-  });
+  const extraCost = cycleTurnout(date).cost;
+  return decideTogether(
+    api,
+    asked.map(({ voter, appeal }) => ({
+      voter,
+      input: {
+        date,
+        interest: interestOf(appeal),
+        extraCost,
+        contacts: 0,
+        local,
+      },
+    })),
+  );
 }
 
 /** A voter's turnout as their ballot keeps it. */
@@ -3033,6 +3170,9 @@ function turnoutRecord(t: TurnoutDecision): TurnoutReasonsRecord {
     reach: t.reach,
     habit: t.habit,
     propensity: t.propensity,
+    ...(t.registered === 1
+      ? { nonVotersRegistered: t.nonVotersRegistered }
+      : {}),
     ...(t.pledge ? { pledge: t.pledge } : {}),
     ...(t.web ? { web: t.web } : {}),
   };
@@ -3186,15 +3326,68 @@ function pollsterCase(
 
 function atThePolls(
   api: CoreAPI,
-  voter: Readonly<Pick<PersonState, "id" | "traits">> & {
-    readonly birthDate: string;
-  },
+  voter: AskedVoter,
   date: string,
   cycleCost: number,
-  recordedWeeklyMinutes?: number,
 ): TurnoutDecision {
-  const hit = decisions.get(api.state)?.get(`${date}|${voter.id}`);
+  const hit = decidedTurnout(api, voter.id, date);
   if (hit) return hit;
+  const day = pollDay(api, date, cycleCost);
+  return decideTurnout(
+    api,
+    day.reasons.get(voter.id) ??
+      pollDayReasons(api, voter, pollDayInput(api, voter, date, cycleCost)),
+    day.atHome,
+  );
+}
+
+/**
+ * The whole town's reasons on an election day, read once before any one of
+ * them is decided, whichever race or ward is counted first.
+ */
+function pollDay(
+  api: CoreAPI,
+  date: string,
+  cycleCost: number,
+): {
+  readonly reasons: ReadonlyMap<string, PollDayReasons>;
+  readonly atHome: NonVotersRegistered;
+} {
+  const held = pollDays.get(api.state);
+  if (held?.date === date) return held;
+  const { townPlaceId } = town(api);
+  const adultAge = api.parameter("votingAge");
+  const reasons = new Map<string, PollDayReasons>();
+  for (const voter of [
+    ...townAdults(api),
+    ...countedVoters(api).filter(
+      (v) => v.placeId === townPlaceId && ageOn(v, date) >= adultAge,
+    ),
+  ])
+    reasons.set(
+      voter.id,
+      pollDayReasons(api, voter, pollDayInput(api, voter, date, cycleCost)),
+    );
+  const day = { date, reasons, atHome: nonVotersRegistered(reasons.values()) };
+  pollDays.set(api.state, day);
+  return day;
+}
+const pollDays = new WeakMap<
+  object,
+  {
+    readonly date: string;
+    readonly reasons: ReadonlyMap<string, PollDayReasons>;
+    readonly atHome: NonVotersRegistered;
+  }
+>();
+
+/** What an election day puts to one voter, over every race on their ballot. */
+function pollDayInput(
+  api: CoreAPI,
+  voter: AskedVoter & { readonly weeklyMinutes?: number },
+  date: string,
+  cycleCost: number,
+): PollDayInput {
   const named = api.state.people.get(voter.id);
   const races = contestsOn(api, date);
   const candidates = new Set(
@@ -3248,18 +3441,20 @@ function atThePolls(
       pledged = Math.max(pledged, heldPledge(appeal) / Math.max(1, weight));
     }
   }
-  return decideTurnout(api, voter, {
+  return {
     date,
     interest,
     extraCost: cycleCost,
     contacts: named
       ? contactsOf(api, voter.id, candidates)
       : townContacts(api, date, candidates),
-    ...(recordedWeeklyMinutes === undefined ? {} : { recordedWeeklyMinutes }),
+    ...(voter.weeklyMinutes === undefined
+      ? {}
+      : { recordedWeeklyMinutes: voter.weeklyMinutes }),
     // One trip to the polls covers the whole ballot: a local race on it counts.
     local: localOnBallot(api, date),
     pledged,
-  });
+  };
 }
 
 /** How far a voter's door "yes" in one race still holds, 0 to 1, read from the pledge part of their appeal. */
@@ -3717,6 +3912,8 @@ interface RegistrationReading {
   readonly why: "on" | "old-address" | "not-registered" | "after-deadline";
   /** The survey's registered share of citizens like them (the turnout calibration's), 0 to 1. */
   readonly surveyShare: number;
+  /** The share of those same citizens who voted in the survey's election, 0 to 1. */
+  readonly surveyVoted: number;
   readonly sameDay: boolean;
 }
 
@@ -3737,12 +3934,18 @@ function registrationReading(
     (voter as { birthDate?: string }).birthDate ?? person?.birthDate;
   const age = birthDate ? ageOn({ birthDate }, date) : 40;
   const usps = deps.usps;
-  const rate =
-    cpsRegistered(usps, cpsAgeBand(age)) ?? cpsRegistered(usps) ?? 0.7;
+  // Both shares come from one row of the survey.
+  const surveyShare = cpsRegistered(usps, cpsAgeBand(age));
+  const surveyVoted = cpsTurnout(usps, cpsAgeBand(age))?.turnout;
+  if (surveyShare === null || surveyVoted === undefined)
+    throw new Error(
+      `registration: the survey has no row for ${usps} at age ${age}`,
+    );
+  const survey = { surveyShare, surveyVoted, sameDay };
   if (person) {
     const deadline = sameDay ? null : addDays(makeIsoDate(date), -deadlineDays);
     const why = onTheList(deps, person, deadline);
-    return { share: why === "on" ? 1 : 0, why, surveyShare: rate, sameDay };
+    return { share: why === "on" ? 1 : 0, why, ...survey };
   }
   const counted = voter as {
     readonly weight?: number;
@@ -3761,7 +3964,7 @@ function registrationReading(
     deadlineDays,
   });
   const share = Math.min(1, Math.max(0, (1 - keptOffOf(deps, age)) * a + b));
-  return { share, why: "on", surveyShare: rate, sameDay };
+  return { share, why: "on", ...survey };
 }
 
 /**
@@ -4302,13 +4505,7 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
       divides: true,
     };
     const appeal = countedAppeal(lean, field, { ...where, pledges });
-    const t = atThePolls(
-      api,
-      voter,
-      contest.electionDate,
-      cycleCost,
-      voter.weeklyMinutes,
-    );
+    const t = atThePolls(api, voter, contest.electionDate, cycleCost);
     // The record's voters divide by the race's rule; a door reached one of
     // the households it stands for, whose word holds for that one
     // (`countedDivision`).

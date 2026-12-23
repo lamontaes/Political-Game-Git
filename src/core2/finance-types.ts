@@ -187,6 +187,8 @@ export interface FinanceReceipt {
   paidMinor: number;
   unfundedMinor: number;
   arrearsMinor: number;
+  /** What a bill on the player's home asked and the home couldn't cover: not owed, by the rule in player-home.ts. */
+  letGoMinor?: number;
   payments: readonly FinancePayment[];
   payeeBeforeMinor: number;
   payeeAfterMinor: number;
