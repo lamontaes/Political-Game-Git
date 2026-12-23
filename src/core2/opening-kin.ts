@@ -18,6 +18,7 @@ import cohortJson from "./data/ssa-cohort-life-tables.json" with { type: "json" 
 import {
   addDays,
   ageOnDate,
+  daysBetween,
   isoDateFromParts,
   makeIsoDate,
 } from "./kernel/dates";
@@ -26,6 +27,13 @@ import { generatePersonIdentity } from "./gov-rules/person-identity";
 import { SeededRng } from "./kernel/rng";
 import partnershipJson from "./data/opening-partnership.json" with { type: "json" };
 import { parameter as p } from "./parameters";
+import {
+  birthdayNearParent,
+  canBeParentsOn,
+  earliestChildBirth,
+  yearsBefore,
+} from "./parent-ages";
+import { clearDayNear } from "./sibling-births";
 import { RENEWAL_PARAMETERS } from "./births-parameters";
 import pastParameters from "./data/past/parameters.json" with { type: "json" };
 import { stopgap } from "./stopgaps";
@@ -510,16 +518,37 @@ function kinOfOrigins(house: KinHousehold) {
     const married = age + yearsBetween(sr0, p("one"), order);
     const apart = r.fork("marriage").next() >= marriageIntact(married);
     const parents: KinPerson[] = [];
-    for (const [role, gender, parentAge] of [
-      ["father", MALE, motherAge + p("kinPaternalAgeGapYears")],
-      ["mother", FEMALE, motherAge],
-    ] as const) {
+    const drawnParent = (role: "father" | "mother", parentAge: number) => {
       const pr = r.fork(role);
-      const draw = pr.next();
-      const parentBirth = parentBornBefore(
-        dateInYear(pr, birthYear - Math.round(parentAge)),
+      return {
+        role,
+        parentAge,
+        draw: pr.next(),
+        birthDate: parentBornBefore(
+          dateInYear(pr, birthYear - Math.round(parentAge)),
+          oldestBirth,
+        ),
+      };
+    };
+    const mother = drawnParent("mother", motherAge);
+    const father = drawnParent(
+      "father",
+      motherAge + p("kinPaternalAgeGapYears"),
+    );
+    // A father who can't have had the oldest child with her at her age then
+    // is drawn again among those near her age.
+    if (!canBeParentsOn([mother.birthDate, father.birthDate], oldestBirth))
+      father.birthDate = birthdayNearParent(
+        r.fork("father:near-in-age"),
+        mother.birthDate,
+        true,
         oldestBirth,
       );
+    for (const { role, parentAge, draw, birthDate: parentBirth } of [
+      father,
+      mother,
+    ]) {
+      const gender = role === "father" ? MALE : FEMALE;
       const ageAtBirth = ageOnDate(parentBirth, adult.birthDate);
       const currentAge = ageAt(parentBirth);
       if (
@@ -750,6 +779,19 @@ function kinElsewhere(house: KinHousehold) {
       );
       for (const child of unit.here)
         birthDate = parentBornBefore(birthDate, child.birthDate);
+      // Someone who can't have had the oldest child here with this parent is
+      // drawn again among those near their age.
+      const first = unit.here.map((child) => child.birthDate).sort()[p("zero")];
+      if (
+        first !== undefined &&
+        !canBeParentsOn([reference.birthDate, birthDate], first)
+      )
+        birthDate = birthdayNearParent(
+          or.fork("near-in-age"),
+          reference.birthDate,
+          gender === MALE,
+          first,
+        );
       if (
         !survives(
           or,
@@ -812,33 +854,68 @@ function kinElsewhere(house: KinHousehold) {
     const anchorDate: IsoDate =
       oldestRow?.birthDate ?? dateInYear(dr.fork("anchor"), firstYear);
     const childNames = unit.here.flatMap((child) => child.givenName ?? []);
-    for (let i = p("one"); i <= total - unit.here.length; i += p("one")) {
-      const cr = dr.fork(`child:${i}`);
-      const birthDate =
+    // Every birth of the family, by the order its children are made in.
+    const births = new Map<number, IsoDate>();
+    for (let i = p("one"); i <= total - unit.here.length; i += p("one"))
+      births.set(
+        i,
         oldest === undefined
           ? afterYears(anchorDate, yearsBetween(spacing, p("one"), i))
-          : afterYears(anchorDate, yearsBetween(spacing, i, p("zero")));
-      const year = yearOfDate(birthDate);
-      const parentAge = year - refYear - shift;
+          : afterYears(anchorDate, yearsBetween(spacing, i, p("zero"))),
+      );
+    for (const [i, drawnBirth] of births) {
+      const cr = dr.fork(`child:${i}`);
+      let birthDate = drawnBirth;
+      const parentAge = yearOfDate(birthDate) - refYear - shift;
       if (parentAge < minParentAge || parentAge > maxMotherAge) continue;
       if (birthDate > startedAt) continue;
-      const childAge = ageAt(birthDate);
       // A couple's minor children live with them. When parents part, the
       // mother keeps the minor children (the data's custody note), so only a
       // single father's minor children can live elsewhere, with their mother.
-      if (
-        childAge < adultAge &&
-        (household.couple || reference.gender === FEMALE || !other())
-      )
-        continue;
-      // A child living elsewhere must fit every recorded parent's actual
-      // birthday, including the younger partner and an absent parent.
-      if (
-        [...unit.parents, ...(otherParent ? [otherParent] : [])].some(
-          (parent) => ageOnDate(parent.birthDate, birthDate) < minParentAge,
-        )
-      )
-        continue;
+      const mayLiveWithOther =
+        !household.couple &&
+        reference.gender !== FEMALE &&
+        (ageAt(birthDate) >= adultAge ? !!otherParent : !!other());
+      // A birth too early for these parents to have had together is drawn
+      // again between the first day they could have and the last this child
+      // could be living elsewhere, months from the family's other births.
+      const parentBirths = [
+        ...unit.parents,
+        ...(otherParent ? [otherParent] : []),
+      ].map((parent) => parent.birthDate);
+      if (!canBeParentsOn(parentBirths, birthDate)) {
+        const dayOf = (date: string) =>
+          daysBetween(startedAt, makeIsoDate(date));
+        const low = dayOf(earliestChildBirth(parentBirths));
+        const high = mayLiveWithOther
+          ? p("zero")
+          : dayOf(yearsBefore(startedAt, adultAge));
+        const day =
+          low <= high
+            ? clearDayNear(
+                cr.fork("birth-again").integer(low, high + p("one")),
+                low,
+                high,
+                [
+                  ...unit.here.map((child) => dayOf(child.birthDate)),
+                  ...[...births].flatMap(([k, date]) =>
+                    k === i ? [] : [dayOf(date)],
+                  ),
+                ],
+              )
+            : undefined;
+        // These parents had no years for one more child: the family is
+        // smaller than the count drawn before their ages were known.
+        if (day === undefined) {
+          births.delete(i);
+          continue;
+        }
+        birthDate = addDays(startedAt, day);
+        births.set(i, birthDate);
+      }
+      const year = yearOfDate(birthDate);
+      const childAge = ageAt(birthDate);
+      if (childAge < adultAge && !mayLiveWithOther) continue;
       const gender = drawnGender(cr.fork("identity"));
       if (!survives(cr, gender, year, p("zero"), childAge)) continue;
       const child = makePerson(

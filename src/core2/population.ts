@@ -128,6 +128,7 @@ import {
   partnershipGeo,
   type Sex,
 } from "./opening-partnership";
+import { earliestChildBirth } from "./parent-ages";
 import { spacedSiblingBirths } from "./sibling-births";
 import { distinctSiblingGivenName } from "./sibling-names";
 import { openingTemperaments } from "./opening-personality";
@@ -669,10 +670,17 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     const siblings = drawn.skeleton.members.flatMap((member, n) =>
       member.role === "child" || drawn.grownChildren.includes(n) ? [n] : [],
     );
-    if (siblings.length < p("two")) return drawn;
+    if (!siblings.length) return drawn;
+    const parents = drawn.skeleton.members.flatMap((member, n) =>
+      member.role === "adult" && !drawn.grownChildren.includes(n)
+        ? [drawn.people[n]!.birthDate]
+        : [],
+    );
+    const earliest = earliestChildBirth(parents);
     const births = spacedSiblingBirths(
       startedAt,
       siblings.map((n) => drawn.people[n]!.birthDate),
+      siblings.map(() => earliest),
     );
     const people = [...drawn.people];
     const members = [...drawn.skeleton.members];
@@ -1730,9 +1738,13 @@ function openingFamilies(input: OpeningFamilyInput): {
       members: plan.ids.map((id, member) => ({
         id,
         // A grown child at home is their parent's child in the kin model.
-        role: plan.grownChildren?.includes(member)
-          ? ("child" as const)
-          : plan.skeleton.members[member]!.role,
+        // Someone in group quarters is nobody's child there, whatever their
+        // age: their family is their own, elsewhere.
+        role: plan.quarters
+          ? ("adult" as const)
+          : plan.grownChildren?.includes(member)
+            ? ("child" as const)
+            : plan.skeleton.members[member]!.role,
         birthDate: world.people[id]!.birthDate,
         ...(world.people[id]!.identity
           ? { gender: world.people[id]!.identity!.gender }

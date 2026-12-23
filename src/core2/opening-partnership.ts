@@ -24,6 +24,7 @@ import { OPENING_KIN } from "./opening-kin";
 import { ssa2023AnnualProbability } from "./health-mortality-table";
 import { SeededRng } from "./kernel/rng";
 import { parameter as p } from "./parameters";
+import { parentChildGapYears } from "./parent-ages";
 import { stopgap } from "./stopgaps";
 
 export const OPENING_PARTNERSHIP = data;
@@ -441,26 +442,24 @@ function birthsTo(sex: Sex | undefined, age: number): number {
   );
 }
 
-/**
- * The fewest whole years of age between a parent and their child. Each one's
- * birthday falls anywhere in their year of age, so two ages the youngest
- * parent's age apart can be born less than that apart (a parent of 33 and a
- * child of 18 can be 14 at the birth); one year more keeps every parent at
- * least the youngest parent's age on the day their child is born.
- */
-function parentChildGap(): number {
-  return OPENING_KIN.fertilityByAge.rows[p("zero")]!.minAge + p("one");
+/** How many births, `siblingBirthGapDays` apart, fit in this many years. */
+function birthsThatFit(years: number): number {
+  if (years < p("zero")) return p("zero");
+  return (
+    Math.floor((years * p("daysPerMeanYear")) / p("siblingBirthGapDays")) +
+    p("one")
+  );
 }
 
 /**
  * A child's age under 18: the births their parent had at each age, among the
- * ages at which every parent in the home was old enough.
+ * ages at which these parents could have had a child together.
  */
 function childAgeWeights(
   parents: readonly { age: number; sex: Sex | undefined }[],
   reference: { age: number; sex: Sex | undefined },
 ): number[] {
-  const gap = parentChildGap();
+  const gap = parentChildGapYears(parents.map((parent) => parent.age));
   const weights: number[] = [];
   for (let age = p("zero"); age < p("votingAge"); age += p("one"))
     weights.push(
@@ -469,6 +468,46 @@ function childAgeWeights(
         : p("zero"),
     );
   return weights;
+}
+
+/** The parent whose births the children's ages follow: the mother, where there is one. */
+function referenceParent<T extends { sex: Sex | undefined }>(
+  parents: readonly T[],
+): T {
+  return parents.find((row) => row.sex === "female") ?? parents[p("zero")]!;
+}
+
+const roomCache = new Map<string, boolean>();
+const headCache = new Map<string, boolean>();
+
+/** The age a draw gave; a draw with nothing in it is a fault, never a stand-in. */
+function drawnAge(age: number | undefined, key: string): number {
+  if (age === undefined)
+    throw new Error(`No age fits ${key} beside the family they live with.`);
+  return age;
+}
+
+/** Whether parents of these ages can have had this many children, all under 18 now. */
+function roomForChildren(
+  parents: readonly { age: number; sex: Sex | undefined }[],
+  children: number,
+): boolean {
+  const key = `${children}:${parents.map((row) => `${row.age}${row.sex}`).join(":")}`;
+  let room = roomCache.get(key);
+  if (room === undefined) {
+    const ages = parents.map((row) => row.age);
+    const years = Math.min(...ages) - parentChildGapYears(ages);
+    // The gap holds a year in hand for where the birthdays fall, so the
+    // births have that year too.
+    room =
+      years >= p("zero") &&
+      birthsThatFit(years + p("one")) >= children &&
+      childAgeWeights(parents, referenceParent(parents)).some(
+        (weight) => weight > p("zero"),
+      );
+    roomCache.set(key, room);
+  }
+  return room;
 }
 
 /**
@@ -497,7 +536,7 @@ function relativesPair(input: {
     );
   const parent = weightOf(input.parentSex, "relatives");
   const child = weightOf(input.childSex, "grown-child");
-  const gap = parentChildGap();
+  const gap = parentChildGapYears([p("zero")]);
   const weights: number[] = [];
   for (let a = p("zero"); a < span; a += p("one"))
     for (let c = p("zero"); c < span; c += p("one"))
@@ -536,7 +575,7 @@ function grownChildWeights(
   minimum: number,
   maximumExclusive: number,
 ): number[] {
-  const gap = parentChildGap();
+  const gap = parentChildGapYears(parents.map((parent) => parent.age));
   const weights: number[] = [];
   for (let age = minimum; age < maximumExclusive; age += p("one"))
     weights.push(
@@ -630,19 +669,55 @@ export function partnerAgedHousehold<
       minimum,
       maximumExclusive,
     });
-  const partnerOf = (head: number, n: number) =>
-    pickAge(
-      input.seed,
-      `${keyOf(n)}:age`,
+  // A partner's age, among those at which the two can be the parents of the
+  // children living with them.
+  const partnerWeights = (head: number, headAge: number, n: number) =>
+    partnerAgeWeights(
+      headAge,
+      sexOf(head),
+      sexOf(n),
       minimum,
-      partnerAgeWeights(
-        ages[head]!,
-        sexOf(head),
-        sexOf(n),
+      maximumExclusive,
+    ).map((weight, i) =>
+      weight > p("zero") &&
+      (!children.length ||
+        roomForChildren(
+          [
+            { age: headAge, sex: sexOf(head) },
+            { age: minimum + i, sex: sexOf(n) },
+          ],
+          children.length,
+        ))
+        ? weight
+        : p("zero"),
+    );
+  const partnerOf = (head: number, n: number) =>
+    drawnAge(
+      pickAge(
+        input.seed,
+        `${keyOf(n)}:age`,
         minimum,
-        maximumExclusive,
+        partnerWeights(head, ages[head]!, n),
       ),
-    ) ?? ages[n]!;
+      keyOf(n),
+    );
+  // Whether this person at this age can head a family with the children here,
+  // alone or with a partner of some age.
+  const canHeadFamily = (head: number, age: number) => {
+    const partner = adults[p("one")];
+    const key = `${sexOf(head)}:${partner === undefined ? "single" : sexOf(partner)}:${age}:${children.length}`;
+    let can = headCache.get(key);
+    if (can === undefined) {
+      can =
+        partner === undefined
+          ? roomForChildren([{ age, sex: sexOf(head) }], children.length)
+          : partnerWeights(head, age, partner).some(
+              (weight) => weight > p("zero"),
+            );
+      headCache.set(key, can);
+    }
+    return can;
+  };
   // People living alone or with housemates draw sex together with age, so
   // their mix by age and sex follows the place (a woman of 80 lives alone far
   // more often than a man of 80).
@@ -737,6 +812,10 @@ export function partnerAgedHousehold<
                 "single",
                 minimum,
                 maximumExclusive,
+              ).map((weight, i) =>
+                roomForChildren([{ age: minimum + i, sex }], children.length)
+                  ? weight
+                  : p("zero"),
               ),
             );
             const index = pickAge(
@@ -757,7 +836,7 @@ export function partnerAgedHousehold<
       sexes[head] = single.sex;
       ages[head] = single.age;
     } else
-      ages[head] =
+      ages[head] = drawnAge(
         pickAge(
           input.seed,
           `${keyOf(head)}:age`,
@@ -768,20 +847,27 @@ export function partnerAgedHousehold<
             shape === "couple-with-children" ? "partnered" : "single",
             minimum,
             maximumExclusive,
+          ).map((weight, i) =>
+            weight > p("zero") && canHeadFamily(head, minimum + i)
+              ? weight
+              : p("zero"),
           ),
-        ) ?? ages[head]!;
+        ),
+        keyOf(head),
+      );
     for (const n of adults.slice(p("one"))) ages[n] = partnerOf(head, n);
     const parents = adults.map((n) => ({ age: ages[n]!, sex: sexes[n] }));
-    const reference =
-      parents.find((parent) => parent.sex === "female") ?? parents[p("zero")]!;
+    const reference = referenceParent(parents);
     for (const n of children)
-      ages[n] =
+      ages[n] = drawnAge(
         pickAge(
           input.seed,
           `${keyOf(n)}:age`,
           p("zero"),
           childAgeWeights(parents, reference),
-        ) ?? ages[n]!;
+        ),
+        keyOf(n),
+      );
     grownChildParents = adults.slice(p("zero"), p("two"));
   } else
     return {
@@ -797,8 +883,7 @@ export function partnerAgedHousehold<
       age: ages[n]!,
       sex: sexes[n],
     }));
-    const reference =
-      parents.find((parent) => parent.sex === "female") ?? parents[p("zero")]!;
+    const reference = referenceParent(parents);
     const weights = grownChildWeights(
       input.geo,
       parents,
@@ -808,9 +893,20 @@ export function partnerAgedHousehold<
     );
     const mean = weights.reduce((sum, value) => sum + value, p("zero"));
     const key = `${keyOf(p("zero"))}:grown-children`;
-    const count = countWithMean(
-      new SeededRng(input.seed).fork(`${data.version}:${key}`),
-      mean,
+    // No more of them than births that fit between the first these parents
+    // could have had and the last child grown today.
+    const parentAges = parents.map((parent) => parent.age);
+    const count = Math.min(
+      countWithMean(
+        new SeededRng(input.seed).fork(`${data.version}:${key}`),
+        mean,
+      ),
+      birthsThatFit(
+        Math.min(...parentAges) -
+          parentChildGapYears(parentAges) +
+          p("one") -
+          minimum,
+      ),
     );
     for (let i = p("zero"); i < count; i += p("one")) {
       const age = pickAge(input.seed, `${key}:${i}:age`, minimum, weights);

@@ -57,6 +57,7 @@ import {
   assignDeathCause,
   SERIOUS_EPISODE_REMAINING_DAYS,
 } from "./death-cause";
+import { canBeParentsOn } from "./parent-ages";
 import { settleCountedEstate } from "./estates";
 import { deathWebFactor } from "./laws-in-force";
 import type { ResidentHouseholdRecord } from "./residents";
@@ -196,7 +197,7 @@ const ageOf = (person: Pick<PersonInput, "birthDate">, date: string) =>
 
 const fractionOf = (value: number) => value - Math.floor(value);
 
-/** Whether a relative in a woman's counted household is her partner: an adult within one generation of her age. */
+/** Whether a relative in a woman's counted household is her partner: within one generation of her age, and someone she could have a child with now (parent-ages.ts). */
 export function partnerByAge(
   woman: Pick<PersonInput, "birthDate">,
   other: Pick<PersonInput, "birthDate">,
@@ -205,7 +206,8 @@ export function partnerByAge(
   const age = ageOf(woman, date);
   return (
     ageOf(other, date) >= YOUNGEST_PARENT_AGE &&
-    Math.abs(ageOf(other, date) - age) < YOUNGEST_PARENT_AGE
+    Math.abs(ageOf(other, date) - age) < YOUNGEST_PARENT_AGE &&
+    canBeParentsOn([woman.birthDate, other.birthDate], date)
   );
 }
 

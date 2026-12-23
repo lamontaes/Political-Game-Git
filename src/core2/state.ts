@@ -124,6 +124,7 @@ import {
 import { recordStopgapsIn, stopgap } from "./stopgaps";
 import { initialFocusPeople } from "./focus";
 import { nativityFact } from "./nativity";
+import { canBeParentsOn, earliestChildBirth, yearsBefore } from "./parent-ages";
 import { spacedSiblingBirths } from "./sibling-births";
 import { distinctSiblingGivenName } from "./sibling-names";
 import type {
@@ -1637,6 +1638,45 @@ export function coreAPI(core: CoreState): CoreAPI {
       actor.looks = { ...(actor.looks ?? {}), ...identity.looks };
       if (chosenOrigin && drawnOrigin && chosenOrigin !== drawnOrigin)
         familyTakesChosenOrigin(core, actor.id, drawnOrigin, chosenOrigin);
+      const relatives = (relations: readonly string[], of = actor) =>
+        (of.pastFacts ?? []).flatMap((fact) => {
+          const id = fact.facts?.otherPersonId;
+          const other =
+            id &&
+            relations.some((relation) => fact.kind === `family:${relation}`)
+              ? (core.people.get(id) ?? core.husks.get(id))
+              : undefined;
+          return other?.birthDate ? [other] : [];
+        });
+      // Their parents could have had them on the chosen day (parent-ages.ts):
+      // where it falls too early for the younger one, that one is older.
+      const parents = relatives(["parent", "other-parent"]);
+      const born = () => parents.map((row) => row.birthDate!);
+      while (parents.length && !canBeParentsOn(born(), identity.birthDate)) {
+        const younger = parents.reduce((a, b) =>
+          a.birthDate! >= b.birthDate! ? a : b,
+        );
+        younger.birthDate = yearsBefore(younger.birthDate!, 1);
+      }
+      // And they could have had their own children when those were born.
+      const kids = relatives(["child"]).flatMap((row) => {
+        const child = core.people.get(row.id);
+        return child ? [child] : [];
+      });
+      const kidBirths = spacedSiblingBirths(
+        core.startedAt,
+        kids.map((row) => row.birthDate),
+        kids.map((row) =>
+          earliestChildBirth(
+            relatives(["parent", "other-parent"], row).map(
+              (parent) => parent.birthDate!,
+            ),
+          ),
+        ),
+      );
+      kids.forEach((row, i) => {
+        row.birthDate = kidBirths[i]!;
+      });
       // Brothers and sisters stay born months apart from the chosen birthday:
       // one drawn too close moves, keeping their age where their year allows.
       const siblings = (actor.pastFacts ?? []).flatMap((fact) => {
@@ -1649,6 +1689,9 @@ export function coreAPI(core: CoreState): CoreAPI {
       const births = spacedSiblingBirths(
         core.startedAt,
         siblings.map((row) => row.birthDate),
+        siblings.map(() =>
+          parents.length ? earliestChildBirth(born()) : undefined,
+        ),
         [identity.birthDate],
       );
       // Nobody else in the player's family carries the chosen full name: the
