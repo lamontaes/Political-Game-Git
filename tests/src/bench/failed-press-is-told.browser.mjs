@@ -1,13 +1,16 @@
 /* global process, console, document, window, URL */
 // When Day, Week or Continue fails, the player is told beside the buttons, in the game's own words,
-// and the same button works again. The server is made to refuse each press once, with a reason that
+// and the same button works again. A mark or a cast that fails is told on the ballot, which stays up
+// as it was marked, so nobody thinks they voted who did not. The server is made to refuse each press once, with a reason that
 // holds a record id: the reason shows in dev mode only. A drawn place by default; BENCH_SEED replays
-// one, SHOTS_DIR saves the pictures.
-// Run against a fresh bench: node tests/src/bench/failed-press-is-told.browser.mjs
+// one (BENCH_PLACE its place, for the ballot), SHOTS_DIR saves the pictures.
+// Run against a fresh bench: node --import tsx tests/src/bench/failed-press-is-told.browser.mjs
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
+import { drawPlace } from "../../../scripts/core2-year/place.ts";
 import { finishTalk, startLife } from "../../support/start-life.mjs";
+import { toElectionDay, toThePolls } from "../../support/to-the-polls.mjs";
 
 const SAID = JSON.parse(
   readFileSync(
@@ -18,6 +21,9 @@ const SAID = JSON.parse(
 const REASON = "No scene on record for person_0123456789abcdef.";
 /** Weeks played looking for a scene that stops the day. */
 const WEEKS = 40;
+const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
+/** Every place votes that day. */
+const GENERAL_ELECTION = "2026-11-03";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -103,6 +109,53 @@ async function rest() {
     await settled();
   }
 }
+/** The ballot, each press refused once: it stays up as marked and says so, then the press works. */
+async function ballotFailsThenWorks() {
+  const run = process.env.BENCH_SEED ?? `failed-ballot-${Date.now()}`;
+  const drawn = drawPlace(run, "failed-ballot");
+  const place = process.env.BENCH_PLACE ?? drawn.key;
+  console.log(`ballot: ${place} (${drawn.name}), seed ${run}`);
+  const { scene } = await toElectionDay(page, {
+    base,
+    place,
+    seed: run,
+    target: GENERAL_ELECTION,
+  });
+  assert.ok(scene, `no ballot in ${place} on ${GENERAL_ELECTION}`);
+  await toThePolls(page);
+  const told = page.locator("#ballot-failed");
+  const marks = () =>
+    page.locator('#ballot .ballot-choice[aria-pressed="true"]').count();
+  const refuse = async (route, button, marked) => {
+    await page.route(
+      route,
+      (r) => r.fulfill({ status: 400, json: { error: REASON } }),
+      { times: 1 },
+    );
+    await button.click();
+    await told.waitFor({ state: "visible" });
+    assert.equal((await told.innerText()).trim(), SAID, `${route}: is said`);
+    assert.ok(await page.locator("#ballot").isVisible(), `${route}: ballot up`);
+    assert.equal(await marks(), marked, `${route}: the marks stay`);
+  };
+  const first = page.locator("#ballot .ballot-choice").first();
+  await refuse(/\/api\/polling-place\/mark/, first, 0);
+  await first.click();
+  await page
+    .locator('#ballot .ballot-choice[aria-pressed="true"]')
+    .first()
+    .waitFor();
+  assert.equal(await told.count(), 0, "the note goes once a mark works");
+  while (await page.locator("#ballot-more").isVisible())
+    await page.locator("#ballot-more").click();
+  await refuse(/\/api\/polling-place\/cast/, page.locator("#ballot-cast"), 1);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/ballot.png` });
+  const cast = page.waitForResponse(/\/api\/polling-place\/cast/);
+  await page.locator("#ballot-cast").click();
+  assert.equal((await cast).status(), 200, "the second cast");
+  await page.locator("#ballot").waitFor({ state: "hidden" });
+  console.log("ballot: told, and pressed again it worked");
+}
 
 try {
   await page.route("**/api/newlife*", (route) => {
@@ -113,7 +166,7 @@ try {
   });
   // `startLife` prints the seed and the place.
   await startLife(page, {
-    url: `http://localhost:${process.env.BENCH_PORT ?? 3000}/play`,
+    url: `${base}/play`,
     fresh: true,
   });
   await rest();
@@ -136,6 +189,8 @@ try {
   }
   assert.equal((await note.innerText()).trim(), SAID, "a scene did not load");
   await failsThenWorks("continue", /\/api\/resume/, () => (loads = true));
+  await page.unrouteAll();
+  await ballotFailsThenWorks();
   assert.deepEqual(faults, []);
   console.log("PASS a press that fails is told, and works when pressed again");
 } finally {

@@ -324,7 +324,7 @@ export function availableActs(
   return offers;
 }
 
-function perform(
+export function perform(
   core: CoreState,
   api: CoreAPI,
   personId: string,

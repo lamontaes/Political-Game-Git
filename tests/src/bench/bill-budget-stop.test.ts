@@ -4,17 +4,18 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays } from "../../../src/core2/kernel/dates";
 import {
   budgetPriorities,
+  budgetsOf,
   governments,
 } from "../../../src/core2/modules/budgets";
 import { lawChain } from "../../../src/core2/modules/laws";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI } from "../../../src/core2/state";
 import {
-  budgetLinePick,
   leaveHoldsToCharacter,
   ordersDecide,
   ordersView,
 } from "../../../src/bench/office";
+import { setPriority } from "../../../src/bench/budget";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 
@@ -64,20 +65,23 @@ describe(`the governor sends the state budget (seed ${seed})`, () => {
       const until = addDays(gameStartDate(), BUDGET_WINDOW_DAYS);
       for (let guard = 0; guard < 400 && core.date <= until; guard++) {
         const offer = ordersView(core).find((row) => row.kind === "budget");
-        if (offer && offer.kind === "budget") {
-          expect(offer.lines.length, where).toBeGreaterThan(0);
-          const line = offer.lines[0]!;
-          const change = Math.round(line.amountMinor / 10);
-          budgetLinePick(core, governor, line.line, change);
-          ordersDecide(core, offer.entryId, "issue");
+        if (offer) {
           const gov = governments(api).find(
             (g) => g.id === lawChain(api).stateKey,
           )!;
+          // The stop opens the Budgets screen on the state's own books.
+          expect(offer.governmentId, where).toBe(gov.id);
+          const [line, amount] = Object.entries(
+            budgetsOf(api, gov.id)[0]!.spendingMinor,
+          )[0]!;
+          const change = Math.round(amount / 10);
+          setPriority(core, governor, gov.id, line, change);
+          ordersDecide(core, offer.entryId, "issue");
           const sent = budgetPriorities(api, gov.id);
           expect(sent?.setBy, where).toBe(governor);
-          expect(sent?.changes[line.line], where).toBe(change);
+          expect(sent?.changes[line], where).toBe(change);
           console.log(
-            `budget stop: ${where}, ${line.name} raised by ${change}, sent on ${core.date}`,
+            `budget stop: ${where}, ${line} raised by ${change}, sent on ${core.date}`,
           );
           return;
         }

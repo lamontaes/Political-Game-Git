@@ -1,4 +1,4 @@
-/* global requestAnimationFrame, getComputedStyle */
+/* global queueMicrotask, getComputedStyle */
 // The ballot at the polls (owner, Oct 26: "Why can't you click these people"; drawn Dec 23): each
 // race with how many names it takes and an oval beside each name; at the right the person the
 // voter points at, with where they stand and what is between the two. Marks change nothing until
@@ -19,7 +19,7 @@ const ONE_COLUMN = 3;
  * ticket is one block, one mark for both. `labels`: controls `polling`, with `me`, `for`,
  * `against`, `betweenUs` and `sharedWords`. `topic(question)` names a stand the bank has no words
  * for. `view` is kept by the caller across redraws: the page of races, the person pointed at and
- * their card.
+ * their card, and why the last press failed, if it did.
  * `onMark(contestId, candidateId)`; `know(personId) -> knownCard`; `onCast()`; `onLeave()`.
  * A race for several seats takes no more names once every place has one, and says why.
  */
@@ -197,6 +197,21 @@ export function ballotPaper({
   const more = press("ballot-more", labels.more, turn(1), true);
   const cast = press("ballot-cast", labels.cast, onCast, true);
 
+  const shareLastPage = (start) => {
+    const races = [...paper.querySelectorAll(".ballot-race")].filter(
+      (node) => node.offsetLeft >= start - 1,
+    );
+    if (races.length < 2 || races.some((n) => n.offsetLeft > start + 1)) return;
+    const height = (rows) => rows.reduce((sum, n) => sum + n.offsetHeight, 0);
+    const taller = (at) =>
+      Math.max(height(races.slice(0, at)), height(races.slice(at)));
+    const [cut] = races
+      .map((_, at) => at)
+      .slice(1)
+      .sort((a, b) => taller(a) - taller(b));
+    races[cut].style.breakBefore = "column";
+  };
+
   // A ballot too long for the panel flows into columns past its edge, and each panel's width of
   // them is a page: Cast my ballot waits on the last, so no race is missed.
   const fit = () => {
@@ -210,6 +225,8 @@ export function ballotPaper({
       end.style.left = `${(pages - 1) * step + paper.clientWidth - 1}px`;
       paper.append(end);
     }
+    // Races that would all stand in a last page's first column are shared between its two.
+    if (pages > 1) shareLastPage((pages - 1) * step);
     view.page = Math.min(view.page, pages - 1);
     paper.scrollLeft = view.page * step;
     const left = paper.getBoundingClientRect().left;
@@ -221,7 +238,9 @@ export function ballotPaper({
     more.hidden = view.page === pages - 1;
     cast.hidden = !more.hidden;
   };
-  requestAnimationFrame(fit);
+  // Before anything is painted: a redraw that showed page one for a frame would put another name
+  // under the pointer, and its face beside the ballot.
+  queueMicrotask(fit);
 
   const every = contests.flatMap((contest) =>
     contest.candidates.map((c) => [contest, c]),
@@ -242,6 +261,16 @@ export function ballotPaper({
       "div",
       { className: "ballot-foot" },
       press("ballot-leave", labels.leave, onLeave),
+      ...(view.failed
+        ? [
+            el(
+              "div",
+              { id: "ballot-failed", role: "alert" },
+              el("p", { textContent: labels.failed }),
+              el("p", { className: "dev-only", textContent: view.failed }),
+            ),
+          ]
+        : []),
       el("div", {}, back, more, cast),
     ),
   );

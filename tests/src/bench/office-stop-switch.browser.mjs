@@ -147,6 +147,20 @@ try {
     await browser.close();
     process.exit(0);
   }
+  const switched = () =>
+    page
+      .locator(
+        '.office-board [data-testid^="office-stop-"][data-testid$="-on"]',
+      )
+      .evaluateAll((all) =>
+        all.map((b) => [
+          b.dataset.testid.slice("office-stop-".length, -"-on".length),
+          b.classList.contains("active") ||
+            b.getAttribute("aria-pressed") === "true",
+        ]),
+      );
+  const before = await switched();
+  assert.ok(before.length > 1, `one switch for every duty: ${before}`);
   // Off: play 70 days; no meeting may hold the clock.
   const off = page.waitForResponse((r) =>
     r.url().includes("/api/office/stops"),
@@ -155,7 +169,8 @@ try {
   const reply = await (await off).json();
   assert.deepEqual(
     reply.stops.map((s) => [s.key, s.on]),
-    [["meetings", false]],
+    before.map(([key, on]) => [key, key === "meetings" ? false : on]),
+    "Off changes the meetings switch and no other",
   );
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/stops-off.png` });
   await closeSheet();

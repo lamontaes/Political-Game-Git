@@ -131,6 +131,7 @@ import {
   releaseHold,
   stopsOf,
   officeHost,
+  officeYearFrom,
 } from "./modules/office-day";
 import { snapshotExplicitControlV1 } from "./player-control-state-v1";
 
@@ -602,7 +603,11 @@ export function stateDay(
   // The governor.
   // The first open cabinet post: the governor names who fills it (one at a time).
   const desk = workday && waiting;
-  const open = desk ? statePostsToFill(api, office.personId)[0] : undefined;
+  const open = desk
+    ? statePostsToFill(api, office.personId).find(
+        (post) => !setAside(api, office.personId, "appointment", post.key),
+      )
+    : undefined;
   if (open)
     add("appointment", open.key, {
       tag: "SOURCED",
@@ -610,10 +615,11 @@ export function stateDay(
     });
   if (desk)
     for (const order of pendingGovernorOrders(api, office.personId))
-      add("executive-order", order.order, {
-        tag: "SOURCED",
-        citation: `Governor powers and current law: ${order.order}`,
-      });
+      if (!setAside(api, office.personId, "executive-order", order.order))
+        add("executive-order", order.order, {
+          tag: "SOURCED",
+          citation: `Governor powers and current law: ${order.order}`,
+        });
   // One person's petition for clemency each review day, where the governor decides it.
   if (desk && day === stateDayParameter("clemencyReviewWeekday")) {
     const authority = clemencyAuthority(office.stateKey);
@@ -716,6 +722,35 @@ const petitioners = (api: CoreAPI, stateKey: string) =>
   );
 
 /**
+ * Whether the player's last word on a post or an order, inside the year, was to
+ * leave it: it is not brought back to the desk each morning after that. Your
+ * office still fills the post.
+ */
+function setAside(
+  api: CoreAPI,
+  holderId: string,
+  kind: "appointment" | "executive-order",
+  subject: string,
+): boolean {
+  const last = (
+    table(api, "results").query("byHolder", [
+      holderId,
+    ]) as unknown as StateEntryResult[]
+  )
+    .filter((row) => row.kind === kind && row.subject === subject)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .at(-1);
+  if (last?.by !== "player" || last.date < officeYearFrom(api.state.date))
+    return false;
+  const { choice } = last;
+  return (
+    choice.kind === "passed" ||
+    (choice.kind === "appointment" && !!choice.leave && !choice.personId) ||
+    (choice.kind === "order" && choice.issue === false)
+  );
+}
+
+/**
  * The prisoner whose clemency the governor takes up on a review day: the one
  * who has served the largest share of their term and has not been reviewed
  * in the last `clemencyReviewMonths`.
@@ -752,12 +787,22 @@ export function stopKindOf(api: CoreAPI, entry: StateDayEntry): string | null {
   if (entry.kind === "committee" || entry.kind === "interim-committee") {
     const [chamber, committee] = splitCommittee(entry.subject);
     const roster = committeeRoster(api, chamber, committee);
-    return roster?.chairId === entry.holderId ? "own-hearing" : null;
+    return roster?.chairId === entry.holderId ? "own-hearing" : "committee";
   }
   if (entry.kind === "state-of-the-state") return "state-of-the-state";
   if (entry.kind === "executive-order") return "executive-order";
   if (entry.kind === "appointment") return "appointment";
   if (entry.kind === "budget-proposal") return "budget-proposal";
+  if (entry.kind === "clemency") return "clemency";
+  if (entry.kind === "caucus") return "caucus";
+  if (entry.kind === "legislative-leaders") return "legislative-leaders";
+  // A day at the district office stops them when someone's case waits on their answer.
+  if (
+    entry.kind === "district-office" &&
+    api.state.modules.has(CASES_MODULE_ID) &&
+    casesFor(api, entry.holderId).some((row) => row.status === "open")
+  )
+    return "district-office";
   return null;
 }
 
@@ -781,10 +826,12 @@ export type StateChoice =
   | {
       readonly kind: "appointment";
       readonly personId?: string;
-      /** True leaves the post open for now; it comes back to the desk tomorrow. */
+      /** True leaves the post open, while the person named is asked or, with nobody named, for good: it is not brought to the desk again for a year. */
       readonly leave?: boolean;
     }
   | { readonly kind: "clemency"; readonly grant: boolean }
+  /** The player lets it go by: no ruling, no address. */
+  | { readonly kind: "passed" }
   | {
       readonly kind: "office-hours";
       readonly hold: boolean;
@@ -811,6 +858,8 @@ function stateActDetail(chosen: StateChoice): string {
       return chosen.attend ? "attend:yes" : "attend:no";
     case "office-hours":
       return chosen.hold ? "office-hours:yes" : "office-hours:no";
+    case "passed":
+      return "passed";
     case "clemency":
       return chosen.grant ? "clemency:yes" : "clemency:no";
     case "order":
@@ -1242,7 +1291,10 @@ export function actOn(
     recordIds,
     reasons,
   };
-  switch (entry.kind) {
+  switch (choice?.kind === "passed" ? "passed" : entry.kind) {
+    case "passed":
+      chosen = choice!;
+      break;
     case "floor-session":
     case "committee":
     case "interim-committee":
@@ -1278,7 +1330,7 @@ export function actOn(
       ? chosen.attend
       : chosen.kind === "office-hours"
         ? chosen.hold
-        : true
+        : chosen.kind !== "passed"
   )
     chargeOfficeHours(
       api,
@@ -1302,7 +1354,12 @@ export function actOn(
   officeHost.keep(api, {
     personId: entry.holderId,
     kind: entry.kind,
-    how: choice ? "did" : "own-choice",
+    how:
+      choice?.kind === "budget" && choice.byRule
+        ? "staff"
+        : choice
+          ? "did"
+          : "own-choice",
     recordId: entry.id,
     position: null,
     detail: stateActDetail(chosen),
@@ -1369,18 +1426,8 @@ export function legislativeLeaders(
   return [...out];
 }
 
-/** The prisoner a governor's clemency entry is about. */
-export function petitionerOf(
-  api: CoreAPI,
-  stateKey: string,
-  custodyId: string,
-): string | undefined {
-  return petitioners(api, stateKey).find((row) => row.id === custodyId)
-    ?.personId;
-}
-
 /** A person's strongest stances: what they'd make the State of the State about. */
-function ownPriorities(
+export function ownPriorities(
   api: CoreAPI,
   person: Readonly<PersonState>,
 ): readonly { question: string; position: number }[] {
@@ -1569,12 +1616,14 @@ function stillStands(
       (post) => post.key === entry.subject,
     );
   if (entry.kind === "clemency")
-    return !!petitionerOf(api, office.stateKey, entry.subject);
+    return petitioners(api, office.stateKey).some(
+      (row) => row.id === entry.subject,
+    );
   return true;
 }
 
 /** Takes the player's entries that are no longer duties off the record, with the stops they set. */
-function dropFallen(api: CoreAPI, holderId: string): void {
+export function dropFallen(api: CoreAPI, holderId: string): void {
   const office = stateOfficeOf(api, holderId);
   for (const entry of table(
     api,
@@ -2050,13 +2099,16 @@ const STATE_LEVEL: {
   providers: {
     "state-office-entry": (api, actor, action) => {
       if (actor.id !== controlled(api)) return [];
-      return waitingEntries(api, actor.id)
-        .filter((entry) => entry.date === api.state.date)
-        .map((entry) => ({
-          definition: action,
-          targetId: entry.id,
-          availableHours: api.parameter(action.effortParameter),
-        }));
+      return (
+        waitingEntries(api, actor.id)
+          // One that stops the player waits for their answer, not the character's.
+          .filter((entry) => entry.date === api.state.date && !entry.stop)
+          .map((entry) => ({
+            definition: action,
+            targetId: entry.id,
+            availableHours: api.parameter(action.effortParameter),
+          }))
+      );
     },
   },
   handlers: {
@@ -2089,6 +2141,14 @@ export const OFFICE_DAY_STATE_MODULE: CoreModule = {
     { kind: "appointment", byDefault: true },
     // The state budget the governor sends the legislature: the player writes the lines, the character does not.
     { kind: "budget-proposal", byDefault: true },
+    // A prisoner's petition. Off until the question says what they did and what they have served (CTO, Dec 23, 2026).
+    { kind: "clemency", byDefault: false },
+    // A legislator's day at the district office with cases open.
+    { kind: "district-office", byDefault: true },
+    // The routine sittings and meetings: only when the player asks.
+    { kind: "committee", byDefault: false },
+    { kind: "caucus", byDefault: false },
+    { kind: "legislative-leaders", byDefault: false },
   ],
   // The state level's acts: offers and effects, the office day's, the month's and the after-day's steps, and the acts' rows in the core's data.
   offerProviders: STATE_LEVEL.providers,
