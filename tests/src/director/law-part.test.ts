@@ -18,6 +18,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
+import { LAWS_MODULE_ID } from "../../../src/core2/modules/laws";
 import { lawRowById } from "../../../src/core2/modules/laws-reads";
 import {
   castMemberVote,
@@ -25,8 +26,13 @@ import {
   votesOn,
   type BillRow,
 } from "../../../src/core2/modules/legislature";
+import {
+  OFFICES_MODULE_ID,
+  termsOfPerson,
+} from "../../../src/core2/modules/offices";
 import { NEWS_READ } from "../../../src/core2/modules/news";
 import { coreAPI } from "../../../src/core2/state";
+import type { ModuleRow } from "../../../src/core2/module-data";
 import type { CoreState, PersonId } from "../../../src/core2/types";
 import {
   CIRCUMSTANCES,
@@ -254,6 +260,56 @@ it(`a member who voted never stops you as someone who read about it, and your vo
           told,
         ).toThrow(/no vote kept/);
         votes.put(row);
+        // A member who has since left the board keeps their part: by their
+        // vote, or by having signed on, and by nothing else.
+        const left = readers.find(voter)!;
+        const terms = api.moduleState(OFFICES_MODULE_ID).table("terms");
+        const seats = termsOfPerson(api, left).filter(
+          (term) => term.status === "serving",
+        );
+        for (const term of seats)
+          terms.put({ ...term, status: "ended" } as unknown as ModuleRow);
+        const theirs = votes.get(`vote:${billId}:${left}`)!;
+        const bills = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
+        const kept = bills.get(billId)!;
+        expect(
+          castFor(core, director, me, record.id, (id) => id === left),
+          `${told}: a former member who voted on it`,
+        ).toEqual([]);
+        votes.remove(theirs.id);
+        bills.put({ ...kept, cosponsors: [] });
+        expect(hadPartIn(core, facts, left), told).toBe(false);
+        bills.put({ ...kept, cosponsors: [left] });
+        expect(hadPartIn(core, facts, left), told).toBe(true);
+        // One seated only in time for the vote over a veto voted on it too.
+        const late: Record<string, Fact> = {};
+        votes.put({
+          ...theirs,
+          id: `${theirs.id}:override`,
+          override: true,
+          vote: "yes",
+        });
+        voteStandFacts(core, late, billId, left, record.id);
+        expect(late, `${told}: voted over the veto`).toHaveProperty(
+          "voted-yes",
+        );
+        votes.remove(`${theirs.id}:override`);
+        votes.put(theirs);
+        bills.put(kept);
+        // A law ordered with no bill has its issuer.
+        if (law) {
+          const laws = api.moduleState(LAWS_MODULE_ID).table("laws");
+          laws.put({
+            ...law,
+            terms: { issuedBy: left },
+          } as unknown as ModuleRow);
+          expect(hadPartIn(core, { lawId: law.id }, left), told).toBe(true);
+          expect(hadPartIn(core, { lawId: law.id }, outsider[0]!.castId)).toBe(
+            false,
+          );
+          laws.put(law as unknown as ModuleRow);
+        }
+        for (const term of seats) terms.put(term as unknown as ModuleRow);
         met.add(kind);
         process.stdout.write(
           `LAW PART ${told}: readers who voted ${readers.filter(voter).length}, refused; ${outsider[0]!.castId} may come\n`,

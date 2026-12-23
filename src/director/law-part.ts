@@ -15,7 +15,7 @@ import {
   votesOn,
   type BillRow,
 } from "../core2/modules/legislature";
-import { headsExecutive } from "../core2/offices-executives";
+import { executiveRow } from "../core2/offices-executives";
 import { officeById, termsOfPerson } from "../core2/modules/offices";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
@@ -60,8 +60,8 @@ export function billBehind(
 /**
  * Whether a person had a part in the bill or law a record names, or in
  * governing at all: they wrote it, signed on, voted on it (whichever way, or
- * missed the vote), signed or vetoed it, or hold a seat today on a body that
- * makes laws or in an executive's office. Such a person never comes to the
+ * missed the vote), signed or vetoed it, ordered it, or hold a seat today on a
+ * body that makes laws or in an executive's office. Such a person never comes to the
  * player as a resident who read about it ("Nobody asked people like me").
  */
 export function hadPartIn(
@@ -75,11 +75,13 @@ export function hadPartIn(
     terms.some((term) => {
       const kind = officeById(api, term.officeId)?.kind ?? "";
       return (
-        term.status === "serving" && (!!bodyRow(kind) || headsExecutive(kind))
+        term.status === "serving" && (!!bodyRow(kind) || !!executiveRow(kind))
       );
     })
   )
     return true;
+  // A law an executive ordered has its issuer, and no bill.
+  if (lawNamed(core, facts)?.terms?.issuedBy === personId) return true;
   const bill = billBehind(core, facts);
   if (!bill) return false;
   // A roll taken before a named official was opened as a person keeps them by
