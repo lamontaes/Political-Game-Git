@@ -24,7 +24,7 @@ import { composeScene } from "../../../src/director/scene";
 
 const base = process.env.OFFICE_HOURS_SEED ?? randomBytes(8).toString("hex");
 /** Places drawn and days run before the test says it found no case. */
-const DRAWS = 4;
+const DRAWS = 8;
 const DAYS = 32;
 
 it("every condition on the kind of case names a kind the case engine opens", () => {

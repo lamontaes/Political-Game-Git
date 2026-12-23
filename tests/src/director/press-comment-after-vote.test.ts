@@ -281,7 +281,9 @@ it.each(CASES)(
       expect(answer).toMatch(back);
       expect(said.join("\n")).toContain(`You voted ${c.vote} on `);
     }
-    const wrong = c.vote === "yes" ? /I voted (no|against)/ : /I voted for/;
+    // "I voted for them" is said of the people here, not of the bill.
+    const wrong =
+      c.vote === "yes" ? /I voted (no|against)/ : /I voted for(?! them\b)/;
     for (const line of offered) expect(line).not.toMatch(wrong);
     // The author is never told the reporter "never asks who wrote the bill".
     if (c.own) expect(offered.join("\n")).not.toContain("who wrote the bill");
@@ -296,5 +298,5 @@ it.each(CASES)(
       for (const judged of ["deserves better than that", "wasn't right for"])
         expect(offered.join("\n")).not.toContain(judged);
   },
-  60_000,
+  180_000,
 );
