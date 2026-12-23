@@ -358,7 +358,7 @@ export async function campaignParts(ctx, keep = null) {
       },
       {
         group: T.groupSpeak,
-        title: ctx.controls.speech.begin,
+        title: T.speech,
         picture: pictures?.speech,
         load: async () => ({
           nodes: [

@@ -1531,7 +1531,7 @@ function atNominations() {
               ? [
                   select({
                     options: [
-                      { value: "", label: controls.meeting.own },
+                      { value: "", label: words.own ?? "" },
                       ...entry.candidates.map((c) => ({
                         value: c.id,
                         label: (c.work && c.place
