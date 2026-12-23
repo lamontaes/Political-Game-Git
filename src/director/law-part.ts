@@ -17,7 +17,8 @@ import {
 } from "../core2/modules/legislature";
 import { executiveRow } from "../core2/offices-executives";
 import { officeById, termsOfPerson } from "../core2/modules/offices";
-import { lawHistory } from "../core2/past-module";
+import { historyOf } from "../core2/past";
+import { PAST_LAW_ENACTED } from "../core2/past-reads";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 
@@ -86,23 +87,28 @@ export function hadPartIn(
     })
   )
     return true;
-  // A roll taken before a named official was opened as a person keeps them by
-  // their term.
-  const keys = new Set<string | null | undefined>([
-    personId,
-    ...terms.map((term) => `official:${term.id}`),
-  ]);
   const law = lawNamed(core, facts);
   if (law) {
     // A law an executive ordered has its issuer, and no bill.
     if (law.terms?.issuedBy === personId) return true;
     // One from before the opening keeps who wrote and signed it in its history.
-    const past = lawHistory(api, law.id);
-    if (past && (keys.has(past.sponsorId) || keys.has(past.signedBy)))
+    if (
+      historyOf(
+        core as CoreState,
+        { person: personId },
+        { kinds: [PAST_LAW_ENACTED], about: law.id, from: "past" },
+      ).length
+    )
       return true;
   }
   const bill = billBehind(core, facts);
   if (!bill) return false;
+  // A roll taken before a named official was opened as a person keeps them by
+  // their term.
+  const keys = new Set<string>([
+    personId,
+    ...terms.map((term) => `official:${term.id}`),
+  ]);
   // The bill's votes hold the executive's own row too ("sign" or "veto").
   return (
     keys.has(bill.sponsorId) ||
