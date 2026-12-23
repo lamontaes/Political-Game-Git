@@ -1162,9 +1162,15 @@ async function opened(moment) {
     await showStory(moment);
     return true;
   } catch (error) {
-    if (failedOnce.has(moment)) return false;
-    failedOnce.add(moment);
-    throw error;
+    if (!failedOnce.has(moment)) {
+      failedOnce.add(moment);
+      throw error;
+    }
+    // Nobody saw it, so the game keeps that it never opened, and why.
+    await post(
+      `/api/story/unopened?${new URLSearchParams({ momentId: moment, reason: error.message })}`,
+    );
+    return false;
   }
 }
 /** Continue: whatever else the stop holds, or the day after it. */

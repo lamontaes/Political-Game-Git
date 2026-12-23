@@ -49,6 +49,13 @@ function momentNode(row, labels, open) {
         textContent: `${labels.closed}: ${row.closed}`,
       }),
     );
+  if (row.unopened)
+    li.append(
+      el("div", {
+        className: "dev-director-closed",
+        textContent: `${labels.unopened}: ${row.unopened}`,
+      }),
+    );
   if (row.board) {
     const board = row.board;
     li.append(

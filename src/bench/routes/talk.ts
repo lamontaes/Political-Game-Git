@@ -18,6 +18,7 @@ import { SITUATION_LIBRARY } from "../../director/scheduling";
 import { storyScene, storyReply } from "../story";
 import { writeLineGrade } from "../grade-line";
 import { openReason, tapOpens } from "../meeting-reason";
+import { unopenedScenes } from "../unopened-scenes";
 import type { Route } from "../session-state";
 import {
   gapMarker,
@@ -345,6 +346,27 @@ export const talkRoutes: readonly Route[] = [
           },
         ),
       );
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/story/unopened",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId || !state.director)
+        throw new Error("Choose a resident first.");
+      const momentId = url.searchParams.get("momentId") ?? "";
+      const reason = url.searchParams.get("reason");
+      if (!reason) throw new Error("Say why the scene did not open.");
+      if (
+        !state.director.ledger.people
+          .get(state.player.personId)
+          ?.momentsById.has(momentId)
+      )
+        throw new Error("No moment with that id.");
+      const scenes = unopenedScenes(requireCore());
+      scenes.set(momentId, reason);
+      send(200, { unopened: scenes.size });
       return;
     },
   },
