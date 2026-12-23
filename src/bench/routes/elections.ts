@@ -164,7 +164,7 @@ export const electionsRoutes: readonly Route[] = [
       if (!state.player) throw new Error("Generate a town first.");
       const record = state.player.markBallot(
         url.searchParams.get("contestId") ?? "",
-        url.searchParams.get("candidateId") || null,
+        url.searchParams.get("candidateId") ?? "",
       );
       send(200, {
         record,

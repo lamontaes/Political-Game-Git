@@ -8,7 +8,9 @@ import { coreAPI } from "../../../src/core2/state";
 import {
   atLargeGroup,
   ELECTIONS_MODULE_ID,
+  filingOf,
   type ContestRow,
+  type FilingRow,
 } from "../../../src/core2/modules/elections";
 import {
   ballotOf,
@@ -29,6 +31,7 @@ import {
 } from "../../../src/director/polling-place";
 import type { Ledger, PollingVisitRecord } from "../../../src/director/types";
 import { BenchPlayer } from "../../../src/bench/player";
+import { CAMPAIGNS_MODULE_ID } from "../../../src/core2/modules/campaigns";
 import type { PersonId } from "../../../src/core2/types";
 import { pollingScene } from "../../../src/bench/polling";
 
@@ -146,11 +149,51 @@ describe("the ballot's at-large race", () => {
       where,
     ).toBe(group.length);
 
+    // Each name says where they stand, as they filed, and who is the voter's own name.
+    const scene = pollingScene(core, visit);
+    for (const c of scene.contests.flatMap((row) => row.candidates)) {
+      const { platform } = filingOf(api, c.filingId) as unknown as FilingRow;
+      expect(
+        c.stands.map((stand) => stand.question),
+        `${where}: ${c.name}`,
+      ).toEqual(platform.map((entry) => entry.split("=")[0]));
+      // Said inside a sentence ("For a balanced operating budget"), never with a capital of its own.
+      for (const stand of c.stands)
+        expect(stand.said ?? "", where).not.toMatch(/^An? |^The /);
+      expect(c.me, where).toBe(c.personId === voterId);
+    }
+    // One candidate said yes to backing another: each sees it on the other's card, and nobody else does.
+    const [asker, backer] = race.candidates;
+    api
+      .moduleState(CAMPAIGNS_MODULE_ID)
+      .table("endorsements")
+      .put({
+        id: `endorsement:${asker!.filingId}:${backer!.personId}`,
+        filingId: asker!.filingId,
+        contestId: race.id,
+        candidateId: asker!.personId,
+        speakerId: backer!.personId,
+        organizationId: null,
+        answer: "yes",
+      });
+    const cardsAs = (personId: PersonId) =>
+      pollingScene(core, { ...visit, record: { ...visit.record, personId } })
+        .contests.find((c) => c.id === race.id)!
+        .candidates.filter((c) => c.backsMeFor || c.iBack)
+        .map((c) => [c.personId, !!c.backsMeFor, c.iBack]);
+    expect(cardsAs(asker!.personId), where).toEqual([
+      [backer!.personId, true, false],
+    ]);
+    expect(cardsAs(backer!.personId), where).toEqual([
+      [asker!.personId, false, true],
+    ]);
+    expect(cardsAs(voterId), where).toEqual([]);
+
     // Every place marked, at the polls as the page marks them.
     const player = new BenchPlayer(core, director);
     player.select(voterId);
     player.pollingPlace = visit;
-    const mark = (candidateId: string | null) =>
+    const mark = (candidateId: string) =>
       player.markBallot(race.id, candidateId);
     const names = race.candidates.map((c) => c.personId);
     const first = names.slice(0, seats);
@@ -176,7 +219,7 @@ describe("the ballot's at-large race", () => {
       pollingScene(core, player.pollingPlace!).contests.find(
         (c) => c.id === race.id,
       )!.marked;
-    expect(shown(), where).toMatchObject({ full: true, blank: false });
+    expect([...shown()].sort(), where).toEqual([...first].sort());
 
     // One name too many is refused; taking one off makes room for another.
     expect(() => mark(another), where).toThrow();
@@ -211,13 +254,13 @@ describe("marking the paper", () => {
   } as unknown as PollingVisit;
   const ledger = { pollingVisits: new Map() } as unknown as Ledger;
   let now = visit;
-  const mark = (contestId: string, candidateId: string | null) => {
+  const mark = (contestId: string, candidateId: string) => {
     const record = markBallot(ledger, now, contestId, candidateId);
     now = { ...now, record };
     return record.marked;
   };
 
-  it("replaces in a race for one, fills the places of a race for two, and clears on blank", () => {
+  it("replaces in a race for one, and fills the places of a race for two", () => {
     expect(mark("one", "a")).toEqual({ one: "a" });
     expect(mark("one", "b")).toEqual({ one: "b" });
     expect(mark("one", "b")).toEqual({});
@@ -225,10 +268,7 @@ describe("marking the paper", () => {
     expect(mark("two", "b")).toEqual({ two: "a", too: "b" });
     expect(() => mark("two", "c")).toThrow();
     expect(mark("two", "a")).toEqual({ too: "b" });
-    expect(mark("two", null)).toEqual({ two: null, too: null });
-    expect(mark("two", "c")).toEqual({ two: "c", too: null });
-    expect(mark("one", null)).toEqual({ two: "c", too: null, one: null });
-    expect(mark("one", "a")).toEqual({ two: "c", too: null, one: "a" });
+    expect(mark("two", "c")).toEqual({ two: "c", too: "b" });
     expect(now.record.status).toBe("open");
   });
 });

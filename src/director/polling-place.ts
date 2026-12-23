@@ -262,26 +262,22 @@ function pollingPlaceFields(api: CoreAPI, personId: PersonId, date: IsoDate) {
  * (`castPollingBallot`); only the visit record changes. A marked name picked
  * again comes off. In a race for one seat another name takes its place; in a
  * race for several a name takes the next open place, and one more than the
- * seats is refused. Null leaves the whole race blank.
+ * seats is refused.
  */
 export function markBallot(
   ledger: Ledger,
   visit: PollingVisit,
   contestId: string,
-  candidateId: string | null,
+  candidateId: string,
 ): PollingVisitRecord {
   const contest = visit.contests.find((row) => row.id === contestId);
   if (!contest) throw new Error("That race isn't on this ballot.");
-  if (
-    candidateId !== null &&
-    !contest.candidates.some((row) => row.personId === candidateId)
-  )
+  if (!contest.candidates.some((row) => row.personId === candidateId))
     throw new Error("That candidate isn't on the ballot for this race.");
   const marked: Record<string, string | null> = { ...visit.record.marked };
   const { seatIds } = contest;
   const held = seatIds.find((id) => marked[id] === candidateId);
-  if (candidateId === null) for (const id of seatIds) marked[id] = null;
-  else if (held !== undefined) delete marked[held];
+  if (held !== undefined) delete marked[held];
   else {
     const [only, ...more] = seatIds;
     const open = more.length ? seatIds.find((id) => !marked[id]) : only;

@@ -6,8 +6,7 @@
 // scene the server sends and the headings the ballot draws:
 //   - no two papers on one ballot carry the same title: an office with several districts names
 //     each paper's district ("Commissioner (District 3)"), as the Government page does;
-//   - the ballot screen's own module draws each paper's heading from that title, in words ("For
-//     Commissioner (District 3)").
+//   - the ballot screen's own module heads each race with that title.
 // A world whose ballot repeats no office is passed over and named. BALLOT_PLACE=<place key> with
 // BALLOT_SEED=<the whole seed> replays one world exactly. Worlds are drawn one after another until
 // BALLOT_READ (default 2) had a repeated office to read, at most BALLOT_WORLDS (default 6); the
@@ -96,9 +95,13 @@ const headings = (page, contests) =>
     };
     const { ballotPaper } = await import("/ui/ballot-paper.mjs");
     const paper = ballotPaper({
+      heading: "",
       contests: races,
-      labels: { ...controls.polling, blank: controls.polling?.leaveBlank },
+      labels: { ...controls.polling, sharedWords: {} },
+      topic: (question) => question,
+      view: { page: 0, person: null },
       onMark: () => {},
+      onCast: () => {},
       know: async () => null,
       onLeave: () => {},
     });
@@ -150,8 +153,7 @@ try {
         `${label}: papers share a title, so a voter cannot tell the districts apart: ${[...new Set(twins)].join(", ")}`,
       );
     const drawnHeadings = await headings(page, scene.contests);
-    const want = titles.map((t) => `For ${t}`);
-    for (const line of want) {
+    for (const line of titles) {
       if (!drawnHeadings.some((h) => h.startsWith(line)))
         failures.push(`${label}: the ballot draws no heading "${line}"`);
     }

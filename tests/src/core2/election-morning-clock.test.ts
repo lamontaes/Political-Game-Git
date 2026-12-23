@@ -49,11 +49,7 @@ for (const way of ["casts a ballot", "leaves"] as const) {
         const visit = player.pollingPlace!;
         const morning = player.morningOn(visit.record.electionDate);
         if (way === "leaves") player.leavePolls();
-        else {
-          for (const contest of visit.contests)
-            player.markBallot(contest.id, null);
-          player.castVotes();
-        }
+        else player.castVotes();
         expect(player.pollingPlace, `${where}: the visit is over`).toBe(
           undefined,
         );

@@ -79,7 +79,9 @@
   --date-cell: 38px;
   /* Issues: the space between the Level and In force bars. */
   --issues-gap: 18px;
-  /* The ballot's panel at most this tall, so a long ballot scrolls inside it. */
+  /* A section on a panel. */
+  --section-fill: rgba(222, 200, 154, 0.085);
+  /* The ballot's panel at most this tall; a longer ballot goes on to a next page. */
   --ballot-max-h: calc(var(--vh) * 0.86);
   /* A week's row in the calendar's month: room for two things named on a day. */
   --month-row: 96px;
@@ -2843,13 +2845,6 @@ body:not(.dev) .dev-only {
 #election-day-lines p {
   margin: 0 0 10px;
 }
-#ballot .race + .race {
-  margin-top: 18px;
-}
-#ballot .heading {
-  margin: 0 0 8px;
-}
-#ballot .acts,
 #meeting > .acts,
 #desk .acts {
   display: grid;
@@ -5322,81 +5317,106 @@ body:not(.dev) .dev-only {
   transform: translateX(-50%);
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
 }
-/* A long ballot (a county's offices, several commissioners) stays inside the
-   window: the paper scrolls in its own column and "What I know about them"
-   stays beside it, as the mock sets them. */
+/* The ballot (drawn Dec 23): the races at the left, the person pointed at beside them. A long
+   one flows into columns past the panel's edge, a page at a time; it never scrolls. */
 #ballot {
+  top: 50%;
+  transform: translate(-50%, -50%);
   max-height: var(--ballot-max-h);
+  padding: 26px 30px;
 }
 .ballot-paper {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 28px;
-  flex: 1 1 auto;
-  min-height: 0;
-  font-family: var(--ui);
-}
-.ballot-column {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.ballot-foot {
-  display: flex;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--brass-lo);
-}
-.ballot-sheet {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass-lo) transparent;
-  font-family: var(--ui);
-}
-.ballot-race {
-  margin: 14px 0 2px;
-  font: 700 var(--t-ui) var(--ui);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 20px;
+  font: 500 var(--t-read) var(--ui);
   color: var(--cream);
 }
-.ballot-count {
-  margin: 0 0 2px;
-  font: 400 var(--t-label) var(--ui);
-  color: var(--gold);
-}
-#ballot .ballot-sheet .ballot-choice {
+.ballot-head,
+.ballot-foot,
+.ballot-race-head {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ballot-head h2 {
+  margin: 0;
+  font: 800 var(--t-h1) var(--name);
+}
+.ballot-head span,
+.ballot-race-head span,
+.ballot-aside {
+  flex: none;
+  color: var(--gold);
+  font-size: var(--t-ui);
+}
+.ballot-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 8px;
+  min-height: 368px;
+}
+.ballot-sheet {
+  columns: 1;
+  column-gap: 8px;
+  max-height: calc(var(--ballot-max-h) - 190px);
+  overflow: hidden;
+}
+.ballot-sheet.side-by-side {
+  columns: 2;
+}
+.ballot-race,
+.ballot-know {
+  background: var(--section-fill);
+  border-radius: 4px;
+  padding: 14px 20px;
+}
+.ballot-race {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+.ballot-race h3,
+.ballot-know h3 {
+  margin: 0;
+  font: 600 var(--t-h3) var(--ui);
+}
+.ballot-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+  margin: 8px -8px 0;
+}
+.side-by-side .ballot-names {
+  grid-template-columns: minmax(0, 1fr);
+}
+#ballot .ballot-choice {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   margin: 0;
-  padding: 4px 6px;
+  padding: 8px;
   background: none;
   border: none;
   box-shadow: none;
   color: var(--cream);
-  font: 600 var(--t-ui) var(--ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 var(--t-read) var(--ui);
+  text-align: left;
 }
-#ballot .ballot-sheet .ballot-choice:disabled {
-  color: var(--text-3);
+#ballot .ballot-choice:disabled {
+  color: var(--muted);
 }
 .ballot-choice .oval {
-  width: 28px;
-  height: 16px;
+  width: 26px;
+  height: 15px;
   border: 1.5px solid var(--gold);
   border-radius: 50%;
 }
 .ballot-choice[aria-pressed="true"] .oval {
   background: var(--gold);
+}
+#ballot .ballot-choice.shown {
+  background: var(--section-fill);
 }
 #ballot .ballot-choice:hover,
 #ballot .ballot-choice:focus-visible {
@@ -5405,17 +5425,29 @@ body:not(.dev) .dev-only {
 }
 .ballot-person {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 12px;
-  margin-bottom: 14px;
-  align-items: start;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
 }
 .ballot-person b {
-  font:
-    600 var(--t-h3) "Playfair Display",
-    Georgia,
-    serif;
-  color: var(--cream);
+  display: block;
+  font: 600 var(--t-h3) var(--ui);
+}
+.ballot-person span:last-child {
+  color: var(--gold);
+}
+.ballot-know h3 {
+  margin-top: 18px;
+}
+.ballot-know p {
+  margin: 6px 0 0;
+}
+.ballot-foot > div {
+  display: flex;
+  gap: 8px;
+}
+.ballot-foot .action {
+  margin-right: 0;
 }
 .night-board.strip-screen {
   display: flex;
@@ -5496,14 +5528,6 @@ body:not(.dev) .dev-only {
 #election-day-acts .action:focus-visible {
   background: var(--pick-hover);
   box-shadow: var(--pick-hover-glow);
-}
-.ballot-know.strip-screen {
-  display: block;
-  width: auto;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass-lo) transparent;
 }
 
 .roster-screen.guide .sec {

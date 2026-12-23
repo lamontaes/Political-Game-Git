@@ -483,16 +483,19 @@
     }
   },
   "polling": {
-    "leaveBlank": "Leave blank",
+    "title": "Ballot",
     "voteFor": "Vote for {number}",
     "voteUpTo": "Vote for up to {number}",
     "full": "Take a name off to mark another",
-    "cast": "Cast your ballot",
-    "leave": "Leave",
-    "forRace": "For {title}",
-    "forTicket": "For {title} and {ticket}",
+    "cast": "Cast my ballot",
+    "leave": "Leave without voting",
+    "more": "More races",
+    "back": "Earlier races",
     "ticket": "{name} and {mate}",
-    "know": "What I know about them"
+    "stands": "Where {lower} stands",
+    "standsThey": "Where they stand",
+    "backsMe": "Supports me for {title}",
+    "iBack": "Has my support"
   },
   "meeting": {
     "yes": "Yes",

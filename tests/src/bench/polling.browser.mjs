@@ -1,6 +1,6 @@
 /* global process, URL, console, document */
-// The ballot on election day (play-stop-21-ballot-stuck-on-first-page; no pager since Oct 29):
-// Continue turns the ballot's pages to the player's own race; marking it
+// The ballot on election day (play-stop-21-ballot-stuck-on-first-page):
+// More races turns the ballot's pages to the player's own race; marking it
 // records the vote. Honest UI drive on the bench: creator, party join,
 // filing, calendar skip to election day, page the ballot.
 // Run: BENCH_PORT=3001 [BENCH_SEED=<logged seed>] node --import tsx tests/src/bench/polling.browser.mjs
@@ -599,22 +599,18 @@ try {
   await page.screenshot({
     path: "docs/reports/ballot-pages-2026-10-24/before-ballot.png",
   });
-  // The ballot has no Back or Continue (owner, Oct 29): every race is on the one
-  // page, which scrolls inside the panel, and the player's own race is reachable.
-  assert.equal(
-    await page
-      .locator("#ballot button", { hasText: /^\s*(Continue|Back)\s*$/ })
-      .count(),
-    0,
-    "the ballot shows Continue or Back",
-  );
-  const own = page.locator("#ballot .ballot-choice", {
+  // Every race is reachable: a ballot too long for one page has More races, and Cast my ballot
+  // waits on the last.
+  const own = page.locator('#ballot .ballot-choice[tabindex="0"]', {
     hasText: "Test Voter",
   });
+  while (
+    !(await own.count()) &&
+    (await page.locator("#ballot-more").isVisible())
+  )
+    await page.locator("#ballot-more").click();
   assert.ok(await own.count(), "own race (Test Voter) is not on the ballot");
-  await own.first().scrollIntoViewIfNeeded();
-  assert.ok(await own.first().isVisible(), "own race out of reach");
-  console.log("PASS ballot: scrolls to own race");
+  console.log("PASS ballot: turns to own race");
   await page.screenshot({
     path: "docs/reports/ballot-pages-2026-10-24/own-race.png",
   });
@@ -656,7 +652,7 @@ try {
   ).json();
   const readContest = readBack?.contests?.find((c) => c.id === race.id);
   assert.ok(
-    readContest?.marked?.candidateIds.includes(playerId),
+    readContest?.marked.includes(playerId),
     `polling scene read back does not show the player's mark on ${filedContest}`,
   );
   console.log(
@@ -673,6 +669,8 @@ try {
   });
   // Casting takes the ballot with it: no race button stays in the page to post a mark
   // to polls that are closed ("The polls aren't open for this character." once per later press).
+  while (await page.locator("#ballot-more").isVisible())
+    await page.locator("#ballot-more").click();
   await page.locator("#ballot-cast").click();
   await page.waitForTimeout(800);
   assert.equal(

@@ -170,21 +170,21 @@ describe("election day at the polls", () => {
         .table("chosen")
         .get(`${first!.id}|${voterId}`);
     // Marked and then left: the mark counts nothing.
-    const marked = markBallot(director.ledger, kept, first!.id, null);
+    const marked = markBallot(
+      director.ledger,
+      kept,
+      first!.id,
+      first!.candidates[0]!.personId,
+    );
     const left = leavePollingPlace(director.ledger, {
       ...kept,
       record: marked,
     });
     expect(left.status).toBe("left");
     expect(sent()).toBeUndefined();
-    // The same morning again: the first race left blank by hand, and cast.
+    // The same morning again: every race left alone, and cast.
     director.ledger.pollingVisits.set(kept.record.id, kept.record);
-    const record = markBallot(director.ledger, kept, first!.id, null);
-    expect(record.status).toBe("open");
-    expect(sent()).toBeUndefined();
-    expect(
-      castPollingBallot(core, director.ledger, { ...kept, record }).status,
-    ).toBe("voted");
+    expect(castPollingBallot(core, director.ledger, kept).status).toBe("voted");
     expect(stagedPollingVisit(core, director.ledger, voterId, date)).toBeNull();
     // The count reads the mark: the voter voted, and left the race blank,
     // whatever their own reasons would have said.

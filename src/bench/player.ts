@@ -495,8 +495,8 @@ export class BenchPlayer {
     };
   }
 
-  /** The character marks the ballot: a candidate, or null to leave a race blank. */
-  markBallot(contestId: string, candidateId: string | null) {
+  /** The character marks a name on the ballot, or takes the mark off. */
+  markBallot(contestId: string, candidateId: string) {
     const visit = this.pollingPlace;
     if (!visit) throw new Error("The polls aren't open for this character.");
     const record = markBallot(
