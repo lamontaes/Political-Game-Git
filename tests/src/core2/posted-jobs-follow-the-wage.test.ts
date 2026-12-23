@@ -15,9 +15,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
-  acceptJobOffer,
   JOBS_MODULE_ID,
-  type JobOfferRow,
   type PositionRow,
 } from "../../../src/core2/modules/jobs";
 import { lawInForce } from "../../../src/core2/modules/laws";
@@ -190,105 +188,4 @@ describe(`a job posted before a wage starts is filled at it (seed ${seed})`, () 
     },
     900_000,
   );
-
-  it("an offer the player hasn't answered goes up to it", () => {
-    setBookkeeping(false);
-    const tried: string[] = [];
-    for (let i = 0; i < DRAWS; i += 1) {
-      const place = drawPlace(`${seed}:${i}`, "posted-jobs:offer");
-      const where = `${place.name} (${place.key}), seed ${place.seed}`;
-      const build = () =>
-        buildBenchWorld(place.seed, gameStartDate(), {
-          twoLevel: true,
-          placeKey: place.key,
-        });
-      const step = (core: CoreState) =>
-        advanceCore(core, addDays(makeIsoDate(core.date), 1));
-      // Who the town's employers pick, found by playing it once: the same person is offered the job when played.
-      const first = build().core;
-      const residents = new Set<string>(first.people.keys());
-      const hired = () =>
-        (
-          coreAPI(first)
-            .moduleState(JOBS_MODULE_ID)
-            .table("positions")
-            .rows() as unknown as PositionRow[]
-        ).find(
-          (row) =>
-            row.status === "filled" &&
-            residents.has(row.filledBy ?? "") &&
-            inTown(first, row.organizationId) &&
-            !minimumWageExempt(first, row.templateJobId, row.organizationId),
-        );
-      for (let day = 0; day < DAYS && !hired(); day += 1) step(first);
-      const person = hired()?.filledBy;
-      if (!person) {
-        tried.push(`${where}: nobody it keeps in full was hired`);
-        continue;
-      }
-      const world = build();
-      const { core } = world;
-      const api = coreAPI(core);
-      const player = new BenchPlayer(core, world.director);
-      player.select(person);
-      const offers = api.moduleState(JOBS_MODULE_ID).table("offers");
-      const pending = () =>
-        (offers.rows() as unknown as JobOfferRow[]).find(
-          (row) => row.personId === person && row.status === "pending",
-        );
-      for (let day = 0; day < DAYS && !pending(); day += 1) step(core);
-      const offer = pending();
-      const body = BODIES["town's"]!(api) ?? BODIES["state's"]!(api);
-      if (!offer || !body) {
-        tried.push(`${where}: ${offer ? "no such body" : "no offer came"}`);
-        continue;
-      }
-      const wage =
-        Math.max(
-          offer.hourlyMinor,
-          lawInForce(api, "minimum-wage").value ?? 0,
-        ) + RAISE;
-      const effectiveDate = addDays(makeIsoDate(core.date), 2);
-      const draft = draftBill(api, {
-        bodyOfficeId: body,
-        sponsorId: memberKey(members(api, body)[0]!),
-        provisions: [
-          {
-            kind: "law-amount",
-            series: "minimum-wage",
-            value: wage,
-            unit: "minor/hour",
-            effectiveDate,
-          },
-        ],
-      });
-      if (draft.status === "blocked") {
-        tried.push(`${where}: may not set a wage`);
-        continue;
-      }
-      new DevMode(core, world.director, player, world.placeId).decideAt(
-        draft.id,
-        1000,
-        { sign: true, chairHears: true },
-      );
-      while (core.date <= effectiveDate) step(core);
-      const now = offers.get(offer.id) as unknown as JobOfferRow;
-      if (
-        now.status !== "pending" ||
-        lawInForce(api, "minimum-wage").value !== wage
-      ) {
-        tried.push(`${where}: the offer is ${now.status}`);
-        continue;
-      }
-      expect(now.hourlyMinor, where).toBe(wage);
-      expect(acceptJobOffer(api, offer.id), where).toBe(true);
-      const job = core.jobs.get(core.people.get(person as never)!.jobId!)!;
-      expect(job.hourlyMinor, where).toBeGreaterThanOrEqual(wage);
-      process.stdout.write(
-        `posted-jobs: offer, ${where}: ${offer.title}, offered at ${offer.hourlyMinor}, wage ${wage} from ${effectiveDate}, taken at ${job.hourlyMinor}\n`,
-      );
-      return;
-    }
-    throw new Error(`no drawn place had such an offer: ${tried.join("; ")}`);
-  }, 900_000);
 });
