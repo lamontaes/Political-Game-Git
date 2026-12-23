@@ -285,10 +285,10 @@ export function entrantChoice(
  * player is a resident whose own age on the opening day is the chosen age, born nearest the
  * chosen day, so their household, partner, children, schooling, work and money are the life
  * someone that age lived. The identity call then moves the birthday within that same age
- * (`applyChosenPerson`). A resident is passed over if the chosen day would leave a parent, or the
- * player as a parent, younger than the child-bearing minimum the kin builder keeps
- * (`OPENING_KIN`). Where the town holds nobody that age, the resident of the nearest age stands
- * in, marked as an estimate, and keeps their own birth date. Nothing here is drawn.
+ * (`applyChosenPerson`); every resident's parents and children were drawn to fit any birthday of
+ * their age (`openingFirstBirth`). Where the town holds nobody that age, the resident of the
+ * nearest age stands in, marked as an estimate, and keeps their own birth date. Nothing here is
+ * drawn.
  */
 function entrantBornNear(
   input: CoreInput,
@@ -298,22 +298,6 @@ function entrantBornNear(
 ): EntrantPick {
   const at = makeIsoDate(input.placeMetadata?.openingAgeOn ?? input.startedAt);
   const chosenAge = ageOnDate(chosen, at);
-  const born = new Map(input.people.map((row) => [row.id, row.birthDate]));
-  const minParentAge = OPENING_KIN.fertilityByAge.rows[0]!.minAge;
-  // Whether each relative named by a parent or child record stays at least
-  // the minimum older (a parent) or younger (a child) than the chosen birth.
-  const kinFit = (person: CoreInput["people"][number]) =>
-    (person.pastFacts ?? []).every((fact) => {
-      const other = fact.facts?.otherPersonId
-        ? born.get(fact.facts.otherPersonId)
-        : undefined;
-      if (!other) return true;
-      if (fact.kind === "family:parent")
-        return ageOnDate(makeIsoDate(other), chosen) >= minParentAge;
-      if (fact.kind === "family:child")
-        return ageOnDate(chosen, makeIsoDate(other)) >= minParentAge;
-      return true;
-    });
   // A player is an adult (18 and up) in a household, whatever age was chosen:
   // the nearest age is looked for among the town's adults only.
   const residents = townResidents(input, placeId)
@@ -343,7 +327,7 @@ function entrantBornNear(
     .sort(
       (a, b) => a.apart - b.apart || a.person.id.localeCompare(b.person.id),
     );
-  const pick = ofAge.find((row) => kinFit(row.person)) ?? ofAge[0]!;
+  const pick = ofAge[0]!;
   return {
     id: pick.person.id,
     age: pick.age,

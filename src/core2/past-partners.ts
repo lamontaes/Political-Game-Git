@@ -34,6 +34,7 @@ import {
   ssa2023AnnualProbability,
   type Sex,
 } from "./modules/partnerships";
+import { allAdultOn } from "./parent-ages";
 import { ownPastKind } from "./own-past-kinds";
 import {
   grainDate,
@@ -57,6 +58,8 @@ const sexOf = (person: Readonly<PersonState>): Sex | undefined => {
   const gender = person.looks?.gender;
   return gender === "female" || gender === "male" ? gender : undefined;
 };
+
+const laterOf = (a: string, b: string) => (a > b ? a : b);
 
 /** A seeded line: the pull that must build before the change happens. */
 const lineOf = (rng: SeededRng) => -Math.log(1 - rng.next());
@@ -100,7 +103,8 @@ function presentSince(
  * parting and widowhood between the adult age and today, by their seeded
  * lines; how it ended, by the two paces' shares. Someone with a partner now
  * had one before only where the chain, run from the adult age, ends a
- * partnership before the present one began.
+ * partnership before the present one began. Both were adults the day it
+ * began: the chain's partnerships are marriages.
  */
 export function earlierPartnership(
   core: CoreState,
@@ -111,6 +115,7 @@ export function earlierPartnership(
   | {
       began: string;
       ended: string;
+      married: true;
       how: "parted" | "widowed";
       partnerSex: Sex;
       partnerAge: number;
@@ -129,6 +134,7 @@ export function earlierPartnership(
   const ageOn = (date: string) => ageOnDate(born, makeIsoDate(date));
   const yearOf = (age: number) =>
     addDays(born, Math.round(age * daysPerYear)) as string;
+  const adultOn = allAdultOn([person.birthDate]);
   const last = ageOn(before);
   if (last <= adult + 1) return undefined;
   const partnerSex: Sex = sex === "female" ? "male" : "female";
@@ -162,8 +168,9 @@ export function earlierPartnership(
     return ended >= before
       ? undefined
       : {
-          began: yearOf(met),
+          began: laterOf(yearOf(met), adultOn),
           ended,
+          married: true as const,
           how: widowed ? ("widowed" as const) : ("parted" as const),
           partnerSex,
           partnerAge,
@@ -346,8 +353,10 @@ interface OtherParent {
  * child, placed along the chain's pace of partnering from the adult age (or
  * the year before the birth, for a birth before it), and ended after their
  * last child and before `before`, placed along the paces of parting and of
- * the partner's death, as `earlierPartnership` places them. Undefined when
- * the records leave no room for it to have ended.
+ * the partner's death, as `earlierPartnership` places them. Parents who were
+ * not both adults by their first child's birth weren't married; any others
+ * married once both were. Undefined when the records leave no room for it to
+ * have ended.
  */
 function withOtherParent(
   core: CoreState,
@@ -396,9 +405,12 @@ function withOtherParent(
           first,
           rng.fork("meet").next(),
         );
+  const bothAdult = allAdultOn([person.birthDate, other.partner.birthDate]);
+  const married = bothAdult <= other.births[0]!;
+  const began = married ? laterOf(dayAt(met), bothAdult) : dayAt(met);
   const partnerAge = ageOnDate(
     makeIsoDate(other.partner.birthDate),
-    makeIsoDate(dayAt(met)),
+    makeIsoDate(began),
   );
   const parting = (age: number) => separatingPerYear(age - met);
   // A partner who died before the start ended it on the day they died;
@@ -410,8 +422,9 @@ function withOtherParent(
     : dayAt(placed(parting, last, end, rng.fork("end").next()) + 1);
   if (ended >= before || ended <= other.births.at(-1)!) return undefined;
   return {
-    began: dayAt(met),
+    began,
     ended,
+    married,
     how: widowed ? ("widowed" as const) : ("parted" as const),
     partnerSex,
     partnerAge,
@@ -522,8 +535,9 @@ export function pastPartnersFor(
         startedAge: metAge,
         ended: past.how === "widowed" ? "widowed" : "parted",
         // The chain is a first marriage's (partnering by the never-married
-        // share, parting by the first-marriage curve), so it was a marriage.
-        union: "married",
+        // share, parting by the first-marriage curve), so it was a marriage,
+        // except between parents who had their first child too young for one.
+        union: past.married ? "married" : "unmarried",
       },
       publicRecord: false,
       source: {

@@ -2,6 +2,14 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Rulings once kept in other files were moved here word for word on Dec 7, 2026, each at its date, and the Nov 18 to 30 rulings were recovered word for word from GitHub the same day (Nov 20 to 22, 29 and 30 hold none); the digests of his earlier Drive rulings, by area, are the last section, "Earlier rulings by area", and every session reads its area's part before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 23, 2026, 12:23 a.m.: a line may stand with nothing filled in when the game knows it is true (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
+
+- **What was put to the owner,** in Claude Duet's words, with a made-up example of a cousin who is behind on rent. "Old rule stays: 'I get paid Friday from the Lexington Kroger, Marcus. I can pay you back then.' Rule changes: 'I get paid Friday. I can pay you back then.'" It went on: "the game has to know it's true first. Your cousin only says 'I get paid Friday' if they have a job and payday is Friday. If they got laid off, they can't say it." It ended: "I'd change the rule. Which one do you want in the game?"
+- **The owner's answer:** "Change the rule"
+- **What it replaces:** the Nov 16 answer on placed lines ("No. Count them again and rewrite them with inserts."), for a line that meets the rule below. Every other line is still counted.
+- Claude Duet's reading, not the owner's words: a line may stand with nothing filled in when a fact the game knows makes it true of the person saying it, and the line is about that fact. A line that would fit anybody still gets something filled in, or goes.
+- CTO's reading, not the owner's words: this is narrower than the exception of Nov 14 to 16, which let through any line with any condition on it and covered 5,339 lines. The line has to name the one fact it is about. A condition that only says where or when the line may play is not enough, and neither is a fact true of nearly everyone, such as being an adult.
+
 ## Dec 22, 2026, 11:04 a.m.: decisions reach the player in a conversation or at the office, and every other screen is redrawn (owner, verbatim, in Claude Duet's thread; recorded by the CTO)
 
 - **A decision never pops up at the side without context** (11:04 a.m., after seeing a legislator's calendar with nine hearings and a governor's clemency card): "Okay, see, I would want like decisions like that to either be, in a conversation or in a way that the game makes sense. So, in an office and then screen pops up, that's like your stuff to do or whatever. I don't like stuff just popping up on the side. See, the updates are good on the side, like the your office is good, but the 9 hearings and stuff and clemency grant with no context, that doesn't make any sense."
@@ -576,7 +584,7 @@ So I'm doing another playthrough, 0.114.0. Let's hold on a lot of the pool now. 
 - **The ten Desk answers (2:45 to 2:49 p.m.), verbatim:**
   - Trains: "Merge Train 4 now and fix both on main after. Main carries a known game fault until then."
   - Two-branch switch: "Right after Train 4 merges. One more merge into main, then the switch."
-  - Placed lines: "No. Count them again and rewrite them with inserts. A long words job." His note: "either that or remove them and start fresh".
+  - Placed lines: "No. Count them again and rewrite them with inserts. A long words job." His note: "either that or remove them and start fresh". **Replaced in part on Dec 23, 2026:** a line that names the fact making it true may stand with nothing filled in (top of this file).
   - Start age: "18, unless you pick another age. Every default life starts young, with the most years ahead."
   - Signature counts: "Take every count off the screens. The clerk and the talk tell you when you have enough."
   - Voter registration: "Keep it for townspeople; you are always registered."
