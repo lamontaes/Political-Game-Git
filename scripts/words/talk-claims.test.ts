@@ -2,11 +2,15 @@ import { randomBytes } from "node:crypto";
 import { beforeAll, describe, expect, it } from "vitest";
 import { ageOnDate, makeIsoDate } from "../../src/core2/kernel/dates";
 import type { CoreState, PersonId } from "../../src/core2/types";
+import { BUSINESS_MODULE_ID } from "../../src/core2/business-module-id";
+import { JOBS_MODULE_ID } from "../../src/core2/modules/jobs";
+import { coreAPI } from "../../src/core2/state";
 import { drawPlace } from "../core2-year/place";
 import {
   playedTalks,
   READINGS,
   report,
+  states,
   talkClaims,
   type ClaimScene,
   type PlayedTalk,
@@ -124,12 +128,65 @@ const failing = (scene: ClaimScene, readings: Readings = READINGS) =>
   talkClaims(call.core, scene, readings).filter((claim) => claim.fails);
 
 describe(`what a talk claims (seed ${seed})`, () => {
-  it("passes a talk whose claims are all on record, and names the records", () => {
-    const claims = talkClaims(call.core, call.scene);
-    expect(failing(call.scene), `${where}\n${report(claims)}`).toEqual([]);
-    expect(claims.length).toBeGreaterThan(0);
-    for (const claim of claims)
-      expect(claim.recordIds.length, claim.words).toBeGreaterThan(0);
+  it("passes the call you say yes to: every claim is on record, and says which", () => {
+    let yes = 0;
+    call.scene.talk.tree.replies.forEach((root) => {
+      if (root.line.move !== "agree") return;
+      const claims = talkClaims(call.core, call.scene, READINGS, (replies) =>
+        replies.includes(root) ? root : replies[0],
+      );
+      yes += 1;
+      expect(
+        claims.filter((claim) => claim.fails),
+        `${where}\n${report(claims)}`,
+      ).toEqual([]);
+      expect(claims.length).toBeGreaterThan(0);
+      for (const claim of claims)
+        expect(claim.recordIds.length, claim.words).toBeGreaterThan(0);
+    });
+    expect(yes, `${where}: no way to say yes`).toBeGreaterThan(0);
+  });
+
+  it("finds nothing wrong with the rest of the call but an offer the game does not keep", () => {
+    // Say no, and the caller says you can still change your mind. You can't.
+    for (const claim of failing(call.scene))
+      expect(claim.fails, `${where}: ${claim.text}`).toMatch(
+        /^a promise the game does not keep: .*change-your-answer-later/,
+      );
+  });
+
+  it("fails a wrong day, party, town or name, in the words or in the facts", () => {
+    const wrong: Readonly<Record<string, string>> = {
+      day: "December 31",
+      party: "Whig Party",
+      place: "Nowhere Falls",
+      name: "Zebulon",
+    };
+    const before = failing(call.scene).length;
+    for (const [key, text] of Object.entries(wrong)) {
+      const fact = call.scene.facts.find((row) => row.key === key);
+      if (!fact) throw new Error(`${where}: the call has no ${key}`);
+      const facts = call.scene.facts.map((row) =>
+        row === fact ? { ...row, text } : row,
+      );
+      const said = talkClaims(call.core, call.scene).some(
+        (claim) => claim.words === `{${key}}`,
+      );
+      if (!said) continue;
+      expect(
+        failing({ ...call.scene, facts }).length,
+        `${where}: ${key} "${text}"`,
+      ).toBeGreaterThan(before);
+    }
+    const { state } = call.scene.talk;
+    const talk = {
+      ...call.scene.talk,
+      state: { ...state, text: `${state.text} December 31.` },
+    };
+    expect(
+      failing({ ...call.scene, talk }).map((claim) => claim.line),
+      where,
+    ).toContain(state.parts[0]);
   });
 
   it("fails lines about people at home for somebody who lives alone, and names each", () => {
@@ -173,8 +230,8 @@ describe(`what a talk claims (seed ${seed})`, () => {
       READINGS[key]?.some(
         (piece) =>
           piece.restsOn &&
-          "cause" in piece.restsOn &&
-          piece.restsOn.cause === "chairId",
+          "world" in piece.restsOn &&
+          piece.restsOn.world === "chairs-the-party",
       );
     const opening = [
       ...scene.talk.narration,
@@ -210,5 +267,102 @@ describe(`what a talk claims (seed ${seed})`, () => {
     expect(
       failing(saidBy(adultWho(false)), careless).map((claim) => claim.line),
     ).toContain(OBJECT);
+  });
+
+  it("holds no reading that calls a statement nothing", () => {
+    for (const piece of Object.values(READINGS).flat())
+      if (piece.claimsNothing && piece.claimsNothing !== "question")
+        expect(states(piece.words), piece.words).toBe(false);
+  });
+
+  it("does not take a plain statement for a feeling", () => {
+    const scene = saidBy(adultWho(false));
+    for (const words of [
+      "Your brother died last night.",
+      "Sam Ortiz left town on Tuesday.",
+      "The meeting was cancelled.",
+      "Everybody voted against you.",
+      "I chair the whole county.",
+      "You promised me you would come.",
+      "Last week you agreed to join us.",
+    ]) {
+      const state = { ...scene.talk.state, text: words };
+      const failed = failing(
+        { ...scene, talk: { ...scene.talk, state } },
+        { ...STAND_IN, [AT_HOME]: [{ words, claimsNothing: "feeling" }] },
+      );
+      expect(
+        failed.map((claim) => claim.text),
+        words,
+      ).toContain(words);
+    }
+  });
+
+  it("lets a small detail through only with its record, and never for a thing the game keeps", () => {
+    const scene = saidBy(adultWho(false));
+    const words = "I've put in forty applications.";
+    const state = { ...scene.talk.state, text: words };
+    const fails = (piece: Partial<Readings[string][number]>) =>
+      failing(
+        { ...scene, talk: { ...scene.talk, state } },
+        { ...STAND_IN, [AT_HOME]: [{ words, ...piece }] },
+      ).some((claim) => claim.text === words);
+    const home = { world: "lives-with-somebody" };
+    expect(fails({ detailOf: home, kind: "applications" })).toBe(true);
+    expect(fails({ detailOf: { fact: "no-such-fact" }, kind: "object" })).toBe(
+      true,
+    );
+    expect(fails({ kind: "object" })).toBe(true);
+    expect(fails({ detailOf: home, kind: "object" })).toBe(false);
+  });
+
+  // These change the drawn world, so they come last.
+  it("fails 'I got laid off' for somebody who made the decision or owned the business", () => {
+    const { core } = call;
+    const person = adultWho(false);
+    const scene = saidBy(person);
+    const words = "I got laid off.";
+    const said = {
+      ...scene,
+      cause: { ...scene.cause, date: core.date },
+      talk: { ...scene.talk, state: { ...scene.talk.state, text: words } },
+    };
+    const readings: Readings = {
+      ...STAND_IN,
+      [AT_HOME]: [{ words, restsOn: { world: "was-laid-off" } }],
+    };
+    const why = () =>
+      failing(said, readings).find((claim) => claim.text === words)?.fails;
+    const employer = [...core.organizations.values()].find(
+      (row) => row.kind === "employer",
+    )!;
+    const changes = coreAPI(core).moduleState(JOBS_MODULE_ID).table("changes");
+    const row = {
+      id: "job-change:test:layoff",
+      date: core.startedAt < core.date ? core.startedAt : "2025-01-01",
+      personId: person,
+      organizationId: employer.id,
+      jobId: "job:test",
+      kind: "layoff",
+      reasonKey: "test",
+    };
+    changes.put({ ...row, decidedBy: employer.id });
+    expect(why(), where).toBeUndefined();
+    changes.put({ ...row, decidedBy: person });
+    expect(why(), where).toMatch(/they decided it/);
+    changes.put({ ...row, decidedBy: employer.id });
+    const owners = coreAPI(core)
+      .moduleState(BUSINESS_MODULE_ID)
+      .table("owners");
+    owners.put({ id: employer.id, ownerId: person, isOwner: "yes" });
+    expect(why(), where).toMatch(/they own/);
+  });
+
+  it("fails the call once the caller has died", () => {
+    call.core.people.get(call.scene.askerId)!.alive = false;
+    expect(
+      failing(call.scene).map((claim) => claim.fails),
+      where,
+    ).toContain(`${call.scene.askerId} is not alive to say it`);
   });
 });

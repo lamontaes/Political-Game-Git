@@ -351,8 +351,8 @@ const WHEN =
 const OWN =
   /\b(?:my|our|your|his|her|their)\s+(?!(?:mind|best|word|way|turn|time|call)\b)[a-z]+/i;
 const DOES =
-  /(?<!\b(?:if|whether|when)\s)\b(?:I|we|you|he|she|they)(?:'ve\b|(?:'m|'re|'s)\s+(?!(?:glad|sorry|not)\b)|\s+(?!(?:can|can't|cannot|could|couldn't|would|wouldn't|should|shouldn't|will|won't|might|may|must|do|don't|hope|think|feel|guess|wish|understand|like|want|mean|need|get)\b)[a-z])/i;
-const states = (words: string) =>
+  /(?<!\b(?:if|whether|when|just that)\s)\b(?:I|we|you|he|she|they)(?:'ve\b|(?:'m|'re|'s)\s+(?!(?:glad|sorry|not)\b)|\s+(?!(?:can|can't|cannot|could|couldn't|would|wouldn't|should|shouldn't|will|won't|might|may|must|do|don't|hope|think|feel|guess|wish|understand|like|want|mean|need|get|to|up|for|and|on|in|at|there|when|if|one|a|an)\b)[a-z])/i;
+export const states = (words: string) =>
   [PAST, WHEN, OWN, DOES].some((sign) => sign.test(words));
 
 /** Words a line may use for one it said in full before ("that day" as "then"). */

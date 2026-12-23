@@ -331,8 +331,12 @@
     ],
     "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one": [
       {
-        "words": "You'd only have to sit and listen on {day}. Could you try one?",
+        "words": "You'd only have to sit and listen on {day}.",
         "claimsNothing": "rule"
+      },
+      {
+        "words": "Could you try one?",
+        "claimsNothing": "question"
       }
     ],
     "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day": [
