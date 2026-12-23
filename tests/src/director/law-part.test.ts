@@ -26,6 +26,7 @@ import {
   votesOn,
   type BillRow,
 } from "../../../src/core2/modules/legislature";
+import { recallsOf } from "../../../src/core2/modules/recalls";
 import {
   OFFICES_MODULE_ID,
   officeById,
@@ -351,6 +352,77 @@ it(`a member who voted never stops you as someone who read about it, and your vo
 
 /** A town and a seed whose state's last sitting passed laws; the game stopped in this town, played Dec 23. */
 const PLAYED = { seed: "dunbar-0", key: "5422564", name: "Dunbar" };
+
+/** A council member caught by a newspaper and petitioned out of office on February 17; the game stopped there, played Dec 23. */
+const RECALLED = {
+  seed: "c93ecb8d1c0ade9ce40bc39bc291cf882e16163dd862b9d19d038f3cff976713",
+  key: "5524550",
+  name: "Evansville",
+};
+/** Past the petition's day in the town above. */
+const RECALL_DAYS = 45;
+
+/** Every record whose `lawId` is no law on record (a history record's by the law it keeps). */
+function falseLaws(core: CoreState): string[] {
+  const api = coreAPI(core);
+  return [...core.durableLog.values()].flatMap((record) => {
+    const lawId = (record.facts as Record<string, string> | undefined)?.lawId;
+    return !lawId || lawRowById(api, lawId.replace(/^law-history:/, ""))
+      ? []
+      : [`${record.id}: ${lawId}`];
+  });
+}
+
+it(`only a law is kept where a law goes, and a member recalled over a news story meets the petition (seed ${seed})`, () => {
+  setBookkeeping(false);
+  const petitionsIn = (core: CoreState) =>
+    recallsOf(coreAPI(core)).filter((row) => row.cause === "misconduct");
+  const life = (place: { seed: string; key: string }, me?: PersonId) => {
+    const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    if (me) {
+      core.playerId = me;
+      core.focusPersonIds.add(me);
+      director.watch(core, me);
+    }
+    for (let day = 0; day < RECALL_DAYS; day += 1)
+      advanceCore(core, addDays(makeIsoDate(core.date), 1));
+    return core;
+  };
+  const drawn = drawPlace(`${seed}:0`, "law-slot");
+  const town = life(RECALLED);
+  for (const [place, core] of [
+    [RECALLED, town],
+    [drawn, life(drawn)],
+  ] as const)
+    expect(
+      falseLaws(core),
+      `${place.name} (${place.key}), seed ${place.seed}`,
+    ).toEqual([]);
+
+  // The same life as the member the petition is against: it comes to them.
+  const petition = petitionsIn(town)[0];
+  expect(petition, "a petition over misconduct in Evansville").toBeDefined();
+  const mine = life(RECALLED, petition!.memberId as PersonId);
+  const met = petitionsIn(mine).find(
+    (row) => row.memberId === petition!.memberId,
+  );
+  expect(met, "the petition against the player").toBeDefined();
+  expect(
+    billBehind(
+      mine,
+      mine.durableLog.get(`recall-petition:${met!.id}`)!.facts as Record<
+        string,
+        string
+      >,
+    ),
+  ).toBeUndefined();
+  process.stdout.write(
+    `LAW SLOT Evansville and ${drawn.name} (${drawn.key}), seed ${drawn.seed}; ${met!.id} over ${met!.misconductId}\n`,
+  );
+}, 900_000);
 
 it(`every law a new life opens with can be asked who had a part in it (seed ${seed})`, () => {
   setBookkeeping(false);
