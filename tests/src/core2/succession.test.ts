@@ -11,7 +11,8 @@ import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { BenchPlayer } from "../../../src/bench/player";
 import { DevMode } from "../../../src/bench/dev-mode";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { OPENING_WARMUP_DAYS, buildBenchWorld } from "../../../src/bench/world";
+import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import {
@@ -19,6 +20,8 @@ import {
   type TermRow,
 } from "../../../src/core2/modules/offices";
 import { cabinet, successions } from "../../../src/core2/modules/succession";
+import { officialsIn } from "../../../src/core2/modules/officials";
+import { recordOpeningStory } from "../../../src/director/opening-story";
 import { PRESS_MODULE_ID } from "../../../src/core2/modules/press";
 import { NATIVITY_FACT } from "../../../src/core2/nativity";
 
@@ -33,6 +36,28 @@ const holder = (seatId: string) =>
     .table("terms")
     .query("bySeatStatus", [seatId, "serving"])[0] as unknown as
     TermRow | undefined;
+
+/**
+ * The one who rose is the office's one official from that day, with the
+ * record any other seating leaves, and the paper prints one story of it.
+ */
+function holdsOffice(seatId: string, body: string) {
+  const now = holder(seatId)!;
+  expect(
+    officialsIn(api, body).map((row) => [row.id, row.seatId, row.termId]),
+    `${where}: the officials of ${body}`,
+  ).toEqual([[now.personId, seatId, now.id]]);
+  const took = world.core.durableLog.get(
+    `took-office:${seatId}:${world.core.date}`,
+  );
+  expect(took?.personIds, `${where}: who took ${seatId}`).toContain(
+    now.personId,
+  );
+  expect(
+    api.moduleState(PRESS_MODULE_ID).table("wire").get(took!.id),
+    `${where}: a second story of the same succession`,
+  ).toBeFalsy();
+}
 
 function dies(personIds: readonly string[]) {
   for (const id of personIds) api.updatePerson(id, { alive: false });
@@ -74,6 +99,8 @@ describe(`presidential succession in the played world: ${where}`, () => {
     expect(nextVice.personId).not.toBe(vice.personId);
     expect(world.core.people.get(nextVice.personId!)?.alive).toBe(true);
     expect(nextVice.reached).toContain("both houses");
+    holdsOffice("seat:US:president", "US:president");
+    holdsOffice("seat:US:vice-president", "US:vice-president");
     // The fields of three: the nominees the bodies passed over stay on the roster as
     // considered and never seated, so they are not seats left empty.
     const field = (
@@ -88,15 +115,14 @@ describe(`presidential succession in the played world: ${where}`, () => {
     ).filter((row) =>
       row.seatId.startsWith(`seat:vice-president:${world.core.date}:`),
     );
-    // A field the bodies refuse is followed by another of three, so the roster
-    // holds a whole number of fields, and exactly one nominee was seated.
-    expect(field.length % 3, where).toBe(0);
-    expect(field.length, where).toBeGreaterThanOrEqual(3);
-    expect(field.filter((row) => row.seated === false).length, where).toBe(
-      field.length - 1,
-    );
-    for (const row of field.filter((r) => r.seated === false))
+    // A field the bodies refuse is followed by another of three. The one
+    // nominee seated holds the vice presidency itself (above), so the roster
+    // holds a whole number of fields less that one, and none of them seated.
+    expect(field.length % 3, where).toBe(2);
+    for (const row of field) {
+      expect(row.seated, where).toBe(false);
       expect(row.ended, where).toBe(world.core.date);
+    }
     const records = successions(api);
     expect(records.map((r) => r.position).sort()).toEqual([
       "nominated and confirmed",
@@ -119,6 +145,7 @@ describe(`presidential succession in the played world: ${where}`, () => {
     });
     expect(record.acting).toBe(true);
     expect(record.citation).toMatch(/3 U\.S\.C\. 19/);
+    holdsOffice("seat:US:president", "US:president");
     const now = holder("seat:US:president")!;
     expect(now.personId).toBe(record.successorId);
     expect(world.core.people.get(record.successorId)?.alive).toBe(true);
@@ -291,3 +318,54 @@ describe(`presidential succession in the played world: ${where}`, () => {
     ).toBe(true);
   });
 }, 600_000);
+
+describe(`a President-elect dies before the oath (seed ${seed})`, () => {
+  it("the Vice President-elect takes it, and the game opens on their address", () => {
+    const start = gameStartDate();
+    let rises = "";
+    const fresh = buildBenchWorld(seed, start, {
+      twoLevel: true,
+      warmUpDays: OPENING_WARMUP_DAYS,
+      opensLater: true,
+      chooseIdentity: (core) => {
+        const early = coreAPI(core);
+        const dead = officialsIn(early, "US:president")[0]!.id;
+        rises = officialsIn(early, "US:vice-president")[0]!.id;
+        expect(core.date < start, "the weeks before day one").toBe(true);
+        early.updatePerson(dead, { alive: false });
+        early.emit({
+          id: `test-death:${dead}`,
+          date: core.date,
+          kind: "life.death",
+          personIds: [dead],
+          placeId: core.people.get(dead)!.placeId,
+          source: { tag: "SOURCED", citation: "test", asOf: core.date },
+        });
+      },
+    });
+    const now = coreAPI(fresh.core);
+    const at = `${fresh.place.key} (seed ${seed})`;
+    expect(fresh.core.date, at).toBe(start);
+    expect(
+      officialsIn(now, "US:president").map((row) => row.id),
+      at,
+    ).toEqual([rises]);
+    // Nobody is President before the term begins, so the oath is that day.
+    const term = now
+      .moduleState(OFFICES_MODULE_ID)
+      .table("terms")
+      .query("bySeatStatus", [
+        "seat:US:president",
+        "serving",
+      ])[0] as unknown as TermRow;
+    expect(term.startDate, at).toBe(start);
+    expect(
+      fresh.core.durableLog.has(`inauguration:${start}`),
+      `${at}: the inauguration`,
+    ).toBe(true);
+    expect(
+      recordOpeningStory(fresh.core, fresh.playerId as never),
+      `${at}: the President's address`,
+    ).toBeTruthy();
+  });
+});

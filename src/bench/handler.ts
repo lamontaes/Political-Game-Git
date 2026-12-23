@@ -182,9 +182,7 @@ const ROUTES: readonly Route[] = [
             opensLater: true,
             // The loading card's dry lines name the place being built.
             onPlace: (place) => {
-              state.loadingPlace = [place.displayName, place.withinName]
-                .filter(Boolean)
-                .join(", ");
+              state.loadingPlace = place.displayName;
               state.loadingLines = loadingStepLines({
                 place: spoken(place),
                 ...(place.withinName

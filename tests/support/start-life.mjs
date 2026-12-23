@@ -278,6 +278,42 @@ async function nextOwnWindow(page) {
   });
 }
 
+/**
+ * When the player's character has died, plays on as the first grown person the
+ * game offers them (the household, then the people they know), as the screen
+ * that follows a death does. Returns who that is, or null while the character
+ * lives. Throws when nobody grown is left to play.
+ */
+async function carryOnAfterDeath(page) {
+  const next = await page.evaluate(async () => {
+    const card = async (id) =>
+      (await fetch(`/api/card?${new URLSearchParams({ id })}`)).json();
+    const { life } = await (await fetch("/api/title")).json();
+    const me = await card(life.personId);
+    if (me.alive !== false) return null;
+    const known = [...(me.home?.members ?? []), ...me.ties];
+    for (const { personId } of known) {
+      const other = await card(personId);
+      if (other.alive === false || !(other.age >= 18)) continue;
+      const played = await fetch(
+        `/api/play?${new URLSearchParams({ id: personId })}`,
+        { method: "POST" },
+      );
+      if (!played.ok)
+        throw new Error(
+          `Could not carry on as ${other.name}: ${await played.text()}`,
+        );
+      return { died: me.name, date: life.date, name: other.name };
+    }
+    throw new Error(
+      `${me.name} died by ${life.date} and nobody grown is left to play`,
+    );
+  });
+  if (next)
+    console.log(`${next.died} died by ${next.date}; played on as ${next.name}`);
+  return next;
+}
+
 /** A week on, or the day the window opens or closes when that comes sooner. */
 function nextStep(now, window) {
   const week = new Date(Date.parse(`${now}T00:00:00Z`) + 7 * 86400000)
@@ -299,7 +335,8 @@ function nextStep(now, window) {
  * longer: a place that votes every two years cannot miss one filing and pass on
  * the next, and one that votes every four (Puerto Rico) gets its four. Reloads
  * the page and continues the life when weeks passed, so the screens show the
- * new date. Returns { contestId, filingId, date, weeks, tried }; contestId is
+ * new date. A character who dies on the way is carried on from as the game
+ * offers, and the new one's own window is read. Returns { contestId, filingId, date, weeks, tried }; contestId is
  * null when the window went by with nothing filed.
  */
 export async function fileWhenFilingOpens(page) {
@@ -308,7 +345,7 @@ export async function fileWhenFilingOpens(page) {
       async () => (await (await fetch("/api/title")).json()).life?.date ?? null,
     );
   const firstDay = await today();
-  const window = await nextOwnWindow(page);
+  let window = await nextOwnWindow(page);
   const tried = [];
   tried.push(
     window
@@ -409,6 +446,13 @@ export async function fileWhenFilingOpens(page) {
       if (!res.ok)
         throw new Error(`A week of play failed: ${JSON.stringify(body)}`);
     }, step);
+    const carried = await carryOnAfterDeath(page);
+    if (carried) {
+      window = await nextOwnWindow(page);
+      tried.push(
+        `${carried.died} died by ${carried.date}; played on as ${carried.name}`,
+      );
+    }
   }
   return {
     contestId: null,
