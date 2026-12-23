@@ -43,6 +43,8 @@ describe(`meetings switch with an empty calendar (${PLACE.name}, seed ${PLACE.se
     const member = members(api, body).find((t) => t.personId)!.personId!;
     expect(officeView(core, member).stops).toEqual([
       { key: "meetings", on: true },
+      // This member names the city clerk.
+      { key: "posts", on: false },
       { key: "town-hall", on: true },
       { key: "cases", on: true },
       { key: "colleagues", on: false },
