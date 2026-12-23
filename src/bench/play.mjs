@@ -182,10 +182,12 @@ let busy;
 let opening = 0;
 // A press of the talk box's own Continue, Skip or Leave, until what it does is done.
 let talkPressed = false;
-// The scenes this life has been shown: a stop held again never tells one twice.
+// The scenes this life is done with, shown or broken: a stop held again never tells one twice.
 const scenesShown = new Set();
-/** What failed the first time it was opened: a scene by its record, a panel by its stop. */
+// The scenes that failed the first time they were opened.
 const failedOnce = new Set();
+// The stop whose office panel failed to open, until it does.
+let panelFailed;
 // Set while an office panel (a meeting, the desk) holds the stop: Continue puts the panel away.
 let passPanel;
 
@@ -1108,14 +1110,14 @@ async function playOn(path, press) {
  * meeting has to be heard before it, then its office panel, and then the day goes on.
  */
 async function present(stop, press) {
-  const moment = unseenScene(stop);
-  if (moment && (await opened(moment, () => showStory(moment)))) return;
+  let broken = false;
+  for (let moment; (moment = unseenScene(stop)); broken = true) {
+    if (await opened(moment)) return;
+    scenesShown.add(moment);
+  }
   const office = officeStop(stop);
-  if (office)
-    await opened(stop.pauseId, () =>
-      holdPanel(PANELS[office.reasonKey], press),
-    );
-  else if (!moment) return;
+  if (office) await holdPanel(PANELS[office.reasonKey], press);
+  else if (!broken) return;
   if (packet?.kind !== "stop") return refresh();
   await playOn(resumePath(packet.pauseId), press);
 }
@@ -1123,17 +1125,16 @@ async function present(stop, press) {
 const unseenScene = (stop) =>
   scenesOf(stop).find((row) => !scenesShown.has(row.recordId))?.recordId;
 /**
- * Whether a scene or panel opened. One that fails is told and tried again by the next Continue; if it
- * fails a second time the player goes on without it, so nothing broken holds the day for good.
+ * Whether a scene opened. One that fails is told and tried again by the next Continue; if it fails a
+ * second time the player goes on without it, so a broken scene never holds the day for good.
  */
-async function opened(id, open) {
+async function opened(moment) {
   try {
-    await open();
-    failedOnce.delete(id);
+    await showStory(moment);
     return true;
   } catch (error) {
-    if (failedOnce.has(id)) return false;
-    failedOnce.add(id);
+    if (failedOnce.has(moment)) return false;
+    failedOnce.add(moment);
     throw error;
   }
 }
@@ -1166,8 +1167,13 @@ async function holdPanel(panel, press) {
   const passed = new Promise((resolve) => (passPanel = resolve));
   busy = undefined;
   renderPacket();
+  panelFailed = undefined;
   try {
     await Promise.race([panel(), passed]);
+  } catch (error) {
+    // The server holds the stop until it is answered: Continue opens the panel again.
+    panelFailed = packet?.pauseId;
+    throw error;
   } finally {
     busy = press;
     passPanel = undefined;
@@ -1188,7 +1194,7 @@ async function resyncOpenStop() {
   await refresh();
   const moment = unseenScene(held);
   if (moment) await showStory(moment);
-  return !failedOnce.has(held.pauseId);
+  return held.pauseId !== panelFailed;
 }
 
 // ---- The officeholder's day (OFFICE-LOCAL): the meeting and the desk ----

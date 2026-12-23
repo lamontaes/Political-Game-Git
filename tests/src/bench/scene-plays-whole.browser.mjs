@@ -7,7 +7,8 @@
 //            (behind counts the times another scene came next);
 //   after  - the card's Continue again, while the day goes on from an adjourned meeting.
 // The server's answers are held at those moments, so the presses land there every time.
-// The first scene and the first meeting or desk also fail to load once: each has to open all the same.
+// The first scene also fails to load once, and the first meeting or desk three times running: each
+// has to open all the same, with no stop answered meanwhile.
 // TOWNS is how many to draw; BENCH_SEED replays the first; SHOTS_DIR saves a scene's screen.
 // Run against a fresh bench: node tests/src/bench/scene-plays-whole.browser.mjs
 import assert from "node:assert/strict";
@@ -70,7 +71,7 @@ async function playTown(town) {
     if (held) await wait(700);
     await route.continue().catch(() => {});
   });
-  const refusals = new Set(["scene", "panel"]); // what has yet to fail to load, once each
+  const refusals = ["scene", "panel", "panel", "panel"]; // what has yet to fail to load
   let unopened; // a meeting or desk that failed to load, until it opens
   await page.route(
     /\/api\/(story|meeting|desk|orders)(\?.*)?$/,
@@ -79,9 +80,10 @@ async function playTown(town) {
       if (
         route.request().method() !== "GET" ||
         (what === "scene" && !due) ||
-        !refusals.delete(what)
+        !refusals.includes(what)
       )
         return route.continue().catch(() => {});
+      refusals.splice(refusals.indexOf(what), 1);
       if (what === "panel") unopened = path(route.request());
       await route.fulfill({ status: 500, json: { error: "Not now." } });
     },
@@ -251,7 +253,7 @@ async function playTown(town) {
       [selector, times],
     );
   const done = () =>
-    did.early && did.twice && did.after && !refusals.size && !unopened;
+    did.early && did.twice && did.after && !refusals.length && !unopened;
   let waited = 0;
   for (let i = 0; i < PRESSES && !done() && !faults.length; i += 1) {
     await wait(250);
