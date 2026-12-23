@@ -1,4 +1,4 @@
-/* global process, console, document, window, URL */
+/* global process, console, document, window, URL, fetch */
 // When Day, Week or Continue fails, the player is told beside the buttons, in the game's own words,
 // and the same button works again. A mark or a cast that fails is told on the ballot, which stays up
 // as it was marked, so nobody thinks they voted who did not. The server is made to refuse each press
@@ -215,6 +215,35 @@ try {
     await settled();
   }
   assert.equal((await note.innerText()).trim(), SAID, "a scene did not load");
+  // One stop can hold several scenes, and each that will not load is told in turn: Continue goes on
+  // past one that failed twice to the next, and asks for the day only after the last.
+  const scenes = await page.evaluate(async () => {
+    const { life } = await (await fetch("/api/title")).json();
+    return life.packet.stop.modules.filter(
+      (row) =>
+        row.kind === "interrupt" && row.moduleId === "p13-story-director",
+    ).length;
+  });
+  assert.ok(scenes >= 1, "the stop holds the scene that failed");
+  let asked = 0;
+  const count = (request) => {
+    if (new URL(request.url()).pathname === "/api/resume") asked += 1;
+  };
+  page.on("request", count);
+  for (let next = 2; next <= scenes; next += 1) {
+    await free("continue");
+    await page.locator("#continue").click();
+    await settled();
+    await note.waitFor({ state: "visible" });
+    assert.equal(
+      (await note.innerText()).trim(),
+      SAID,
+      `scene ${next} of ${scenes} did not load`,
+    );
+  }
+  page.off("request", count);
+  assert.equal(asked, 0, "the day went on before every scene was told");
+  console.log(`continue: the stop held ${scenes} scene(s), each told`);
   await failsThenWorks("continue", /\/api\/resume/, () => (loads = true));
   await page.unrouteAll();
   await ballotFailsThenWorks();
