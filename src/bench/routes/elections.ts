@@ -2,6 +2,7 @@
 import { electionResults } from "../results";
 import {
   electionNight,
+  resultAsker,
   resultMomentOf,
   electionDay,
   canvassedLine,
@@ -41,7 +42,14 @@ export const electionsRoutes: readonly Route[] = [
       send(
         200,
         night && !state.nightsWatched.has(`${id}|${night.contestId}`)
-          ? { ...night, resultMomentId: result }
+          ? {
+              ...night,
+              resultMomentId: result,
+              asker:
+                result && state.director
+                  ? resultAsker(requireCore(), state.director, id, result)
+                  : null,
+            }
           : null,
       );
       return;

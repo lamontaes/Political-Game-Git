@@ -5,12 +5,14 @@
  * vote: going opens the ballot at the polling place, staying home casts
  * nothing (the engine never votes for the player). That night the returns
  * come in place by place from the count's own records, smallest place first,
- * as a small place's tally is done first, until the race is called. The
+ * as a small place's tally is done first, until the race is called; a race
+ * inside one town is one count. The
  * narrator's words are the director's (`src/director/election-day.ts`);
  * the screen shows the count's numbers and names as record data.
  */
 import type { PollingVisit } from "../director/polling-place";
 import { electionDayLine, type DayFact } from "../director/election-day";
+import { purposeScene } from "../director/purpose-scene";
 import {
   CAMPAIGNS_MODULE_ID,
   type CampaignRow,
@@ -28,6 +30,7 @@ import { lawChain } from "../core2/modules/laws";
 import {
   candidateIdentity,
   pollingPlaceOf,
+  recountOf,
   resultOf,
   returnsOf,
 } from "../core2/modules/voting";
@@ -38,6 +41,7 @@ import type { EntityId } from "../core2/kernel/brands";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import type { Director } from "../director/ledger";
 import { nameList } from "./race-words";
+import { faceOf } from "./scene";
 import {
   electionResults,
   governorRacesTonight,
@@ -267,9 +271,15 @@ export function stayedHomeLine(
   );
 }
 
+/** The most times the board moves before the call: more places than this come in several at once. */
+const NIGHT_STEPS = 7;
+/** The rows of places the board holds at once. */
+const NIGHT_ROWS = 7;
+
 /**
  * Election night for the player: the newest night's race they ran in, else
- * the first race on their ballot, its returns place by place, and the call.
+ * the first race on their ballot, its returns as the places report, the call,
+ * the night's other races here, the governors elsewhere and who is with them.
  * Null when the newest night is not theirs (they neither ran nor voted).
  */
 export function electionNight(core: CoreState, personId: string) {
@@ -295,70 +305,101 @@ export function electionNight(core: CoreState, personId: string) {
   const place = townName(api);
   const office = fact(race.title, race.contestId);
   const names = new Map(race.candidates.map((row) => [row.id, row.name]));
-  const steps: {
-    lines: Line[];
-    totals: { name: string; votes: number; elected?: boolean }[];
-  }[] = [];
+  // The town's own ballots, named and counted, with the rest of its people: one place. The other
+  // places report in the order the count kept, smallest first, and the town comes in last.
+  const reports = race.unopposed
+    ? []
+    : (returnsOf(api, race.contestId)?.reports ?? []).filter(
+        (row) => !row.placeId.startsWith("town:"),
+      );
+  const elsewhereCast = reports.reduce((sum, row) => sum + row.cast, 0);
+  const townCast = race.electorate - elsewhereCast;
+  // One place besides the town is the town's own county or district, and one count.
+  const places =
+    reports.length > 1
+      ? [
+          ...reports.map((row) => ({
+            id: row.placeId,
+            name: placeWords(row.placeId, row.name, race.district),
+            cast: row.cast,
+            votes: row.votes,
+          })),
+          ...(townCast > 0 && place
+            ? [
+                {
+                  id: `town:${lawChain(api).townPlaceId}`,
+                  name: place,
+                  cast: townCast,
+                  votes: Object.fromEntries(
+                    race.candidates.map((row) => [
+                      row.id,
+                      row.votes - (reports.at(-1)!.running[row.id] ?? 0),
+                    ]),
+                  ),
+                },
+              ]
+            : []),
+        ]
+      : [];
+  // Before the call nobody knows the order: the player first, then the rest by name.
+  const order = [...race.candidates].sort(
+    (a, b) =>
+      Number(b.id === personId) - Number(a.id === personId) ||
+      a.name.localeCompare(b.name),
+  );
+  const steps: NightStep[] = [];
   const open = electionDayLine(
     "returns-open",
     { office, ...(place ? { place: fact(place) } : {}) },
     moment("open"),
   );
-  // The places report in the order the count kept: smallest first.
-  const places = returnsOf(api, race.contestId)?.reports ?? [];
-  const board = (running: Readonly<Record<string, number>>) =>
-    race.candidates.map((row) => ({
-      name: row.name,
-      votes: running[row.id] ?? 0,
-    }));
-  steps.push({ lines: open ? [open] : [], totals: board({}) });
-  if (!race.unopposed)
-    places.forEach((row, index) => {
-      const here = Object.entries(row.votes)
-        .filter(([id]) => names.has(id))
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      const [first, second] = here;
-      const lines: Line[] = [];
-      const where = fact(
-        placeWords(row.placeId, row.name, race.district),
-        recordId,
-      );
-      const step = electionDayLine(
-        "returns-step",
-        first && second && first[1] === second[1]
-          ? { where, tied: fact("yes"), lead: fact(count(first[1])) }
-          : first && second
+  const size = Math.ceil(places.length / NIGHT_STEPS);
+  // The last places in are the call itself, so the board moves for all but them.
+  for (let at = 0; places.length && at < places.length; at += size) {
+    const report = at ? reports[at - 1] : undefined;
+    const running = report?.running ?? {};
+    const lines: Line[] = [];
+    if (!report) {
+      if (open) lines.push(open);
+    } else {
+      const lead = electionDayLine(
+        "returns-lead",
+        {
+          in: fact(count(at)),
+          all: fact(count(places.length)),
+          ...(report.leaderId && names.has(report.leaderId)
             ? {
-                where,
-                contested: fact("yes"),
-                leader: fact(names.get(first[0])!, first[0]),
-                lead: fact(count(first[1])),
-                trail: fact(count(second[1])),
+                ahead: fact("yes"),
+                leader: fact(names.get(report.leaderId)!, report.leaderId),
+                margin: fact(count(report.margin)),
               }
-            : { where, uncontested: fact("yes"), cast: fact(count(row.cast)) },
-        moment(`place:${row.placeId}`),
+            : { even: fact("yes") }),
+        },
+        moment(`lead:${report.placeId}`),
       );
-      if (step) lines.push(step);
-      if (index < places.length - 1) {
-        const lead = electionDayLine(
-          "returns-lead",
-          {
-            in: fact(count(index + 1)),
-            all: fact(count(places.length)),
-            ...(row.leaderId && names.has(row.leaderId)
-              ? {
-                  ahead: fact("yes"),
-                  leader: fact(names.get(row.leaderId)!, row.leaderId),
-                  margin: fact(count(row.margin)),
-                }
-              : { even: fact("yes") }),
-          },
-          moment(`lead:${row.placeId}`),
-        );
-        if (lead) lines.push(lead);
-      }
-      steps.push({ lines, totals: board(row.running) });
+      if (lead) lines.push(lead);
+    }
+    // Few places: all of them, in or waiting. Many: the biggest of those that just came in.
+    const few = places.length <= NIGHT_ROWS;
+    const came = few
+      ? places.slice(0, at)
+      : places.slice(Math.max(0, at - size), at).slice(-NIGHT_ROWS);
+    steps.push({
+      lines,
+      in: at,
+      totals: order.map((row) => ({
+        id: row.id,
+        votes: running[row.id] ?? 0,
+        ...(report?.leaderId === row.id ? { ahead: report.margin } : {}),
+      })),
+      places: came.map((row) => ({
+        name: row.name,
+        cast: row.cast,
+        votes: row.votes,
+      })),
+      waiting: few ? places.slice(at).map((row) => row.name) : [],
     });
+  }
   // The call: the count's own totals, every ballot in the race.
   const callLines: Line[] = [];
   // A race for several seats has several winners, and no line may name one of them as the winner:
@@ -387,63 +428,110 @@ export function electionNight(core: CoreState, personId: string) {
         moment("call"),
       )
     : null;
-  if (call) callLines.push(call);
-  if (race.mine) {
-    const mine = electionDayLine(
-      "returns-mine",
-      {
-        [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
-        ...(won ?? {}),
-      },
-      moment("mine"),
-    );
-    if (mine) callLines.push(mine);
-  }
-  // Around the country: the other states' governor races that night.
+  const mine = race.mine
+    ? electionDayLine(
+        "returns-mine",
+        {
+          [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
+          ...(won ?? {}),
+        },
+        moment("mine"),
+      )
+    : null;
+  if (mine ?? call) callLines.push((mine ?? call)!);
+  steps.push({
+    lines: callLines,
+    in: places.length,
+    totals: outcomeOf(api, race),
+    places: [],
+    waiting: [],
+  });
   const nation = governorRacesTonight(core).filter(
     (row) => row.date === race.date,
   );
-  const elsewhere = nation.length
-    ? electionDayLine(
-        "returns-nation",
-        {
-          count: fact(count(nation.length)),
-          [nation.length === 1 ? "one" : "several"]: fact("yes"),
-        },
-        moment("nation"),
-      )
-    : null;
-  steps.push({
-    lines: callLines,
-    // Every seat the count filled, marked on the board beside its winner's votes.
-    totals: race.candidates.map((row) => ({
-      name: row.name,
-      votes: row.votes,
-      elected: race.winners.some((winner) => winner.id === row.id),
-    })),
-  });
+  const scene = resultsScene(core, personId);
   return {
     contestId: race.contestId,
     recordId,
     title: race.title,
     date: race.date,
     mine: race.mine,
+    voted: race.electorate,
+    places: places.length,
+    people: Object.fromEntries(
+      race.candidates.map((row) => [
+        row.id,
+        { name: row.name, face: faceOf(core, row.id, "") },
+      ]),
+    ),
     steps,
-    nation: {
-      lines: elsewhere ? [elsewhere] : [],
-      races: nation.map((row) => ({
-        state: row.state,
-        winnerParty: row.winnerParty,
-        // Whole points, as a night's returns are read; a race closer than
-        // one point keeps its tenth so it never reads "by 0 points".
-        marginPoints:
-          row.marginPoints < 1
-            ? Math.round(row.marginPoints * 10) / 10
-            : Math.round(row.marginPoints),
+    /** The other races the town counted that night, most votes first in each. */
+    others: night
+      .filter((row) => row !== race)
+      .map((row) => ({
+        title: row.title,
+        candidates: outcomeOf(api, row).map((entry) => ({
+          ...entry,
+          name: row.candidates.find((c) => c.id === entry.id)!.name,
+          face: faceOf(core, entry.id, ""),
+        })),
       })),
-    },
-    scene: resultsScene(core, personId),
+    /** Around the country: the other states' governor races that night. */
+    nation: nation.map((row) => ({
+      state: row.state,
+      winnerParty: row.winnerParty,
+      // Whole points, as a night's returns are read; a race closer than
+      // one point keeps its tenth so it never reads "by 0".
+      marginPoints:
+        row.marginPoints < 1
+          ? Math.round(row.marginPoints * 10) / 10
+          : Math.round(row.marginPoints),
+    })),
+    scene,
   };
+}
+
+/** One look at the board: what the narrator says, each candidate's votes so far, and the places. */
+interface NightStep {
+  lines: Line[];
+  in: number;
+  totals: {
+    id: string;
+    votes: number;
+    ahead?: number;
+    won?: boolean;
+    by?: number;
+  }[];
+  places: {
+    name: string;
+    cast: number;
+    votes: Readonly<Record<string, number>>;
+  }[];
+  waiting: string[];
+}
+
+/**
+ * How a race came out: each candidate's votes, who won, and by how many over
+ * the next in a race for one seat. A recount still open has nobody winning yet, only ahead.
+ */
+function outcomeOf(
+  api: CoreAPI,
+  race: ReturnType<typeof electionResults>[number],
+): NightStep["totals"] {
+  const open = recountOf(api, race.contestId)?.status === "open";
+  const by =
+    race.winners.length === 1 && race.candidates.length > 1
+      ? race.candidates[0]!.votes - race.candidates[1]!.votes
+      : 0;
+  return race.candidates.map((row) => ({
+    id: row.id,
+    votes: row.votes,
+    ...(race.winners.some((winner) => winner.id === row.id)
+      ? open
+        ? { ahead: by }
+        : { won: true, ...(by > 0 ? { by } : {}) }
+      : {}),
+  }));
 }
 
 /**
@@ -468,4 +556,24 @@ export function resultMomentOf(
           book.momentsById.get(row.momentId)?.causeId === recordId),
     )?.momentId ?? null
   );
+}
+
+/** Who the player talks to in that scene: the person who asks. */
+export function resultAsker(
+  core: CoreState,
+  director: Director,
+  personId: string,
+  momentId: string,
+): { id: string; name: string } | null {
+  const entry = director.ledger.people
+    .get(personId as PersonId)
+    ?.schedule.find((row) => row.momentId === momentId);
+  const played = entry
+    ? purposeScene(core, director, personId as PersonId, entry, { next: true })
+    : undefined;
+  if (played?.kind !== "composed") return null;
+  const { askerId } = played.scene;
+  if (askerId === personId) return null;
+  const asker = core.people.get(askerId as PersonId);
+  return asker ? { id: askerId, name: asker.givenName } : null;
 }

@@ -58,6 +58,8 @@ export type StageReason =
   | "you"
   /** Lives in the household whose home this is. */
   | "household"
+  /** Works on the player's campaign, or helps it. */
+  | "campaign"
   /** Holds a job at the organization this place belongs to. */
   | "coworker"
   /** The other person in the act the player chose (a talk, a visit). */

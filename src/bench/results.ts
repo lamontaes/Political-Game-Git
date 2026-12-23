@@ -15,9 +15,14 @@ import {
   contestOf,
   filingsInContest,
 } from "../core2/modules/elections";
+import {
+  CAMPAIGNS_MODULE_ID,
+  type CampaignRow,
+} from "../core2/modules/campaigns";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import { historyOf } from "../core2/past";
 import { corePlaceStateIdentities } from "../core2/place-lookup";
+import { roleWord } from "./card";
 import { backdropFor, peopleHere } from "./scene";
 import { hasBackdrop } from "./backdrop-places";
 import { districtWords, raceTitle } from "./race-words";
@@ -294,9 +299,25 @@ export function governorRacesTonight(core: CoreState) {
     .sort((a, b) => a.state.localeCompare(b.state));
 }
 
+/** The campaign a person ran in a race, whichever of its seats they filed for. */
+function campaignOf(
+  core: CoreState,
+  contestId: string,
+  personId: string,
+): CampaignRow | undefined {
+  if (!core.modules.has(CAMPAIGNS_MODULE_ID)) return undefined;
+  const api = coreAPI(core);
+  const campaigns = api.moduleState(CAMPAIGNS_MODULE_ID).table("campaigns");
+  for (const seat of atLargeGroup(api, contestOf(api, contestId)!)) {
+    const row = campaigns.get(`filing:${seat.id}:${personId}`);
+    if (row) return row as unknown as CampaignRow;
+  }
+  return undefined;
+}
+
 /**
  * Election night's picture: the returns party if you ran in the newest
- * election, with your household, or the polling place if you voted in it.
+ * election, with your household and your campaign's people, or the polling place if you voted in it.
  */
 export function resultsScene(core: CoreState, playerId: string) {
   const races = electionResults(core, playerId);
@@ -309,20 +330,37 @@ export function resultsScene(core: CoreState, playerId: string) {
     : scenePlaces.electionNight.voted;
   if (!hasBackdrop(place)) return null;
   const player = core.people.get(playerId)!;
-  const ids = ran
-    ? [
-        playerId,
-        ...(core.households.get(player.householdId)?.memberIds ?? []).filter(
-          (id) => id !== playerId && core.people.get(id)?.alive,
-        ),
-      ]
-    : [playerId];
+  // With a candidate: the household, then whoever works on the campaign or helps it.
+  const home = ran
+    ? [...(core.households.get(player.householdId)?.memberIds ?? [])]
+    : [];
+  const campaign = ran
+    ? campaignOf(core, newest.find((race) => race.mine)!.contestId, playerId)
+    : undefined;
+  const helpers = [
+    ...(campaign?.staffIds ?? []),
+    ...(campaign?.volunteerIds ?? []),
+  ].filter((id) => core.people.get(id)?.placeId === player.placeId);
+  const ids = [...new Set([playerId, ...home, ...helpers])].filter(
+    (id) => id === playerId || core.people.get(id)?.alive,
+  );
   const cast = ids.map((id) => {
     const row = core.people.get(id)!;
+    const helps =
+      !home.includes(id) &&
+      id !== playerId &&
+      !roleWord(core, playerId, id) &&
+      campaign?.volunteerIds.includes(id);
     return {
       id,
       name: `${row.givenName} ${row.familyName}`,
-      reason: id === playerId ? ("you" as const) : ("household" as const),
+      reason:
+        id === playerId
+          ? ("you" as const)
+          : home.includes(id)
+            ? ("household" as const)
+            : ("campaign" as const),
+      ...(helps ? { role: controls.campaignBoard.volunteer } : {}),
     };
   });
   const backdrop = backdropFor(core, place, ran ? 22 * 60 : 18 * 60);
