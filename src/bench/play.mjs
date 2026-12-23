@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
+/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image, console */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -186,8 +186,6 @@ let talkPressed = false;
 const scenesShown = new Set();
 // The scenes that failed the first time they were opened.
 const failedOnce = new Set();
-// The stop whose office panel failed to open, until it does.
-let panelFailed;
 // Set while an office panel (a meeting, the desk) holds the stop: Continue puts the panel away.
 let passPanel;
 
@@ -1055,19 +1053,29 @@ const act = (path) => onePress((press) => playOn(path, press));
 async function onePress(run) {
   if (busy) return;
   const press = (busy = Symbol("press"));
+  show("press-failed", false);
   renderPacket();
   try {
     await run(press);
   } catch (error) {
     // The server holds an open stop this page does not show (a skip raced a stop another call
-    // opened): take it back from the server so Continue shows; only a refusal with nothing held
-    // is told as it is.
-    if (!(await resyncOpenStop().catch(() => false)))
-      $("card-place").textContent = error.message;
+    // opened): take it back from the server so Continue shows. Anything else is told.
+    if (!(await resyncOpenStop().catch(() => false))) tellFailed(error);
   } finally {
     if (busy === press) busy = undefined;
     renderPacket();
   }
+}
+/**
+ * A press that failed, told beside the buttons, which work again. The reason can hold record ids
+ * and is written for whoever fixes it, so only dev mode and the console show it.
+ */
+function tellFailed(error) {
+  console.error(error);
+  closeCards();
+  $("press-failed-line").textContent = controls.time.failed;
+  $("press-failed-why").textContent = error.message;
+  show("press-failed", true);
 }
 const resumePath = (pauseId) =>
   `/api/resume?${new URLSearchParams({ kind: "stop", pauseId })}`;
@@ -1096,7 +1104,8 @@ async function playOn(path, press) {
     // A Continue already spent the stop that brought the day here, so sending it again
     // is refused as stale (every election morning reached by Continue, the second
     // request of the recorded replays): take back what the server holds instead.
-    if (path.startsWith("/api/resume")) {
+    // An hour is spent once: it isn't asked for again after the vote.
+    if (path.startsWith("/api/resume") || path.startsWith("/api/wait")) {
       if (!(await resyncOpenStop())) await refresh();
       return;
     }
@@ -1167,13 +1176,9 @@ async function holdPanel(panel, press) {
   const passed = new Promise((resolve) => (passPanel = resolve));
   busy = undefined;
   renderPacket();
-  panelFailed = undefined;
   try {
+    // One that fails is told; the server holds the stop, so Continue opens the panel again.
     await Promise.race([panel(), passed]);
-  } catch (error) {
-    // The server holds the stop until it is answered: Continue opens the panel again.
-    panelFailed = packet?.pauseId;
-    throw error;
   } finally {
     busy = press;
     passPanel = undefined;
@@ -1184,17 +1189,18 @@ async function holdPanel(panel, press) {
   }
 }
 /**
- * Show the stop the server holds for the saved life, if one is open; true when it did, false when
- * there is none or its panel has just failed to open.
+ * Show the stop the server holds for the saved life, if one is open; true when that put something
+ * new on the screen, false when there is none or the page was already showing it.
  */
 async function resyncOpenStop() {
   const held = (await api("/api/title").catch(() => undefined))?.life?.packet;
   if (held?.kind !== "stop") return false;
+  const shown = packet?.kind === "stop" && packet.pauseId === held.pauseId;
   renderPacket(held);
   await refresh();
   const moment = unseenScene(held);
   if (moment) await showStory(moment);
-  return held.pauseId !== panelFailed;
+  return Boolean(moment) || !shown;
 }
 
 // ---- The officeholder's day (OFFICE-LOCAL): the meeting and the desk ----
@@ -5323,7 +5329,7 @@ const sheets = {
       : null;
     const devBribe = devBills
       ? await devBribePanel({
-          labels: controls.devBribe,
+          labels: { ...controls.devBribe, noBill: controls.devBills.noBill },
           bodies: devBills.bodies,
           billId: devBills.billId,
           onDone: () => refresh(),

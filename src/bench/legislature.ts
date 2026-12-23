@@ -708,8 +708,13 @@ export function billPaper(core: CoreState, billId: string) {
         : {
             status: bill.status,
             passedOn: bill.passedOn ?? null,
-            // The day the bill's fate was decided: it passed, or a vote or a committee ended it.
-            decidedOn: bill.passedOn ?? bill.failedOn ?? null,
+            // The day the bill's fate was decided: its veto was beaten, it passed, or a vote or a committee ended it.
+            decidedOn:
+              (bill.status === "overridden"
+                ? core.durableLog.get(`veto-override:${bill.id}`)?.date
+                : bill.passedOn) ??
+              bill.failedOn ??
+              null,
           },
   };
 }

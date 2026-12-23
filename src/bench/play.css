@@ -1982,6 +1982,15 @@ body:not(.dev) .dev-only {
 .me .name {
   font-size: var(--t-read);
 }
+/* A press that failed, told in a row of its own under the buttons, as wide as they are. */
+.me {
+  flex-wrap: wrap;
+}
+#press-failed {
+  width: 0;
+  min-width: 100%;
+  padding: 0 0 4px 11px;
+}
 #card-place:empty {
   display: none;
 }

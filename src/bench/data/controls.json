@@ -272,8 +272,7 @@
     "offered": "Offered",
     "declined": "Not offered",
     "taken": "Taken",
-    "refused": "Refused",
-    "noBill": "Introduce a bill first."
+    "refused": "Refused"
   },
   "devWatch": {
     "trace": "Trace",
@@ -810,6 +809,7 @@
   },
   "time": {
     "stopped": "Something is waiting for you. Press Continue first.",
+    "failed": "Something went wrong and the game stopped here. You can press the button again.",
     "hour": "Hour",
     "day": "Day",
     "week": "Week",

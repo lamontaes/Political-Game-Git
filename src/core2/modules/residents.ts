@@ -3,6 +3,11 @@
  * retirement income from outside, and household purchases at local firms.
  * Each occurrence is one balanced journal entry; nothing scans the world.
  */
+import {
+  essentialsUnspentMinor,
+  heldForPlayerHome,
+} from "../player-home-money";
+import { playerHomeId } from "../player-home";
 import { addDays, dateAtAge, makeIsoDate } from "../kernel/dates";
 import {
   advanceCadence,
@@ -766,7 +771,9 @@ function spendableWithCredit(
 /**
  * What a household's living cost takes from each member who can pay it: the
  * bill's payer first, then the others living there in id order, each from what
- * they hold, until the amount is met.
+ * they hold, until the amount is met. The player's home keeps its next rent or
+ * mortgage back, once it has spent what the month's food and medicine cost
+ * (player-home-money.ts).
  */
 function livingLegs(
   core: CoreState,
@@ -778,8 +785,15 @@ function livingLegs(
     .filter((id) => id !== payerId && core.people.get(id)?.alive)
     .sort();
   const legs: { payerId: string; amount: number }[] = [];
+  const payers = [payerId, ...members];
+  const kept = heldForPlayerHome(core, householdId);
   let left = amount;
-  for (const id of [payerId, ...members]) {
+  if (kept > 0) {
+    const first = essentialsUnspentMinor(core, householdId);
+    const held = payers.reduce((n, id) => n + spendable(core, id), 0);
+    left = Math.min(amount, Math.max(first, held - kept));
+  }
+  for (const id of payers) {
     if (left <= 0) break;
     const pay = Math.min(left, spendable(core, id));
     if (pay <= 0) continue;
@@ -962,8 +976,22 @@ function settle(
   // A household's living cost it could not pay is carried and asked again each
   // day until paid (like rent), so cash that arrives after the 1st still pays it.
   const carries = flow.financeKind === FIXED_SPENDING && !countedPaid;
-  const askedBefore = carries ? flow.arrearsMinor : 0;
   if (carries && date < flow.nextAt) base = 0;
+  // The player's home doesn't fall behind on living either: a new month's bill
+  // leaves the last one's behind.
+  const payerHomeId = carries
+    ? core.people.get(flow.payerId)?.householdId
+    : undefined;
+  if (
+    base > 0 &&
+    flow.arrearsMinor > 0 &&
+    payerHomeId !== undefined &&
+    payerHomeId === playerHomeId(core)
+  ) {
+    flow.writtenOffMinor = (flow.writtenOffMinor ?? 0) + flow.arrearsMinor;
+    flow.arrearsMinor = 0;
+  }
+  const askedBefore = carries ? flow.arrearsMinor : 0;
   let requested =
     base + (flow.kind === "wages" || carries ? flow.arrearsMinor : 0);
   let paid: number;
@@ -1124,6 +1152,16 @@ function settle(
   }
   flow.lastRequestedMinor = requested;
   flow.lastPaidMinor = paid;
+  const payerHome =
+    carries && payerPerson && core.households.get(payerPerson.householdId);
+  if (payerHome) {
+    const now = date.slice(0, 7);
+    const before = payerHome.outsideLivingPaid;
+    payerHome.outsideLivingPaid = {
+      month: now,
+      minor: paid + (before?.month === now ? before.minor : 0),
+    };
+  }
   flow.lastPaidMonth = date.slice(0, 7);
   if (flow.kind === "outside-costs")
     flow.outsidePaidMinor = (flow.outsidePaidMinor ?? 0) + paid;
