@@ -90,7 +90,7 @@ it("a second yes in a primary for several seats never costs the first candidate 
       const pledges = api.moduleState(CAMPAIGNS_MODULE_ID).table("pledges");
       for (const row of pledges.rows()) pledges.remove(row.id);
       const sayYes = (f: FilingRow) => {
-        for (const voterId of residents)
+        for (const voterId of residents.filter((id) => !standing.has(id)))
           pledges.put({
             id: `${voterId}|${f.contestId}|${f.personId}`,
             voterId,
@@ -110,27 +110,10 @@ it("a second yes in a primary for several seats never costs the first candidate 
         for (const row of kept) filings.put(row);
         return votes;
       };
-      sayYes(first);
-      const one = count();
-      sayYes(second);
-      const both = count();
-      process.stdout.write(
-        `PRIMARY ${where}: ${race.length} seats, ${field.length} of ${first.party}; one yes ${one[first.personId]} and ${one[second.personId]}, two yeses ${both[first.personId]} and ${both[second.personId]}\n`,
-      );
-      expect(
-        both[first.personId]!,
-        `${where}: the first candidate's votes once residents say yes to a second`,
-      ).toBeGreaterThanOrEqual(one[first.personId]!);
-      expect(
-        both[second.personId]!,
-        `${where}: the second candidate's votes`,
-      ).toBeGreaterThan(one[second.personId]!);
-
       // One more name than there are seats never lowers the turnout: with a
       // seat for everyone there is nothing to decide, and with one name more
       // there is. Every ballot marks as many either way, so the votes count
       // the voters.
-      for (const row of pledges.rows()) pledges.remove(row.id);
       const filings = api.moduleState(ELECTIONS_MODULE_ID).table("filings");
       const names: FilingRow[] = [...field];
       while (names.length <= race.length) {
@@ -146,6 +129,7 @@ it("a second yes in a primary for several seats never costs the first candidate 
         });
       }
       expect(names.length, where).toBeGreaterThan(race.length);
+      for (const f of names) standing.add(f.personId);
       const turnout = (on: readonly FilingRow[]) => {
         for (const f of names) filings.remove(f.id);
         for (const f of on) filings.put({ ...f } as never);
@@ -161,6 +145,24 @@ it("a second yes in a primary for several seats never costs the first candidate 
         oneLoses,
         `${where}: votes once one more person stands`,
       ).toBeGreaterThanOrEqual(everyoneWins);
+
+      // Now someone will lose, so a yes to a second candidate has a vote to
+      // win: with a seat for everyone, each ballot marks them all already.
+      sayYes(first);
+      const one = count();
+      sayYes(second);
+      const both = count();
+      process.stdout.write(
+        `PRIMARY ${where}: ${race.length} seats, ${race.length + 1} of ${first.party}; one yes ${one[first.personId]} and ${one[second.personId]}, two yeses ${both[first.personId]} and ${both[second.personId]}\n`,
+      );
+      expect(
+        both[first.personId]!,
+        `${where}: the first candidate's votes once residents say yes to a second`,
+      ).toBeGreaterThanOrEqual(one[first.personId]!);
+      expect(
+        both[second.personId]!,
+        `${where}: the second candidate's votes`,
+      ).toBeGreaterThan(one[second.personId]!);
       return;
     }
   } finally {
