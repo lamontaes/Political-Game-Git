@@ -22,12 +22,13 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { advanceToFilingOpen } from "../../support/gov-test-clock";
 
 // Field experiments find door-to-door persuasion near zero on average
-// (Kalla and Broockman 2018; rapportWeight cites it). A month of knocking by a
+// (Kalla and Broockman 2018; rapportWeight says where the game parts from it).
+// A month of knocking by a
 // resident of average sociability whose platform sits at the town's median
 // voter leaves no more voters cooler than warmer beyond the spread two
-// standard errors of that many contacts allow. A shy canvasser cools everyone
-// by design (traits decide a meeting), so the canvasser is the one nearest the
-// town's mean sociability.
+// standard errors of that many contacts allow. How outgoing the canvasser is
+// sets how fast a visit wins people (campaign-door-shyness.test.ts), so the
+// canvasser is the one nearest the town's mean sociability.
 const seed = process.env.DOOR_SEED ?? randomBytes(8).toString("hex");
 const SOCIABILITY = "people-mind-v1:sociability";
 

@@ -45,7 +45,7 @@
     "rapportWeight": {
       "value": 0.15,
       "tag": "TUNABLE",
-      "source": "How much a pleasant or awkward meeting itself moves a voter's warmth, beside agreement on the platform. Checked against field-experiment persuasion effects (Kalla and Broockman 2018: near zero on average in general elections, larger in low-information local races).",
+      "source": "How much a visit between two people of average sociability moves a voter's warmth, beside agreement on the platform: none when both are as quiet as the trait scale goes, twice this when both are as outgoing. Never below zero, so only disagreeing cools a voter. The game's own number, not a real one: visits here do more than the field experiments find (Kalla and Broockman 2018: near zero on average in general elections, larger in low-information local races).",
       "spread": [0.05, 0.3]
     },
     "secondhandWeight": {
