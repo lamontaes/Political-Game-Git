@@ -2425,6 +2425,1403 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
+      "key": "outline-theme.stand.i-want-realm-name-to-license-and-tax-cannabis-sales-and-take-tha",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want {realm-name} to license and tax cannabis sales, and take that market out of the hands of the people selling it on street corners.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-licensed-store-checks-ids-and-has-to-know-what-s-in-the-packag",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A licensed store checks IDs and has to know what's in the package. A dealer in {realm-name} does neither.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.licensed-cannabis-stores-would-fill-empty-storefronts-in-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Licensed cannabis stores would fill empty storefronts in {realm-name}, add jobs and bring in tax money for public services.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.adults-in-realm-name-buy-cannabis-from-licensed-shops-today-and",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Adults in {realm-name} buy cannabis from licensed shops today, and the tax pays for public services. I'll protect that, and make sure those shops keep checking IDs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.no-tax-on-cannabis-sales-in-realm-name-could-cover-the-cost-when",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No tax on cannabis sales in {realm-name} could cover the cost when a teenager gets hooked or a driver gets behind the wheel high.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.officers-in-realm-name-have-no-simple-roadside-test-for-a-driver",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Officers in {realm-name} have no simple roadside test for a driver high on cannabis, the way they do for one who's been drinking.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-end-legal-cannabis-sales-in-realm-name-before-a-whole",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want to end legal cannabis sales in {realm-name} before a whole generation of our children grows up thinking it's normal.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-direct",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-realm-name-to-open-cannabis-stores-legal-sales-won-t-e",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want {realm-name} to open cannabis stores. Legal sales won't end the black market; people will still buy on the street to dodge the tax.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["police-and-sponsors-argue-over-licensed-cannabis-stores"],
+      "issues": [
+        "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.no-one-in-realm-name-should-have-to-pay-a-union-to-keep-a-job-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No one in {realm-name} should have to pay a union to keep a job. I want a right-to-work law that makes union dues a choice.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.a-union-in-realm-name-that-serves-its-members-well-has-nothing-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A union in {realm-name} that serves its members well has nothing to fear from letting workers choose whether to pay dues.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.companies-deciding-where-to-build-ask-whether-workers-can-be-mad",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Companies deciding where to build ask whether workers can be made to pay union dues. I want {realm-name} on their list.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-ambitious"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.workers-in-realm-name-decide-for-themselves-whether-a-union-earn",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Workers in {realm-name} decide for themselves whether a union earns their dues. I'll defend that freedom.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.a-union-in-realm-name-has-to-bargain-for-every-worker-on-the-job",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A union in {realm-name} has to bargain for every worker on the job, members or not. Those workers should help cover what that bargaining costs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.a-right-to-work-law-is-built-to-starve-unions-of-dues-in-realm-n",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A right-to-work law is built to starve unions of dues. In {realm-name}, that means lower pay and fewer people speaking up about a dangerous job.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-repeal-the-right-to-work-law-in-realm-name-it-lets-wor",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want to repeal the right-to-work law in {realm-name}. It lets workers take a union contract's gains and leave the cost to their coworkers.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.some-want-realm-name-to-pass-a-right-to-work-law-i-d-veto-it-bec",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want {realm-name} to pass a right-to-work law. I'd veto it, because it would leave workers with less say at the bargaining table when their contract is up.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "union-members-and-employers-argue-over-making-union-dues-optional"
+      ],
+      "issues": ["question:us-policy-positions:labor-workforce.right-to-work"]
+    },
+    {
+      "key": "outline-theme.stand.i-want-every-voter-in-realm-name-to-get-a-ballot-in-the-mail-bef",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want every voter in {realm-name} to get a ballot in the mail before each election, so no one misses a vote over a shift or a ride.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-ballot-at-the-kitchen-table-gives-a-voter-in-realm-name-time-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A ballot at the kitchen table gives a voter in {realm-name} time to read up on every race, not just the top of the ticket.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.mailed-ballots-in-realm-name-are-checked-and-counted-by-election",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Mailed ballots in {realm-name} are checked and counted by election officials with observers able to watch, and voters skip the long lines at the polls.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-ll-keep-mailing-every-voter-in-realm-name-a-ballot-because-vot",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'll keep mailing every voter in {realm-name} a ballot, because voting should fit around people's lives, not the other way around.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-duty-bound", "personality-v1:facet-warm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.at-the-polls-in-realm-name-a-voter-marks-a-ballot-in-a-private-b",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "At the polls in {realm-name}, a voter marks a ballot in a private booth. At a kitchen table, someone else can be looking over their shoulder.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-direct"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.voter-rolls-in-realm-name-are-never-perfectly-up-to-date-mailing",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Voter rolls in {realm-name} are never perfectly up to date. Mailing a ballot to every name on them invites mistakes we can't take back.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-voters-in-realm-name-to-ask-for-a-mail-ballot-when-they-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want voters in {realm-name} to ask for a mail ballot when they want one, instead of having one sent to every name on the rolls.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-realm-name-to-mail-every-voter-a-ballot-voters-who-nee",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want {realm-name} to mail every voter a ballot. Voters who need a mail ballot can ask for one, and the rest can vote at the polls.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": ["clerks-and-voters-argue-over-mailing-every-voter-a-ballot"],
+      "issues": [
+        "question:us-policy-positions:government-operations.all-mail-voting"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-a-law-in-realm-name-that-stops-a-company-from-selling-wha",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want a law in {realm-name} that stops a company from selling what it knows about you without asking you first.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.when-you-give-a-store-your-address-to-get-a-package-no-one-in-re",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When you give a store your address to get a package, no one in {realm-name} should have to wonder who else will end up with it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.scams-and-stolen-identities-start-with-personal-data-that-was-pa",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Scams and stolen identities start with personal data that was passed around. Protecting it in {realm-name} protects people's savings.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.companies-in-realm-name-can-t-sell-your-personal-data-without-yo",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Companies in {realm-name} can't sell your personal data without your say. I'll keep that law and make sure it's enforced.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-for",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-direct"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.a-privacy-law-written-for-the-biggest-tech-companies-lands-just",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A privacy law written for the biggest tech companies lands just as hard on a small shop in {realm-name} that keeps a list of its customers.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.rules-on-customer-data-should-be-the-same-everywhere-a-business",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Rules on customer data should be the same everywhere a business sells. A different rule in {realm-name} only means more lawyers and more costs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.i-want-to-repeal-the-data-privacy-law-in-realm-name-customers-cl",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I want to repeal the data privacy law in {realm-name}. Customers click through a consent box on every website, and the scam calls keep coming.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-direct", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
+      "key": "outline-theme.stand.some-want-realm-name-to-pass-its-own-data-privacy-law-people-can",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Some want {realm-name} to pass its own data privacy law. People can already block tracking and turn down offers, and we don't need another rulebook.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        },
+        {
+          "subject": "inaugural",
+          "role": "stand",
+          "tie": "stand",
+          "after": ["today", "contrast"],
+          "requiresFacts": [
+            "stance-against",
+            "policy:question:us-policy-positions:technology-privacy.consumer-data-privacy-law",
+            "realm-name",
+            "law-not-in-force"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story",
+      "date": "2026-12-11",
+      "elements": [
+        "advocates-and-businesses-argue-over-a-law-on-selling-customer-data"
+      ],
+      "issues": [
+        "question:us-policy-positions:technology-privacy.consumer-data-privacy-law"
+      ]
+    },
+    {
       "key": "outline-theme.question.inaugural-people-ask-me-whether-we-should-keep",
       "move": "question",
       "kind": "spoken",

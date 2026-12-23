@@ -1,0 +1,38 @@
+{
+  "id": "police-and-sponsors-argue-over-licensed-cannabis-stores",
+  "kind": "voice",
+  "summary": "Supporters of licensed cannabis sales say a licensed store checks IDs and must know what it sells, that adults already buy cannabis on the street or across the state line, and that a taxed market takes the money from dealers; opponents say the harm to young people and impaired drivers costs more than the tax brings in, that police have no simple roadside test, and that the black market stays to undercut the tax.",
+  "realLife": "At a New Hampshire Senate Judiciary Committee hearing on legal cannabis sales, sponsors said it would move the market away from criminals and that residents already bought cannabis in neighboring states, while a diocese, prevention educators, students and a former chair of a state study commission spoke of harm to young people, costs greater than the tax revenue and a black market that would persist (NHPR, Apr 21, 2023). At a Minnesota House Public Safety Committee hearing, police chiefs warned of impaired driving and traffic deaths, and a sheriff asked for a roadside test before sales began (CBS Minnesota, Mar 2, 2023).",
+  "sources": [
+    "NHPR, on the New Hampshire Senate Judiciary Committee hearing on legal cannabis sales (Apr 21, 2023)",
+    "CBS Minnesota (WCCO), on the Minnesota House Public Safety Committee hearing on legal cannabis (Mar 2, 2023)"
+  ],
+  "inGame": "A governor or a candidate for state office takes a stand for or against licensed cannabis sales to adults, in a State of the State, an inaugural or a stump speech; where licensed shops already sell cannabis, the stand is to keep them or end legal sales.",
+  "fits": ["speeches", "news"],
+  "slots": ["{realm-name}"],
+  "gates": [
+    "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+  ],
+  "weights": [],
+  "usedBy": [
+    "data/english/parts/outline-theme.json",
+    "data/english/parts/outline-local.json"
+  ],
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "An opponent says no tax a cannabis store pays covers the harm to teenagers and to the roads.",
+      "pulledBy": "stance-against on legalizing cannabis sales",
+      "writesBack": "Voters weigh tax money against harm to young people and drivers."
+    },
+    {
+      "turn": "partial",
+      "what": "A supporter answers that a licensed store checks IDs and a street dealer doesn't.",
+      "pulledBy": "stance-for on legalizing cannabis sales",
+      "writesBack": "Voters weigh a licensed market against the one already on the street."
+    }
+  ],
+  "issues": [
+    "question:us-policy-positions:business-commerce.legalize-cannabis-sales"
+  ]
+}
