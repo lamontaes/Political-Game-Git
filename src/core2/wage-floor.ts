@@ -5,11 +5,13 @@
  * one by one and the counted workers of each employer together, and each
  * raise is recorded on the law that set the wage and on the act that enacted
  * it (`lawApplied`). The jobs engine reads the same wage when it posts an
- * opening (modules/jobs.ts `wageFloor`), so a later hire is never paid under
- * it either. A repeal writes the old wage back; pay already raised stays.
+ * opening (modules/jobs.ts `wageFloor`), and an opening already posted under
+ * it is raised to it the same day (`raiseOpeningsToFloor`), so a later hire is
+ * never paid under it either. A repeal writes the old wage back; pay already raised stays.
  */
 import exempt from "./data/laws/minimum-wage-exempt.json" with { type: "json" };
 import { lawApplied } from "./law-reach/applied";
+import { raiseOpeningsToFloor } from "./jobs-writes";
 import { LAWS_MODULE_ID, lawInForce, stateLawInForce } from "./modules/laws";
 import { placeStateKey } from "./place-map";
 import { residentsRuntime } from "./residents-reads";
@@ -37,7 +39,8 @@ export function minimumWageExempt(
 }
 
 /**
- * Raise every job in the town paying under the minimum wage now in force.
+ * Raise every job in the town, held or advertised, paying under the minimum
+ * wage now in force.
  * Jobs at an employer outside the town's chain keep their own law.
  */
 export function raiseToFloor(
@@ -52,8 +55,12 @@ export function raiseToFloor(
   const act = cause ?? (governing ? actOf(api, governing) : undefined);
   for (const commitment of [...core.work.commitments.values()])
     raiseOne(api, commitment.id, source, act);
-  // The counted residents' jobs in town rise too (two-level population).
   const floor = lawInForce(api, "minimum-wage").value;
+  if (floor !== null)
+    raiseOpeningsToFloor(api, floor, (jobId, employerId) =>
+      minimumWageExempt(core, jobId, employerId),
+    );
+  // The counted residents' jobs in town rise too (two-level population).
   const rt = residentsRuntime(core);
   if (floor === null || !rt) return;
   // Each employer's wage flow is recomputed once; a counted job no wage flow
