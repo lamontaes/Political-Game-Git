@@ -146,18 +146,24 @@ it("a second yes in a primary for several seats never costs the first candidate 
         `${where}: votes once one more person stands`,
       ).toBeGreaterThanOrEqual(everyoneWins);
 
-      // Now someone will lose, so a yes to a second candidate has a vote to
-      // win: with a seat for everyone, each ballot marks them all already.
+      // Now someone will lose. The residents say yes to everyone but the
+      // second candidate, then to the first alone, then to the first and the
+      // second: a town may be a handful of a district's voters, and they may
+      // like the second already, so the second's votes are read against
+      // ballots their neighbors' yeses had filled.
+      const second = names[1]!;
+      const forget = () => {
+        for (const row of pledges.rows()) pledges.remove(row.id);
+      };
+      for (const f of names) if (f !== second) sayYes(f);
+      const others = count();
+      forget();
       sayYes(first);
       const one = count();
-      // Said to the one trailing, whom not every ballot marks already.
-      const second = names
-        .slice(1, race.length + 1)
-        .sort((a, b) => one[a.personId]! - one[b.personId]!)[0]!;
       sayYes(second);
       const both = count();
       process.stdout.write(
-        `PRIMARY ${where}: ${race.length} seats, ${race.length + 1} of ${first.party}; one yes ${one[first.personId]} and ${one[second.personId]}, two yeses ${both[first.personId]} and ${both[second.personId]}\n`,
+        `PRIMARY ${where}: ${race.length} seats, ${race.length + 1} of ${first.party}; yes to the first ${one[first.personId]} and ${one[second.personId]}, to all but the second ${others[second.personId]}, to both ${both[first.personId]} and ${both[second.personId]}\n`,
       );
       expect(
         both[first.personId]!,
@@ -166,7 +172,7 @@ it("a second yes in a primary for several seats never costs the first candidate 
       expect(
         both[second.personId]!,
         `${where}: the second candidate's votes`,
-      ).toBeGreaterThan(one[second.personId]!);
+      ).toBeGreaterThan(others[second.personId]!);
       return;
     }
   } finally {
