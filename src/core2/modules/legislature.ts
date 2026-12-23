@@ -1015,7 +1015,8 @@ function reasonToCome(
  * to the agenda that day the one member with the most reason comes, about the
  * one they care most about, so a long agenda never brings a line of visitors.
  * A player who has said how they vote, signed on to the bill or been asked
- * about it already is not asked. A bill is weighed once in each chamber.
+ * about it already is not asked. A bill is weighed once in each chamber, and
+ * its row goes when no agenda ahead holds it.
  */
 function membersComeAbout(api: CoreAPI): void {
   const player =
@@ -1024,6 +1025,7 @@ function membersComeAbout(api: CoreAPI): void {
   if (!player || !api.state.people.get(player)?.alive) return;
   const weighed = table(api, "visitsWeighed");
   const today = makeIsoDate(api.state.date);
+  const ahead = new Set<string>();
   for (const term of servingTermsOf(api, player)) {
     const chamber = term.officeId;
     let most: { ask: AskAhead; reason: number } | undefined;
@@ -1032,6 +1034,7 @@ function membersComeAbout(api: CoreAPI): void {
     for (const floorDate of new Set(floorDates.filter((day) => day > today)))
       for (const bill of floorAgendaOn(api, floorDate)) {
         const id = `${bill.id}|${chamber}`;
+        ahead.add(id);
         if (
           chamberNow(api, bill) !== chamber ||
           weighed.get(id) ||
@@ -1082,6 +1085,9 @@ function membersComeAbout(api: CoreAPI): void {
       ),
     );
   }
+  // A bill no agenda ahead holds has nothing left to come about.
+  for (const row of weighed.rows())
+    if (!ahead.has(row.id)) weighed.remove(row.id);
 }
 
 /**
