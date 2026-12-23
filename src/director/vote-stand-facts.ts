@@ -12,7 +12,8 @@
  *
  * - `acted` and `voted-yes` / `voted-no`: they have voted, and which way (a
  *   cause that sets its own `voted-*` keeps it);
- * - `bill-passed` / `bill-failed`: what the chamber did, from its count;
+ * - `bill-passed` / `bill-failed`: what the chamber did, from its count
+ *   (neither while a veto stands);
  * - `body`: the body said short ("the council"), from its office row;
  * - `reason-*`: every part of their position said aloud that leans the way
  *   they voted, the floor's reasons (`own-view`, `people`, `own-bill`, the
@@ -39,6 +40,7 @@ import {
   chambersOf,
   floorCountOf,
   LEGISLATURE_MODULE_ID,
+  vetoed,
   votesOn,
 } from "../core2/modules/legislature";
 import { OFFICES_MODULE_ID, officeById } from "../core2/modules/offices";
@@ -83,7 +85,9 @@ export function voteStandFacts(
   facts.acted = yes;
   facts[`voted-${own.vote}`] ??= yes;
   const count = chamber ? floorCountOf(api, bill.id, chamber) : null;
-  if (count) facts[count.carried ? "bill-passed" : "bill-failed"] = yes;
+  // A chamber that carried a bill since vetoed neither passed it into law nor voted it down.
+  if (count && !vetoed(api, bill.id))
+    facts[count.carried ? "bill-passed" : "bill-failed"] = yes;
   const body = bodySaid(core, chamber);
   if (body) facts.body = { text: body, sourceRecordIds: [chamber!, voteId] };
 

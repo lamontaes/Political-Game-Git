@@ -667,6 +667,7 @@
         "tests/src/core2/effects-end-to-end.test.ts",
         "tests/src/core2/employer-taxes-counted.test.ts",
         "tests/src/core2/enact-law-ids.test.ts",
+        "tests/src/core2/override-is-law.test.ts",
         "tests/src/core2/energy-assistance.test.ts",
         "tests/src/core2/executive-head-records.test.ts",
         "tests/src/core2/executive.test.ts",
