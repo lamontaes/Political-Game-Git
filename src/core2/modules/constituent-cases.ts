@@ -46,7 +46,12 @@ import { countedLean } from "./views-reads";
 import { keepsWhy } from "../why-kept";
 import { isExplicitlyControlledPersonV1 } from "../player-control-state-v1";
 import { STAFF_MODULE_ID, staffDecision } from "./staff";
-import { askedForWork, JOBS_MODULE_ID, recordReferral } from "./jobs";
+import {
+  askedForWork,
+  JOBS_MODULE_ID,
+  outOfCivilianWork,
+  recordReferral,
+} from "./jobs";
 import { allCountedSeekers } from "../jobs-reads";
 import { referCustody, servingCustodyOf } from "./justice";
 import { residentsRuntime } from "../residents-reads";
@@ -277,7 +282,7 @@ function jobsToday(state: Readonly<CoreState>, personId: string) {
     );
 }
 
-/** Being out of work as a problem: how hard it presses on someone with no job, or nothing where they have one. */
+/** Being out of work as a problem: how hard it presses on someone with no job, or nothing where they have one or couldn't take one. */
 function lookingForWork(
   api: CoreAPI,
   person: Readonly<PersonState>,
@@ -285,6 +290,9 @@ function lookingForWork(
   if (
     jobsToday(api.state as CoreState, person.id).length ||
     person.jobId ||
+    // Someone in prison or in military quarters is in no labor market to look in.
+    (api.state.modules.has(JOBS_MODULE_ID) &&
+      outOfCivilianWork(api, person.id)) ||
     ageOn(person, api.state.date) >= campaignParameter("caseRetirementAge")
   )
     return null;

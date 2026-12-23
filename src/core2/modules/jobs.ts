@@ -263,7 +263,7 @@ const core = (api: CoreAPI) => api.state as CoreState;
  * in an institution or in military quarters (group quarters outside the
  * civilian labor force), the rule the counted tier reads from a room's type.
  */
-function outOfCivilianWork(api: CoreAPI, personId: string): boolean {
+export function outOfCivilianWork(api: CoreAPI, personId: string): boolean {
   const c = core(api);
   const person = c.people.get(personId);
   if (
