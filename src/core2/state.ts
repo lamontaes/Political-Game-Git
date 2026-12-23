@@ -4,7 +4,7 @@ import {
   unbuiltHolderOf,
 } from "./husk-promoters";
 import { refreshOfficeStaff } from "./civic-inputs";
-import { initialPersonState } from "./person-state";
+import { linkCountedPartners, initialPersonState } from "./person-state";
 import {
   CLOSENESS,
   lastMetOnRow,
@@ -124,7 +124,7 @@ import {
 import { recordStopgapsIn, stopgap } from "./stopgaps";
 import { initialFocusPeople } from "./focus";
 import { nativityFact } from "./nativity";
-import { spacedSiblingBirths } from "./sibling-births";
+import { moveSiblingsAround } from "./sibling-births";
 import { distinctSiblingGivenName } from "./sibling-names";
 import type {
   ActOffer,
@@ -1637,20 +1637,8 @@ export function coreAPI(core: CoreState): CoreAPI {
       actor.looks = { ...(actor.looks ?? {}), ...identity.looks };
       if (chosenOrigin && drawnOrigin && chosenOrigin !== drawnOrigin)
         familyTakesChosenOrigin(core, actor.id, drawnOrigin, chosenOrigin);
-      // Brothers and sisters stay born months apart from the chosen birthday:
-      // one drawn too close moves, keeping their age where their year allows.
-      const siblings = (actor.pastFacts ?? []).flatMap((fact) => {
-        const other =
-          fact.kind === "family:sibling" && fact.facts?.otherPersonId
-            ? core.people.get(fact.facts.otherPersonId)
-            : undefined;
-        return other ? [other] : [];
-      });
-      const births = spacedSiblingBirths(
-        core.startedAt,
-        siblings.map((row) => row.birthDate),
-        [identity.birthDate],
-      );
+      // Brothers and sisters are born months from the chosen birthday (sibling-births.ts).
+      const siblings = moveSiblingsAround(core, actor, identity.birthDate);
       // Nobody else in the player's family carries the chosen full name: the
       // household and relatives who took the family name keep their given
       // names, and the brothers and sisters are renamed around them.
@@ -1671,8 +1659,7 @@ export function coreAPI(core: CoreState): CoreAPI {
             : [];
         }),
       ];
-      siblings.forEach((row, i) => {
-        row.birthDate = births[i]!;
+      siblings.forEach((row) => {
         // A brother or sister living elsewhere carries the family name too (C27).
         if (row.familyName === drawn) row.familyName = family;
         if (!row.alive) return;
@@ -2490,6 +2477,7 @@ export function fillInPerson(core: CoreState, personId: PersonId): PersonState {
       refreshOfficeStaff(core, job.organizationId);
     }
   }
+  linkCountedPartners(core, record.partners);
   // Their economic life moves from the merged flows to their own records.
   const released = releaseResidentHousehold(core, record);
   if (released.accountId) {

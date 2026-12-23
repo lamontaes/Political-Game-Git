@@ -471,6 +471,11 @@ jobs:
         timeout-minutes: 8
         run: node --import tsx tests/src/bench/skip-open-stop.browser.mjs
 
+      - name: A scene that comes due plays whole, however fast the player presses
+        if: always()
+        timeout-minutes: 12
+        run: node --import tsx tests/src/bench/scene-plays-whole.browser.mjs
+
       - name: Pressing a vote twice in a meeting votes once
         if: always()
         timeout-minutes: 8
