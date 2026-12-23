@@ -20,9 +20,10 @@ const facesDrawn = (page) =>
 
 /**
  * How the races on the page stand: whether its two columns could stand more evenly with the same races
- * in the same order, in how many places the page says how many to pick, and how many sizes the office beside a face has.
+ * in the same order, in how many places the page says how many to pick, how many sizes the office beside a face
+ * has, and how many races nobody runs in still ask for a vote.
  */
-const pageShape = (page, lastPage) =>
+export const pageShape = (page, lastPage = false) =>
   page.evaluate((lastPage) => {
     const paper = document.querySelector("#ballot .ballot-sheet");
     const left = paper.getBoundingClientRect();
@@ -61,6 +62,11 @@ const pageShape = (page, lastPage) =>
         taller(split) > even + 2,
       picksUnder: under.size,
       officeSizes: sizes.size,
+      picksFromNobody: races.filter(
+        (race) =>
+          !race.querySelector(".ballot-choice") &&
+          /vote for/i.test(race.textContent),
+      ).length,
     };
   }, lastPage);
 
@@ -115,8 +121,8 @@ export async function checkBallotPages(page) {
     }
     assert.deepEqual(
       await pageShape(page, turn > 0 && !(await more.isVisible())),
-      { lopsided: false, picksUnder: 1, officeSizes: 1 },
-      `page ${turn + 1} stacks its races in one column, says how many to pick in two places, or sizes an office two ways`,
+      { lopsided: false, picksUnder: 1, officeSizes: 1, picksFromNobody: 0 },
+      `page ${turn + 1} stacks its races in one column, says how many to pick in two places, sizes an office two ways, or asks for a vote where nobody runs`,
     );
     if (process.env.BALLOT_SHOTS) {
       await page.waitForFunction(() =>

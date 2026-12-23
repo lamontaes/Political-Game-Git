@@ -13,6 +13,7 @@ import { drawPlace } from "../../../scripts/core2-year/place.ts";
 import { electionInYear } from "../../../src/core2/elections-calendar.ts";
 import { gameStartDate } from "../../../src/core2/game-start.ts";
 import { placeStateKey } from "../../../src/core2/place-map.ts";
+import { pageShape } from "../../support/ballot-pages.mjs";
 import { finishTalk, startLife } from "../../support/start-life.mjs";
 import { toElectionDay, toThePolls } from "../../support/to-the-polls.mjs";
 
@@ -142,6 +143,13 @@ async function ballotFailsThenWorks() {
   }
   assert.ok(scene, `no ballot to press: ${passed.join("; ")}`);
   await toThePolls(page);
+  await page.locator("#ballot .ballot-know .ballot-person").first().waitFor();
+  assert.deepEqual(await pageShape(page), {
+    lopsided: false,
+    picksUnder: 1,
+    officeSizes: 1,
+    picksFromNobody: 0,
+  });
   const told = page.locator("#ballot-failed");
   const marks = () =>
     page.locator('#ballot .ballot-choice[aria-pressed="true"]').count();
