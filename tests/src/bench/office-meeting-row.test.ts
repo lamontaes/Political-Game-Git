@@ -10,7 +10,7 @@ import { leaveHoldsToCharacter, officeView } from "../../../src/bench/office";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
-import { meetRowWords } from "../../../src/bench/ui/office-screen.mjs";
+import { actRow, meetRowWords } from "../../../src/bench/ui/office-screen.mjs";
 
 // "What you have done" on Your office read "1 hours" and named nobody for a
 // department-head meeting (pool item office-acts-row-says-1-hours). The engine
@@ -42,6 +42,7 @@ describe("a department-head meeting at a place drawn from all 56", () => {
     setBookkeeping(false);
     const passedOver: string[] = [];
     let tested = "";
+    const kindsRead = new Set<string>();
     for (let draw = 0; draw < 6 && !tested; draw += 1) {
       const place = drawPlace(
         draw === 0 ? seed : `${seed}:${draw}`,
@@ -79,6 +80,15 @@ describe("a department-head meeting at a place drawn from all 56", () => {
           ...player.resume({ kind: "stop", pauseId: result.packet.pauseId }),
         };
       }
+      // Every other act of the mayor's reads in words or not at all, the yearly
+      // address among them (Story's first play, point 55).
+      for (const act of officeView(w.core, mayor).acts) {
+        if (act.kind === "meet-department-head") continue;
+        const row = actRow(act, controls.officeStops);
+        const note = `${place.name} (${place.seed}): ${act.kind} "${act.detail}" reads "${row}"`;
+        kindsRead.add(act.kind);
+        expect(row, note).toMatch(/^([A-Z][a-z]+( [a-z]+)*( · )?)*$/);
+      }
       const meetings = officeView(w.core, mayor).acts.filter(
         (a) => a.kind === "meet-department-head",
       ) as Array<{ detail: string; recordId: string; withName: string }>;
@@ -107,7 +117,7 @@ describe("a department-head meeting at a place drawn from all 56", () => {
       `no drawn place gave a meeting; passed over: ${passedOver.join("; ")}`,
     ).not.toBe("");
     process.stdout.write(
-      `office meeting row: ${tested} (seed ${seed}); passed over: ${passedOver.join("; ") || "none"}\n`,
+      `office meeting row: ${tested} (seed ${seed}); acts read: ${[...kindsRead].sort().join(", ")}; passed over: ${passedOver.join("; ") || "none"}\n`,
     );
   }, 600_000);
 });

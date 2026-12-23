@@ -6,11 +6,10 @@ import { ageOnDate } from "../core2/kernel/dates";
 import { coreAPI, fillInPerson } from "../core2/state";
 import { termsOfPerson, townSeats } from "../core2/modules/offices";
 import { upcomingMeeting } from "../core2/modules/office-day";
-import { workSpansOnDateV1 } from "../core2/work-spans-v1";
 import { organizationName } from "../director/words";
 import { backdropStaging } from "./staging";
 import { backdropFor, orgPlace, workersAt, peopleHere } from "./scene";
-import { isOnShift } from "./shift";
+import { isOnShift } from "../director/shift";
 import { hasBackdrop } from "./backdrop-places";
 import type { PlayerPacketV1 } from "../core2/modules/world";
 import type { CoreState } from "../core2/types";
@@ -313,26 +312,6 @@ export function townPlaces(
         });
   }
   return [...tied, ...biggest].slice(0, LISTED);
-}
-
-/**
- * The minute spans one person is at work on a date, from their own work
- * records (the ones that decide who is there now); empty on a day off, and
- * null where the records hold no hours for them.
- */
-export function workSpansOf(
-  core: CoreState,
-  personId: string,
-  date: string,
-): { startMinute: number; endMinute: number }[] | null {
-  try {
-    return workSpansOnDateV1(coreAPI(core), {
-      controlledPersonId: personId,
-      date,
-    }).owners.flatMap((owner) => owner.spans);
-  } catch {
-    return null;
-  }
 }
 
 /** Look in on a place: its picture at this hour and whoever is working there. */

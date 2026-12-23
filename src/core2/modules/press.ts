@@ -767,6 +767,12 @@ const PRESS_MODULE: CoreModule & CountedNewsModule = {
     // An exposure the paper holds for comment goes on the wire when it runs
     // (runExposure), so no desk prints it before the one exposed is asked.
     if (event.kind === "press.exposed" && event.facts?.runsOn) return;
+    // One story of one thing: a seat taken by succession is told by the
+    // succession's own record, which says who left it and why. The seat was
+    // filled the day it fell vacant, so no desk prints that it is empty.
+    if (event.facts?.reportedBy) return;
+    if (event.kind === "succession" && event.facts?.vacatedBy)
+      table(api, "wire").remove(event.facts.vacatedBy);
     const chain = lawChain(api);
     const item = wireItem(api, event, {
       placeId: chain.townPlaceId,
@@ -4598,6 +4604,25 @@ export function storiesOfWire(
   return table(api, "stories").query("byWire", [
     wireId,
   ]) as unknown as PrintedStory[];
+}
+
+/** The post someone holds at an outlet, by its title, wherever they live and whoever pays them; null for anyone else. */
+export function pressPostOf(
+  api: CoreAPI,
+  personId: string,
+): { readonly title: string; readonly outlet: string } | null {
+  if (!api.state.modules.has(PRESS_MODULE_ID)) return null;
+  const row = table(api, "staff").get(personId) as unknown as
+    StaffRow | undefined;
+  const role = row && STAFF_ROLES.find((each) => each.id === row.role);
+  const outlet =
+    row &&
+    (table(api, "outlets").get(row.outletId) as unknown as
+      OutletRow | undefined);
+  if (!role || !outlet) return null;
+  const named = api.state.organizations.get(outlet.organizationId);
+  if (!named) throw new Error(`The outlet ${outlet.id} has no organization.`);
+  return { title: role.title, outlet: named.name };
 }
 
 /** A town outlet's people: its head and reporters, with their roles. */

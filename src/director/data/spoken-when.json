@@ -27,5 +27,18 @@
     },
     { "upToDays": 400, "said": "last year", "gap": "long", "since": true },
     { "upToDays": 100000, "said": "years ago", "gap": "long", "since": false }
-  ]
+  ],
+  "otherYear": {
+    "next": "{day} next year",
+    "last": "{day} last year",
+    "ahead": "{day}, {span} from now",
+    "ago": "{day}, {span} ago",
+    "spans": [
+      { "underMonths": 16, "said": "a little over a year" },
+      { "underMonths": 21, "said": "about a year and a half" },
+      { "underMonths": 24, "said": "almost two years" }
+    ],
+    "years": "about {count} years",
+    "half": "{count} and a half"
+  }
 }

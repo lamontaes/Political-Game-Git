@@ -476,6 +476,7 @@
         "src/core2/civic-inputs.ts",
         "tests/src/core2/staff-dismissal-after-attendance.test.ts",
         "tests/src/core2/staff-player-clock.test.ts",
+        "tests/src/core2/president-dies.test.ts",
         "tests/src/core2/succession.test.ts"
       ]
     },
@@ -666,6 +667,7 @@
         "tests/src/core2/effects-end-to-end.test.ts",
         "tests/src/core2/employer-taxes-counted.test.ts",
         "tests/src/core2/enact-law-ids.test.ts",
+        "tests/src/core2/override-is-law.test.ts",
         "tests/src/core2/energy-assistance.test.ts",
         "tests/src/core2/executive-head-records.test.ts",
         "tests/src/core2/executive.test.ts",
@@ -956,6 +958,7 @@
       "name": "Households and people",
       "entry": [
         "src/core2/person-invented-age.ts",
+        "src/core2/parent-ages.ts",
         "src/core2/modules/people.ts",
         "src/core2/modules/residents.ts",
         "src/core2/modules/life.ts",
@@ -1080,6 +1083,7 @@
         "src/core2/event-id-retention.ts",
         "src/core2/estates.ts",
         "src/core2/sibling-births.ts",
+        "src/core2/parent-ages.ts",
         "src/core2/retirement-claim.ts",
         "src/core2/resting-stress.ts",
         "src/core2/representative-sample.ts",
@@ -1245,6 +1249,10 @@
         "tests/src/core2/saving-weight-draw.test.ts",
         "tests/src/core2/school.test.ts",
         "tests/src/core2/sibling-births.test.ts",
+        "tests/src/core2/parents-near-chosen-birthday.test.ts",
+        "tests/src/core2/parents-near-in-age.test.ts",
+        "tests/src/core2/parents-near-in-play.test.ts",
+        "tests/support/parents-near.ts",
         "tests/src/core2/sibling-names.test.ts",
         "tests/src/core2/sitting-closeness.test.ts",
         "tests/src/core2/owner-doors.test.ts",
@@ -1301,13 +1309,17 @@
         "src/core2/housing-property-tax.ts",
         "src/core2/housing-mortgages.ts",
         "src/core2/housing-reads.ts",
-        "src/core2/housing-writes.ts"
+        "src/core2/housing-writes.ts",
+        "src/core2/player-home.ts",
+        "src/core2/player-home-money.ts"
       ],
       "paths": [
         "src/core2/modules/housing.ts",
         "src/core2/modules/homeless-count.ts",
         "src/core2/housing-*.ts",
         "src/core2/hud-rents.ts",
+        "src/core2/player-home.ts",
+        "src/core2/player-home-money.ts",
         "tests/src/core2/housing.test.ts",
         "tests/src/core2/renter-housing-pull.test.ts"
       ]

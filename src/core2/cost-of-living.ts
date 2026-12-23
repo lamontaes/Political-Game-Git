@@ -20,6 +20,11 @@
  * unbought; it is never a debt. Each seller's sale goes through the sales tax
  * at the seller's place, so sales-tax laws still collect.
  */
+import {
+  dailyPay,
+  essentialsUnspentMinor,
+  heldForPlayerHome,
+} from "./player-home-money";
 import { transfer } from "./accounts";
 import { daysBetween, makeIsoDate, lastDayOfMonth } from "./kernel/dates";
 import type { FinanceContractInput } from "./modules/finance";
@@ -236,19 +241,10 @@ export function mainBalance(core: CoreState, ownerId: string): number {
   return Math.max(0, owner.liquidMinor - allocated);
 }
 
-/** The members' current daily pay, from their open jobs. */
-function dailyPay(core: CoreState, memberIds: readonly string[]): number {
-  let pay = 0;
-  for (const id of memberIds) {
-    const job = core.jobs.get(core.people.get(id)?.jobId ?? "");
-    if (job && job.endsAt === undefined) pay += job.wageDailyMinor;
-  }
-  return pay;
-}
-
 /**
  * What the household keeps back for its home before it spends on everyday
- * living (rent or mortgage first): any arrears, and each payment that falls due
+ * living (rent or mortgage first; in the player's home, after what food and
+ * medicine cost): any arrears, and each payment that falls due
  * by its next everyday day (one due that day is paid before it spends), less
  * the members' pay due in before then. A payment already made today has moved
  * its due date on, so it is counted once, against the month's pay. The
@@ -271,7 +267,7 @@ export function housingKeptBack(
   const payIn =
     dailyPayMinor *
     Math.max(0, daysBetween(makeIsoDate(core.date), makeIsoDate(until)));
-  return Math.max(0, owed - payIn);
+  return Math.max(0, owed - payIn, heldForPlayerHome(core, householdId));
 }
 
 function settle(
@@ -336,7 +332,12 @@ function settle(
     nextMonth(plan.dueAt, plan.billingDay),
     pay,
   );
-  const budget = Math.max(0, Math.min(requestedMinor, held - keptBack));
+  // The player's home spends what food and medicine cost before its rent.
+  const first = Math.min(held, essentialsUnspentMinor(core, plan.householdId));
+  const budget = Math.max(
+    0,
+    Math.min(requestedMinor, Math.max(first, held - keptBack)),
+  );
   let paidTotal = 0,
     left = budget,
     payer = 0;

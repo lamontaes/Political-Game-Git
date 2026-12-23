@@ -170,7 +170,8 @@
   },
   "opening": {
     "news": "News",
-    "closeNews": "Close the news"
+    "closeNews": "Close the news",
+    "closeYou": "Close"
   },
   "person": {
     "whoIs": "Who {lower} is",
@@ -271,8 +272,7 @@
     "offered": "Offered",
     "declined": "Not offered",
     "taken": "Taken",
-    "refused": "Refused",
-    "noBill": "Introduce a bill first."
+    "refused": "Refused"
   },
   "devWatch": {
     "trace": "Trace",
@@ -614,6 +614,13 @@
       "item-veto": "veto items in a bill"
     },
     "townActDetail": {
+      "case": {
+        "help": "helped",
+        "decline": "turned away"
+      },
+      "talk-to-colleague": {
+        "asked": "asked"
+      },
       "attend": {
         "0": "nothing was on the agenda",
         "attend:items": "items were on the agenda"
@@ -798,6 +805,7 @@
   },
   "time": {
     "stopped": "Something is waiting for you. Press Continue first.",
+    "failed": "Something went wrong and the game stopped here. You can press the button again.",
     "hour": "Hour",
     "day": "Day",
     "week": "Week",
@@ -1249,9 +1257,6 @@
   },
   "here": {
     "more": "and {count} more"
-  },
-  "tv": {
-    "live": "Live"
   },
   "talkBox": {
     "noLie": "There is nothing false you could say here.",

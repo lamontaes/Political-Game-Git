@@ -31,6 +31,7 @@ import {
   campaignAct,
   campaignDay,
   campaignView,
+  outingScene,
 } from "../../../src/bench/campaign";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { townResidentsByCash } from "../../support/resident-adults-test-kit";
@@ -155,12 +156,12 @@ function checkCanvass(
     voters.size,
   );
   if (voters.size > 0) {
-    expect(taken.scene?.place, where).toMatch(/^door-knocking-/);
+    expect(new Set(taken.met), where).toEqual(voters);
+    expect(outingScene(core, personId, taken, new Set()).place, where).toMatch(
+      /^door-knocking-/,
+    );
   } else {
-    expect(
-      taken.scene,
-      `no scene when nobody answered: ${where}`,
-    ).toBeUndefined();
+    expect(taken.met, `no one met when nobody answered: ${where}`).toEqual([]);
     expect(taken.households, where).toEqual([]);
   }
   return voters.size > 0;

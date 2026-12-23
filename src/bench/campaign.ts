@@ -26,6 +26,7 @@ import {
 import type { Stance } from "../core2/campaign-data";
 import {
   campaignDayChoices,
+  campaignDayOpen,
   raceLive,
   campaignLog,
   contestStanding,
@@ -1027,16 +1028,24 @@ function outingPeople(
   return [...new Set(ids)].filter((id) => core.people.get(id)?.alive);
 }
 
+/** A campaign day out: what it was, whom it met and the day. */
+export interface CampaignOuting {
+  readonly kind: CampaignDayKind;
+  readonly met: readonly string[];
+  readonly date: string;
+}
+
 /**
  * Doors and calls where they happen: the street the first household that answered
  * lives on (by its kind of dwelling) or the phone bank, the candidate up front;
  * a donor meeting in the host's (the first person met's) living room, in the evening.
  */
-function outingScene(
+export function outingScene(
   core: CoreState,
   personId: string,
-  kind: CampaignDayKind,
-  met: readonly string[],
+  { kind, met }: Omit<CampaignOuting, "date">,
+  /** Those of them with something to say to the player, who come first. */
+  speaking: ReadonlySet<string>,
 ) {
   const first = core.people.get(met[0] ?? "")?.householdId ?? "";
   const dwelling = (first && dwellingKind(coreAPI(core), first)) || "house";
@@ -1061,7 +1070,12 @@ function outingScene(
         return {
           id,
           name: `${row.givenName} ${row.familyName}`,
-          reason: id === personId ? ("you" as const) : ("reached" as const),
+          reason:
+            id === personId
+              ? ("you" as const)
+              : speaking.has(id)
+                ? ("moment" as const)
+                : ("reached" as const),
         };
       }),
     ),
@@ -1103,6 +1117,19 @@ export function debateAccept(
   return {
     accepted: core.durableLog.has(`${DEBATE_ACCEPTED_EVENT}:${debateId}`),
   };
+}
+
+/** The hours one of the campaign day's choices takes where the player can take it today, or undefined. */
+export function campaignDayHours(
+  core: CoreState,
+  personId: string,
+  filingId: string,
+  kind: string,
+): number | undefined {
+  const api = coreAPI(core);
+  if (campaignFor(api, filingId).candidateId !== personId) return undefined;
+  const choice = campaignDayOpen(api, filingId).find((c) => c.kind === kind);
+  return choice?.available ? choice.hours : undefined;
 }
 
 /** The player takes one of the campaign day's choices; the engine runs it and every dollar goes through its journal. */
@@ -1192,7 +1219,8 @@ export function campaignDay(
   return {
     calls,
     callsLine,
-    ...(met.length ? { scene: outingScene(core, personId, kind, met) } : {}),
+    /** The people the outing met, whom its scene shows (`goOutWith`). */
+    met,
     households: [
       ...new Set(met.map((id) => core.people.get(id)?.householdId ?? "")),
     ].filter(Boolean),

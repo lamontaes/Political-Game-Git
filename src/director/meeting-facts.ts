@@ -53,9 +53,13 @@ const MEETING_TYPES: readonly string[] = ["first-meeting", "becoming-friends"];
 /** A party the rolls name only as a ballot line, not a party people belong to. */
 const NOT_A_PARTY = /^(blank|others?)$/i;
 
-/** A party as people name it: "the Democratic Party". */
-function partySaid(name: string): string {
-  return /party$/i.test(name) ? name : `${name} Party`;
+/**
+ * A party as people name it: "the Democratic Party". A name that already says
+ * it's a party ("Partido Popular Democrático") stays as it is. Every `party`
+ * fact a scene's line reads is said this way, so a line says "the {party}".
+ */
+export function partySaid(name: string): string {
+  return /^partido\b|\bparty$/i.test(name) ? name : `${name} Party`;
 }
 
 /** The children of a person's household, alive, other than the two in the scene. */

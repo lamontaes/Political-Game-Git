@@ -140,6 +140,7 @@ import {
 export {
   OFFICES_MODULE_ID,
   allOffices,
+  endedTermsOnSeat,
   isOutsideOffice,
   officeById,
   officeholderIds,
@@ -601,18 +602,6 @@ export function allTerms(api: CoreAPI): readonly TermRow[] {
 export function termCount(api: CoreAPI): number {
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return 0;
   return table(api, "terms").size;
-}
-
-/** The terms a seat's holders have left (a seat's history, newest by end date), none where the seat never had a holder. */
-export function endedTermsOnSeat(
-  api: CoreAPI,
-  seatId: string,
-): readonly TermRow[] {
-  if (!api.state.modules.has(OFFICES_MODULE_ID)) return [];
-  return table(api, "terms").query("bySeatStatus", [
-    seatId,
-    "ended",
-  ]) as unknown as TermRow[];
 }
 
 /** The offices that cover the town: its own, its township's and its county's (the `byTown` index). */
@@ -2284,6 +2273,11 @@ export type SuccessorProvider = (
   readonly personId: string;
   readonly party: string | null;
   readonly reached: string;
+  /**
+   * The provider's own record, where one who holds another office rises into
+   * this one and that record is the news of it.
+   */
+  readonly reportedBy?: string;
   readonly then?: () => void;
 } | null;
 
@@ -2369,9 +2363,12 @@ function recordFill(
     readonly winnerIdentity: TermRow["identity"];
     readonly resultId: string;
   },
+  /** The record that already carries the news of it (a succession). */
+  reportedBy?: string,
 ): void {
   const date = api.state.date;
-  const id = `took-office:${seat.id}:${date}`;
+  // A succession is its own record, since a seat can pass twice in a day.
+  const id = `took-office:${reportedBy ?? `${seat.id}:${date}`}`;
   if (api.state.durableLog.has(id)) return;
   const rule = office.vacancyRule;
   api.emit({
@@ -2393,6 +2390,7 @@ function recordFill(
       winnerId: term.personId ?? term.id,
       vacancyId: vacancy.id,
       how: term.reached,
+      ...(reportedBy ? { reportedBy } : {}),
       ...(elected
         ? {
             winnerParty: elected.winnerParty,
@@ -2508,16 +2506,21 @@ function appointToVacancy(
   return { ...vacancy, status: "filled", filledBy: term.id };
 }
 
-/** The law names the successor and an engine read the line: seat them for the rest of the term. */
+/**
+ * The law names the successor and an engine read the line: seat them for the
+ * rest of the term. A term that has not begun begins on its own day (a
+ * President-elect who dies before the oath: the Vice President-elect becomes
+ * President that January 20, U.S. Const. amend. XX, § 3).
+ */
 function seatNamedSuccessor(
   api: CoreAPI,
-  office: OfficeInput,
+  office: OfficeInput & { vacancyRule: VacancyRule },
   seat: SeatInput,
   vacancy: VacancyRow,
-  previous: Pick<TermRow, "endDate" | "endEstimated">,
+  previous: Pick<TermRow, "endDate" | "endEstimated"> & Partial<TermRow>,
   named: NonNullable<ReturnType<SuccessorProvider>>,
 ): VacancyRow {
-  const term = seatResident(
+  const seated = seatResident(
     api,
     office,
     { ...seat, party: named.party },
@@ -2525,15 +2528,24 @@ function seatNamedSuccessor(
     api.state.date,
     named.reached,
   );
-  table(api, "terms").put({
-    ...term,
+  const term: TermRow = {
+    ...seated,
+    startDate:
+      previous.startDate && previous.startDate > seated.startDate
+        ? previous.startDate
+        : seated.startDate,
     endDate: previous.endDate,
     endEstimated: previous.endEstimated,
-  } as unknown as ModuleRow);
-  // A named successor leaves the succession engine's own record.
+  };
+  table(api, "terms").put(term as unknown as ModuleRow);
   const filled = { ...vacancy, status: "filled", filledBy: term.id } as const;
   table(api, "vacancies").put(filled as unknown as ModuleRow);
   named.then?.();
+  // One who rises from another office leaves the took-office record the
+  // officials and elections engines read. It follows the leaving of their own
+  // seat, which its readers would otherwise empty again.
+  if (named.reportedBy)
+    recordFill(api, office, seat, term, vacancy, undefined, named.reportedBy);
   return filled;
 }
 

@@ -22,5 +22,17 @@
     "addedAt": "2026-11-27",
     "replacement": "Each dev-mode route that changes the world is recorded in the life's commands with its body and replayed by the same route on load, so a life saved after dev mode moved it loads where it left off.",
     "status": "open"
+  },
+  {
+    "id": "SG-SCREENS-president-opens-without-address",
+    "kind": "missing-mechanic",
+    "file": "src/bench/handler.ts",
+    "line": 0,
+    "whatItFakes": "A game started as the President opens at home on the evening of January 20 with no address. Everyone else opens on the address the President gave that day.",
+    "why": "The President can't sit at home hearing the speech they gave. The swearing-in scene lets a new officeholder take the oath and speak, but it is staged from the record of taking office, and the President seated before the first day has no such record.",
+    "addedBy": "Checks session, Play as opens on the address",
+    "addedAt": "2026-12-22",
+    "replacement": "The game opens the President on giving the address at the noon ceremony, in the same boxes, and the Vice President on the same scene in person (the CTO, Dec 22).",
+    "status": "open"
   }
 ]

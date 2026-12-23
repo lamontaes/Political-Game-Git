@@ -79,6 +79,7 @@ it(
                 seat: { title: contest.title, level: "state" },
               },
             ],
+            10 * 60,
             clerk.personId as never,
           ),
           clerk,

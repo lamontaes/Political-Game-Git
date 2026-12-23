@@ -459,6 +459,32 @@ export function playerClockFrontierV1(
   return clock.active ? clock.frontier : undefined;
 }
 
+/**
+ * Read-only: where a clock not yet started will start from. The core's day is
+ * already lived, so it is the first minute of the next one.
+ */
+export function playerClockStartV1(core: CoreState): WorkMomentV1 {
+  assertFactoryCoreV1(core);
+  return Object.freeze({
+    date: addDays(makeIsoDate(core.date), 1),
+    minuteOfDay: 0,
+  });
+}
+
+/**
+ * Read-only: the date and minute a living player stands at: their clock's
+ * frontier, or where it will start while none is running (a new life before
+ * its first advance, or dev mode holding the clock). Throws for anyone
+ * without a day to live.
+ */
+export function playerNowV1(core: CoreState, personId: string): WorkMomentV1 {
+  const now = playerClockFrontierV1(core, personId);
+  if (now) return now;
+  if (!core.people.get(personId)?.alive)
+    throw new Error(`No clock to read: ${personId} is not a living person.`);
+  return playerClockStartV1(core);
+}
+
 /** One active clock per actual controlled person. Root owns session/cursor admission. */
 export function bindModuleStopClockV1(
   core: CoreState,

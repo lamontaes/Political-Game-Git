@@ -9,7 +9,7 @@
       "line": "You have been charged with a crime.",
       "note": "Kept: the same sentence now names the charge (owner, Nov 11: every line through the English engine, with inserts).",
       "parts": [
-        "scene-words.cause-charged-self.you-have-been-charged-with-offense"
+        "scene-words.cause-feeling:event:justice.charged-self.you-have-been-charged-with-offense"
       ],
       "restoredFrom": "scene-words.cause-charged-self.you-have-been-charged-with-a-crime"
     },
@@ -20,7 +20,7 @@
       "line": "You have been convicted.",
       "note": "Kept: the same sentence now names the charge (owner, Nov 11: every line through the English engine, with inserts).",
       "parts": [
-        "scene-words.cause-convicted-self.you-have-been-convicted-of-offense"
+        "scene-words.cause-feeling:event:justice.convicted-self.you-have-been-convicted-of-offense"
       ],
       "restoredFrom": "scene-words.cause-convicted-self.you-have-been-convicted"
     },
@@ -31,7 +31,7 @@
       "line": "You have been acquitted.",
       "note": "Kept: the same sentence now names the charge (owner, Nov 11: every line through the English engine, with inserts).",
       "parts": [
-        "scene-words.cause-acquitted-self.you-have-been-acquitted-of-offense"
+        "scene-words.cause-feeling:event:justice.acquitted-self.you-have-been-acquitted-of-offense"
       ],
       "restoredFrom": "scene-words.cause-acquitted-self.you-have-been-acquitted"
     }

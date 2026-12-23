@@ -20,6 +20,8 @@ import { townOutsideOf } from "./opening-outside-market";
 import { placeStateKey } from "./place-map";
 import { worldPropertyTaxShare } from "./laws-starting";
 import { transferCash } from "./budgets-treasury";
+import { playerHomeCovers } from "./player-home";
+import { essentialsAheadMinor } from "./player-home-money";
 import type { CoreAPI, CoreState, Source } from "./types";
 import { terms } from "./housing-reads";
 export { propertyTaxRateInForce } from "./housing-reads";
@@ -161,7 +163,8 @@ export function billPropertyTax(
     unpaid: number,
   ) => {
     const prior = owedRow(id);
-    if (unpaid <= 0) {
+    // Tax the player's home can't cover isn't owed (player-home.ts).
+    if (unpaid <= 0 || playerHomeCovers(c, id, "property-tax")) {
       if (prior) arrears.remove(ARREARS_PREFIX + id);
       return;
     }
@@ -276,19 +279,29 @@ export function billPropertyTax(
     if (!to) continue;
     if (household) {
       // A full household pays from its members' cash, largest balance first.
+      // The player's home leaves its food and medicine behind.
+      const living = household.memberIds.filter(
+        (pid) => c.people.get(pid)?.alive,
+      );
+      const payable = playerHomeCovers(c, home.householdId, "property-tax")
+        ? Math.max(
+            0,
+            living.reduce((n, pid) => n + c.people.get(pid)!.liquidMinor, 0) -
+              essentialsAheadMinor(c, home.householdId),
+          )
+        : bill;
+      const due = Math.min(bill, payable);
       let paid = 0;
-      for (const personId of [...household.memberIds]
-        .filter((pid) => c.people.get(pid)?.alive)
-        .sort(
-          (a, b) => c.people.get(b)!.liquidMinor - c.people.get(a)!.liquidMinor,
-        )) {
-        if (paid >= bill) break;
+      for (const personId of living.sort(
+        (a, b) => c.people.get(b)!.liquidMinor - c.people.get(a)!.liquidMinor,
+      )) {
+        if (paid >= due) break;
         paid += transferCash(
           api,
           `property-tax:${home.householdId}:${c.date}:${personId}:${t.lawRowId ?? UNNAMED_LAW}:${t.assessmentLawRowId ?? "uncapped"}`,
           personId,
           to,
-          bill - paid,
+          due - paid,
           t.source,
         );
       }

@@ -6610,12 +6610,37 @@
           "move": "succession",
           "subject": "headline",
           "role": "succession",
-          "choice": "headline"
+          "choice": "headline",
+          "excludesFacts": ["acting"]
         }
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
+      "tag": {
+        "move": "headline",
+        "key": "news-received"
+      }
+    },
+    {
+      "key": "headlines.succession.before-dies-name-now-office",
+      "move": "succession",
+      "kind": "written",
+      "text": "{before} dies, {name} now {office}",
+      "uses": [
+        {
+          "move": "succession",
+          "subject": "headline",
+          "role": "succession",
+          "choice": "headline",
+          "excludesFacts": ["acting"],
+          "requiresFacts": ["died", "before"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story helper, for the Story lead",
+      "date": "2026-12-23",
+      "elements": ["headline-names-what-the-body-holds"],
       "tag": {
         "move": "headline",
         "key": "news-received"
@@ -9652,6 +9677,30 @@
         "move": "headline",
         "key": "news-received"
       }
+    },
+    {
+      "key": "headlines.honor.name-wins-the-place-spelling-bee",
+      "move": "honor",
+      "kind": "written",
+      "text": "{name} wins the {place} spelling bee",
+      "uses": [
+        {
+          "move": "honor",
+          "subject": "headline",
+          "role": "honor",
+          "choice": "headline",
+          "requiresFacts": ["bee-local", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Words session",
+      "date": "2026-10-29",
+      "tag": {
+        "move": "headline",
+        "key": "news-received"
+      },
+      "restoredOn": "2026-12-22",
+      "elements": ["proclamation-and-family-surprise-in-one-paragraph"]
     }
   ]
 }

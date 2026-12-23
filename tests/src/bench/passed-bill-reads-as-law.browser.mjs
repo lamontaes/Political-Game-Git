@@ -10,6 +10,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { playThroughOpening } from "./opening.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -73,13 +74,7 @@ try {
     );
     const place = await page.locator("#card-place").innerText();
     console.log("Seed:", seed, "Place:", place, "Player:", names[at]);
-    for (let i = 0; i < 20; i += 1) {
-      if (await visible("talk-next")) await page.locator("#talk-next").click();
-      else if (await visible("continue"))
-        await page.locator("#continue").click();
-      else if (!(await page.locator("#week").isDisabled())) break;
-      await page.waitForTimeout(800);
-    }
+    await playThroughOpening(page);
     // Control binds when the clock next advances: play a day, then clear what the day brings.
     await page.locator("#week").click();
     for (let i = 0; i < 20; i += 1) {

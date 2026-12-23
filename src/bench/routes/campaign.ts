@@ -13,6 +13,7 @@ import {
   speechPick,
   speechGive,
   campaignDay,
+  campaignDayHours,
   debateAnswer,
   debateAccept,
 } from "../campaign";
@@ -23,12 +24,13 @@ import {
   NothingAtCounter,
   chooseAtCounter,
 } from "../filing";
-import { openingArrivalMinute } from "../opening";
+import { openingArrivalMinute } from "../../director/opening-evening";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import { parameter } from "../../core2/parameters";
 import { joinPartyAs, announceForOffice, fileForOffice } from "../government";
 import type { Route } from "../session-state";
 import {
+  goOutWith,
   namesFor,
   requireCore,
   shownMinute,
@@ -41,7 +43,27 @@ export const campaignRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "GET" && url.pathname === "/api/campaign",
     run: async ({ url, send }) => {
-      send(200, campaignView(requireCore(), url.searchParams.get("id") ?? ""));
+      const id = url.searchParams.get("id") ?? "";
+      const view = campaignView(requireCore(), id);
+      // No outing is on offer until election morning is answered: the
+      // morning's own screen has the last doors to knock on.
+      const held =
+        state.player?.personId === id && state.player.electionMorningOpen;
+      send(
+        200,
+        held
+          ? {
+              ...view,
+              campaigns: view.campaigns.map((row) => ({
+                ...row,
+                outings: row.outings.map((outing) => ({
+                  ...outing,
+                  available: false,
+                })),
+              })),
+            }
+          : view,
+      );
       return;
     },
   },
@@ -202,19 +224,47 @@ export const campaignRoutes: readonly Route[] = [
       request.method === "POST" && url.pathname === "/api/campaign/day",
     run: async ({ url, send }) => {
       if (!state.player?.personId) throw new Error("Choose a resident first.");
-      const day = campaignDay(requireCore(), state.player.personId, {
-        filingId: url.searchParams.get("filingId") ?? "",
-        kind: url.searchParams.get("kind") ?? "",
-        outletId: url.searchParams.get("outletId") ?? undefined,
-      });
-      // A doors outing stages its porch scene now, while the player is out
-      // (the director stages it at the day's close otherwise).
-      if (url.searchParams.get("kind") === "canvass")
-        state.director?.stageDoors(requireCore(), state.player.personId);
+      if (state.player.electionMorningOpen)
+        throw new Error("Answer election morning first.");
+      // The day is lived to its morning first, so what is done is kept under
+      // the day it is done on, never the evening before it.
+      const hours = campaignDayHours(
+        requireCore(),
+        state.player.personId,
+        url.searchParams.get("filingId") ?? "",
+        url.searchParams.get("kind") ?? "",
+      );
+      const began = hours ? state.player.beginDay(hours) : undefined;
+      const today = state.player.packet?.at.date;
+      if (hours && today !== requireCore().date)
+        throw new Error("The day this is done on has not begun.");
+      // The night came first: someone who died in it goes out to nobody.
+      if (began && !requireCore().people.get(state.player.personId)?.alive) {
+        send(200, { packet: began.packet, names: namesFor(began.packet) });
+        return;
+      }
+      const { met, ...day } = campaignDay(
+        requireCore(),
+        state.player.personId,
+        {
+          filingId: url.searchParams.get("filingId") ?? "",
+          kind: url.searchParams.get("kind") ?? "",
+          outletId: url.searchParams.get("outletId") ?? undefined,
+        },
+      );
+      // The doors that opened and the donors on the phone have their scenes
+      // now, while the player is out with them.
+      const id = state.player.personId as PersonId;
+      if (day.kind === "canvass") state.director?.stageDoors(requireCore(), id);
+      if (day.kind === "raise-money")
+        state.director?.stageCalls(requireCore(), id, met);
       // The outing's hours come off the same clock the packet reports.
-      const spent = state.player.spend(day.hours);
+      const spent = state.player.spend(day.hours) ?? began;
       send(200, {
         ...day,
+        ...(met.length
+          ? { scene: goOutWith(requireCore(), id, { kind: day.kind, met }) }
+          : {}),
         ...(spent
           ? { packet: spent.packet, names: namesFor(spent.packet) }
           : {}),

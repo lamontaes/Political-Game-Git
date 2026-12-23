@@ -411,7 +411,7 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 | `src/bench/start-life.mjs` | `tests/support/start-life.mjs` | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
 | `src/bench/store-shots.mjs` | `scripts/bench/store-shots.mjs` | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
 | `src/bench/ui-look-scan.mjs` | `tests/support/ui-look-scan.mjs` | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
-| `src/bench/verify.mjs` | `scripts/bench/verify.mjs` | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
+| `src/bench/verify.mjs` | nothing stands in its place: deleted Dec 21, nothing ran it | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
 | `src/core2/bug-report.ts` | `scripts/core2/bug-report.ts` | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
 | `src/core2/campaign-incumbent-response-test-kit.ts` | `tests/support/campaign-incumbent-response-test-kit.ts` | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
 | `src/core2/campaign-petition-kit.ts` | `tests/support/campaign-petition-kit.ts` | 2026-11-27 | Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move. |
@@ -988,3 +988,24 @@ These keep what was said or shipped. A path they name may be long gone, and the 
 | `.agents/workflows` | `AGENTS.md` | 2026-12-21 | Its steps are the guide's own; it sent readers to a rule file that is gone. |
 | `docs/coordination/OWNER-WORDS-FROM-SKILLS.md` | `docs/coordination/OWNER-DECISIONS.md` | 2026-12-21 | The CTO moved the owner's words into the log, at its end, each at its own date. |
 | `docs/coordination/wave-dec1/check-in.md` | `AGENTS.md` | 2026-12-21 | It told the paused Dec 1 crew to follow it over the guide. No session works that way now. |
+| `scripts/bench/verify.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/unpriced.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/vacancy.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/one.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/law-pass.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/ui-base-period.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/full-people.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/filing-residency.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/campaign-events-played.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/dev-tests/town-jobs-mix.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/world-proofs/jobs-fill-weeks.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/play-walks/jobs.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/play-walks/address.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/words/appointment-walk.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/words/mayor-walk.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/words/member-walk.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/trace/one-term-writer-proof.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/cleanup/install-pr-proof-policy.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/cleanup/retire-proof-shots.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/cleanup/retire-root-calendar-proof.mjs` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |
+| `scripts/guards/write-no-steering-baseline.ts` | nothing stands in its place: no job, command or skill ran it | 2026-12-21 | Checks nothing runs: it only printed, or was a one-off already spent. |

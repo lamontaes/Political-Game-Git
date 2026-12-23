@@ -407,6 +407,95 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # Browser checks that play a life on the bench, each at a place it draws, and read what the
+  # player sees. They were written with their fixes and no job ran them.
+  screen-checks:
+    name: screen-checks
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # The steps below come from main's workflow, so they run on what main becomes: the
+          # pull request merged into its base (GitHub's merge commit), as the guards do. On the
+          # branch's own head, a browser step main added after the branch was cut ran the
+          # branch's older files and turned every older pull request red (CTO, Dec 10 11:54 PM,
+          # on #10703: journal-news-no-repeat not found, volunteer-shift's old dev-setup).
+          ref: ${{ github.sha }}
+
+      - name: Use Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install deterministic dependencies
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Start the bench
+        shell: bash
+        run: |
+          set -euo pipefail
+          nohup node --max-old-space-size=6144 --import tsx src/bench/server.ts > bench.log 2>&1 &
+          for _ in $(seq 1 120); do
+            if curl -sf http://localhost:3000/play > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat bench.log
+          echo "The bench did not start."
+          exit 1
+
+      - name: No panel is a tall page that scrolls, and Quit is not cut off
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/panels-no-scroll.browser.mjs
+
+      - name: A budget department's name and its head stay inside their row
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/budget-rows-whole.browser.mjs
+
+      - name: A line nobody speaks shows Continue, and Continue moves on
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/talk-box.browser.mjs
+
+      - name: A held clock always shows what holds it
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/skip-open-stop.browser.mjs
+
+      - name: A press that fails is told beside the buttons, and works again
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/failed-press-is-told.browser.mjs
+
+      - name: A scene that comes due plays whole, however fast the player presses
+        if: always()
+        timeout-minutes: 12
+        run: node --import tsx tests/src/bench/scene-plays-whole.browser.mjs
+
+      - name: Pressing a vote twice in a meeting votes once
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/meeting-double-vote.browser.mjs
+
+      - name: Your office opens for a person who holds a seat
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/office-plates.browser.mjs
+
+      - name: A new game opens on the President's address, with the President on screen once
+        if: always()
+        timeout-minutes: 8
+        run: node --import tsx tests/src/bench/opening-address.browser.mjs
+
   # The played path (M0-14): file, campaign, have the votes counted and get a bill
   # voted on, in a place drawn from all 56 by this commit. It ran only on main's
   # hourly run, as a goal that never turned anything red; now every pull request that
@@ -482,6 +571,7 @@ jobs:
       - typecheck
       - ui-look
       - played-path
+      - screen-checks
       - tests-load
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -510,6 +600,12 @@ jobs:
           docs_only='${{ needs.scope.outputs.docs_only }}'
           if [[ "$played_path" != "success" && ! ( "$docs_only" == "true" && "$played_path" == "skipped" ) ]]; then
             echo "The played path stopped before a counted election or a voted bill, or ran out of time: the played-path job says which."
+            exit 1
+          fi
+          screen_checks='${{ needs.screen-checks.result }}'
+          echo "screen-checks=$screen_checks"
+          if [[ "$screen_checks" != "success" && ! ( "$docs_only" == "true" && "$screen_checks" == "skipped" ) ]]; then
+            echo "A screen the player uses is broken (the screen-checks job names it)."
             exit 1
           fi
           tests_load='${{ needs.tests-load.result }}'

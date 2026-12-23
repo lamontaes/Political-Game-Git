@@ -10,7 +10,7 @@ import {
   workplacePlaceFor,
 } from "./backdrop-places";
 import { backdropStaging } from "./staging";
-import { isOnShift } from "./shift";
+import { isOnShift } from "../director/shift";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
 import { coreAPI, fillInPerson } from "../core2/state";
 import { residentsRuntime } from "../core2/modules/residents";
@@ -438,7 +438,7 @@ for (const place of TEEN_BEDROOM.places) BEDROOMS.add(place);
 const isBedroom = (place: string) => BEDROOMS.has(place);
 
 /** Every room of the person's home, for telling whether a scene is at home. */
-function homeRooms(core: CoreState, personId: string): Set<string> {
+export function homeRooms(core: CoreState, personId: string): Set<string> {
   return new Set(
     ROOM_BY_HOUR.map((row) => homeOf(core, personId, row.fromHour * 60)),
   );
@@ -600,23 +600,23 @@ export function workersAt(core: CoreState, organizationId: string) {
   return { full: full.sort(), counted: counted.sort() };
 }
 
+/** Whether what puts the player somewhere is a shift at their job. */
+export const isWorkShift = (why: string) =>
+  why === "work-shift" || why === "attend-scheduled-work-date-segment";
+
 /** Who is there: the household at home, coworkers at work, else the act's other person. */
 export function presentIds(
   core: CoreState,
   personId: string,
   place: string,
   why: string,
-  targetId?: string,
-  /**
-   * The minute the scene is drawn at: a household member on a shift then is at
-   * work, not at home. Left out on the opening evening, which keeps the whole
-   * household (the address is watched at home, owner, Oct 14).
-   */
-  atMinute?: number,
+  targetId: string | undefined,
+  /** The minute the scene is drawn at: a household member on a shift then is at work, not at home. */
+  atMinute: number,
 ): string[] {
   const person = core.people.get(personId)!;
   const alive = (id: string) => core.people.get(id)?.alive === true;
-  if (why === "work-shift" || why === "attend-scheduled-work-date-segment") {
+  if (isWorkShift(why)) {
     const job = person.jobId ? core.jobs.get(person.jobId) : undefined;
     if (!job) return [];
     const staff = workersAt(core, job.organizationId);
@@ -643,7 +643,7 @@ export function presentIds(
     return (core.households.get(person.householdId)?.memberIds ?? [])
       .filter((id) => id !== personId)
       .filter(alive)
-      .filter((id) => atMinute === undefined || !isOnShift(core, id, atMinute));
+      .filter((id) => !isOnShift(core, id, atMinute));
   return [];
 }
 
@@ -834,14 +834,7 @@ export function roomIds(
     minute,
     openingEvening !== undefined,
   );
-  return presentIds(
-    core,
-    personId,
-    place,
-    why,
-    targetId,
-    openingEvening === undefined ? minute : undefined,
-  );
+  return presentIds(core, personId, place, why, targetId, minute);
 }
 
 export function benchScene(
@@ -859,8 +852,7 @@ export function benchScene(
     minute,
     openingEvening !== undefined,
   );
-  const working =
-    why === "work-shift" || why === "attend-scheduled-work-date-segment";
+  const working = isWorkShift(why);
   const ids = [personId, ...roomIds(core, personId, packet, openingEvening)];
   const backdrop = backdropFor(core, place, minute, personId);
   const { people, more } = peopleHere(

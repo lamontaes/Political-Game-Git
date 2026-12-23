@@ -237,6 +237,8 @@ export {
 export type { HouseholdShape } from "./household-shape";
 
 export interface HouseholdInput {
+  /** What the home has paid this month toward living costs from outside the town. */
+  outsideLivingPaid?: { month: string; minor: number };
   id: string;
   placeId: PlaceId;
   memberIds: readonly PersonId[];
@@ -1366,6 +1368,8 @@ export interface CoreModule {
       meetingDate: string,
       billIds: readonly string[],
     ): void;
+    /** Puts a bill a member just filed on the body's next open agenda; the day it is taken up, or undefined for a body with no regular meetings. */
+    place(api: CoreAPI, billId: string): string | undefined;
   };
   /** Whether the House leader's refusal keeps a bill from the floor. */
   leaderRefusalReader?(api: CoreAPI, billId: string): boolean;

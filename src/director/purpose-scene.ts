@@ -58,7 +58,7 @@ import { addDays, daysBetweenText, makeIsoDate } from "../core2/kernel/dates";
 import { dayAhead, inNextMonth } from "../english/day-words";
 import { P, parameter } from "../core2/parameters";
 import { ENCOUNTERS, meetAtMeeting } from "../core2/modules/people";
-import { dayParts, sceneMinute } from "./day-part";
+import { hourFacts, sceneMinute } from "./day-part";
 import {
   corePlaceByJurisdictionId,
   coreStateKeyOfJurisdictionId,
@@ -147,6 +147,7 @@ import {
   type AskStanding,
   type PurposeType,
   type SceneTalk,
+  type SceneTalkLine,
   type TreeNode,
   type TreeReply,
 } from "./scene-talk";
@@ -155,7 +156,7 @@ import { bargainFacts } from "./bargain-facts";
 import bargainReasons from "./data/bargain-reasons.json" with { type: "json" };
 import { voteStandFacts } from "./vote-stand-facts";
 import { custodyFacts } from "./custody-facts";
-import { meetingFacts } from "./meeting-facts";
+import { meetingFacts, partySaid } from "./meeting-facts";
 import { quarrelFacts } from "./quarrel-facts";
 import { lastDayFacts } from "./last-day-facts";
 import { promiseSubject } from "./promise-talk";
@@ -218,6 +219,8 @@ function seatPhrase(office: {
 const RALLY_EVENT = "civic.rally";
 /** The disasters engine's record of a damaged home's household told what the aid and repairs came to (`HOME_DAMAGED_EVENT`, disasters.ts). */
 const HOME_DAMAGED_EVENT = "disaster.home-damaged";
+/** A knock on the player's own canvass (doors.ts), as a moment's cause names it. */
+const DOOR_CAUSE = "event:campaign.door";
 import {
   ELECTIONS_MODULE_ID,
   ballot,
@@ -245,6 +248,7 @@ import {
   exposedFinding,
 } from "../core2/modules/press";
 import { relationFacts, tieSide } from "./relation-facts";
+import { hearAtDoor, heardAtDoorsBefore } from "./talk-heard";
 import lineNames from "../core2/data/budgets/line-names.json" with { type: "json" };
 import { stakeOf } from "./family-stake";
 import { remarkOf } from "./remark";
@@ -344,10 +348,14 @@ export function purposeScene(
     next?: boolean;
     /** Dev mode and the words walks: the variant of the purpose to play, by name (arc-variant.ts `play`). */
     variant?: string;
+    /** Only looking: what a door would say does not count as said to the doors after it. */
+    look?: boolean;
+    /** The moment, for one weighed ahead of its record and not on the ledger. */
+    moment?: Moment;
   } = {},
 ): PurposeSceneResult | null {
   const book = director.ledger.people.get(personId);
-  const moment = book?.momentsById.get(entry.momentId);
+  const moment = options.moment ?? book?.momentsById.get(entry.momentId);
   if (!moment) return null;
   // Each scene the moment stages is its own exchange, about its own record.
   const units = entry.bindings.flatMap((binding) => {
@@ -673,6 +681,9 @@ export function swornLevelFacts(
   };
 }
 
+/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
+const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+
 /** One purpose scene of a moment, worded from its records. */
 function composeBinding(
   core: Readonly<CoreState>,
@@ -680,7 +691,12 @@ function composeBinding(
   personId: PersonId,
   moment: Moment,
   binding: ScheduleEntry["bindings"][number],
-  options: { includeHeld?: boolean; stopMinute?: number; variant?: string },
+  options: {
+    includeHeld?: boolean;
+    stopMinute?: number;
+    variant?: string;
+    look?: boolean;
+  },
 ): PurposeSceneResult {
   const type = typeForCause(
     TYPES.get(binding.typeKey) as PurposeType,
@@ -1343,7 +1359,7 @@ function composeBinding(
     };
     if (said.favor === "contract")
       facts.contract = {
-        text: contractSaid(said.contractLine ?? ""),
+        text: contractSaid(said.contractLine),
         sourceRecordIds: [moment.causeId, said.contractId ?? moment.causeId],
       };
     const wanted = said.favor === "vote" ? facts.bill : facts.contract;
@@ -1385,10 +1401,10 @@ function composeBinding(
     const runsOn = said.runsOn ? dayAhead(said.runsOn, core.date) : null;
     if (runsOn)
       facts["runs-on"] = { text: runsOn, sourceRecordIds: [moment.causeId] };
-    if (exposed.contractLine)
+    if (exposed.contractId)
       facts.contract = {
         text: contractSaid(exposed.contractLine),
-        sourceRecordIds: [...cited, exposed.contractId ?? exposed.recordId],
+        sourceRecordIds: [...cited, exposed.contractId],
       };
     if (exposed.found === "bribe") {
       const wanted = facts.bill ?? facts.contract;
@@ -2235,10 +2251,9 @@ function composeBinding(
   // engine writes yet. stopgapId: SG-WORDS-recall-promise-record
 
   // A chair asking a member to run: the party the record names, by its name.
-  // The lines say "the {party} Party", so a name that already ends in "Party" is given without it.
   if (type.purpose === "ask-to-run" && typeof said.party === "string")
     facts.party = {
-      text: said.party.replace(/\s+party$/i, ""),
+      text: partySaid(said.party),
       sourceRecordIds: [moment.causeId],
     };
 
@@ -2248,7 +2263,7 @@ function composeBinding(
   if (record?.kind === "party-meeting-invited") {
     if (typeof said.party === "string")
       facts.party = {
-        text: said.party.replace(/\s+party$/i, ""),
+        text: partySaid(said.party),
         sourceRecordIds: [moment.causeId],
       };
     if (typeof said.meetingDate === "string")
@@ -2263,7 +2278,7 @@ function composeBinding(
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
     facts.party = {
-      text: said.party.replace(/\s+party$/i, ""),
+      text: partySaid(said.party),
       sourceRecordIds: [moment.causeId],
     };
     // What the party holds and runs in this place, from the offices' terms and
@@ -2378,18 +2393,24 @@ function composeBinding(
   // The scene's narration opens at the same hour (scene.ts): the player's
   // clock, else the hour of the stop, else the start of the player's day, so
   // a line that fits only the evening never plays under "First thing on...".
-  for (const mark of dayParts(
-    sceneMinute(core, personId) ??
-      options.stopMinute ??
-      core.data.parameters.playerDayStartMinute!.value,
-  ))
-    facts[mark] = { text: "yes", sourceRecordIds: [moment.causeId] };
+  Object.assign(
+    facts,
+    hourFacts(
+      sceneMinute(core, personId) ??
+        options.stopMinute ??
+        core.data.parameters.playerDayStartMinute!.value,
+      moment.causeId,
+    ),
+  );
+  // A line about coming in or sitting down is not for a letter or a call.
+  if (APART_SETTINGS.has(binding.setting.kind))
+    facts.apart = { text: "yes", sourceRecordIds: [moment.causeId] };
 
   const wording = options.includeHeld ? { includeHeld: true } : {};
   // A door on the player's own canvass: where the knock left the resident,
   // and the race the player asks them about.
   const door =
-    type.playerAsks && moment.causeKind === "event:campaign.door"
+    type.playerAsks && moment.causeKind === DOOR_CAUSE
       ? doorStanding(core, moment.causeId, askerId, type.purpose ?? "")
       : undefined;
   // Someone the player asked to serve: where the serve-asks engine read them.
@@ -2798,12 +2819,15 @@ function composeBinding(
     variant && variant.purpose !== type.purpose
       ? { ...type, purpose: variant.purpose, family: type.purpose }
       : type;
-  // At a door, the pieces of the player's earlier door scenes (earlier days)
-  // are shown: an unused fitting piece is said first, so the opening and the
-  // rest differ from outing to outing (Words lead, Nov 14, ruling 67).
+  // At a door, a piece the player has not read on an earlier day is said
+  // first, and once all are read, the one read longest ago. The door before
+  // this one on the same outing counts as the latest read, so the two differ.
   const doorDay = record?.date ?? moment.date;
-  const seenAtDoors = door
-    ? doorPiecesBefore(core, askedId, doorDay, moment.causeId)
+  const readAtDoors = door
+    ? new Map([
+        ...heardAtDoorsBefore(core, askedId, doorDay),
+        ...doorPiecesEarlierToday(core, askedId, doorDay, moment.causeId),
+      ])
     : undefined;
   const result = composeSceneTalk(
     core,
@@ -2812,10 +2836,10 @@ function composeBinding(
     played,
     facts,
     standing ? { standing } : {},
-    seenAtDoors?.size ? { ...wording, shown: seenAtDoors } : wording,
+    readAtDoors?.size ? { ...wording, lastRead: readAtDoors } : wording,
   );
   if (result.kind !== "composed") return result;
-  if (door)
+  if (door && !options.look)
     keepDoorPieces(core, askedId, doorDay, moment.causeId, result.talk.tree, [
       ...result.talk.narration,
       result.talk.state,
@@ -3646,28 +3670,55 @@ const DESK_ACTS = (
 ).purposes[DESK_VISIT_TYPE]!.acts!;
 
 /**
- * The pieces each door scene said, by the player and the cause, kept the
- * first time the scene is composed (per world, never saved): the doors of
- * earlier days are shown to the next door scene so its pieces differ. A
- * scene composed again (its reply) reads the same earlier days and so the
- * same pieces.
+ * The pieces each door scene of the player's latest outing may say, by its
+ * cause, kept the first time the scene is composed (per world, never saved):
+ * the door before it on the same outing is shown to the next one, so the two
+ * differ. What earlier days said is kept as the player reads it
+ * (`readAtDoor`).
  */
-const DOOR_PIECES = new WeakMap<
+const OUTING_PIECES = new WeakMap<
   object,
-  Map<PersonId, Map<string, { date: string; parts: ReadonlySet<string> }>>
+  Map<PersonId, { date: string; doors: Map<string, ReadonlySet<string>> }>
 >();
 
-function doorPiecesBefore(
+function doorPiecesEarlierToday(
   core: Readonly<CoreState>,
   playerId: PersonId,
   date: string,
   causeId: string,
-): ReadonlySet<string> {
-  const out = new Set<string>();
-  for (const [id, row] of DOOR_PIECES.get(core)?.get(playerId) ?? [])
-    if (id !== causeId && row.date < date)
-      for (const part of row.parts) out.add(part);
+): Map<string, string> {
+  const out = new Map<string, string>();
+  const outing = OUTING_PIECES.get(core)?.get(playerId);
+  if (outing?.date !== date) return out;
+  // The doors stand in the order their scenes were first composed.
+  for (const [id, parts] of outing.doors) {
+    if (id === causeId) break;
+    for (const part of parts) out.set(part, date);
+  }
   return out;
+}
+
+/** Every sentence the one the scene is with may say in it, whatever the player answers. */
+export function sentencesOf(scene: PurposeScene): string[] {
+  const otherId = scene.askerId;
+  const said = new Set<string>();
+  const hear = (line: SceneTalkLine) => {
+    if (line.speakerId !== otherId) return;
+    for (const text of line.text.split(/(?<=[.!?])\s+/)) said.add(text);
+  };
+  const walk = (node: TreeNode) => {
+    node.lines.forEach(hear);
+    for (const reply of node.replies) {
+      hear(reply.line);
+      if (reply.next) walk(reply.next);
+    }
+  };
+  if (scene.talk.open) hear(scene.talk.open);
+  scene.talk.intro.forEach(hear);
+  hear(scene.talk.state);
+  walk(scene.talk.tree);
+  if (scene.talk.close) hear(scene.talk.close);
+  return [...said];
 }
 
 function keepDoorPieces(
@@ -3678,11 +3729,14 @@ function keepDoorPieces(
   tree: TreeNode,
   opening: readonly { parts: readonly string[] }[],
 ): void {
-  let byPlayer = DOOR_PIECES.get(core);
-  if (!byPlayer) DOOR_PIECES.set(core, (byPlayer = new Map()));
-  let rows = byPlayer.get(playerId);
-  if (!rows) byPlayer.set(playerId, (rows = new Map()));
-  if (rows.has(causeId)) return;
+  let byPlayer = OUTING_PIECES.get(core);
+  if (!byPlayer) OUTING_PIECES.set(core, (byPlayer = new Map()));
+  let outing = byPlayer.get(playerId);
+  // A past day's door worded again is no part of the latest outing.
+  if (outing && outing.date > date) return;
+  if (outing?.date !== date)
+    byPlayer.set(playerId, (outing = { date, doors: new Map() }));
+  if (outing.doors.has(causeId)) return;
   const parts = new Set<string>();
   for (const line of opening) line.parts.forEach((part) => parts.add(part));
   const walk = (node: TreeNode) => {
@@ -3694,7 +3748,40 @@ function keepDoorPieces(
     }
   };
   walk(tree);
-  rows.set(causeId, { date, parts });
+  outing.doors.set(causeId, parts);
+}
+
+/**
+ * Keeps what the player has just read at a door: the opening and the replies
+ * it offers (an empty path), or what a reply led to and the replies offered
+ * there. A branch the player never opened is not read, so its lines are still
+ * new at the next door.
+ */
+export function readAtDoor(
+  core: CoreState,
+  scene: PurposeScene,
+  path: readonly number[],
+): void {
+  if (!scene.playerAsks || scene.cause.kind !== DOOR_CAUSE) return;
+  const { talk } = scene;
+  let node: TreeNode | null = talk.tree;
+  for (const index of path)
+    node = node ? (playedNode(node).replies[index]?.next ?? null) : null;
+  const reached = node ? playedNode(node) : null;
+  const lines = [
+    ...(path.length
+      ? []
+      : [...talk.narration, ...(talk.open ? [talk.open] : []), talk.state]),
+    ...(reached?.lines ?? []),
+    ...(reached?.replies.map((reply) => reply.line) ?? []),
+    ...(reached?.end?.close ? [reached.end.close] : []),
+  ];
+  hearAtDoor(
+    core,
+    scene.askedId,
+    lines.flatMap((line) => line.parts),
+    scene.cause.id,
+  );
 }
 
 /** The player's move at a door that asks after the resident (the door arcs' `asks.middle.ask`). */
@@ -3729,9 +3816,6 @@ export function endingStrainHours(
     : row.value;
 }
 
-/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
-const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
-
 /**
  * The player's reply in a scene with a purpose, by its path through the tree
  * (the index of each reply chosen, from the first). The reply is a record of
@@ -3758,6 +3842,7 @@ export function replyInScene(
     if (!reply) return null;
     node = reply.next;
   }
+  readAtDoor(core, scene, path);
   const line = reply!.line;
   // Where the reply leads, as play reaches it (after a lie, the outcome the
   // records give).
