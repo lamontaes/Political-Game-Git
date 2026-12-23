@@ -8,6 +8,7 @@
 // governor row reachable"). GOV_SHOTS saves a picture per size.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { nightFit, walkNight } from "../../support/night-pages.mjs";
 import { playOpening } from "../../support/start-life.mjs";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -101,59 +102,30 @@ try {
   await title;
   await page.locator("#front-continue").click();
   await page.locator("#returns:not([hidden])").waitFor();
-  // Step through the returns and the call to the nation's page.
-  for (let step = 0; step < 200; step += 1) {
-    if (await page.locator("#returns.nation").count()) break;
-    const label = (await page.locator("#returns-next").innerText()).trim();
-    assert.ok(step === 0 || label, "the returns have no next step");
-    await page.locator("#returns-next").click();
-  }
-  assert.equal(
-    await page.locator("#returns.nation").count(),
-    1,
-    `${place}: no governor races that night`,
-  );
-  const shown = await page.locator("#returns .dotrow").count();
-  console.log("Governor rows:", shown);
-  for (const [width, height] of [
-    [1440, 900],
-    [1280, 800],
-    [1024, 768],
-  ]) {
-    await page.setViewportSize({ width, height });
-    const fit = await page.evaluate(() => {
-      const panel = document.getElementById("returns").getBoundingClientRect();
-      const rows = [...document.querySelectorAll("#returns .dotrow")].map(
-        (row) => row.getBoundingClientRect(),
+  // Every page of the night, at each size; the states are on one of them.
+  let shown = 0;
+  await walkNight(page, async (number) => {
+    const states = await page.locator("#returns .night-row.state").count();
+    if (!states) return;
+    shown += states;
+    for (const [width, height] of [
+      [1440, 900],
+      [1280, 800],
+      [1024, 768],
+    ]) {
+      await page.setViewportSize({ width, height });
+      assert.deepEqual(
+        await nightFit(page),
+        { outside: [], cut: [], wrapped: [], scrolls: [] },
+        `${width}x${height}: page ${number} does not fit`,
       );
-      const count = document.querySelector("#returns .night-cols");
-      return {
-        outside: rows.filter(
-          (r) =>
-            r.bottom > panel.bottom + 0.5 ||
-            r.right > panel.right + 0.5 ||
-            r.top < panel.top - 0.5,
-        ).length,
-        scrolls: count.scrollHeight > count.clientHeight + 1,
-        wrapped: rows.filter((r) => r.height > 24).length,
-        clipped: [...document.querySelectorAll("#returns .dotrow")].filter(
-          (row) => row.scrollWidth > row.clientWidth + 1,
-        ).length,
-        next:
-          document.getElementById("returns-next").getBoundingClientRect()
-            .bottom <=
-          panel.bottom + 0.5,
-      };
-    });
-    console.log(`${width}x${height}`, JSON.stringify(fit));
-    assert.equal(fit.outside, 0, `${width}x${height}: rows past the panel`);
-    assert.ok(!fit.scrolls, `${width}x${height}: the rows scroll`);
-    assert.equal(fit.wrapped, 0, `${width}x${height}: a row wraps`);
-    assert.equal(fit.clipped, 0, `${width}x${height}: a row runs over`);
-    assert.ok(fit.next, `${width}x${height}: Close is past the panel`);
-    if (shots)
-      await page.screenshot({ path: `${shots}/governors-${width}.png` });
-  }
+      if (shots)
+        await page.screenshot({ path: `${shots}/governors-${width}.png` });
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+  });
+  console.log("Governor rows:", shown);
+  assert.ok(shown, `${place}: no governor races that night`);
   assert.deepEqual(errors, []);
   console.log("PASS every governor row sits in the panel at three sizes");
 } finally {

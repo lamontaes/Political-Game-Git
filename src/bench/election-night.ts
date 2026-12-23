@@ -26,6 +26,8 @@ import {
   type ContestRow,
   type FilingRow,
 } from "../core2/modules/elections";
+import { closenessBetween } from "../core2/closeness";
+import { familyFactsOf } from "../core2/closeness";
 import { lawChain } from "../core2/modules/laws";
 import {
   candidateIdentity,
@@ -36,7 +38,8 @@ import {
 } from "../core2/modules/voting";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
-import { addDays, makeIsoDate } from "../core2/kernel/dates";
+import { addDays, ageOnDate, makeIsoDate } from "../core2/kernel/dates";
+import { ageOfMajority } from "../core2/age-of-majority";
 import type { EntityId } from "../core2/kernel/brands";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import type { Director } from "../director/ledger";
@@ -271,6 +274,39 @@ export function stayedHomeLine(
   );
 }
 
+/**
+ * Who reads the night to the player: of the people in the room with them, the
+ * one they are closest to; if they came alone, the closest person they know
+ * calls. Null for someone who knows nobody.
+ */
+function readerOf(
+  core: CoreState,
+  personId: string,
+  room: readonly { personId: string }[],
+) {
+  const me = personId as PersonId;
+  const near = (id: string) => closenessBetween(core, me, id as PersonId);
+  const known = [...(core.relationshipsByPerson.get(me) ?? [])].flatMap(
+    (id) => {
+      const row = core.relationships.get(id);
+      return row ? [row.actorId === me ? row.otherId : row.actorId] : [];
+    },
+  );
+  const present = room.map((row) => row.personId);
+  const [closest] = (present.length ? present : known)
+    .flatMap((id) => {
+      const person = core.people.get(id as PersonId);
+      return person?.alive &&
+        ageOnDate(person.birthDate, core.date) >= ageOfMajority(person.placeId)
+        ? [{ person, near: near(id) }]
+        : [];
+    })
+    .sort((a, b) => b.near - a.near || a.person.id.localeCompare(b.person.id));
+  return closest
+    ? { person: closest.person, calls: present.length === 0 }
+    : null;
+}
+
 /** The most times the board moves before the call: more places than this come in several at once. */
 const NIGHT_STEPS = 7;
 /** The rows of places the board holds at once. */
@@ -347,11 +383,39 @@ export function electionNight(core: CoreState, personId: string) {
       Number(b.id === personId) - Number(a.id === personId) ||
       a.name.localeCompare(b.name),
   );
+  const scene = resultsScene(core, personId);
+  const reader = readerOf(core, personId, scene?.people ?? []);
+  const reads = (move: string, facts: Record<string, DayFact>, step: string) =>
+    reader
+      ? electionDayLine(
+          move,
+          {
+            ...facts,
+            // Who is reading, for the words: family, one of the campaign's people, or on the phone.
+            ...(reader.calls
+              ? { "by-phone": fact("yes", reader.person.id) }
+              : {}),
+            ...(scene?.people.some(
+              (row) =>
+                row.personId === reader.person.id && row.reason === "campaign",
+            )
+              ? { "from-campaign": fact("yes", reader.person.id) }
+              : {}),
+            ...(familyFactsOf(core.people.get(personId as PersonId)!).has(
+              reader.person.id,
+            )
+              ? { "from-family": fact("yes", reader.person.id) }
+              : {}),
+          },
+          moment(step),
+          { id: reader.person.id, traits: reader.person.traits ?? {} },
+        )
+      : null;
   const steps: NightStep[] = [];
-  const open = electionDayLine(
+  const open = reads(
     "returns-open",
     { office, ...(place ? { place: fact(place) } : {}) },
-    moment("open"),
+    "open",
   );
   const size = Math.ceil(places.length / NIGHT_STEPS);
   // The last places in are the call itself, so the board moves for all but them.
@@ -362,7 +426,7 @@ export function electionNight(core: CoreState, personId: string) {
     if (!report) {
       if (open) lines.push(open);
     } else {
-      const lead = electionDayLine(
+      const lead = reads(
         "returns-lead",
         {
           in: fact(count(at)),
@@ -374,8 +438,19 @@ export function electionNight(core: CoreState, personId: string) {
                 margin: fact(count(report.margin)),
               }
             : { even: fact("yes") }),
+          // The player's own place in it, for a reader who says "you".
+          ...(race.mine && report.leaderId && race.candidates.length > 1
+            ? report.leaderId === personId
+              ? { "you-ahead": fact("yes"), by: fact(count(report.margin)) }
+              : {
+                  "you-behind": fact("yes"),
+                  by: fact(
+                    count(running[report.leaderId]! - (running[personId] ?? 0)),
+                  ),
+                }
+            : {}),
         },
-        moment(`lead:${report.placeId}`),
+        `lead:${report.placeId}`,
       );
       if (lead) lines.push(lead);
     }
@@ -418,24 +493,26 @@ export function electionNight(core: CoreState, personId: string) {
       ? { winner: fact(winnerName, recordId) }
       : null;
   const call = won
-    ? electionDayLine(
+    ? reads(
         race.unopposed ? "returns-unopposed" : "returns-call",
         {
           ...won,
           office,
           cast: fact(count(race.electorate), recordId),
         },
-        moment("call"),
+        "call",
       )
     : null;
+  const margin = marginOf(race);
   const mine = race.mine
-    ? electionDayLine(
+    ? reads(
         "returns-mine",
         {
           [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
           ...(won ?? {}),
+          ...(margin > 0 ? { by: fact(count(margin), recordId) } : {}),
         },
-        moment("mine"),
+        "mine",
       )
     : null;
   if (mine ?? call) callLines.push((mine ?? call)!);
@@ -449,7 +526,6 @@ export function electionNight(core: CoreState, personId: string) {
   const nation = governorRacesTonight(core).filter(
     (row) => row.date === race.date,
   );
-  const scene = resultsScene(core, personId);
   return {
     contestId: race.contestId,
     recordId,
@@ -488,10 +564,17 @@ export function electionNight(core: CoreState, personId: string) {
           : Math.round(row.marginPoints),
     })),
     scene,
+    /** Who reads the count to the player, there or by phone. */
+    reader: reader && {
+      personId: reader.person.id,
+      name: nameOf(api, reader.person.id)!,
+      face: faceOf(core, reader.person.id, ""),
+      calls: reader.calls,
+    },
   };
 }
 
-/** One look at the board: what the narrator says, each candidate's votes so far, and the places. */
+/** One look at the board: what is read out, each candidate's votes so far, and the places. */
 interface NightStep {
   lines: Line[];
   in: number;
@@ -510,6 +593,12 @@ interface NightStep {
   waiting: string[];
 }
 
+/** The votes between the winner of a race for one seat and the next; none for several seats, or with nobody else running. */
+const marginOf = (race: ReturnType<typeof electionResults>[number]) =>
+  race.winners.length === 1 && race.candidates.length > 1
+    ? race.candidates[0]!.votes - race.candidates[1]!.votes
+    : 0;
+
 /**
  * How a race came out: each candidate's votes, who won, and by how many over
  * the next in a race for one seat. A recount still open has nobody winning yet, only ahead.
@@ -519,10 +608,7 @@ function outcomeOf(
   race: ReturnType<typeof electionResults>[number],
 ): NightStep["totals"] {
   const open = recountOf(api, race.contestId)?.status === "open";
-  const by =
-    race.winners.length === 1 && race.candidates.length > 1
-      ? race.candidates[0]!.votes - race.candidates[1]!.votes
-      : 0;
+  const by = marginOf(race);
   return race.candidates.map((row) => ({
     id: row.id,
     votes: row.votes,

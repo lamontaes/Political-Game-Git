@@ -135,8 +135,8 @@ it(`a race for several seats names no one rival on election morning and marks ev
     const last = night.steps.at(-1)!;
     expect(
       last.totals
-        .filter((row) => row.elected)
-        .map((row) => row.name)
+        .filter((row) => row.won)
+        .map((row) => night.people[row.id]!.name)
         .sort(),
       `${where}: the board marks everyone the count seated`,
     ).toEqual([...winners].sort());
@@ -148,7 +148,7 @@ it(`a race for several seats names no one rival on election morning and marks ev
       ).toContain(named.length);
     }
     process.stdout.write(
-      `election-night: ${where}; ${last.totals.map((row) => `${row.name} ${row.votes}${row.elected ? " elected" : ""}`).join(", ")}; lines "${last.lines.map((l) => l.text).join(" / ")}"\n`,
+      `election-night: ${where}; ${last.totals.map((row) => `${night.people[row.id]!.name} ${row.votes}${row.won ? " won" : ""}`).join(", ")}; lines "${last.lines.map((l) => l.text).join(" / ")}"\n`,
     );
     process.stdout.write(
       `election-day-many-names: ${where}; ${standing.size} names on the ballot, lines "${morning.lines.map((l) => l.text).join(" / ")}"; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,

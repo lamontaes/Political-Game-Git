@@ -202,8 +202,6 @@
   --control-radius: 2px;
   --control-font: 500 var(--t-ui) / 1.2 var(--ui);
   /* Election night's page of the governor races elsewhere: columns across the board. */
-  --night-nation-columns: 3;
-  --night-nation-gap: 28px;
   /* A row a player picks in a list beside its page. */
   /* Government's room painting, a strip across the screen (gov-local mock). */
   --room-strip-h: 112px;
@@ -5308,26 +5306,20 @@ body:not(.dev) .dev-only {
   margin-bottom: 10px;
 }
 
-/* The ballot (pl-ballot), election night (pl-night) and election morning (pl-eday), over the
-   room's picture. */
+/* The ballot and election night (drawn Dec 23), over the room's picture. */
 #ballot,
 #returns {
-  top: calc(var(--vh) * 0.06);
+  top: 50%;
   left: 50%;
   right: auto;
   bottom: auto;
-  transform: translateX(-50%);
-  width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
-}
-/* The ballot (drawn Dec 23): the races at the left, the person pointed at beside them. A long
-   one flows into columns past the panel's edge, a page at a time; it never scrolls. */
-#ballot {
-  top: 50%;
   transform: translate(-50%, -50%);
   width: min(1232px, calc(var(--vw) - 2 * var(--gutter)));
   max-height: var(--ballot-max-h);
   padding: 26px 30px;
 }
+/* The ballot (drawn Dec 23): the races at the left, the person pointed at beside them. A long
+   one flows into columns past the panel's edge, a page at a time; it never scrolls. */
 .ballot-paper {
   display: grid;
   gap: 20px;
@@ -5471,42 +5463,192 @@ body:not(.dev) .dev-only {
 .ballot-foot .action {
   margin-right: 0;
 }
-.night-board.strip-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: auto;
-}
-.night-title {
-  margin: 0;
-  font:
-    600 var(--t-h1) "Playfair Display",
-    Georgia,
-    serif;
-  text-transform: none;
-  letter-spacing: 0;
+/* Election night: the race across the top, what else is known under it, who reads it at the foot. */
+.night-board {
+  display: grid;
+  gap: 8px;
+  font: 500 var(--t-read) var(--ui);
   color: var(--cream);
+}
+.night-board .gold {
+  color: var(--gold);
+  font-size: var(--t-ui);
+}
+.night-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.night-head h2 {
+  margin: 0;
+  font: 800 var(--t-h1) var(--name);
+}
+.night-section {
+  background: var(--section-fill);
+  border-radius: var(--section-radius);
+  padding: 14px 20px;
+}
+.night-section h3 {
+  margin: 0 0 8px;
+  font: 600 var(--t-h3) var(--ui);
+}
+#returns .night-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+#returns .night-who:hover,
+#returns .night-who:focus-visible {
+  background: var(--pick-hover);
+  box-shadow: var(--pick-hover-glow);
+}
+.night-race {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.night-race.many {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.night-person .crop {
+  flex: 0 0 116px;
+}
+.night-count {
+  display: grid;
+  gap: 2px;
+}
+.night-count strong {
+  font: 700 var(--t-h1) var(--ui);
+}
+.many .night-count {
+  grid-template-columns: auto auto;
+  gap: 0 12px;
+  align-items: baseline;
+}
+.many .night-count b {
+  grid-column: 1 / -1;
+}
+.many .night-count strong {
+  font-size: var(--t-h3);
 }
 .night-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
 }
-/* The governor races elsewhere, after the call (owner, Oct 27 audit: rows past the panel's foot
-   could not be reached): the list spans the board in columns, so every state and Close fit the
-   window with nothing to scroll. */
-#returns.nation .night-cols {
-  grid-template-columns: minmax(0, 1fr);
+.night-cols.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-#returns.nation .night-cols .dotrows {
-  columns: var(--night-nation-columns);
-  column-gap: var(--night-nation-gap);
+.night-rows + .night-rows {
+  margin-top: 18px;
 }
-#returns.nation .night-cols .dotrow {
-  break-inside: avoid;
-  white-space: nowrap;
+.night-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 112px;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
+.night-row.won,
+.night-row.state {
+  color: var(--cream);
+}
+.night-row.state {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 4px 0;
+}
+.night-cols.three .night-row {
+  grid-template-columns: minmax(0, 1fr) 60px 84px;
+  gap: 8px;
+}
+.night-states {
+  columns: 3;
+  column-gap: 40px;
   font-size: var(--t-ui);
+}
+.night-states .night-row {
+  break-inside: avoid;
+}
+.night-side > .night-row + h3 {
+  margin-top: 18px;
+}
+.night-here {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#returns .night-guest {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.night-guest .crop {
+  width: 76px;
+}
+.night-places table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.night-places th,
+.night-places td {
+  padding: 5px 0;
+  text-align: left;
+  font-weight: 600;
+}
+.night-places th.number,
+.night-places td.number {
+  text-align: right;
+}
+.night-places th.number {
+  color: var(--gold);
+  font-size: var(--t-ui);
+}
+.night-places .less,
+.night-places .waiting td:first-child {
+  color: var(--muted);
+}
+.night-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+}
+.night-reader .crop {
+  width: 90px;
+}
+.night-said {
+  flex: 1;
+  min-width: 0;
+}
+.night-said > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.night-said p {
+  margin: 4px 0 0;
+  font: 400 var(--t-h3)/1.3 var(--speech);
+}
+.night-buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.night-buttons .action {
+  margin-right: 0;
 }
 /* Election morning: the narrator's lines in italics, the choices numbered, in one dark box at
    the foot of the picture. */

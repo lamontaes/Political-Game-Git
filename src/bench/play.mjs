@@ -1490,7 +1490,7 @@ function atNominations() {
               ? [
                   select({
                     options: [
-                      { value: "", label: words.own ?? "" },
+                      { value: "", label: controls.meeting.own },
                       ...entry.candidates.map((c) => ({
                         value: c.id,
                         label: (c.work && c.place
@@ -3719,7 +3719,10 @@ const sheets = {
       const how =
         record.changeMinor === 0
           ? words.unchanged
-          : (record.changeMinor > 0 ? words.increased : words.decreased)
+          : (record.changeMinor > 0
+              ? controls.bill.increased
+              : controls.bill.decreased
+            )
               .replace("{amount}", roundedMoney(Math.abs(record.changeMinor)))
               // A total's row is the amount alone; a line's carries its share too.
               .replace(
@@ -3728,7 +3731,7 @@ const sheets = {
                   ? ""
                   : pctFormat.format(Math.abs(record.changePct ?? 0) / 100),
               );
-      return [typedRow(words.sinceLastYear, how)];
+      return [typedRow(controls.bill.sinceLastYear, how)];
     };
     // Last year is a row of its own with the figure on the same line, never a note under.
     const lastYear = (minor) =>

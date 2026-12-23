@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
 import { checkBallotPages } from "../../support/ballot-pages.mjs";
+import { openSomeone, walkNight } from "../../support/night-pages.mjs";
 import { devModeOn, devRunUntilMayFile } from "../../support/dev-setup.mjs";
 
 // Pinned: without EDAY_SEED the check plays the place the polling check plays
@@ -355,35 +356,18 @@ try {
   await returns.waitFor({ timeout: 300000 });
   console.log("RETURNS 1:", await page.locator("#returns").innerText());
   await shot("eday-4-returns-first");
-  // Every page of the night fits the window, its Next or Close with it (owner, Oct 27 audit:
-  // rows past the panel's foot could not be reached; the races elsewhere ran off the window).
-  const fits = async (page_) => {
-    const { height } = page.viewportSize();
-    const bottom = await page.evaluate(() =>
-      Math.round(
-        Math.max(
-          document.querySelector("#returns").getBoundingClientRect().bottom,
-          document.querySelector("#returns-next").getBoundingClientRect()
-            .bottom,
-        ),
-      ),
-    );
-    assert.ok(
-      bottom <= height,
-      `election night's page ${page_} runs ${bottom - height}px past the window`,
-    );
-  };
-  for (let i = 0; i < 40; i += 1) {
-    await fits(i + 1);
-    const label = await page.locator("#returns-next").innerText();
-    if (label === "Close") break;
-    // Each step of the count, as it reads at that point of the night.
-    await shot(`eday-4-returns-step-${String(i + 1).padStart(2, "0")}`);
-    await page.locator("#returns-next").click();
-  }
-  console.log("CALL:", await page.locator("#returns").innerText());
-  await shot("eday-5-returns-call");
-  await page.locator("#returns-next").click();
+  await openSomeone(page);
+  const pages = await walkNight(page, (number) =>
+    shot(`eday-4-returns-page-${String(number).padStart(2, "0")}`),
+  );
+  console.log(
+    `NIGHT: ${pages} pages, the last:`,
+    await page.locator("#returns").innerText(),
+  );
+  const talks = page.locator("#returns-talk");
+  if (await talks.isVisible()) await talks.click();
+  else await page.locator("#returns-leave").click();
+  await page.locator("#returns").waitFor({ state: "hidden" });
   // The scene after the call: the concession call or the victory night.
   for (let i = 0; i < 6; i += 1) {
     const talk = page.locator("#talk:not([hidden])");

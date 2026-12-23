@@ -532,7 +532,6 @@
   "desk": {
     "sign": "Sign",
     "veto": "Veto",
-    "own": "Decide for me",
     "vetoWhy": "Tell them why",
     "back": "Back",
     "reasons": {
@@ -981,7 +980,6 @@
     "yes": "Yes",
     "no": "No",
     "vacant": "Vacant",
-    "electedWith": "Elected {date} with {share} of the vote",
     "termEnds": "Term ends {date}",
     "adopted": "Adopted",
     "elected": "Elected",
@@ -1187,7 +1185,6 @@
     "loanPaid": "paid",
     "unpaid": "left unpaid",
     "pastDue": "past due",
-    "cashByMonth": "Cash at each month’s review",
     "assets": "What you own",
     "assetKinds": {
       "savings": "Savings",
@@ -1292,9 +1289,6 @@
     "adoptedBy": "Adopted by",
     "fiscalYear": "Fiscal year",
     "asked": "Asked",
-    "sinceLastYear": "Since last year",
-    "increased": "Up {amount} ({pct})",
-    "decreased": "Down {amount} ({pct})",
     "unchanged": "No change"
   },
   "saves": {

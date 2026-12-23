@@ -27,8 +27,8 @@ try {
   await page.locator("#front-continue:not([disabled])").click();
   await page.locator("#front").waitFor({ state: "hidden" });
   await page.waitForTimeout(1500);
-  while (await page.locator("#returns button:visible").count()) {
-    await page.locator("#returns button:visible").first().click();
+  while (await page.locator("#returns .night-buttons button:visible").count()) {
+    await page.locator("#returns .night-buttons button:visible").first().click();
     await page.waitForTimeout(800);
   }
   await page.locator('.ring[data-tab="travel"]').click();

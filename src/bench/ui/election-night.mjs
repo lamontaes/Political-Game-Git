@@ -1,7 +1,7 @@
 // Election night (owner, Oct 26: "its own pop-up menu kind of thing"; drawn Dec 23): the race
 // with everyone's face and votes, then the places as they report, or, once it is called, the
-// town's other races, the governors around the country and who is with the player. The narrator's
-// line and the way on are at the foot.
+// town's other races, the governors around the country and who is with the player. Whoever is
+// closest to the player reads it out at the foot, and everyone on the page opens their card.
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { face as drawFace } from "./face.mjs";
@@ -65,17 +65,30 @@ export function nightPages(night) {
 
 /**
  * `night` as `/api/election-night` gives it; `page`, one of its `nightPages`; `next`, whether
- * another follows; `labels`; `onNext()`; `onTalk()`; `onLeave()`.
+ * another follows; `labels`; `onPerson({ personId, name })`; `onNext()`; `onTalk()`; `onLeave()`.
  */
 export function electionNight({
   night,
   page,
   next,
   labels,
+  onPerson,
   onNext,
   onTalk,
   onLeave,
 }) {
+  // A person's face and what is said of them: one button that opens their card.
+  const person = (className, { id, name, face }, shape, ...nodes) => {
+    const node = makeButton(
+      { className: `night-who ${className}` },
+      drawFace(face, { shape }),
+      ...nodes,
+    );
+    node.dataset.person = id;
+    node.setAttribute("aria-label", name);
+    node.addEventListener("click", () => onPerson({ personId: id, name }));
+    return node;
+  };
   const outcome = (row) =>
     row.won
       ? row.by
@@ -88,25 +101,23 @@ export function electionNight({
   const titleRace = (totals) =>
     section(
       totals.length > BIG_FACES ? "night-race many" : "night-race",
-      ...totals.map((row) => {
-        const who = night.people[row.id];
-        const many = totals.length > BIG_FACES;
-        return el(
-          "div",
-          { className: "night-person" },
-          drawFace(who.face, { shape: many ? "roster-face" : "bust-small" }),
+      ...totals.map((row) =>
+        person(
+          "night-person",
+          { id: row.id, ...night.people[row.id] },
+          totals.length > BIG_FACES ? "round" : "bust-small",
           el(
-            "div",
-            {},
-            el("b", { textContent: who.name }),
+            "span",
+            { className: "night-count" },
+            el("b", { textContent: night.people[row.id].name }),
             el("strong", { textContent: said(row.votes) }),
             gold(outcome(row)),
           ),
-        );
-      }),
+        ),
+      ),
     );
 
-  const raceRows = (race, faces) =>
+  const raceRows = (race) =>
     el(
       "div",
       { className: "night-rows" },
@@ -115,8 +126,12 @@ export function electionNight({
         el(
           "div",
           { className: row.won ? "night-row won" : "night-row" },
-          ...(faces ? [drawFace(row.face, { shape: "roster-face" })] : []),
-          el("span", { textContent: row.name }),
+          person(
+            "",
+            row,
+            "round",
+            el("span", { className: "night-name", textContent: row.name }),
+          ),
           el("span", { className: "number", textContent: said(row.votes) }),
           gold(row.won ? labels.won : outcome(row)),
         ),
@@ -201,13 +216,13 @@ export function electionNight({
           el(
             "div",
             { className: "night-here" },
-            ...people.map((person) =>
-              el(
-                "div",
-                {},
-                drawFace(person.face, { shape: "bust-small" }),
-                el("b", { textContent: person.name.split(" ")[0] }),
-                gold(person.role ?? ""),
+            ...people.map((row) =>
+              person(
+                "night-guest",
+                { id: row.personId, name: row.name, face: row.face },
+                "bust-small",
+                el("b", { textContent: row.name.split(" ")[0] }),
+                gold(row.role ?? ""),
               ),
             ),
           ),
@@ -224,7 +239,7 @@ export function electionNight({
     return el(
       "div",
       { className: "night-cols" },
-      ...at.races.map((race) => section("", raceRows(race, true))),
+      ...at.races.map((race) => section("", raceRows(race))),
       ...(side.length ? [section("night-side", ...side)] : []),
     );
   };
@@ -240,6 +255,7 @@ export function electionNight({
   };
   const moving = page.step && !page.races;
   const talks = !next && night.asker;
+  const lines = (page.step?.lines ?? []).map((line) => line.text).join(" ");
   return el(
     "div",
     { className: "night-board" },
@@ -271,40 +287,59 @@ export function electionNight({
                 "div",
                 { className: "night-cols three" },
                 ...page.columns.map((races) =>
-                  section("", ...races.map((race) => raceRows(race, false))),
+                  section("", ...races.map((race) => raceRows(race))),
                 ),
               ),
             ]
           : [section("night-states", ...stateRows(page.nation))]),
     section(
       "night-foot",
-      el("p", {
-        textContent: (page.step?.lines ?? [])
-          .map((line) => line.text)
-          .join(" "),
-      }),
-      ...(next
+      ...(lines && night.reader
         ? [
-            button(
-              "returns-next",
-              moving ? labels.nextPlace : labels.moreRaces,
-              onNext,
-              true,
+            person(
+              "night-reader",
+              { id: night.reader.personId, ...night.reader },
+              "bust-small",
+            ),
+            el(
+              "div",
+              { className: "night-said" },
+              el(
+                "div",
+                {},
+                el("b", { textContent: night.reader.name }),
+                gold(night.reader.calls ? labels.phone : ""),
+              ),
+              el("p", { textContent: lines }),
             ),
           ]
-        : [
-            button("returns-leave", labels.leave, onLeave, !talks),
-            ...(talks
-              ? [
-                  button(
-                    "returns-talk",
-                    fill(labels.talkTo, { name: night.asker.name }),
-                    onTalk,
-                    true,
-                  ),
-                ]
-              : []),
-          ]),
+        : []),
+      el(
+        "div",
+        { className: "night-buttons" },
+        ...(next
+          ? [
+              button(
+                "returns-next",
+                moving ? labels.nextPlace : labels.moreRaces,
+                onNext,
+                true,
+              ),
+            ]
+          : [
+              button("returns-leave", labels.leave, onLeave, !talks),
+              ...(talks
+                ? [
+                    button(
+                      "returns-talk",
+                      fill(labels.talkTo, { name: night.asker.name }),
+                      onTalk,
+                      true,
+                    ),
+                  ]
+                : []),
+            ]),
+      ),
     ),
   );
 }
