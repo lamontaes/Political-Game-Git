@@ -752,6 +752,16 @@
       "reason": "campaign traffic; the campaign's record and the journal tell it"
     },
     {
+      "kind": "day.outing",
+      "from": "event",
+      "reason": "campaign traffic; the campaign's log and the calendar tell it"
+    },
+    {
+      "kind": "day.answer",
+      "from": "event",
+      "reason": "campaign traffic; the campaign's log tells it"
+    },
+    {
       "kind": "campaign-gift",
       "from": "event",
       "reason": "campaign traffic; the campaign's record and the journal tell it"

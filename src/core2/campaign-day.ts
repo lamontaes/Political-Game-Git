@@ -22,6 +22,13 @@ import {
   type DonationWhy,
   unitPrice,
   askCircleToSign,
+  askForEndorsement,
+  askToVolunteer,
+  commissionPoll,
+  contributeOwnMoney,
+  hireCirculators,
+  runAd,
+  sendMail,
   askToSign,
   campaignFor,
   doorsKnockedOf,
@@ -41,7 +48,16 @@ import {
   type PollRow,
   raceContestIds,
 } from "./modules/campaigns";
-import type { ContestRow, FilingRow } from "./modules/elections";
+import {
+  outingsOf,
+  writeOuting,
+  type CampaignAnswer,
+} from "./campaign-entries";
+import {
+  petitionSigners,
+  type ContestRow,
+  type FilingRow,
+} from "./modules/elections";
 import {
   ELECTIONS_MODULE_ID,
   petitionCirculating,
@@ -171,6 +187,15 @@ export interface CampaignDayResult {
   /** Cause rows (record ids) the act wrote: doors answered, an event's audience. */
   readonly causeIds: readonly string[];
   readonly doorsKnocked: number;
+  /** What the player's own doors did; null for another act or another candidate. */
+  readonly doors: {
+    /** Doors that opened: the people met, and the counted residents reached. */
+    readonly opened: number;
+    /** Doors asked for a signature rather than the vote, while a petition needs more. */
+    readonly signAsks: number;
+    /** Signatures those doors brought in. */
+    readonly signed: number;
+  } | null;
   /** People asked for money (raise-money). */
   readonly asked: number;
   /** Gift rows (`filingId|donorId`) that grew, and the minor units they added. */
@@ -653,38 +678,35 @@ export function contestStanding(
   });
 }
 
-/** One day's one kind of act on the board's log, read from the records it left. */
+/** One line of the campaign's log: a thing the candidate did, an answer they were given, or a day others spoke for them. */
 export interface CampaignLogEntry {
+  readonly id: string;
   readonly date: string;
+  /** What it was: an outing's own act, `answer`, or the act of a day kept only in the cause rows. */
   readonly act: string;
-  /** People the act reached or asked that day, each once. */
-  readonly reached: number;
-  /** An ask's yes answers (endorsements); absent for an act that reached people. */
-  readonly yes?: number;
-  readonly warmer: number;
-  readonly cooler: number;
+  readonly facts: Readonly<Record<string, string>>;
 }
 
 /**
- * Acts that are a voter's or a group's, not the candidate's own: a retelling
- * passed along and a group's backing. The log lists what the campaign did.
+ * Acts the campaign's own records still tell: nobody has written an entry for
+ * them yet, so the log counts who they reached, each voter once. Everything
+ * else on the log is an entry (`campaign-entries.ts`).
  */
-const NOT_THE_CAMPAIGNS_OWN = new Set([
-  "retold",
-  "group-endorsement",
-  "endorsement",
+const TOLD_BY_CAUSES: ReadonlySet<string> = new Set([
+  "volunteer-door",
+  "speech",
+  "interview",
+  "debate",
+  "constituent-case",
 ]);
 
 /**
  * The campaign board's log (owner, Dec 1: the board keeps a log of each action,
- * its date and what it did): the acts this candidate's campaign took in this
- * race, a line for each day and kind of act, newest first. Read from the
- * records the campaign engine keeps: the cause rows (doors, speeches, ads,
- * calls, an event: who they reached and how many came away warmer or cooler),
- * the endorsement asks (who was asked and how many said yes) and the polls
- * commissioned. An ask answered no that leaves no record (a volunteer ask) has
- * no line. The race's own window, as `contestStanding` reads it; a closed
- * race's rows are folded, so its log goes with the race.
+ * its date and what it did): what this candidate did in this race and each
+ * answer they were given, newest day first and each day in the order it
+ * happened. The player's own acts are read from the entries written down as
+ * they did them; the few no entry covers are read from the cause rows, in the
+ * race's own window.
  */
 export function campaignLog(
   api: CoreAPI,
@@ -695,6 +717,19 @@ export function campaignLog(
     .table("filings")
     .get(filingId) as unknown as FilingRow | undefined;
   if (!filing) return [];
+  const entries: CampaignLogEntry[] = outingsOf(
+    api,
+    filingId,
+    filing.personId,
+  ).flatMap(({ id, date, facts, answers }) => [
+    { id, date, act: facts.act!, facts },
+    ...answers.map((row) => ({
+      id: row.id,
+      date,
+      act: "answer",
+      facts: row.facts,
+    })),
+  ]);
   const electionDate = (
     api
       .moduleState(ELECTIONS_MODULE_ID)
@@ -702,73 +737,34 @@ export function campaignLog(
       .get(filing.contestId) as unknown as { electionDate: string } | undefined
   )?.electionDate;
   const from = filing.announcedOn ?? filing.filedOn;
-  const inWindow = (date: string) =>
-    date >= from && (!electionDate || date <= electionDate);
-  const days = new Map<
+  const reached = new Map<
     string,
-    { date: string; act: string; voters: Map<string, number> }
+    { date: string; act: string; voters: Set<string> }
   >();
   for (const row of api
     .moduleState(CAMPAIGNS_MODULE_ID)
     .table("causes")
     .query("byCandidate", [filing.personId]) as unknown as CauseRow[]) {
-    if (!inWindow(row.date) || NOT_THE_CAMPAIGNS_OWN.has(row.act)) continue;
+    if (!TOLD_BY_CAUSES.has(row.act) || row.date < from) continue;
+    if (electionDate && row.date > electionDate) continue;
     const key = `${row.date}:${row.act}`;
-    const day = days.get(key) ?? {
+    const day = reached.get(key) ?? {
       date: row.date,
       act: row.act,
-      voters: new Map<string, number>(),
+      voters: new Set<string>(),
     };
-    day.voters.set(
-      row.voterId,
-      (day.voters.get(row.voterId) ?? 0) + (row.warmthAfter - row.warmthBefore),
-    );
-    days.set(key, day);
+    day.voters.add(row.voterId);
+    reached.set(key, day);
   }
-  const entries: CampaignLogEntry[] = [...days.values()].map(
-    ({ date, act, voters }) => ({
+  for (const [key, { date, act, voters }] of reached)
+    entries.push({
+      id: `${filingId}:${key}`,
       date,
       act,
-      reached: voters.size,
-      warmer: [...voters.values()].filter((d) => d > 0).length,
-      cooler: [...voters.values()].filter((d) => d < 0).length,
-    }),
-  );
-  // The endorsement asks the candidate made: each person asked, and who said yes.
-  const asks = new Map<string, { asked: number; yes: number }>();
-  for (const row of endorsementsOf(api, filingId)) {
-    if (row.askerId !== filing.personId || !inWindow(row.date)) continue;
-    const day = asks.get(row.date) ?? { asked: 0, yes: 0 };
-    day.asked += 1;
-    if (row.answer === "yes" || row.answer === "withdrawn") day.yes += 1;
-    asks.set(row.date, day);
-  }
-  for (const [date, day] of asks)
-    entries.push({
-      date,
-      act: "endorsement-ask",
-      reached: day.asked,
-      yes: day.yes,
-      warmer: 0,
-      cooler: 0,
+      facts: { reached: String(voters.size) },
     });
-  // The polls the campaign paid for: the people the poll reached.
-  const campaignId = campaignFor(api, filingId).id;
-  for (const poll of api
-    .moduleState(CAMPAIGNS_MODULE_ID)
-    .table("polls")
-    .query("byContest", [filing.contestId]) as unknown as PollRow[])
-    if (poll.campaignId === campaignId && inWindow(poll.date))
-      entries.push({
-        date: poll.date,
-        act: "poll",
-        reached: poll.contacted,
-        warmer: 0,
-        cooler: 0,
-      });
-  return entries.sort(
-    (a, b) => b.date.localeCompare(a.date) || a.act.localeCompare(b.act),
-  );
+  // A sort that keeps equal days as they are, so a day reads in its own order.
+  return entries.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function campaignDayChoices(
@@ -963,9 +959,164 @@ function chosenToday(
 
 /**
  * Take one of the day's choices. Throws when the records say it is not
- * available. Every dollar moves through the engine's journal paths.
+ * available. Every dollar moves through the engine's journal paths. What the
+ * player did is written down as it is done; another candidate's day is not.
  */
 export function takeCampaignDayChoice(
+  api: CoreAPI,
+  filingId: string,
+  choice: CampaignDayKind,
+  options: CampaignDayOptions = {},
+): CampaignDayResult {
+  const day = liveCampaignDay(api, filingId, choice, options);
+  if (!options.world) writeDay(api, day);
+  return day;
+}
+
+/** The money answers of an outing, as they are written down. */
+const moneyAnswers = (day: CampaignDayResult): CampaignAnswer[] =>
+  day.answers.map(({ personId, givenMinor, why }) => ({
+    personId,
+    ask: "money",
+    answer: givenMinor > 0 ? "yes" : "no",
+    givenMinor,
+    why,
+    ...(givenMinor > 0 ? { recordId: `${day.filingId}|${personId}` } : {}),
+  }));
+
+/** Writes down the player's day out, where it is one the log keeps. */
+function writeDay(api: CoreAPI, day: CampaignDayResult): void {
+  const { filingId, hours } = day;
+  const gave = {
+    asked: day.asked,
+    gave: day.giftIds.length,
+    raisedMinor: day.raisedMinor,
+  };
+  if (day.doors)
+    writeOuting(api, filingId, "doors", {
+      hours,
+      doors: day.doorsKnocked,
+      opened: day.doors.opened,
+      ...(day.doors.signAsks > 0
+        ? { signAsks: day.doors.signAsks, signed: day.doors.signed }
+        : {}),
+    });
+  else if (day.kind === "raise-money")
+    writeOuting(api, filingId, "calls", { hours, ...gave }, moneyAnswers(day));
+  else if (day.donorMeeting)
+    writeOuting(
+      api,
+      filingId,
+      "donor-evening",
+      {
+        hours,
+        ...gave,
+        hostId: day.donorMeeting.hostId,
+        guests: day.donorMeeting.guestIds.length,
+      },
+      moneyAnswers(day),
+    );
+  else if (day.kind === "event")
+    writeOuting(api, filingId, "event", {
+      hours,
+      reached: day.causeIds.length,
+    });
+  else if (day.townHall)
+    writeOuting(api, filingId, "forum", {
+      hours,
+      came: day.townHall.attendeeIds.length,
+      recordId: day.townHall.id,
+    });
+}
+
+/**
+ * The player asks people they know to volunteer or to endorse. Somebody who
+ * already said yes isn't being asked, so they aren't written down again.
+ */
+export function askPeople(
+  api: CoreAPI,
+  filingId: string,
+  ask: "volunteer" | "endorse",
+  personIds: readonly string[],
+): readonly { readonly personId: string; readonly yes: boolean }[] {
+  const already = new Set(
+    ask === "volunteer"
+      ? campaignFor(api, filingId).volunteerIds
+      : endorsementsOf(api, filingId)
+          .filter((row) => row.answer === "yes")
+          .map((row) => row.speakerId),
+  );
+  const answers = personIds.map((personId) => ({
+    personId,
+    yes:
+      ask === "volunteer"
+        ? askToVolunteer(api, filingId, personId)
+        : askForEndorsement(api, filingId, personId),
+  }));
+  const fresh = answers.filter((row) => !already.has(row.personId));
+  if (fresh.length)
+    writeOuting(
+      api,
+      filingId,
+      ask === "volunteer" ? "volunteer-ask" : "endorsement-ask",
+      { asked: fresh.length, yes: fresh.filter((row) => row.yes).length },
+      fresh.map(({ personId, yes }) => ({
+        personId,
+        ask,
+        answer: yes ? "yes" : "no",
+      })),
+    );
+  return answers;
+}
+
+/** The player buys an ad or mail. What was bought is written down; an amount that buys nothing is not. */
+export function buyOutreach(
+  api: CoreAPI,
+  filingId: string,
+  kind: "ad" | "mail",
+  amountMinor: number,
+): { readonly causes: readonly CauseRow[]; readonly spentMinor: number } {
+  const before = campaignFor(api, filingId).spentMinor;
+  const causes =
+    kind === "ad"
+      ? runAd(api, { filingId, amountMinor })
+      : sendMail(api, filingId, amountMinor);
+  const spentMinor = campaignFor(api, filingId).spentMinor - before;
+  if (spentMinor > 0)
+    writeOuting(api, filingId, kind, { spentMinor, reached: causes.length });
+  return { causes, spentMinor };
+}
+
+/** The player pays for a poll. */
+export function payForPoll(
+  api: CoreAPI,
+  input: Parameters<typeof commissionPoll>[1],
+): PollRow {
+  const poll = commissionPoll(api, input);
+  if (poll.contacted > 0)
+    writeOuting(api, input.filingId, "poll", {
+      contacted: poll.contacted,
+      recordId: poll.id,
+    });
+  return poll;
+}
+
+/** The player puts their own money in, or sets some aside for paid circulators. Returns what moved. */
+export function putMoneyIn(
+  api: CoreAPI,
+  filingId: string,
+  kind: "own-money" | "circulators",
+  amountMinor: number,
+): number {
+  const moved =
+    kind === "own-money"
+      ? contributeOwnMoney(api, filingId, amountMinor)
+      : hireCirculators(api, filingId, amountMinor);
+  if (moved > 0) writeOuting(api, filingId, kind, { amountMinor: moved });
+  return moved;
+}
+
+function liveCampaignDay(
   api: CoreAPI,
   filingId: string,
   choice: CampaignDayKind,
@@ -995,6 +1146,7 @@ export function takeCampaignDayChoice(
     hours,
     causeIds: [],
     doorsKnocked: 0,
+    doors: null,
     asked: 0,
     giftIds: [],
     answers: [],
@@ -1007,6 +1159,9 @@ export function takeCampaignDayChoice(
 
   if (choice === "canvass") {
     const before = campaign.doorsKnockedCount ?? 0;
+    const doorSigners = () =>
+      petitionSigners(api, filingId).filter((row) => row.via === "door").length;
+    const signedBefore = world ? 0 : doorSigners();
     // knockDoors records the player's hours itself.
     const met = knockDoors(api, {
       filingId,
@@ -1017,11 +1172,21 @@ export function takeCampaignDayChoice(
       // evening fills in only the residents its porch scene could cast.
       fillCounted: world ? false : campaignParameter("playerDoorFillIns"),
     });
+    const after = campaignFor(api, filingId);
     return {
       ...base,
       causeIds: met.map((c) => c.id),
-      doorsKnocked:
-        (campaignFor(api, filingId).doorsKnockedCount ?? 0) - before,
+      doorsKnocked: (after.doorsKnockedCount ?? 0) - before,
+      doors: world
+        ? null
+        : {
+            opened:
+              met.length +
+              (after.countedReached ?? 0) -
+              (campaign.countedReached ?? 0),
+            signAsks: (after.doorSignAsks ?? 0) - (campaign.doorSignAsks ?? 0),
+            signed: doorSigners() - signedBefore,
+          },
     };
   }
 

@@ -2,22 +2,15 @@ import { spokenDate } from "../core2/kernel/dates";
 import { coreAPI, personOrFillIn } from "../core2/state";
 import {
   answerDonationAsk,
-  askForEndorsement,
-  contributeOwnMoney,
   donationAsksFor,
-  askToVolunteer,
   campaignFor,
   contestPositions,
   setPlatformStand,
   petitionAsksAtDoors,
   signaturesToGather,
-  commissionPoll,
   endorsementsOf,
   giveSpeech,
-  runAd,
-  sendMail,
   freeMinor,
-  hireCirculators,
   circulatorsCanWork,
   reachablePeople,
   statementSpeechId,
@@ -28,7 +21,11 @@ import {
   campaignDayChoices,
   campaignDayOpen,
   raceLive,
+  askPeople,
+  buyOutreach,
   campaignLog,
+  payForPoll,
+  putMoneyIn,
   contestStanding,
   takeCampaignDayChoice,
   whyNotToday,
@@ -38,7 +35,6 @@ import {
 import {
   petitionCirculating,
   petitionOf,
-  petitionSigners,
   filingsOfPerson,
   contestOf,
   filingOf,
@@ -700,37 +696,38 @@ export function campaignAct(
   };
   switch (input.kind) {
     case "volunteer": {
-      const answers = asked().map((id) => {
-        const yes = askToVolunteer(api, input.filingId, id);
-        const row = core.people.get(id);
-        const name = row ? `${row.givenName} ${row.familyName}` : "";
-        return {
-          personId: id,
-          yes,
-          name,
-          // What each said, in their own words: worded by their traits and
-          // their tie to the player (Lane 3, agreements/3-4.md); the name is
-          // the speaker's, shown beside the line.
-          line:
-            campaignAnswer(core, {
-              speakerId: id as PersonId,
-              playerId: personId as PersonId,
-              ask: "volunteer",
-              yes,
-              momentKey: `${input.filingId}|${id}`,
-            })?.text ?? "",
-          // Who said yes, in the Campaign bank's own words (empty until a piece is written).
-          said: yes
-            ? standingLine(
-                core.seed,
-                personId,
-                "volunteer-yes",
-                `${input.filingId}|${id}`,
-                { name },
-              )
-            : "",
-        };
-      });
+      const answers = askPeople(api, input.filingId, "volunteer", asked()).map(
+        ({ personId: id, yes }) => {
+          const row = core.people.get(id);
+          const name = row ? `${row.givenName} ${row.familyName}` : "";
+          return {
+            personId: id,
+            yes,
+            name,
+            // What each said, in their own words: worded by their traits and
+            // their tie to the player (Lane 3, agreements/3-4.md); the name is
+            // the speaker's, shown beside the line.
+            line:
+              campaignAnswer(core, {
+                speakerId: id as PersonId,
+                playerId: personId as PersonId,
+                ask: "volunteer",
+                yes,
+                momentKey: `${input.filingId}|${id}`,
+              })?.text ?? "",
+            // Who said yes, in the Campaign bank's own words (empty until a piece is written).
+            said: yes
+              ? standingLine(
+                  core.seed,
+                  personId,
+                  "volunteer-yes",
+                  `${input.filingId}|${id}`,
+                  { name },
+                )
+              : "",
+          };
+        },
+      );
       // The count shown is the campaign record's, the one the header reads.
       return {
         answers,
@@ -745,9 +742,10 @@ export function campaignAct(
         answers: [
           {
             personId,
-            givenMinor: contributeOwnMoney(
+            givenMinor: putMoneyIn(
               api,
               input.filingId,
+              "own-money",
               input.amountMinor ?? 0,
             ),
           },
@@ -755,35 +753,36 @@ export function campaignAct(
       };
     case "endorsement":
       return {
-        answers: asked().map((id) => {
-          const yes = askForEndorsement(api, input.filingId, id);
-          const row = core.people.get(id);
-          const name = row ? `${row.givenName} ${row.familyName}` : "";
-          return {
-            personId: id,
-            yes,
-            name,
-            // What each said, in their own words (as the volunteer ask).
-            line:
-              campaignAnswer(core, {
-                speakerId: id as PersonId,
-                playerId: personId as PersonId,
-                ask: "endorse",
-                yes,
-                momentKey: `${input.filingId}|${id}`,
-              })?.text ?? "",
-            // Who endorsed, in the Campaign bank's own words (empty until a piece is written).
-            said: yes
-              ? standingLine(
-                  core.seed,
-                  personId,
-                  "endorse-yes",
-                  `${input.filingId}|${id}`,
-                  { name },
-                )
-              : "",
-          };
-        }),
+        answers: askPeople(api, input.filingId, "endorse", asked()).map(
+          ({ personId: id, yes }) => {
+            const row = core.people.get(id);
+            const name = row ? `${row.givenName} ${row.familyName}` : "";
+            return {
+              personId: id,
+              yes,
+              name,
+              // What each said, in their own words (as the volunteer ask).
+              line:
+                campaignAnswer(core, {
+                  speakerId: id as PersonId,
+                  playerId: personId as PersonId,
+                  ask: "endorse",
+                  yes,
+                  momentKey: `${input.filingId}|${id}`,
+                })?.text ?? "",
+              // Who endorsed, in the Campaign bank's own words (empty until a piece is written).
+              said: yes
+                ? standingLine(
+                    core.seed,
+                    personId,
+                    "endorse-yes",
+                    `${input.filingId}|${id}`,
+                    { name },
+                  )
+                : "",
+            };
+          },
+        ),
         // The count shown is the campaign record's, as the volunteers' is.
         endorsements: endorsementsOf(api, input.filingId).filter(
           (row) => row.answer === "yes",
@@ -793,14 +792,14 @@ export function campaignAct(
     case "ad": {
       // The ad is bought at the outlet; the player stands at the buy.
       const before = campaign.spentMinor;
-      const rows = summary(
-        runAd(api, {
-          filingId: input.filingId,
-          amountMinor: input.amountMinor ?? 0,
-        }),
+      const { causes, spentMinor } = buyOutreach(
+        api,
+        input.filingId,
+        "ad",
+        input.amountMinor ?? 0,
       );
+      const rows = summary(causes);
       const after = campaignFor(api, input.filingId);
-      const spentMinor = after.spentMinor - before;
       const cashMinor = freeMinor(after);
       // When nothing was bought, the line says why from the campaign's own
       // books: nothing raised since filing, all of it spent, or money left.
@@ -835,20 +834,22 @@ export function campaignAct(
     case "mail": {
       // Mailers to the town's next households, as many as the amount the
       // player chose buys (never past what the campaign holds).
-      const before = campaign.spentMinor;
-      const read = sendMail(api, input.filingId, input.amountMinor ?? 0);
-      return {
-        ...summary(read),
-        spentMinor: campaignFor(api, input.filingId).spentMinor - before,
-      };
+      const { causes, spentMinor } = buyOutreach(
+        api,
+        input.filingId,
+        "mail",
+        input.amountMinor ?? 0,
+      );
+      return { ...summary(causes), spentMinor };
     }
     case "circulators": {
       // Paid circulators for the race's voters outside the town: the amount
       // the player chose is set aside from what the campaign holds and paid
       // as the signatures come in, until the petition is due.
-      const setAsideMinor = hireCirculators(
+      const setAsideMinor = putMoneyIn(
         api,
         input.filingId,
+        "circulators",
         input.amountMinor ?? 0,
       );
       const after = campaignFor(api, input.filingId);
@@ -871,7 +872,7 @@ export function campaignAct(
       };
     }
     case "poll":
-      return commissionPoll(api, {
+      return payForPoll(api, {
         filingId: input.filingId,
         sampleSize: input.sampleSize ?? POLL_SAMPLE,
       });
@@ -1153,36 +1154,20 @@ export function campaignDay(
   const kind = kinds.find((k) => k === input.kind);
   if (!kind) throw new Error("Unknown campaign day choice.");
   // While the petition circulates, a doors outing is how signatures come in
-  // (owner, Nov 14): the names the doors added today, from the petition's own
-  // signer rows, some days none and some days many.
-  const doorSigners = () =>
-    petitionSigners(api, input.filingId).filter((s) => s.via === "door").length;
+  // (owner, Nov 14): a door asks for a signature while the petition needs more
+  // and for the vote after (`petitionAsksAtDoors`), the crossing outing both.
   const canvassing =
     kind === "canvass" && petitionCirculating(api, input.filingId);
-  const signedBefore = canvassing ? doorSigners() : 0;
-  // Doors that opened stay a count for counted residents (two-level
-  // population), so the doors answered are the people met plus that count's
-  // growth. A door asks for a signature while the petition needs more and
-  // for the vote after (`petitionAsksAtDoors`), the crossing outing both.
-  const countedBefore = campaignFor(api, input.filingId).countedReached ?? 0;
-  const askedBefore = campaignFor(api, input.filingId).doorSignAsks ?? 0;
   const result = takeCampaignDayChoice(api, input.filingId, kind, {
     ...(input.outletId ? { outletId: input.outletId } : {}),
   });
-  const opened = canvassing
-    ? result.causeIds.length +
-      (campaignFor(api, input.filingId).countedReached ?? 0) -
-      countedBefore
-    : 0;
-  const signAsks = canvassing
-    ? (campaignFor(api, input.filingId).doorSignAsks ?? 0) - askedBefore
-    : 0;
+  const doors = canvassing ? result.doors : null;
   /** Signatures the doors brought in; null when no door of this outing asked for one. */
-  const signed = signAsks > 0 ? doorSigners() - signedBefore : null;
+  const signed = doors && doors.signAsks > 0 ? doors.signed : null;
   /** Doors that opened (everyone asked, for a signature or the vote); null off a petition. */
-  const answered = canvassing ? opened : null;
+  const answered = doors ? doors.opened : null;
   /** Doors that opened and were asked for the vote instead of a signature. */
-  const votesAsked = canvassing ? opened - signAsks : null;
+  const votesAsked = doors ? doors.opened - doors.signAsks : null;
   const met = outingPeople(core, kind, result);
   // Each person asked for money: their name, what they gave or why not, in words.
   const calls = result.answers.map((answer) => {

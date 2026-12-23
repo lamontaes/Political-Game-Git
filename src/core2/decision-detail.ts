@@ -46,6 +46,9 @@ const shortQueues = new WeakMap<CoreState, [string, string][]>();
 registerWorldMapPart("core2-decision-detail-short-queue", shortQueues);
 const SHORT_KINDS: ReadonlySet<string> = new Set(retention.shortDetailKinds);
 
+/** Kinds nothing clears, whoever is played now. */
+const KEPT_KINDS: ReadonlySet<string> = new Set(retention.keptKinds);
+
 /** True for a routine kind that keeps the short detail window. */
 export function isShortDetailKind(kind: string): boolean {
   return SHORT_KINDS.has(kind);
@@ -592,7 +595,12 @@ export function retainLog(
   // The circle's reasons are condensed once they're older than the detail
   // window, the player's own routine ones a year later (condenseCircleDecisions).
   if (row.decision) queueDecisionDetail(core, core.date, row.id);
-  else if (row.visibility === "circle" && !row.publicRecord && !row.news)
+  else if (
+    row.visibility === "circle" &&
+    !row.publicRecord &&
+    !row.news &&
+    !KEPT_KINDS.has(row.kind)
+  )
     (isShortDetailKind(row.kind) ? queueShortEntry : queueCircleEntry)(
       core,
       core.date,
