@@ -7,6 +7,7 @@ import {
   essentialsUnspentMinor,
   heldForPlayerHome,
 } from "../player-home-money";
+import { playerHomeId } from "../player-home";
 import { addDays, dateAtAge, makeIsoDate } from "../kernel/dates";
 import {
   advanceCadence,
@@ -975,8 +976,22 @@ function settle(
   // A household's living cost it could not pay is carried and asked again each
   // day until paid (like rent), so cash that arrives after the 1st still pays it.
   const carries = flow.financeKind === FIXED_SPENDING && !countedPaid;
-  const askedBefore = carries ? flow.arrearsMinor : 0;
   if (carries && date < flow.nextAt) base = 0;
+  // The player's home doesn't fall behind on living either: a new month's bill
+  // leaves the last one's behind.
+  const payerHomeId = carries
+    ? core.people.get(flow.payerId)?.householdId
+    : undefined;
+  if (
+    base > 0 &&
+    flow.arrearsMinor > 0 &&
+    payerHomeId !== undefined &&
+    payerHomeId === playerHomeId(core)
+  ) {
+    flow.writtenOffMinor = (flow.writtenOffMinor ?? 0) + flow.arrearsMinor;
+    flow.arrearsMinor = 0;
+  }
+  const askedBefore = carries ? flow.arrearsMinor : 0;
   let requested =
     base + (flow.kind === "wages" || carries ? flow.arrearsMinor : 0);
   let paid: number;

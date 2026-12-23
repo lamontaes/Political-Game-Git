@@ -7,6 +7,7 @@
  * conserving credit writer. Bank books are recorded monthly.
  */
 import { placeStateKey } from "../place-map";
+import { fedMinor } from "../player-home-money";
 import { addDays, makeIsoDate, daysBetweenText } from "../kernel/dates";
 import creditData from "../data/credit/credit.json" with { type: "json" };
 import creditParameters from "../data/credit/parameters.json" with { type: "json" };
@@ -742,6 +743,8 @@ interface HouseholdMonthRow {
   paidMinor: number;
   /** What the household's cash didn't cover: everyday living it went without, rent or loan payments it owes. */
   unpaidMinor: number;
+  /** Food and medicine the player's home had without the money for it (player-home-money.ts). */
+  fedMinor?: number;
   /** What the player's home couldn't cover and doesn't owe (player-home.ts). */
   letGoMinor?: number;
   /** Why everyday living went short: what the members held on its day, and what they kept back for their home. */
@@ -803,7 +806,10 @@ function householdMonths(api: CoreAPI): HouseholdMonthRow[] {
     row.everydayMinor += plan.lastRequestedMinor;
     row.billsMinor += plan.lastRequestedMinor;
     row.paidMinor += plan.lastPaidMinor;
-    row.unpaidMinor += plan.lastRequestedMinor - plan.lastPaidMinor;
+    const short = plan.lastRequestedMinor - plan.lastPaidMinor;
+    const fed = Math.min(short, fedMinor(c, plan.householdId));
+    row.unpaidMinor += short - fed;
+    if (fed > 0) row.fedMinor = fed;
     if (plan.lastHeldMinor !== undefined)
       row.livingHeldMinor = plan.lastHeldMinor;
     if (plan.lastKeptBackMinor !== undefined)

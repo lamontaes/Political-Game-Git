@@ -15,6 +15,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { playerHomeId } from "../../../src/core2/player-home";
 import { worldMonthlyHouseholdLivingCosts } from "../../../src/core2/reference/living-costs-data";
+import { residentsRuntime } from "../../../src/core2/residents-reads";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
@@ -74,6 +75,13 @@ it.each(["lease:", "mortgage:"])(
         { day: string; paid: number; letGo: number }
       >();
       let lowest = opening;
+      // The home's living bill never piles up: at most this month's is unpaid.
+      const bills = () => {
+        const flow = residentsRuntime(core)?.flows.get(
+          `residents:outside-living:${home}`,
+        );
+        return { owed: flow?.arrearsMinor ?? 0, one: flow?.amountMinor ?? 0 };
+      };
       // A month's food and medicine for these people, from the world's basket.
       const food = Math.round(
         (worldMonthlyHouseholdLivingCosts(
@@ -110,6 +118,11 @@ it.each(["lease:", "mortgage:"])(
           });
         expect(bill.arrearsMinor, `${at}, ${core.date}: owed`).toBe(0);
         lowest = Math.min(lowest, cash());
+        const living1 = bills();
+        expect(
+          living1.owed,
+          `${at}, ${core.date}: living bills piling up`,
+        ).toBeLessThanOrEqual(living1.one);
         const month = core.date.slice(0, 7);
         const plan = core.finance.livingPlans.get(home);
         const outside = core.households.get(home)!.outsideLivingPaid;
@@ -170,6 +183,24 @@ it.each(["lease:", "mortgage:"])(
         passed.push(`${at}: the rent never got any money`);
         continue;
       }
+      // It always eats: what a month's food and medicine cost beyond what the
+      // home had to spend is on its record as eaten, to the cent, and not as
+      // unpaid.
+      let ate = 0;
+      for (const row of api
+        .moduleState("credit")
+        .table("households")
+        .query("byHousehold", [home])) {
+        const month = addDays(makeIsoDate(String(row.date)), -1).slice(0, 7);
+        const spent = living.get(month) ?? 0;
+        if (!spent) continue;
+        expect(
+          Number(row.fedMinor ?? 0),
+          `${at}: eaten without the money in ${month}, having spent ${spent} of ${food}`,
+        ).toBe(Math.max(0, food - spent));
+        ate += Number(row.fedMinor ?? 0);
+      }
+      process.stdout.write(`${at}: eaten without the money ${ate}\n`);
       const kept = api
         .moduleState("credit")
         .table("households")

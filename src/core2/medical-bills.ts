@@ -74,6 +74,7 @@ import {
 } from "./kernel/dates";
 import { outsideAccountOf } from "./modules/budgets";
 import { playerHomeId } from "./player-home";
+import { essentialsAheadMinor } from "./player-home-money";
 import {
   housingKeptBack,
   livingPlan,
@@ -744,10 +745,11 @@ function payFull(
     const job = core.jobs.get(person.jobId ?? "");
     if (job && job.endsAt === undefined) pay += job.wageDailyMinor;
   }
-  // In the player's home, medicine comes before the rent (player-home-money.ts).
+  // In the player's home a doctor's bill comes before the rent and after the
+  // food (player-home-money.ts).
   const keptBack =
     h.householdId === playerHomeId(core)
-      ? 0
+      ? essentialsAheadMinor(core, h.householdId)
       : housingKeptBack(core, h.householdId, until, pay);
   const plan = livingPlan(core, h.householdId);
   const own = sellers.find((id) => plan?.sellers.has(id));

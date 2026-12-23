@@ -63,6 +63,21 @@ export function essentialsUnspentMinor(
   return Math.max(0, month - spent);
 }
 
+/**
+ * The player's home always eats: what its food and medicine cost in the month
+ * of its last shopping day beyond what it had to spend. It counts as eaten,
+ * nobody is owed it, and the shops' books show only what they were paid.
+ */
+export function fedMinor(core: CoreState, householdId: string): number {
+  const plan = core.finance.livingPlans.get(householdId);
+  if (!plan?.lastAt) return 0;
+  const outside = core.households.get(householdId)?.outsideLivingPaid;
+  const spent =
+    plan.lastPaidMinor +
+    (outside?.month === plan.lastAt.slice(0, 7) ? outside.minor : 0);
+  return Math.max(0, essentialsMinor(core, householdId) - spent);
+}
+
 const daysTo = (core: CoreState, at: string): number =>
   Math.max(0, daysBetween(makeIsoDate(core.date), makeIsoDate(at)));
 
