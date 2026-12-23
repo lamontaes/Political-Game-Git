@@ -323,6 +323,8 @@ export interface ScheduleEntry {
   stopsBecause?: (
     "impact" | "household" | "own-record" | "met-here" | "tie" | "stops-day"
   )[];
+  /** The scene the game starts with: shown before the player does anything, and never a stop on the clock. */
+  opensTheGame?: true;
   stopsSkip: boolean;
   /** The core player stop registered for this moment, when its person is controlled. */
   stop?: { recordId: string; at: { date: IsoDate; minuteOfDay: number } };
@@ -348,6 +350,10 @@ export interface ScheduleEntry {
   /** The reply records the player's answers wrote, for the journal to tell. */
   replies?: string[];
   coverage?: CoverageRow;
+  /** Who is there with the player on a day out (a resident at their door, a donor on the phone), and the day: their talk opens when the player turns to them. */
+  meets?: { personId: PersonId; on: IsoDate };
+  /** The second scene of a day at the doors: the moment of the first, which the season's cap counts for both. */
+  secondOf?: string;
   /** What the day's board did with the moment: its cards' cuts, its score, the pick (board.ts). */
   board?: EntryBoard;
   /**

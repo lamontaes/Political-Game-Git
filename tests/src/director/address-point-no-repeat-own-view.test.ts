@@ -2,7 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { openingArrivalMinute } from "../../../src/bench/opening";
+import { openingArrivalMinute } from "../../../src/director/opening-evening";
 import { roomIds } from "../../../src/bench/scene";
 import {
   buildBenchWorld,

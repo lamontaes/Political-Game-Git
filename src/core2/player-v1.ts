@@ -39,6 +39,7 @@ import {
   bindModuleStopClockV1,
   comparePlayerMomentsV1,
   earliestModuleStopsV1,
+  playerClockStartV1,
 } from "./player-stops-v1";
 import type { ModuleStopV1 } from "./player-stops-v1";
 import type { ActOffer, CoreAPI, CoreState, DecisionResult } from "./types";
@@ -251,8 +252,7 @@ function earliestPlayerStopV1Impl(
     (s && s.personId !== personId)
   )
     throw new Error("Invalid controlled person.");
-  const from =
-    s?.at ?? Object.freeze({ date: nextDay(core.date), minuteOfDay: 0 });
+  const from = s?.at ?? playerClockStartV1(core);
   if (compare(through, from) < 0)
     throw new Error("Player query cannot move backward.");
   if (s) {
@@ -593,6 +593,10 @@ function drive(core: CoreState, s: Session): PlayerPacketV1 {
     }
     if (compare(s.at, endOf(core, day.date, dayMinutes(core))) === 0) {
       closeDay(core, s, day);
+      // The person died in the day just closed: their life ends there, with that
+      // whole day lived, and nobody's clock runs past it.
+      if (!core.people.get(s.personId)?.alive)
+        return Object.freeze({ ...base(s), kind: "complete" });
       continue;
     }
     if (compare(s.at, s.target) >= 0)
@@ -649,8 +653,7 @@ function advancePlayerV1Impl(
   let s = sessions.get(core);
   if (s && s.personId !== personId)
     throw new Error("Retire the player clock before changing person.");
-  const from =
-    s?.at ?? Object.freeze({ date: nextDay(core.date), minuteOfDay: 0 });
+  const from = s?.at ?? playerClockStartV1(core);
   if (compare(through, from) < 0)
     throw new Error("Player advance cannot move backward.");
   r.verify();
@@ -719,8 +722,30 @@ function resumePlayerV1Impl(
         from: s.at,
         through: s.at,
       });
-      // Owners can release held stops; clients cannot waive remaining ones.
-      if (actual.some((row) => row.hold)) return pending.packet;
+      // Owners can release held stops; clients cannot waive remaining ones. The packet
+      // then names only what still holds the clock, never a row already done, and any added since.
+      if (actual.some((row) => row.hold)) {
+        // Compared by record, not by count: finishing one can add another at this same minute.
+        const named = pending.packet.stop.modules;
+        if (
+          actual.length === named.length &&
+          actual.every(
+            (row, index) =>
+              row.moduleId === named[index]!.moduleId &&
+              row.recordId === named[index]!.recordId,
+          )
+        )
+          return pending.packet;
+        const packet = Object.freeze({
+          ...pending.packet,
+          stop: Object.freeze({
+            ...pending.packet.stop,
+            modules: Object.freeze([...actual]),
+          }),
+        });
+        s.pending = { kind: "stop", packet };
+        return packet;
+      }
       acknowledgeModuleStopsV1(core, actual);
       s.pending = undefined;
       return drive(core, s);

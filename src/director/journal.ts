@@ -7,7 +7,7 @@ import { familyFactsOf, FAMILY_PARTNERED } from "../core2/modules/people";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import { OFFICES_MODULE_ID } from "../core2/modules/offices";
-import { jobTitleSaid, personWorkOf } from "../core2/person-work";
+import { jobPositionSaid, personWorkOf } from "../core2/person-work";
 import {
   LEGISLATURE_MODULE_ID,
   type BillRow,
@@ -55,7 +55,7 @@ import { raceMargin } from "./race-margin";
 import {
   organizationName,
   properName,
-  spokenDate,
+  writtenDate,
   stateInSentence,
 } from "./words";
 import { graduationResults, schoolResult } from "./school";
@@ -363,7 +363,7 @@ function earnerMoments(
           ...(job
             ? {
                 job: {
-                  text: withArticle(jobTitleSaid(core, job)),
+                  text: withArticle(jobPositionSaid(core, job)),
                   sourceRecordIds: [job.id],
                 },
                 ...(side ? { workplace: side } : {}),
@@ -415,7 +415,7 @@ function earnerMoments(
       beat: "work",
       actFacts: {
         job: {
-          text: withArticle(jobTitleSaid(core, job)),
+          text: withArticle(jobPositionSaid(core, job)),
           sourceRecordIds: [job.id],
         },
         ...(employer ? { employer } : {}),
@@ -1583,9 +1583,9 @@ function journalTold(
             : spec.format === "count"
               ? Number(value).toLocaleString("en-US")
               : spec.format === "date"
-                ? // As people say a date, from the day the line tells:
-                  // the year only when it differs.
-                  spokenDate(String(value), moment.date)
+                ? // Written, so it keeps the year where the bare day would
+                  // be read as another one, from the day the line tells.
+                  writtenDate(String(value), moment.date)
                 : value,
         sourceRecordIds:
           spec.format === "organization"

@@ -34,6 +34,7 @@ import {
   partyTie,
 } from "../core2/modules/elections";
 import { attendedSchool, sharedHistory } from "../core2/past";
+import { jobPositionSaid } from "../core2/person-work";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import { withArticle } from "../english/journal-words";
@@ -52,9 +53,13 @@ const MEETING_TYPES: readonly string[] = ["first-meeting", "becoming-friends"];
 /** A party the rolls name only as a ballot line, not a party people belong to. */
 const NOT_A_PARTY = /^(blank|others?)$/i;
 
-/** A party as people name it: "the Democratic Party". */
-function partySaid(name: string): string {
-  return /party$/i.test(name) ? name : `${name} Party`;
+/**
+ * A party as people name it: "the Democratic Party". A name that already says
+ * it's a party ("Partido Popular Democrático") stays as it is. Every `party`
+ * fact a scene's line reads is said this way, so a line says "the {party}".
+ */
+export function partySaid(name: string): string {
+  return /^partido\b|\bparty$/i.test(name) ? name : `${name} Party`;
 }
 
 /** The children of a person's household, alive, other than the two in the scene. */
@@ -121,7 +126,7 @@ export function meetingFacts(
     flag(
       "position",
       [askerJob.id, shared.recordId],
-      withArticle(askerJob.title),
+      withArticle(jobPositionSaid(core, askerJob)),
     );
   if (
     shared &&

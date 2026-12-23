@@ -2,8 +2,12 @@ import { expect, it } from "vitest";
 import {
   governmentProperName,
   governmentWithoutProperName,
+  localGovernmentName,
 } from "../../../src/core2/government-proper-name";
-import { countyGovernmentUnit } from "../../../src/core2/reference/government-units";
+import {
+  allGovernmentUnits,
+  countyGovernmentUnit,
+} from "../../../src/core2/reference/government-units";
 
 // A government's name is the listing's kind and the place record's own name,
 // never the listing's capitals recased (Fable A on the crew line, Nov 13:
@@ -46,4 +50,26 @@ it("keeps the listing's words where the place record holds another name", () => 
   );
   // A name already in ordinary capitals, with no place record, is kept.
   expect(governmentProperName("Idaho", "US-ID")).toBe("Idaho");
+});
+
+it("names a local government from its id alone, and says when it has none", () => {
+  // The town that taxed a paycheck in Uriah, Alabama, which that world doesn't model.
+  expect(localGovernmentName("place:0171190")).toBe("Smiths Station");
+  expect(localGovernmentName("county:13089")).toBe("DeKalb County");
+  const dekalb = countyGovernmentUnit("13089");
+  expect(dekalb && localGovernmentName(dekalb.id)).toBe("DeKalb County");
+  expect(localGovernmentName("place:0000000")).toBeNull();
+});
+
+// A payday withheld a city's tax and stopped the game, because Lexington,
+// Kentucky is on file under a name and was asked for by its number (Bedford,
+// Kentucky, seed 32c170e3abe9f5f7feb31111bbc126194618a4cd9a3170a4679fe58824228764).
+it("finds every listed town's government by the town's census number", () => {
+  const towns = allGovernmentUnits().filter((unit) => unit.placeGeoid);
+  expect(towns.length).toBeGreaterThan(0);
+  expect(
+    towns
+      .filter((unit) => !localGovernmentName(`place:${unit.placeGeoid}`))
+      .map((unit) => `${unit.name} ${unit.placeGeoid}`),
+  ).toEqual([]);
 });

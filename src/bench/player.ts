@@ -297,6 +297,9 @@ export class BenchPlayer {
     const comesOfAge = person ? comingOfAgeOn(person.birthDate) : undefined;
     let packet = start;
     while (true) {
+      // The character died in the day just lived: the advance ends that night,
+      // however far it was asked to go, and the player carries on as someone else.
+      if (!this.core.people.get(this.personId!)?.alive) break;
       if (!packet || packet.kind === "complete") {
         if (packet) from = packet.at;
         // The birthday is met in its morning, like any day's first scene

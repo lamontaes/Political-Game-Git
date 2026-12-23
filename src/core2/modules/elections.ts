@@ -309,6 +309,7 @@ export interface RequirementCheck {
     | "party-member"
     | "term-limit"
     | "one-seat-per-body"
+    | "one-race-per-body"
     | "one-office-per-ballot"
     | "district-residency";
   readonly met: boolean;
@@ -1433,6 +1434,11 @@ export function playerFilingBar(
    * seats not yet closed.
    */
   announcing = false,
+  /**
+   * Whether what the player has already filed for counts. The clerk's counter
+   * leaves it out: she offers the race and says why she can't take it.
+   */
+  ownFilings = true,
 ): PlayerFilingBar | null {
   const contest = table(api, "contests").get(contestId) as unknown as
     ContestRow | undefined;
@@ -1452,25 +1458,14 @@ export function playerFilingBar(
     return api.state.date < filingWindowOpens(contest)
       ? "window-not-open"
       : "window-closed";
+  // One seat of a body at a time, at every level: a state house district's
+  // two seats and a town council's alike.
+  const playerId = (api.state as CoreState).playerId;
+  if (ownFilings && playerId && filedForAnotherSeat(api, contest, playerId))
+    return "filed-elsewhere";
   if (!office || !LOCAL_LEVELS.has(office.level ?? "")) return null;
   // The body's other races on the same day: its seats up together.
-  const sameDay = (
-    table(api, "contests").query("byOffice", [
-      contest.officeId,
-    ]) as unknown as ContestRow[]
-  ).filter((other) => other.electionDate === contest.electionDate);
-  const playerId = (api.state as CoreState).playerId;
-  if (playerId) {
-    const others = new Set(
-      sameDay.filter((other) => other.id !== contest.id).map((o) => o.id),
-    );
-    const filedElsewhere = (
-      table(api, "filings").query("byPerson", [
-        playerId,
-      ]) as unknown as FilingRow[]
-    ).some((f) => f.status !== "withdrawn" && others.has(f.contestId));
-    if (filedElsewhere) return "filed-elsewhere";
-  }
+  const sameDay = seatsUpTogether(api, contest);
   // A district seat: only the home's own district.
   if (seat?.district)
     return seat.district === homeDistrict(api, contest.officeId, office)
@@ -1652,7 +1647,7 @@ export function filingsOfPerson(
 }
 
 /**
- * A person never holds two seats on one body (owner, Nov 27): a sitting member
+ * A person never holds two seats on one body (the CTO's rule): a sitting member
  * may file only for their own seat, for re-election. An at-large body's seats
  * up on one day are one race (`atLargeGroup`), so a member whose seat is in
  * the contest's race stands in it; any other seat of the same office is
@@ -1674,15 +1669,45 @@ export function holdsAnotherSeatOnBody(
   );
 }
 
+/** The contests of a body's seats up on one day, this one among them. */
+function seatsUpTogether(api: CoreAPI, contest: ContestRow): ContestRow[] {
+  return (
+    table(api, "contests").query("byOffice", [
+      contest.officeId,
+    ]) as unknown as ContestRow[]
+  ).filter((other) => other.electionDate === contest.electionDate);
+}
+
+/**
+ * Whether a person already stands for another of the body's seats up that day.
+ * One person seeks one seat on a body, whoever they are and at every level:
+ * the player is told why not (`playerFilingBar`), and nobody's papers for a
+ * second race are taken (`checkEligibility`).
+ */
+export function filedForAnotherSeat(
+  api: CoreAPI,
+  contest: ContestRow,
+  personId: string,
+): boolean {
+  const filings = filingsOfPerson(api, personId).filter(
+    (row) => row.status !== "withdrawn" && row.contestId !== contest.id,
+  );
+  if (!filings.length) return false;
+  const together = new Set(seatsUpTogether(api, contest).map((row) => row.id));
+  return filings.some((row) => together.has(row.contestId));
+}
+
 /**
  * The races a person may file for today, the filing counter's choices: the
- * contests open for filing that the player-offices rule offers (`playerContests`),
+ * contests open for filing that the player-offices rule offers (`playerFilingBar`),
  * less any race the person already stands in (a filing petitioning or on the
  * ballot, so a race filed in is never offered again). With `filedWith`, only
  * the races whose filings that office takes. A sitting member is not offered
- * another seat of their own body (`holdsAnotherSeatOnBody`). The other
- * eligibility checks are not made here; `checkEligibility` answers them for
- * each race.
+ * another seat of their own body (`holdsAnotherSeatOnBody`). A race barred
+ * only by another the player has filed for stays on the list: hidden, it would
+ * look as if there were no such race, and the clerk has words for why not. Only
+ * the counter reads this. `checkEligibility` answers for each race, and nobody
+ * files past it.
  */
 export function racesOpenTo(
   api: CoreAPI,
@@ -1694,8 +1719,10 @@ export function racesOpenTo(
       .filter(standing)
       .map((row) => row.contestId),
   );
-  return playerContests(api).filter(
+  const localKinds = townLocalKinds(api);
+  return openContests(api).filter(
     (row) =>
+      playerFilingBar(api, row.id, localKinds, false, false) === null &&
       !standingIn.has(row.id) &&
       !holdsAnotherSeatOnBody(api, row, personId) &&
       (filedWith === undefined ||
@@ -1920,7 +1947,17 @@ export function checkEligibility(
       met: false,
       required: "one seat on a body",
       actual: "holds another seat on this body",
-      source: "A person never holds two seats on one body (owner, Nov 27)",
+      source: "A person never holds two seats on one body (CTO's rule)",
+    });
+  // Nor do they stand for two: whoever has filed for one of its seats up that
+  // day is refused the next.
+  if (filedForAnotherSeat(api, contest, personId))
+    checks.push({
+      rule: "one-race-per-body",
+      met: false,
+      required: "one race for a body on one day",
+      actual: "stands for another seat on this body",
+      source: "One person seeks one seat on a body (CTO's rule)",
     });
   // One office on a ballot where the place's law says so (E6, Dec 3): a
   // person already standing in another race on the same election day is

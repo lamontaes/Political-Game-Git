@@ -55,7 +55,7 @@ jobs:
     # else plays the golden path. Only a cancelled run does not run it.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35 # policies.json goldenJobMinutes; includes dependency setup
+    timeout-minutes: 35 # includes dependency setup
     steps:
       - name: Docs-only pull request
         if: ${{ needs.scope.outputs.docs_only == 'true' }}
@@ -74,7 +74,7 @@ jobs:
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
       - name: Detector contract tests
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
-        run: node --import tsx --test tests/golden-path/runner.node-test.mjs scripts/core2-guard/compare.node-test.mjs scripts/core2-guard/paired.node-test.mjs
+        run: node --import tsx --test tests/golden-path/runner.node-test.mjs scripts/core2-guard/compare.node-test.mjs scripts/core2-guard/paired.node-test.mjs scripts/guards/no-doc-proof-images.node-test.mjs scripts/secrets/scan-tracked-secrets.test.mjs tests/src/bench/place-selection.test.mjs
       - name: Golden-path commands
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
         env:
@@ -98,7 +98,7 @@ jobs:
     # A job skipped by its condition still satisfies the required check (#10643, Nov 26).
     if: ${{ !cancelled() && needs.scope.outputs.docs_only != 'true' && (github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35 # policies.json goldenJobMinutes; includes dependency setup
+    timeout-minutes: 35 # includes dependency setup
     steps:
       - uses: actions/checkout@v4
         with:
