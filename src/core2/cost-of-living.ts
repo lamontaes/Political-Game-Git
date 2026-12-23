@@ -20,7 +20,11 @@
  * unbought; it is never a debt. Each seller's sale goes through the sales tax
  * at the seller's place, so sales-tax laws still collect.
  */
-import { isPlayerHomeBill } from "./player-home";
+import {
+  dailyPay,
+  essentialsMinor,
+  heldForPlayerHome,
+} from "./player-home-money";
 import { transfer } from "./accounts";
 import { daysBetween, makeIsoDate, lastDayOfMonth } from "./kernel/dates";
 import type { FinanceContractInput } from "./modules/finance";
@@ -237,16 +241,6 @@ export function mainBalance(core: CoreState, ownerId: string): number {
   return Math.max(0, owner.liquidMinor - allocated);
 }
 
-/** The members' current daily pay, from their open jobs. */
-function dailyPay(core: CoreState, memberIds: readonly string[]): number {
-  let pay = 0;
-  for (const id of memberIds) {
-    const job = core.jobs.get(core.people.get(id)?.jobId ?? "");
-    if (job && job.endsAt === undefined) pay += job.wageDailyMinor;
-  }
-  return pay;
-}
-
 /**
  * What the household keeps back for its home before it spends on everyday
  * living (rent or mortgage first): any arrears, and each payment that falls due
@@ -273,26 +267,6 @@ export function housingKeptBack(
     dailyPayMinor *
     Math.max(0, daysBetween(makeIsoDate(core.date), makeIsoDate(until)));
   return Math.max(0, owed - payIn, heldForPlayerHome(core, householdId));
-}
-
-/**
- * The player's home pays for itself before anything else (player-home.ts), so
- * its next rent or mortgage is held back all month, not only on the last days
- * before it falls due, less the pay that comes in by its due date.
- */
-export function heldForPlayerHome(
-  core: CoreState,
-  householdId: string,
-): number {
-  let held = 0;
-  for (const id of core.finance.obligationsByHousehold.get(householdId) ?? []) {
-    const row = core.finance.contracts.get(id);
-    if (!row || row.endedAt || !isPlayerHomeBill(core, row)) continue;
-    const days = daysBetween(makeIsoDate(core.date), makeIsoDate(row.dueAt));
-    const pay = dailyPay(core, core.households.get(householdId)!.memberIds);
-    held += Math.max(0, row.amountMinor - pay * Math.max(0, days));
-  }
-  return held;
 }
 
 function settle(
@@ -357,7 +331,12 @@ function settle(
     nextMonth(plan.dueAt, plan.billingDay),
     pay,
   );
-  const budget = Math.max(0, Math.min(requestedMinor, held - keptBack));
+  // The player's home buys its food and medicine before its rent.
+  const first = Math.min(held, essentialsMinor(core, plan.householdId));
+  const budget = Math.max(
+    0,
+    Math.min(requestedMinor, Math.max(first, held - keptBack)),
+  );
   let paidTotal = 0,
     left = budget,
     payer = 0;

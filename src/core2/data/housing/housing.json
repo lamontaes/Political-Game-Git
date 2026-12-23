@@ -13,7 +13,8 @@
   },
   "landlordNamePattern": "{place} Rentals",
   "playerHome": {
-    "billsNeverBehind": ["lease", "mortgage", "property-tax"]
+    "billsNeverBehind": ["lease", "mortgage", "property-tax"],
+    "basketPaidBeforeHome": ["food", "drugs", "medicalSupplies"]
   },
   "reasons": {
     "notice": "rent-past-grace",

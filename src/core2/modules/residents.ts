@@ -3,7 +3,7 @@
  * retirement income from outside, and household purchases at local firms.
  * Each occurrence is one balanced journal entry; nothing scans the world.
  */
-import { heldForPlayerHome } from "../cost-of-living";
+import { essentialsMinor, heldForPlayerHome } from "../player-home-money";
 import { addDays, dateAtAge, makeIsoDate } from "../kernel/dates";
 import {
   advanceCadence,
@@ -768,29 +768,34 @@ function spendableWithCredit(
  * What a household's living cost takes from each member who can pay it: the
  * bill's payer first, then the others living there in id order, each from what
  * they hold, until the amount is met. The player's home keeps its next rent or
- * mortgage back first (player-home.ts).
+ * mortgage back, once the month's food and medicine are bought
+ * (player-home-money.ts); `spentThisMonth` is what this bill has paid already.
  */
 function livingLegs(
   core: CoreState,
   householdId: string,
   payerId: string,
   amount: number,
+  spentThisMonth: number,
 ): { payerId: string; amount: number }[] {
   const members = (core.households.get(householdId)?.memberIds ?? [])
     .filter((id) => id !== payerId && core.people.get(id)?.alive)
     .sort();
   const legs: { payerId: string; amount: number }[] = [];
   const payers = [payerId, ...members];
-  const rent = heldForPlayerHome(core, householdId);
-  let left = rent
-    ? Math.min(
-        amount,
-        Math.max(
-          0,
-          payers.reduce((n, id) => n + spendable(core, id), 0) - rent,
-        ),
-      )
-    : amount;
+  const kept = heldForPlayerHome(core, householdId);
+  let left = amount;
+  if (kept > 0) {
+    const plan = core.finance.livingPlans.get(householdId);
+    const bought =
+      spentThisMonth +
+      (plan?.lastAt?.slice(0, 7) === core.date.slice(0, 7)
+        ? plan.lastPaidMinor
+        : 0);
+    const first = Math.max(0, essentialsMinor(core, householdId) - bought);
+    const held = payers.reduce((n, id) => n + spendable(core, id), 0);
+    left = Math.min(amount, Math.max(first, held - kept));
+  }
   for (const id of payers) {
     if (left <= 0) break;
     const pay = Math.min(left, spendable(core, id));
@@ -1066,7 +1071,15 @@ function settle(
     // household's other living members, each from what they hold.
     const legs =
       carries && payerPerson && !outside
-        ? livingLegs(core, payerPerson.householdId, flow.payerId, requested)
+        ? livingLegs(
+            core,
+            payerPerson.householdId,
+            flow.payerId,
+            requested,
+            flow.lastPaidMonth === date.slice(0, 7)
+              ? (flow.monthPaidMinor ?? 0)
+              : 0,
+          )
         : [{ payerId: flow.payerId, amount: 0 }];
     paid = outside
       ? requested
@@ -1136,6 +1149,12 @@ function settle(
   }
   flow.lastRequestedMinor = requested;
   flow.lastPaidMinor = paid;
+  if (carries)
+    flow.monthPaidMinor =
+      paid +
+      (flow.lastPaidMonth === date.slice(0, 7)
+        ? (flow.monthPaidMinor ?? 0)
+        : 0);
   flow.lastPaidMonth = date.slice(0, 7);
   if (flow.kind === "outside-costs")
     flow.outsidePaidMinor = (flow.outsidePaidMinor ?? 0) + paid;

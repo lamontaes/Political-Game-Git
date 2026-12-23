@@ -1,7 +1,7 @@
 /**
  * The home the player lives in never falls behind (owner, Dec 23, 2026; it
- * replaces the ruling of Oct 14). Its bills are asked first and take what the
- * home has; what it can't cover isn't owed. Nobody there gets a notice, a
+ * replaces the ruling of Oct 14). Food and medicine come first, then its bills
+ * (player-home-money.ts); what the home can't cover isn't owed. Nobody there gets a notice, a
  * hearing, an eviction or a foreclosure. Every other home still can.
  *
  * This file is the one rule. It is asked fresh each time from where the player

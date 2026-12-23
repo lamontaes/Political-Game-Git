@@ -292,6 +292,8 @@ export interface FlowState extends ResidentFlowInput {
   lastRequestedMinor?: number;
   lastPaidMinor?: number;
   lastPaidMonth?: string;
+  /** What a living cost has paid in `lastPaidMonth`, over all its days. */
+  monthPaidMinor?: number;
   /** outside-costs: the firm's receipts and local purchases already counted. */
   receivedMinor?: number;
   /** Local operating payments when the flow started (a baseline). */

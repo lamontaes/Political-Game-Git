@@ -73,6 +73,7 @@ import {
   makeIsoDate,
 } from "./kernel/dates";
 import { outsideAccountOf } from "./modules/budgets";
+import { playerHomeId } from "./player-home";
 import {
   housingKeptBack,
   livingPlan,
@@ -743,7 +744,11 @@ function payFull(
     const job = core.jobs.get(person.jobId ?? "");
     if (job && job.endsAt === undefined) pay += job.wageDailyMinor;
   }
-  const keptBack = housingKeptBack(core, h.householdId, until, pay);
+  // In the player's home, medicine comes before the rent (player-home-money.ts).
+  const keptBack =
+    h.householdId === playerHomeId(core)
+      ? 0
+      : housingKeptBack(core, h.householdId, until, pay);
   const plan = livingPlan(core, h.householdId);
   const own = sellers.find((id) => plan?.sellers.has(id));
   const payee = own ?? sellers[0] ?? outsideAccountOf(api);

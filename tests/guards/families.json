@@ -1308,7 +1308,8 @@
         "src/core2/housing-mortgages.ts",
         "src/core2/housing-reads.ts",
         "src/core2/housing-writes.ts",
-        "src/core2/player-home.ts"
+        "src/core2/player-home.ts",
+        "src/core2/player-home-money.ts"
       ],
       "paths": [
         "src/core2/modules/housing.ts",
