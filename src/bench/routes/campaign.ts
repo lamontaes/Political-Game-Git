@@ -23,7 +23,7 @@ import {
   NothingAtCounter,
   chooseAtCounter,
 } from "../filing";
-import { openingArrivalMinute } from "../opening";
+import { openingArrivalMinute } from "../../director/opening-evening";
 import { makeIsoDate } from "../../core2/kernel/dates";
 import { parameter } from "../../core2/parameters";
 import { joinPartyAs, announceForOffice, fileForOffice } from "../government";

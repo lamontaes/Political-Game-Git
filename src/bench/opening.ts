@@ -2,56 +2,11 @@ import { coreAPI } from "../core2/state";
 import { townSeats } from "../core2/modules/offices";
 import type { CoreState } from "../core2/types";
 import type { OpeningStory } from "../director/opening-story";
-import { addressAiring } from "../director/address-airing";
-import { workSpansOf } from "./places";
-
-const MINUTES_PER_DAY = 24 * 60;
+import { openingArrivalMinute } from "../director/opening-evening";
 
 // The opening (owner, Oct 14 and Oct 26, 2026): the President's address, then
 // home that evening, where that night's news can be picked up. Every word is
 // the director's opening story, composed by the English engine at loading.
-
-const arrivals = new WeakMap<CoreState, Map<string, number>>();
-
-/**
- * When the player lands at home on the opening day (owner, Oct 14: home after
- * the address): once their own shift and the household's that evening
- * have ended, from each member's own work spans, and never before the address airs at the player's
- * own clock (src/core2/data/opening/address-airing.json), the hour a household with no
- * one at work sits down to it.
- */
-export function openingArrivalMinute(
-  core: CoreState,
-  playerId: string,
-): number {
-  const key = `${core.date}:${playerId}`;
-  const held = arrivals.get(core)?.get(key);
-  if (held !== undefined) return held;
-  const household = core.households.get(
-    core.people.get(playerId)?.householdId ?? "",
-  );
-  const airs = addressAiring(
-    core,
-    core.people.get(playerId)?.placeId ?? "",
-  ).minuteOfDay;
-  const ends = (household?.memberIds ?? [playerId])
-    .filter((id) => core.people.get(id)?.alive)
-    .flatMap((id) =>
-      (workSpansOf(core, id, core.date) ?? [])
-        // A shift that starts later that night begins from home. Someone else
-        // at work through midnight isn't home that evening to wait for.
-        .filter(
-          (span) =>
-            span.startMinute < airs &&
-            (id === playerId || span.endMinute < MINUTES_PER_DAY),
-        )
-        .map((span) => span.endMinute),
-    );
-  const minute = Math.min(Math.max(airs, ...ends), MINUTES_PER_DAY - 1);
-  if (!arrivals.has(core)) arrivals.set(core, new Map());
-  arrivals.get(core)!.set(key, minute);
-  return minute;
-}
 
 /**
  * The opening: who gives the address and the evening at home (that night's

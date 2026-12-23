@@ -175,7 +175,7 @@ describe(`scenes with a purpose (seed ${seed})`, () => {
         { askerId: colleague.id, askedId },
         type,
         // The sponsor's count is the evening before the vote.
-        { ...facts, "vote-tomorrow": fact("yes") },
+        { ...facts, "vote-tomorrow": fact("yes"), counted: fact("yes") },
         { standing: { lean: -0.2, favor: 0.3 } },
         HELD,
       );
