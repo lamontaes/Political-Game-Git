@@ -1613,6 +1613,7 @@
         },
         "whip": {
           "purpose": "ask-vote.whip",
+          "forCause": { "fact": "counted", "is": "yes" },
           "base": 0.0,
           "terms": [
             {

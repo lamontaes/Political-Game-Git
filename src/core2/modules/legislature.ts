@@ -1074,16 +1074,14 @@ function membersComeAbout(api: CoreAPI): void {
       }
     if (!most) continue;
     const { ask } = most;
-    recordAsk(
+    const event = askEvent(
       api,
       ask,
-      askEvent(
-        api,
-        ask,
-        [],
-        `A member comes to another about ${ask.bill.number}, on the agenda for ${ask.floorDate}`,
-      ),
+      [],
+      `A member comes to another about ${ask.bill.number}, on the agenda for ${ask.floorDate}`,
     );
+    // They want it passed; they never went down the list, as its sponsor does.
+    recordAsk(api, ask, { ...event, facts: { ...event.facts, counted: "no" } });
   }
   // A bill no agenda ahead holds has nothing left to come about.
   for (const row of weighed.rows())

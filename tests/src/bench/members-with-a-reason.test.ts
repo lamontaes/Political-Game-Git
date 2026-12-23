@@ -129,6 +129,15 @@ for (const role of ["council", "legislator"] as const)
       note(
         `MEMBER ASKS ${at}: ${saidIn(composed.scene.talk)} endings ${JSON.stringify(endingsOf(composed.scene.talk.tree))}\n`,
       );
+      // They counted nobody and wrote nothing: no line of theirs may say so.
+      const lines = JSON.stringify(composed.scene.talk);
+      expect(
+        composed.scene.facts.map((f) => f.key),
+        at,
+      ).not.toContain("counted");
+      expect(lines, at).not.toMatch(
+        /the whole list|list of members|counting votes|one vote short|short on|count again|cost me votes/,
+      );
       expect(no, `${at}: a way to say no`).toBeTruthy();
       expect(
         replyInScene(core, directorOf(play), me as PersonId, entry!, no!),

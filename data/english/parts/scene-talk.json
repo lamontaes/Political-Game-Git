@@ -7197,7 +7197,8 @@
           "role": "asker",
           "purpose": "ask-vote.watched",
           "key": "vote-wanted",
-          "requiresFacts": ["bill", "read-town-for-bill"]
+          "requiresFacts": ["bill", "read-town-for-bill"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "calm",
@@ -7398,7 +7399,8 @@
           "role": "asker",
           "purpose": "ask-vote.friend",
           "key": "vote-wanted",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "hopeful",
@@ -15271,6 +15273,7 @@
           "move": "refuse",
           "role": "asker",
           "requiresFacts": ["bill"],
+          "onlyWhen": ["counted"],
           "after": "bargain"
         }
       ],
@@ -25253,7 +25256,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "after": "confront",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "guarded",
@@ -25384,7 +25388,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "outcome": "open",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "guarded",
@@ -25644,7 +25649,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "after": "refuse",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "hopeful",
@@ -73313,7 +73319,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "outcome": "refused",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "calm",
@@ -82860,7 +82867,8 @@
           "purpose": "ask-vote",
           "key": "vote-wanted",
           "after": "undecided",
-          "requiresFacts": ["bill"]
+          "requiresFacts": ["bill"],
+          "onlyWhen": ["counted"]
         }
       ],
       "bearing": "hopeful",
