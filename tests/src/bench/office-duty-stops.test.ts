@@ -32,6 +32,7 @@ import { coreAPI } from "../../../src/core2/state";
 import { ordersDecide, ordersView } from "../../../src/bench/office";
 import { officeTold } from "../../../src/bench/office-told";
 import {
+  askFor,
   fileABill,
   leaveAll,
   leaving,
@@ -495,6 +496,7 @@ describe("a duty that needs the player", () => {
         const { core, personId, where } = play;
         const api = coreAPI(core);
         const from = core.date;
+        askFor(play, "name-department-head");
         const town = lawChain(api).townPlaceId;
         const post = appointmentsIn(api, town).find(
           (row) =>

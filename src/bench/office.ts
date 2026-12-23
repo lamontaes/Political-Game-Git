@@ -93,6 +93,7 @@ import { count } from "./printed-words";
 import { bodyMembers, bodyScene, personName } from "./legislature";
 import {
   headCandidates,
+  namesTownPosts,
   postsToFill,
   stateCandidateNames,
   stateCandidates,
@@ -427,10 +428,12 @@ export const STOP_SWITCHES = [
     key: "address",
     kinds: ["state-of-the-city", "state-of-the-state", "joint-address"],
   },
-  // A town's own jobs and a cabinet's are two questions with two defaults: one switch for both would
-  // read On while the seat's own question is off.
-  { key: "posts", kinds: ["name-department-head"] },
-  { key: "cabinet", kinds: ["appointment", "nomination"] },
+  // A seat fills its town's jobs or its cabinet's, two questions with two defaults: `seatSwitches`
+  // keeps the ones this seat is asked, so the switch reads as that question stands.
+  {
+    key: "posts",
+    kinds: ["name-department-head", "appointment", "nomination"],
+  },
   { key: "orders", kinds: ["executive-order"] },
   { key: "clemency", kinds: ["clemency"] },
   { key: "town-hall", kinds: ["town-hall"] },
@@ -454,6 +457,9 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
   const state = stateOfficeOf(api, personId)?.role;
   const heads = executive || federal?.kind === "president";
   const local = officeHost.localOfficesOf(api, personId).length > 0;
+  // Whoever the town's jobs are to fill: a mayor, or a board member where the board does it.
+  const townJobs = namesTownPosts(api, personId);
+  const cabinet = state === "governor" || federal?.kind === "president";
   const has: Record<(typeof STOP_SWITCHES)[number]["key"], boolean> = {
     // A seat in a body that meets, whether or not a meeting is on the calendar this week: a mayor's
     // office has a body record (kind "mayor") but no meetings, so no switch for nothing. A state
@@ -471,8 +477,7 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
     desk: executive,
     budget: heads,
     address: heads,
-    posts: executive && local,
-    cabinet: state === "governor" || federal?.kind === "president",
+    posts: townJobs || cabinet,
     orders: state === "governor",
     clemency: state === "governor",
     leaders: state === "governor",
@@ -489,7 +494,12 @@ function seatSwitches(api: ReturnType<typeof coreAPI>, personId: string) {
     interview: local,
     ribbon: local,
   };
-  return STOP_SWITCHES.filter((row) => has[row.key]);
+  const asked = (kind: string) =>
+    kind === "name-department-head" ? townJobs : cabinet;
+  return STOP_SWITCHES.filter((row) => has[row.key]).map((row) => ({
+    key: row.key,
+    kinds: row.key === "posts" ? row.kinds.filter(asked) : [...row.kinds],
+  }));
 }
 
 /**

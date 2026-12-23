@@ -54,8 +54,7 @@ it(
       const api = coreAPI(core);
       expect(switchOf(play, "clemency"), where).toBe(false);
       // The cabinet's question shows its candidates, so it is on, and its switch says so.
-      expect(switchOf(play, "cabinet"), where).toBe(true);
-      expect(switchOf(play, "posts"), where).toBeUndefined();
+      expect(switchOf(play, "posts"), where).toBe(true);
       const from = core.date;
       const prisoner = [...core.people.values()].find(
         (row) =>
@@ -96,8 +95,6 @@ it(
       const play = playAs("mayor", `${seed}:job:${draw}`);
       const { core, personId, where } = play;
       const api = coreAPI(core);
-      expect(switchOf(play, "posts"), where).toBe(false);
-      expect(switchOf(play, "cabinet"), where).toBeUndefined();
       const from = core.date;
       const post = appointmentsIn(api, lawChain(api).townPlaceId).find(
         (row) =>
@@ -108,6 +105,7 @@ it(
         passed.push(`${where}: names no head`);
         continue;
       }
+      expect(switchOf(play, "posts"), where).toBe(false);
       const head = core.people.get(post.holderId as never)!;
       Object.assign(head, { alive: false, diedOn: makeIsoDate(core.date) });
       if (head.jobId) api.endJob(head.jobId, `died:${core.date}`);
