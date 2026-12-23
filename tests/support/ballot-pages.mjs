@@ -1,11 +1,29 @@
-/* global document, innerHeight, console, URL */
+/* global document, getComputedStyle, innerHeight, console, URL */
 import assert from "node:assert/strict";
+
+/** The person beside the ballot has a face, and all of it has loaded. */
+const facesDrawn = (page) =>
+  page.waitForFunction(
+    () => {
+      const pieces = [
+        ...document.querySelectorAll("#ballot .ballot-person img"),
+      ];
+      return (
+        pieces.length > 0 &&
+        pieces.every((img) => img.complete && img.naturalWidth > 0) &&
+        getComputedStyle(pieces[0].parentElement).opacity === "1"
+      );
+    },
+    undefined,
+    { timeout: 15000 },
+  );
 
 // The ballot at the polls, the player's or a household member's: every page of it fits the window
 // with nothing to scroll, the person pointed at is beside it, no name is on two
 // pages, and a mark keeps the voter's page. Returns how many pages there were.
 export async function checkBallotPages(page) {
   await page.locator("#ballot .ballot-know .ballot-person").first().waitFor();
+  await facesDrawn(page);
   const more = page.locator("#ballot-more");
   const seen = new Set();
   let turned = 1;
@@ -63,6 +81,13 @@ export async function checkBallotPages(page) {
   );
   // A mark on the last page keeps the voter there, and pressed again it comes off.
   const last = page.locator('#ballot .ballot-choice[tabindex="0"]').last();
+  await last.hover();
+  const person = await last.getAttribute("data-person");
+  await page.locator(`.ballot-know[data-person="${person}"]`).waitFor();
+  const card = await page
+    .locator("#ballot .ballot-person")
+    .first()
+    .elementHandle();
   for (const pressed of ["true", "false"]) {
     const redrawn = page.waitForResponse(
       (r) => new URL(r.url()).pathname === "/api/polling-place/mark",
@@ -72,8 +97,13 @@ export async function checkBallotPages(page) {
     await page.waitForTimeout(300);
     assert.equal(await last.getAttribute("aria-pressed"), pressed);
     assert.ok(await page.locator("#ballot-cast").isVisible(), "page was lost");
+    assert.ok(
+      await card.evaluate((node) => node.isConnected),
+      "a mark redrew the face beside the ballot",
+    );
   }
   while (await page.locator("#ballot-back").isVisible())
     await page.locator("#ballot-back").click();
+  await facesDrawn(page);
   return turned;
 }

@@ -18,7 +18,8 @@ const ONE_COLUMN = 3;
  * iBack, runningMate? }] }]; a governor's race that carries the office the law elects on its
  * ticket is one block, one mark for both. `labels`: controls `polling`, with `me`, `for`,
  * `against`, `betweenUs` and `sharedWords`. `topic(question)` names a stand the bank has no words
- * for. `view` is kept by the caller across redraws: the page of races and the person pointed at.
+ * for. `view` is kept by the caller across redraws: the page of races, the person pointed at and
+ * their card.
  * `onMark(contestId, candidateId)`; `know(personId) -> knownCard`; `onCast()`; `onLeave()`.
  * A race for several seats takes no more names once every place has one, and says why.
  */
@@ -33,7 +34,8 @@ export function ballotPaper({
   onCast,
   onLeave,
 }) {
-  const side = el("div", { className: "ballot-know" });
+  // The card stays up across redraws, so a mark never blinks the face beside it.
+  const side = (view.side ??= el("div", { className: "ballot-know" }));
   const titleOf = (contest) =>
     contest.ticketTitle
       ? labels.ticket
@@ -45,6 +47,7 @@ export function ballotPaper({
     view.person = c.personId;
     for (const node of paper.querySelectorAll(".ballot-choice"))
       node.classList.toggle("shown", node.dataset.person === c.personId);
+    if (side.dataset.person === c.personId) return;
     const people = [
       { id: c.personId, office: contest.title },
       ...(c.runningMate
@@ -62,6 +65,7 @@ export function ballotPaper({
             ...lines.map((textContent) => el("p", { textContent })),
           ]
         : [];
+    side.dataset.person = c.personId;
     side.replaceChildren(
       ...known.flatMap((k, at) =>
         k
