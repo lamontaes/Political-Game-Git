@@ -463,10 +463,9 @@ export function lawReach(
           text(row.what) || text(row.effect) || text(row.key) || name,
         );
         into.records += 1;
-        const amount =
-          num(row.amountMinor) ||
-          // A wage raise: the hourly pay it added, as the raise row keeps it.
-          (name === "raises" ? num(row.toMinor) - num(row.fromMinor) : 0);
+        // A wage raise's row is a rate, not money: the dollars it moved are the
+        // paydays' credits on the law's own rows (law-reach/raised-pay.ts).
+        const amount = num(row.amountMinor);
         // A government's own record moves no money to anyone: its engine's
         // side shows it, the law's total keeps it apart.
         const own =

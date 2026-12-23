@@ -44,6 +44,11 @@ import {
   type LawAppliedRow,
 } from "./applied";
 import type { ModuleRow } from "../module-data";
+import {
+  RAISED_PAY_STATE,
+  raisedPayOnCountedWages,
+  raisedPayOnPayroll,
+} from "./raised-pay";
 
 /** Kept from the module it replaces, so a world opened before still finds it. */
 export const LAW_REACH_HOST_ID = "core2-law-effects-v1";
@@ -51,9 +56,15 @@ export const LAW_REACH_HOST_ID = "core2-law-effects-v1";
 export const LAW_REACH_HOST: CoreModule = {
   id: LAW_REACH_HOST_ID,
   // Who each law reached as the engine applying it recorded it (applied.ts).
-  state: { schemaVersion: 1, tables: LAW_APPLIED_STATE },
+  // And the pay a wage law raised, counted on the paydays that pay it (raised-pay.ts).
+  state: {
+    schemaVersion: 1,
+    tables: { ...LAW_APPLIED_STATE, ...RAISED_PAY_STATE },
+  },
   eventKinds: ["law-took-effect", "budget-line-changed"],
   onEvent: (api, event) => runHandlers(api, event),
+  onWorkPayroll: raisedPayOnPayroll,
+  onCountedWages: raisedPayOnCountedWages,
   // The laws that set a budget line's level, which the treasury reads at each close.
   standingLineLaws: reassertStandingLineLaws,
   // What the law reach has a treasury pay each month, the fiscal rules it reads before it pays, and the lines its benefits pay in town.

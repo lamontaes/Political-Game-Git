@@ -10,6 +10,7 @@
  */
 import exempt from "./data/laws/minimum-wage-exempt.json" with { type: "json" };
 import { lawApplied } from "./law-reach/applied";
+import { notePayRaise } from "./law-reach/raised-pay";
 import { LAWS_MODULE_ID, lawInForce, stateLawInForce } from "./modules/laws";
 import { placeStateKey } from "./place-map";
 import { residentsRuntime } from "./residents-reads";
@@ -59,7 +60,10 @@ export function raiseToFloor(
   // Each employer's wage flow is recomputed once; a counted job no wage flow
   // pays (its worker filled in, its flow ended) has no pay here to raise.
   const raised = new Map<string, number>();
-  const groups = new Map<string, { count: number; amountMinor: number }>();
+  const groups = new Map<
+    string,
+    { count: number; jobs: { jobId: string; addedHourlyMinor: number }[] }
+  >();
   for (const job of rt.jobs.values()) {
     if (job.endsAt !== undefined || (job.hourlyMinor ?? floor) >= floor)
       continue;
@@ -71,16 +75,14 @@ export function raiseToFloor(
     )
       continue;
     raised.set(job.id, floor);
-    const held = groups.get(employer.id) ?? { count: 0, amountMinor: 0 };
-    const weight = countedJobHeads(core, job);
-    // The daily pay the raise adds for this worker.
-    groups.set(employer.id, {
-      count: held.count + weight,
-      amountMinor:
-        held.amountMinor +
-        (weight * job.wageDailyMinor * (floor - (job.hourlyMinor ?? floor))) /
-          (job.hourlyMinor || floor),
+    const held = groups.get(employer.id) ?? { count: 0, jobs: [] };
+    held.count += countedJobHeads(core, job);
+    // The hourly pay the raise adds, which the employer's paydays pay.
+    held.jobs.push({
+      jobId: job.id,
+      addedHourlyMinor: floor - (job.hourlyMinor ?? floor),
     });
+    groups.set(employer.id, held);
   }
   rerateCountedJobs(core, raised);
   // The counted workers a raise reached, by employer: one group each, the
@@ -92,7 +94,8 @@ export function raiseToFloor(
         targetId: `counted-workers:${employerId}`,
         target: "group",
         count: g.count,
-        amountMinor: g.amountMinor,
+        employerId,
+        raises: g.jobs,
       },
       act,
     );
@@ -107,7 +110,9 @@ export interface WageCause {
 /**
  * Record whom the minimum wage in force reached: the wage law itself and,
  * where a policy question's act set that wage (the row it enacted names it),
- * that question too.
+ * that question too. The raise moves no money the day it is made: each job's
+ * paydays after it add the raise times the hours paid to the same rows
+ * (law-reach/raised-pay.ts), so the reach counts pay actually paid.
  */
 function recordWageReach(
   api: CoreAPI,
@@ -115,21 +120,38 @@ function recordWageReach(
     readonly targetId: string;
     readonly target: "person" | "group";
     readonly count?: number;
-    /** The daily pay the raise adds, in minor units. */
-    readonly amountMinor: number;
+    /** The employer of counted jobs (its counted wage flow pays them). */
+    readonly employerId?: string;
+    /** The jobs raised and the hourly pay each raise adds, in minor units. */
+    readonly raises: readonly { jobId: string; addedHourlyMinor: number }[];
   },
   cause?: WageCause,
 ): void {
   const governing = lawInForce(api, "minimum-wage").governing;
   if (!governing) return;
-  const common = {
-    ...who,
-    engine: LAWS_MODULE_ID,
-    what: "pay-raised-to-minimum-wage",
-  };
-  lawApplied(api, { ...common, key: "minimum-wage", lawId: governing.id });
   const act = cause ?? actOf(api, governing);
-  if (act) lawApplied(api, { ...common, key: act.key, lawId: act.lawId });
+  const laws = [{ key: "minimum-wage", lawId: governing.id }];
+  if (act) laws.push({ key: act.key, lawId: act.lawId });
+  for (const law of laws) {
+    lawApplied(api, {
+      key: law.key,
+      lawId: law.lawId,
+      targetId: who.targetId,
+      target: who.target,
+      count: who.count,
+      engine: LAWS_MODULE_ID,
+      what: "pay-raised-to-minimum-wage",
+    });
+    for (const raise of who.raises)
+      notePayRaise(api, {
+        ...law,
+        ...raise,
+        targetId: who.targetId,
+        target: who.target,
+        engine: LAWS_MODULE_ID,
+        employerId: who.employerId,
+      });
+  }
 }
 
 /**
@@ -181,7 +203,6 @@ export function raiseOne(
   const employer = core.organizations.get(commitment.organizationId);
   if (!employer || (town.size && !town.has(employer.placeId))) return false;
   const from = commitment.hourlyMinor;
-  const dailyBefore = job.wageDailyMinor;
   // The pay change through the core's own job record.
   api.rerateJob(commitment.jobId, floor, { ...source, asOf: core.date });
   raises.put({
@@ -198,7 +219,7 @@ export function raiseOne(
     {
       targetId: commitment.personId,
       target: "person",
-      amountMinor: from > 0 ? (dailyBefore * (floor - from)) / from : 0,
+      raises: [{ jobId: commitment.jobId, addedHourlyMinor: floor - from }],
     },
     cause,
   );
