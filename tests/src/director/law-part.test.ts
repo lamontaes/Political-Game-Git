@@ -19,7 +19,7 @@ import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { LAWS_MODULE_ID } from "../../../src/core2/modules/laws";
-import { lawRowById } from "../../../src/core2/modules/laws-reads";
+import { allLawRows, lawRowById } from "../../../src/core2/modules/laws-reads";
 import {
   castMemberVote,
   LEGISLATURE_MODULE_ID,
@@ -32,6 +32,7 @@ import {
   termsOfPerson,
 } from "../../../src/core2/modules/offices";
 import { headsLocalExecutive } from "../../../src/core2/offices-executives";
+import { lawHistory } from "../../../src/core2/past-module";
 import { NEWS_READ } from "../../../src/core2/modules/news";
 import { coreAPI } from "../../../src/core2/state";
 import type { ModuleRow } from "../../../src/core2/module-data";
@@ -283,8 +284,37 @@ it(`a member who voted never stops you as someone who read about it, and your vo
         expect(hadPartIn(core, facts, left), told).toBe(false);
         bills.put({ ...kept, cosponsors: [left] });
         expect(hadPartIn(core, facts, left), told).toBe(true);
+        // A mayor who signed or vetoed it and has left office.
+        bills.put({ ...kept, cosponsors: [] });
+        for (const vote of ["sign", "veto"]) {
+          votes.put({ ...theirs, vote });
+          expect(hadPartIn(core, facts, left), `${told}: ${vote}`).toBe(true);
+          expect(
+            castFor(core, director, me, record.id, (id) => id === left),
+            `${told}: ${vote}, no longer in office`,
+          ).toEqual([]);
+        }
         votes.put(theirs);
         bills.put(kept);
+        // A law or a bill that is not on record is an error, not an outsider.
+        for (const gone of [{ lawId: "law:gone" }, { billId: "bill:gone" }])
+          expect(() => hadPartIn(core, gone, outsider[0]!.castId)).toThrow(
+            /not on record/,
+          );
+        // Who wrote or signed a law from before the opening had a part in it.
+        const past = allLawRows(api)
+          .map((row) => lawHistory(api, row.id))
+          .find((row) => row?.signedBy ?? row?.sponsorId)!;
+        const old = { lawId: past.id };
+        const by = (past.signedBy ?? past.sponsorId) as PersonId;
+        const held = termsOfPerson(api, by).filter(
+          (term) => term.status === "serving",
+        );
+        for (const term of held)
+          terms.put({ ...term, status: "ended" } as unknown as ModuleRow);
+        expect(hadPartIn(core, old, by), `${told}: ${past.id}`).toBe(true);
+        expect(hadPartIn(core, old, outsider[0]!.castId), told).toBe(false);
+        for (const term of held) terms.put(term as unknown as ModuleRow);
         // A law ordered with no bill has its issuer.
         if (law) {
           const laws = api.moduleState(LAWS_MODULE_ID).table("laws");

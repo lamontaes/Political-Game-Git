@@ -17,6 +17,7 @@ import {
 } from "../core2/modules/legislature";
 import { executiveRow } from "../core2/offices-executives";
 import { officeById, termsOfPerson } from "../core2/modules/offices";
+import { lawHistory } from "../core2/past-module";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 
@@ -26,21 +27,27 @@ type Named = Readonly<Record<string, string>>;
 /** A history record names a law it keeps with this before the row's id (past-module). */
 const PAST_LAW = /^law-history:/;
 
-/** The law row a record's `lawId` names, or undefined where it names none. */
+/**
+ * The law row a record's `lawId` names, or undefined where it names none. Every
+ * law a record tells of has its row, another state's and one from before the
+ * opening included, so a law with none is an error.
+ */
 function lawNamed(core: Readonly<CoreState>, facts: Named) {
   if (!facts.lawId || !core.modules.has(LAWS_MODULE_ID)) return undefined;
-  return lawRowById(
+  const law = lawRowById(
     coreAPI(core as CoreState),
     facts.lawId.replace(PAST_LAW, ""),
   );
+  if (!law) throw new Error(`Law ${facts.lawId} is not on record`);
+  return law;
 }
 
 /**
  * The bill a record is about: the one it names, or the one that made the law
  * it names, by the bill's id on the law row (`enactedByBill`). The row's
  * `enactedBy` is the bill's printed number, which repeats across bodies and
- * sessions and finds nothing. Undefined for a law no bill made; a law row
- * whose bill is gone is an error.
+ * sessions and finds nothing. Undefined for a law no bill made; a bill
+ * that is not on record is an error.
  */
 export function billBehind(
   core: Readonly<CoreState>,
@@ -48,12 +55,10 @@ export function billBehind(
 ): BillRow | undefined {
   if (!core.modules.has(LEGISLATURE_MODULE_ID)) return undefined;
   const api = coreAPI(core as CoreState);
-  if (facts.billId) return billById(api, facts.billId);
-  const billId = lawNamed(core, facts)?.terms?.enactedByBill;
+  const billId = facts.billId ?? lawNamed(core, facts)?.terms?.enactedByBill;
   if (typeof billId !== "string") return undefined;
   const bill = billById(api, billId);
-  if (!bill)
-    throw new Error(`Law ${facts.lawId} was made by ${billId}, not on record`);
+  if (!bill) throw new Error(`Bill ${billId} is not on record`);
   return bill;
 }
 
@@ -61,8 +66,9 @@ export function billBehind(
  * Whether a person had a part in the bill or law a record names, or in
  * governing at all: they wrote it, signed on, voted on it (whichever way, or
  * missed the vote), signed or vetoed it, ordered it, or hold a seat today on a
- * body that makes laws or in an executive's office. Such a person never comes to the
- * player as a resident who read about it ("Nobody asked people like me").
+ * body that makes laws or in an executive's office. Such a person never comes
+ * to the player as a resident who read about it ("Nobody asked people like
+ * me").
  */
 export function hadPartIn(
   core: Readonly<CoreState>,
@@ -80,16 +86,24 @@ export function hadPartIn(
     })
   )
     return true;
-  // A law an executive ordered has its issuer, and no bill.
-  if (lawNamed(core, facts)?.terms?.issuedBy === personId) return true;
-  const bill = billBehind(core, facts);
-  if (!bill) return false;
   // A roll taken before a named official was opened as a person keeps them by
   // their term.
-  const keys = new Set<string>([
+  const keys = new Set<string | null | undefined>([
     personId,
     ...terms.map((term) => `official:${term.id}`),
   ]);
+  const law = lawNamed(core, facts);
+  if (law) {
+    // A law an executive ordered has its issuer, and no bill.
+    if (law.terms?.issuedBy === personId) return true;
+    // One from before the opening keeps who wrote and signed it in its history.
+    const past = lawHistory(api, law.id);
+    if (past && (keys.has(past.sponsorId) || keys.has(past.signedBy)))
+      return true;
+  }
+  const bill = billBehind(core, facts);
+  if (!bill) return false;
+  // The bill's votes hold the executive's own row too ("sign" or "veto").
   return (
     keys.has(bill.sponsorId) ||
     !!bill.cosponsors?.some((id) => keys.has(id)) ||
