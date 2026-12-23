@@ -3,7 +3,8 @@
 // In drawn towns, playing a member of a local body week by week, this presses at the three moments
 // that used to lose one:
 //   early  - the card's Continue, while a scene is still on its way to the talk box;
-//   twice  - the talk box's Continue two times at the end of a talk, with another scene behind it;
+//   twice  - Continue again and again at the end of a talk, while the day is still going on from it
+//            (behind counts the times another scene came next);
 //   after  - the card's Continue again, while the day goes on from an adjourned meeting.
 // The server's answers are held at those moments, so the presses land there every time.
 // TOWNS is how many to draw; BENCH_SEED replays the first; SHOTS_DIR saves a scene's screen.
@@ -43,9 +44,12 @@ async function playTown(town) {
   let pressed = 0; // presses made since it was drawn
   const told = [];
   const first = new Map(); // first replies given, by scene
-  const did = { early: 0, twice: 0, after: 0 };
+  const did = { early: 0, twice: 0, behind: 0, after: 0 };
   let twice = 0; // rooms still to be asked for by a double press
   let resumed = 0;
+  let going = 0; // resumes the server has yet to answer
+  let sent; // the stop the last of them answers
+  let held = false; // the next resume is held, so presses land while it is on its way
   let nextStory;
 
   await page.route("**/api/scene?*", async (route) => {
@@ -60,9 +64,17 @@ async function playTown(town) {
     }
     await route.continue().catch(() => {});
   });
+  await page.route("**/api/resume*", async (route) => {
+    if (held) await wait(700);
+    await route.continue().catch(() => {});
+  });
   page.on("request", (r) => {
     if (path(r) === "/api/resume") {
       resumed += 1;
+      if (going && sent === query(r, "pauseId"))
+        faults.push(`the same stop was answered twice: ${sent}`);
+      going += 1;
+      sent = query(r, "pauseId");
       if (due) faults.push(`went on before the scene was shown: ${due}`);
       else if (drawn && pressed === 0)
         faults.push(`the scene was put away with nothing pressed: ${drawn}`);
@@ -75,8 +87,9 @@ async function playTown(town) {
     }
   });
   const answered = async (r) => {
+    if (path(r) === "/api/resume") going -= 1;
     if (path(r) === "/api/resume" && r.status() >= 400)
-      faults.push(`the same stop was answered twice: ${await r.text()}`);
+      faults.push(`the server refused: ${await r.text()}`);
     if (["/api/resume", "/api/advance"].includes(path(r)) && r.ok()) {
       const modules = (await r.json()).packet?.stop?.modules ?? [];
       due = modules.find((m) => m.moduleId === "p13-story-director")?.recordId;
@@ -177,8 +190,16 @@ async function playTown(town) {
       hasNotText: /Not a power|preempts|levy no|restricts/i,
     });
     await subjects.first().waitFor();
-    if (bill >= (await subjects.count())) break;
-    await subjects.nth(bill).click();
+    // The list is drawn again once what the body may pass is known: a town with fewer drafts fewer.
+    const took = await subjects
+      .nth(bill)
+      .click({ timeout: 5000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!took) {
+      await page.locator("#sheet-close").click();
+      break;
+    }
     const drafted = page.waitForResponse(
       (r) => r.request().method() === "POST" && r.ok(),
     );
@@ -226,11 +247,15 @@ async function playTown(town) {
         continue;
       }
       const before = resumed;
+      held = true;
       await click("#meeting-adjourn");
       for (let n = 0; n < 40 && resumed === before; n += 1) await wait(50);
-      await wait(100);
-      await click("#continue");
-      did.after += 1;
+      if (going) did.after += 1;
+      for (let n = 0; n < 5 && going; n += 1) {
+        await click("#continue");
+        await wait(100);
+      }
+      held = false;
     } else if (await visible("desk")) await click("#desk-items button:enabled");
     else if (await visible("ballot"))
       await click("#ballot button:last-of-type");
@@ -248,13 +273,23 @@ async function playTown(town) {
           .waitForResponse((r) => path(r) === "/api/story", { timeout: 4000 })
           .catch(() => {});
         twice = 2;
+        held = true;
         await click("#talk-next", 2);
-        await wait(600);
+        await wait(300);
+        if (going) did.twice += 1;
+        // On through the moment the day has stopped again and its scene is not yet drawn.
+        for (let n = 0; n < 150 && (going || due) && !faults.length; n += 1) {
+          await click("#talk-next");
+          await click("#continue");
+          await wait(100);
+        }
+        held = false;
+        await wait(300);
         // Another scene is behind this one: both presses are over before it is judged.
         if (due || told.length > scenes) {
           await nextStory;
           await wait(1000);
-          did.twice += 1;
+          did.behind += 1;
         }
         twice = 0;
       } else await click("#talk-leave");
