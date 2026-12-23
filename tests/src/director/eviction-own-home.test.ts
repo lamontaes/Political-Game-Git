@@ -6,7 +6,8 @@
  * as the housing engine writes one is told by the grown person it put out,
  * and not by a relative in another home who heard. A played year seldom holds
  * the second (none in twelve places drawn, half a year each), so the record is
- * written here through the core's own event writer.
+ * written here through the core's own event writer. The person put out now
+ * shares a home with someone who wasn't, and does not say "we" to them.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
@@ -41,16 +42,20 @@ it(`a relative who heard of an eviction never tells it as their own (seed ${seed
       [...person.familyIds]
         .map(grown)
         .filter((kin) => kin && kin.householdId !== person.householdId)
-        .map((kin) => ({ putOut: person, heard: kin! })),
+        .flatMap((kin) =>
+          [...core.households.get(person.householdId)!.memberIds]
+            .filter((mate) => mate !== person.id && grown(mate))
+            .map((mate) => ({ putOut: person, heard: kin!, mate })),
+        ),
     )[0];
   expect(pair, `${where}: no relatives in two homes`).toBeDefined();
-  const { putOut, heard } = pair!;
+  const { putOut, heard, mate } = pair!;
   const id = `event:housing.eviction:test:${putOut.householdId}`;
   applyCoreEvent(core, {
     id,
     date: core.date,
     kind: "housing.eviction",
-    personIds: [...core.households.get(putOut.householdId)!.memberIds],
+    personIds: [putOut.id],
     witnessIds: [heard.id],
     placeId: putOut.placeId,
     facts: { caseId: `test:${putOut.householdId}` },
@@ -68,6 +73,15 @@ it(`a relative who heard of an eviction never tells it as their own (seed ${seed
     tells(heard.id, putOut.id),
     `${where}: ${heard.id} only heard of it and told it as their own home`,
   ).toBe(0);
+  // Taken in by someone who was never put out: told to them as "I", not "we".
+  const told = subjectsBetween(core, putOut.id, mate).find(
+    (subject) => subject.kind === "eviction",
+  );
+  expect(told, `${where}: ${putOut.id} does not tell ${mate}`).toBeDefined();
+  expect(
+    [told!.facts.together?.text, told!.facts.alone?.text],
+    `${where}: ${putOut.id} tells ${mate} that both of them were put out`,
+  ).toEqual([undefined, "yes"]);
   process.stdout.write(
     `EVICTION HEARD ${where}: ${putOut.id} tells it, ${heard.id} does not\n`,
   );
