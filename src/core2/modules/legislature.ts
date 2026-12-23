@@ -1056,6 +1056,15 @@ function membersComeAbout(api: CoreAPI): void {
       )
         continue;
       weighed.put({ id, date: api.state.date } as unknown as ModuleRow);
+      // Somebody already asked them about it (the sponsor, this evening).
+      if (
+        (
+          table(api, "voteAsks").query("byBill", [
+            bill.id,
+          ]) as unknown as VoteAsk[]
+        ).some((ask) => ask.askedId === player)
+      )
+        continue;
       const stands = members(api, chamber)
         .map(memberKey)
         .filter(
@@ -1100,8 +1109,8 @@ function membersComeAbout(api: CoreAPI): void {
 }
 
 /**
- * The member who goes to the executive about a bill on their desk, besides its
- * sponsor: of those who voted for it, the one with the most reason to go.
+ * The member who goes to the executive about a bill on their desk: of its
+ * sponsor and those who voted for it, the one with the most reason to go.
  */
 export function memberForTheDesk(
   api: CoreAPI,
@@ -1109,22 +1118,23 @@ export function memberForTheDesk(
   executiveId: string,
 ): string | undefined {
   const bill = billOf(api, billId);
-  return whoComes(
+  const forIt = new Set([
+    bill.sponsorId,
+    ...votesOn(api, billId)
+      .filter((row) => row.vote === "yes" && !row.override)
+      .map((row) => row.memberId),
+  ]);
+  forIt.delete(executiveId);
+  const comes = whoComes(
     api,
     executiveId,
-    votesOn(api, billId)
-      .filter(
-        (row) =>
-          row.vote === "yes" &&
-          !row.override &&
-          row.memberId !== bill.sponsorId &&
-          row.memberId !== executiveId,
-      )
-      .map((row) => ({
-        id: row.memberId,
-        position: positionOn(api, bill, row.memberId).total,
-      })),
+    // One who voted for it on a trade, though against it, has no reason to go.
+    [...forIt]
+      .map((id) => ({ id, position: positionOn(api, bill, id).total }))
+      .filter((row) => row.position > 0),
   );
+  // It is the sponsor's bill: they go when nobody has more reason to.
+  return comes ?? (forIt.has(bill.sponsorId) ? bill.sponsorId : undefined);
 }
 
 /**

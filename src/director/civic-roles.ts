@@ -513,7 +513,7 @@ export function civicFill(
       return bill ? free(living(core, [bill.sponsorId])) : [];
     }
     case "member-for-the-bill": {
-      // Besides the sponsor, the member who voted for the bill with the most
+      // Of the sponsor and those who voted for the bill, the one with the most
       // reason to come to the one whose desk it is on. Reading who that is
       // decides nothing, so no weighing is kept.
       if (!api.state.modules.has(LEGISLATURE_MODULE_ID)) return [];

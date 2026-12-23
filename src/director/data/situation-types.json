@@ -4081,7 +4081,7 @@
       "roles": [
         {
           "key": "visitor",
-          "fill": "sponsor",
+          "fill": "member-for-the-bill",
           "count": "one",
           "moves": [
             "request",
@@ -4109,25 +4109,6 @@
       "stopsDay": true,
       "stopSwitch": "desk",
       "causes": [
-        {
-          "match": {
-            "label": "cause:event:bill-presented",
-            "selfNamed": true,
-            "causeFacts": [
-              {
-                "key": "executiveId",
-                "is": "subject"
-              }
-            ]
-          },
-          "causeEngine": "legislature",
-          "causeRecord": "bill-presented",
-          "bind": {
-            "visitor": "sponsor",
-            "you": "subject"
-          },
-          "opener": "visitor"
-        },
         {
           "match": {
             "label": "cause:event:bill-presented",
