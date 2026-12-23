@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../support/pick-member.mjs";
 import { playThroughOpening } from "./opening.mjs";
 
 const SHOTS = process.env.SHOTS_DIR;
@@ -44,13 +45,9 @@ try {
     seed = new URL((await built).url()).searchParams.get("seed");
     await page.locator("#front-pick:not([hidden])").waitFor();
     names = await page.locator("#pick-list button").allInnerTexts();
-    at = names.findIndex((t) =>
-      new RegExp(
-        process.env.PICK ??
-          "council|commissioner|alderm|trustee|supervisor|selectm",
-        "i",
-      ).test(t),
-    );
+    at = process.env.PICK
+      ? names.findIndex((t) => new RegExp(process.env.PICK, "i").test(t))
+      : await memberInPickList(page);
     if (at < 0)
       console.log(
         `unusable draw ${attempt}: seed ${seed}, no member of a body`,

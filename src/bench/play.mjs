@@ -176,6 +176,8 @@ let clockAt;
 const today = () => clockAt?.date ?? me.date;
 let talk;
 let openTab;
+// Counts the sheets asked for: of two loads of one tab, only the last draws.
+let sheetLoads = 0;
 // The tab whose screen the sheet body holds now (undefined while the sheet is closed or empty).
 let sheetBodyTab;
 // The press the page is working on, from the click until what it led to is on the screen; none at
@@ -6055,6 +6057,7 @@ async function openSheet(tab) {
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
   openTab = tab;
+  const load = (sheetLoads += 1);
   // A tab switched to shows nothing of the tab it left while it loads: what stayed on the page would
   // still be clickable under the new tab's name. The panel keeps its size, so it does not jump.
   if (sheetBodyTab && sheetBodyTab !== tab) {
@@ -6064,6 +6067,8 @@ async function openSheet(tab) {
     $("sheet-body").replaceChildren();
     sheetBodyTab = undefined;
   }
+  // What the sheet shows now: a page opened from it while this loads is the player's, and stays.
+  const shown = $("sheet-body").firstChild;
   if (tab !== "news") newsShowing = null;
   if (tab === "news") {
     markNews(true);
@@ -6083,7 +6088,7 @@ async function openSheet(tab) {
       ? await api(`/api/government?id=${encodeURIComponent(me.id)}`)
       : { seats: [], filings: [], ofVotingAge: false };
   // A slower request for an earlier sheet must not put its tabs over the one opened since.
-  if (openTab !== tab) return;
+  if (openTab !== tab || sheetLoads !== load) return;
   const holdsOffice =
     politics.holdsOffice ||
     politics.seats.some((s) => s.holder?.personId === me.id);
@@ -6123,8 +6128,10 @@ async function openSheet(tab) {
       : []),
   );
   const body = await sheets[tab]();
-  // A slower, earlier request must not reopen a sheet closed meanwhile.
-  if (openTab !== tab) return;
+  // A slower, earlier request must not reopen a sheet closed meanwhile, nor draw over a page
+  // opened from this one since (Politics, then Your office, then Write a bill).
+  if (openTab !== tab || sheetLoads !== load) return;
+  if ($("sheet-body").firstChild !== shown) return;
   // A sheet opened from the title (Options, Patch notes) sits centered over the painting.
   $("sheet").classList.toggle(
     "options-sheet",

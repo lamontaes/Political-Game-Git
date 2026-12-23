@@ -14,6 +14,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../support/pick-member.mjs";
 import { playThroughOpening } from "./opening.mjs";
 
 const SHOTS = process.env.SHOTS_DIR;
@@ -170,26 +171,7 @@ async function playTown(town) {
     seed = process.env.BENCH_SEED && town === 1 ? process.env.BENCH_SEED : seed;
     await page.locator("#front-pick:not([hidden])").waitFor();
     names = await page.locator("#pick-list button").allInnerTexts();
-    // A meeting is a town's or a county's; a state's chamber, D.C.'s council among them, votes on
-    // its floor.
-    const holders = await (
-      await page.request.get(
-        new URL("/api/advanced/officeholders", page.url()).href,
-      )
-    ).json();
-    const local = new Set(
-      holders
-        .filter((row) => !["state", "federal"].includes(row.level))
-        .map((row) => row.termId),
-    );
-    const terms = await page
-      .locator("#pick-list button")
-      .evaluateAll((all) => all.map((button) => button.dataset.record));
-    at = names.findIndex(
-      (t, i) =>
-        local.has(terms[i]) &&
-        /council|commissioner|alderm|trustee|supervisor|selectm/i.test(t),
-    );
+    at = await memberInPickList(page);
     if (at < 0) console.log(`passed over draw ${draw}: seed ${seed}`);
   }
   assert.ok(at >= 0, "no member of a body to step in as in five draws");
@@ -201,6 +183,16 @@ async function playTown(town) {
   const place = await page.locator("#card-place").innerText();
   console.log("Seed:", seed, "Place:", place, "Player:", names[at]);
   await playThroughOpening(page);
+
+  // Politics opens on Your office once it was used, and its tab asks for it again: the second answer
+  // comes late here, as it can on a slow machine, and must not draw over the page opened since.
+  let seatsAsked = 0;
+  await page.route("**/api/seat?*", async (route) => {
+    seatsAsked += 1;
+    if (seatsAsked > 1) await wait(1500);
+    await route.continue();
+    seatsAsked -= 1;
+  });
 
   // Bills of their own bring people to the door, one after another, and a meeting to vote at.
   for (let bill = 0; bill < BILLS; bill += 1) {
@@ -216,10 +208,19 @@ async function playTown(town) {
       .locator('.office-board [data-act="write-a-bill"]')
       .first()
       .click();
-    const subjects = page.locator(".draft-card .pick", {
-      hasNotText: /Not a power|preempts|levy no|restricts/i,
-    });
+    // A subject the body can't pass says why beside its name, and its Draft is off.
+    const subjects = page.locator(
+      '.draft-card .pick:not([data-blocked="true"])',
+    );
     await subjects.first().waitFor();
+    if (bill === 1) {
+      await wait(2500);
+      assert.equal(
+        await page.locator(".draft-card").count(),
+        1,
+        `${place}, seed ${seed}: Write a bill closed by itself`,
+      );
+    }
     // The list is drawn again once what the body may pass is known: a town with fewer drafts fewer.
     const took = await subjects
       .nth(bill)
@@ -240,6 +241,8 @@ async function playTown(town) {
     await drafted;
     await page.locator("#sheet-close").click();
   }
+
+  await page.unroute("**/api/seat?*");
 
   const visible = (id) => page.locator(`#${id}`).isVisible();
   const click = (selector, times = 1) =>

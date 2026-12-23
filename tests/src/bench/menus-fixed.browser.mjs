@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { memberInPickList } from "../../support/pick-member.mjs";
 import { playThroughOpening } from "./opening.mjs";
 
 const SHOTS = process.env.SHOTS_DIR;
@@ -43,9 +44,9 @@ try {
     seed = new URL((await built).url()).searchParams.get("seed");
     await page.locator("#front-pick:not([hidden])").waitFor();
     names = await page.locator("#pick-list button").allInnerTexts();
-    at = names.findIndex((t) =>
-      /council|commissioner|alderm|trustee|supervisor|selectm|mayor/i.test(t),
-    );
+    at = await memberInPickList(page);
+    // Nobody on a body to vote with: a mayor has menus of an office too.
+    if (at < 0) at = names.findIndex((t) => /\bmayor\b/i.test(t));
     if (at < 0)
       console.log(
         `unusable draw ${attempt}: seed ${seed}, no seat to step in as`,
