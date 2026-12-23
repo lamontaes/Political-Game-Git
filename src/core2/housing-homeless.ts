@@ -738,7 +738,7 @@ export function countedOwed(
   if (!rt || ix === undefined) return 0;
   const h = rt.store.households[ix]!;
   if (h.gone) return 0;
-  return Math.min(owedAtNotice, rt.arrears.get(h.group) ?? 0);
+  return Math.max(0, Math.min(owedAtNotice, rt.arrears.get(h.group) ?? 0));
 }
 
 /**
@@ -757,7 +757,9 @@ export function removeCountedHousehold(
   const h = rt?.store.liveHousehold(householdId);
   if (!rt || !h) return false;
   endResidentFlow(c, `rent:${householdId}`, "eviction");
-  rt.arrears.set(h.group, Math.max(0, (rt.arrears.get(h.group) ?? 0) - owed));
+  // Rent the group has paid ahead (below zero) stays with the rest of it.
+  const behind = rt.arrears.get(h.group) ?? 0;
+  if (behind > 0) rt.arrears.set(h.group, Math.max(0, behind - owed));
   return leaveCountedHome(api, h);
 }
 

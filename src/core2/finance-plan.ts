@@ -1499,6 +1499,10 @@ export function prepareFinanceContract(
       );
   }
   minor(base, zero, "current due amount");
+  // What was already paid to the payee for this bill (rent help) comes off it.
+  const ahead = m.field(row, "paidAheadMinor") ?? zero,
+    aheadUsed = Math.min(base, ahead);
+  base -= aheadUsed;
   const priorArrears = m.field(row, "arrearsMinor"),
     accruesArrears = r.field(row, "accruesArrears");
   minor(priorArrears, zero, "prior arrears");
@@ -1647,6 +1651,10 @@ export function prepareFinanceContract(
     },
   };
   m.write(row, "arrearsMinor", arrears);
+  if (aheadUsed > zero) {
+    if (ahead > aheadUsed) m.write(row, "paidAheadMinor", ahead - aheadUsed);
+    else m.delete(row, "paidAheadMinor");
+  }
   m.write(row, "lastSettledAt", session.date);
   if (salesBudget) m.mapDelete(session.map("salesPendingBudgetByContract"), id);
   if (arrears > zero) {

@@ -999,7 +999,7 @@ function play(
       (p) => p.ref.startsWith("rent-assistance:") && p.date >= raisedOn,
     );
     const owner = (p: Post) =>
-      /^rent-assistance:(.+):\d{4}-\d{2}-\d{2}$/.exec(p.ref)?.[1] ?? "";
+      /^rent-assistance:(.+?):\d{4}-\d{2}-\d{2}:/.exec(p.ref)?.[1] ?? "";
     // The helped head rents: the household holds a lease (a full household) or a rent flow (a counted one).
     check(
       "rentHelp.lease",
@@ -1009,13 +1009,18 @@ function play(
         ),
       "a payment went to a household that held no lease in the window",
     );
-    // No more than the rent: a full household's payment is at most its rent; a counted group's, at most the rent of the households it stands for.
+    // Rent already owed and a month ahead, and never more than a month of the average voucher for each household it stands for.
     // The help is paid at the rent and size in force that month, so a lease renewed in the window, or a counted group grown in it, is held to its later rent.
     const rentAtEnd = new Map<string, Tenant>(
       tenants(api).map((t) => [t.id, t]),
     );
     const bound = (t: Tenant | undefined) =>
-      t ? Math.ceil(t.rentMinor * t.weight) + t.weight : -1;
+      t
+        ? Math.ceil(
+            (parameters.parameters.housingAssistanceAnnualMinor.value / 12) *
+              t.weight,
+          )
+        : -1;
     const rentNote = (p: Post) => {
       const [a, b] = [rentAtRaise.get(owner(p)), rentAtEnd.get(owner(p))];
       const days = seen.get(owner(p)) ?? [];
@@ -1032,20 +1037,24 @@ function play(
         `${where}: ${later.length} rent help payments above the rent at the raise, within the rent at the end: ${later.slice(0, 3).map(rentNote).join("; ")}`,
       );
     check(
-      "rentHelp.atMostRent",
+      "rentHelp.atMostVoucher",
       paid.length > 0 && over.length === 0,
-      `a payment was more than the rent: ${over.slice(0, 3).map(rentNote).join("; ")}`,
+      `a payment was more than a month's voucher: ${over.slice(0, 3).map(rentNote).join("; ")}`,
     );
-    // A counted renter's help goes into its group's fund, the place's pooled money for it.
+    // A counted renter's help goes to its landlord, as a full household's does.
     const counted = paid.filter(
       (p) => (seen.get(owner(p)) ?? [])[0]?.tier === "counted",
     );
     check(
       "rentHelp.counted",
       counted.length > 0 &&
-        counted.every((p) => p.accounts.some((a) => a.includes("fund:"))),
+        counted.every((p) =>
+          p.accounts.includes(
+            api.accounts().main((seen.get(owner(p)) ?? [])[0]!.landlordId),
+          ),
+        ),
       counted.length
-        ? "a counted renter's help did not go into its group's fund"
+        ? "a counted renter's help did not go to its landlord"
         : "no counted renter was helped",
     );
     // A month later the treasury has paid.
@@ -1336,9 +1345,9 @@ for (const tries of ALL_PINS
       passes("construction"));
     it("rent help: the helped head rents (a lease exists)", () =>
       passes("rentHelp.lease"));
-    it("rent help: the payment is at most the rent", () =>
-      passes("rentHelp.atMostRent"));
-    it("rent help: a counted renter's help goes into its group's fund", () =>
+    it("rent help: the payment is at most a month's voucher", () =>
+      passes("rentHelp.atMostVoucher"));
+    it("rent help: a counted renter's help goes to its landlord", () =>
       passes("rentHelp.counted"));
     it("rent help: the treasury has paid after a month", () =>
       passes("rentHelp.paid"));

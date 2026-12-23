@@ -752,6 +752,20 @@ export function reduceStandingArrears(
   if (row.arrearsMinor === api.parameter("zero")) delete row.firstUnpaidAt;
 }
 
+/** A payment already moved through the ledger, for due dates to come: they ask for that much less. */
+export function payStandingAhead(
+  core: CoreState,
+  api: CoreAPI,
+  id: string,
+  paidMinor: number,
+): void {
+  const row = core.finance.contracts.get(id);
+  minor(api, paidMinor, "payment ahead");
+  if (!row || row.endedAt || !row.accruesArrears)
+    throw new Error("Only a current standing obligation is paid ahead.");
+  row.paidAheadMinor = (row.paidAheadMinor ?? 0) + paidMinor;
+}
+
 /**
  * A household filled in from the counts takes up what its group owed: the
  * arrears the counted lease had run up are on its own lease from the day the

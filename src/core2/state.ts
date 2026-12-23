@@ -78,6 +78,7 @@ import {
   attachBusinessCredit,
   endStandingContract,
   setStandingContractAmount,
+  payStandingAhead,
   reduceStandingArrears,
   carryStandingArrears,
   admitBusinessBooks,
@@ -999,6 +1000,9 @@ export function coreAPI(core: CoreState): CoreAPI {
     },
     reduceStandingArrears(id, paidMinor) {
       reduceStandingArrears(core, api, id, paidMinor);
+    },
+    payStandingAhead(id, paidMinor) {
+      payStandingAhead(core, api, id, paidMinor);
     },
     carryStandingArrears(id, owedMinor, since) {
       carryStandingArrears(core, api, id, owedMinor, since);

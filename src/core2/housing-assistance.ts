@@ -2,13 +2,12 @@
  * Rent assistance from a housing budget line. A government whose housing line
  * stands above its Census base pays the extra to as many of the town's
  * renting households as it covers at the average voucher, the households with
- * the least income per member first. Full households are paid through the
- * journal to their oldest adult; a counted household is paid through its
- * group's account for the households it stands for. A cut that leaves the
+ * the least income per member first. The help goes to the landlord, as rental
+ * assistance does (24 CFR 982.451): rent already owed first, then up to a month
+ * of rent ahead (housing-landlord-help.ts), full and counted households alike. A cut that leaves the
  * line at its base, or too small to cover a household, ends that household's
  * help.
  */
-import { countedPayment } from "./counted-money";
 import { appliedOn, lawApplied, lawNoLongerApplies } from "./law-reach/applied";
 import {
   budgetToday,
@@ -19,11 +18,14 @@ import { mechanicRow } from "./law-reach/group-a-reads";
 import { townShare } from "./law-reach/group-b-money";
 import lawParameters from "./data/laws/reach-group-a-parameters.json" with { type: "json" };
 import { BUDGETS_MODULE_ID, governments, lineExtra } from "./modules/budgets";
-import { ageOnDate, makeIsoDate } from "./kernel/dates";
+import {
+  payLandlordFor,
+  rentersByGroup,
+  rentToCover,
+} from "./housing-landlord-help";
 import { tenants } from "./housing-occupancy";
 import { lawChain, lawInForce, LAWS_MODULE_ID } from "./modules/laws";
 import { noteLinePaid } from "./budgets-treasury";
-import { transferCash } from "./budgets-treasury";
 import type { CoreAPI, CoreState } from "./types";
 
 export const HOUSING_ASSISTANCE_KEY = HOUSING_LINE_KEY;
@@ -38,10 +40,12 @@ export function payRentAssistance(
   const c = api.state as CoreState;
   const annual = lawParameters.parameters.housingAssistanceAnnualMinor.value;
   const months = api.parameter("macroMonthsPerYear");
-  const adult = api.parameter("votingAge");
-  const today = makeIsoDate(c.date);
   const funded = new Set<string>();
+  // The vouchers each household has had this month, from every government: one that
+  // got a few cents from its county's line still gets the rest from its town's.
+  const had = new Map<string, number>();
   let renters: ReturnType<typeof tenants> | undefined;
+  let counted: ReturnType<typeof rentersByGroup> | undefined;
   let referred: ReadonlySet<string> | undefined;
   for (const gov of governments(api)) {
     const budget = budgetToday(api, gov);
@@ -63,6 +67,7 @@ export function payRentAssistance(
       mechanicRow(api, housingLineMeasureId(gov.id))?.facts.lawId ?? budget.id,
     );
     renters ??= tenants(api);
+    counted ??= rentersByGroup(api, renters);
     referred ??= referredRenters(api);
     // A household an official referred at office hours, with its notice still
     // open, is served first; then the least income per member.
@@ -77,55 +82,31 @@ export function payRentAssistance(
       );
     for (const tenant of ranked) {
       if (slots <= 0) break;
-      if (funded.has(tenant.id)) continue;
       // A counted household uses one slot per household it stands for; the last one may be served in part.
-      const served = Math.min(tenant.weight, slots);
+      const before = had.get(tenant.id) ?? 0;
+      const served = Math.min(tenant.weight - before, slots);
+      if (served <= 0) continue;
+      had.set(tenant.id, before + served);
       slots -= served;
       // The last household may be served in part, full or counted alike.
       const amount =
-        (Math.min(annual / months, tenant.rentMinor) * served) / tenant.weight;
+        (Math.min(annual / months, rentToCover(api, tenant, counted!)) *
+          served) /
+        tenant.weight;
       const source = {
         tag: "ESTIMATED" as const,
         asOf: c.date,
         citation: `${budget.id}: housing line above its Census base, paid as rent assistance at the average voucher.`,
         estimatedFrom: `HUD Picture of Subsidized Households 2023, average voucher ${annual} a year`,
       };
-      const id = `rent-assistance:${tenant.id}:${c.date}`;
-      let paid = 0;
-      if (tenant.tier === "full") {
-        const head = tenant.memberIds
-          .map((m) => c.people.get(m))
-          .filter(
-            (p) =>
-              p?.alive && ageOnDate(makeIsoDate(p.birthDate), today) >= adult,
-          )
-          .sort(
-            (a, b) =>
-              a!.birthDate.localeCompare(b!.birthDate) ||
-              a!.id.localeCompare(b!.id),
-          )[0];
-        if (!head) continue;
-        paid = transferCash(
-          api,
-          id,
-          gov.organizationId,
-          head.id,
-          amount,
-          source,
-        );
-      } else {
-        // The payment is for one household; the counted money scales it to the households it stands for.
-        paid =
-          countedPayment(api, {
-            id,
-            placeId: tenant.placeId,
-            householdId: tenant.id,
-            otherOwnerId: gov.organizationId,
-            amountMinor: -Math.floor(amount),
-            reasonKey: "housing.assistance",
-            source,
-          }) * tenant.weight;
-      }
+      const id = `rent-assistance:${tenant.id}:${c.date}:${gov.id}`;
+      const paid = payLandlordFor(api, {
+        id,
+        payerId: gov.organizationId,
+        tenant,
+        amountMinor: amount,
+        source,
+      });
       funded.add(tenant.id);
       if (paid > 0)
         lawApplied(api, {
@@ -190,10 +171,10 @@ function payHousingVouchers(
     const own = params.housingVoucherTenantIncomeShare.value;
     const town = lawChain(api).townPlaceId;
     const lawId = law.governing?.id ?? HOUSING_VOUCHERS_KEY;
-    const adult = api.parameter("votingAge");
-    const today = makeIsoDate(c.date);
     let townMedian: number | undefined;
-    for (const tenant of tenants(api)) {
+    const all = tenants(api);
+    const counted = rentersByGroup(api, all);
+    for (const tenant of all) {
       if (helped.has(tenant.id) || tenant.memberIds.length === 0) continue;
       if (tenant.placeId !== town) continue;
       if (tenant.incomeMinor > (townMedian ??= median()) * limit) continue;
@@ -211,40 +192,13 @@ function payHousingVouchers(
         estimatedFrom: `The town's median monthly pay as the area median; the lease's rent as the payment standard.`,
       };
       const id = `housing-voucher:${tenant.id}:${c.date}`;
-      let paid = 0;
-      if (tenant.tier === "full") {
-        const head = tenant.memberIds
-          .map((m) => c.people.get(m))
-          .filter(
-            (p) =>
-              p?.alive && ageOnDate(makeIsoDate(p.birthDate), today) >= adult,
-          )
-          .sort(
-            (a, b) =>
-              a!.birthDate.localeCompare(b!.birthDate) ||
-              a!.id.localeCompare(b!.id),
-          )[0];
-        if (!head) continue;
-        paid = transferCash(
-          api,
-          id,
-          federal.organizationId,
-          head.id,
-          amount,
-          source,
-        );
-      } else {
-        paid =
-          countedPayment(api, {
-            id,
-            placeId: tenant.placeId,
-            householdId: tenant.id,
-            otherOwnerId: federal.organizationId,
-            amountMinor: -amount,
-            reasonKey: "housing.assistance",
-            source,
-          }) * tenant.weight;
-      }
+      const paid = payLandlordFor(api, {
+        id,
+        payerId: federal.organizationId,
+        tenant,
+        amountMinor: Math.min(amount, rentToCover(api, tenant, counted)),
+        source,
+      });
       if (paid <= 0) continue;
       paidTo.add(tenant.id);
       noteLinePaid(api, federal.id, "incomeSecurity", paid);

@@ -1593,6 +1593,18 @@
     "resolvedBy": "stand-in triage T2"
   },
   {
+    "id": "SG-GOV-rent-help-ahead-at-move-out",
+    "kind": "faked-mechanic",
+    "file": "src/core2/housing-landlord-help.ts",
+    "line": 1,
+    "whatItFakes": "Rent help paid ahead (at most a month) stays with the landlord when the lease ends before it is used, and a counted household filled in as full people leaves its share with its group.",
+    "why": "Nothing in the game yet returns money between a landlord and a government, and a counted group keeps one rent balance for all its homes.",
+    "addedBy": "job D",
+    "addedAt": "2026-12-23",
+    "replacement": "When a lease ends, its landlord returns what was paid ahead to the government that paid it, and a household filled in takes its share of its group's balance.",
+    "status": "open"
+  },
+  {
     "id": "SG-GOV-contract-conflict-named-members",
     "kind": "missing-record",
     "file": "src/core2/modules/contracts.ts",

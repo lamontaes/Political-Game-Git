@@ -2170,10 +2170,8 @@ function step(api: CoreAPI, caseId: string, kind: string): void {
       reasonKey: "household.rent",
       source: { tag: "SOURCED", asOf: c.date, citation: caseId },
     });
-    rt.arrears.set(
-      household.group,
-      Math.max(0, (rt.arrears.get(household.group) ?? 0) - paid),
-    );
+    const behind = rt.arrears.get(household.group) ?? 0;
+    if (behind > 0) rt.arrears.set(household.group, Math.max(0, behind - paid));
     return paid;
   };
   if (kind === "housing-cure-deadline") {

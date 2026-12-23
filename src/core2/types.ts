@@ -1607,6 +1607,8 @@ export interface CoreAPI {
   addCreditFacility(input: CreditFacilityInput): void;
   /** Reduces recorded arrears by a payment already moved through the ledger. */
   reduceStandingArrears(contractId: string, paidMinor: number): void;
+  /** Records a payment already moved through the ledger against due dates to come. */
+  payStandingAhead(contractId: string, paidMinor: number): void;
   /** A household filled in from the counts takes up the arrears its group had run up on the counted lease. */
   carryStandingArrears(
     contractId: string,

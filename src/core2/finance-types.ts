@@ -69,6 +69,8 @@ export interface FinanceContractState extends FinanceContractInput {
   endedAt?: IsoDate;
   arrearsMinor: number;
   firstUnpaidAt?: IsoDate;
+  /** Paid to the payee before it is due: the next due dates ask for this much less. */
+  paidAheadMinor?: number;
 }
 
 /** Approval is a recorded contract; the lender's actual cash remains binding. */

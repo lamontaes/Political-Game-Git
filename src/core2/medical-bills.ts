@@ -910,7 +910,7 @@ function payCounted(
         reasonKey: MEDICAL_BILL_KIND,
         source,
         // Rent or the mortgage first: a group's housing arrears stay back.
-        reserveOf: (group) => rt.arrears.get(group) ?? 0,
+        reserveOf: (group) => Math.max(0, rt.arrears.get(group) ?? 0),
       });
       bookSale(core, sellerId ?? undefined, charged.paid);
       const entry = charged.paid > 0 ? journalId(core.date, sequence) : null;

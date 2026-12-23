@@ -246,7 +246,7 @@ export function chargeGroups(
       carried += owes;
     }
     book?.set(group, owes);
-    byGroup.set(group, { asked, paid: pay });
+    byGroup.set(group, { asked: Math.max(0, asked), paid: pay });
     if (pay <= 0) continue;
     lines.push({ accountId: fundOf(api, rt, group), deltaMinor: -pay });
     paid += pay;
