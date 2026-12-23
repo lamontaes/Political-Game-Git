@@ -165,7 +165,11 @@ it(`a member who voted never stops you as someone who read about it, and your vo
       .filter((p) => p.alive && p.id.startsWith("person_"))
       .map((p) => p.id as PersonId)
       .sort()
-      .find((id) => seatView(core, id).bodies.length > 0);
+      // A member files their own bill; an executive has to ask one to.
+      .find((id) => {
+        const body = seatView(core, id).bodies[0];
+        return body && !("byRequest" in body && body.byRequest);
+      });
     if (!me) {
       passed.push(`${where}: nobody here sits on a body`);
       continue;
@@ -203,6 +207,8 @@ it(`a member who voted never stops you as someone who read about it, and your vo
           .get(billId) as unknown as BillRow;
         const kind = law ? "law" : bill.status === "failed" ? "lost" : null;
         if (!kind || met.has(kind)) continue;
+        // What a person may answer about a law is read once it is in force.
+        if (law && law.effectiveDate > core.date) continue;
         const roll = votesOn(api, billId);
         if (!roll.some((row) => row.memberId === me)) continue;
         const readers = (record.witnessIds ?? []).filter(
@@ -253,7 +259,7 @@ it(`a member who voted never stops you as someone who read about it, and your vo
           `${told}: ${lines.join(" / ")}`,
         ).toBe(true);
         // Having written it and missed the vote, the player can say so.
-        if (law && law.effectiveDate <= core.date) {
+        if (law) {
           votes.put({ ...row, vote: "absent" });
           expect(stop().join("\n"), `${told}: absent author`).toMatch(
             /I didn't vote on/,
@@ -343,7 +349,7 @@ it(`a member who voted never stops you as someone who read about it, and your vo
   expect([...met].sort(), passed.join("; ")).toEqual(["law", "lost"]);
 }, 900_000);
 
-/** A town whose state's last sitting passed laws, played Dec 23: the game stopped there. */
+/** A town and a seed whose state's last sitting passed laws; the game stopped in this town, played Dec 23. */
 const PLAYED = { seed: "dunbar-0", key: "5422564", name: "Dunbar" };
 
 it(`every law a new life opens with can be asked who had a part in it (seed ${seed})`, () => {
