@@ -81,7 +81,7 @@ function opening() {
 }
 
 describe("the campaign board's log", () => {
-  it("lists each day's acts with the people they reached, from the cause rows", () => {
+  it("lists each thing the player did once, on its day, with the answers they were given", () => {
     const { core, race, where, passed } = opening();
     process.stdout.write(
       `campaign-log (GOLDEN_PATH_SEED=${seed}): ${where}, ${race.title}; passed over: ${passed.join(" | ") || "none"}\n`,
@@ -92,25 +92,14 @@ describe("the campaign board's log", () => {
     expect(made.status, `${where}: ${JSON.stringify(made)}`).toBe("announced");
     const filingId = (made as { filing: FilingRow }).filing.id;
     const log = () =>
-      (
-        campaignView(core, playerId).campaigns.find(
-          (c) => c.filing.id === filingId,
-        ) as unknown as {
-          log: {
-            date: string;
-            act: string;
-            yes?: number;
-            reached: number;
-            warmer: number;
-            cooler: number;
-          }[];
-        }
-      ).log;
+      campaignView(core, playerId).campaigns.find(
+        (c) => c.filing.id === filingId,
+      )!.log;
     // Nothing done yet: nothing on the log.
     expect(log(), where).toEqual([]);
 
     const first = core.date;
-    campaignDay(core, playerId, { filingId, kind: "canvass" });
+    const day = campaignDay(core, playerId, { filingId, kind: "canvass" });
     const rows = (
       api
         .moduleState(CAMPAIGNS_MODULE_ID)
@@ -120,28 +109,28 @@ describe("the campaign board's log", () => {
     expect(rows.length, `${where}: the doors reached nobody`).toBeGreaterThan(
       0,
     );
+    // One line for the evening's doors, with the count the player was shown
+    // that evening, and nothing else worked out of the voters it moved.
     const afterOne = log();
-    expect(afterOne.length, where).toBeGreaterThan(0);
-    const doors = afterOne.find((e) => e.date === first && e.act === "door");
-    expect(doors, `${where}: ${JSON.stringify(afterOne)}`).toBeTruthy();
-    // The line is the record: the people the door rows name, each once.
-    expect(doors!.reached, where).toBe(
-      new Set(rows.filter((r) => r.act === "door").map((r) => r.voterId)).size,
-    );
+    expect(
+      afterOne.map((e) => [e.date, e.act, e.facts.doors, e.facts.filingId]),
+      where,
+    ).toEqual([[first, "doors", String(day.doorsKnocked), filingId]]);
 
-    // An endorsement ask is a line too: who was asked and how many said yes, from the endorsement rows.
+    // Each person asked for an endorsement is a line under the asking, with
+    // the answer the endorsement rows hold.
     campaignAct(core, playerId, { filingId, kind: "endorsement" });
     const asks = endorsementsOf(api, filingId).filter(
       (r) => r.askerId === playerId && r.date === first,
     );
     const afterAsk = log();
-    const ask = afterAsk.find((e) => e.act === "endorsement-ask");
-    if (asks.length)
-      expect(ask, `${where}: ${JSON.stringify(log())}`).toMatchObject({
-        date: first,
-        reached: asks.length,
-        yes: asks.filter((r) => r.answer === "yes").length,
-      });
+    expect(
+      afterAsk
+        .filter((e) => e.act === "answer")
+        .map((e) => [e.facts.personId, e.facts.answer])
+        .sort(),
+      where,
+    ).toEqual(asks.map((r) => [r.speakerId, r.answer]).sort());
 
     // A later day's act is its own line, newest first.
     advanceCore(core, addDaysText(first, 1) as never);
