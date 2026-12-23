@@ -80,6 +80,8 @@ try {
       await page.waitForTimeout(1200);
       if (await visible("desk")) break;
       if (await visible("talk-next")) await page.locator("#talk-next").click();
+      else if (await visible("talk-leave"))
+        await page.locator("#talk-leave").click();
       else if (await visible("continue"))
         await page.locator("#continue").click();
       else break;
@@ -116,6 +118,8 @@ try {
       continue;
     }
     if (await visible("talk-next")) await page.locator("#talk-next").click();
+    else if (await visible("talk-leave"))
+      await page.locator("#talk-leave").click();
     else if (await visible("continue")) await page.locator("#continue").click();
     else if (!(await page.locator("#day").isDisabled()))
       await page.locator("#day").click();
