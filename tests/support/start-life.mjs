@@ -34,14 +34,35 @@ export async function startLife(page, { url, fresh = false } = {}) {
       (r) => new URL(r.url()).pathname === "/api/newlife",
       { timeout: 300000 },
     );
+    // The seed before the build and the town as soon as it is drawn, so a life
+    // that never opens still says which one it was.
+    page.once("request", function named(request) {
+      const asked = new URL(request.url());
+      if (asked.pathname !== "/api/newlife") {
+        page.once("request", named);
+        return;
+      }
+      seed = asked.searchParams.get("seed");
+      console.log("Opening a new life, seed:", seed);
+    });
+    let town = null;
+    page.on("response", async function heard(response) {
+      if (new URL(response.url()).pathname !== "/api/newlife/progress") return;
+      const { place } = await response.json().catch(() => ({}));
+      if (!place || town) return;
+      town = place;
+      page.off("response", heard);
+      console.log("Opening a new life, town:", town);
+    });
     await page.locator("#new-life").click();
     if (await page.locator("#new-advanced").isVisible())
       await page.locator("#new-advanced").click();
     await page.locator("#new-world").click();
     const response = await life;
     if (response.status() !== 200)
-      throw new Error(`New life failed: ${await response.text()}`);
-    seed = new URL(response.url()).searchParams.get("seed");
+      throw new Error(
+        `New life failed (${town ?? "no town drawn yet"}, seed ${seed}): ${await response.text()}`,
+      );
     const body = await response.json();
     placeName = body.placeName ?? null;
     scene = body.sceneMomentId ?? null;

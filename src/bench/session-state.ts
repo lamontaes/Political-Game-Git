@@ -58,6 +58,8 @@ export interface ServerState {
   loadingPeek: LoadingStory | null;
   /** The loading card's dry lines for the build in progress, with its place said in them. */
   loadingLines: Record<string, string[]> | null;
+  /** The town the build in progress drew, once it has one. */
+  loadingPlace: string | null;
   /** Where the build is, for the loading screen's polls. */
   buildProgress: { stage: string; done: number; total: number };
   /** The opening, prepared during loading. */
@@ -88,6 +90,7 @@ export const state: ServerState = {
   speechBuild: undefined,
   loadingPeek: null,
   loadingLines: null,
+  loadingPlace: null,
   buildProgress: { stage: "done", done: 0, total: 0 },
   opening: undefined,
   marker: undefined,

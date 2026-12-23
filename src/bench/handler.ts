@@ -169,6 +169,7 @@ const ROUTES: readonly Route[] = [
           ? readChosenPerson(url.searchParams.get("person")!)
           : undefined;
         state.loadingLines = null;
+        state.loadingPlace = null;
         // Advanced: whom to play is picked once the world is built (/api/play).
         const pick = url.searchParams.get("pick") === "1";
         // Every game opens on the one start date (owner, Oct 14, 2026).
@@ -181,6 +182,9 @@ const ROUTES: readonly Route[] = [
             opensLater: true,
             // The loading card's dry lines name the place being built.
             onPlace: (place) => {
+              state.loadingPlace = [place.displayName, place.withinName]
+                .filter(Boolean)
+                .join(", ");
               state.loadingLines = loadingStepLines({
                 place: spoken(place),
                 ...(place.withinName
@@ -321,6 +325,7 @@ const ROUTES: readonly Route[] = [
         story: state.loadingPeek !== null,
         // The dry line pool of each step, with the start place said in it.
         lines: state.loadingLines ?? {},
+        place: state.loadingPlace,
       });
       return;
     },
