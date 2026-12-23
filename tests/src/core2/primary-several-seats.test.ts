@@ -75,7 +75,7 @@ it("a second yes in a primary for several seats never costs the first candidate 
         passedOver.push(`${where}: no party with two names on its ballot`);
         continue;
       }
-      const [first, second] = field as [FilingRow, FilingRow];
+      const first = field[0]!;
       // Nobody standing gives a yes here: a candidate votes for themselves
       // first, so two yeses beside that are one more than a two-seat ballot holds.
       const standing = new Set(field.map((f) => f.personId));
@@ -150,6 +150,10 @@ it("a second yes in a primary for several seats never costs the first candidate 
       // win: with a seat for everyone, each ballot marks them all already.
       sayYes(first);
       const one = count();
+      // Said to the one trailing, whom not every ballot marks already.
+      const second = names
+        .slice(1, race.length + 1)
+        .sort((a, b) => one[a.personId]! - one[b.personId]!)[0]!;
       sayYes(second);
       const both = count();
       process.stdout.write(

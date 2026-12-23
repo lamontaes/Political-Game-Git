@@ -95,7 +95,10 @@ function severalSeats() {
           !members.some((m) => m.id === p.id),
       )
       .sort((a, b) => a.id.localeCompare(b.id));
-    if (challengers.length < 4) {
+    // One more name than there are seats at least, or nobody can lose; and two
+    // residents besides, to be asked at the door.
+    const against = Math.max(4, race.length + 1) - members.length;
+    if (challengers.length < against + 2) {
       passedOver.push(`${where}: too few residents known by name`);
       continue;
     }
@@ -117,10 +120,18 @@ function severalSeats() {
     const field = [
       file(members[0]!.id, race[0]!),
       file(members[1]!.id, race[1]!),
-      file(challengers[0]!.id, race[0]!),
-      file(challengers[1]!.id, race[1]!),
+      ...challengers
+        .slice(0, against)
+        .map((p, n) => file(p.id, race[n % race.length]!)),
     ];
-    return { core, api, race, field, where, others: challengers.slice(2) };
+    return {
+      core,
+      api,
+      race,
+      field,
+      where,
+      others: challengers.slice(against),
+    };
   }
   throw new Error(
     `seed ${seed}: no drawn town had one: ${passedOver.join("; ")}`,
