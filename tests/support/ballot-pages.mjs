@@ -118,10 +118,16 @@ export async function checkBallotPages(page) {
       { lopsided: false, picksUnder: 1, officeSizes: 1 },
       `page ${turn + 1} stacks its races in one column, says how many to pick in two places, or sizes an office two ways`,
     );
-    if (process.env.BALLOT_SHOTS)
+    if (process.env.BALLOT_SHOTS) {
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll("#ballot img")].every(
+          (img) => img.complete && img.naturalWidth,
+        ),
+      );
       await page.screenshot({
         path: `${process.env.BALLOT_SHOTS}/ballot-page-${turn + 1}.png`,
       });
+    }
     if (!(await more.isVisible())) break;
     await more.click();
     turned += 1;
